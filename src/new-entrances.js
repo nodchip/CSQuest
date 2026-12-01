@@ -9937,9 +9937,13 @@ export const newEntrances={
    {...scenario("西だけ返事があり、東は期限を過ぎました。集計をどう扱いますか？",crossSiteParallelReduction.timeout.choices,[crossSiteParallelReduction.timeout.answer],"得られた情報と、まだ分からない情報を区別します。"),operationTrial:"fpl-workshop-collect-two-depots-reports-without-waiting-in-line-timeout"},
   ]},
  'workshop-let-only-the-authorized-guide-read-the-record':{region:'workshop',title:"記録を送る相手と閲覧権限を確かめる",resultTitle:"案内担当にだけ記録を安全に届けられました",goal:"通信中の保護と相手の確認、記録を読む権限を用途に合わせよう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"届ける間に読めないよう封をしたので、見学者にも記録を渡す"},
+   2:{"0":"相手を確かめて封をする仕組みで送れたなら、届いたあと記録をどこに置いても安全だと考える"},
+  },
   endingAlt:"書庫の係が受け取った封を確かめ、役割を示す札と記録を照合して引き出しを開けている。",
   intro:"案内所に、大切な記録を預けます。誰の場所へ送り、誰に中身を渡してよいか確かめましょう。",
-  lesson:"通信中の機密性は内容を見られないようにし、完全性は途中の改変を検出します。認証は相手や利用者の身元を確認し、認可は確認した利用者に操作を許すか決めます。目的に合わせてこれらの要件を見て、通信の範囲と端末内や保存後の扱いを区別します。",
+  lesson:"通信中の機密性は内容を見られないようにし、完全性は途中の改変を検出します。認証は相手や利用者の身元を確認し、認可は確認した利用者に操作を許すか決めます。目的に合わせてこれらの要件を見て、通信の範囲と端末内や保存後の扱いを区別します。暗号化で通信の機密性を守っても、記録を見学者に渡してよいかの認可は別に必要です。TLSで通信を保護しても、受け取った後の記録の保管方法は別に確かめます。",
   scenarios:[
    {...scenario("信頼している案内所から記録を読みたい時、通信の初めに何を確かめますか？",protectedRecordDelivery.peer.choices,[protectedRecordDelivery.peer.answer],"内容を守ることと、どこに接続したかを見ます。"),operationTrial:"fpl-workshop-let-only-the-authorized-guide-read-the-record-peer"},
    {...scenario("通信が確立しました。誰に記録を渡しますか？",protectedRecordDelivery.role.choices,[protectedRecordDelivery.role.answer],"身元を確かめた後に、読んでよい人か見ます。"),operationTrial:"fpl-workshop-let-only-the-authorized-guide-read-the-record-role"},
