@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=LongContextLanguageModel;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.flow.run([trials.flow.answer].flat()).plot.rows.map(r=>r[2]),["モデルが扱うトークン","前の位置を参照した表現","次のトークンの得点"]);
+ assert.deepEqual(trials.flow.run([trials.flow.answer].flat()).plot.rows.map(r=>r[2]),["見本が一つずつ扱う文字やことばのまとまり","前の位置を参照した表現","次に置く候補の得点"]);
  assert.deepEqual(trials.window.run([trials.window.answer].flat()).plot.rows.map(r=>r[2]),["人物名は位置２","人物名は位置２","参照できない"]);
  assert.deepEqual(trials.test.run([trials.test.answer].flat()).plot.rows.map(r=>r[2]),["近い場所でも確認できる","離れた場所の関係を使えるか","参照できる量と正しさは別"]);
 });
