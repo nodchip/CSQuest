@@ -8722,6 +8722,10 @@ export const newEntrances={
    {...scenario("三種類の贈り物を読み戻すには、どう渡しますか？",messagePictureAndChime.identify.choices,[messagePictureAndChime.identify.answer],"種類ごとに、受け取る側が知るべききまりを見ます。"),operationTrial:"fpl-workshop-keep-a-message-picture-and-chime-identify"},
   ]},
  'workshop-pack-records-so-another-shop-can-read-them':{region:'workshop',title:"記録の欄をそろえて別の工房へ送る",goal:"並べた帳面の位置と知らせの長さを調べ、別の工房でも読める並びを決める",person:'lira',
+  choiceLabels:{
+   1:{"1":"列の先頭が100なら、どちらの並べ方でも数を置く場所は4先の104になる"},
+   3:{"0":"作業棚でその記録が占める部分をそのまま写して送れば、どの機械でも同じ意味で読める"},
+  },
   endingAlt:"工房の弟子二人が、同じ幅の仕切りを持つ箱に印・数・旗の部品と名前の札を並べている。",
   intro:"別の工房に、品物の数と旗、名前を記した台帳を渡します。まず自分たちの棚のどこに値があるか探し、それから別の棚でも読めるように渡す順番を決めましょう。",
   briefing:"文字の札は UTF-8 と UTF-16 の二通りの書き方を比べます。",
