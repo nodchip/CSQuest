@@ -11079,7 +11079,7 @@ const operationTrials={
  'os-ipc-order':{button:'forge-process-communication-trial',label:'書込みと読取りの順を試す',success:'二つの値を揃えて渡せました',run:runForgeSharedOrder},
  'os-ipc-signal':{button:'forge-process-communication-trial',label:'通知と記録の件数を比べる',success:'通知から二件の記録を確認できました',run:runForgeSignalUse},
  'os-ipc-environment':{button:'forge-process-communication-trial',label:'二つの子に渡る設定を確かめる',success:'起動したときの設定がそれぞれに渡りました',run:runForgeEnvironment},
- 'os-ipc-media':{button:'forge-process-communication-trial',label:'読み直したときの値を比べる',success:'伝言・変数・分館で読み方の違いを確かめました',run:runForgeMediaCompare},
+ 'os-ipc-media':{button:'forge-process-communication-trial',label:'読み直したときの値を比べる',success:'伝言、手元の札、分館の台帳で、読み方の違いを確かめました',run:runForgeMediaCompare},
  'os-ipc-program':{button:'forge-process-communication-trial',label:'設定を渡して結果を読む',success:'子を指定どおり起動し、結果を最後まで読めました',run:runForgeTransportPlan},
  'os-link-pipeline':{button:'forge-link-and-load-trial',label:'巻物を翻訳して実行できる形にする',success:'巻物を実行まで順に用意できました',run:runForgePipeline},
  'os-link-opt':{button:'forge-link-and-load-trial',label:'短くした命令で計算する',success:'短い命令で同じ結果を得られました',run:runForgeOptimization},
