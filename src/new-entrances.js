@@ -15530,10 +15530,14 @@ export const newEntrances={
    {...scenario("法17で、(5,1) が曲線の点だと確かめる計算はどれですか？",primeAndCurveBasics.review.choices,[primeAndCurveBasics.review.answer],"曲線 y² = x³ + 2x + 2 の両辺"),operationTrial:"fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-review"},
   ]},
  'workshop-choose-which-party-holds-the-key-for-a-private-ferry-message':{region:'workshop',title:"船の連絡を守る鍵を、誰が持つか決めよう",goal:"読める人と送った相手の確認に必要な鍵を区別します。",person:'lira',
+  choiceLabels:{
+   0:{"0":"西のものと確かめた誰でも使える鍵で封をし、西が自分だけの鍵で開ける","2":"東が配った鍵で西宛ての知らせに封をすれば、西が持つ秘密の鍵で開けられる"},
+   1:{"0":"知らせに封をすれば、外に書いた宛先や送った時刻も必ず隠れる","1":"封を開けられることと、送り手が誰かを確かめることは別。送り手を確かめ、余分な記録を持たない工夫も必要に応じて用意する"},
+  },
   endingAlt:"東と西の窓口は、互いに手紙を送ります。同じ鍵をあらかじめ持つ場合と、相手が確かだと確認した公開鍵を使う場合を比べます。",
   intro:"東と西の窓口で、ほかの人には読ませたくない手紙をやり取りするの。同じ鍵を二人で持つ方法と、相手から受け取った鍵を使う方法を比べてくれる？",
   briefing:"同じ鍵をあらかじめ共有する場合と、相手のものだと確かめた公開鍵を使う場合を比べます。",
-  lesson:"共通鍵の方式では同じ秘密を共有し、公開鍵の方式では公開してよい鍵と対応する秘密鍵を分けます。機密性、送った相手の確認や情報の最小化は、それぞれに合う手段を使います。",
+  lesson:"共通鍵の方式では同じ秘密を共有し、公開鍵の方式では公開してよい鍵と対応する秘密鍵を分けます。機密性、送った相手の確認や情報の最小化は、それぞれに合う手段を使います。受信者の正しい公開鍵で暗号化すれば、それに対応する秘密鍵で復号できます。送信者の認証や、宛先と時刻の保護とは別です。",
   scenarios:[
    {...scenario("西だけが手紙を読めるようにするとき、公開鍵の案では誰の鍵を使いますか？",ferrySecretAndPublicKeys.observe.choices,[ferrySecretAndPublicKeys.observe.answer],"鍵を持つ人"),operationTrial:"fpl-workshop-choose-which-party-holds-the-key-for-a-private-ferry-message-observe"},
    {...scenario("西が読めれば、東が書いたことや誰がその手紙を持っていたかも分かりますか？",ferrySecretAndPublicKeys.review.choices,[ferrySecretAndPublicKeys.review.answer],"守る性質が違う"),operationTrial:"fpl-workshop-choose-which-party-holds-the-key-for-a-private-ferry-message-review"},
