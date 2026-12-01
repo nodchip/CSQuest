@@ -53,6 +53,10 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-combine-live-and-recorded-notices-with-a-paper-copy":[["plan:live", "run", "plan:paper", "run", "plan:all", "run"], ["update:none", "run", "update:record", "run", "update:both", "run"]],
+  "workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages":[["stop:west", "repair:none", "run", "stop:center", "run", "repair:add", "run"], ["order:east", "rule:last", "run", "order:west", "run", "order:east", "rule:check", "run"]],
+  "workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures":[["channel:public", "steward:none", "run", "channel:private", "run", "steward:named", "run"], ["signal:gesture", "run", "signal:text", "run", "signal:kept", "run"]],
+  "workshop-test-a-conflicting-edit-in-a-shared-route-ledger":[["pair:same", "policy:latest", "run", "policy:checked", "run", "pair:new", "run"], ["role:scribe", "policy:checked", "run", "role:keeper", "policy:latest", "run", "policy:checked", "run"]],
   "workshop-set-a-festival-time-and-format-it-for-each-reader":[["zone:tokyo", "language:ja", "run", "zone:la", "run", "language:gb", "run", "language:us", "run"], ["label:short", "order:dayFirst", "run", "order:monthFirst", "run", "label:named", "run"]],
   "workshop-check-what-a-route-symbol-means-to-each-traveler":[["person:carpenter", "run", "person:riverside", "run", "person:keeper", "run"], ["person:carpenter", "sign:alone", "run", "person:riverside", "run", "person:carpenter", "sign:explained", "run", "person:riverside", "run"]],
   "workshop-review-a-small-sample-and-design-route-information-for-more-people":[["recruit:early", "run", "recruit:many", "run", "recruit:broader", "run"], ["design:color", "run", "design:separate", "run", "design:accessible", "run"]],
