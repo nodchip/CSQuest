@@ -15481,6 +15481,9 @@ export const newEntrances={
    {...scenario("修正後に何を確認すれば、軽減の根拠になりますか？",infrastructureDataExposure.review.choices,[infrastructureDataExposure.review.answer],"確認する範囲"),operationTrial:"fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-review"},
   ]},
  'workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits':{region:'workshop',title:"港の写しを別の場所で開き、いつまでの記録が戻るか確かめよう",goal:"保管・復元・消す期限を決め、二つの目標と実際に戻る記録を照合します。",person:'lira',
+  choiceLabels:{
+   1:{"0":"帳面を開けたので、最後の一件も含め、いつも元と同じ中身が戻る"},
+  },
   endingAlt:"港は写しを別の保管庫に置きます。停止が起きても、失う記録は最大６時間分、受付は45分以内に戻すと決めました。",
   intro:"港は写しを別の保管庫に置きます。停止が起きても、失う記録は最大６時間分、受付は45分以内に戻すと決めました。",
   lesson:"バックアップは必要な時点の記録を別に保管し、復元の時間と戻る範囲を実際に確かめます。収集、保存の期限、権限、預け先と事故時の通知も含めて管理します。",
