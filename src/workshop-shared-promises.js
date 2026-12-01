@@ -2,8 +2,8 @@ const status=light=>light()+1;
 const light={Lamp:()=>3,Tower:()=>5};
 
 const python={
- caption:'Python で抽象基底クラスとミックスインを組み合わせる',
- columns:['クラス','インスタンス','status()','追加の操作'],
+ caption:'Python の見本で、残りを補う型紙と、仕事を足す型紙を組み合わせる',
+ columns:['道具の型紙','インスタンス','status()','追加の操作'],
  rows:[
   ['Lamp','作成できる',String(status(light.Lamp)),'鈴を鳴らす'],
   ['Tower','作成できる',String(status(light.Tower)),'鈴なし'],
@@ -11,7 +11,7 @@ const python={
  ],
 };
 const rust={
- caption:'Rust の必須の操作と既定の処理',
+ caption:'Rust の見本で、必ず用意する仕事と、もとからある手順を見分ける',
  columns:['型','必須の light','status の結果'],
  rows:[...Object.entries(light).map(([name,method])=>[name,String(method()),String(status(method))]),
   ['Missing','未実装','E0046']],
