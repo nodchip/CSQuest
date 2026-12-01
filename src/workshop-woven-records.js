@@ -6,12 +6,12 @@ const methods=[
 ];
 const matches=method=>method.name.startsWith('write')&&method.arg==='String'&&method.result==='String';
 const select={
- caption:'名前と、引数・結果の型を組み合わせて実行箇所を選ぶ',
- columns:['操作','引数','戻り値','選ぶか'],
+ caption:'名前と、渡すもの・返すものの種類から、使う手順を選ぶ',
+ columns:['操作','渡す値','返された答え','選ぶか'],
  rows:methods.map(method=>[method.name,method.arg,method.result,matches(method)?'選ぶ':'対象外']),
 };
 const points={
- caption:'呼ぶ場所と、呼ばれたメソッドの中の節目を分ける',
+ caption:'手順に頼んだ場所と、頼まれた手順の中の節目を分ける',
  columns:['先に現れる順','節目','観察した記録'],
  rows:[
   ['1','呼び出した側で call','call'],
@@ -21,7 +21,7 @@ const points={
 };
 const phases={
  caption:'いつ処理を組み込むか比べる',
- columns:['方法','ディスク上のクラス','アドバイス本体が入る時点'],
+ columns:['方法','棚に保管した道具の型紙','アドバイス本体が入る時点'],
  rows:[
   ['コンパイル時','織り込んだクラスを出力','実行前のコンパイル'],
   ['読込み時','元のクラスは変わらない','そのクラスを JVM が定義する前'],
@@ -31,7 +31,7 @@ const phases={
 };
 const logs={
  caption:'同じ処理を三つの準備で試す',
- columns:['準備','本体と共通の記録','クラスファイルの比較'],
+ columns:['準備','本体と共通の記録','棚に保管した型紙の比較'],
  rows:[
   ['元のまま','本体のみ','元のクラス'],
   ['AspectJ でコンパイル時に織込み','本体とアドバイス','織り込んだ出力'],

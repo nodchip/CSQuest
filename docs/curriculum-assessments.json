@@ -686,7 +686,7 @@
       "files": {
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
-        "src/workshop-woven-records.js": "65f7c555723a33fc70e31ab1d448e6c4fa719a4d92a2ba98bff85f48e6d9f338",
+        "src/workshop-woven-records.js": "ad261286ea16de48d0656ad91a912a477a57fc5b3186424d43d8589638a844e0",
         "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
       }
     },
@@ -698,7 +698,7 @@
       "files": {
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
-        "src/workshop-woven-records.js": "65f7c555723a33fc70e31ab1d448e6c4fa719a4d92a2ba98bff85f48e6d9f338",
+        "src/workshop-woven-records.js": "ad261286ea16de48d0656ad91a912a477a57fc5b3186424d43d8589638a844e0",
         "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
       }
     },
