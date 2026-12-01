@@ -10437,7 +10437,7 @@ const operationTrials={
  'archive-early-computers-eniac':{button:'archive-early-computers-trial',label:'部品と、計算を準備する人の仕事を考える',success:'装置を使えるようにする手順の貢献にも気づけました',run:archiveEarlyComputersTrials.eniac.run,draw:drawNoticeLogicTable},
  'archive-early-computers-census':{button:'archive-early-computers-trial',label:'統計の仕事と新しい装置を照合する',success:'装置を使った組織の目的と技術を結び付けられました',run:archiveEarlyComputersTrials.census.run,draw:drawNoticeLogicTable},
  'archive-early-computers-switch':{button:'archive-early-computers-trial',label:'真空管とトランジスターを比べる',success:'部品の変更で調べられることを選べました',run:archiveEarlyComputersTrials.switch.run,draw:drawNoticeLogicTable},
- 'archive-early-computers-compatible':{button:'archive-early-computers-trial',label:'System/360 が機種間で共通にしたものを調べる',success:'性能に合わせた機種と、共通のソフトウェアを選ぶ関係が分かりました',run:archiveEarlyComputersTrials.compatible.run,draw:drawNoticeLogicTable},
+ 'archive-early-computers-compatible':{button:'archive-early-computers-trial',label:'System/360 が機種間で共通にしたものを調べる',success:'仕事に見合う機械を選びながら、同じ手順書を使える意味が分かりました',run:archiveEarlyComputersTrials.compatible.run,draw:drawNoticeLogicTable},
  'archive-early-computers-exhibit':{button:'archive-early-computers-trial',label:'組織が解きたかった課題と工夫をまとめる',success:'いくつかの立場から初期の計算機を説明できました',run:archiveEarlyComputersTrials.exhibit.run,draw:drawNoticeLogicTable},
 
  'archive-calculation-instruments-alignment':{button:'archive-calculation-instruments-trial',label:'配置の証拠と目的を区別する',success:'観察したものと、そこから調べたいことを分けられました',run:archiveCalculationInstrumentsTrials.alignment.run,reference:archiveCalculationInstrumentsTrials.alignment.reference,draw:drawNoticeLogicTable},
