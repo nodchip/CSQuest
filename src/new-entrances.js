@@ -9999,6 +9999,9 @@ export const newEntrances={
    {...scenario("全員が区切りに着くことと、仕事を閉じる条件はどう違いますか？",closeAfterAllTasks.compare.choices,[closeAfterAllTasks.compare.answer],"区切りの後に仕事を続けるか考えます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-compare"},
   ]},
  'workshop-keep-the-incoming-work-within-two-open-slots':{region:'workshop',title:"受け付ける仕事を二つの枠に収める",resultTitle:"工房の空きに合わせて、すべての依頼を受け渡せました",goal:"列の空きと、次の札が読める条件を別々に扱おう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"空きができたという合図を、空きの数そのものとして残す","1":"空き札を一枚戻せば、列にある札がすべて一枚ずつ増える"},
+  },
   endingAlt:"受付係が二つの置き場所を点検し、次の札が届いた方を別の係に知らせている。",
   intro:"工房の受付には、仕事を二つまで置けます。新しい仕事を渡す人と、次の仕事を取る人が待つ条件を決めましょう。",
   lesson:"生産者は列に仕事を入れ、消費者は列から読み取ります。セマフォで、使える資源の数を管理できます。条件変数の通知を受けたときは、必要な条件が実際に満たされたかを調べます。列を共有する場合は、札を入れたり取ったりする操作も適切に保護します。",
