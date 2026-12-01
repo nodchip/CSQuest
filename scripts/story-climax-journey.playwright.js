@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-write-a-neutral-survey-and-interpret-who-did-not-answer":[["visitor:partial", "question:praised", "run", "question:paired", "run", "question:focused", "run", "visitor:skipped", "question:paired", "run", "question:focused", "run"], ["time:day", "run", "time:evening", "run", "time:all", "run"]],
+  "workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem":[["request:goal", "run", "request:guide", "run", "request:opinion", "run"], ["notice:first", "run", "notice:split", "run", "notice:plain", "run"]],
+  "workshop-separate-who-uses-a-notice-from-who-is-affected":[["person:courier", "run", "person:resident", "run", "person:guard", "run"], ["note:observation", "run", "note:quote", "run", "note:explanation", "run", "note:followup", "run"]],
   "workshop-learn-what-travelers-need-before-replacing-their-route-notices":[["station:shop", "notice:connected", "run", "station:bridge", "run", "notice:small", "run", "notice:updated", "run", "station:entrance", "notice:small", "run", "notice:updated", "run"], ["plan:separate", "delivery:late", "run", "plan:shared", "run", "delivery:all", "run"]],
   "workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change":[["layout:hidden", "help:off", "run", "help:on", "run", "layout:changed", "help:off", "run"], ["layout:changed", "task:route", "run", "task:back", "run", "layout:revised", "run"]],
   "workshop-choose-interviews-observation-or-surveys-for-three-different-questions":[["question:leading", "run", "question:broad", "run", "question:event", "run"], ["method:talk", "run", "method:watch", "run", "method:ask", "run"]],
