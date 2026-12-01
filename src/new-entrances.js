@@ -12163,6 +12163,9 @@ export const newEntrances={
    {...scenario("学ぶ前と後、別の方式はどう違いましたか？",SmallDigitNetwork.result.choices,[SmallDigitNetwork.result.answer],"同じ90件で学んだ前後を調べる"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-result"},
   ]},
  'workshop-define-an-ai-assistance-task-around-need-and-check-its-performance':{region:'workshop',title:"必要な支援を予測する方法と評価を決める",resultTitle:"支援を届ける仕事の目的と試し方を決めた",goal:"何を予測するかを決め、入力の整形、手法、評価を一続きの計画にしてください。",person:'lira',
+  choiceLabels:{
+   0:{"2":"役に立つ判断の道具を作ることだけ決め、何を当てるかはあとで考える"},
+  },
   endingAlt:"支援の窓口で相談した人の希望を聞き、別の台帳で結果の確かめ方を選ぶ係",
   intro:"町の支援窓口は、連絡を検討する人の順を決めたいそうです。実際の医療支援で費用を予測に使った研究を読み、目的と確かめ方から考えます。",
   lesson:"実際の問題を AI で扱うには、誰のどんな判断を支援するかを決めます。使える時点の入力と表現、比べる方法、運用に似た評価をそろえると、適切な目的を測れているか確かめられます。",
