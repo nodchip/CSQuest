@@ -507,7 +507,7 @@
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
-        "src/workshop-reviewed-suggestions.js": "923da518d3a37ba603b2b24f4d95f5cf5e4f796f03b97ba2a878f4bbe708d692",
+        "src/workshop-reviewed-suggestions.js": "61aea776c3de22610d55bfa9d642a6972eef8ace230af1e31c6248c57620e2c7",
         "tests/workshop-reviewed-suggestions.test.js": "db518cbd8cc069689241e08ff6ad84dcafdcd0680eaf561cd9463e14425c517e"
       }
     },

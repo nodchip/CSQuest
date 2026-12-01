@@ -6905,10 +6905,13 @@ export const newEntrances={
    {...scenario('この道具を単純に翻訳したあと、意味を保って変えられることは何ですか？',workshopLessMachineWorkTrials.optimization.choices,[workshopLessMachineWorkTrials.optimization.answer],'写し、札、順番、小箱について何を変えられるかを振り返ります。'),operationTrial:'fpl-workshop-less-machine-work-optimization'},
   ]},
  'workshop-reviewed-suggestions':{region:'workshop',title:'生成された道具を使う前に確かめる',goal:'受付に必要な条件を伝え、三つの提案を試して選ぼう。',person:'lira',
+  choiceLabels:{
+   1:{"0":"案A：書き方を変えず、重なった項目と何も書いていない項目を除く"},
+  },
   endingAlt:'工房で見習いが三つの仕掛けに同じ札を入れ、結果の並びを見比べる。',
   intro:'ギルドの受付から、同じ名前の札をまとめる道具を頼まれたの。仕掛けが考えた案が三つあるから、受付の仕事に合うか一つずつ試してくれる？',
   briefing:'書き方の案を作る道具から、三つの案が届きました。余分な空白が残る案や名前順に並べる案もあります。必要な条件を決め、試してから選びましょう。',
-  lesson:'生成AIに処理を作らせるときは、入力と期待する出力、保つべき順序などを具体的に伝えます。提案を選ぶときは、間違いが現れる入力を用意し、処理の手順と試験の両方を確かめます。扱う範囲は、決めた条件と確かめた例に合わせて記録します。',
+  lesson:'生成AIに処理を作らせるときは、入力と期待する出力、保つべき順序などを具体的に伝えます。提案を選ぶときは、間違いが現れる入力を用意し、処理の手順と試験の両方を確かめます。扱う範囲は、決めた条件と確かめた例に合わせて記録します。 空文字列は、文字が一つもない文字列です。この依頼では、書き換えずに重複と空文字列を除く場合と、表記を整えてから比較する場合を比べました。',
   scenarios:[
    {...scenario('受付に必要な処理を提案してもらいます。何を伝えますか？',workshopReviewedSuggestionsTrials.request.choices,[workshopReviewedSuggestionsTrials.request.answer],'何を捨てるか、どの順で返すか、元の記録を変更してよいかを考えます。'),operationTrial:'fpl-workshop-reviewed-suggestions-request'},
    {...scenario('三つの提案を、空白と空欄、重複、順番を変えた例で比べましょう。どれを採用しますか？',workshopReviewedSuggestionsTrials.compare.choices,[workshopReviewedSuggestionsTrials.compare.answer],'試した結果と、候補が行う操作をどちらも確かめます。'),operationTrial:'fpl-workshop-reviewed-suggestions-compare'},

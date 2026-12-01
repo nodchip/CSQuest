@@ -9,7 +9,7 @@ function sortedNames(names){
  return [...new Set(names.map(name=>name.trim()).filter(Boolean))].toSorted();
 }
 const suggestions=[
- {name:'案A',rules:'表記を変えず重複項目と空文字を除く',apply:rawNames},
+ {name:'案A',rules:'書き方はそのままで、重なった項目と何も書いていない項目を除く',apply:rawNames},
  {name:'案B',rules:'両端の空白を除き、空欄と重複を除いて元の順番で返す',apply:trimmedNames},
  {name:'案C',rules:'両端の空白、空欄、重複を除いてから名前順に並べる',apply:sortedNames},
 ];
