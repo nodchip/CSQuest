@@ -53,7 +53,7 @@ export const legacyQuestTitles={
   "workshop-boxcollection-compare": "参照の数と到達を比べる",
   "workshop-scopelight-lexical": "定義した場所から箱を探す",
   "workshop-scopelight-dynamic": "呼び出した場所から箱を探す",
-  "workshop-scopelight-compare": "二つの探し方を比べる",
+  "workshop-scopelight-compare": "手順を書いた場所と頼んだ場所を比べる",
   "workshop-refactor-structure": "仕分け機の中を整理する",
   "workshop-refactor-interface": "使い方を変えずに整える",
   "workshop-refactor-migration": "新しい名前を加える",
