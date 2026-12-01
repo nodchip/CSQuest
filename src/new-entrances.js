@@ -2152,7 +2152,7 @@ export const newEntrances={
   intro:'台帳係が増えて、同じ薬草の札を二度作ったり、別の村の束数を直したりすることがあるの。先に台帳の決まりを作って、どの札を直したかも後から分かるようにしたいな。',
   lesson:'CREATE TABLE で列と制約を定め、INSERT・UPDATE・DELETE で行を変えます。主キーは行を識別し、外部キーは参照先を確認します。トリガは指定した変更をきっかけに動き、OLD や NEW から変更前後の値を読めます。',
   scenarios:[
-   {...scenario('札番号は一意で、村番号・薬草・束数は必須。村番号は村の表にあり、束数は０以上です。同じ村と薬草の組は１枚までですが、別の村では同じ薬草を扱えます。表を作る札を５枚選びましょう。',schemaCards,[0,1,2,3,4],'PRIMARY KEY は札番号、REFERENCES は村番号の参照先、NOT NULL は必須、CHECK は束数の条件、UNIQUE は村と薬草の組に使います。'),operationTrial:'sql-stock-schema'},
+   {...scenario('札番号は一意で、村番号・薬草・束数は必須。村番号は村の表にあり、束数は０以上です。同じ村と薬草の組は１枚までですが、別の村では同じ薬草を扱えます。表を作る札を５枚選びましょう。',schemaCards,[0,1,2,3,4],'PRIMARY KEY は札番号、REFERENCES はどの村の札につながるか、NOT NULL は必ず書く欄、CHECK は束数の条件、UNIQUE は村と薬草の組に使います。'),operationTrial:'sql-stock-schema'},
    {...scenario('いまの札は S1・A 村・薄荷５束、S2・A 村・セージ２束、S3・B 村・薄荷３束です。B 村にセージを０束から追加しましょう。mint は薄荷、sage はセージです。',stockInsertCards,[1],'A・B は存在する村です。B 村の薄荷はすでに入っています。０束のセージの行を加えましょう。'),operationTrial:'sql-stock-insert'},
    {...scenario('元の台帳に戻して、A 村のセージの札 S2 だけに２束足しましょう。対象を指定する文を選びます。',stockUpdateCards,[2],'A 村を指定すると S1 も変更されます。札番号 S2 だけを WHERE に指定しましょう。'),operationTrial:'sql-stock-update'},
    {...scenario('元の台帳から、５束ある札 S1 だけを４束減らします。S2 と S3 は４束未満です。どの文なら束数が負にならず、意図した変更が残りますか？',conditionCards,[0],'１行でも束数が負になると UPDATE 文全体が取り消されます。対象は５束ある札だけです。'),operationTrial:'sql-stock-condition'},
