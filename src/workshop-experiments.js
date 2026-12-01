@@ -35,6 +35,7 @@ import {workshopRouteServiceExperiments} from './workshop-route-service-experime
 import {workshopPathSearchExperiments} from './workshop-path-search-experiments.js';
 import {workshopLimitedSearchExperiments} from './workshop-limited-search-experiments.js';
 import {workshopLanternTideSearchExperiments} from './workshop-lantern-tide-search-experiments.js';
+import {workshopJugTrailExperiments} from './workshop-jug-trail-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -232,6 +233,7 @@ const experiments = {
   ...workshopPathSearchExperiments,
   ...workshopLimitedSearchExperiments,
   ...workshopLanternTideSearchExperiments,
+  ...workshopJugTrailExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
