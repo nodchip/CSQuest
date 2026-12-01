@@ -8723,10 +8723,14 @@ export const newEntrances={
    {...scenario("短い形式を使うか決めるには何を確かめますか？",eachInstructionBegins.trade.choices,[eachInstructionBegins.trade.answer],"同じ仕事を表す命令の総数とバイト数を見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-trade"},
   ]},
  'workshop-read-the-fields-on-an-instruction-plate':{region:'workshop',title:"命令札の欄に、操作と値の場所を刻む",goal:"何をするかと、どの値を使うかを分けて、命令札に刻む",person:'lira',
+  choiceLabels:{
+   2:{"2":"空いている下位の欄をすべて、結果を入れる手元の箱の番号にする"},
+   3:{"0":"どんな16進の列でも、中央の計算台の種類を問わず同じ意味の命令になる","2":"どの命令の約束に従うか決め、操作と渡す値が、印に直す前と読み戻したあとで合うか確かめる"},
+  },
   endingAlt:"弟子が割り付けの違う三枚の真鍮の命令札を並べ、工房の師匠が読み取り機に合う札を確認している。",
   intro:"工房の二つの計算台で、読み方の違う札が混ざりました。操作の種類、値を読む場所、値を書く場所を示す欄を見て、札に書かれた処理を読み解きましょう。",
   briefing:"命令のビットを操作と引数に分け、記号を機械語へ読み替えよう。",
-  lesson:"命令セットは、機械語のどのビットが操作と引数を表し、その命令が何をするかを定めます。RISC-VのR形式は入力元と書き込み先のレジスタ番号を、I形式は即値などを使い、S形式は書き込む番地のための即値を二つの箇所に分けます。",
+  lesson:"命令セットは、機械語のどのビットが操作と引数を表し、その命令が何をするかを定めます。RISC-VのR形式は入力元と書き込み先のレジスタ番号を、I形式は即値などを使い、S形式は書き込む番地のための即値を二つの箇所に分けます。同じビット列でも、CPUが使う命令セットが違うと、別の命令として解釈されたり、有効な命令にならなかったりします。",
   scenarios:[
    {...scenario("addの結果をどこへ置きますか？",fieldsOnInstructionPlate.register.choices,[fieldsOnInstructionPlate.register.answer],"記号表記の最初の引数と、命令のrdの欄を見ます。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-register"},
    {...scenario("同じ即値−4を持つ二つの命令は、同じことをしますか？",fieldsOnInstructionPlate.immediate.choices,[fieldsOnInstructionPlate.immediate.answer],"演算する命令と、メモリから値を読む命令を比べます。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-immediate"},
