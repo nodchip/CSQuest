@@ -14436,7 +14436,7 @@ export const newEntrances={
   intro:"窓口で荷物の受取先を聞くと、人が後ろを通ります。本人の入力、端末が扱う情報、結果を伝える方法を分けて比べます。",
   lesson:"入力と出力の組合せには、操作しやすさ、周りに届く範囲、記録される内容の違いがあります。GUI、文字や音声などから選べる形にし、結果を確認して取り消せる方法を決めます。",
   scenarios:[
-   {...scenario("広場で入力するとき、どこに何が伝わるかをどう比べますか？",routeCounterInputOutputPrivacy.observe.choices,[routeCounterInputOutputPrivacy.observe.answer],"窓口で同じ用件を使う案"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-observe"},
+   {...scenario("広場の案内台で声を使う場合と、画面に触れて選ぶ場合を試します。周りの人が聞いたり見たりできることと、案内台に残る記録を分けて考えましょう。",routeCounterInputOutputPrivacy.observe.choices,[routeCounterInputOutputPrivacy.observe.answer],"窓口で同じ用件を使う案"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-observe"},
    {...scenario("どの入力と出力なら、使う人が自分で確認して直せますか？",routeCounterInputOutputPrivacy.review.choices,[routeCounterInputOutputPrivacy.review.answer],"入力と出力を選ぶ設計"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-review"},
   ]},
  'workshop-design-a-controller-and-redundant-feedback-for-a-guide-device':{region:'workshop',title:"押す、判断する、知らせる部品を分けて、返事を選ぼう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
