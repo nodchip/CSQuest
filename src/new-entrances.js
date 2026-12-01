@@ -7975,7 +7975,7 @@ export const newEntrances={
   },
   endingAlt:"工房で、作業用の時計と完成した部品を知らせる鐘に応じて、仲間が別々の仕事を進めている。",
   intro:"長く作業を続けたときに鳴る鐘と、道具の仕事が終わったときに鳴る鐘があるの。どちらが鳴ったか聞いて、次に進める仕事を見てくれる？",
-  briefing:"時計や装置の合図を受けて、OSがどの仕事を次に進めるかを確認します。",
+  briefing:"時計や装置から合図が来ました。作業台の管理役は、次にどの仕事を進めるかをどう決めますか？",
   lesson:"タイマー割込みは、長い仕事をいったん止め、OSが別の仕事を選ぶ機会を作ります。装置の入出力割込みは、入出力を待っていた仕事を実行できる状態に戻すきっかけになります。頻繁に割込みを処理する費用もあり、仕事の量に応じて通知をまとめる方法も使われます。",
   scenarios:[
    {...scenario("長い仕事の時間枠を使い切ったら、Bをどのように始めますか？",workshopLetTheBellReturnTheWorkTrials.timer.choices,[workshopLetTheBellReturnTheWorkTrials.timer.answer],"時計は知らせを出します。次の仕事を決める側を考えます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-timer"},
