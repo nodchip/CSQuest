@@ -15615,6 +15615,9 @@ export const newEntrances={
    {...scenario("二つの版の六件が同じでした。他に何を確認したいですか？",safeCompilationReview.review.choices,[safeCompilationReview.review.answer],"この実行結果と追加の根拠"),operationTrial:"fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-review"},
   ]},
  'workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key':{region:'workshop',title:"封印の決まりを調べられるようにし、鍵は別に守ろう",goal:"暗号を三つの観点から考え、あるべき秘密と検証の根拠を選びます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"目的に合う公開された方式を、確かめてある部品で使う。手順を隠すことに頼らず、鍵と途中の状態を守る"},
+  },
   endingAlt:"工房では、手紙を隠すための封印の決まりを選びます。式の根拠、処理の手順、実際に相手を確認できる仕組みが必要です。",
   intro:"工房では、手紙を隠すための封印の決まりを選びます。式の根拠、処理の手順、実際に相手を確認できる仕組みが必要です。",
   lesson:"暗号では数学の仮定、アルゴリズムの手順、使う場面の設計を別々に確かめます。ケルクホフスの原理に従い、方式の秘密に頼らず、適切に管理した鍵と検証された実装を用います。",
