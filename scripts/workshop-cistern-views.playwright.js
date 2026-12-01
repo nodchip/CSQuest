@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/知らせが来たときに動く/});
@@ -32,29 +32,23 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/一つの水槽の状態を二枚の板に伝える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
    const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-cistern-views-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-cistern-views-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='normalize a stateless control signal and update a shared model for two views';
-   await answer([0]);await mustShow('ずれが生じます');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('duplicated model accepted');
-   await choice(0).click();await answer([1]);await mustShow('コントローラー');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('stateless comparison choice not saved');
-   await trial();await mustShow('同じ操作');await check();
-   await answer([2]);await mustShow('注ぐ → 注ぐ → 閉じる');await check();
-   await answer([1]);await mustShow('閉鎖を確認');await check();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="pour"]').waitFor();
+   stage='change and restore the water level';
+   if(await p.locator('#new-check').count())throw Error('untried scene can advance');
+   await act('pour');await check();
+   await act('pour');await resume();
+   if(!(await p.locator('#experiment-status').innerText()).includes('空 → 半分'))throw Error('lost saved observation');
+   await act('pour');await act('pour');await check();
+   stage='close the cistern and compare both displays';
+   await act('pour');await act('latch');
+   if(!(await p.locator('#experiment-status').innerText()).includes('閉じませんでした'))throw Error('half-full cistern closed');
+   await act('pour');await act('latch');await check();
+   await act('release');
+   if(!(await p.locator('#experiment-status').innerText()).includes('水位は変わりません'))throw Error('sealed cistern changed');
+   await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('MVC'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

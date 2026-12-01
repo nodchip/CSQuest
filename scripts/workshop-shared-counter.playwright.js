@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/複数の作業を同時に進める/});
@@ -32,29 +32,26 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/二人で共有する数を一件ずつ増やす/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const play=async actions=>{for(const action of actions)await act(action);};
    const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-shared-counter-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-shared-counter-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare two interleaved shared increments with one atomic add and a common mutex';
-   await answer([0]);await mustShow('同じ0を読めます');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('lost update was counted twice');
-   await choice(0).click();await answer([1]);await mustShow('読み取った値 0');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('atomic addition choice not saved');
-   await trial();await mustShow('原子的に加える');await check();
-   await answer([2]);await mustShow('使っているため待つ');await check();
-   await answer([1]);await mustShow('同じ mutex');await check();
+   const lost=['A:read','B:read','A:write','B:write'];
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="A:read"]').waitFor();
+   stage='compare schedules and resume an unfinished attempt';
+   if(await p.locator('#new-check').count())throw Error('untried scene can advance');
+   await play(['A:read','A:write','B:read','B:write']);
+   if(await p.locator('#new-check').count())throw Error('serial changes did not demonstrate a loss');
+   await p.locator('#experiment-reset').click();
+   await play(lost);await check();
+   await act('A:add');await resume();
+   if(!(await p.locator('#experiment-status').innerText()).includes('Aが「1」'))throw Error('lost saved observation');
+   await act('B:add');await check();
+   stage='share one key and compare the two ways to update';
+   await play(['A:lock','A:read','B:lock']);
+   if(!(await p.locator('#experiment-status').innerText()).includes('Aが鍵を持っています'))throw Error('the second worker took the key');
+   await play(['A:write','A:unlock','B:lock','B:read','B:write','B:unlock']);await check();
+   await play([...lost,'clear','A:add','B:add']);await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('原子性'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

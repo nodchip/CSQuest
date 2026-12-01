@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parse } from 'acorn';
 import { gatheringQuest, questDefinitions } from '../src/quest-registry.js';
 import { newEntrances } from '../src/new-entrances.js';
+import { workshopExperimentIds } from '../src/workshop-experiments.js';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -96,10 +97,12 @@ for (const definition of [...questDefinitions.values(), gatheringQuest]) {
   const { id, region, activity, title } = definition;
   const quest = newEntrances[id];
   const scenes = quest?.scenarios ?? [];
+  const operationExperiment = workshopExperimentIds.includes(id);
   const staticScenes = [];
   const longestAnswer = [];
   const absoluteDistractors = [];
   for (const [index, scene] of scenes.entries()) {
+    if (operationExperiment) continue;
     if (scene.mode === 'sequence' || scene.choices.length !== 3 || scene.answer.length !== 1) continue;
     const binding = trialBindings.get(scene.operationTrial);
     if (binding && fixedBindings.get(binding.file)?.has(binding.name + '.' + binding.scene)) {
@@ -121,7 +124,7 @@ for (const definition of [...questDefinitions.values(), gatheringQuest]) {
   const speech = modernTerms([quest?.intro, quest?.dialogue]);
   const adventureTerms = modernTerms([
     title, quest?.goal, quest?.briefing, quest?.endingAlt,
-    ...scenes.flatMap((scene, i) => [
+    ...(operationExperiment ? [] : scenes).flatMap((scene, i) => [
       quest.scenarioPrompts?.[i] ?? scene.prompt,
       scene.hint,
       ...scene.choices.map((choice, j) => quest.choiceLabels?.[i]?.[j] ?? choice),
@@ -141,6 +144,7 @@ const measure = predicate => records.filter(predicate).length;
 const report = {
   registeredQuests: records.length,
   scenarioQuests: measure(row => row.scenes > 0),
+  workshopOperationExperiments: workshopExperimentIds.length,
   workshopFiles: workshopFiles.length,
   workshopFilesWithFixedStep: fixedFiles.size,
   staticQuests: measure(row => row.staticScenes.length),

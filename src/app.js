@@ -1125,9 +1125,8 @@ import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
-import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
+import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
-import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
@@ -2251,6 +2250,11 @@ try{
     if(!validStoryHeard(storyHeard)||typeof storyReflectionSeen!=='boolean'||typeof storyGatheringSeen!=='boolean'||typeof storyKaedeMet!=='boolean')throw Error('invalid');
     state.storyHeard=[...storyHeard];state.storyReflectionSeen=storyReflectionSeen;state.storyGatheringSeen=storyGatheringSeen;state.storyKaedeMet=storyKaedeMet;
     if(adventureCompanions(state).includes(saved.travelCompanion))state.travelCompanion=saved.travelCompanion;
+    state.workshopExperiments=Object.fromEntries(workshopExperimentIds.flatMap(id=>{
+      const history=saved.workshopExperiments?.[id];
+      if(!Array.isArray(history))return [];
+      return [[id,[0,1,2,3].map(stage=>replayWorkshopExperiment(id,stage,history[stage]).history)]];
+    }));
     if(Array.isArray(saved.gardenGateTrials)){
       state.gardenGateTrials=[0,1].map(scene=>readGardenGateTrials(scene,saved.gardenGateTrials[scene]).map(trial=>trial.setting));
     }
@@ -9667,20 +9671,12 @@ const operationTrials={
  'fpl-workshop-ordered-crafts-effects':{button:'workshop-ordered-crafts-trial',label:'可換性と独立性を結果から比べる',success:'同じ値を使う加算と、別々の作業を区別できました。',run:workshopOrderedCraftsTrials.effects.run,reference:workshopOrderedCraftsTrials.effects.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-ordered-crafts-control':{button:'workshop-ordered-crafts-trial',label:'条件分岐と繰返しで実行順を追う',success:'どの検査と納品に進むかを結果からたどれました。',run:workshopOrderedCraftsTrials.control.run,reference:workshopOrderedCraftsTrials.control.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-shared-counter-race':{button:'workshop-shared-counter-trial',label:'読取りと書込みが重なった結果を調べる',success:'二件を足したつもりでも一件の記録になる理由を確かめました。',run:workshopSharedCounterTrials.race.run,reference:workshopSharedCounterTrials.race.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-counter-atomic':{button:'workshop-shared-counter-trial',label:'一回の原子的な加算を試す',success:'二つの加算を失わずに記録できました。',run:workshopSharedCounterTrials.atomic.run,reference:workshopSharedCounterTrials.atomic.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-counter-mutex':{button:'workshop-shared-counter-trial',label:'同じ mutex で二段階を保護する',success:'鍵を持っている係が続けて更新できました。',run:workshopSharedCounterTrials.mutex.run,reference:workshopSharedCounterTrials.mutex.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-counter-compare':{button:'workshop-shared-counter-trial',label:'共同の置き場と、途中で割り込めない作業を分けて考える',success:'同じ共有値で、途中の操作の重なり方を制御できました。',run:workshopSharedCounterTrials.compare.run,reference:workshopSharedCounterTrials.compare.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-signal-subscriptions-contract':{button:'workshop-signal-subscriptions-trial',label:'反応型の仕組みの決まりを選ぶ',success:'同じ決まりを使って別々の板を扱えるようになりました。',run:workshopSignalSubscriptionsTrials.contract.run,reference:workshopSignalSubscriptionsTrials.contract.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-wiring':{button:'workshop-signal-subscriptions-trial',label:'変換・選別・集計をつなぐ',success:'知らせに添えられた値を取り出し、指定したものだけを合計できました。',run:workshopSignalSubscriptionsTrials.wiring.run,reference:workshopSignalSubscriptionsTrials.wiring.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-values':{button:'workshop-signal-subscriptions-trial',label:'通知の列から合計へ届く値を追う',success:'北の合計に2と3が届くことを確かめました。',run:workshopSignalSubscriptionsTrials.values.run,reference:workshopSignalSubscriptionsTrials.values.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-lifecycle':{button:'workshop-signal-subscriptions-trial',label:'購読の開始・解除を比較する',success:'同じ発生源から、選んだ時点以降に購読別の結果を得られました。',run:workshopSignalSubscriptionsTrials.lifecycle.run,reference:workshopSignalSubscriptionsTrials.lifecycle.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-cistern-views-roles':{button:'workshop-cistern-views-trial',label:'モデル・ビュー・コントローラーを割り当てる',success:'状態を一つにし、二つの用途で表示できました。',run:workshopCisternViewsTrials.roles.run,reference:workshopCisternViewsTrials.roles.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-cistern-views-stateless':{button:'workshop-cistern-views-trial',label:'無状態の変換と状態の扱いを比べる',success:'水位を持たずにできる部分と、水位を読まないとできない部分を分けられました。',run:workshopCisternViewsTrials.stateless.run,reference:workshopCisternViewsTrials.stateless.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-cistern-views-order':{button:'workshop-cistern-views-trial',label:'注ぐ順番と閉じる順番を変えて、水槽の様子を見る',success:'閉じるときの水位により、最後の状態が変わりました。',run:workshopCisternViewsTrials.order.run,reference:workshopCisternViewsTrials.order.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-cistern-views-views':{button:'workshop-cistern-views-trial',label:'モデルの同じ状態から二つの表示を更新する',success:'同じ状態を読んだ二つの表示を一致させられました。',run:workshopCisternViewsTrials.views.run,reference:workshopCisternViewsTrials.views.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,reference:workshopTwoNewsSourcesTrials.roles.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'知らせに添えられた宛先と増やす数を読み、間違えず書き換えられました。',run:workshopTwoNewsSourcesTrials.payload.run,reference:workshopTwoNewsSourcesTrials.payload.reference,draw:drawNoticeLogicTable},
@@ -11436,10 +11432,20 @@ const operationTrials={
  recovery:{button:'valley-recovery-trial',label:'両方の帳面で試す',success:'成功と失敗の両方で鍵を返せました',run:runValleyRecoveryTrial},
 };
 
+function workshopExperimentMarkup(experiment){
+ const {prompt,controls,observations,readings,history,done}=experiment;
+ return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
+ <div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${history.length>=workshopExperimentLimit?'disabled':''}>${label}</button>`).join('')}</div>
+ <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
+ ${observations.length?`<details><summary>試した記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
+ <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
+}
+
 function newQuest(){
  const content=lessonPackage(newQuest);
  if(!content)return;
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],selected=state.newSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
+ const experiment=!done?replayWorkshopExperiment(id,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
  const canTryRules=id==='tower-datagram-rules'&&(draft.length===1||draft.length===2);
  const canTryFunction=id==='workshop-functions'&&draft.length===1;
  const operationTrial=content.operationTrials[scenario?.operationTrial]??operationTrials[scenario?.operationTrial];
@@ -11457,8 +11463,8 @@ function newQuest(){
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
  let trialsPassed=false;
- app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
- if(!done){
+ app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ if(!done&&!experiment){
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
@@ -11476,7 +11482,22 @@ function newQuest(){
    };
   });
  }
- app.querySelector('#new-check')?.addEventListener('click',()=>{if(!checkNewEntrance(id,draft.length,selected)){app.querySelector('#new-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#new-status').focus({preventScroll:true});return;}if(trialName&&!trialsPassed){const status=app.querySelector('#new-status');status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;status.focus({preventScroll:true});return;}const next=[...draft,[...selected]];recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);newQuest();if(state.newDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else app.querySelector('#new-step').focus();});
+ if(experiment){
+  const saveHistory=history=>{
+   state.workshopExperiments??={};
+   state.workshopExperiments[id]??=[];
+   state.workshopExperiments[id][draft.length]=history;
+   recordQuestProgress();newQuest();
+  };
+  app.querySelectorAll('[data-experiment-action]').forEach(button=>button.onclick=()=>{
+   const action=button.dataset.experimentAction;
+   saveHistory([...experiment.history,action]);
+   const next=app.querySelector(`[data-experiment-action="${action}"]`);
+   (next?.disabled?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
+  });
+  app.querySelector('#experiment-reset').onclick=()=>{saveHistory([]);app.querySelector('[data-experiment-action]')?.focus();};
+ }
+ app.querySelector('#new-check')?.addEventListener('click',()=>{const answer=experiment?.done?scenario.answer:selected;if(!checkNewEntrance(id,draft.length,answer)){app.querySelector('#new-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#new-status').focus({preventScroll:true});return;}if(trialName&&!trialsPassed){const status=app.querySelector('#new-status');status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;status.focus({preventScroll:true});return;}const next=[...draft,[...answer]];recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);newQuest();if(state.newDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else app.querySelector('#new-step').focus();});
  if(canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
   const choosingSender=draft.length===1;
   const trials=runStopWaitTrials(choosingSender?selected:draft[1],choosingSender?q.scenarios[2].answer:selected);
@@ -11520,7 +11541,7 @@ function newQuest(){
   if(!reference)operationTrial.draw?.(report,plot);
   heading.focus();
  };
- app.querySelector('#new-undo').onclick=()=>{state.newDrafts[id]=draft.slice(0,-1);state.newSelections[id]=[];recordQuestProgress();newQuest();app.querySelector('#new-step').focus();};
+ app.querySelector('#new-undo').onclick=()=>{state.newDrafts[id]=draft.slice(0,-1);state.newSelections[id]=[];if(state.workshopExperiments?.[id])state.workshopExperiments[id]=state.workshopExperiments[id].slice(0,Math.max(0,draft.length-1));recordQuestProgress();newQuest();app.querySelector('#new-step').focus();};
  app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);
  if(done){const dialog=app.querySelector('#success-dialog'),open=app.querySelector('#open-result');dialog.addEventListener('close',()=>{if(open.isConnected)open.focus();});open.onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#finish').onclick=()=>{dialog.close();show('new-result');};}
 }

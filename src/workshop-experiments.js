@@ -1,0 +1,136 @@
+const cisternControls = {pour: '水を注ぐ', release: '水を抜く', latch: '水槽を閉じる'};
+const cistern = {
+  prompts: [
+    '取っ手を引いて、水槽に半分まで水を入れましょう。窓と、外の見張り板を確かめてください。',
+    '空のとき、半分のとき、満水のときに、同じ取っ手を引いてみましょう。',
+    '半分まで水を入れて閉じてみましょう。そのあと、実際に水槽を閉じられるところまで進めてください。',
+    '満水で閉じた水槽に戻ってきました。放水の取っ手を引き、窓と見張り板がどうなるか確かめましょう。',
+  ],
+  start: stage => stage === 3 ? {level: 2, sealed: true} : {level: 0, sealed: false},
+  controls(stage) {
+    if (stage === 2) return cisternControls;
+    if (stage === 3) return {release: cisternControls.release};
+    return {pour: cisternControls.pour, release: cisternControls.release};
+  },
+  apply(state, action) {
+    if (state.sealed) return [state, '閉じているので、取っ手を動かしても水位は変わりません。'];
+    if (action === 'latch') {
+      if (state.level < 2) return [state, 'まだ満水ではありません。ふたは閉じませんでした。'];
+      return [{...state, sealed: true}, 'ふたを閉じました。'];
+    }
+    const level = action === 'pour' ? Math.min(2, state.level + 1) : Math.max(0, state.level - 1);
+    const before = ['空', '半分', '満水'][state.level];
+    const after = ['空', '半分', '満水'][level];
+    const message = (action === 'pour' ? '注ぐ取っ手。' : '放水の取っ手。') + before + ' → ' + after + '。';
+    return [{...state, level}, message];
+  },
+  view: ({level, sealed}) => [
+    ['窓から見える水位', ['空', '半分', '満水'][level]],
+    ['外の見張り板', sealed ? '閉鎖を確認' : '作業中'],
+  ],
+  complete(stage, state, traces) {
+    switch (stage) {
+      case 0: return state.level === 1;
+      case 1: return [0, 1, 2].every(level => traces.some(t => t.action === 'pour' && t.before.level === level));
+      case 2: return state.sealed && traces.some(t => t.action === 'latch' && t.before.level === 1);
+      case 3: return traces.some(t => t.action === 'release');
+      default: return false;
+    }
+  },
+};
+
+const workers = ['A', 'B'];
+const workActions = {read: '帳面を読む', write: '読んだ数に1を足して書く', add: 'その場で1を足す', lock: '鍵を取る', unlock: '鍵を返す'};
+const operations = [
+  ['read', 'write'],
+  ['add'],
+  ['lock', 'read', 'write', 'unlock'],
+  ['read', 'write', 'add'],
+];
+const freshCounter = () => ({count: 0, owner: null, notes: {}, finished: []});
+const counter = {
+  prompts: [
+    '二人がそれぞれ1ずつ増やします。先に二人とも帳面を読み、そのあと二人とも書いてみましょう。最後の数はいくつになるでしょう？',
+    '今度は、帳面を読むところから書くところまでを一つの作業にまとめます。二人に一回ずつ、数を足してもらいましょう。',
+    '一つの鍵で帳面を守ります。片方が鍵を持っている間に、もう片方も鍵を取りに来ます。二人とも1を足し、最後に鍵を返してください。',
+    '同じ帳面で二つのやり方を比べましょう。二人が同じ数を読んでから書くやり方を試し、帳面を新しくして、二人がその場で1を足すやり方も試してください。',
+  ],
+  start: freshCounter,
+  controls(stage) {
+    const controls = Object.fromEntries(workers.flatMap(worker => operations[stage].map(action => [
+      worker + ':' + action, worker + ' — ' + workActions[action],
+    ])));
+    if (stage === 3) controls.clear = '新しい帳面で試す';
+    return controls;
+  },
+  apply(state, action, stage) {
+    if (action === 'clear') return [freshCounter(), '新しい帳面の数は0です。'];
+    const [worker, operation] = action.split(':');
+    if (operation === 'lock') {
+      if (state.owner) return [state, state.owner + 'が鍵を持っています。'];
+      return [{...state, owner: worker}, worker + 'が鍵を取りました。'];
+    }
+    if (operation === 'unlock') {
+      if (state.owner !== worker) return [state, worker + 'は鍵を持っていません。'];
+      return [{...state, owner: null}, worker + 'が鍵を返しました。'];
+    }
+    if (stage === 2 && state.owner !== worker) return [state, '先に鍵を取りましょう。'];
+    if (state.finished.includes(worker)) return [state, worker + 'の作業は終わっています。'];
+    if (operation === 'read') {
+      return [{...state, notes: {...state.notes, [worker]: state.count}}, worker + 'が「' + state.count + '」を控えました。'];
+    }
+    if (operation === 'write' && !Object.hasOwn(state.notes, worker)) return [state, '先に帳面の数を読みましょう。'];
+    const count = (operation === 'add' ? state.count : state.notes[worker]) + 1;
+    return [{...state, count, finished: [...state.finished, worker]}, worker + 'が「' + count + '」と書きました。'];
+  },
+  view: ({count, owner, notes}) => [
+    ['帳面に書かれた数', count],
+    ['Aの控え', notes.A ?? 'なし'],
+    ['Bの控え', notes.B ?? 'なし'],
+    ...(owner ? [['鍵を持っている人', owner]] : []),
+  ],
+  complete(stage, state, traces) {
+    const finished = state.finished.length === 2;
+    switch (stage) {
+      case 0: return finished && state.count === 1;
+      case 1: return finished && state.count === 2;
+      case 2: return finished && state.count === 2 && !state.owner &&
+        traces.some(t => t.action.endsWith(':lock') && t.before.owner && !t.action.startsWith(t.before.owner + ':')) &&
+        workers.every(worker => {
+          const write = traces.findIndex(t => t.action === worker + ':write' && t.before.owner === worker &&
+            !t.before.finished.includes(worker) && Object.hasOwn(t.before.notes, worker));
+          const read = traces.slice(0, write).findLastIndex(t => t.action === worker + ':read' && t.before.owner === worker);
+          return write >= 0 && read >= 0 && traces.slice(read + 1, write).every(t => t.action !== worker + ':unlock');
+        });
+      case 3: return finished && state.count === 2 && traces.filter(t => t.action === 'clear').some(t =>
+        t.before.finished.length === 2 && t.before.count === 1) &&
+        traces.slice(traces.findLastIndex(t => t.action === 'clear') + 1).filter(t => t.action.endsWith(':add')).length >= 2;
+      default: return false;
+    }
+  },
+};
+
+const experiments = {'workshop-cistern-views': cistern, 'workshop-shared-counter': counter};
+export const workshopExperimentIds = Object.keys(experiments);
+export const workshopExperimentLimit = 24;
+
+export function replayWorkshopExperiment(id, stage, actions) {
+  const experiment = experiments[id];
+  if (!experiment?.prompts[stage]) return null;
+  const controls = experiment.controls(stage);
+  const history = Array.isArray(actions) && actions.length <= workshopExperimentLimit &&
+    actions.every(action => typeof action === 'string' && Object.hasOwn(controls, action)) ? actions : [];
+  let state = experiment.start(stage);
+  const traces = history.map(action => {
+    const before = state;
+    const result = experiment.apply(state, action, stage);
+    state = result[0];
+    return {action, before, text: result[1]};
+  });
+  return {
+    prompt: experiment.prompts[stage], controls, history,
+    observations: traces.map(trace => trace.text),
+    readings: experiment.view(state),
+    done: experiment.complete(stage, state, traces),
+  };
+}
