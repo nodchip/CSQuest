@@ -6336,9 +6336,12 @@ export const newEntrances={
    {...scenario('閉じたあとに放水の操作をします。モデルと二つの表示をどう扱いますか？',workshopCisternViewsTrials.views.choices,[workshopCisternViewsTrials.views.answer],'閉じた状態では水位を保ちます。'),operationTrial:'fpl-workshop-cistern-views-views'},
   ]},
  'workshop-signal-subscriptions':{region:'workshop',title:'届く知らせを選んで板の合計を更新する',goal:'受け取りを始める時と止める時を決め、別々の板を集計しよう。',person:'lira',
+  choiceLabels:{
+   1:{"0":"合図を受け、添えられた値を取り出し、条件に合うものだけ残して合計します。"},
+  },
   endingAlt:'川辺で旅人とリラが知らせを受け取る二つの入口を開き、水面に光の列が映る。',
   intro:'荷物の知らせが来るたびに、北と南の板の合計を更新します。届いた情報を取り出し、その板の正の数だけを足してください。受け取りを途中で始める場合と、途中でやめる場合も比べます。',
-  lesson:'反応型の仕組みでは、通知を出す対象と、その値を受け取り続ける購読を分けます。RxJS の例では受け取ったイベントを map で変換し、filter で選び、scan で合計を保ちます。購読を解除すると、その購読の処理は止まります。あとから購読した場合に過去が届くかは、使う仕組みで決まります。',
+  lesson:'反応型の仕組みでは、通知を出す対象と、その値を受け取り続ける購読を分けます。RxJS の例では受け取ったイベントを map で変換し、filter で選び、scan で合計を保ちます。購読を解除すると、その購読の処理は止まります。あとから購読した場合に過去が届くかは、使う仕組みで決まります。通知で渡された引数の値を取り出してから、選別と集計を行います。',
   scenarios:[
    {...scenario("北と南は、知らせが届いたら動く同じ仕掛けを使います。別々の掲示板にもつなげられるよう、知らせの中身と、渡す係・受け取る係の仕事をどう決めますか？",workshopSignalSubscriptionsTrials.contract.choices,[workshopSignalSubscriptionsTrials.contract.answer],'通知を出す、変換・選別する、登録する、解除する役を考えます。'),operationTrial:'fpl-workshop-signal-subscriptions-contract'},
    {...scenario('RxJS の fromEvent、map、filter、scan で、イベントから合計までつなぎます。どの順ですか？',workshopSignalSubscriptionsTrials.wiring.choices,[workshopSignalSubscriptionsTrials.wiring.answer],'まずイベントを受け、合計に入る値だけを残します。'),operationTrial:'fpl-workshop-signal-subscriptions-wiring'},
