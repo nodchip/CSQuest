@@ -6042,9 +6042,12 @@ export const newEntrances={
    {...scenario('IDが既出か、場所ごとの合計、次に読む札を覚えるには、どの道具を使い分けますか？',workshopGatheredLanternsTrials.containers.choices,[workshopGatheredLanternsTrials.containers.answer],'一つの値の集合と、値をキーに対応づける表を分けます。'),operationTrial:'fpl-workshop-gathered-lanterns-containers'},
   ]},
  'workshop-shared-mailbox':{region:'workshop',title:'送る仕事と読む仕事で同じ箱を使う',goal:'容量がいっぱいになった時、どちらが動けば次の札が届くか確かめよう。',person:'lira',
+  choiceLabels:{
+   2:{"1":"待つためには、各仕事に中央の計算台が一台ずつ必要です。"},
+  },
   endingAlt:'二人の職人が二つ分の木棚をはさんで札を渡し、三つ目を持つリラが置き場所が空くのを待つ。',
   intro:'工房では、一度に二枚の札を入れられる箱を使います。送り手が三枚目を持ってきたとき、読む人はまだ一枚も取っていません。一人で処理する順と、二人の仕事を交互に進める順を選び、札を正しく届けましょう。',
-  lesson:'バッファは、送った値を受け取るまで一時的に置きます。先に入れた値を先に取り出します。容量いっぱいなら書き込む側、空なら読む側が待ちます。待つ仕事を一時停止できれば、もう一つの仕事が進み、続ける条件を作れます。',
+  lesson:'バッファは、送った値を受け取るまで一時的に置きます。先に入れた値を先に取り出します。容量いっぱいなら書き込む側、空なら読む側が待ちます。待つ仕事を一時停止できれば、もう一つの仕事が進み、続ける条件を作れます。CPUが一つでも、読み手や書き手を待機させ、その間にもう一方にCPUを割り当てられます。',
   scenarios:[
    {...scenario('容量2の箱にA、Bが入っています。Cを書こうとした時、受け手がAを読む前後でCはどうなりますか？',workshopSharedMailboxTrials.wait.choices,[workshopSharedMailboxTrials.wait.answer],'書き込める空きがあるかと、読める札があるかを別に確かめます。'),operationTrial:'fpl-workshop-shared-mailbox-wait'},
    {...scenario('一人で送って読む場合、三件を全部送ってから読む場合、二つの仕事を別に動かす場合に、どれが最後まで進めますか？',workshopSharedMailboxTrials.schedules.choices,[workshopSharedMailboxTrials.schedules.answer],'待たずに次の操作へ進めるかを、一つずつ追ってください。'),operationTrial:'fpl-workshop-shared-mailbox-schedules'},
