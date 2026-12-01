@@ -10943,7 +10943,7 @@ const operationTrials={
  'spd-counter-shortage':{button:'guide-web-counter-trial',label:'３個の申込みを試す',success:'在庫不足を伝え、在庫を保てました',run:counterTrials.shortage.run},
  'spd-counter-deployment':{button:'guide-web-counter-trial',label:'表示の変更先を確かめる',success:'申込みの処理を保ったまま文字を変えられました',run:counterTrials.deployment.run},
  'spd-counter-identify':{button:'guide-web-counter-trial',label:'二人の受付の控えを開く',success:'二人がそれぞれ自分の控えを開けました',run:counterTrials.identify.run},
- 'spd-counter-expiry':{button:'guide-web-counter-trial',label:'消去と期限切れで開き直す',success:'どこに何が残るかを区別できました',run:counterTrials.expiry.run},
+ 'spd-counter-expiry':{button:'guide-web-counter-trial',label:'消去と期限切れで開き直す',success:'期限切れや消去のあと、端末と受付にそれぞれ何が残るか分かりました',run:counterTrials.expiry.run},
  'spd-counter-place':{button:'guide-web-counter-trial',label:'端末を替えた場合を試す',success:'端末ごとの好みと本人の予約を分けられました',run:counterTrials.place.run},
  'spd-counter-offline':{button:'guide-web-counter-trial',label:'つながる日と圏外の日を試す',success:'手元で出せる結果と窓口で決まる結果を分けられました',run:counterTrials.offline.run},
  'git-output-lcd':{button:'garden-output-works-trial',label:'液晶の小窓に光を通す',success:'赤と緑を通して黄の印を出せました',run:outputTrials.lcd.run,draw:drawOutputSwatch},
