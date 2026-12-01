@@ -9534,6 +9534,9 @@ export const newEntrances={
    {...scenario("工房で異常が続いたら、どのように進めますか？",sourceOfEachMark.policy.choices,[sourceOfEachMark.policy.answer],"異常を見つけた結果で、守る仕事を進めてよいか考えます。"),operationTrial:"fpl-workshop-check-the-source-of-each-unpredictable-mark-policy"},
   ]},
  'workshop-measure-the-whole-record-before-moving-it':{region:'workshop',title:"記録が許可された範囲に収まるか確かめる",resultTitle:"札の範囲に収まる記録だけを移せました",goal:"記録の最初から最後までが許された範囲にあるか調べ、必要な操作だけを認めよう。",person:'lira',
+  choiceLabels:{
+   3:{"2":"札の大きさが変わっても、どの指示書でも、置き場所や動かす時間は必ず同じ"},
+  },
   endingAlt:"工房で職人が目盛のある真鍮の枠に一束の札を当て、枠に収まった記録だけを運ぶ台へ置いている。",
   intro:"工房で小さな札束を並べ替えます。隣の札の場所まで届かないよう、どの位置からどれだけの記録を読み、どの操作を認めるか確かめましょう。",
   lesson:"実行時の範囲検査は、読み書きする全体が許可された範囲に入るかを調べます。CHERIのようなISAでは、範囲や権限、有効性を持つ値を命令で扱えます。細かく権限を渡せる一方、対応するプログラムと、許された範囲内の正しさや対象の寿命を別に確認します。",
