@@ -9098,6 +9098,9 @@ export const newEntrances={
    {...scenario("組み上がった計算機を、何から検査しますか？",controlAndDataPath.check.choices,[controlAndDataPath.check.answer],"停止した結果だけでなく、途中の信号と残す値も見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-check"},
   ]},
  'workshop-count-the-clocks-that-each-order-needs':{region:'workshop',title:"命令にかかった刻を数え、二台の速さを比べる",goal:"命令にかかる刻と途中の待ちを数え、全体で何秒かかるか比べる",person:'lira',
+  choiceLabels:{
+   1:{"0":"手元の控えにない回数だけを、追加の所要時間として数える","2":"データの読み書きには基本の刻があるので、手元の控えによる待ちを入れない"},
+  },
   endingAlt:"工房の二つの計算台の係が、砂時計と作業記録を用いてどこで時間が増えたかを照らし合わせている。",
   intro:"同じ注文を工房の二台に頼みました。一方は多くの刻を使い、もう一方は一刻に時間がかかります。命令の種類と途中の待ちを数え、どちらが早く終わるか調べましょう。",
   briefing:"命令当たりのサイクル数（CPI）と、実際の実行時間を区別します。",
