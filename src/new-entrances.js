@@ -7228,10 +7228,15 @@ export const newEntrances={
    {...scenario("受付を四つに増やすと、一拍にいくつまで確定しますか？",workshopDesignTheSharedDepotTrials.capacity.choices,[workshopDesignTheSharedDepotTrials.capacity.answer],"受付と、全員が使う記録庫の限りを見ます。"),operationTrial:"fpl-workshop-design-the-shared-depot-capacity"},
   ]},
  'workshop-three-systems-three-jobs':{region:'workshop',title:"受付、分けた計算、書庫の入口を作る設計を比べる",goal:"受付、別の場所の札の集計、書庫の入り口を、どの仕組みが受け持つか確かめる",person:'lira',
+  choiceLabels:{
+   0:{"0":"Apache では、返事を待つだけの相手も含め、すべての仕事を一人の係が順に進めます。","1":"Apache ではつながりを保つ仕事と依頼に応える仕事を分けます。event MPM では、返事を待つだけの相手に、作業する係を付けたままにしません。"},
+   2:{"0":"普通の記録でも、今の状態を見せる記録でも、置き場所を指定して開き、返った引換番号で読みます。","1":"普通の記録は共通の窓口で読み、今の状態を見せる記録は保管庫の区画から直接読みます。","2":"種類の違う記録を開くたびに、必ず異なる頼み方で保管庫の裏側を直接動かします。"},
+   3:{"1":"それぞれ、閲覧の依頼を受ける、離れた場所で記録を持ち寄って処理する、記録を開く共通の窓口を用意する、という仕事を担う。内側の役割を比べる。"},
+  },
   endingAlt:"工房の仲間が、受付、分かれた作業台、同じ入口で扱う二つの書庫を見比べる。",
   intro:"ギルドには旅人を迎える受付、別の場所の札を集計する係、二種類の記録を預かる書庫があるの。それぞれ、どんな仕組みなら仕事がうまく回るかしら？",
   briefing:"受付、複数の場所での集計、共通の入口を持つ書庫を、それぞれ現実のWebサーバー、分散処理、OSの設計になぞらえます。 Apache HTTP Server、Spark、Linuxが、どの仕事を引き受けるかを追おう。",
-  lesson:"Apache HTTP ServerはHTTPの接続を受け付け、要求を処理して応答を返します。Sparkは変換の計画と、分割されたデータを扱う実行側の仕事を分けます。LinuxのVFSは異なるファイルシステムに共通の窓口を用意します。何の依頼をどこへ渡すかが、設計を比べる手がかりです。Apache HTTP Server は接続の待受けと要求処理を分けられます。Linux は通常ファイルと状態を表す特別なファイルを、共通するファイル操作で読めます。",
+  lesson:"Apache HTTP ServerはHTTPの接続を受け付け、要求を処理して応答を返します。Sparkは変換の計画と、分割されたデータを扱う実行側の仕事を分けます。LinuxのVFSは異なるファイルシステムに共通の窓口を用意します。何の依頼をどこへ渡すかが、設計を比べる手がかりです。Apache HTTP Server は接続の待受けと要求処理を分けられます。Linux は通常ファイルと状態を表す特別なファイルを、共通するファイル操作で読めます。Apache HTTP Server の event MPM では、待機している接続にワーカースレッドを占有され続けないようにできます。",
   scenarios:[
    {...scenario("最初の受付の記録では、つながりを待つ係と、届いた注文を処理する係をどう分けていますか？",workshopThreeSystemsThreeJobsTrials.httpd.choices,[workshopThreeSystemsThreeJobsTrials.httpd.answer],"接続を受ける部品と、返す内容を作る係を見ます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-httpd"},
    {...sequence("Sparkで離れた札を色ごとに数えるとき、どの順に処理しますか？",workshopThreeSystemsThreeJobsTrials.spark.choices,workshopThreeSystemsThreeJobsTrials.spark.answer,"変換を用意することと、結果を求めて実行することを分けます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-spark"},
