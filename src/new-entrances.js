@@ -8215,8 +8215,8 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つのコアの同じ記録は、片方が書いた後もどう使えますか？",workshopKeepOnlyAuthorizedPagesTrials.coherence.choices,[workshopKeepOnlyAuthorizedPagesTrials.coherence.answer],"一つの記録の一貫性と、複数の更新の順番を分けます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-coherence"},
    {...scenario("別の作業へ切り替えて元の作業に戻るとき、古い変換を使えますか？",workshopKeepOnlyAuthorizedPagesTrials.retention.choices,[workshopKeepOnlyAuthorizedPagesTrials.retention.answer],"仮想番地に加えて、どのアドレス空間かを確かめます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-retention"},
-   {...scenario("台帳を読ませるために、道具にどの資源を使わせますか？",workshopKeepOnlyAuthorizedPagesTrials.sandbox.choices,[workshopKeepOnlyAuthorizedPagesTrials.sandbox.answer],"どの仕組みが記憶やファイルを制限するか考えます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-sandbox"},
-   {...scenario("以前の変換を残すとき、どんな変化を確かめますか？",workshopKeepOnlyAuthorizedPagesTrials.protection.choices,[workshopKeepOnlyAuthorizedPagesTrials.protection.answer],"番地、許可、CPUが共有する情報のうち何が関係するか見ます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-protection"},
+   {...scenario("台帳を読ませるために、道具にどの資源を使わせますか？",workshopKeepOnlyAuthorizedPagesTrials.sandbox.choices,[workshopKeepOnlyAuthorizedPagesTrials.sandbox.answer],"作業中の控えと保管した巻物に、どの仕組みが制限を掛けるか考えます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-sandbox"},
+   {...scenario("以前の変換を残すとき、どんな変化を確かめますか？",workshopKeepOnlyAuthorizedPagesTrials.protection.choices,[workshopKeepOnlyAuthorizedPagesTrials.protection.answer],"番地、許可、計算役同士で共有する知らせのうち、どれが関係するか見ます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-protection"},
   ]},
  'workshop-fit-the-busy-ledgers-in-fast-memory':{region:'workshop',title:"急いで使う台帳を、どれだけ手元に置くか決める",goal:"手元に置ける記録の量と取り出す速さを調べ、計算を急ぐ場合と比べる。",person:'lira',
   choiceLabels:{
