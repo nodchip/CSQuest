@@ -4,7 +4,7 @@ import {heapFileState} from './heap-file.js';
 const capacity=64,headerBytes=8,slotBytes=4;
 const firstPage=[{id:'P1',size:12,offset:52},{id:'P2',size:9,offset:43},{id:'P3',size:10,offset:33}];
 export const pagePartsCards=[
- 'ページのヘッダーで空き領域の境界などを記録する',
+ '頁の先頭に、どこからが空きかを記録する',
  'スロットには、行のページ内の位置と長さを記録する',
  '索引には、行の値を置いたページ内の位置だけ残し、スロットは使わない',
  'ページの残りに、長さの異なる行の本体を置く',
@@ -104,7 +104,7 @@ export function bufferEviction(index){
 const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
 export function runPageParts(choice){
  return {ok:choice.length===3&&[0,1,3].every(index=>choice.includes(index)),lines:[
-  '１頁は '+capacity+' バイト。ヘッダー '+headerBytes+' バイト、スロット１個 '+slotBytes+' バイトを使う模型です。',
+  '１頁は '+capacity+' バイト。頁の先頭の管理欄 '+headerBytes+' バイト、スロット１個 '+slotBytes+' バイトを使う模型です。',
   ...firstPage.map(({id,size,offset},i)=>'スロット '+(i+1)+' → '+id+' の位置 '+offset+'、長さ '+size+' バイト。'),
   'この配置では、索引からページ番号とスロット番号を使って行にたどり着きます。行を移動した場合はスロットの位置を更新します。',
  ]};
