@@ -8806,9 +8806,14 @@ export const newEntrances={
    {...scenario("分岐の予測が外れたときに、どの命令を止めますか？",lineMustWait.branch.choices,[lineMustWait.branch.answer],"決まった番地と、予測した経路にいる命令を見ます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-branch"},
   ]},
  'workshop-find-where-each-instruction-begins':{region:'workshop',title:"短い命令と長い命令の境目を見つける",goal:"二つの長さを読み分け、命令に書く操作先の違いを比べよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"短い命令は必ず二つの異なる手元の箱を指定でき、長い命令は一つだけ使う"},
+   2:{"2":"指示に使う値の場所がほとんど書かれていない場合、札の山や途中の答えを置く箱など、決まった場所を使うことがある"},
+   3:{"2":"使う値の場所を書く欄が少ない方式なら、指示書全体でも、指示の数は必ず減る"},
+  },
   endingAlt:"工房の仲間が短い命令札と長い命令札を木の台に並べ、それぞれの始まりを確かめている。",
   intro:"港へ運ぶ命令札を小さくまとめたいと頼まれました。短くできる命令を調べ、同じ計算ができるか、どこから次の札を読むかを決めましょう。",
-  lesson:"命令の長さを統一する方式と、いくつかの長さを使う方式があります。RISC-VではC拡張に対応する場合、短い命令と従来の長さの命令を混ぜられます。情報を小さく納めるために、指定できる値を絞ったり、一部を決まった場所から読む形式もあります。",
+  lesson:"命令の長さを統一する方式と、いくつかの長さを使う方式があります。RISC-VではC拡張に対応する場合、短い命令と従来の長さの命令を混ぜられます。情報を小さく納めるために、指定できる値を絞ったり、一部を決まった場所から読む形式もあります。命令の形式によっては指定できるレジスタを絞ったり、スタックや累算器のような決まった場所を使ったりします。一命令の長さや指定する位置の数だけでは、プログラム全体で必要な命令数は決まりません。",
   scenarios:[
    {...scenario("同じ加算を短く表せると、何が変わりますか？",eachInstructionBegins.length.choices,[eachInstructionBegins.length.answer],"二つの形式の長さと、どのレジスタを指定するか見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-length"},
    {...scenario("長さが混じる場合、次の命令はどこから始まりますか？",eachInstructionBegins.walk.choices,[eachInstructionBegins.walk.answer],"今回の長さを、その命令の先頭に足します。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-walk"},
