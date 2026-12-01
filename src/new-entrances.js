@@ -9052,7 +9052,7 @@ export const newEntrances={
    {...scenario("二つの段が同じ一つの道具を使いたいとき、どうしますか？",lineMustWait.port.choices,[lineMustWait.port.answer],"同時に使える数を調べます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-port"},
    {...scenario("分岐の予測が外れたときに、どの命令を止めますか？",lineMustWait.branch.choices,[lineMustWait.branch.answer],"決まった番地と、予測した経路にいる命令を見ます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-branch"},
   ]},
- 'workshop-find-where-each-instruction-begins':{region:'workshop',title:"短い命令と長い命令の境目を見つける",goal:"二つの長さを読み分け、命令に書く操作先の違いを比べよう。",person:'lira',
+ 'workshop-find-where-each-instruction-begins':{region:'workshop',title:"短い命令と長い命令の境目を見つける",goal:"長さの違う二種類の命令を見分け、操作する場所がそれぞれどこに書かれているか比べよう。",person:'lira',
   choiceLabels:{
    0:{"2":"短い命令は必ず二つの異なる手元の箱を指定でき、長い命令は一つだけ使う"},
    2:{"2":"指示に使う値の場所がほとんど書かれていない場合、札の山や途中の答えを置く箱など、決まった場所を使うことがある"},
