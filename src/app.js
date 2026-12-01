@@ -10861,7 +10861,7 @@ const operationTrials={
  'msf-cloud-masses':{button:'observatory-cloud-model-trial',label:'二つの道筋の確率を合わせる',success:'印の確率を求められました',run:weatherTrials.masses.run,draw:drawWeatherWeights},
  'msf-cloud-update':{button:'observatory-cloud-model-trial',label:'印の出た中で雨の割合を求める',success:'印を観測したあとの確率を求められました',run:weatherTrials.update.run,draw:drawWeatherWeights},
  'msf-cloud-new-prior':{button:'observatory-cloud-model-trial',label:'雨が増えた季節で計算し直す',success:'観測前の割合を変えて比べられました',run:weatherTrials.newPrior.run,draw:drawWeatherWeights},
- 'msf-cloud-indicator':{button:'observatory-cloud-model-trial',label:'四つの結果に数を付ける',success:'雲の印を数える指示変数を作れました',run:weatherTrials.indicator.run},
+ 'msf-cloud-indicator':{button:'observatory-cloud-model-trial',label:'四つの結果に数を付ける',success:'雲の印ごとに、あれば１、なければ０と数えられました',run:weatherTrials.indicator.run},
  'msf-cloud-impossible':{button:'observatory-cloud-model-trial',label:'金の印の確率を確かめる',success:'確率が零の条件で比が定まらないことを確かめられました',run:weatherTrials.impossible.run,draw:drawWeatherWeights},
  'msf-supply-add':{button:'garden-delivery-ledger-trial',label:'成分ごとに矢印を足す',success:'足し算の順と括弧を変えた結果を比べられました',run:supplyTrials.add.run},
  'msf-supply-scalar':{button:'garden-delivery-ledger-trial',label:'選んだ方法で倍率を掛ける',success:'実数倍を分配する決まりを確かめられました',run:supplyTrials.scalar.run},
