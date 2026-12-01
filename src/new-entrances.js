@@ -6073,9 +6073,15 @@ export const newEntrances={
    {...scenario('送り手と受け手で箱を使います。満杯や空のときに、何度も見に行かずに続けるしくみはどれですか？',workshopSharedMailboxTrials.patterns.choices,[workshopSharedMailboxTrials.patterns.answer],'待っている仕事と、今進める仕事を分けます。'),operationTrial:'fpl-workshop-shared-mailbox-patterns'},
   ]},
  'workshop-mold-and-mirror':{region:'workshop',title:'ひな型から道具を作り、使う札を調べる',goal:'処理を作ることと、出来上がった道具から情報を得ることを分けよう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"ひな型に渡す3が別の数に変わるたび、作る手順の名前も変えます。"},
+   1:{"0":"実際に動かす道具を調べて、double にいくつ値を渡すか確かめる。同じ名前の手順でも Lamp と Bright では数が違います。","1":"一度 Lamp を調べたら、別の道具に替えても、同じ数の値を渡してすべての手順を呼べます。"},
+   2:{"0":"追加で渡す値が要る場合も、前の札が使えさえすれば結果は必ず同じです。","2":"道具が替わったら何を渡すか調べ直し、合う札を作る。渡す値が足りないときは、動かす前に知らせます。"},
+   3:{"2":"新しい指示書を作るのも、用意してある手順を一回動かすのも、同じ仕事です。"},
+  },
   endingAlt:'旅人とリラが木のひな型から生まれた二つの部品を見比べ、装置に合う札を揃える。',
   intro:"工房では、同じ形で掛ける数だけが違う道具を作ります。使う人に、数をいくつ渡せばよいか伝えるため、ひな型と、出来上がった道具に添える札を用意してください。",
-  lesson:'メタプログラミングは、プログラムを調べたり、処理を生成したりする仕事に使います。Rustのマクロは、指定した名前と数から関数の形を作れます。リフレクションは、実行中の値や処理の宣言について情報を得るしくみです。相手が変わったら、得た情報に合わせて使う操作も変えられます。',
+  lesson:'メタプログラミングは、プログラムを調べたり、処理を生成したりする仕事に使います。Rustのマクロは、指定した名前と数から関数の形を作れます。リフレクションは、実行中の値や処理の宣言について情報を得るしくみです。相手が変わったら、得た情報に合わせて使う操作も変えられます。リフレクションで実際のメソッドの宣言から引数の数を調べ、必要な値をそろえて呼び出せます。',
   scenarios:[
    {...scenario('ひな型に double と2、five と5を渡します。この二つはいつ何になり、そのあと3を渡すと何を返しますか？',workshopMoldAndMirrorTrials.generated.choices,[workshopMoldAndMirrorTrials.generated.answer],'関数を作るときの値と、出来上がった関数を使うときの値を分けます。'),operationTrial:'fpl-workshop-mold-and-mirror-generated'},
    {...scenario("どちらも double という名前ですが、Lamp と Bright では渡す数が違います。必要な数を知るには、どちらの道具の何を調べますか？",workshopMoldAndMirrorTrials.info.choices,[workshopMoldAndMirrorTrials.info.answer],'実物から、処理を実行する前に分かることを探します。'),operationTrial:'fpl-workshop-mold-and-mirror-info'},
