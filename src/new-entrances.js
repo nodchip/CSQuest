@@ -16543,7 +16543,7 @@ export const newEntrances={
   },
   endingAlt:"工房は小さな画面の色を変えます。たくさんの場所で同じ計算をする仕事をGPUへ渡すと、先にデータを渡し、後で結果を使います。",
   intro:"小さな画面の色を一度に変えたいの。別の道具にまとめて頼めるけれど、材料を渡して結果を受け取る時間も入れると、いつ早くなるかしら？",
-  briefing:"多数の独立した色の計算をGPUへまとめて渡す場合を調べます。計算時間に加え、データを渡す時間と結果を受け取る時間を含めて比べます。 CPUとGPUの役割、APIで渡すデータ、処理が終わるまでの時間を比べます。",
+  briefing:"色の計算をまとめて別の台に頼む案を調べます。中央の計算台で済ませる場合と、渡す準備から答えを受け取るまでの時間を比べます。",
   lesson:"GPUは多数の似た処理を並列で行う助けになります。組込み機器で使うときは、領域の構成、処理を提出する方法、完了の確認、転送や開始を含む時間を見ます。",
   scenarios:[
    {...scenario("画面の小さい領域と、大きい領域で同じ処理をします。どの計測を使いますか？",embeddedGpuOffload.observe.choices,[embeddedGpuOffload.observe.answer],"この模型の処理時間"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe"},
