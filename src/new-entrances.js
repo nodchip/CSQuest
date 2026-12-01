@@ -14622,9 +14622,12 @@ export const newEntrances={
    {...scenario("一人が購読を外すと次の知らせはどうなりましたか？",independentGateClosureSubscribers.review.choices,[independentGateClosureSubscribers.review.answer],"実行して取り出した確認結果"),operationTrial:"fpl-workshop-send-gate-closure-events-to-independent-subscribers-review"},
   ]},
  'workshop-recognize-six-architecture-styles-from-the-way-components-communicate':{region:'workshop',title:"部品どうしの仕事の渡し方から、どの設計方式か当てよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  choiceLabels:{
+   1:{"2":"行き先の番地があれば、すべて同じ取り決めで動く。予約と通知を別々に動かすかや、役割の違いは調べない"},
+  },
   endingAlt:"工房には案内、受付、分析など違う仕組みがあります。図の名前だけでなく、誰が何を渡し、何を頼むかを比べます。",
   intro:"工房には案内、受付、分析など違う仕組みがあります。図の名前だけでなく、誰が何を渡し、何を頼むかを比べます。",
-  lesson:"標準的な設計方式は、依存の向き、処理の流れ、状態と入出力の分離、要求を送る関係、運用単位など、見ている境目が違います。複数を組み合わせる場合もあり、部品と実際の関係から方式を読み取ります。",
+  lesson:"標準的な設計方式は、依存の向き、処理の流れ、状態と入出力の分離、要求を送る関係、運用単位など、見ている境目が違います。複数を組み合わせる場合もあり、部品と実際の関係から方式を読み取ります。同じようなURLを使う構成でも、サービスを別々に運用できるかや実際の依存は方式ごとに異なります。",
   scenarios:[
    {...scenario("三つの道具は、部品の関係を見るとそれぞれどの設計方式ですか？",recognizeStandardArchitectureStyles.observe.choices,[recognizeStandardArchitectureStyles.observe.answer],"仕事が進む仕組みを読む"),operationTrial:"fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-observe"},
    {...scenario("複数の端末やサービスが関わる場合、どの境目を見て区別しますか？",recognizeStandardArchitectureStyles.review.choices,[recognizeStandardArchitectureStyles.review.answer],"他の場所とつながる設計"),operationTrial:"fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-review"},
