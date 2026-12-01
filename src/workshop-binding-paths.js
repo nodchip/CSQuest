@@ -60,7 +60,7 @@ function update(scope){
 }
 const choices={
  caption:'局所・非局所・大域のどこで名前を書き換えるか',
- columns:['設定','自分の局所値','外側の関数の値','モジュール全体の値'],
+ columns:['設定','自分の局所値','外側の関数の値','巻物全体で共用する値'],
  rows:['local','enclosing','global'].map(update).map(([key,...counts])=>[
   {local:'局所（自分で宣言）',enclosing:'非局所（Pythonの nonlocal）',global:'大域（Pythonの global）'}[key],...counts,
  ]),

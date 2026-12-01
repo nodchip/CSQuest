@@ -5816,7 +5816,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("lantern の箱には、手順を書いた場所の近くで10、手順を頼んだ人の机で１、工房全体の箱で100が入っています。手順を書いた場所をたどる場合と、頼んだ人をたどる場合では、それぞれいくつ読みますか？",workshopBindingPathsTrials.visibility.choices,[workshopBindingPathsTrials.visibility.answer],'外側を探す順を、定義の位置と呼び出した順に分けます。'),operationTrial:'fpl-workshop-binding-paths-visibility'},
    {...scenario("指示書に int temporary = 0 と static int pin = 0 と書き、どちらの数も一回の作業で１増やします。同じ仕事を二度頼むと、どこからそれぞれの名前で読めて、いくつになりますか？",workshopBindingPathsTrials.storage.choices,[workshopBindingPathsTrials.storage.answer],'ブロック外から名前を読めるかと、次の呼び出しで値が残るかは別々に確かめます。'),operationTrial:'fpl-workshop-binding-paths-storage'},
-   {...scenario("同じ名の灯りを１ずつ増やす三つの指示書を見比べます。手元の箱、ひとつ外の作業場の箱、工房全体で使う箱を指定したとき、どの値が変わりますか？",workshopBindingPathsTrials.update.choices,[workshopBindingPathsTrials.update.answer],'自分の部屋、定義を囲む部屋、モジュールの机を分けます。'),operationTrial:'fpl-workshop-binding-paths-update'},
+   {...scenario("同じ名の灯りを１ずつ増やす三つの指示書を見比べます。手元の箱、ひとつ外の作業場の箱、工房全体で使う箱を指定したとき、どの値が変わりますか？",workshopBindingPathsTrials.update.choices,[workshopBindingPathsTrials.update.answer],'今いる部屋、その部屋を囲む部屋、同じ巻物全体で共用する机を分けます。'),operationTrial:'fpl-workshop-binding-paths-update'},
    {...sequence('この巻物の規則では、宣言が現れてから名前を使えます。ブロックの内外で、各行の名前を宣言に結びつける手順を組んでください。',workshopBindingPathsTrials.analysis.choices,workshopBindingPathsTrials.analysis.answer,'ブロックに入るときの環境、順に読む宣言、名前を探した結果の順を考えます。'),operationTrial:'fpl-workshop-binding-paths-analysis'},
   ]},
  'workshop-shared-lanterns':{region:'workshop',title:'灯りの数が知らない間に変わる理由を探す',goal:'大域・非局所・別名による更新を追い、呼ぶ側から見える計算に直そう。',person:'lira',
