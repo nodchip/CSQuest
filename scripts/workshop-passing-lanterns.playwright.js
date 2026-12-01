@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/精霊に仕事を頼み、箱に残る数を調べる/});
+   const quest=p.getByRole('button',{name:/精霊と黒板に残る数を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
@@ -49,16 +49,16 @@ async page=>{
    stage='observe value, reference, copy-back, and delayed calls';
    await choice(0).waitFor({state:'visible'});
    const firstPrompt=await p.locator('body').innerText();
-   if(!firstPrompt.includes('あなたの箱は一つで、中の数は10です。')||
-      !firstPrompt.includes('A と B の二つの受け取り口')||
-      !firstPrompt.includes('作業後に元の箱に残る数'))throw Error('the shared box setup is unclear');
+   if(!firstPrompt.includes('小さな黒板にチョークで「10」')||
+      !firstPrompt.includes('どちらの欄にも机の上の同じ黒板')||
+      !firstPrompt.includes('作業後に元の黒板'))throw Error('the shared box setup is unclear');
    await answer([0]);await mustShow('別々に変えます');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('copy-back confused with aliasing');
    await choice(0).click();await answer([1]);await mustShow('B、A の順に書き戻す');
-   await mustShow('精霊が見る数（A ／ B）');await mustShow('元の箱の数');
+   await mustShow('作業後の数（A ／ B）');await mustShow('元の黒板の数');
    if(/値渡し|参照渡し|値結果渡し/.test(await report.innerText()))throw Error('formal passing modes shown during trial');
    await check();
-   await answer([2]);await mustShow('持ち替えた札が指す箱');await check();
+   await answer([2]);await mustShow('ノノの札が示す黒板（棚）');await check();
    await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('lazy parameter choice not saved');
    await trial();await mustShow('使うたびに計算する');await check();

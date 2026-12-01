@@ -9866,11 +9866,11 @@ const operationTrials={
  'fpl-workshop-lantern-meanings-conditions':{button:'workshop-lantern-meanings-trial',label:'実行前の条件から実行後を確かめる',success:'初めの数に応じて、最後に保証できる条件を選べました。',run:workshopLanternMeaningsTrials.conditions.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-meanings-observation':{button:'workshop-lantern-meanings-trial',label:'受け取る人に見える順を比べる',success:'同じ量の油を残しても異なる順で知らせが届くと分かりました。',run:workshopLanternMeaningsTrials.observation.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-passing-lanterns-pass':{button:'workshop-passing-lanterns-trial',label:'渡し方を変えて、元の箱の数を見る',success:'元の箱に直接書くか、写した数をどの順で書き戻すかで、箱に残る数が変わりました。',run:workshopPassingLanternsTrials.pass.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-passing-lanterns-reference':{button:'workshop-passing-lanterns-trial',label:'参照という値を写して試す',success:'元の箱に書き込むことと、手元の指し札を取り替えることを見分けられました。',run:workshopPassingLanternsTrials.reference.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-passing-lanterns-delayed':{button:'workshop-passing-lanterns-trial',label:'式を評価する回数を比べる',success:'式を評価する時点と、最初の値の再利用を見分けられました。',run:workshopPassingLanternsTrials.delayed.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-passing-lanterns-exits':{button:'workshop-passing-lanterns-trial',label:'正常に戻るときと例外を比べる',success:'例外で戻るときに、すでに行った更新に気付けました。',run:workshopPassingLanternsTrials.exits.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-passing-lanterns-interfaces':{button:'workshop-passing-lanterns-trial',label:'工房同士で情報を渡す方法を選ぶ',success:'渡す値と借りる機能を明示し、共有する場合の変更先も整理できました。',run:workshopPassingLanternsTrials.interfaces.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-pass':{button:'workshop-passing-lanterns-trial',label:'三通りの渡し方で黒板の数を比べる',success:'直接書くか、写した数をどの順で戻すかによって、元の黒板に残る数が変わりました。',run:workshopPassingLanternsTrials.pass.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-reference':{button:'workshop-passing-lanterns-trial',label:'札を写して渡し、机と棚の黒板を見る',success:'机の黒板の数と、ノノの札に書かれた場所の両方を確かめられました。',run:workshopPassingLanternsTrials.reference.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-delayed':{button:'workshop-passing-lanterns-trial',label:'道具をいつ何回動かすか比べる',success:'道具を動かす時点と、最初に出た数を使い回す場合を比べられました。',run:workshopPassingLanternsTrials.delayed.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-exits':{button:'workshop-passing-lanterns-trial',label:'途中で止まったあと、黒板の数を見る',success:'途中で止まっても、直接書いた数は元の黒板に残ると分かりました。',run:workshopPassingLanternsTrials.exits.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-interfaces':{button:'workshop-passing-lanterns-trial',label:'仕事に数や手順を渡す方法を比べる',success:'渡す数、借りる手順、共用の札に書く場所を選べました。',run:workshopPassingLanternsTrials.interfaces.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-module-boundaries-api':{button:'workshop-module-boundaries-trial',label:'公開する操作と内側の値を選ぶ',success:'別の巻物から使える操作を残し、初めの数は中にしまえました。',run:workshopModuleBoundariesTrials.api.run,draw:drawNoticeLogicTable},
  'fpl-workshop-module-boundaries-representation':{button:'workshop-module-boundaries-trial',label:'保管方法を変えて同じ操作を試す',success:'台帳の形を交換しても、使う側の操作と結果が保たれました。',run:workshopModuleBoundariesTrials.representation.run,draw:drawNoticeLogicTable},
