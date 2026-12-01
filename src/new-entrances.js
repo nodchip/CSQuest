@@ -8394,9 +8394,13 @@ export const newEntrances={
    {...scenario("先に終わった命令は、どの時点で結果にしてよいですか？",independentOrdersFirst.commit.choices,[independentOrdersFirst.commit.answer],"実行した時と、プログラムの結果にする時を分けます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-commit"},
   ]},
  'workshop-connect-the-control-and-data-path':{region:'workshop',title:"制御器と値の通り道をつなぎ、一台の計算機を動かす",goal:"命令を読んで制御信号を選び、二通りの分岐と記憶の更新を確かめよう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"位置2では、計算台の手元の箱が0でないため、位置5へ飛ぶ"},
+   3:{"2":"一度でも計算台の手元の箱に値が入れば、どの命令も正しいと判定する"},
+  },
   endingAlt:"組み上がった工房の計算機の前で、職人が命令の列と二つの作業用の棚を順に調べている。",
-  intro:"レジスタと記憶をつないだ計算台に、命令を読んで進む仕組みを付けます。二つの値で動かし、片方は値を棚へ置き、もう片方は棚をそのままにして止まるかを確かめましょう。",
-  lesson:"プロセッサーでは、PCを使って命令を取り出し、制御器で信号に変えます。データパスはその信号に沿って値を運びます。計算結果だけでなく、次の命令の位置や、どの記憶が更新されるかも合わせて確かめます。",
+  intro:"手元の箱と記録棚をつないだ計算台に、指示を読みながら進む仕組みを付けます。二つの値で動かし、片方は値を棚へ置き、もう片方は棚をそのままにして止まるかを確かめましょう。",
+  lesson:"プロセッサーでは、PCを使って命令を取り出し、制御器で信号に変えます。データパスはその信号に沿って値を運びます。計算結果だけでなく、次の命令の位置や、どの記憶が更新されるかも合わせて確かめます。条件分岐では作業レジスタにある値を調べ、結果に応じてPCを変えます。",
   scenarios:[
    {...scenario("どの部品へ何を送り、どこで操作を選びますか？",controlAndDataPath.parts.choices,[controlAndDataPath.parts.answer],"命令の番号と、計算する値を分けて見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-parts"},
    {...scenario("7を入れた計算台は、どこで8を記録しますか？",controlAndDataPath.keep.choices,[controlAndDataPath.keep.answer],"分岐する条件と、記憶へ書く命令の位置を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-keep"},
