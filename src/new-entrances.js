@@ -8849,7 +8849,7 @@ export const newEntrances={
   endingAlt:"工房の仲間が記憶棚から同じ形の石板を取り出し、命令を読む台と数を量る台で使い分けている。",
   intro:"古い計算台は、仕事が変わるたびに配線を見直していました。新しい計算台には、数と同じように命令も石板へ入れておけます。石板を読む場所と規則を変え、どんな働きになるかを比べましょう。",
   briefing:"計算台に並ぶ命令をたどり、同じビット列を異なる規則で読もう。",
-  lesson:"プログラム内蔵方式では、命令をメモリに置き、CPUがPCの示す場所から読み取ります。数も命令もビット列で表せます。ビット列を数にするか命令にするかは、読み方と使う場所で決まります。",
+  lesson:"プログラム内蔵方式では、命令をメモリに置き、CPUがPCの示す場所から読み取ります。数も命令もビット列で表せます。ビット列を数にするか命令にするかは、読み方と使う場所で決まります。 エンディアンは、複数バイトの値をどの順でアドレスに並べるかの決まりです。命令とデータでキャッシュを分けても、どちらもメモリ上のバイト列で表せます。",
   scenarios:[
    {...scenario("配線で指示する装置と、記憶から命令を読む装置にはどんな違いがありますか？",sameTilesAsNumberOrCommand.machines.choices,[sameTilesAsNumberOrCommand.machines.answer],"Manchester Babyがどこに手順を置いたか見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-machines"},
    {...scenario("同じ４バイトの印を、指示として読む場合と、数として読む場合では、どんな違いがありますか？",sameTilesAsNumberOrCommand.read.choices,[sameTilesAsNumberOrCommand.read.answer],"命令として読む行と、符号なし整数として読む行を比べます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-read"},
