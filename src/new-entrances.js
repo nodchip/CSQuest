@@ -7886,7 +7886,7 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が二つの装置を小さな通路でつなぎ、渡した札と作業が終わった印を別々に見る。",
   intro:"台帳から灯油の記録だけを数えたいの。一つの道具で選んだ行を次の道具に渡して、ちゃんと作業が終わったか確かめてくれる？",
-  briefing:"シェルで道具をつなぎ、台帳の行と終了状態を確認します。同じファイルを、プログラムからOSの窓口を通じて開いた場合と比べます。",
+  briefing:"言葉で指示する窓口で道具をつなぎ、台帳の行と、仕事がどう終わったかを見ます。指示書から管理役に頼み、同じ台帳を開く場合と比べます。",
   lesson:"シェルでは、OSが提供するファイルやプロセスの機能をコマンドで利用し、出力を次の処理へ渡せます。システムプログラミングでは、ライブラリのAPIなどを通して同じ機能を呼べます。データの出力、処理の終了コード、起動時に渡す環境の設定は別々に扱います。起動した子プロセスが環境変数を書き換えても、親プロセスの環境変数は自動では変わりません。",
   scenarios:[
    {...sequence("台帳から灯油の行を抜き出して数えるには、仕事をどの順につなぎますか？",workshopWorkFromTheCommandLineTrials.pipeline.choices,workshopWorkFromTheCommandLineTrials.pipeline.answer,"まずどこから行が来るか考えます。"),operationTrial:"fpl-workshop-work-from-the-command-line-pipeline"},
