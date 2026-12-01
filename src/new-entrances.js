@@ -12390,6 +12390,10 @@ export const newEntrances={
    {...scenario("いくつかの層を重ねると何を調べられますか？",SharedConvolutionWindows.layers.choices,[SharedConvolutionWindows.layers.answer],"最初と後ろの層で調べるもの"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-layers"},
   ]},
  'workshop-compare-recurrent-memory-causal-attention-and-generative-output':{region:'workshop',title:"先に読んだ言葉を頼りに、次の言葉を選ぶ",resultTitle:"順に覚える方法と、離れた札を見る方法を比べた",goal:"先に読んだ語を使う二通りの方法を試し、選べる続きを比べる",person:'lira',
+  choiceLabels:{
+   1:{"2":"一つ前の状態を受け継ぐ方法と同じように、過去はいつも一つの値にまとめてから読める"},
+   2:{"0":"新しい答えを作る道具では、前の状態を受け継ぐ仕掛けも、過去の情報から必要なものを選んで読む仕掛けも使えない","2":"前の状態を受け継ぐか、過去の情報を選んで読むかは、過去の扱い方の違い。新しい答えを作る目的には、どちらの仕掛けも使える"},
+  },
   endingAlt:"巻紙を順にたどる小さな帯と、離れた札に糸が伸びる仕掛けを比べる職人",
   intro:"違う長さの伝言を読む仕掛けを比べます。前の言葉を記憶に残すものと、過去の言葉を直接参照するものがあります。",
   briefing:"再帰型の記憶と因果的なアテンションで過去の語を使う方法を比べ、生成する答えとの関係を調べます。",
