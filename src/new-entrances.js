@@ -16302,11 +16302,15 @@ export const newEntrances={
    {...scenario("今の小さな装置にも同じ遊びを持っていくときに、どんな条件が変わりますか？",gamePlatformEvolution.review.choices,[gamePlatformEvolution.review.answer],"計算と接続の条件"),operationTrial:"fpl-workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-review"},
   ]},
  'workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets':{region:'workshop',title:"一つの遊びを、持ち歩く端末と広い画面でどう動かすか決めよう",goal:"遊ぶ場所と入力、処理と記憶、電力や通信を比べます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"絵の素材と画面に出す前の一時置き場を見直し、予定した広さに収める。熱と操作の仕方も確かめる","1":"演算が速ければ、使える絵を描くときの記録棚より多い素材を常に置ける"},
+   1:{"0":"閲覧の道具で遊べば、どの機器でも同じように入力し、同じ描き方ができる"},
+  },
   endingAlt:"工房の遊びは、持ち歩く板、机の画面、離れた機械から受ける映像などで動かせます。どの場所にも容量や通信の条件があります。",
   intro:"工房の遊びは、持ち歩く板、机の画面、離れた機械から受ける映像などで動かせます。どの場所にも容量や通信の条件があります。",
-  lesson:"ゲームを届ける場所は、家庭用や携帯、ブラウザー、施設型や遠隔配信などに広がります。容量、CPU・GPU、通信、入力、電力や熱を、実際の構成ごとに確かめます。ブラウザーで手元の機器がゲームを処理する場合と、遠隔で処理した映像を受け取る場合では、計算や通信の負担がかかる場所が異なります。",
+  lesson:"ゲームを届ける場所は、家庭用や携帯、ブラウザー、施設型や遠隔配信などに広がります。容量、CPU・GPU、通信、入力、電力や熱を、実際の構成ごとに確かめます。ブラウザーで手元の機器がゲームを処理する場合と、遠隔で処理した映像を受け取る場合では、計算や通信の負担がかかる場所が異なります。CPUやGPUが速くても、描画に必要な素材が利用できる描画メモリに収まるかを別に確認します。描画用メモリには、絵の素材のほか、画面に出す前の描画結果を置くバッファも必要です。",
   scenarios:[
-   {...scenario("持ち歩く板では描画用の予算は80MBですが、絵の素材と画面用のバッファの合計が100MBです。何を直しますか？",gamePlatformConstraints.observe.choices,[gamePlatformConstraints.observe.answer],"装置に合わせた予算"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-observe"},
+   {...scenario("持ち歩く板で絵を描くために使える場所は80MBです。絵の素材と、画面に出す前の一時置き場を合わせると100MBです。何を見直しますか？",gamePlatformConstraints.observe.choices,[gamePlatformConstraints.observe.answer],"装置に合わせた予算"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-observe"},
    {...scenario("手元の道具で遊びを動かす案と、遠くで動く遊びの映像を受け取る案を比べます。二つの案でも同じなのはどこですか？",gamePlatformConstraints.review.choices,[gamePlatformConstraints.review.answer],"描画する場所と通信"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-review"},
   ]},
  'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking':{region:'workshop',title:"同じ遊びを、鍵盤、指、体の動きで操作できるようにしよう",goal:"操作の意味を共通に保ちながら、入力、反応、代替を設定します。",person:'lira',
