@@ -9246,8 +9246,8 @@ export const newEntrances={
   scenarios:[
    {...scenario("二台で同じ刻に始められるのはどの仕事ですか？",independentOrdersFirst.schedule.choices,[independentOrdersFirst.schedule.answer],"前の計算が作った値を使うか見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-schedule"},
    {...scenario("計算台の手元で同じ名前の箱を使うとき、どの順番を守りますか？",independentOrdersFirst.rename.choices,[independentOrdersFirst.rename.answer],"後の命令が、前の命令の結果を読むのかを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-rename"},
-   {...scenario("同じ400命令でも、完了までの刻数が違うのはなぜですか？",independentOrdersFirst.model.choices,[independentOrdersFirst.model.answer],"実行モデルの二つの結果と、使うレジスタを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-model"},
-   {...scenario("先に終わった命令は、どの時点で結果にしてよいですか？",independentOrdersFirst.commit.choices,[independentOrdersFirst.commit.answer],"実行した時と、プログラムの結果にする時を分けます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-commit"},
+   {...scenario("同じ400命令でも、完了までの刻数が違うのはなぜですか？",independentOrdersFirst.model.choices,[independentOrdersFirst.model.answer],"二通りで仕事を動かしたときの答えと、使う小棚を見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-model"},
+   {...scenario("先に終わった命令は、どの時点で結果にしてよいですか？",independentOrdersFirst.commit.choices,[independentOrdersFirst.commit.answer],"試しに指図をこなす時と、そこで出た答えを正式な結果にする時を分けます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-commit"},
   ]},
  'workshop-connect-the-control-and-data-path':{region:'workshop',title:"制御器と値の通り道をつなぎ、一台の計算機を動かす",goal:"命令を読んで制御信号を選び、二通りの分岐と記憶の更新を確かめよう。",person:'lira',
   choiceLabels:{
