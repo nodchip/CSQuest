@@ -6231,9 +6231,12 @@ export const newEntrances={
    {...scenario('遠い受付と通信できない間も、道の灯りを動かします。明るさの判断と、点灯回数の共有はそれぞれどこで行いますか？',workshopComputePlacesTrials.local.choices,[workshopComputePlacesTrials.local.answer],'すぐ決める処理と、通信が戻ってから送れる情報を分けます。'),operationTrial:'fpl-workshop-compute-places-local'},
   ]},
  'workshop-reservation-models':{region:'workshop',title:'作り方を変えても予約を一度だけ確定する',goal:'届く順に処理し、在庫と済んだ依頼の約束を守ろう。',person:'lira',
+  choiceLabels:{
+   3:{"1":"共同の棚を使うなら、確認して書き換える間は同じ鍵を使います。伝言で頼むなら、一つの受付だけが届いた順に帳面を書き換えます。"},
+  },
   endingAlt:'旅人とリラが橋の受付で作業の分担を変え、同じ二つの荷物を一台の荷車へ届ける。',
   intro:'受付に四通の予約の知らせが来ます。同じ番号の知らせは再送です。一覧を順に読む場合、知らせを受けて動く場合、受信箱を使う場合で、同じ予約の規則を使ってください。二人が同じ在庫を見た場合に起こる違いも調べます。',
-  lesson:'手続き型では用意した指示を順に行い、反応型では知らせが来たときの処理を登録します。前の記録を保って次の記録を計算する関数は、どちらにも組み込めます。同じ在庫を扱う場合は、確認と更新を同じ鍵で保護するか、一つの受付がメッセージを順に処理する仕組みで守ります。',
+  lesson:'手続き型では用意した指示を順に行い、反応型では知らせが来たときの処理を登録します。前の記録を保って次の記録を計算する関数は、どちらにも組み込めます。同じ在庫を扱う場合は、確認と更新を同じ鍵で保護するか、一つの受付がメッセージを順に処理する仕組みで守ります。共有メモリでは同じ在庫を確認してから更新するまでの間を一つの排他区間にします。',
   scenarios:[
    {...scenario('用意した列で予約を処理する場合、通知が来て処理する場合、受付の受信箱を使う場合で、仕事を始める条件はどう違いますか？',workshopReservationModelsTrials.modes.choices,[workshopReservationModelsTrials.modes.answer],'処理を始める仕組みと、予約の規則を分けます。'),operationTrial:'fpl-workshop-reservation-models-modes'},
    {...scenario('受け取った予約と今の在庫から、次の在庫と返信を作ります。どの形なら一覧でも通知でも同じ検査を使えますか？',workshopReservationModelsTrials.functional.choices,[workshopReservationModelsTrials.functional.answer],'渡した記録を壊さず、次の記録を返す形を考えます。'),operationTrial:'fpl-workshop-reservation-models-functional'},
