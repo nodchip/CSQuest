@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=reviewMobileBookingSafety;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["公開の応答にして控えを混ぜない","サーバーが現在の本人と予約の関係を要求ごとに確認する","通信を保護し、控えや認証情報を診断の出力に残さない"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["公開の応答にして控えを混ぜない","受付が現在の本人と予約の関係を要求ごとに確認する","通信を保護し、控えや認証情報を診断の出力に残さない"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["必要な控えだけ返す","控えを返さない。診断にも控えを書かない","規定の応答と状態を保つ。重複予約を作らない"]);
 });
 
