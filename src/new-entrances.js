@@ -9019,7 +9019,7 @@ export const newEntrances={
   },
   endingAlt:"工房の職人が大きい基準の印と棚の小さい仕切りを使い、手を伸ばす位置を弟子に示している。",
   intro:"工房の棚には、読む数を指す番地と、次に見る札を指す番地があります。どちらの番地を出発点にするのか確かめて、数と次に行う札を取り違えないようにしましょう。",
-  briefing:"基底やプログラムカウンタ（PC）からの差を使って位置を計算します。",
+  briefing:"棚の先頭や、今読んでいる指示の番地を基準に、そこから何つ分進むかを数えて行き先を求めます。",
   lesson:"即値は命令に入った値です。基底レジスタに差を足してデータの番地を決める方式や、現在のPCに差を足して分岐先を決める方式があります。配列の添字は、要素の幅に合わせてバイトの差へ変換します。",
   scenarios:[
    {...scenario("同じ数字が、いつ値になり、いつ番地を決めますか？",rightStartingPointForAddress.modes.choices,[rightStartingPointForAddress.modes.answer],"命令が値を計算するのか、何かを読みに行くのかを見ます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-modes"},
