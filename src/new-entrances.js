@@ -7439,10 +7439,15 @@ export const newEntrances={
    {...scenario("誰も使えなくしてしまわずに、守りが働くことをどう確かめますか？",workshopCheckWhoMayChangeTheLedgerTrials.evidence.choices,[workshopCheckWhoMayChangeTheLedgerTrials.evidence.answer],"受け付ける依頼、拒否する依頼、変更の記録を見ます。"),operationTrial:"fpl-workshop-check-who-may-change-the-ledger-evidence"},
   ]},
  'workshop-share-the-bench-or-send-a-note':{region:'workshop',title:"机を共有するか、別の部屋に知らせを送るか",goal:"一つの机を一緒に使う方法と、別の部屋へ知らせを渡す方法を比べる",person:'lira',
+  choiceLabels:{
+   0:{"1":"一つひとつの仕事はそれぞれ進み具合を持ち、同じ作業場の道具を共同で使えます。"},
+   1:{"0":"同じ作業場なら、Node.js で渡した道具の写しを書き換えても、頼んだ側の元の道具まで変わります。","1":"別の作業場の計算で値が6になると、それを頼んだ側の箱も必ず6に変わります。"},
+   3:{"2":"作業場を分けると値を一切渡せないので、いつも一つの仕事の流れで動かします。"},
+  },
   endingAlt:"工房の仲間が一つの机で木札を共有し、別の部屋へは筒で木札を送っている。",
   intro:"工房には共同の机と、壁で仕切った小さな部屋があります。共同の机なら台帳を一緒に使えます。別の部屋へは、必要なことだけを伝えられます。道具がどんな記憶を共有し、何を別に持つかを比べましょう。",
   briefing:"スレッドとプロセスを分け、同じ仕事を進める方法を選ぼう。",
-  lesson:"スレッドは実行している場所やスタックを持ち、同じプロセス内で資源を共有できます。別プロセスの記憶は分けて管理し、通信や明示した共有を使います。並行処理では仕事を待つ時間も使えますが、共有する値の更新や作業の順序を調整する必要があります。",
+  lesson:"スレッドは実行している場所やスタックを持ち、同じプロセス内で資源を共有できます。別プロセスの記憶は分けて管理し、通信や明示した共有を使います。並行処理では仕事を待つ時間も使えますが、共有する値の更新や作業の順序を調整する必要があります。別のプロセスの変数へ結果を反映したいなら、結果を通信で渡すか、共有メモリを明示して使います。",
   scenarios:[
    {...scenario("一つの仕事を二人の係で進めます。共有する帳面とは別に、それぞれ手元に持つものは何ですか？",workshopShareTheBenchOrSendANoteTrials.thread.choices,[workshopShareTheBenchOrSendANoteTrials.thread.answer],"進めている手順と、共通に使える記憶を分けます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-thread"},
    {...scenario("4から値を変えたとき、親の値が変わるのはどの実験ですか？",workshopShareTheBenchOrSendANoteTrials.experiment.choices,[workshopShareTheBenchOrSendANoteTrials.experiment.answer],"共有する領域、コピー、パイプの違いを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-experiment"},
