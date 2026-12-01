@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.resources.run([trials.resources.answer].flat()).plot.rows.map(r=>r[2]),["20%","30%","50%"]);
  assert.deepEqual(trials.work.run([trials.work.answer].flat()).plot.rows.map(r=>r[2]),["試行を支える電力や機材","資産を預ける費用、機器の運用、規則違反に対する資産の没収など"]);
- assert.deepEqual(trials.conditions.run([trials.conditions.answer].flat()).plot.rows.map(r=>r[1]),["計算能力や預けられる資産が少数に偏るか","どんな行動を検出できるかと、違反への対応","計算の設備、ネットワーク運転、冷却を含めて比べる"]);
+ assert.deepEqual(trials.conditions.run([trials.conditions.answer].flat()).plot.rows.map(r=>r[1]),["計算能力や預けられる資産が少数に偏るか","どんな行動を検出できるかと、違反への対応","計算の設備、通信の道運転、冷却を含めて比べる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
