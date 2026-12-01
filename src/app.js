@@ -5506,7 +5506,7 @@ function scopeLightLab(kind){
   const p=replayScopeLight(kind,history);
   const item=scopeLightScenes[kind][p.scene];
   const programQuestion=scopeLightProgramQuestions[p.programStep];
-  const summary=p.results.map(r=>`${r.rule==='lexical'?'静的':'動的'}、${r.call==='direct'?'工房':'作業部屋'}から呼ぶ → ${r.answer==='workshop'?'工房':'作業部屋'}の箱（${r.value}）`).join('。');
+  const summary=p.results.map(r=>`${r.rule==='lexical'?'手順を書いた部屋から探す':'頼んだ部屋から探す'}、${r.call==='direct'?'工房':'作業部屋'}から呼ぶ → ${r.answer==='workshop'?'工房':'作業部屋'}の箱（${r.value}）`).join('。');
   const heading=text=>`<h3 id="scopelight-question" tabindex="-1">${text}</h3>`;
   const actionButton=(action,label)=>`<button data-scopelight-action="${action}">${label}</button>`;
   const label=value=>value==='reference-error'?'ReferenceError が発生する':value;
@@ -5516,7 +5516,7 @@ function scopeLightLab(kind){
     body=`${heading('調べた結果')}<p>${summary}。</p>${programReview}<button id="scopelight-restart">もう一度試す</button>`;
   }else if(item){
     const order=p.scene%2?['workshop','room']:['room','workshop'];
-    body=`${heading('精霊が読む箱を選ぶ')}<p>今回は${item.rule==='lexical'?'静的スコープ':'動的スコープ'}で、${item.call==='direct'?'工房':'作業部屋'}から読み取りを呼びます。</p><div class="actions">${order.map(x=>actionButton(`box:${x}`,x==='workshop'?'工房の光の箱（１）':'作業部屋の光の箱（２）')).join('')}</div>`;
+    body=`${heading('精霊が読む箱を選ぶ')}<p>今回は${item.rule==='lexical'?'手順を書いた部屋から探す決まり':'頼んだ部屋から探す決まり'}で、${item.call==='direct'?'工房':'作業部屋'}から読み取りを呼びます。</p><div class="actions">${order.map(x=>actionButton(`box:${x}`,x==='workshop'?'工房の光の箱（１）':'作業部屋の光の箱（２）')).join('')}</div>`;
   }else if(programQuestion){
     const previous=scopeLightProgramQuestions[p.programStep-1];
     body=`${heading(`JavaScript の行 ${programQuestion.line} で何が起こる？`)}
@@ -5526,8 +5526,8 @@ function scopeLightLab(kind){
   }else{
     body=`${heading('作業部屋から呼ぶと、作業部屋の箱を読むのはどちら？')}<div class="actions">${actionButton('answer:lexical','静的スコープ')}${actionButton('answer:dynamic','動的スコープ')}</div>`;
   }
-  const model=p.programStep===null?`<p>工房に「光＝１」の箱があり、工房で定義した読み取りは自分の中に「光」の箱を持ちません。作業部屋には別の「光＝２」の箱があります。工房または作業部屋から読み取りを呼びます。静的スコープでは読み取りを定義した位置を囲む工房から探し、動的スコープではその実行中の呼び出し元から探します。この模型で作業部屋は工房から呼ばれ、工房の箱も有効です。</p>${summary&&!p.done?`<p>調べた結果：${summary}。</p>`:''}`:'';
-  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','同じ名前の箱が二つあるの。精霊が読む箱を調べてね。')}`,goal:`${kind==='compare'?'名前を探す規則と変数を使える範囲を調べる':'二つの呼び出しで読む箱を選ぶ'}`,body:`${model}${body}<p id="scopelight-status" role="status" tabindex="-1"></p>${warning()}<p><button id="scopelight-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scopelight-success",title:`${title}`,lesson:"静的スコープでは、変数名の参照先を、呼び出し元ではなく定義が書かれた場所から探します。名前が同じ変数でも、どこから使えるかは定義によって変わります。",body:`<p>${kind==='compare'?'変数を使える範囲と、関数がどの変数を変えたかを確かめました。':`${summary}。`}</p>${dialogue('lira','読む箱を確かめてくれてありがとう！')}<button id="scopelight-finish" class="primary">結果を見る</button>`})}`:''}`});
+  const model=p.programStep===null?`<p>工房には「光＝１」、作業部屋には「光＝２」の箱があります。読み取りの手順は工房に書かれていて、手順の中には「光」の箱がありません。工房か作業部屋から、精霊に読み取りを頼みます。手順を書いた部屋から探す決まりと、実際に頼んだ部屋から探す決まりを試しましょう。作業部屋から頼む場合も、工房の箱は残っています。</p>${summary&&!p.done?`<p>調べた結果：${summary}。</p>`:''}`:'';
+  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','同じ名前の箱が二つあるの。精霊が読む箱を調べてね。')}`,goal:`${kind==='compare'?'名前を探す規則と変数を使える範囲を調べる':'二つの呼び出しで読む箱を選ぶ'}`,body:`${model}${body}<p id="scopelight-status" role="status" tabindex="-1"></p>${warning()}<p><button id="scopelight-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scopelight-success",title:`${title}`,lesson:"静的スコープ（レキシカルスコープ）では、変数名を手順が定義された場所の周囲から探します。動的スコープでは、その仕事を呼び出した順にたどって探します。この JavaScript の例では、関数が外側の変数を書き換える副作用も確かめました。",body:`<p>${kind==='compare'?'変数を使える範囲と、関数がどの変数を変えたかを確かめました。':`${summary}。`}</p>${dialogue('lira','読む箱を確かめてくれてありがとう！')}<button id="scopelight-finish" class="primary">結果を見る</button>`})}`:''}`});
   const focusQuestion=()=>app.querySelector('#scopelight-question').focus();
   const act=action=>{
     const next=[...history,action];
@@ -5536,7 +5536,7 @@ function scopeLightLab(kind){
       const status=app.querySelector('#scopelight-status');
       status.textContent=programQuestion
         ? '名前を使う行がどの { } の内側にあるかと、adjust をどこで定義したかを確かめましょう。'
-        : '今の規則で、定義した位置と実行中の呼び出し元のどちらから探すか確かめましょう。';
+        : '手順を書いた部屋と、実際に仕事を頼んだ部屋のどちらから探すか確かめましょう。';
       status.focus();
       return;
     }
