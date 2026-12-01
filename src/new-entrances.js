@@ -4646,7 +4646,7 @@ export const newEntrances={
   intro:'一つの部屋に置く装置から、机に置いて使う道具へ、計算機の展示が移ります。小さくなった部品のほかに、操作や仕事のしかたを変えたものを探しましょう。',
   lesson:'小さい処理装置、周辺機器、OS とアプリで、個人が結果を見ながら仕事を進められるようになりました。操作やプログラムの考え方も変化しました。部品の数が増える傾向と、使う人の仕事が同じ速さで変わるかは、別に確かめます。',
   scenarios:[
-   {...scenario('一人の机に計算機を置けるようになった時、処理する部品だけで仕事はできるでしょうか。机で使う環境について何を展示しますか？',archivePersonalComputersTrials.ecosystem.choices,[archivePersonalComputersTrials.ecosystem.answer],'計算、入力、出力、記録をする装置とソフトウェアを考えます。'),operationTrial:'archive-personal-computers-ecosystem'},
+   {...scenario('一人の机に計算機を置けるようになった時、処理する部品だけで仕事はできるでしょうか。机で使う環境について何を展示しますか？',archivePersonalComputersTrials.ecosystem.choices,[archivePersonalComputersTrials.ecosystem.answer],'計算する道具、受け取る道具、伝える道具、記録する道具と、それを動かす手順書を考えます。'),operationTrial:'archive-personal-computers-ecosystem'},
    {...scenario('共用の部屋に帳面を持ち込んでいた人が、机で同じ帳面を使えるようになりました。どんな仕事が変わり、新しく調べることが出ましたか？',archivePersonalComputersTrials.daily.choices,[archivePersonalComputersTrials.daily.answer],'数字を直す速さのほか、控えや費用、道具がある場所を比べます。'),operationTrial:'archive-personal-computers-daily'},
    {...scenario('画面の窓を選んで文書を操作する道具が展示に加わります。研究と、市販された道具の記録をどのように並べますか？',archivePersonalComputersTrials.graphical.choices,[archivePersonalComputersTrials.graphical.answer],'試作したものと、職場や家庭で使えるようにしたものを比べます。'),operationTrial:'archive-personal-computers-graphical'},
    {...scenario('画面で押したものに応じて、違う仕事が始まります。対象を組み合わせる考え方と、手順を順に書く考え方を、展示でどう比べますか？',archivePersonalComputersTrials.paradigm.choices,[archivePersonalComputersTrials.paradigm.answer],'何を一つの単位にし、操作で何が起きると考えたかを調べます。'),operationTrial:'archive-personal-computers-paradigm'},
