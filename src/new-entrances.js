@@ -15629,9 +15629,12 @@ export const newEntrances={
    {...scenario("照らし合わせ用の短い印を見たときと、分けて渡した札を一枚だけ見たときでは、それぞれどこまで分かりますか？",privateComputationAndSharing.apply.choices,[privateComputationAndSharing.apply.answer],"照合と復元の違い"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-apply"},
   ]},
  'workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results':{region:'workshop',title:"封印から出た結果を、外から見える情報や部品の異常と合わせて確かめよう",goal:"暗号の計算だけでなく、ログに残る外からの観測と異常時の扱いを調べます。",person:'lira',
+  choiceLabels:{
+   2:{"0":"封に使う式が正しければ、外から観測できる差も故障も一切影響しない"},
+  },
   endingAlt:"工房では署名の履歴、短い目印の重なり、故障した時の記録を比べます。検査に通らない結果は渡さず、何を根拠に信用できるかを考えます。",
   intro:"工房では署名の履歴、短い目印の重なり、故障した時の記録を比べます。検査に通らない結果は渡さず、何を根拠に信用できるかを考えます。",
-  lesson:"暗号を運用するときは、公開してよい署名や衝突の確率、外から見える時間の差、装置で故障した場合の結果を別に考えます。確認できない結果は扱いを止め、根拠を調べます。",
+  lesson:"暗号を運用するときは、公開してよい署名や衝突の確率、外から見える時間の差、装置で故障した場合の結果を別に考えます。確認できない結果は扱いを止め、根拠を調べます。暗号化の計算が仕様どおりでも、実装には外から見える差や故障に対する別の検証が必要です。",
   scenarios:[
    {...scenario("決められた文章に署名し、署名と本文を公開する窓口にはどんな前提が必要ですか？",cryptographicThreatReview.observe.choices,[cryptographicThreatReview.observe.answer],"署名の公開と記録"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-observe"},
    {...scenario("８種類の目印から、三回独立に選ぶ模型で、重なり方はどうなりますか？",cryptographicThreatReview.review.choices,[cryptographicThreatReview.review.answer],"衝突の小さな確率"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-review"},
