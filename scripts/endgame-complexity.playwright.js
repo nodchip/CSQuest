@@ -46,10 +46,11 @@ async page=>{
    if(!await dialog.isVisible())throw Error('comparison result missing');
    const summary=await dialog.innerText();
    for(const text of ['比較1回','比較3回','比較7回'])if(!summary.includes(text))throw Error('comparison result missing '+text);
+   if(!summary.includes('対数に比例'))throw Error('missing complexity lesson');
    await p.keyboard.press('Escape');
    await assertFocused(heading);
    const review=await p.locator('main').innerText();
-   if(!review.includes('追加領域が一定')||!review.includes('対数に比例'))throw Error('missing resource review');
+   if(!review.includes('本を増やしても控えは増えません')||!review.includes('頼んだ回数だけ控えが増えます'))throw Error('missing resource review');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await p.locator('#complexity-back').click();
    await p.reload();
@@ -65,7 +66,7 @@ async page=>{
    });
    await p.reload();
    await p.locator('#continue').click();
-   if(!(await heading.innerText()).includes('再帰'))throw Error('older comparison did not resume at resources');
+   if(!(await heading.innerText()).includes('別の台に頼むたび残す控えを数える'))throw Error('older comparison did not resume at resources');
    for(const value of ['4','fixed','iterative','linear'])await answer(value).click();
    await dialog.locator('#complexity-finish').click();
    await p.locator('#complexity-restart').click();
