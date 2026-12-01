@@ -6053,10 +6053,13 @@ export const newEntrances={
    {...scenario('ある日は5まで使い、別の日は2個を予備に残します。箱の変更のしくみを保ちながら、どの規則を交換すればよいですか？',workshopThreeStylesTrials.integration.choices,[workshopThreeStylesTrials.integration.answer],'容量の判断をする計算と、判断したあとに箱を更新する所を分けます。'),operationTrial:'fpl-workshop-three-styles-integration'},
   ]},
  'workshop-gathered-lanterns':{region:'workshop',title:'届いた灯りを場所ごとに集める',goal:'準備ができた記録を選び、重複を避け、場所ごとの数を足そう。',person:'lira',
+  choiceLabels:{
+   2:{"2":"JavaScript の例では並べた札をまとめたり、一つずつ値を用意したりできます。Python の例では yield や filter・map が使えます。値を用意する時点に違いがあります。"},
+  },
   endingAlt:'旅人とリラが短い木の盆を順に動かして、重複した札を横へよけ、二つの場所の灯りをそろえる。',
   intro:'灯りの札が次々と届くの。準備中の札はよけて、同じ番号なら準備が済んだ最初の一枚を集めてくれる？',
   briefing:'JavaScript と Python で、先に全件を調べる方法と、一件ずつ取り出しながら調べる方法を比べます。',
-  lesson:'反復子は次の記録を順に取り出します。条件で選ぶ処理、必要な情報に写す処理、まとまった値を作る処理を順に使えます。集合で見た番号を覚え、対応表で場所ごとの数を残します。全件を使わないときは、必要な所まで返すジェネレータも選べます。',
+  lesson:'反復子は次の記録を順に取り出します。条件で選ぶ処理、必要な情報に写す処理、まとまった値を作る処理を順に使えます。集合で見た番号を覚え、対応表で場所ごとの数を残します。全件を使わないときは、必要な所まで返すジェネレータも選べます。JavaScriptの配列を一度に集約する方法と、ジェネレータが必要な値だけを順に返す方法では、値を評価する時点が異なります。',
   scenarios:[
    {...sequence('準備済みの最初の一件だけを使い、東と西の数を出したいです。四つの処理をどの順に並べますか？',workshopGatheredLanternsTrials.order.choices,workshopGatheredLanternsTrials.order.answer,'まだ準備中の札が、あとで準備済みになって届く場合を考えます。'),operationTrial:'fpl-workshop-gathered-lanterns-order'},
    {...scenario('bは最初は未準備で、あとから準備済みになります。IDの重複を先に除くと、どの結果が変わりますか？',workshopGatheredLanternsTrials.sequences.choices,[workshopGatheredLanternsTrials.sequences.answer],'最初に来たbと、あとから来たbのうち何を残すか確かめます。'),operationTrial:'fpl-workshop-gathered-lanterns-sequences'},
