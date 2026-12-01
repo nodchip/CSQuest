@@ -5639,7 +5639,7 @@ export const newEntrances={
   intro:'月のランタンを、工房の共通の灯りとして受け取ります。ふつうの灯りと月の灯りでは案内の方法が違うそうです。どの手順を使うかは、値に付いた型と実際の品のどちらで決まるでしょうか。',
   lesson:'多相性には、型変数で手順を共通にする方法、上位型の約束で下位型を扱う方法、同名の複数の候補を選ぶオーバーロード、型変換を使う方法があります。C# ではここで扱う呼出しの候補を静的な型から選び、仮想メソッドの実装は実際の受け手の型から選びます。',
   scenarios:[
-   {...scenario('C#で MoonLamp は Lamp を継承します。MoonLamp moon を Lamp lamp に代入すると、lampの型と実際の品はどうなりますか？',workshopLampDispatchTrials.upcast.choices,[workshopLampDispatchTrials.upcast.answer],'どの操作が使えるかを決める宣言と、参照先の品を区別します。'),operationTrial:'fpl-workshop-lamp-dispatch-upcast'},
+   {...scenario('C#で MoonLamp は Lamp を継承します。MoonLamp moon を Lamp lamp に代入すると、lampの型と実際の品はどうなりますか？',workshopLampDispatchTrials.upcast.choices,[workshopLampDispatchTrials.upcast.answer],'どの仕事を頼めるか札に書かれた種類と、実際に札が指している品を区別します。'),operationTrial:'fpl-workshop-lamp-dispatch-upcast'},
    {...scenario('Inspect(Lamp) と Inspect(MoonLamp) が両方あります。同じ品を指す moon と lamp を渡した場合を比べましょう。',workshopLampDispatchTrials.overload.choices,[workshopLampDispatchTrials.overload.answer],'どちらも実物は月の灯りですが、二つの札に書かれた灯りの種類は違います。'),operationTrial:'fpl-workshop-lamp-dispatch-overload'},
    {...scenario("Lamp の仕事 Signal は、実物が MoonLamp のときはそちらの手順で動きます。Lamp と書いた引換札から lamp.Signal() を頼むと、何が返りますか？",workshopLampDispatchTrials.virtual.choices,[workshopLampDispatchTrials.virtual.answer],'呼べる操作を決める段階と、実際に動く実装を決める段階を考えます。'),operationTrial:'fpl-workshop-lamp-dispatch-virtual'},
    {...scenario("整数の２を、Quantity(int) と Quantity(long)、long だけの OnlyWide、二つの候補がある Pick に渡します。頼む先はそれぞれどう決まりますか？",workshopLampDispatchTrials.numbers.choices,[workshopLampDispatchTrials.numbers.answer],'渡したまま使う場合、広い入れ物へ移す場合、渡すものごとに合う手順が違う場合を見分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-numbers'},
