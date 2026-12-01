@@ -6464,9 +6464,12 @@ export const newEntrances={
    {...scenario('二人の部分結果は30と174でした。それを足したり引いたりします。先に使う結果を入れ替えても同じですか？',workshopJoinedBatchesTrials.operator.choices,[workshopJoinedBatchesTrials.operator.answer],'部分をどう合成するかで結果が変わるか確かめます。'),operationTrial:'fpl-workshop-joined-batches-operator'},
   ]},
  'workshop-archive-api':{region:'workshop',title:'倉庫の荷物を別の帳面に写して確かめる',goal:'必要な番号の荷物だけを読み出し、台帳へ記録しよう。',person:'lira',
+  choiceLabels:{
+   1:{"1":"同じ頼みを送ると、返事の番号も受付の記録も必ず一字も変わりません。"},
+  },
   endingAlt:'倉庫の窓口で旅人が番号札を受け取り、内側でリラが同じ印の荷物を確かめる。',
   intro:'倉庫の一覧と、記録を保つ台帳は別の仕組みです。倉庫から必要な荷物を読み、同じ番号で台帳に記録してください。応答を一度受け取れなかったときに、同じ要求をもう一度送っても、記録が増えないことも確かめます。',
-  lesson:'REST API の例では、名前で資源を選び、HTTP の GET で読み、PUT で指定した資源へ同じ内容を置けます。同じ PUT の意図する効果は、一回だけ送った場合と同じです。新規と再送で応答の状態が変わることはあります。出力の状態と内容を検査し、次のシステムへ必要な記録を渡します。',
+  lesson:'REST API の例では、名前で資源を選び、HTTP の GET で読み、PUT で指定した資源へ同じ内容を置けます。同じ PUT の意図する効果は、一回だけ送った場合と同じです。新規と再送で応答の状態が変わることはあります。出力の状態と内容を検査し、次のシステムへ必要な記録を渡します。PUTの冪等性は、同じ要求を送ったときの意図した効果に関する性質です。サーバーのログや応答コードが毎回完全に同じになることを求めません。',
   scenarios:[
    {...scenario('倉庫の一覧から番号 L1 を探し、別の台帳にその番号で記録します。どの資源へどの操作を行いますか？',workshopArchiveApiTrials.resource.choices,[workshopArchiveApiTrials.resource.answer],'一覧を見ることと、番号が分かった記録を置くことを分けます。'),operationTrial:'fpl-workshop-archive-api-resource'},
    {...scenario('同じ L1 へ同じ内容を PUT し直します。初回は201、もう一度は200です。台帳はどうなりますか？',workshopArchiveApiTrials.retry.choices,[workshopArchiveApiTrials.retry.answer],'二つの応答の状態と、残る記録の数を別々に見ます。'),operationTrial:'fpl-workshop-archive-api-retry'},
