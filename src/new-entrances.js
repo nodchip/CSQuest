@@ -8795,6 +8795,10 @@ export const newEntrances={
    {...scenario("移す先に同じ値を置けない場合は何を確かめますか？",moveValueWithoutChangingIt.check.choices,[moveValueWithoutChangingIt.check.answer],"丸め方を変えた結果と、移す先の上限を見ます。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-check"},
   ]},
  'workshop-keep-a-message-picture-and-chime':{region:'workshop',title:"知らせと絵と音を、同じ箱で運ぶ",goal:"知らせ、絵、音を印の列にし、受け取る人に読み方も伝える",person:'lira',
+  choiceLabels:{
+   0:{"2":"UTF-8 の決まりに従って文字を印に直すと、A は1バイト、灯は3バイトになります"},
+   2:{"2":"測った値が全部0の部分も、音の高さや強さを表すため、必ず文字を書くときの決まりに変える"},
+  },
   endingAlt:"書き手、絵師、楽師が、知らせの紙、小さな色絵、音を記録する道具を一つの工房の台に並べた。",
   intro:"旅の仲間へ知らせと絵と鐘の音を届けます。運び屋に渡す箱には、知らせや絵や音を表す印を並べて入れます。受け取った人が知らせを読み、絵を見て、音を聞けるように、形式ごとのきまりを添えましょう。",
   briefing:"知らせの文字札は UTF-8、色の札と音の札はそれぞれ別の書き方で読みます。",
