@@ -10835,7 +10835,11 @@ export const newEntrances={
    {...scenario("二つの整列した組をどう合わせますか？",divideAndConquerMerge.combine.choices,[divideAndConquerMerge.combine.answer],"二つの先頭より小さい値はない条件を使います。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-combine"},
    {...scenario("片側を使う探索と、両側を使う整列をどう比べますか？",divideAndConquerMerge.shape.choices,[divideAndConquerMerge.shape.answer],"分けた後に結果がいくつ要るかを見ます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-shape"},
   ]},
- 'workshop-check-whether-the-first-best-choice-stays-best':{region:'workshop',title:"最初の有利な選択で最良の答えが得られるか試す",resultTitle:"目の前のよい選択が、全体でもよい条件を確かめました",goal:"貪欲法が成功する理由と、反例がある場合を比べよう。",person:'lira',
+ 'workshop-check-whether-the-first-best-choice-stays-best':{region:'workshop',title:"最初の有利な選択で最良の答えが得られるか試す",resultTitle:"目の前のよい選択が、全体でもよい条件を確かめました",goal:"いま一番よい手を選び続ける方法で、うまくいく場合といかない場合を比べる。",person:'lira',
+  choiceLabels:{
+   0:{"1":"大きい硬貨から選ぶと3枚、3の硬貨を2枚選ぶと2枚で済む。大きいものから選ぶ方法では一番少なくならない"},
+   2:{"1":"一つの額面の組でうまくいけば、いつも大きな硬貨から選ぶと一番少なくなる"},
+  },
   endingAlt:"市場の係が少ない枚数の組を示し、工房の係が時間の重ならない仕事札を広げている。",
   intro:"市場で小さな札を選び、工房では時間が重ならない仕事を選びます。どちらも目の前のよい候補を先に選ぶと、最後までうまくいくでしょうか。",
   lesson:"貪欲法では、その段階でよいと判断した候補を選びます。最適になることを言うには、選んでも最良の結果を失わない理由が要ります。時間の重ならない仕事を多く選ぶ例では、最初の仕事を早く終わる候補に替えても後の仕事を妨げません。額面が1、3、4の例では最大から選んでも最少枚数になりません。",
