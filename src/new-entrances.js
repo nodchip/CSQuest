@@ -6817,7 +6817,7 @@ export const newEntrances={
   lesson:'基本ブロックは途中で別の道へ分かれない命令のまとまりです。制御フローは実行の順を、データフローは値の定義から使う場所への関係を表します。SSA では値を一箇所で定義する名前に分け、φ で通ってきた枝の値を選びます。SSA の名前には、一つの値を定義する代入が対応します。通常の変数を何度も上書きする表現とは異なります。',
   scenarios:[
    {...scenario('入口で条件を調べます。真は2を足し、偽は2倍します。選んだ値を使う最後の命令へ向けて、道をどうつなぎますか？',workshopJoinedDefinitionsTrials.graph.choices,[workshopJoinedDefinitionsTrials.graph.answer],'一つの実行で両方の枝を通るか考えます。'),operationTrial:'fpl-workshop-joined-definitions-graph'},
-   {...scenario('元の base、加算で作る t、倍増で作る f は、それぞれどこで使いますか？',workshopJoinedDefinitionsTrials.values.choices,[workshopJoinedDefinitionsTrials.values.answer],'別の場所で作った値が、実行の順に沿ってどこへ届くかを見ます。'),operationTrial:'fpl-workshop-joined-definitions-values'},
+   {...scenario('元の base、加算で作る t、倍増で作る f は、それぞれどこで使いますか？',workshopJoinedDefinitionsTrials.values.choices,[workshopJoinedDefinitionsTrials.values.answer],'別の作業でできた数が、次のどの作業に渡るか、実行順に追いましょう。'),operationTrial:'fpl-workshop-joined-definitions-values'},
    {...scenario('合流では φ で前の枝から届いた値を選びます。base が3の場合と0の場合に、どの値が最後に出ますか？',workshopJoinedDefinitionsTrials.phi.choices,[workshopJoinedDefinitionsTrials.phi.answer],'合流の直前に通った場所から一つだけ値を受け取ります。'),operationTrial:'fpl-workshop-joined-definitions-phi'},
    {...scenario('入口から加算へ進む矢印と、入口の base を最後の加算が使う矢印は、何が違いますか？',workshopJoinedDefinitionsTrials.representations.choices,[workshopJoinedDefinitionsTrials.representations.answer],'実行する次の場所と、使う値の出所を分けます。'),operationTrial:'fpl-workshop-joined-definitions-representations'},
   ]},
