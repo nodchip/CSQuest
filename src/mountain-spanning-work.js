@@ -13,11 +13,11 @@ export const mountainSeparateMap=separated.map(edgeLabel).join('、');
 export const mountainTreeCompareCards=[
  '全部の集落をつなぐ建設費の最小は７で、A—D の直通路は選ばない',
  'A から D だけを最短で移動するなら、費用５の直通路を使う',
- '最小全域木を選べば、どの２地点の間の移動も必ず最短になる',
+ '全体の工事費を最小にすれば、どの２地点を行き来するときも必ず最短になる',
 ];
 export const mountainForestCards=[
- 'A からプリム法を始めると、A・B・C をつないだところで伸ばせる辺がなくなる',
- 'クラスカル法で別々の集落の集まりも扱うと、A・B・C と D・E をそれぞれつなぐ森になる',
+ 'A から道を広げると、A・B・C をつないだところで、外へ伸ばせる道がなくなる',
+ '安い道から輪を作らずにつなぐと、A・B・C と D・E の二つの集まりがそれぞれつながる',
  '費用が最小の辺を選び続ければ、地図にない辺で２つの集まりをつなげる',
 ];
 
@@ -91,6 +91,6 @@ export function runMountainTreeForest(selection){
  return {ok:isPair(selection,0,1),lines:[
   `A から広げると ${list(prim.visited)} がつながり、木の内外をつなぐ道がなくなります。`,
   `別々につなぐと ${forest.groups.map(list).join(' と ')} の二つの木になります。総建設費 ${forest.total}。`,
-  'すべてを一つの木にするには各集落をたどれる地図が必要です。分断された地図でも、連結した集まりごとに費用を最小にできます。これを最小全域森といいます。',
+  '集まりをまたぐ道がなければ、全部を一つにつなげません。それぞれの集まりの中で、工事費を最小にできます。',
  ]};
 }
