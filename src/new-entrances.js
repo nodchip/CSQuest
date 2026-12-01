@@ -8181,9 +8181,12 @@ export const newEntrances={
    {...scenario("大きな台帳の一部、一時の中間結果、長く残す結果には何を使いますか？",workshopUseTheRightViewOfAFileTrials.requirements.choices,[workshopUseTheRightViewOfAFileTrials.requirements.answer],"使い方と故障の後に必要なことから選びます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-requirements"},
   ]},
  'workshop-recover-the-last-committed-ledger':{region:'workshop',title:"書きかけの記録から、最後に確定した台帳へ戻す",goal:"書込みの順番を追って、ジャーナルとログ構造の復旧を比べよう。",person:'lira',
+  choiceLabels:{
+   3:{"2":"変更の控えを残す仕組みなら、書いた順や保管できたことを確かめなくてよいです。"},
+  },
   endingAlt:"灯りが戻った工房で、仲間が更新した台帳の確かな版を控えから復元している。",
   intro:"書庫で台帳の置き場所を変えている間に、灯りが消えました。書込みの何が終わり、どこから再開できるか、確定の印と復旧のしおりを見比べましょう。",
-  lesson:"ジャーナリングでは更新の記録を確かめ、確定した更新を復旧時に再適用できます。ログ構造では本文や管理情報を後ろへ追記し、チェックポイントなどから確かな版を見つけます。管理情報を揃えること、最後の本文を残すこと、別の装置から復元することを区別します。",
+  lesson:"ジャーナリングでは更新の記録を確かめ、確定した更新を復旧時に再適用できます。ログ構造では本文や管理情報を後ろへ追記し、チェックポイントなどから確かな版を見つけます。管理情報を揃えること、最後の本文を残すこと、別の装置から復元することを区別します。ログを使うファイルシステムでも、更新順と、どこまで永続化できたかを確かめます。",
   scenarios:[
    {...scenario("書きかけの更新は、どこまで適用しますか？",workshopRecoverTheLastCommittedLedgerTrials.journal.choices,[workshopRecoverTheLastCommittedLedgerTrials.journal.answer],"確定の印があるか、記録のどこまでが保存されたか見ます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-journal"},
    {...scenario("追記した記録を戻すには、復旧のしおりをいつ動かしますか？",workshopRecoverTheLastCommittedLedgerTrials.log.choices,[workshopRecoverTheLastCommittedLedgerTrials.log.answer],"新しいしおりが、すでに保存したものを指すようにします。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-log"},
