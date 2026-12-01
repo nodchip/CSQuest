@@ -8800,13 +8800,13 @@ export const newEntrances={
   },
   endingAlt:"工房の人々が直列に動く計算台と並んだ石板の計算台を仕分け、受け渡し用の台を用意している。",
   intro:"工房には、一つずつ指示を出す台と、同じ計算をたくさんの石板に行う台があります。同時に計算できる注文を仕分け、別の台へ移すときに必要な順番を取り決めましょう。",
-  briefing:"同時に進められる計算を見つけ、CPUとGPUの間で結果を渡す時刻を決めよう。",
+  briefing:"中央の計算台と、まとめて計算する台で、同時に進められる仕事を探します。答えを受け渡す時刻を決めましょう。",
   lesson:"SIMDでは一つの命令で複数の値を処理します。直前の結果を使う計算では、その結果を受け取る順番を守る必要があります。CPUとGPUでも独立した仕事は重ねて進められます。受け渡した結果を使うには、計算と転送の完了を待ちます。",
   scenarios:[
    {...scenario("どの計算なら、値を四つずつまとめて進められますか？",differentMachinesShareWork.within.choices,[differentMachinesShareWork.within.answer],"一つ前に出した値が必要かを調べます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-within"},
    {...scenario("出力された命令と試した値から何が分かりますか？",differentMachinesShareWork.compiler.choices,[differentMachinesShareWork.compiler.answer],"命令が何個の値に対応し、出力をどう確かめたか見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-compiler"},
    {...scenario("別々の指示を扱う計算台と、同じ作業をたくさん並べられる計算台があります。二台でどの仕事を同時に進められますか？",differentMachinesShareWork.across.choices,[differentMachinesShareWork.across.answer],"別の注文を準備する場所と、最初の注文の集計を始める時刻を見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-across"},
-   {...scenario("小さな注文の計算を、どちらの台に任せますか？",differentMachinesShareWork.decision.choices,[differentMachinesShareWork.decision.answer],"GPUを使うときは、値の受け渡しも時刻表に入っています。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-decision"},
+   {...scenario("小さな注文の計算を、どちらの台に任せますか？",differentMachinesShareWork.decision.choices,[differentMachinesShareWork.decision.answer],"まとめて計算する台を使うときは、値を受け渡す時間も時刻表に入っています。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-decision"},
   ]},
  'workshop-read-the-same-tiles-as-number-or-command':{region:'workshop',title:"同じ石板を、数と命令に読み分ける",goal:"同じ印の並びを、数として読むときと、指示として読むときで比べる",person:'lira',
   choiceLabels:{
