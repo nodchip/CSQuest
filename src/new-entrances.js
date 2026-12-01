@@ -9768,9 +9768,12 @@ export const newEntrances={
    {...scenario("広い木を調べます。方法ごとに、どんな記録が必要ですか？",treeSearchDepthAndWidth.space.choices,[treeSearchDepthAndWidth.space.answer],"いま進む道と、次に調べる距離の組を分けます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-space"},
   ]},
  'workshop-choose-a-structure-and-follow-what-its-operations-change':{region:'workshop',title:"操作に合う記録の構造を選ぶ",resultTitle:"工房の記録に合う構造と、その操作を選べました",goal:"記録の種類と必要な操作を比べ、操作の前後の状態を確認しよう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"最後の札から取る山、先に来た札から取る列、急ぐ札から取る列を使い、取り出したあとの状態も確かめる"},
+  },
   endingAlt:"工房の係が棚、置き台、品札の控えを新しい仲間に示し、それぞれ取り出す条件を説明している。",
   intro:"道具の保管、取り出す順、道の記録に、それぞれ合う方法を選びます。作業で何を知りたいかに合わせて、使う構造を決めましょう。",
-  lesson:"抽象データ型では、利用者ができる操作と、その操作が守る条件を定めます。実際のデータ構造では、位置やキー、前後の参照、親子、辺などで条件を支えます。操作の前後を確かめると、同じ目的を達成する別の表し方も比べられます。",
+  lesson:"抽象データ型では、利用者ができる操作と、その操作が守る条件を定めます。実際のデータ構造では、位置やキー、前後の参照、親子、辺などで条件を支えます。操作の前後を確かめると、同じ目的を達成する別の表し方も比べられます。スタックは最後に入れたもの、先着順のキューは先に入れたもの、優先度付きキューは優先度の高いものから取り出します。",
   scenarios:[
    {...scenario("品札を探す三つの仕事をどう分けますか？",reviewDataStructuresAndOperations.lookup.choices,[reviewDataStructuresAndOperations.lookup.answer],"位置、名前、含まれるかを比べます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-lookup"},
    {...scenario("次の札を取り出す三つの仕事を比べます。何が違いますか？",reviewDataStructuresAndOperations.sequence.choices,[reviewDataStructuresAndOperations.sequence.answer],"最後、先着、優先度のどれを使うか見ます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-sequence"},
