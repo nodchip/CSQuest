@@ -10808,9 +10808,13 @@ export const newEntrances={
    {...scenario("あるNP完全問題が多項式時間で判定できたら、何が従いますか？",courierTrailProofCases.consequence.choices,[courierTrailProofCases.consequence.answer],"あるNP完全問題が多項式時間で判定できたら"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-consequence"},
   ]},
  'workshop-turn-clause-tokens-into-a-graph-puzzle':{region:'workshop',title:"節の条件を札と線の問題に置き換える",resultTitle:"条件札を線の問題に写せました",goal:"節の条件を線で表し、線で結ばれていない札を選ぶ問題に写しましょう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"同じ組の札同士を結ぶ。別の組では、同じ印に「はい」と「いいえ」が付く札同士を結ぶ","2":"「はい」同士か「いいえ」同士の印だけを結ぶ"},
+   1:{"0":"札を選ばなかった印も、すべて「はい」にしないと分からない"},
+  },
   endingAlt:"橋のそばで、職人が作業台の札と札を結ぶひもを確かめています。",
   intro:"札に書いた x は x が真、¬x は x が偽という条件です。区切ったまとまりを節と呼び、各節の札を少なくとも一枚ずつ真にしたいとします。",
-  lesson:"帰着では、元の問題を多項式時間で写し、答えが同じになることを両方向から確かめます。帰着先がNPなら、NP完全性の条件も揃います。",
+  lesson:"帰着では、元の問題を多項式時間で写し、答えが同じになることを両方向から確かめます。帰着先がNPなら、NP完全性の条件も揃います。この帰着では、同じ節のリテラルのほか、異なる節にある同じ変数とその否定を結んで、両立しない選択を表しました。",
   scenarios:[
    {...scenario("札を同時に選べない条件は、どの線で表せますか？",clauseTokenGraphCases.tokens.choices,[clauseTokenGraphCases.tokens.answer],"節ごとに、条件の札を一つ選ぶ模型を作る"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-tokens"},
    {...scenario("各節から一枚選び、どの二枚も線で結ばれなければ何が分かりますか？",clauseTokenGraphCases.set.choices,[clauseTokenGraphCases.set.answer],"線で結ばれた二枚を同時に選べない"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-set"},
