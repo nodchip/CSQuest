@@ -4744,7 +4744,7 @@ function lightAngleLab(){
   const results=lightAngleCases.slice(0,progress.scene).map(example=>{
     const answer=lightAngleAnswer(example);
     const explanation=answer.angle==='undefined'
-      ?'零ベクトルの長さは0なので、余弦を求める式では0で割ることになります。'
+      ?'長さ０の矢印と比べようとすると、式で０を割る数にしてしまうので、角度は求められません。'
       :`cos θ = ${answer.dot} ÷ (${lengthProduct(answer)})。角度は ${formatAngle(answer.angle)} です。`;
     return `<li>${pair(example.a)} と ${pair(example.b)}。内積は ${answer.dot}。${explanation}</li>`;
   });
