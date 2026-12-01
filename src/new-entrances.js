@@ -14753,6 +14753,9 @@ export const newEntrances={
    {...scenario("拒否する場合、利用者と正式な記録には何が起きるべきですか？",defensivePickupInputValidation.review.choices,[defensivePickupInputValidation.review.answer],"拒否したときの返事と試験"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-review"},
   ]},
  'workshop-separate-user-text-from-its-interpreter-and-protect-managed-records':{region:'workshop',title:"旅人から受け取った言葉と、道具を操作する命令を分けよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"入力した言葉を指示としては実行せず、決められた窓口に、そのまま読む内容として渡す。変更は許しを確かめる"},
+  },
   endingAlt:"工房は旅人から短い案内を受け取ります。掲示する文、記録の検索、誰が案内を変えられるかを別々に扱います。",
   intro:"工房は旅人から短い案内を受け取ります。掲示する文、記録の検索、誰が案内を変えられるかを別々に扱います。",
   lesson:"安全な実装では、文字列を命令として扱わず、用途に適したAPIにデータとして渡します。公開と保存の範囲、処理を行う権限を決め、正式な処理で確認します。試験用の架空の情報で期待する動作と拒否を確かめます。",
