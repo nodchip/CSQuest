@@ -10953,9 +10953,12 @@ export const newEntrances={
    {...scenario("本が棚にない注文を含め、平均と最悪を選んでください。",mixedLibrarySearchCases.withMisses.choices,[mixedLibrarySearchCases.withMisses.answer],"注文の四分の一では本が棚にない"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-withMisses"},
   ]},
  'workshop-time-the-same-archive-queries-at-two-scales':{region:'workshop',title:"棚の規模を変えて探索手順を測る",resultTitle:"大小二つの書庫の探索を比べられました",goal:"棚の規模を変えた二つの手順の回数と時間を比べ、次の計測方法を選びましょう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"どちらの冊数でも真ん中から範囲を絞る方が短い時間で済んだ。時間の伸び方は、調べた回数の伸び方と同じとは限らない","1":"真ん中から絞る方法では、本の冊数が増えるほど必ず速くなる"},
+  },
   endingAlt:"二人の書庫係が、二つの探索に使った時計を作業台に並べています。",
   intro:"番号順に置いた本を、先頭から調べる手順と、範囲を半分ずつにする手順で探しました。記録には、用意済みの棚で繰り返し探した実測と調べた位置の回数があります。",
-  lesson:"一回の探索で調べた位置の数は入力規模に対する仕事の尺度です。実測時間は対象と繰り返し数をそろえ、準備や機器の影響を記録して比較します。",
+  lesson:"一回の探索で調べた位置の数は入力規模に対する仕事の尺度です。実測時間は対象と繰り返し数をそろえ、準備や機器の影響を記録して比較します。左から順に調べる線形探索と、番号順の列で候補を半分にする二分探索では、入力数に対する比較回数の増え方が異なります。",
   scenarios:[
    {...scenario("冊数が16倍になったとき、本が棚にない場合の確認回数はどう変わりましたか？",archiveSearchMeasurementCases.comparisons.choices,[archiveSearchMeasurementCases.comparisons.answer],"同じ四つの探し方で、位置を確かめた回数"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-comparisons"},
    {...scenario("両方の数え方と、繰り返した実測時間から言えることは何ですか？",archiveSearchMeasurementCases.timings.choices,[archiveSearchMeasurementCases.timings.answer],"同じ四つの検索を128巡した時間"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-timings"},
