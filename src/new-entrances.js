@@ -4204,7 +4204,7 @@ export const newEntrances={
    {...sequence('一辺１の正方形を作り、対角線の長さ √2 が分数で表せるか調べます。互いに素な分数を仮定して背理法で示す札を、順に並べてください。',tileProofTrials.contradiction.choices,tileProofTrials.contradiction.answer,'前に確かめた性質を p² と q² に使い、分数を約分できないことと比べます。'),operationTrial:'msf-tile-proof-contradiction'},
    {...scenario('１、３、５、…枚の石を順に足して正方形を大きくします。最初の n 個の奇数の和は n² になると、普通の帰納法でどう示しますか？',tileProofTrials.ordinary.choices,[tileProofTrials.ordinary.answer],'石が０枚のときから始め、k 段までの和に次の奇数を足します。'),operationTrial:'msf-tile-proof-ordinary'},
    {...scenario('長さ４と７の部品だけで、18以上の整数の長さを作れると示します。必要な長さが一つ前の結果だけでは得られないとき、どのような帰納法の仮定を使いますか？',tileProofTrials.strong.choices,[tileProofTrials.strong.answer],'今より４短いものを作ってから、長さ４の部品を一つ足します。どこからこれを使えるか調べます。'),operationTrial:'msf-tile-proof-strong'},
-   {...scenario('今日の四つの作業について、ナギが証明の手順を一つずつ記録します。どんな仮定を使ったかと、使った証明法の組を選んでください。',tileProofTrials.choose.choices,[tileProofTrials.choose.answer],'定義を使って進む、反対から矛盾を出す、前の結果を使って次を作るという違いを比べます。'),operationTrial:'msf-tile-proof-choose'},
+   {...scenario('今日の四つの作業について、ナギが証明の手順を一つずつ記録します。どんな仮定を使ったかと、使った証明法の組を選んでください。',tileProofTrials.choose.choices,[tileProofTrials.choose.answer],'決まりから順に示す、反対だと仮定して矛盾を見つける、一つ前の結果から次が成り立つと示す。この三つの説明の仕方を比べます。'),operationTrial:'msf-tile-proof-choose'},
   ]},
  'garden-feast-counts':{region:'garden',title:'庭の集まりの席と札を数える',goal:'飾りと手札を用意し、席や荷物を数える方法を選ぶ',person:'nagi',
   endingAlt:'ナギたちが円卓を囲み、花の札や飾りを並べて庭の集まりを始める',
