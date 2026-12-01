@@ -7679,6 +7679,9 @@ export const newEntrances={
    {...scenario("三つの仕組みは、どんな依頼を受けて何を返しますか？",workshopThreeSystemsThreeJobsTrials.systems.choices,[workshopThreeSystemsThreeJobsTrials.systems.answer],"外の入口と、内側で分ける仕事をそれぞれ調べます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-systems"},
   ]},
  'workshop-whose-work-may-we-share':{region:'workshop',title:"工房の道具を分ける前に、どんな権利があるか調べる",goal:"書かれた道具、発明、名前、秘密にしてきた情報を分けよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"指示書に書いた表現、技術の発明、品の名前、外へ出さない調整値では、確かめる制度が違います。"},
+  },
   endingAlt:"工房の仲間が、道具、名称の印、調整資料を並べて共有の条件を確認する。",
   intro:"工房で使う仕掛けを、別の土地の係にも渡したいの。指示書や工房の印、それに外に出せない調整記録もあるわ。誰のものか、どこまで渡せるか調べてくれる？",
   briefing:"プログラム、識別に使う印、秘密の調整情報で、適用される権利や共有の条件を比べます。",
