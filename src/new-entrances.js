@@ -8388,7 +8388,7 @@ export const newEntrances={
   intro:"広くなった工房には、近くの棚、遠くの仲間と共有する棚、一時的に使う棚があります。同じ道で入れるようにしながら、向こうでどの道具が何をしているか調べましょう。",
   lesson:"装置上の領域の分割、記録を管理するファイルシステム、名前空間へのマウントは違う段階です。共通の窓口から、ローカルや遠隔のファイルシステム、一時領域などにアクセスできます。共通の読み書きの窓口でも、下で引き受ける処理は対象によって異なります。",
   scenarios:[
-   {...scenario("記録装置を分け、利用できる書庫にするには何が必要ですか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.answer],"記憶の範囲、ファイルの管理、名前から使う入口を区別します。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-partition"},
+   {...scenario("記録装置を分け、利用できる書庫にするには何が必要ですか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.answer],"記憶に取った範囲、巻物の管理、名前で見つける入口を区別します。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-partition"},
    {...scenario("どの種類の書庫を使うと、近くの記録、遠い記録、作業中の記録を読めますか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.answer],"どこからデータを取り、どう見せるか考えます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-styles"},
    {...scenario("同じ窓口で帳面、知らせを流す筒、道具を開けました。三つの中身や読み方は同じですか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.answer],"Windowsで調べた種類と、実行した操作を見ます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-interfaces"},
    {...scenario("書庫を取り外す前に、どんな状態を確かめますか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.answer],"名前を探す入口、既に開いた参照、保存を待つ書込みを見ます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-vfs"},
