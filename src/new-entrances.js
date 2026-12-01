@@ -9350,7 +9350,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("値と通知をどの順に渡しますか？",flagAfterParcelReady.publish.choices,[flagAfterParcelReady.publish.answer],"受け手は通知を使って、読む時を決めます。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-publish"},
    {...scenario("どの通知を読めば、新しい値を使えますか？",flagAfterParcelReady.order.choices,[flagAfterParcelReady.order.answer],"対応する番号と順序の取り決めを両方見ます。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-order"},
-   {...scenario("同じ場所を一万回使っても、指定した値を受け取れましたか？",flagAfterParcelReady.observe.choices,[flagAfterParcelReady.observe.answer],"合った数と、別のCPU用に生成した命令を区別します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-observe"},
+   {...scenario("同じ場所を一万回使っても、指定した値を受け取れましたか？",flagAfterParcelReady.observe.choices,[flagAfterParcelReady.observe.answer],"数が一致したことと、別の計算役に向けた指図ができたことを区別します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-observe"},
    {...scenario("次に同じ棚を使ってよいのはいつですか？",flagAfterParcelReady.reuse.choices,[flagAfterParcelReady.reuse.answer],"前の値を読んだかを、受け手が確認します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-reuse"},
   ]},
  'workshop-wait-for-everyone-before-opening-the-gate':{region:'workshop',title:"四人が揃ってから、一緒に次の作業へ進む",goal:"作業の区切りで全員が揃ったことを確かめ、二回目の作業と区別しよう。",person:'lira',
