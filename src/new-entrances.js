@@ -6526,6 +6526,9 @@ export const newEntrances={
    {...scenario("準備も要求もそろっているときだけ信号を出します。どの回路を選びますか？",workshopTaskLanguagesTrials.circuit.choices,[workshopTaskLanguagesTrials.circuit.answer],"片方だけの入力も確かめます。"),operationTrial:"fpl-workshop-task-languages-circuit"},
   ]},
  'workshop-parallel-workrooms':{region:'workshop',title:"いくつもの作業台から答えを集める",goal:"仕事を分け、同じ答えになるまとめ方を選ぼう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"共同の記録棚を使うときも、必ず別々の作業場に値を送り直します。","2":"共同の棚なら、並んだ札を分けて作業する。別々の棚なら、初めに渡す値と、部分的な答えを送り合う。"},
+  },
   endingAlt:"いくつかの作業台から職人が途中の答えを持ち寄る。",
   intro:"同じ棚を使える場合と、道具が離れていて値を渡す場合で、仕事を分けて結果を集めます。",
   lesson:"並列計算では入力を分け、部分結果をまとめます。同じメモリーを読める場合と、別の場所から値を受け取る場合で、必要な処理が変わります。台が増えるときはまとめる段階とやり取りも確かめます。",
