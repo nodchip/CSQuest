@@ -7476,7 +7476,7 @@ export const newEntrances={
   },
   endingAlt:"四件の依頼を受けた工房で、複数の窓口と工程が同時に仕事を進める。",
   intro:"四人の旅人から、同じ長さの加工が必要な注文が届きます。一人の係が順に加工する方法と、別の受付や係が引き受ける方法があります。返事を待つ時間と、計算に使う時間も分けて考えてください。",
-  lesson:"サービスでは、別々の依頼を複数のサーバーやスレッドへ割り当てられます。一つのスレッドでも、一件目が通信などを待つ間に別の依頼を扱えます。計算を同時に進める場合は別の実行の枠が必要です。受付、加工、返事などを別の担当にして工程を重ねるパイプラインもあります。",
+  lesson:"サービスでは、別々の依頼を複数のサーバーやスレッドへ割り当てられます。一つのスレッドでも、一件目が通信などを待つ間に別の依頼を扱えます。計算を同時に進める場合は別の実行の枠が必要です。受付、加工、返事などを別の担当にして工程を重ねるパイプラインもあります。 試行では、HTTP サーバーが一件目の応答を返す前に二件目を受け付けられるかも確認しました。",
   scenarios:[
    {...scenario("一つの受付所で一人が計算すると、最後の返事は何拍で出ますか？",workshopFourOrdersAtTheCountersTrials.one.choices,[workshopFourOrdersAtTheCountersTrials.one.answer],"依頼一件の加工には4拍かかります。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-one"},
    {...scenario("受付所の数と一か所あたりの係を増やしたら、4件の終了はどう変わりますか？",workshopFourOrdersAtTheCountersTrials.multiple.choices,[workshopFourOrdersAtTheCountersTrials.multiple.answer],"どの係も別々の注文を担当できます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-multiple"},
