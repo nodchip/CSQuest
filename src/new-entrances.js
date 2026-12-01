@@ -5796,11 +5796,12 @@ export const newEntrances={
   ]},
  'workshop-grammar-repair':{region:'workshop',title:"途中で止まる読み取り機の決まりを直す",goal:'同じ巻物を受け取りながら、その巻物が表す計算の順も保とう。',person:'lira',
   choiceLabels:{
+   0:{"1":"E では最初に num を一つ置く。続く R では - num の組をいくつでもつなぎ、何も置かず終えられる","2":"E では R だけを置く。R は - num の組をつなぐか、何も置かない。何も書かない巻物を通しても、通る並びは変わらない"},
    1:{"2":"最初に同じ規則へ戻る形に直し、次が num でもいつも E → E - num を選びます。"},
   },
   endingAlt:'机に絡まった木の枝をほどいたリラと旅人が、灯った札を三枚、左から並べる。',
   intro:"古い読み取り機は、巻物の読み方を足しても、最初の数字にたどり着けません。リラと決まりを組み直して、前に使えた巻物も読めるか、計算の答えが変わっていないかを試しましょう。",
-  lesson:'左再帰では、規則の左辺と同じ記号が右辺の先頭に現れます。単純なトップダウン解析でその規則を選び続けると、入力を一つも読みません。最初に数を読み、続く部分を別の規則へ移すと、次の札が見えてから分岐できます。文法を変えたあとも、計算用の木を左から組んで引き算の順を保てます。',
+  lesson:'左再帰では、規則の左辺と同じ記号が右辺の先頭に現れます。単純なトップダウン解析でその規則を選び続けると、入力を一つも読みません。最初に数を読み、続く部分を別の規則へ移すと、次の札が見えてから分岐できます。文法を変えたあとも、計算用の木を左から組んで引き算の順を保てます。 左再帰 E → E - num | num を取り除く例では、E → num R、R → - num R | ε と書けます。ε は空列で、引き算が後に続かない場合の終わりを表します。',
   scenarios:[
    {...scenario('E → E - num | num を、数を先に読む規則に変えます。元の規則と同じ列を作れる組はどれですか？',workshopGrammarRepairTrials.language.choices,[workshopGrammarRepairTrials.language.answer],'最初に数字が一つあります。引く記号と次の数字は、組にして繰り返します。'),operationTrial:'fpl-workshop-grammar-repair-language'},
    {...scenario('規則を組み直すと、先読み表の衝突が消えました。最初の数を読んだあと、何を見て操作を選びますか？',workshopGrammarRepairTrials.parse.choices,[workshopGrammarRepairTrials.parse.answer],'先を読んで減算記号が見える場合と、巻物の末尾の場合を分けます。'),operationTrial:'fpl-workshop-grammar-repair-parse'},
