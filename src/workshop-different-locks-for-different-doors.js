@@ -24,7 +24,7 @@ function result(id,enabled){
  return testProtection(state,id).results[id]==='blocked'?'防ぐ':'この道は残る';
 }
 const layers={
- caption:'記録が異なる道から扱われる場合の保護',
+ caption:'同じ記録に別の経路から触れるときの守り方',
  columns:['確認する場面','対象ごとの権限のみ','媒体・起動・受付の保護'],
  rows:[
   ['disk','媒体の保存内容を守る'],
