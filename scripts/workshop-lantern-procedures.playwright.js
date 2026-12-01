@@ -47,7 +47,7 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='trace declarations, command effects, loops, and the iterator end';
-   await answer([1]);await mustShow('外側を隠しています');await check();
+   await answer([1]);await mustShow('作業室で1を足したとき、壁の板は変わりません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('inner assignment changed the outer declaration');
    await choice(1).click();await answer([0]);await mustShow('壁の板（戻った直後）');await check();
    await answer([1]);await mustShow('function が返す数');await check();
