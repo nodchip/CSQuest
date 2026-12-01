@@ -8007,7 +8007,7 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が二つの作業机を使い、記録の札と砂時計で作業が終わるまでを比べている。",
   intro:"台帳をまとめて頼む日と、小分けに頼む日で、かかる時間が違うの。同じ量なのにどこで差がつくのか、一緒に測ってみない？",
-  briefing:"小分けに依頼すると、そのたびにOSの入口を往復します。元の仕事に戻る際、以前使った記録が手元に残っていない場合もあります。二つの影響を一つずつ確かめます。 OSの入口、記憶の再利用、CPUの保護にかかる費用を分けよう。",
+  briefing:"頼みごとを小分けにすると、管理役の入口をそのたびに往復します。元の仕事に戻ると、前の控えが手元にないこともあります。入口を通る負担と、控えを使い直す時間、計算台の守りにかかる手間を分けます。",
   lesson:"OSの境界を通る処理と、別の作業の状態を保存して復元する処理には費用がかかります。仕事に戻ったときは、データキャッシュや番地の変換を覚えておくTLBの状態も影響します。Spectreへの緩和策の費用は、CPUやOS、負荷、選んだ緩和策で変わります。ユーザーモードからカーネルモードへ移る処理と、実行する仕事自体を切り替える処理は別に測れます。",
   scenarios:[
    {...scenario("境界を一往復するのに2刻、ほかの仕事に30刻かかるとき、頼み方を変えると何刻になりますか？",workshopMeasureTheCostOfCrossingTheGateTrials.cost.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.cost.answer],"10往復と4往復を比べます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-cost"},
