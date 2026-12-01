@@ -15966,7 +15966,7 @@ export const newEntrances={
  'workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret':{region:'workshop',title:"秘密を見せずに持っていることを示し、後出しできないようにしよう",goal:"新しい問いで相手を確かめる、秘密を伏せたまま証しを示す、後から選び直せない封をする方法を選ぶ",person:'lira',
   endingAlt:"工房の扉は、前の通行の返事を使えないようにします。集いでは、後から別の答えへ替えられない札も作ります。",
   intro:"工房の扉は、前の通行の返事を使えないようにします。集いでは、後から別の答えへ替えられない札も作ります。",
-  lesson:"認証の問いに新しさを使う方法、証明で秘密の根拠を明かさない方法、決めた内容を後で変えられないようにする方法は、別々の性質を守ります。",
+  lesson:"認証の問いに新しさを使う方法、証明で秘密の根拠を明かさない方法、決めた内容を後で変えられないようにする方法は、別々の性質を守ります。 コミットメントの隠蔽性は内容を開示するまで秘密にし、束縛性はあとから違う内容として開示することを防ぎます。",
   scenarios:[
    {...scenario("前の通行の返事を覚えた人がいても、今の通行を同じ返事では通れなくするには何を使いますか？",challengeZeroKnowledgeCommitment.observe.choices,[challengeZeroKnowledgeCommitment.observe.answer],"問いと返事"),operationTrial:"fpl-workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret-observe"},
    {...scenario("投票の前に答えを変えられないようにし、答えそのものは後まで伏せたいときは何を使いますか？",challengeZeroKnowledgeCommitment.review.choices,[challengeZeroKnowledgeCommitment.review.answer],"秘密を扱う二つの道具"),operationTrial:"fpl-workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret-review"},
