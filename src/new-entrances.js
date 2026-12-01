@@ -14784,7 +14784,7 @@ export const newEntrances={
  'workshop-compare-an-api-for-consistency-composition-and-extending-it':{region:'workshop',title:"木札と荷物の予約を受ける窓口を比べる",goal:"予約を確認したり変えたりするときに、覚えた使い方が通じるかを確かめる",person:'lira',
   endingAlt:"工房は木札と荷物の予約を受ける窓口を作ります。以前覚えた使い方が新しい操作でも使え、確認や変更を組み合わせられるかを見ます。",
   intro:"工房は木札と荷物の予約を受ける窓口を作ります。以前覚えた使い方が新しい操作でも使え、確認や変更を組み合わせられるかを見ます。",
-  briefing:"二つのAPIの設計を比べます。似た操作で使い方が一貫しているか、操作を組み合わせたり、新しい操作を追加したりできるかを確かめます。",
+  briefing:"二つの窓口で、似た仕事の頼み方がそろっているか見ます。仕事をつなげたり、次にできることを増やしたりできるかも比べます。",
   lesson:"一貫したAPIでは、似た操作の入力、単位、結果やエラーに共通の意味があります。別の道具で使う慣習も考えます。組み合わせる操作の入出力が合い、新しい機能を加えても既存の使い方が続くかを確かめます。",
   scenarios:[
    {...scenario("同じような操作を覚え直さず使えるのはどちらですか？",compareApiConsistencyAndGrowth.observe.choices,[compareApiConsistencyAndGrowth.observe.answer],"木札と荷物で同じことを頼む操作"),operationTrial:"fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-observe"},
