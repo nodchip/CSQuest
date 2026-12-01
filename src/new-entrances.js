@@ -9950,7 +9950,7 @@ export const newEntrances={
    {...scenario("22.3%は、何の一部の割合ですか？",weighPartsTakenBack.stats.choices,[weighPartsTakenBack.stats.answer],"推計した年と、正式な回収として記録された量を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-stats"},
    {...scenario("質量が減ったことを、どう環境影響に結び付けて報告しますか？",weighPartsTakenBack.bound.choices,[weighPartsTakenBack.bound.answer],"部材の質量と、排出の単位を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-bound"},
   ]},
- 'workshop-count-all-the-power-used-by-the-computing-hall':{region:'workshop',title:"計算室と施設の電力を数える",resultTitle:"工房の仕事を置く施設を選べました",goal:"同じ一日分の仕事に、道具と建物が使う電気を数え、場所による排出の違いを比べる",person:'lira',
+ 'workshop-count-all-the-power-used-by-the-computing-hall':{region:'workshop',title:"計算室と施設の電力を数える",resultTitle:"工房の仕事を置く施設を選べました",goal:"同じ仕事を一日続けたときの電気の量を、道具と建物の両方で数える。場所を変えたときの排出量も比べる",person:'lira',
   choiceLabels:{
    0:{"0":"並列の計算台が動く間の電力が大きいので、どの案でも一日に使う電力量が必ず大きくなる。","1":"一日の仕事をそろえ、作業中・待機中、保存、通信にかかる電力量を足す。今回は並列の計算台を休ませる案が、計算や通信の機器で使う電力量を最も減らす。"},
   },
