@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=authenticatedKeyAgreement;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["各自が相手の公開値を受け取って計算した","両者の32バイトが一致した","この実験では図の二地点で相手の公開値を正しく渡した。認証は別に必要"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["用途ごとに規格が異なり、整数の因数分解が背景にある","曲線上の鍵合意。単独では相手の認証をしない","仕様で定めた、公開値を認証する既知のプロトコル"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["用途ごとに規格が異なり、整数の因数分解が背景にある","曲線上の鍵合意。単独では相手の認証をしない","見本で決められた手順で、相手から受け取った値が本人のものか確かめる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
