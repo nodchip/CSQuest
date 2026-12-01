@@ -8107,10 +8107,10 @@ export const newEntrances={
   },
   endingAlt:"工房で管理係が作業を見守る中、仲間が正常な写しを取り出して台帳を照合している。",
   intro:"工房に、記憶の仕組みと印刷の道具に関する二種類の知らせが届きました。別の棚では最新の台帳が壊れています。どの知らせが使っている道具に関係し、どの写しなら作業を再開できるか確かめましょう。",
-  briefing:"公開されたOSの問題を分類し、修正と台帳の復元を選ぼう。",
+  briefing:"作業台の管理役に何が起きたかを告知から読み取ります。必要な修理と、台帳を元に戻す方法を選びましょう。",
   lesson:"公開されている保守情報には、影響するOSや機能、起こり得る影響、修正の適用方法があります。機能を守るための更新と、失った記録を取り戻すためのバックアップは役割が異なります。正常な写しから戻し、記録と仕事の両方を照合します。カーネルのメモリ管理の問題と、印刷サービスの問題では、影響する機能や更新対象が異なります。",
   scenarios:[
-   {...scenario("二つの保守のお知らせは、どの仕組みと権限に関係していますか？",workshopRestoreAfterAMaintenanceNoticeTrials.advisories.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.advisories.answer],"カーネルが管理する記憶と、印刷の依頼を受けるサービスを分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-advisories"},
+   {...scenario("二つの保守のお知らせは、どの仕組みと権限に関係していますか？",workshopRestoreAfterAMaintenanceNoticeTrials.advisories.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.advisories.answer],"作業台の土台が帳面の置き場を守る仕事と、印刷を受け付ける仕事を分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-advisories"},
    {...scenario("どこを通る依頼かによって、何を守りますか？",workshopRestoreAfterAMaintenanceNoticeTrials.path.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.path.answer],"使う機能、持っている権限、修正を提供する側を見ます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-path"},
    {...scenario("いつ取った写しなら、正常な台帳を戻せますか？",workshopRestoreAfterAMaintenanceNoticeTrials.restore.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.restore.answer],"写した時点が更新の前か後か、すでに壊れた後か比べます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-restore"},
    {...scenario("工房を開き直す前に、どんな確認を続けますか？",workshopRestoreAfterAMaintenanceNoticeTrials.response.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.response.answer],"仕組みの修正と、失った台帳や仕事の回復を分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-response"},

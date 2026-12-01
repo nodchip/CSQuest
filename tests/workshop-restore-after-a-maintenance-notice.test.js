@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopRestoreAfterAMaintenanceNoticeTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[2,0,1,2]);
  assert.deepEqual(trials.advisories.run([trials.advisories.answer].flat()).plot.rows.map(r=>r[0]),["LinuxのDirty COW（CVE-2016-5195）","WindowsのPrintNightmare（CVE-2021-34527）"]);
- assert.deepEqual(trials.path.run([trials.path.answer].flat()).plot.rows.map(r=>r[0]),["同じ機械で利用者からカーネルへの依頼","印刷などのサービスへの依頼","OSが動く前の保守"]);
+ assert.deepEqual(trials.path.run([trials.path.answer].flat()).plot.rows.map(r=>r[0]),["同じ機械で、使う人の道具から管理の土台へ頼む","印刷などのサービスへの依頼","OSが動く前の保守"]);
  assert.deepEqual(trials.restore.run([trials.restore.answer].flat()).plot.rows.map(r=>r[1]),["更新前","更新後","破損"]);
  assert.deepEqual(trials.response.run([trials.response.answer].flat()).plot.rows.map(r=>r[0]),["問題の影響範囲を調べ、必要に応じて分離","提供元が直した更新を確認する","正常な写しを別に戻し、照合する"]);
 });
