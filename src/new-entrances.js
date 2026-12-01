@@ -6990,9 +6990,12 @@ export const newEntrances={
    {...scenario("長さが後から分かる箱を運ぶには、何を一緒に入れますか？",workshopProofsAndSizedRowsTrials.packageRows.choices,[workshopProofsAndSizedRowsTrials.packageRows.answer],"数と、その数に合う列を見ます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-packageRows"},
   ]},
  'workshop-same-choice-after-mapping':{region:'workshop',title:"品の姿が変わっても、同じ側を選ぶか確かめる",goal:"品の姿を変える前後で、同じ品が選ばれる条件を調べる",person:'lira',
+  choiceLabels:{
+   3:{"0":"Rust で値の種類を表す目印を使えば、どんな手順でもこの言い方が成り立ちます。","1":"値の種類を表す目印だけを見て決めず、実際の種類や外の状態によって仕事を変えていないか確かめます。"},
+  },
   endingAlt:"職人が二つの石を選び、同じ石を別の色へ写して選んだ結果を比べる。",
   intro:"二つの品を受け取って一方を返す道具があります。品の姿を変えると、返す側が入れ替わる道具もあります。受け取れる品の約束から、いつ同じ側を選ぶと考えられるか調べましょう。",
-  lesson:"パラメトリシティは、ある型について具体的な特徴を使えない関数が、型を変えても一様に働くという考え方です。値を写す前と後の結果が一致することを使い、手本で分かった選択を別の値に移せます。型を調べる操作が使える言語では前提を確かめます。",
+  lesson:"パラメトリシティは、ある型について具体的な特徴を使えない関数が、型を変えても一様に働くという考え方です。値を写す前と後の結果が一致することを使い、手本で分かった選択を別の値に移せます。型を調べる操作が使える言語では前提を確かめます。Rust の型引数を使う場合も、具体的な型の判定や外部状態を使っていないかを確かめます。",
   scenarios:[
    {...scenario("品の種類を調べず、どちらか一つを返す道具です。受け渡しの約束を手がかりに、この道具が何を返すか考えるには、どんな条件が必要ですか？",workshopSameChoiceAfterMappingTrials.assumptions.choices,[workshopSameChoiceAfterMappingTrials.assumptions.answer],"型固有の情報、外の状態、返す値について決めます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-assumptions"},
    {...scenario("値を先に変換する場合と、選んだ後に変換する場合で、結果はどうなりますか？",workshopSameChoiceAfterMappingTrials.mappings.choices,[workshopSameChoiceAfterMappingTrials.mappings.answer],"二つの道具で、どちらを選ぶかを別々に追います。"),operationTrial:"fpl-workshop-same-choice-after-mapping-mappings"},
