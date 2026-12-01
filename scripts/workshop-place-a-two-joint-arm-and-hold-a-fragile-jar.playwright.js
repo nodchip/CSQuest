@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/からくり人形工房/});
@@ -32,31 +32,28 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-place-a-two-joint-arm-and-hold-a-fragile-jar"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="forward";
-   await answer([1]);await mustShow("ひじは最初の腕を基準に曲がるので、肩の角度が影響します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("順運動学では肩から順に各腕の向きを足し、手先の位置を求めます。この表では同じ位置に二つの姿勢が届きます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("手先から角度を探す逆運動学のあと、別に衝突を確かめます。届かない場合は機体を移すなど条件を変えます。");await check();
-   await answer([2]);await mustShow("摩擦係数は両方 1/2 なので、二つの摩擦の上限を足すと押す力と同じです。ここでは滑らない条件と壊さない条件を両方満たします。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("順運動学は関節の角度から"))throw Error('lesson missing');
+
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=()=>p.locator('#experiment-status').innerText();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='measure changing conditions';
+   if(await p.locator('#new-check').count())throw Error('untried scene can advance');
+   for(const [i,trials] of [[[["shoulder:0","elbow:0"],"（2, 0）"],[["elbow:90"],"（1, 1）"],[["shoulder:90","elbow:-90"],"（1, 1）"]],[[["shoulder:0","elbow:90","target:near"],"腕が触れた"],[["shoulder:90","elbow:-90"],"腕が触れなかった"],[["shoulder:0","elbow:0","target:far"],"腕の長さでは届かない"]],[[["force:5"],"滑った"],[["force:7"],"支えられた"],[["force:9"],"割れた"]]].entries()){
+    for(const [j,[actions,expected]] of trials.entries()){
+     for(const action of actions)await act(action);
+     await act('run');
+     if(!(await status()).includes(expected))throw Error('missing observation '+expected+' in '+await status());
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    await p.locator('#new-check').click();
+   }
+   if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

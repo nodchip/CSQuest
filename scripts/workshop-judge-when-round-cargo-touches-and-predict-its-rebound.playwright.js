@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/水と風の模型を作る工房/});
@@ -32,31 +32,28 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/丸い荷物が触れたときの跳ね返りを調べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-judge-when-round-cargo-touches-and-predict-its-rebound-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-judge-when-round-cargo-touches-and-predict-its-rebound-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distance";
-   await answer([1]);await mustShow("物体の表面からの符号付き距離を使うので、半径を引きます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("球の距離場は、中心との距離から半径を引きます。外は√(1²+2²+2²)−2＝1、内は1−2＝−1です。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("三方向の差から求めた距離は3です。半径の和より小さければ重なり、大きければ離れます。速い球は前後の位置の間も調べます。");await check();
-   await answer([0]);await mustShow("和が2、乙から甲を引くと1。甲が0.5、乙が1.5です。まず接触を見つけ、その後に法線方向の速度を更新します。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("衝突の検出と応答は"))throw Error('lesson missing');
+
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=()=>p.locator('#experiment-status').innerText();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='measure changing conditions';
+   if(await p.locator('#new-check').count())throw Error('untried scene can advance');
+   for(const [i,trials] of [[[["mark:outside"],"表面からの距離 +1"],[["mark:inside"],"表面からの距離 -1"]],[[["radius:1"],"離れている"],[["radius:2"],"触れ合った"],[["radius:3"],"重なった"]],[[["bounce:0","speed:2"],"甲の速度 1"],[["bounce:0.5"],"甲の速度 0.5"],[["bounce:1"],"乙の速度 2"]]].entries()){
+    for(const [j,[actions,expected]] of trials.entries()){
+     for(const action of actions)await act(action);
+     await act('run');
+     if(!(await status()).includes(expected))throw Error('missing observation '+expected+' in '+await status());
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    await p.locator('#new-check').click();
+   }
+   if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

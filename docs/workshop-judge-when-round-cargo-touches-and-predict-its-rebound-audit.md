@@ -10,3 +10,9 @@ CS2023 の GIT-Simulation を扱う。模型では球同士が触れると、先
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Baraff and Witkin: Physically Based Modeling](https://www.cs.cmu.edu/~baraff/sigcourse/)
+
+## 操作版
+
+印の位置を変えて球表面からの符号付き距離を計る。荷の半径から接触を判定し、同じ質量の二球について、入射速度と反発の度合いを変えると衝突後の速度が変わる。
+
+`tests/workshop-measurements.test.js` で実測値と進行を確認する。`scripts/workshop-judge-when-round-cargo-touches-and-predict-its-rebound.playwright.js` は幅390px・1280pxで、途中保存・再開、条件を変えた測定、達成、結末を検証する。

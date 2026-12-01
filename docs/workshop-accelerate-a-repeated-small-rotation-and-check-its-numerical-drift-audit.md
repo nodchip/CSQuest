@@ -12,3 +12,9 @@ Node v26.13.1 の固定角、有限回の計測です。入力を変えた場合
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [ACM CS2023 Specialized Platform Development](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm)
+
+## 操作版
+
+刻みを0.003ラジアンとし、計算方法と回数を切り替えて、角度から向きを求めた回数、長さのずれ、位置のずれを出す。近似の各座標は32ビット浮動小数点数に丸める。実行時間は端末に依存するため、この実験では向きを求めた回数を計る。
+
+`tests/workshop-measurements.test.js` で実測値と進行を確認する。`scripts/workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift.playwright.js` は幅390px・1280pxで、途中保存・再開、条件を変えた測定、達成、結末を検証する。

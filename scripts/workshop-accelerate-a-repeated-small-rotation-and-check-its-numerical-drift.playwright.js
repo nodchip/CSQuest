@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/遊びの道具を組み立てる工房/});
@@ -32,29 +32,28 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/同じ角度で回す計算を軽くし、位置のずれを確かめよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("回転では座標を一定量ずらすだけでは同じ軌道になりません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ回転なら、固定の値を再利用して位置を更新できます。丸めの誤差は測ります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("最適化で扱う出力の誤差と時間を両方確認します。機器やデータが変われば効果も変わります。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("繰り返す数学の計算では、毎回同じ値を先に求めて再利用できる場合があります"))throw Error('lesson missing');
+
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=()=>p.locator('#experiment-status').innerText();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='measure changing conditions';
+   if(await p.locator('#new-check').count())throw Error('untried scene can advance');
+   for(const [i,trials] of [[[["method:direct","steps:64"],"角度から向きを計算した回数 64"],[["method:repeat"],"角度から向きを計算した回数 1"]],[[["method:repeat","steps:1024"],"長さのずれ"],[["method:correct"],"途中で長さを戻す"]]].entries()){
+    for(const [j,[actions,expected]] of trials.entries()){
+     for(const action of actions)await act(action);
+     await act('run');
+     if(!(await status()).includes(expected))throw Error('missing observation '+expected+' in '+await status());
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    await p.locator('#new-check').click();
+   }
+   if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

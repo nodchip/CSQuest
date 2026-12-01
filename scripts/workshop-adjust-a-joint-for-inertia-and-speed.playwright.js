@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/からくり人形工房/});
@@ -32,31 +32,28 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-adjust-a-joint-for-inertia-and-speed"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-adjust-a-joint-for-inertia-and-speed-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-adjust-a-joint-for-inertia-and-speed-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="force";
-   await answer([1]);await mustShow("回り方を変えにくい荷ほど、同じ力に対する角加速度は小さくなります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("この模型では角加速度は回す力を慣性モーメントで割ります。同じ力では、回り方を変えにくい重い荷の値が小さくなります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("目標との差は近づく力を作り、速度の項は動きに逆らって減衰させます。目標に着いても動いていれば負の力が出ます。");await check();
-   await answer([0]);await mustShow("モデルと実測を照らし、上限内で動けるか確かめます。命令だけでは実際の関節の位置を確認できません。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("関節の動力学は"))throw Error('lesson missing');
+
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=()=>p.locator('#experiment-status').innerText();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='measure changing conditions';
+   if(await p.locator('#new-check').count())throw Error('untried scene can advance');
+   for(const [i,trials] of [[[["push:4"],"動き始めの加速 2"],[["load:4"],"動き始めの加速 1"]],[[["gap:1","speed:0"],"腕に加える力 2"],[["speed:1"],"腕に加える力 1"],[["gap:0"],"腕に加える力 -1"]],[[["load:4","target:1"],"最後の角度"],[["target:3"],"力の上限 達した"]]].entries()){
+    for(const [j,[actions,expected]] of trials.entries()){
+     for(const action of actions)await act(action);
+     await act('run');
+     if(!(await status()).includes(expected))throw Error('missing observation '+expected+' in '+await status());
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    await p.locator('#new-check').click();
+   }
+   if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

@@ -10,3 +10,9 @@ CS2023 の AI-Robotics を扱う。二関節の手先を計算し、障害物で
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Robotics 対応表](coverage-ai-robotics.md)
+
+## 操作版
+
+肩とひじの角度から手先を求め、異なる姿勢で同一点に届くことを試す。棚との接触と到達可能性を別々に計算し、壺を押す強さに応じて、滑る、支えられる、割れる結果を出す。
+
+`tests/workshop-measurements.test.js` で実測値と進行を確認する。`scripts/workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.playwright.js` は幅390px・1280pxで、途中保存・再開、条件を変えた測定、達成、結末を検証する。

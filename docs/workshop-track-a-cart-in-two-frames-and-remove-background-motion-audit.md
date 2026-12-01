@@ -10,3 +10,9 @@ CS2023 の AI-Vision を扱う。小区画の対応から動きを見つけ、�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Vision 対応表](coverage-ai-vision.md)
+
+## 操作版
+
+三つの候補で画素値の差を足し、背景のずれを引くと荷台の見かけの移動がどう変わるか観察する。柵で隠れたときは最も近い候補との差を計っても、同じ荷台と確認できない場合を表示する。
+
+`tests/workshop-measurements.test.js` で実測値と進行を確認する。`scripts/workshop-track-a-cart-in-two-frames-and-remove-background-motion.playwright.js` は幅390px・1280pxで、途中保存・再開、条件を変えた測定、達成、結末を検証する。

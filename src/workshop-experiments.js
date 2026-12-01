@@ -1,4 +1,5 @@
 import {workshopWorkOrder} from './workshop-work-order.js';
+import {workshopMeasurements} from './workshop-measurements.js';
 
 const cisternControls = {pour: '水を注ぐ', release: '水を抜く', latch: '水槽を閉じる'};
 const cistern = {
@@ -116,6 +117,7 @@ const experiments = {
   'workshop-cistern-views': cistern,
   'workshop-shared-counter': counter,
   'workshop-ordered-crafts': workshopWorkOrder,
+  ...workshopMeasurements,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
