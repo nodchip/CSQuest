@@ -9383,7 +9383,7 @@ export const newEntrances={
   lesson:"VLIWでは、同時に出せる命令をコンパイラが束にまとめます。EPICの一例であるItaniumは、命令を束ね、どこまで並行に扱えるかを区切りで明示できます。計算を専用機に任せる時は、セットアップやデータの転送にかかる時間も含めて比べます。",
   scenarios:[
    {...scenario("先に必要な結果を守りながら、どの命令を同じ束にできますか？",benchForKindOfOrder.packets.choices,[benchForKindOfOrder.packets.answer],"それぞれがどの加算の結果を読むか見ます。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-packets"},
-   {...scenario("命令のまとめ方は、計算機ごとにどう違いますか？",benchForKindOfOrder.design.choices,[benchForKindOfOrder.design.answer],"コンパイラで決めることと、実行中に決めることを見ます。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-design"},
+   {...scenario("命令のまとめ方は、計算機ごとにどう違いますか？",benchForKindOfOrder.design.choices,[benchForKindOfOrder.design.answer],"手順書を組み立てる間に決めることと、道具を動かしてから決めることを見ます。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-design"},
    {...scenario("小口と大口で、どう道具を使い分けますか？",benchForKindOfOrder.accelerator.choices,[benchForKindOfOrder.accelerator.answer],"計算時間に、注文を預けるまでの時間を足します。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-accelerator"},
    {...scenario("工房に新しい計算台を提案するとき、何を確かめますか？",benchForKindOfOrder.proposal.choices,[benchForKindOfOrder.proposal.answer],"注文ごとのデータの依存と量を確認します。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-proposal"},
   ]},
