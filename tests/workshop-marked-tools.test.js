@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2]);
  assert.deepEqual(trials.marks.run([1]).plot.rows.map(r=>r.slice(2)),[['本体:write','記録:write → 本体:write'],['本体:repair','記録:repair → 本体:repair'],['本体:read','本体:read']]);
  assert.equal(trials.changes.run([2]).plot.rows[2][2],'記録なし');
- assert.equal(trials.alternatives.run([0]).plot.rows[2][0],'IDE のリファクタリング');
+ assert.equal(trials.alternatives.run([0]).plot.rows[2][0],'手順を整える作業台の道具');
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
