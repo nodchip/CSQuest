@@ -2,6 +2,7 @@ import {workshopWorkOrder} from './workshop-work-order.js';
 import {workshopMeasurements} from './workshop-measurements.js';
 import {workshopCircuitExperiments} from './workshop-circuit-experiments.js';
 import {workshopBlackboardExperiments} from './workshop-blackboard-experiments.js';
+import {workshopRecoveryExperiments} from './workshop-recovery-experiments.js';
 import {workshopMemoryExperiments} from './workshop-memory-experiments.js';
 import {workshopSchedulingExperiments} from './workshop-scheduling-experiments.js';
 import {workshopSearchExperiments} from './workshop-search-experiments.js';
@@ -128,6 +129,7 @@ const experiments = {
   ...workshopSearchExperiments,
   ...workshopSchedulingExperiments,
   ...workshopMemoryExperiments,
+  ...workshopRecoveryExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;

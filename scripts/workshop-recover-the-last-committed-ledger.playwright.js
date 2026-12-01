@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,30 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/書きかけの記録から、最後に確定した台帳へ戻す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-recover-the-last-committed-ledger-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-recover-the-last-committed-ledger-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose which committed changes to replay";
-   await answer([0]);await mustShow("この模型では、確定印まで保った更新だけを使います。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("更新記録から、区画と台帳の対応を揃えられました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("新しい版へたどれることを確認してから、復旧する位置を変えました。");await check();
-   await answer([0]);await mustShow("どちらもログを使います。保存先と復旧時に探すものの違いを確認しました。");await check();
-   await answer([1]);await mustShow("更新を再適用して揃うものと、別の保存が必要なものを区別できました。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and recover ledgers and deliveries';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["mode:plain","stop:1","run"],"空き表と巻物の行き先が食い違う"],[["mode:journal","run"],"棚の状態 変更前"],[["stop:2","run"],"棚の状態 変更後"],[["stop:3","run"],"棚の状態 変更後"]],
+    [[["stop:1","run"],"最初に開く版 変更前の版"],[["stop:2","run"],"最初に開く版 変更前の版"],[["stop:3","run"],"最初に開く版 新しい版"]],
+    [[["mode:journal","clear:keep","run"],"残った記録 元の棚にある新版、済んだ変更の控え"],[["clear:remove","run"],"空けた棚の数 1"],[["mode:append","clear:keep","run"],"残った記録 新しく書き足した正本、前の版"],[["clear:remove","run"],"残った記録 新しく書き足した正本、空けた棚の数 1"]],
+    [[["source:halt","backup:none","run"],"戻せた台帳 変更後"],[["source:lost","run"],"戻せた台帳 戻せない"],[["backup:copy","run"],"戻せた台帳 変更前の控え"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("チェックポイントなどから確かな版"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

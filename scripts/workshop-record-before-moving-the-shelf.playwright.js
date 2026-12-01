@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,33 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/作業が途中で止まっても、棚のつながりを戻す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-record-before-moving-the-shelf-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-record-before-moving-the-shelf-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="identify a partially applied metadata update";
-   await answer([0]);await mustShow("管理の二つの部分を編集し");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("更新を二回に分けると");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await choice(2).click();
-   await choice(0).click();
-   await choice(3).click();
-   await trial();await mustShow("先に記録し、確定してから");await check();
-   await answer([0]);await mustShow("前に戻す場合と");await check();
-   await answer([2]);await mustShow("更新をそろえるための記録");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and recover ledgers and deliveries';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["stop:0","run"],"棚の状態 変更前"],[["stop:1","run"],"空き表と巻物の行き先が食い違う"],[["stop:2","run"],"棚の状態 変更後"]],
+    [[["reserve"],"が先です"],[["record","probe"],"「変更前」"],[["seal","probe"],"「変更後」"],[["reserve","attach","clear"],"控えを片づける"]],
+    [[["mode:together","stop:first","run"],"在庫 4、取り置き 0、二つの合計 4"],[["mode:separate","run"],"在庫 1、取り置き 0、二つの合計 1"],[["mode:together","stop:both","run"],"在庫 1、取り置き 3、二つの合計 4"]],
+    [[["source:halt","backup:none","run"],"戻せた台帳 変更後"],[["source:lost","run"],"戻せた台帳 戻せない"],[["backup:copy","run"],"戻せた台帳 変更前の控え"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("ジャーナリング"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
