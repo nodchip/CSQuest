@@ -7958,6 +7958,12 @@ export const newEntrances={
    {...scenario("工房の仕事に合う支援を選ぶには、何を比べますか？",workshopDecideWhatMaintenanceToPayForTrials.choose.choices,[workshopDecideWhatMaintenanceToPayForTrials.choose.answer],"実際に使う機械、必要な時間、誰が確かめるかを見ます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-choose"},
   ]},
  'workshop-move-before-the-old-support-ends':{region:'workshop',title:"保守が終わる道具を調べ、次の工房へ仕事を移す",goal:"更新が終わる時期と、移す仕事の依存を確認しよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"サポートが終わる日に、どの機械からも自動的に作業台の管理役が消えます。"},
+   1:{"1":"新しい作業台の管理役が起動すれば、古い台帳の形式も必ず読み取れます。","2":"管理役の更新を受けられるかに加え、使う道具、装置、台帳の形、通信が何に頼っているかを調べます。"},
+   2:{"1":"最初に元の記録を消してから、どこまで必要だったかを調べます。"},
+   3:{"0":"作業台の管理役に合わせて工房の設定も変わるため、選べる範囲、送る情報と使う目的を調べます。","1":"装置の中で行う調査、広告、遠くに借りた設備については、いつも一つの設定でまとめて決めます。"},
+  },
   endingAlt:"工房で仲間が台帳と道具を新しい仕事場へ運び、前の仕事が続けられるか確かめている。",
   intro:"長く使ってきた工房の土台は、もうすぐ修理が届かなくなります。今の道具と記録が、新しい土台で同じように使えるか調べましょう。",
   lesson:"サポートが終わっても、使っているOSがすぐ止まるとは限りません。更新を受けられる範囲が変わったときは、アプリ、道具、記録の形式、通信にどんな依存があるか調べます。写しを用意し、よく使う手順と権限を新しい環境で確かめます。",
