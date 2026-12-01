@@ -7652,10 +7652,15 @@ export const newEntrances={
    {...scenario("計算する部品や作業台が動く前に働く部品に対策をしました。同じ仕事にかかる時間は、どう確かめますか？",workshopProtectTheLayerUnderTheSystemTrials.costs.choices,[workshopProtectTheLayerUnderTheSystemTrials.costs.answer],"保護が必要な境界を、何度通るか比べます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-costs"},
   ]},
  'workshop-work-from-the-command-line':{region:'workshop',title:"灯油の記録を選び、道具から道具へ渡す",goal:"台帳から灯油の行を選び、次の道具への渡し方と作業結果を確かめる",person:'lira',
+  choiceLabels:{
+   0:{"1":"もとの記録を読む"},
+   1:{"0":"指示書に従って記録を読む場合も、人が毎回窓口で指示を打たなければ頼めません。","1":"言葉で指示する窓口では指示をつなぐ。指示書の内側からは、借りた部品を通じて帳面の扱いを頼む。","2":"言葉で指示する窓口から読んだ値と、指示書に従って帳面を開いて読んだ値は必ず違う。"},
+   2:{"1":"次に動かした係の作業場で設定を書き換えれば、最初の係の設定もいつも同じ値になります。"},
+  },
   endingAlt:"工房の仲間が二つの装置を小さな通路でつなぎ、渡した札と作業が終わった印を別々に見る。",
   intro:"台帳から灯油の記録だけを数えたいの。一つの道具で選んだ行を次の道具に渡して、ちゃんと作業が終わったか確かめてくれる？",
   briefing:"シェルで道具をつなぎ、台帳の行と終了状態を確認します。同じファイルを、プログラムからOSの窓口を通じて開いた場合と比べます。",
-  lesson:"シェルでは、OSが提供するファイルやプロセスの機能をコマンドで利用し、出力を次の処理へ渡せます。システムプログラミングでは、ライブラリのAPIなどを通して同じ機能を呼べます。データの出力、処理の終了コード、起動時に渡す環境の設定は別々に扱います。",
+  lesson:"シェルでは、OSが提供するファイルやプロセスの機能をコマンドで利用し、出力を次の処理へ渡せます。システムプログラミングでは、ライブラリのAPIなどを通して同じ機能を呼べます。データの出力、処理の終了コード、起動時に渡す環境の設定は別々に扱います。起動した子プロセスが環境変数を書き換えても、親プロセスの環境変数は自動では変わりません。",
   scenarios:[
    {...sequence("台帳から灯油の行を抜き出して数えるには、仕事をどの順につなぎますか？",workshopWorkFromTheCommandLineTrials.pipeline.choices,workshopWorkFromTheCommandLineTrials.pipeline.answer,"まずどこから行が来るか考えます。"),operationTrial:"fpl-workshop-work-from-the-command-line-pipeline"},
    {...scenario("指示を受け付ける窓口から読む場合と、道具の指示書に書いて読む場合とでは、同じ帳面にどう頼みますか？",workshopWorkFromTheCommandLineTrials.interfaces.choices,[workshopWorkFromTheCommandLineTrials.interfaces.answer],"使う窓口が違っても、同じ記録へ依頼できるか見ます。"),operationTrial:"fpl-workshop-work-from-the-command-line-interfaces"},
