@@ -17,7 +17,7 @@ const cells=collect();
 const setText=items=>[...items].join('、')||'なし';
 const summary={
  caption:'前後の位置を無視し、代入が作る指し先を合わせる',
- columns:['札','プログラム全体をまとめた指し先','この例で考えられる種類'],
+ columns:['札','手順全体を見て分かる指し先','この例で考えられる種類'],
  rows:['p','q'].map(name=>[name,setText(cells[name]),setText([...cells[name]].map(cell=>cellTypes[cell]))]),
 };
 const program={
