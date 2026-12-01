@@ -11070,6 +11070,9 @@ export const newEntrances={
    {...scenario("帯の外に写せるこの機械は、二つの入力をそれぞれどう扱いますか？",fourMachineCapabilitiesCases.unbounded.choices,[fourMachineCapabilitiesCases.unbounded.answer],"入力の外へ印を写せる機械に判定を任せる"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-unbounded"},
   ]},
  'workshop-tell-exactly-which-half-the-pattern-remembers':{region:'workshop',title:"帯のどの部分を覚える必要があるか調べる",resultTitle:"リボンの後半が前半と同じか確かめられました",goal:"二つの決まりが受け入れる帯を選び、覚えておく必要があるものを区別しましょう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"JavaScript で文字の並びを調べる働きはどれも、決まった数の状態だけを使って、見本どおりに判定できる"},
+  },
   endingAlt:"書庫の作業台で、二人の職人が織り目の繰り返す帯を並べて確かめています。",
   intro:"帯の左右の模様を0と1で表し、中央を # の印で区切りました。左右の形を調べる決まりと、左にあったものを右に探す決まりを比べます。",
   lesson:"理論の正規表現は有限状態で照合できる言語を表します。JavaScript の後方参照は捕まえた内容を照合する機能で、同じ順序を二度繰り返す列も表せます。",
