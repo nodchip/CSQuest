@@ -6909,7 +6909,7 @@ export const newEntrances={
    {...scenario("点検を共有し、灯りの道具だけに鈴を加えるにはどうしますか？",workshopTwoCharacterToolsTrials.inheritance.choices,[workshopTwoCharacterToolsTrials.inheritance.answer],"親の順序と一部に加える機能を分けます。"),operationTrial:"fpl-workshop-two-character-tools-inheritance"},
    {...scenario("状態表示の名前が二つのトレイトで同じ場合、どう区別しますか？",workshopTwoCharacterToolsTrials.traits.choices,[workshopTwoCharacterToolsTrials.traits.answer],"どちらの約束の操作が必要かを考えます。"),operationTrial:"fpl-workshop-two-character-tools-traits"},
    {...scenario("灯りを氷の台へ、地図を木の台へ置くときに何を使いますか？",workshopTwoCharacterToolsTrials.pairs.choices,[workshopTwoCharacterToolsTrials.pairs.answer],"品と台の両方を見ます。"),operationTrial:"fpl-workshop-two-character-tools-pairs"},
-   {...scenario("三つの仕組みは、処理を選ぶために何を調べますか？",workshopTwoCharacterToolsTrials.comparison.choices,[workshopTwoCharacterToolsTrials.comparison.answer],"親の順序、型の約束、引数の種類を分けます。"),operationTrial:"fpl-workshop-two-character-tools-comparison"},
+   {...scenario("三つの仕組みは、処理を選ぶために何を調べますか？",workshopTwoCharacterToolsTrials.comparison.choices,[workshopTwoCharacterToolsTrials.comparison.answer],"受け継ぐ元の順番、各種類の約束、渡されるものの種類を分けます。"),operationTrial:"fpl-workshop-two-character-tools-comparison"},
   ]},
  'workshop-modelled-machines':{region:'workshop',title:"扉と橋の決まりから道具を組み立てる",goal:"短い指示を展開し、模型から作る道具を試そう。",person:'lira',
   endingAlt:"職人が木の設計図を見ながら扉と橋の模型を確かめる。",
