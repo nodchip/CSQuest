@@ -10414,7 +10414,7 @@ const operationTrials={
 
  'archive-mobile-cloud-portable':{button:'archive-mobile-cloud-trial',label:'持ち歩く機器の使い方を比べる',success:'端末とサービスの違いを確かめられました',run:archiveMobileCloudTrials.portable.run,reference:archiveMobileCloudTrials.portable.reference,draw:drawNoticeLogicTable},
  'archive-mobile-cloud-payments':{button:'archive-mobile-cloud-trial',label:'携帯電話を使った送金の条件を調べる',success:'暮らしの中で何が使う条件になったかを比べられました',run:archiveMobileCloudTrials.payments.run,reference:archiveMobileCloudTrials.payments.reference,draw:drawNoticeLogicTable},
- 'archive-mobile-cloud-cloud':{button:'archive-mobile-cloud-trial',label:'クラウドで使う資源の特徴を選ぶ',success:'離れた設備を使う方法の違いを調べられました',run:archiveMobileCloudTrials.cloud.run,reference:archiveMobileCloudTrials.cloud.reference,draw:drawNoticeLogicTable},
+ 'archive-mobile-cloud-cloud':{button:'archive-mobile-cloud-trial',label:'外の仕事場から必要なぶん借りる理由を選ぶ',success:'離れた設備を使う方法の違いを調べられました',run:archiveMobileCloudTrials.cloud.run,reference:archiveMobileCloudTrials.cloud.reference,draw:drawNoticeLogicTable},
  'archive-mobile-cloud-models':{button:'archive-mobile-cloud-trial',label:'SaaS、PaaS、IaaS に合う使い方を選ぶ',success:'管理する役割の違いを分けられました',run:archiveMobileCloudTrials.models.run,reference:archiveMobileCloudTrials.models.reference,draw:drawNoticeLogicTable},
  'archive-mobile-cloud-continuity':{button:'archive-mobile-cloud-trial',label:'つながらない時に帳面を使う条件を決める',success:'通信と記録を合わせる手順を確認できました',run:archiveMobileCloudTrials.continuity.run},
  'archive-mobile-cloud-social':{button:'archive-mobile-cloud-trial',label:'携帯の交流と、記録を守る条件を比べる',success:'暮らしでの使いやすさと守る記録を比べられました',run:archiveMobileCloudTrials.social.run,reference:archiveMobileCloudTrials.social.reference,draw:drawNoticeLogicTable},
