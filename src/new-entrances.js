@@ -5634,7 +5634,7 @@ export const newEntrances={
    {...scenario("点灯なら数に１を足し、消灯ならそのまま返す指示です。道を選ぶ条件と、どちらの道からも返る答えは何の種類ですか？",workshopTypeRulesTrials.nested.choices,[workshopTypeRulesTrials.nested.answer],'内側の操作の入力を確かめ、分岐の両方で返る型を見ます。'),operationTrial:'fpl-workshop-type-rules-nested'},
    {...scenario("数の２と点灯の印を組にします。どんな組として書けば、一つ目と二つ目からそれぞれ何が返るか分かりますか？",workshopTypeRulesTrials.product.choices,[workshopTypeRulesTrials.product.answer],'積は二つの値を順に持ちます。取り出す方向を先に決めます。'),operationTrial:'fpl-workshop-type-rules-product'},
    {...scenario('袋には数か点灯のどちらか一つが入ります。どちらにも数を返す処理をするには何を指定しますか？',workshopTypeRulesTrials.sum.choices,[workshopTypeRulesTrials.sum.answer],'左か右かの印を残し、二つの処理で返す型をそろえます。'),operationTrial:'fpl-workshop-type-rules-sum'},
-   {...scenario("一方は数を受け取って「はい」か「いいえ」を返します。もう一方は何を受け取っても、同じ種類の値を返します。受け取るものと返すものは、どう組み合わせますか？",workshopTypeRulesTrials.functions.choices,[workshopTypeRulesTrials.functions.answer],'矢印の左と右を分け、型変数を置き換える所では同じ型を使います。'),operationTrial:'fpl-workshop-type-rules-functions'},
+   {...scenario("一方は数を受け取って「はい」か「いいえ」を返します。もう一方は何を受け取っても、同じ種類の値を返します。受け取るものと返すものは、どう組み合わせますか？",workshopTypeRulesTrials.functions.choices,[workshopTypeRulesTrials.functions.answer],'矢印の左右を分けます。同じ仮の目印には、どこでも同じ種類を当てます。'),operationTrial:'fpl-workshop-type-rules-functions'},
    {...scenario('数の列を、空の札と、数を残りの列につなぐ札で作ります。残りの部分にどんな値を入れられますか？',workshopTypeRulesTrials.recursive.choices,[workshopTypeRulesTrials.recursive.answer],'一つずつつないで、残りの部分も同じ列として読めるようにします。'),operationTrial:'fpl-workshop-type-rules-recursive'},
   ]},
  'workshop-analysis-limits':{region:'workshop',title:'通らない道まで鏡で調べる',goal:'鏡が拒む巻物を動かして比べ、どんな巻物でも実行結果を言い当てられるか考えよう。',person:'lira',
