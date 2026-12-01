@@ -11320,7 +11320,7 @@ export const newEntrances={
   },
   endingAlt:"工房の展示で、職人たちが空の様子を映す球、音を集める道具、図形を描く道具を並べています。",
   intro:"工房の展示に、天気を予測する研究、音声を文字にする研究、図形の証明を探す研究の記録が届きました。どんな問題に向き、何を調べて役立つと判断したかを確かめます。",
-  briefing:"各研究の入力・出力・評価を確認し、AI、機械学習、深層学習の関係を整理します。",
+  briefing:"それぞれの研究で、何を渡し、何が返り、どう確かめたかを見ます。規則で答えを探す方法、例から学ぶ方法、何段もの判断を重ねて学ぶ方法を見分けます。",
   lesson:"AIには規則や探索で答えを探す手法があり、データから手順を調整する機械学習も使われます。深層学習は機械学習の一部です。応用が役立つかは、入力と評価の条件を見て判断します。多数の層を持つニューラルネットワークを用いた深層学習のほかにも、機械学習の手法があります。",
   scenarios:[
    {...scenario("三つの応用が解く問題と評価をどう区別しますか？",aiExhibitionResearchCases.tasks.choices,[aiExhibitionResearchCases.tasks.answer],"記録された三つの研究例"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-tasks"},
