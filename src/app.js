@@ -9805,7 +9805,7 @@ const operationTrials={
  'fpl-workshop-named-methods-comparison':{button:'workshop-named-methods-trial',label:'名前を探す方法と固定の欄を比べる',success:'同じ受け手の動作を選ぶ二つの方式を区別できました。',run:workshopNamedMethodsTrials.comparison.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-machine-shelves-layout':{button:'workshop-machine-shelves-trial',label:'欄と余白を配置する',success:'各欄の位置と、箱一つに必要な幅を確かめられました。',run:workshopMachineShelvesTrials.layout.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-shelves-stride':{button:'workshop-machine-shelves-trial',label:'配列の要素の位置を求める',success:'一つの箱の幅を使い、どの位置に次の箱があるか分かりました。',run:workshopMachineShelvesTrials.stride.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-shelves-stride':{button:'workshop-machine-shelves-trial',label:'並べた札の置き場所を求める',success:'一つの箱の幅を使い、どの位置に次の箱があるか分かりました。',run:workshopMachineShelvesTrials.stride.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-shelves-storage':{button:'workshop-machine-shelves-trial',label:'三つの置き場と寿命を比べる',success:'呼び出しをまたぐ値と、その枠だけの値を区別できました。',run:workshopMachineShelvesTrials.storage.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-shelves-metadata':{button:'workshop-machine-shelves-trial',label:'値と枠を扱う付帯情報を選ぶ',success:'型や長さを調べる情報と、復帰や枠を扱う情報の役割を選べました。',run:workshopMachineShelvesTrials.metadata.run,draw:drawNoticeLogicTable},
 

@@ -5766,9 +5766,14 @@ export const newEntrances={
    {...scenario('outer から返った read が、次の仕事でも油の数を読みます。outer が戻った直後に、何を片付け、何を残しますか？',workshopCallFramesTrials.lifetime.choices,[workshopCallFramesTrials.lifetime.answer],'手順の途中だけ必要な値と、返された関数が使い続ける環境を分けます。'),operationTrial:'fpl-workshop-call-frames-lifetime'},
   ]},
  'workshop-machine-shelves':{region:'workshop',title:'値を置く棚の幅と目印を調べる',goal:'空ける位置、値が残る期間、その値を扱う目印を確かめよう。',person:'lira',
+  choiceLabels:{
+   1:{"2":"並んだ札の置き場所は、各灯りの数によって変わります。"},
+   2:{"1":"作業机に一度用意した手元の箱には、次に同じ手順を呼んでも、必ず前の値が残ります。"},
+   3:{"1":"使い方を知るには、道具の設計と並べた札の枚数を見る。どこから再開するかや作業机の基準は、別の手順を頼んで戻るときに使う。","2":"どの言語でも、C で並べた札の先頭を示す値を一つ渡せば、同じ場所から札の枚数を読み取れます。"},
+  },
   endingAlt:'工房の机で旅人が大きさの違う木箱を引き出しに並べ、リラが箱の間に必要な空きを示す。',
   intro:'灯りの数や印を一つの箱へまとめます。箱の並べ方によって見えない余白ができるため、次の箱の場所もずれます。作業を呼ぶたび作る値と、続けて使う値をどこに置くかも、リラに伝えてください。',
-  lesson:'アラインメントは、種類ごとに値を置ける位置の決まりです。各欄の境目や箱の末尾に余白があれば、中の値を足した数より箱の幅は大きくなります。静的な値、呼び出しの枠、ヒープの値は、作る時点と必要な期間も違います。型や長さ、戻る位置などの付帯情報を使うことで、機械は値や呼び出しを扱えます。',
+  lesson:'アラインメントは、種類ごとに値を置ける位置の決まりです。各欄の境目や箱の末尾に余白があれば、中の値を足した数より箱の幅は大きくなります。静的な値、呼び出しの枠、ヒープの値は、作る時点と必要な期間も違います。型や長さ、戻る位置などの付帯情報を使うことで、機械は値や呼び出しを扱えます。局所変数を置く呼出しフレームはその呼出しのために作るため、次の呼出しで前回の値が残ることを前提にできません。配列の要素の番地は、先頭からの添字、要素の幅や並び方で求めます。Cでは配列の先頭を示すポインタだけから配列の長さは分かりません。',
   scenarios:[
    {...scenario("幅1、4、2バイトの欄を一つの箱に並べます。置く順を入れ替えても、箱全体を7バイトにできますか？",workshopMachineShelvesTrials.layout.choices,[workshopMachineShelvesTrials.layout.answer],'欄が置ける境目と、次の箱を置くために必要な末尾の余白を確かめます。'),operationTrial:'fpl-workshop-machine-shelves-layout'},
    {...scenario("幅12バイトの箱を三つ並べ、幅8バイトの箱で並べ直す場合と比べます。０番、１番、２番の箱は、それぞれどこから始まりますか？",workshopMachineShelvesTrials.stride.choices,[workshopMachineShelvesTrials.stride.answer],'先頭から箱一つ分の幅ずつ進みます。'),operationTrial:'fpl-workshop-machine-shelves-stride'},
