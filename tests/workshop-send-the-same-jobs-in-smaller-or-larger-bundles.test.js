@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2]);
  assert.deepEqual(trials.batches.run([trials.batches.answer].flat()).plot.rows.map(r=>r[2]),["256","256","全件が一致"]);
  assert.deepEqual(trials.measure.run([trials.measure.answer].flat()).plot.rows.map(r=>r[3]),["6.58 ms","2.22 ms"]);
- assert.deepEqual(trials.fix.run([trials.fix.answer].flat()).plot.rows.map(r=>r[1]),["総処理量、待ち、送付と返答の回数","最初の札を貯める時間、遅い人の応答","束の容量、局所性、他の仕事との競合"]);
+ assert.deepEqual(trials.fix.run([trials.fix.answer].flat()).plot.rows.map(r=>r[1]),["総処理量、待ち、送付と返答の回数","最初の札を貯める時間、遅い人の応答","一束に入る仕事の数、近くの記録を使えるか、ほかの仕事と同じ道具を取り合うか"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
