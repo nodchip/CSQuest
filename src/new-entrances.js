@@ -5493,9 +5493,15 @@ export const newEntrances={
    {...scenario("別の灯りを、３ではともして、−２では消したいそうです。正負のある数を受け取れる箱を選べば、これだけで希望どおりに動きますか？",workshopTypedLanternsTrials.legal.choices,[workshopTypedLanternsTrials.legal.answer],'型が合う場合でも、出てきた灯りをひっくり返すと結果が変わります。'),operationTrial:'fpl-workshop-typed-lanterns-legal'},
   ]},
  'workshop-typing-time':{region:'workshop',title:'分かれ道の誤りを見つけて直す',goal:'使う前に調べる言語と使うときに調べる言語を比べ、誤りの場所を直そう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"Rust でも Python でも、問題のある道に進まなければ、動かす前の点検には通ります","1":"Rust では通らない道でも、使う値の種類が合わなければ点検で止まります。Python の見本では、その足し算をしない道なら最後まで進めます","2":"Python では、その足し算をしない道でも、数の種類が合わないので動く前に止まります"},
+   2:{"0":"Rust の Vec<u8> も Python の list も、入れられるのは整数だけです","2":"数だけを入れる列と、数と文字を区別できる列を作ります。Rust では数か文字かを示す印を値に添えられます。Python では混ぜて入れられるので、使うときにどう見分けるか決めます"},
+   3:{"0":"Rust も Python も、まだ用意していない手順が一つでもあれば、同じ段階で止まります","1":"Rust の見本では、adjust の中身が用意されていないので、動かせる形にできません。Python の見本は、adjust を使う道に進むと NameError になります","2":"指示書を動かす前に調べて使える形にすれば、まだ用意していない仕事がどんなものでも必ず見つかります"},
+   4:{"2":"Python は動かしながら値を調べるので、指示の書き方の間違いも、その行へ進むまでは見つかりません"},
+  },
   endingAlt:'工房でリラと旅人が、別々に分かれた木の道具の通り道を点検する。',
   intro:'灯りの仕掛けに、数と文字を足す分かれ道が残っていました。ふだんはその道を使いません。二つの言語で検査する時点を比べ、点灯に必要な数が得られるように直してください。',
-  lesson:'Rust の例は静的に型を調べるので、通らない分岐の型が合わなくても止まります。Python では使う値の種類に合わない操作を試した時点で TypeError が出ます。静的な検査で値の約束を守りやすくしても、動いた結果が目的に合うかは試します。いろいろな値を試すときは、どの値をどう使うかも決めます。',
+  lesson:'Rust の例は静的に型を調べるので、通らない分岐の型が合わなくても止まります。Python では使う値の種類に合わない操作を試した時点で TypeError が出ます。静的な検査で値の約束を守りやすくしても、動いた結果が目的に合うかは試します。いろいろな値を試すときは、どの値をどう使うかも決めます。未定義の名前を含むこの Rust の例はコンパイルが通りません。Python の例では、該当する名前を使った時点で NameError になります。',
   scenarios:[
    {...scenario("条件に当てはまるときだけ、数の６に文字で書いた「2」を足す指示書があります。今回の見本では条件に当てはまらず、その行を通りません。二つの作業台はいつ、どんな違いに気づきますか？",workshopTypingTimeTrials.timing.choices,[workshopTypingTimeTrials.timing.answer],'実行しない式でもコンパイル時に型を調べるか、式を使ったときに調べるかを考えます。'),operationTrial:'fpl-workshop-typing-time-timing'},
    {...scenario("数の６に文字で書いた「2」を足すと、うまく使えません。数の８を得るには、どの指示に直しますか？",workshopTypingTimeTrials.repair.choices,[workshopTypingTimeTrials.repair.answer],'何を渡した操作で失敗したかを確認します。文字をつなぐ方法では答えの型が変わります。'),operationTrial:'fpl-workshop-typing-time-repair'},
