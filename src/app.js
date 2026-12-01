@@ -9809,7 +9809,7 @@ const operationTrials={
  'fpl-workshop-machine-shelves-metadata':{button:'workshop-machine-shelves-trial',label:'値と枠を扱う付帯情報を選ぶ',success:'型や長さを調べる情報と、復帰や枠を扱う情報の役割を選べました。',run:workshopMachineShelvesTrials.metadata.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-call-frames-stack':{button:'workshop-call-frames-trial',label:'呼び出しと復帰の順を追う',success:'呼んだ順に枠を積み、戻る順に値を受け取れました。',run:workshopCallFramesTrials.stack.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-call-frames-native':{button:'workshop-call-frames-trial',label:'機械の枠と戻り先を確認する',success:'引数の場所、枠の基準、呼んだあとに戻る位置を見分けました。',run:workshopCallFramesTrials.native.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-call-frames-native':{button:'workshop-call-frames-trial',label:'機械の枠と戻り先を確認する',success:'数を置く場所、作業台の基準、頼んだあとに戻る場所を見分けました。',run:workshopCallFramesTrials.native.run,draw:drawNoticeLogicTable},
  'fpl-workshop-call-frames-chains':{button:'workshop-call-frames-trial',label:'静的リンクと呼び出し元を比べる',success:'値を探す範囲と、制御が戻る相手の違いを追えました。',run:workshopCallFramesTrials.chains.run,draw:drawNoticeLogicTable},
  'fpl-workshop-call-frames-lifetime':{button:'workshop-call-frames-trial',label:'関数を返したあとも使う情報を残す',success:'呼び出しの枠を返しても、後で使う環境を保てました。',run:workshopCallFramesTrials.lifetime.run,draw:drawNoticeLogicTable},
 
