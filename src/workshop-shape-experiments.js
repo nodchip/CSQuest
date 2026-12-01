@@ -6,7 +6,7 @@ const width=140,height=96;
 const dark=[36,52,68,255], gold=[247,196,92,255], blue=[97,175,223,255], teal=[65,124,132,255];
 const round=value=>Number(value.toFixed(3));
 const position=point=>'（'+point.map(round).join('、')+'）';
-function board({paths=[],dots=[],area=[]},project,caption) {
+export function board({paths=[],dots=[],area=[]},project,caption) {
   const pixels=new Uint8ClampedArray(width*height*4);
   for(let i=0;i<width*height;i++)pixels.set(dark,i*4);
   const put=(x,y,color)=>{
