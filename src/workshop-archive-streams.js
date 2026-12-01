@@ -9,8 +9,8 @@ function operate(lines,operation){
  }
 }
 const changes={
- caption:'同じファイルの元の状態から、読込み・追記・上書きを試す',
- columns:['操作','入力した内容','終わったファイル','結果'],
+ caption:'同じ巻物の初めの状態から、読む、付け足す、書き直すを試す',
+ columns:['操作','入力した内容','仕事が終わったときの巻物','結果'],
  rows:[['<：読込み','read','—'],['>>：追記','append','oil'],['>：上書き','replace','reed']].map(([name,op,line])=>{
   const {file,seen}=operate(starting,op);
   return [name,line,file.join('、'),seen];
@@ -18,7 +18,7 @@ const changes={
 };
 const blocked={
  caption:'開けない場合の終了と、もとの記録',
- columns:['操作','結果','出す診断','ファイル'],
+ columns:['操作','結果','出す診断','巻物'],
  rows:[
   ['ないファイルを読む',undefined,'read'],
   ['既存ファイルを noclobber 中に上書き',starting,'protected'],
@@ -29,7 +29,7 @@ const blocked={
  }),
 };
 const shortcuts={
- caption:'ファイルは名前で指定し、開いた先へデータを流す',
+ caption:'名前で巻物を見つけ、開いた口から値を送り込む',
  columns:['指定','つなぐ先','書いたり読んだりするもの'],
  rows:[['< origin.txt','入力','既存の内容'],['>> origin.txt','出力','末尾に追加する内容'],['2> diagnostic.txt','標準エラー','データと分けた診断']],
 };

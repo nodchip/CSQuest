@@ -6384,7 +6384,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('帳面の行を読むだけで、内容は変えたくありません。読む窓口と書く窓口のどちらで開きますか？',workshopArchiveStreamsTrials.read.choices,[workshopArchiveStreamsTrials.read.answer],'既存の内容を道具が読む向きにします。'),operationTrial:'fpl-workshop-archive-streams-read'},
    {...scenario('元の行は lamp です。末尾に oil を追記する場合と、reed で上書きする場合で、何が残りますか？',workshopArchiveStreamsTrials.write.choices,[workshopArchiveStreamsTrials.write.answer],'今ある行を残す操作と、開いた際に内容を置き換える操作を比べます。'),operationTrial:'fpl-workshop-archive-streams-write'},
-   {...scenario("存在しない帳面を読もうとする場合と、上書きを防ぐ noclobber の札を使って古い帳面に書こうとする場合を試します。それぞれどうなりますか？",workshopArchiveStreamsTrials.failure.choices,[workshopArchiveStreamsTrials.failure.answer],'書き込みが始まる前に、ファイルを開けるかどうか決まります。'),operationTrial:'fpl-workshop-archive-streams-failure'},
+   {...scenario("存在しない帳面を読もうとする場合と、上書きを防ぐ noclobber の札を使って古い帳面に書こうとする場合を試します。それぞれどうなりますか？",workshopArchiveStreamsTrials.failure.choices,[workshopArchiveStreamsTrials.failure.answer],'記録を始める前に、巻物を開けるかどうかが決まります。'),operationTrial:'fpl-workshop-archive-streams-failure'},
   ]},
  'workshop-patterned-notices':{region:'workshop',title:'荷札の書き方をそろえ、色ごとに数える',goal:'札番号と色を取り出し、一覧と集計を作ろう。',person:'lira',
   choiceLabels:{
