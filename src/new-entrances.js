@@ -7901,10 +7901,14 @@ export const newEntrances={
    {...scenario("集計が増えた日も受付を続けるには、何を確かめますか？",workshopKeepTheAccessPathsSafeTrials.review.choices,[workshopKeepTheAccessPathsSafeTrials.review.answer],"台帳の権限と、受付が使う実行時間や空きを見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-review"},
   ]},
  'workshop-restore-after-a-maintenance-notice':{region:'workshop',title:"保守のお知らせを読み、正常な台帳から仕事を再開する",goal:"工房に届いた知らせのうち関係するものを選び、台帳を戻す写しを決める",person:'lira',
+  choiceLabels:{
+   0:{"1":"印刷をする機械でも、どの作業台の管理役やサービスを使うかは確認しません。","2":"作業台の管理の土台が行う記録棚の管理と、印刷の受付では、確かめる仕組みも影響も異なります。"},
+   1:{"1":"作業台の管理役の問題は、離れた場所から来る依頼だけに限ります。"},
+  },
   endingAlt:"工房で管理係が作業を見守る中、仲間が正常な写しを取り出して台帳を照合している。",
   intro:"工房に、記憶の仕組みと印刷の道具に関する二種類の知らせが届きました。別の棚では最新の台帳が壊れています。どの知らせが使っている道具に関係し、どの写しなら作業を再開できるか確かめましょう。",
   briefing:"公開されたOSの問題を分類し、修正と台帳の復元を選ぼう。",
-  lesson:"公開されている保守情報には、影響するOSや機能、起こり得る影響、修正の適用方法があります。機能を守るための更新と、失った記録を取り戻すためのバックアップは役割が異なります。正常な写しから戻し、記録と仕事の両方を照合します。",
+  lesson:"公開されている保守情報には、影響するOSや機能、起こり得る影響、修正の適用方法があります。機能を守るための更新と、失った記録を取り戻すためのバックアップは役割が異なります。正常な写しから戻し、記録と仕事の両方を照合します。カーネルのメモリ管理の問題と、印刷サービスの問題では、影響する機能や更新対象が異なります。",
   scenarios:[
    {...scenario("二つの保守のお知らせは、どの仕組みと権限に関係していますか？",workshopRestoreAfterAMaintenanceNoticeTrials.advisories.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.advisories.answer],"カーネルが管理する記憶と、印刷の依頼を受けるサービスを分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-advisories"},
    {...scenario("どこを通る依頼かによって、何を守りますか？",workshopRestoreAfterAMaintenanceNoticeTrials.path.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.path.answer],"使う機能、持っている権限、修正を提供する側を見ます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-path"},
