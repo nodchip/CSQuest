@@ -29,7 +29,7 @@ const narrowed={
  rows:narrowing(glow(variable),2),
 };
 const wait={
- caption:'必要な変数が決まるまで、式を進めずに待つ',
+ caption:'必要な札の値が決まるまで、式を先に進めず待つ',
  columns:['別の条件から分かったこと','式を計算した結果','glow(S) = 2 を調べる'],
  rows:[['Sがまだ不明',{}],['S = Wet',{S:'Wet'}],['S = Dry',{S:'Dry'}]].map(([name,binding])=>{
   const value=reduce(glow(variable),binding);
