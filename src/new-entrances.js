@@ -6562,9 +6562,12 @@ export const newEntrances={
    {...scenario("確かめるのは在庫と、どの注文をすでに済ませたかです。二人で同じ帳面を使う案と、係同士が伝言を送り合う案を、それぞれどう組み立てますか？",workshopReservationModelsTrials.compare.choices,[workshopReservationModelsTrials.compare.answer],'確認し始めてから、どこまでを一つの更新として扱うか考えます。'),operationTrial:'fpl-workshop-reservation-models-compare'},
   ]},
  'workshop-advice-paths':{region:'workshop',title:'道具を使うときの記録を一か所にまとめる',goal:'書くときだけ記録し、成功、例外、保留を見分けよう。',person:'lira',
+  choiceLabels:{
+   0:{"1":"いくつもの書き込みで残したい共通の控えを、一つの仕掛けにまとめ、書く手順を動かすときに加えます。"},
+  },
   endingAlt:'二つの道具台で旅人とリラが木の引出しを確かめ、共通の小さな合図を一つ置く。',
   intro:'書く道具を使うたび、前後の動きを記録します。読む道具には同じ記録を付けません。正常に書く場合、故障する場合、書く前に保留する場合で、どの記録が残るか選んでください。',
-  lesson:'アスペクトは複数の操作に共通する記録をまとめます。ジョインポイントは実行中の節目です。アドバイスは実行前、正常に戻った後、例外の後、どちらでも実行する終了後などに置けます。周囲のアドバイスは内側を呼ぶか選び、この例では保留のときに本体へ進みません。',
+  lesson:'アスペクトは複数の操作に共通する記録をまとめます。ジョインポイントは実行中の節目です。アドバイスは実行前、正常に戻った後、例外の後、どちらでも実行する終了後などに置けます。周囲のアドバイスは内側を呼ぶか選び、この例では保留のときに本体へ進みません。書き込みメソッドの実行をジョインポイントとして選べば、複数のメソッドにログを追加できます。',
   scenarios:[
    {...scenario('書く時に同じ記録を付けますが、読むときは付けません。共通の処理と、適用する節目をどう置きますか？',workshopAdvicePathsTrials.scope.choices,[workshopAdvicePathsTrials.scope.answer],'どの種類の仕事に記録を使うか選びます。'),operationTrial:'fpl-workshop-advice-paths-scope'},
    {...scenario('書く本体が正常に戻る場合と、故障で例外が出る場合があります。実行前、結果別の後、どちらでも行う終了後をどう扱いますか？',workshopAdvicePathsTrials.paths.choices,[workshopAdvicePathsTrials.paths.answer],'本体を始める時点と、本体を終えた理由を分けます。'),operationTrial:'fpl-workshop-advice-paths-paths'},
