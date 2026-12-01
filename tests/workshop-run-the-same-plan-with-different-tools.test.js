@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopRunTheSamePlanWithDifferentToolsTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[2,0,1,0]);
- assert.deepEqual(trials.layers.run([trials.layers.answer].flat()).plot.rows.map(r=>r[0]),["ハードウェアとサーバー","ソフトウェアの実行環境","OSの環境","サービス","ネットワーク"]);
+ assert.deepEqual(trials.layers.run([trials.layers.answer].flat()).plot.rows.map(r=>r[0]),["ハードウェアと受付","ソフトウェアの実行環境","OSの環境","サービス","通信の道"]);
  assert.deepEqual(trials.independent.run([trials.independent.answer].flat()).plot.rows.map(r=>r[2]),["操作を始められない","見える","拒否"]);
  assert.deepEqual(trials.portable.run([trials.portable.answer].flat()).plot.rows.map(r=>r[1]),["2、4、9","2、4、9","この実験では未確認"]);
  assert.deepEqual(trials.select.run([trials.select.answer].flat()).plot.rows.map(r=>r[0]),["別のCPUの命令を動かす","特定のファイルだけを読ませる","実行する部品を複数の実行環境に移す"]);
