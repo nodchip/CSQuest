@@ -6052,6 +6052,10 @@ export const newEntrances={
    {...scenario("存在しない帳面を読もうとする場合と、上書きを防ぐ noclobber の札を使って古い帳面に書こうとする場合を試します。それぞれどうなりますか？",workshopArchiveStreamsTrials.failure.choices,[workshopArchiveStreamsTrials.failure.answer],'書き込みが始まる前に、ファイルを開けるかどうか決まります。'),operationTrial:'fpl-workshop-archive-streams-failure'},
   ]},
  'workshop-patterned-notices':{region:'workshop',title:'荷札の書き方をそろえ、色ごとに数える',goal:'札番号と色を取り出し、一覧と集計を作ろう。',person:'lira',
+  choiceLabels:{
+   1:{"0":"札番号と色を抜き出して一枚ずつ並べる。同じ A02 の行も二つ残し、札番号順に並べ直します。","2":"札を列に入れると何もしなくても札番号の順に並びます。"},
+   2:{"2":"色ごとに欄を持つ帳面に、一枚ずつ加えます。blue は3、amber は1です。"},
+  },
   endingAlt:'木の机で旅人とリラが荷札を仕分け、色をそろえた札の束と書式の違う札を別に置く。',
   intro:'荷札は lamp- に続けて、大文字一つと数字二つ、区切りの後に青か琥珀色を書きます。この形の札だけを選び、札番号順の一覧と色ごとの集計を作ってください。同じ札が二枚ある場合も、それぞれ数えます。',
   lesson:'正規表現は、行の先頭・末尾や文字の種類、繰り返し、選べる文字列を指定できます。括弧で囲んだ部分の値を、後から取り出せます。配列には順序と同じ値を保って入れられ、連想配列は色などの名前を使って件数を対応づけられます。',
