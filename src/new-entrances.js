@@ -7335,9 +7335,12 @@ export const newEntrances={
    {...scenario("増え方の記号だけで、自分の装置でかかる時間が分かりますか？",workshopHowMuchMoreWorkTrials.assumptions.choices,[workshopHowMuchMoreWorkTrials.assumptions.answer],"操作を何回するかと、一回にかかる時間を分けます。"),operationTrial:"fpl-workshop-how-much-more-work-assumptions"},
   ]},
  'workshop-track-the-slow-path':{region:'workshop',title:"近くで終わる読取りと、取り寄せる読取りを比べる",goal:"どこで待ちが増え、何が全体に響くかを数えよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"使う頁が作業棚にないとき、この例では管理役が保管庫から読み、頁の置き場所を決めて作業を再開します。","1":"手元の控えに見つからない時はすべて、作業台の管理役が保存装置へ読みに行きます。","2":"使う頁が作業棚にないときも、いつも手元の控えだけで読み終えられます。"},
+  },
   endingAlt:"工房の係が手近な棚で巻物を見つけ、別の仲間は離れた記録室から必要な巻物を持ち帰る。",
   intro:"ほとんどの読取りは早いのに、まれに長い待ちが出ると工房から相談が来ました。いつもの近い棚と、遠くへ取りに行く場合を分けます。命令が前の値を待つ場合や、作業に必要な頁を用意する場合も、回数と時間を確かめてください。",
-  lesson:"速い経路は、近くにある記録などで短く終わるよくある経路です。キャッシュミスやページフォールトは余分な段階を通る場合があり、命令が前の結果を待つと周期が増えます。どの経路が何回通り、一回にいくつ周期がかかるかを分けて全体を見ます。",
+  lesson:"速い経路は、近くにある記録などで短く終わるよくある経路です。キャッシュミスやページフォールトは余分な段階を通る場合があり、命令が前の結果を待つと周期が増えます。どの経路が何回通り、一回にいくつ周期がかかるかを分けて全体を見ます。ページフォールトではOSが対応を調べ、必要なページを保存装置から読み込むことがあります。",
   scenarios:[
    {...scenario("二つの巻物を別の棚に置くと、読取りの時間はどう変わりますか？",workshopTrackTheSlowPathTrials.paths.choices,[workshopTrackTheSlowPathTrials.paths.answer],"一度入れた写しが次の読取りまで残るか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-paths"},
    {...scenario("前の命令の結果を使うとき、待つか値をすぐ渡すとどう変わりますか？",workshopTrackTheSlowPathTrials.instructions.choices,[workshopTrackTheSlowPathTrials.instructions.answer],"どの方法でも、正しい青の値が出たか確かめます。"),operationTrial:"fpl-workshop-track-the-slow-path-instructions"},
