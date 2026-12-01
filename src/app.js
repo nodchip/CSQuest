@@ -11397,7 +11397,7 @@ const operationTrials={
  'gate-policy':{button:'gate-policy-trial',label:'６つの操作で試す',success:'許可・拒否と記録を確かめました',run:runGateLedgerPolicy},
  'order-io':{button:'valley-order-trial',label:'注文を入れて試す',success:'注文と処理結果を受け渡せました',run:runValleyOrderIO},
  'order-rules':{button:'valley-order-trial',label:'３つの注文列で試す',success:'３つの注文列を正しく処理できました',run:runValleyOrderRules},
- 'counter-build':{button:'workshop-build-trial',label:'この順で試す',success:'ビルドと実行の結果を比べました',run:choices=>runWorkshopBuildTrial('build',choices)},
+ 'counter-build':{button:'workshop-build-trial',label:'この順で試す',success:'組み上げたときと、動かしたときの結果を比べました',run:choices=>runWorkshopBuildTrial('build',choices)},
  'counter-debug':{button:'workshop-build-trial',label:'この順で試す',success:'最初に数がずれる場所を見つけました',run:runWorkshopDebuggerTrial},
  'counter-repair':{button:'workshop-build-trial',label:'この順で試す',success:'修正版の二つの結果を確認できました',run:choices=>runWorkshopBuildTrial('repair',choices)},
  'guide-notices':{button:'guide-release-trial',label:'配布する内容を確かめる',success:'利用条件と出典を確認できました',run:runGuideNoticeTrial},

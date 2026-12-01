@@ -25,7 +25,7 @@ async page=>{
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next heading lacks focus');
    await choose([0]);
    await p.locator('#workshop-build-trial').focus();await p.keyboard.press('Space');
-   if(!(await report.innerText()).includes('ビルド失敗。２番'))throw Error('build diagnosis missing');
+   if(!(await report.innerText()).includes('組み立てが止まりました。２番'))throw Error('build diagnosis missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial summary not focused');
    await choose([1]);await resume();
    if(!(await choice(1).innerText()).startsWith('2番'))throw Error('partial build steps not restored');

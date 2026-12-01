@@ -26,22 +26,22 @@ export function runWorkshopBuildTrial(phase,choices){
   const [op]=cards[choice];
   if(op==='fix-syntax'){
    source={...source,output:'return'};
-   lines.push('２番を編集しました。ビルド済みの版はまだ更新されていません。');
+   lines.push('２番の手順書を直しました。道具は組み直していません。');
   }else if(op==='fix-condition'){
    source={...source,rule:'red'};
-   lines.push('条件を編集しました。ビルド済みの版はまだ更新されていません。');
+   lines.push('手順書の条件を直しました。道具は組み直していません。');
   }else if(op.startsWith('build')){
    if(op==='build-original'&&source.output==='return'||op==='build-fixed'&&source.output!=='return'){
     lines.push('その版の指示書が用意されていません。');
    }else if(source.output!=='return'){
     failed=true;
-    lines.push('ビルド失敗。２番の命令には「返す」が必要です。');
+    lines.push('組み立てが止まりました。２番の指図には「返す」が必要です。');
    }else{
     built={...source};
-    lines.push('ビルド成功。実行できる版を更新しました。');
+    lines.push('道具を組み上げました。新しい手順で動かせます。');
    }
   }else if(!built){
-   lines.push('実行できる版がありません。ビルドの結果を確認しましょう。');
+   lines.push('動かせる道具がありません。組み立てがどこで止まったか確かめましょう。');
   }else{
    const empty=op==='run-empty',input=empty?[]:debugInputs[0];
    const actual=countFlowers(built.rule,input),expected=countFlowers('red',input);

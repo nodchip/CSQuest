@@ -22,10 +22,10 @@ test('every testable arrangement agrees with the graded build, debug and repair 
 
 test('the build diagnostic and wrong behavior are independent, and edits require a new artifact',()=>{
  const build=runWorkshopBuildTrial('build',[0,1,2,3]);
- assert.match(build.lines[0],/ビルド失敗.*２番/);
- assert.match(build.lines[2],/実行できる版を更新/);
+ assert.match(build.lines[0],/組み立てが止まりました。２番/);
+ assert.match(build.lines[2],/道具を組み上げました/);
  assert.match(build.lines[3],/期待は2枚、実際は3枚/);
- assert.match(runWorkshopBuildTrial('build',[3]).lines[0],/実行できる版がありません/);
+ assert.match(runWorkshopBuildTrial('build',[3]).lines[0],/動かせる道具がありません/);
  const stale=runWorkshopBuildTrial('repair',[0,2,1,3]);
  assert.match(stale.lines[1],/期待は2枚、実際は3枚/);
  assert.equal(stale.ok,false);
