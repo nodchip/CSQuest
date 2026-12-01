@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-give-the-guilds-records-meanings-that-can-be-combined":[["entry:guard", "run", "entry:empty", "run", "entry:bell", "run"], ["entry:empty", "run", "entry:bell", "run", "entry:guard", "run"], ["way:out", "rule:none", "run", "rule:add", "run", "way:back", "run"], ["ledger:links", "run", "ledger:types", "run", "ledger:custom", "run"]],
+  "workshop-join-two-archives-on-a-shared-place-identifier":[["key:label", "run", "key:mark", "run"], ["open:required", "run", "open:optional", "run"], ["alias:none", "run", "alias:same", "run"]],
+  "workshop-revise-the-bridge-judgment-when-a-new-notice-arrives":[["notice:pass", "run", "notice:close", "run", "notice:reopen", "run"], ["notice:pass", "weather:rain", "run", "notice:close", "run", "weather:unknown", "run"], ["received:one", "run", "received:two", "run", "received:three", "run"]],
   "workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved":[["take:1", "run", "take:2", "run"], ["rule:regular", "run", "rule:changed", "run"], ["scope:one", "run", "scope:start", "run", "scope:whole", "run"], ["order:more", "run", "order:reply", "run"]],
   "workshop-use-another-practice-game-before-picking-the-festival-move":[["policy:rate", "run", "policy:explore", "run"], ["style:first", "run", "style:best", "run"], ["purpose:practice", "run", "purpose:final", "run"]],
   "workshop-narrow-the-lantern-towers-colors-before-backtracking":[["stock:limited", "run", "stock:free", "run"], ["first:red", "run", "first:green", "run"], ["passes:0", "run", "passes:1", "run", "passes:2", "run"]],
