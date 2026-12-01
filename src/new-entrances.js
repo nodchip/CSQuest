@@ -9114,9 +9114,12 @@ export const newEntrances={
    {...scenario("続けて工房で使うとき、どんな結果を確かめますか？",coresTheForgeCanFeed.confirm.choices,[coresTheForgeCanFeed.confirm.answer],"同時に進める仕事がどれだけあるかで変わります。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-confirm"},
   ]},
  'workshop-compare-wide-and-narrow-number-slips':{region:'workshop',title:"二つの記録幅で加算を比べる",resultTitle:"小さな記録で同じ答えが出ました",goal:"同じ加算を二つの記録幅で比べ、消費と値の誤差を確かめよう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"並列の計算台の実行時間と基板の電力を別の測定量として記録し、二回の実験をそれぞれ比べる"},
+  },
   endingAlt:"工房の職人が幅の違う二種類の数字札を棚に並べ、同じ出力を返す装置の真鍮の計器を見ている。",
   intro:"工房では同じ足し算に使う数字を細い札へ写せそうです。二種類の記録で同じ答えが出るか、仕事に使うエネルギーがどれだけ変わるか、計器の記録で比べましょう。",
-  lesson:"量子化は、値を決まった刻みに近づけて記録します。8ビットの入力で転送する量を減らせる一方、丸めと範囲を越えたときの誤差が出ます。エネルギーは同じ仕事を揃え、測定区間全体の電力と時間、完了した回数から見積もります。",
+  lesson:"量子化は、値を決まった刻みに近づけて記録します。8ビットの入力で転送する量を減らせる一方、丸めと範囲を越えたときの誤差が出ます。エネルギーは同じ仕事を揃え、測定区間全体の電力と時間、完了した回数から見積もります。この例ではGPUの実行時間と、その間の基板の電力を別に観測しました。",
   scenarios:[
    {...scenario("二つの記録方式を比べる前に、何を確かめますか？",wideAndNarrowNumberSlips.sameSum.choices,[wideAndNarrowNumberSlips.sameSum.answer],"出力の件数と、二種類の処理で答えが一致するかを見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-sameSum"},
    {...scenario("横に並んだ計算台で作業にかかった時間と、台全体が使った力の平均を、それぞれどう記録しますか？",wideAndNarrowNumberSlips.samples.choices,[wideAndNarrowNumberSlips.samples.answer],"一つの値にまとめる前に、二回分の数値を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-samples"},
