@@ -8365,9 +8365,12 @@ export const newEntrances={
    {...scenario("Linuxのゲストを更新すると、どこで変化を確かめますか？",workshopMaintainTheHostAndEachGuestTrials.guest.choices,[workshopMaintainTheHostAndEachGuestTrials.guest.answer],"ゲストの版、実際の仕事、ホストの版を別々に見ます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-guest"},
   ]},
  'workshop-decide-what-maintenance-to-pay-for':{region:'workshop',title:"道具の修理と、保守を頼むための費用を比べる",goal:"公開の更新、保守の支援、修理が届くまでの仕事を区別しよう。",person:'lira',
+  choiceLabels:{
+   3:{"2":"返事が速い方なら、いつでも現在使っている作業台の管理役も対象になります。"},
+  },
   endingAlt:"工房の管理係が修理した道具を渡し、別の利用者と日々の支援について話している。",
   intro:"同じ土台を使う工房から、更新は無償で受け取れ、作業の相談には契約が要るという知らせが来ました。修理に必要な人の仕事と、何に料金がかかるかを比べましょう。",
-  lesson:"ソフトウェアと更新の配布、利用する場所での検証や支援には異なる費用があります。無償の更新と有償の支援を組み合わせる場合もあります。問題を発見できるか、応答が届く時期、修正が使える時期を別々に確認します。",
+  lesson:"ソフトウェアと更新の配布、利用する場所での検証や支援には異なる費用があります。無償の更新と有償の支援を組み合わせる場合もあります。問題を発見できるか、応答が届く時期、修正が使える時期を別々に確認します。保守契約の対象に、使っているOSとその版が入っているかも確かめます。",
   scenarios:[
    {...scenario("無償で配る更新と、保守の仕事に払う料金は何が違いますか？",workshopDecideWhatMaintenanceToPayForTrials.costs.choices,[workshopDecideWhatMaintenanceToPayForTrials.costs.answer],"受け取るものと、担当者に頼める仕事を分けます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-costs"},
    {...scenario("二時間以内に返事をする約束は、二時間で修理が終わる約束ですか？",workshopDecideWhatMaintenanceToPayForTrials.goals.choices,[workshopDecideWhatMaintenanceToPayForTrials.goals.answer],"最初の連絡、調査、試験、修正の適用を分けます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-goals"},
