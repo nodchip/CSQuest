@@ -4931,6 +4931,9 @@ export const newEntrances={
    {...scenario('学び舎と島で手立てを試した後、誰と何を見直しますか？',guideStructuralRoutesTrials.followup.choices,[guideStructuralRoutesTrials.followup.answer],'変更によって使えるようになった人と、まだ困る人を両方調べます。'),operationTrial:'sep-guide-structural-routes-followup'},
   ]},
  'guide-computing-contributors':{region:'guide',title:'計算技術を支えた三つの仕事を展示する',goal:'働いた人と共同の仕事を調べ、どんな問題を解いたかを旅行者に伝えよう。',person:'marta',
+  choiceLabels:{
+   0:{"1":"ラングレーのドロシー・ヴォーンは計算の仕事と人をまとめ、のちに FORTRAN を使う仕事をした。機械に渡した指示を試す知識と、仲間が新しい道具を学ぶことも大切だった"},
+  },
   endingAlt:'花の町の展示机で、学び手が計算機、編集する札、中継塔の模型を囲んでいる',
   intro:'集いで、計算する道具に手順を教えた人、二人で文を直せるようにした人、知らせの道を選ぶ仕掛けを作った人を紹介したいんです。記録を読んで、誰が何をしたか確かめてくれませんか？',
   briefing:'電子計算機への命令、共同編集、通信経路を選ぶ仕組みを題材に、資料から実際の貢献を確認します。',
