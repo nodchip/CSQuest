@@ -6212,6 +6212,9 @@ export const newEntrances={
    {...scenario('計算結果の保存と、条件から枝を止める工夫は、それぞれどんな仕事を減らしますか？',workshopReusedRecordsTrials.compare.choices,[workshopReusedRecordsTrials.compare.answer],'同じ問いを繰り返す場合と、一つの枝が成立しない場合を比べます。'),operationTrial:'fpl-workshop-reused-records-compare'},
   ]},
  'workshop-rules-as-input':{region:'workshop',title:'条件を渡して選び、手本から決まりを探す',goal:'条件を受け取る場合、値を絞る場合、規則を考える場合を試そう。',person:'lira',
+  choiceLabels:{
+   0:{"1":"選別の仕掛けは残して permit や lit を渡します。call が受け取った条件を使えば、答えに出てくる場所も変わります。"},
+  },
   endingAlt:'旅人とリラが二つの門の灯りへ合う覆いを選び、窓の向こうに続く道を見比べる。',
   intro:'同じ場所を、許可証と灯りの別々の条件で選別します。次に、門の数を条件から絞ります。最後に配達の手本を使い、どの道の規則が手本と新しい例を説明するか調べてください。',
   lesson:'高階の論理プログラムでは、別の述語を呼ぶ処理に引数として渡せます。制約論理では、条件を伝えると値の候補が絞られます。帰納論理プログラミングでは、既知の背景と手本から候補の規則を比較できます。新しい例は、同じ手本に合う規則の違いを調べる材料になります。',
