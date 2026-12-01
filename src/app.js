@@ -5579,7 +5579,7 @@ function debugLab(kind){
  app.querySelectorAll('[data-debug-action]').forEach(button=>button.onclick=()=>act(button.dataset.debugAction));app.querySelector('#debug-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();debugLab(kind);app.querySelector('#debug-status').focus();});app.querySelector('#debug-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));if(p.phase==='review'&&p.done)app.querySelector('#success-dialog').addEventListener('close',()=>app.querySelector('#debug-result').focus());app.querySelector('#debug-back').onclick=()=>show('choices');
 }
 function complexityLab(kind){
- const key={linear:'complexityLinearHistory',binary:'complexityBinaryHistory',compare:'complexityCompareHistory'}[kind],id=`archive-complexity-${kind}`,title={linear:'順番に本を探す',binary:'中央から本を探す',compare:'二つの探し方を比べる'}[kind],history=state[key]??[],p=replayComplexity(kind,history),cases=complexityCases[kind],task=cases[Math.min(p.scene,cases.length-1)],method=m=>m==='linear'?'順番探索':'二分探索';
+ const key={linear:'complexityLinearHistory',binary:'complexityBinaryHistory',compare:'complexityCompareHistory'}[kind],id=`archive-complexity-${kind}`,title={linear:'順番に本を探す',binary:'中央から本を探す',compare:'二つの探し方を比べる'}[kind],history=state[key]??[],p=replayComplexity(kind,history),cases=complexityCases[kind],task=cases[Math.min(p.scene,cases.length-1)],method=m=>m==='linear'?'端から一冊ずつ':'真ん中で範囲を絞る';
  const resourcePhase=kind==='compare'&&p.scene>=cases.length;
  const practice=searchResourceCases[p.scene-cases.length];
  const count=cases.length+(kind==='compare'?searchResourceCases.length:0);
