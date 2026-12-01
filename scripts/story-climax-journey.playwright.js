@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-offer-a-quiet-mode-without-demanding-private-health-records":[["mode:quiet", "gate:proof", "remember:no", "run", "gate:choice", "run", "remember:yes", "run", "mode:normal", "remember:no", "run"], ["format:rows", "run", "format:totals", "run", "format:only", "run"]],
+  "workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim":[["picture:signed", "record:none", "run", "record:ledger", "run", "picture:unsigned", "record:none", "run", "record:mixed", "run"], ["label:actual", "person:hold", "run", "label:recreated", "person:claim", "run", "person:hold", "run"]],
+  "workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause":[["set:a", "run", "set:b", "run", "set:both", "run"], ["light:original", "fallback:no", "run", "light:same", "run", "fallback:yes", "run"]],
   "workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings":[["stop:end", "view:cover", "run", "stop:hand", "run", "view:open", "run"], ["room:clear", "stop:hand", "view:open", "run", "room:blocked", "stop:end", "view:cover", "run", "stop:staff", "view:open", "run"]],
   "workshop-decide-whether-face-recognition-is-justified-at-a-museum-door":[["method:token", "run", "method:one", "run", "method:all", "run"], ["recheck:off", "alternative:slow", "run", "recheck:on", "run", "alternative:equal", "run"]],
   "workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward":[["style:blank", "run", "style:guess", "run"], ["rate:4", "mark:same", "run", "rate:8", "run", "rate:4", "mark:marked", "run"]],
