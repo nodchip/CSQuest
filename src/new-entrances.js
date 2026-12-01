@@ -15617,9 +15617,12 @@ export const newEntrances={
    {...scenario("投票の前に答えを変えられないようにし、答えそのものは後まで伏せたいときは何を使いますか？",challengeZeroKnowledgeCommitment.review.choices,[challengeZeroKnowledgeCommitment.review.answer],"秘密を扱う二つの道具"),operationTrial:"fpl-workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret-review"},
   ]},
  'workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares':{region:'workshop',title:"役割に合う秘密の道具を選び、二人の札で封印を開こう",goal:"秘密にしたいものを見分け、小さな札の数を法11で照合します。",person:'lira',
+  choiceLabels:{
+   2:{"0":"中身から作った印は照合に使う。配った札は一枚だと元の値を戻せない。札を誰が保管するかも別に決める","1":"中身から作った照合の印だけを渡せば、受け取った人は必ず元の中身に戻せる"},
+  },
   endingAlt:"三人の保管係に札を分け、二人が集まったときだけ復元できる模型があります。使う人が選んだ品や、他の人と集計する値も守りたいと考えています。",
   intro:"三人の保管係に札を分け、二人が集まったときだけ復元できる模型があります。使う人が選んだ品や、他の人と集計する値も守りたいと考えています。",
-  lesson:"暗号プロトコルは、選択を明かさず受け取ることや、入力を渡さず計算することなどをそれぞれ扱います。秘密分散の模型では、必要な枚数の札があれば元の値を復元できます。",
+  lesson:"暗号プロトコルは、選択を明かさず受け取ることや、入力を渡さず計算することなどをそれぞれ扱います。秘密分散の模型では、必要な枚数の札があれば元の値を復元できます。秘密分散の札を組み合わせて元の値を復元することと、一方向のハッシュ値から原文を復号することは別です。",
   scenarios:[
    {...scenario("選んだ一つの品を受け取り、受け渡す人にどれか知られない方法と、元の記録を渡さず合計だけ得る方法はどれですか？",privateComputationAndSharing.observe.choices,[privateComputationAndSharing.observe.answer],"伝えるものを限る二つの目的"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-observe"},
    {...scenario("法11で作った札 (1,7) と (2,10) から、元の数を選びます。二つの値の差は３です。",privateComputationAndSharing.review.choices,[privateComputationAndSharing.review.answer],"二枚から切片を求める"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-review"},
