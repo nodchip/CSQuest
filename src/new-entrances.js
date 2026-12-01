@@ -16570,7 +16570,7 @@ export const newEntrances={
   lesson:"マイクロコントローラーは計算、記憶、タイマー、入出力などを小さな機器にまとめます。初期化から使う状態と時点を決め、ビルドと実際の動作の検証を分けます。開発用の機械で動いても、対象機器で使えるメモリの上限を別に確かめます。",
   scenarios:[
    {...scenario("計算機と時計の模型を動かすために、どの部品を対応させますか？",microcontrollerLanternApplication.observe.choices,[microcontrollerLanternApplication.observe.answer],"機器の中の役割"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-observe"},
-   {...scenario("灯りの指示書から、装置で動かせる版ができました。この時点で何が分かり、あと何を確かめる必要がありますか？",microcontrollerLanternApplication.review.choices,[microcontrollerLanternApplication.review.answer],"機器向けビルドと実行の確認"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-review"},
+   {...scenario("灯りの指示書から、装置で動かせる版ができました。この時点で何が分かり、あと何を確かめる必要がありますか？",microcontrollerLanternApplication.review.choices,[microcontrollerLanternApplication.review.answer],"灯りの道具に合わせて手順を組み立て、実際に動かして確かめる"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-review"},
   ]},
  'workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop':{region:'workshop',title:"急な合図をすぐ記録し、時間のかかる仕事は後で行おう",goal:"何を合図に作業を止め、何をすぐ済ませ、何を後に回して元の仕事に戻るかを決める。",person:'lira',
   choiceLabels:{
