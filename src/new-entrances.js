@@ -15714,6 +15714,9 @@ export const newEntrances={
    {...scenario("RSA と Diffie–Hellman 系の方式を比べると、どの説明が合っていますか？",authenticatedKeyAgreement.review.choices,[authenticatedKeyAgreement.review.answer],"用途と前提"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-review"},
   ]},
  'workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature':{region:'workshop',title:"荷の連絡が変わっていないことと、誰の署名かを確かめよう",goal:"手紙が変わっていないことと、誰が署名したかを確かめる",person:'lira',
+  choiceLabels:{
+   0:{"0":"信頼できる照合の印は中身を照らし合わせるため、正しい鍵を使った署名は書いた人の鍵と中身を確かめるために使う","2":"手紙に添えられた、誰が作ったか分からない照合の印だけで、書いた係の名前まで確定する"},
+  },
   endingAlt:"工房は手紙の短い目印と、係しか作れない署名を使います。受取人は、係の公開鍵をすでに正規の登録簿で確認しています。",
   intro:"工房では、手紙が変わっていないか確かめる短い印と、係が残す署名を使うの。受け取った人が、それぞれの印で何を確かめられるか見てくれる？",
   briefing:"受取人は、署名した係の公開鍵を正規の登録簿ですでに確認しています。手紙のハッシュと署名の照合結果を比べます。",
