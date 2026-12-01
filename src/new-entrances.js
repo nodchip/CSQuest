@@ -8891,7 +8891,7 @@ export const newEntrances={
   },
   endingAlt:"工房の弟子二人が、同じ幅の仕切りを持つ箱に印・数・旗の部品と名前の札を並べている。",
   intro:"別の工房に、品物の数と旗、名前を記した台帳を渡します。まず自分たちの棚のどこに値があるか探し、それから別の棚でも読めるように渡す順番を決めましょう。",
-  briefing:"文字の札は UTF-8 と UTF-16 の二通りの書き方を比べます。",
+  briefing:"文字を同じ意味で受け渡せるよう、UTF-8 と UTF-16 の二通りの見本を比べます。",
   lesson:"配列の中のレコードにある欄は、配列の先頭から何件進むかと、その欄が1件の中のどこにあるかで見つけられます。文字列として使うバイトの数は、UTFの種類で変わります。別の機械へ渡す記録では、メモリにある並びとは別に、欄の幅や順番を決めます。",
   scenarios:[
    {...scenario("同じ三つの欄を二つの順番に並べると、大きさはどうなりますか？",recordsAnotherShopCanRead.record.choices,[recordsAnotherShopCanRead.record.answer],"いくつかの欄は、置く位置の制約に合わせて余白が入ります。"),operationTrial:"fpl-workshop-pack-records-so-another-shop-can-read-them-record"},
