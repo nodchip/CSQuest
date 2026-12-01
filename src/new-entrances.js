@@ -4646,6 +4646,9 @@ export const newEntrances={
    {...scenario('今度は、声が届きにくい地区にも知らせや意見を伝える機会を広げます。便利さを保ちつつ、今の案を利用できない人にはどんな手段を残しますか？',guideNetworkAccessTrials.commitment.choices,[guideNetworkAccessTrials.commitment.answer],'接続する条件と、その手段がなくてもできることを考えます。'),operationTrial:'sep-guide-network-access-commitment'},
   ]},
  'archive-calculation-instruments':{region:'archive',title:'電子計算機より前の道具を展示する',goal:'資料を比べ、日や数、計算する手順をどんな方法で表したか調べる',person:'aoi',
+  choiceLabels:{
+   6:{"1":"式を書き換える見本と帯を読み書きする見本は、どんな計算ができるかを調べる道具です。ゲーデルは決まりから何を証明できるかを調べました。"},
+  },
   endingAlt:'アオイと見習いが、古い歯車の破片と再現した装置、時計を分けて書庫の展示に並べる',
   intro:'書庫に、石の配置を写した紙、歯車の破片、時計、計算の巻物が集まりました。電子計算機が生まれる前、何をどう調べたか分かるように展示しましょう。',
   lesson:'日や時間を測る道具、手で計算する手順や表、機械や記号で計算する考え方は、それぞれ別の問題に使われました。残った破片、設計や証明、実際に動いた装置を区別し、誰が作り、どこで使ったかを資料から確かめます。',
