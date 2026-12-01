@@ -15962,6 +15962,9 @@ export const newEntrances={
    {...scenario("見本のボタンと、変わった案内を操作できました。どのように報告しますか？",webStandardsNoticeReview.review.choices,[webStandardsNoticeReview.review.answer],"見本を操作して確かめる範囲"),operationTrial:"fpl-workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-review"},
   ]},
  'workshop-keep-public-schedules-separate-from-private-web-booking-records':{region:'workshop',title:"公開する時刻と、本人だけが使う予約の内容を分けよう",goal:"誰に何を送るか、予約を変えられるのは誰か、何を保管庫に残すかを決める。",person:'lira',
+  choiceLabels:{
+   0:{"1":"届ける知らせに封をすれば、誰が予約を尋ねても、台帳のどの行でも見せてよい"},
+  },
   endingAlt:"港の案内所は、誰でも時刻を読めて、本人は自分の予約だけを変更できます。予備の案内を置くことと、名簿を残す範囲も決めます。",
   intro:"港の案内所は、誰でも時刻を読めて、本人は自分の予約だけを変更できます。予備の案内を置くことと、名簿を残す範囲も決めます。",
   lesson:"Web の案内を作るときは、通信、受付での認可、ブラウザーへ渡す内容と保管を分けます。公開用の情報と本人用の応答を分け、収集と保管は目的に合わせます。",
