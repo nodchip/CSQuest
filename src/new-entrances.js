@@ -9324,7 +9324,7 @@ export const newEntrances={
   lesson:"命令レベル並列性は、一つの命令列の中で複数の命令を重ねられる性質です。先の値を本当に必要とする命令は待ちます。同じレジスタ名を使うことだけで競合する場合は、内部で異なる保存先を使い、プログラムに見える結果を保てます。",
   scenarios:[
    {...scenario("二台で同じ刻に始められるのはどの仕事ですか？",independentOrdersFirst.schedule.choices,[independentOrdersFirst.schedule.answer],"前の計算が作った値を使うか見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-schedule"},
-   {...scenario("計算台の手元で同じ名前の箱を使うとき、どの順番を守りますか？",independentOrdersFirst.rename.choices,[independentOrdersFirst.rename.answer],"後の命令が、前の命令の結果を読むのかを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-rename"},
+   {...scenario("二つの指示に同じ記録欄の名前が出てきます。前の指示で書いた数を、次の指示が読むかどうかで、守るべき順番は変わりますか？",independentOrdersFirst.rename.choices,[independentOrdersFirst.rename.answer],"後の命令が、前の命令の結果を読むのかを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-rename"},
    {...scenario("同じ400命令でも、完了までの刻数が違うのはなぜですか？",independentOrdersFirst.model.choices,[independentOrdersFirst.model.answer],"二通りで仕事を動かしたときの答えと、使う小棚を見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-model"},
    {...scenario("先に終わった命令は、どの時点で結果にしてよいですか？",independentOrdersFirst.commit.choices,[independentOrdersFirst.commit.answer],"試しに指図をこなす時と、そこで出た答えを正式な結果にする時を分けます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-commit"},
   ]},
