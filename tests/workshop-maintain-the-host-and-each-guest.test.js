@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopMaintainTheHostAndEachGuestTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,2,0,1]);
  assert.deepEqual(trials.timeline.run([trials.timeline.answer].flat()).plot.rows.map(r=>r[0]),["GNU計画の1983年の告知","Linux 0.01の1991年の公開","Linux 0.12のリリースノート"]);
- assert.deepEqual(trials.distribution.run([trials.distribution.answer].flat()).plot.rows.map(r=>r[0]),["公開された変更を取り込む","カーネルと利用者向けの道具を組み合わせる","異なる工房で別の版を使う"]);
+ assert.deepEqual(trials.distribution.run([trials.distribution.answer].flat()).plot.rows.map(r=>r[0]),["公開された変更を取り込む","管理の土台と、利用する人に必要な道具を組み合わせる","異なる工房で別の版を使う"]);
  assert.deepEqual(trials.host.run([trials.host.answer].flat()).plot.rows.map(r=>r[0]),["ホストOSと仮想化の仕組み","仮想化の管理係","ゲストOS"]);
  assert.deepEqual(trials.guest.run([trials.guest.answer].flat()).plot.rows.map(r=>r[0]),["ホストのLinuxだけを更新した","一つのゲストのLinuxだけを更新した","同じ公開ソースを使う二つのゲスト"]);
 });
