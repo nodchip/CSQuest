@@ -6909,7 +6909,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('作業札を読み、実行できる形になるまで、段階をどうつなぎますか？',workshopTwoMachineCodesTrials.stages.choices,[workshopTwoMachineCodesTrials.stages.answer],'どの段階で作った結果が、次の段階に必要かを調べます。'),operationTrial:'fpl-workshop-two-machine-codes-stages'},
    {...scenario('二つの機械では、分岐に使う命令も分岐の向きも違います。どの結果になりますか？',workshopTwoMachineCodesTrials.paths.choices,[workshopTwoMachineCodesTrials.paths.answer],'xが正の場合と、0以下の場合を別々に追います。'),operationTrial:'fpl-workshop-two-machine-codes-paths'},
-   {...scenario('道具の部品と試験の部品をつないで使います。何を確かめますか？',workshopTwoMachineCodesTrials.linked.choices,[workshopTwoMachineCodesTrials.linked.answer],'呼出し先の名前、条件の境目、正の入力を確かめます。'),operationTrial:'fpl-workshop-two-machine-codes-linked'},
+   {...scenario('道具の部品と試験の部品をつないで使います。何を確かめますか？',workshopTwoMachineCodesTrials.linked.choices,[workshopTwoMachineCodesTrials.linked.answer],'頼む手順の名前、条件が切り替わる境目、０より大きい数を確かめます。'),operationTrial:'fpl-workshop-two-machine-codes-linked'},
   ]},
  'workshop-agreed-call-slots':{region:'workshop',title:'機械の部品どうしで値を受け渡す',goal:'渡す値を置く場所をそろえ、頼む手順と片付け方を確かめる。',person:'lira',
   choiceLabels:{
