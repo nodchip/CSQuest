@@ -70,7 +70,7 @@ export const workshopRecompilingToolsTrials={
   answer:[1,3,0,4],
   run(selected){
    const answer=[1,3,0,4],ok=selected.length===answer.length&&answer.every((value,i)=>value===selected[i]);
-   return {ok,lines:[ok?'観測、最適化、前提が変わったときの実行、再コンパイルを順に行えました。':'観測してから最適化し、前提が外れた後に再コンパイルを判断します。'],plot:lifecycle};
+   return {ok,lines:[ok?'仕事を観察し、早い手順に組み直し、前提が変わったあとも動かして作り直す順をたどれました。':'動きを観察してから手順を組み直し、前提が変わったら道具を作り直すか考えます。'],plot:lifecycle};
   },
  },
  costs:single([
