@@ -16,6 +16,7 @@ import {workshopDeliveryLinksExperiments} from './workshop-delivery-links-experi
 import {workshopExhibitAccessExperiments} from './workshop-exhibit-access-experiments.js';
 import {workshopExhibitJudgmentExperiments} from './workshop-exhibit-judgment-experiments.js';
 import {workshopExhibitEvidenceExperiments} from './workshop-exhibit-evidence-experiments.js';
+import {workshopExhibitCreditsExperiments} from './workshop-exhibit-credits-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -194,6 +195,7 @@ const experiments = {
   ...workshopExhibitAccessExperiments,
   ...workshopExhibitJudgmentExperiments,
   ...workshopExhibitEvidenceExperiments,
+  ...workshopExhibitCreditsExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
