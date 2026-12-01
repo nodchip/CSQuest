@@ -6403,6 +6403,9 @@ export const newEntrances={
    {...scenario('まとめた返事に、番号1の琥珀と番号3の赤がありました。新しい青を出したいときも含め、どう値を選びますか？',workshopTwoTowerAccordTrials.highest.choices,[workshopTwoTowerAccordTrials.highest.answer],'受理した番号と、受理がない場合を区別します。'),operationTrial:'fpl-workshop-two-tower-accord-highest'},
   ]},
  'workshop-waiting-results':{region:'workshop',title:'届け物を待つ間に、別の仕事を進める',goal:'結果を待つ部分だけを止め、届いた値や失敗を受け取ろう。',person:'lira',
+  choiceLabels:{
+   3:{"1":"Python の Future はあとで届く答えを表します。終わる前に result() で答えを頼むと待ち、終わると値か、うまくいかなかった理由を受け取ります","2":"JavaScript の Promise と同じように、Python の result() を使って待っていても、その仕事の続きは必ず同時に進みます。"},
+  },
   endingAlt:'旅人が巻物が着くのを待つ間、リラは独立した荷物の整理を続ける。',
   intro:'修理を別の係に頼んだの。返事が来るまでに進められる仕事と、返事を聞いてから取りかかる仕事を分けてくれる？',
   briefing:'JavaScript と Python で、結果がまだ届かない場合、成功する場合、失敗する場合を試します。',
