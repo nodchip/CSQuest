@@ -4129,6 +4129,9 @@ export const newEntrances={
    {...sequence('表から、札が n 枚のとき点検回数は 2n−1 と予想しました。n が２のべき乗の全ての場合について、式を確かめる札を順番に選んでください。',trellisRecurrenceTrials.proof.choices,trellisRecurrenceTrials.proof.answer,'一枚の場合から始め、半分で成り立つ式を左右の両方に使います。'),operationTrial:'msf-trellis-proof'},
   ]},
  'garden-tile-proofs':{region:'garden',title:'庭の敷石がぴたりと合う理由を示す',goal:'石の数や長さに関する決まりを、証明の札で確かめる',person:'nagi',
+  choiceLabels:{
+   5:{"2":"反対の場合を考えて示す証明では、まず結論が正しいと置く。以前の段をすべて使う証明なら、一段ずつ進める証明より必ず多くのことを示せる"},
+  },
   endingAlt:'ナギと仲間が庭園の門のそばで、正方形の敷石と木の部品をぴたりと揃える',
   intro:'庭の入り口に石を敷きたいんだ。並べてうまくいったとき、その一例から分かることと、どんな数や長さでも言えることを区別しよう。',
   lesson:'直接証明では仮定から結論を導き、背理法では結論を否定して矛盾を導きます。帰納法では基底から次の場合を作ります。一つ前を使う普通の帰納法と、必要な小さい場合を使う強い帰納法を、問題に合わせて選びます。',
