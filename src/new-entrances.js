@@ -9033,9 +9033,14 @@ export const newEntrances={
    {...scenario("複数の命令を重ねる場合、どんな確認が増えますか？",oneLongStepTwoShortOnes.plan.choices,[oneLongStepTwoShortOnes.plan.answer],"途中で使う部品と、先の結果がそろう時刻を見ます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-plan"},
   ]},
  'workshop-wire-the-signals-for-each-command':{region:'workshop',title:"命令の番号で、計算機の信号を切り替える",goal:"演算する値、書き込む場所、分岐の条件に合った信号を選ぼう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"計算器が同じ結果5を出しても、命令によって棚を読む、棚へ書く、手元の箱へ書くを切り替える"},
+   2:{"1":"手元の箱が0になるたびに、どの命令でも別の場所へ飛ぶ"},
+   3:{"1":"決められていない番号で、手元の箱や記憶の書込みを許さない"},
+  },
   endingAlt:"工房の職人と弟子が、命令の形に応じて別の灯りをつける真鍮の機構を点検している。",
   intro:"命令の札を入れても、読んだり書いたりする場所を選ぶ信号が出ていません。札の番号を使って配線を直し、決められていない番号が入っても余分な値を変えないようにしましょう。",
-  lesson:"固定回路による制御では、命令の番号や今の状態から、演算器を選ぶ信号や読み書きの許可を回路で作ります。分岐先を選ぶときは、命令の指定に加えて演算した条件を使います。",
+  lesson:"固定回路による制御では、命令の番号や今の状態から、演算器を選ぶ信号や読み書きの許可を回路で作ります。分岐先を選ぶときは、命令の指定に加えて演算した条件を使います。命令の制御信号で、メモリへ書くかレジスタへ書くかを選びます。",
   scenarios:[
    {...scenario("命令の番号が違うと、どんな信号を出しますか？",signalsForEachCommand.decode.choices,[signalsForEachCommand.decode.answer],"操作が使う値と、最後に書き込む場所を見ます。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-decode"},
    {...scenario("同じ番地を計算しても、読み込みと書き込みをどう分けますか？",signalsForEachCommand.loadStore.choices,[signalsForEachCommand.loadStore.answer],"番地と、値が進む向きは別に指定します。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-loadStore"},
