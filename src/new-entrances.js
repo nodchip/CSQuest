@@ -8910,7 +8910,7 @@ export const newEntrances={
   lesson:"フォン・ノイマン型の構成では、CPUが共有の記憶から命令とデータを読みます。組込み機器では、センサーの入力、制御や演算、出力をつなぎます。保持する設定と、電源を入れるたびに計り直す値には、役割に合う記憶を使います。命令用とデータ用のキャッシュを分けても、主記憶は共通にできます。この例ではプログラムと設定を読み、起動のたびに温度を測り直します。作業に使う揮発性のRAMには、電源を切ったあとも値が残るとは限りません。",
   scenarios:[
    {...scenario("温室の温度が届いてから、炉が動くまでをどうつなぎますか？",hearthController.connect.choices,[hearthController.connect.answer],"各部品の役割と、受け渡される値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-connect"},
-   {...scenario("命令と数は、いつも別の記憶に置かれますか？",hearthController.memory.choices,[hearthController.memory.answer],"主記憶と、CPUの近くで先に参照するキャッシュを分けて見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-memory"},
+   {...scenario("命令と数は、いつも別の記憶に置かれますか？",hearthController.memory.choices,[hearthController.memory.answer],"作業場全体の記憶と、計算役が真っ先に見る手元の控えを分けます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-memory"},
    {...scenario("炉を入れる温度の境界をどう確かめますか？",hearthController.decide.choices,[hearthController.decide.answer],"しきい値より小さい時と、ちょうど同じ時を比べます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-decide"},
    {...scenario("電源を入れ直すとき、何を読み直しますか？",hearthController.restart.choices,[hearthController.restart.answer],"残った設定と、その時の測定で必要な値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-restart"},
   ]},
