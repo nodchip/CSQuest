@@ -12351,9 +12351,12 @@ export const newEntrances={
    {...scenario("言語を生成する網は、分類の網とどう違いますか？",WorkshopLearningForms.generate.choices,[WorkshopLearningForms.generate.answer],"文章を出す網を使う"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-generate"},
   ]},
  'workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed':{region:'workshop',title:"手本に合う規則と予測の限界を見分ける",resultTitle:"手本に合う規則と、予測が難しい理由を見分けた",goal:"仮説の候補を比べ、データ・探索の原因と、どの手続きにも解けない問いを分けてください。",person:'lira',
+  choiceLabels:{
+   2:{"1":"見本を十分に増やせば、どんな指示書についても正しく予測できると保証できる"},
+  },
   endingAlt:"二つの規則が同じ手本を説明し、別の札の答えで分かれる模型を見る見習い",
   intro:"工房で、同じ見本から違う結論を出す二つの道具が見つかりました。どの誤りを資料や探索で直せるか、一般に答えの出ない問いもあるか調べます。",
-  lesson:"学習で試せる規則は仮説空間で決まり、先に試す候補や資料の偏りも結果を変えます。実際の入力で何が分からないかを調べ、常に正解できない問いは解ける範囲を明らかにします。",
+  lesson:"学習で試せる規則は仮説空間で決まり、先に試す候補や資料の偏りも結果を変えます。実際の入力で何が分からないかを調べ、常に正解できない問いは解ける範囲を明らかにします。学習例を増やしても、任意のプログラムについて常に正しい予測ができるとは限りません。",
   scenarios:[
    {...scenario("二つの規則が同じ手本に合うとき、どう試しますか？",WorkshopHypothesisError.ambiguity.choices,[WorkshopHypothesisError.ambiguity.answer],"手本だけでは分け方が一つに決まらない"),operationTrial:"fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-ambiguity"},
    {...scenario("外れる条件が違うとき、何を調べますか？",WorkshopHypothesisError.bias.choices,[WorkshopHypothesisError.bias.answer],"同じ手本でも予測が外れる理由を分ける"),operationTrial:"fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-bias"},
