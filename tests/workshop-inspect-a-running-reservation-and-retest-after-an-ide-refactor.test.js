@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=modernIdeFacilitiesForReservationWork;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["3","5","false"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["呼び出し元・関連する試験を探す","名前や構造を直し、意味が変わっていないか確認","提案を読み、要件・権限とテストに照らし、変更を承認"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["仕事を頼んだ場所・関連する試験を探す","名前や構造を直し、意味が変わっていないか確認","提案を読み、要件・権限とテストに照らし、変更を承認"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
