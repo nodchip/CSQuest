@@ -16318,9 +16318,12 @@ export const newEntrances={
    {...scenario("測定に６ms、計算が18msか８msのどちらかです。20ms以内に次を判断するため何を選びますか？",cartPlatformBudget.review.choices,[cartPlatformBudget.review.answer],"判断の時間と予備"),operationTrial:"fpl-workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-review"},
   ]},
  'workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model':{region:'workshop',title:"机の模型と車の計算で、同じ観測を受け取れるようにしよう",goal:"計算が使う形式、入出力をつなぐ部品、現実との差を確認します。",person:'lira',
+  choiceLabels:{
+   1:{"2":"見本の荷車への頼み方が実物と同じなら、実際に進むときの抵抗や最も遅れる時間まで同じと考える"},
+  },
   endingAlt:"工房では同じ道を、模型上でも実物の車を想定した計画でも試します。測る単位が違い、答えが遅れる場合もあります。",
   intro:"工房では同じ道を、模型上でも実物の車を想定した計画でも試します。測る単位が違い、答えが遅れる場合もあります。",
-  lesson:"物理系と模擬系をつなぐときは、交換する情報の形式、単位、座標、時点と指示の意味を揃えます。模擬の結果を使うときは、実際の機器や環境との違いを調べます。",
+  lesson:"物理系と模擬系をつなぐときは、交換する情報の形式、単位、座標、時点と指示の意味を揃えます。模擬の結果を使うときは、実際の機器や環境との違いを調べます。シミュレーターのAPIを実物とそろえても、摩擦や応答時間が同じとは限りません。",
   scenarios:[
    {...scenario("模型は距離をm、実物の測定はcmで示すとします。計画へどう渡しますか？",robotSimulationAndHardwareConnections.observe.choices,[robotSimulationAndHardwareConnections.observe.answer],"接続する場所"),operationTrial:"fpl-workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model-observe"},
    {...scenario("模型で計画に従って進めました。実機を使うときに何が残りますか？",robotSimulationAndHardwareConnections.review.choices,[robotSimulationAndHardwareConnections.review.answer],"試験の違い"),operationTrial:"fpl-workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model-review"},
