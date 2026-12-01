@@ -6023,9 +6023,12 @@ export const newEntrances={
    {...scenario('同じ形の 2 + 3 を別々の節に作る場合と、一つの節を共有する場合で、計算する回数は同じですか？',workshopSharedReductionsTrials.identity.choices,[workshopSharedReductionsTrials.identity.answer],'式が同じかと、同じ節に置いた値を読めるかを分けます。'),operationTrial:'fpl-workshop-shared-reductions-identity'},
   ]},
  'workshop-four-trays':{region:'workshop',title:"覚えた数をあとで使う道具を、四つの皿で動かす",goal:"途中の値、参照する箱、次の指示、帰る先を分け、別の手順へ二度仕事を頼む",person:'lira',
+  choiceLabels:{
+   1:{"2":"外側の手順に3を渡し、その手順が使う x に3を置く"},
+  },
   endingAlt:'木の作業台で旅人とリラが四つの皿を整理し、数を覚えた小箱を次の皿に渡す。',
   intro:"工房には、先に数を一つ覚え、後から受け取った数を足せる道具があります。四つの皿を使って道具を作り、あとで別の作業から使ってください。覚えた数をいつまで残しておくかも確かめましょう。",
-  lesson:'SECD機械は、計算の途中の値をS、名前の環境をE、続ける命令をCに置き、呼び出す前の記録をDに保存します。返された関数は、必要な環境を覚えています。その関数が残っている間は、元の呼び出しを終えても環境を使えます。環境に届く参照が無くなれば、回収の候補になります。',
+  lesson:'SECD機械は、計算の途中の値をS、名前の環境をE、続ける命令をCに置き、呼び出す前の記録をDに保存します。返された関数は、必要な環境を覚えています。その関数が残っている間は、元の呼び出しを終えても環境を使えます。環境に届く参照が無くなれば、回収の候補になります。関数の仮引数の名前と、呼び出す側から渡された引数の値を、環境Eで対応づけます。',
   scenarios:[
    {...scenario('四つの皿に S、E、C、D とあります。値、名前、次の命令、呼び出す前の記録はそれぞれどの皿に置きますか？',workshopFourTraysTrials.parts.choices,[workshopFourTraysTrials.parts.answer],'今の計算で使うものと、関数から戻るときに使うものを分けます。'),operationTrial:'fpl-workshop-four-trays-parts'},
    {...sequence("外の作業で３を覚えた道具を作って返し、後からその道具に４を渡します。答えが出るまでの順と、途中でどの机の記録を手元に置くかを選びましょう。",workshopFourTraysTrials.nested.choices,workshopFourTraysTrials.nested.answer,'外側に x の値を置き、その値を忘れずに、内側に y の値を渡します。'),operationTrial:'fpl-workshop-four-trays-nested'},
