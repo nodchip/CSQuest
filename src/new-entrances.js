@@ -13985,6 +13985,9 @@ export const newEntrances={
    {...scenario("二回の生成と、データを変えて作った結果をどう記録しますか？",versionedRecipeBuildReproducibility.review.choices,[versionedRecipeBuildReproducibility.review.answer],"二回に分けて作った結果"),operationTrial:"fpl-workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs-review"},
   ]},
  'workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work':{region:'workshop',title:"別の場所で変更を記録し、本流と保守の枝を使い分けよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  choiceLabels:{
+   0:{"2":"中央に台帳を置く方式では、手元の記録は一切直せないと考える"},
+  },
   endingAlt:"二つの工房に同じ道具の変更が届きます。最新の開発を早く一緒に進めたい一方、既に使われている案内だけを直すことがあります。",
   intro:"二つの工房に同じ道具の変更が届きます。最新の開発を早く一緒に進めたい一方、既に使われている案内だけを直すことがあります。",
   lesson:"集中型では主に中央で版を管理し、分散型は手元の履歴でもコミットできます。共有方法を定めたうえで、開発を早く統合する本流、短い作業の枝、必要な公開版の保守の枝を目的に合わせて扱います。",
