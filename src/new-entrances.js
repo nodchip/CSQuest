@@ -10954,6 +10954,10 @@ export const newEntrances={
    {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"二分探索木で、境界を保って札を探す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
   ]},
  'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"置き換える前に束縛された名前を付け替える",resultTitle:"札が指すものを保って計算できました",goal:"束縛されている名前と外から来た名前を分け、置き換えで二つの札のうち一つを選びましょう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"外から渡す y を、内側で名前を決める λy に結び付ける"},
+   1:{"0":"渡された値は、式の中で一度しか使えない"},
+  },
   endingAlt:"製本工房で職人が、ひもで結ぶ印と外から持ち込む札を分けて作業しています。",
   intro:"書庫では、値を一つ渡すと動く決まりを記録します。同じ名前が別の札を指すことがあるので、渡した値を入れる場所を確かめましょう。",
   lesson:"ラムダ計算では引数を代入する β 簡約で計算を進めます。束縛変数を新しい名前へ変える α 変換を使うと、代入で自由な名前が束縛されるのを防げます。",
