@@ -9782,10 +9782,14 @@ export const newEntrances={
    {...scenario("本館が更新した後、別館の写しに値が届くまではどうなりますか？",channelSharedStoreMedia.replica.choices,[channelSharedStoreMedia.replica.answer],"同じ名前の値を別々に持っている点を見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-replica"},
   ]},
  'workshop-choose-an-interface-for-a-distant-calculation':{region:'workshop',title:"離れた計算台への頼み方を選ぶ",resultTitle:"離れた計算へ三つの方法で依頼できました",goal:"離れた計算台へ、印の列や仕事の知らせをどう渡すか選ぶ",person:'lira',
+  choiceLabels:{
+   0:{"1":"届いた印の並びを一時置き場に残し、決めておいた改行で二つの依頼を分ける"},
+   2:{"2":"頼む手順の名前と渡す値を送り、答えが戻ったら依頼番号を照合する"},
+  },
   endingAlt:"別々の工作台をつなぐ受け渡し口で、係が二つの依頼とその返事を紙札で照合している。",
   intro:"別の工房に二倍の計算を頼みます。いくつかのやりとりの方法で、どの相手に何を送ればよいか比べましょう。",
   briefing:"バイト列、作業集団のメッセージ、遠隔の処理呼出しを使い分けよう。",
-  lesson:"ソケットで TCP を使うと、通信は順序付きのバイト列として読めます。何を一つの依頼にするかは、上の取り決めで決めます。MPIはグループや相手を区別したメッセージのやりとりを提供し、RPCは遠くの処理に引数を渡し、結果を受け取ります。利用できる仕組みは装置、接続、言語と実行環境に依存します。",
+  lesson:"ソケットで TCP を使うと、通信は順序付きのバイト列として読めます。何を一つの依頼にするかは、上の取り決めで決めます。MPIはグループや相手を区別したメッセージのやりとりを提供し、RPCは遠くの処理に引数を渡し、結果を受け取ります。利用できる仕組みは装置、接続、言語と実行環境に依存します。バイト列を一時保存して決めた区切りで読めば、一回に届く量と論理的なメッセージの境目を分けられます。",
   scenarios:[
    {...scenario("つながった窓口から最初に読めた印は、依頼Ａの途中まででした。続けて何をしますか？",networkInterfaceLayers.stream.choices,[networkInterfaceLayers.stream.answer],"読む塊の終わりと、依頼の終わりを区別します。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-stream"},
    {...scenario("青の集団にいる番号1に、タグ12の札を届けます。送り方を選びましょう。",networkInterfaceLayers.mpi.choices,[networkInterfaceLayers.mpi.answer],"同じ番号はどの範囲で使われますか？"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-mpi"},
