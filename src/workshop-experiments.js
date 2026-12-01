@@ -3,6 +3,7 @@ import {workshopMeasurements} from './workshop-measurements.js';
 import {workshopCircuitExperiments} from './workshop-circuit-experiments.js';
 import {workshopBlackboardExperiments} from './workshop-blackboard-experiments.js';
 import {workshopLightExperiments} from './workshop-light-experiments.js';
+import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
 import {workshopShapeExperiments} from './workshop-shape-experiments.js';
@@ -166,6 +167,7 @@ const experiments = {
   ...workshopShapeExperiments,
   ...workshopModelingExperiments,
   ...workshopImplicitExperiments,
+  ...workshopSparseGrowthExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
