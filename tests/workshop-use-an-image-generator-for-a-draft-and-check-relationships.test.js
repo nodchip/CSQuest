@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=ImageDraftLimits;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
- assert.deepEqual(trials.kind.run([trials.kind.answer].flat()).plot.rows.map(r=>r[2]),["候補の種類","指示を手掛かりに生成した新しい絵","元の記録や参照先"]);
+ assert.deepEqual(trials.kind.run([trials.kind.answer].flat()).plot.rows.map(r=>r[2]),["候補の種類","指示を手掛かりに生成した新しい絵","もとの記録や、それを読める場所"]);
  assert.deepEqual(trials.compose.run([trials.compose.answer].flat()).plot.rows.map(r=>r[2]),["位置と数が違う","二つの物の位置関係が逆"]);
  assert.deepEqual(trials.publish.run([trials.publish.answer].flat()).plot.rows.map(r=>r[2]),["候補として確認して使う","実際に調べた地図を使う"]);
 });
