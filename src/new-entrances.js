@@ -8950,7 +8950,7 @@ export const newEntrances={
   ]},
  'workshop-keep-the-shared-count-correct':{region:'workshop',title:"二つの計算台で共通の数を正しく更新する",goal:"各台が使う値と共通の値を分け、二人の加算が消えない方法を選ぼう。",person:'lira',
   choiceLabels:{
-   0:{"0":"共同の記録棚があれば、二人の計算係は必ず同じ番地の指示を次に読む。","1":"二つのコアで値が共有できる場合も、個々の命令の位置と作業中の手元の箱を持つ","2":"手元の控えがコアごとにある場合、共有領域に同じアドレスを使えない"},
+   0:{"0":"共同の記録棚があれば、二人の計算係は必ず同じ番地の指示を次に読む。","1":"二つのコアで値が共有できる場合も、個々の命令の位置と作業中の手元の箱を持つ","2":"担当ごとに手元の控えがあるなら、共用の記録を読むのに同じ番地は使えない"},
    1:{"1":"控えの値がそろっていれば、読み足して書く三つの操作は常に一つにまとまる"},
    2:{"2":"仕事の番号が別なら、管理役がどこに割り当てたかを見ずに、実際に別の計算係が同時に働いたと分かる"},
    3:{"0":"一つの指示で四つの値を扱うと、四つの仕事の流れがそれぞれ別の指示を行う","1":"仕事の流れを分ける方法、結果を共有する順番をそろえる方法、一つの指示で値をまとめて扱う方法を使い分ける","2":"いくつもの係で同時に計算すれば、共同の箱はいつ読んでも計算をすべて終えた値になっている"},
@@ -8959,7 +8959,7 @@ export const newEntrances={
   intro:"計算台を二つ置いたら、二人が合わせて数えたはずの数が一つしか増えていませんでした。どの値を誰が持つか確かめ、すべての作業が終わってから合計を読みましょう。",
   lesson:"複数のコアは別の命令を実行しながら、共通のメモリを使えます。同じ場所の値を複数の作業が変えるときは、操作の不可分性や、結果を使う前に待つ条件を決めます。一つの命令で値をまとめて処理するSIMDは、個々の作業の中でも使えます。スレッドIDでスレッドを区別できますが、どの物理コアで実行するかはOSのスケジューリングなどによって変わります。共有変数を読むとき、更新する全スレッドが終了済みかを確かめれば、途中の合計と区別できます。",
   scenarios:[
-   {...scenario("別のコアから使う値と、それぞれの作業が持つ値は何ですか？",sharedCountCorrect.shared.choices,[sharedCountCorrect.shared.answer],"同じアドレスの値と、各自が今進めている命令を区別します。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-shared"},
+   {...scenario("別のコアから使う値と、それぞれの作業が持つ値は何ですか？",sharedCountCorrect.shared.choices,[sharedCountCorrect.shared.answer],"同じ番地で読み書きする値と、それぞれが今こなしている指図を区別します。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-shared"},
    {...scenario("両方が同じ値を読むと、加算が消えるのはなぜですか？",sharedCountCorrect.order.choices,[sharedCountCorrect.order.answer],"読み出しと書き込みの順番を追います。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-order"},
    {...scenario("二つのワーカーの合計は、いつ確認しますか？",sharedCountCorrect.measure.choices,[sharedCountCorrect.measure.answer],"参加した人の数と、加算された回数を一緒に見ます。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-measure"},
    {...scenario("命令の実行、同期、SIMDはそれぞれ何をしますか？",sharedCountCorrect.mix.choices,[sharedCountCorrect.mix.answer],"作業の順番、値の共有、同じ演算のまとめ方を比べます。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-mix"},
