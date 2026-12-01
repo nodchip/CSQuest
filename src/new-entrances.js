@@ -12424,7 +12424,7 @@ export const newEntrances={
   },
   endingAlt:"長い折りたたみ紙の近くと遠くを見比べて、次の言葉を選ぶ書記",
   intro:"巻紙の初めに書いた名前を、最後の文にも使いたいそうです。言葉を作る仕掛けが、近い場所と全体をどう見ているか調べます。",
-  briefing:"トークンが次の語に変わる流れと、参照する範囲による違いを調べてください。",
+  briefing:"知らせをいくつかのまとまりに分け、前のどのまとまりを読んで続きを作るか調べます。",
   lesson:"大規模言語モデルの Transformer は前のトークンの表現を参照し、次のトークンの得点を作ります。局所だけを見る層と広く見る層を使い分けられますが、出力の根拠は別に確認します。",
   scenarios:[
    {...scenario("文章を一語ずつ作る手順はどれですか？",LongContextLanguageModel.flow.choices,[LongContextLanguageModel.flow.answer],"長い知らせから次の語を作る"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-flow"},
