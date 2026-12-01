@@ -9979,7 +9979,7 @@ const operationTrials={
 
  'fpl-workshop-matching-tools-shapes':{button:'workshop-matching-tools-trial',label:'巻物の名前と形を照合する',success:'名前が違っても、同じ形の巻物を見つけられました。',run:workshopMatchingToolsTrials.shapes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-matching-tools-use':{button:'workshop-matching-tools-trial',label:'二つの規則が使える巻物を試す',success:'同じ欄を持つ地図点の扱いが、規則によって違うことを確かめました。',run:workshopMatchingToolsTrials.use.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-matching-tools-inheritance':{button:'workshop-matching-tools-trial',label:'継承と共通の型を使い分ける',success:'基底型、インターフェース、構造の役割を区別できました。',run:workshopMatchingToolsTrials.inheritance.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-matching-tools-inheritance':{button:'workshop-matching-tools-trial',label:'継承と共通の型を使い分ける',success:'元になった道具、外に示す約束、持っている部品の違いを見分けられました。',run:workshopMatchingToolsTrials.inheritance.run,draw:drawNoticeLogicTable},
  'fpl-workshop-matching-tools-replace':{button:'workshop-matching-tools-trial',label:'別の袋で同じ約束を試す',success:'元の入力を受け、預けた荷が戻る袋を選べました。',run:workshopMatchingToolsTrials.replace.run,draw:drawNoticeLogicTable},
  'fpl-workshop-matching-tools-observe':{button:'workshop-matching-tools-trial',label:'預けた後の結果まで確かめる',success:'署名を合わせることと、実際に振る舞いを守ることを区別できました。',run:workshopMatchingToolsTrials.observe.run,draw:drawNoticeLogicTable},
 
