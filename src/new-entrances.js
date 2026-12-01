@@ -14499,7 +14499,7 @@ export const newEntrances={
   intro:"二人の係が西門の案内を別々に変えました。使った元の記録と双方の変更を、版管理で並べて調べます。",
   lesson:"版管理での協働では、共通の版とそれぞれの変更を残します。変更が衝突した場合は意図と正しい内容を関係者と確認し、統合後の記録と未解決の状態を検査します。",
   scenarios:[
-   {...scenario("三つの版を見て、どの内容を現地で確認しますか？",threeWayMergeForGateReports.observe.choices,[threeWayMergeForGateReports.observe.answer],"Gitで取り出した route.txt の三つの版"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-observe"},
+   {...scenario("三つの版を見て、どの内容を現地で確認しますか？",threeWayMergeForGateReports.observe.choices,[threeWayMergeForGateReports.observe.answer],"Git の記録から取り出した route.txt の三つの版"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-observe"},
    {...scenario("統合した記録の状態と、案内の内容をどう確かめますか？",threeWayMergeForGateReports.review.choices,[threeWayMergeForGateReports.review.answer],"統合するために確認したこと"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-review"},
   ]},
  'workshop-assign-roles-and-follow-a-team-plan-through-a-release-review':{region:'workshop',title:"工房の仕事を分け、直した内容を別の仲間と確かめよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
