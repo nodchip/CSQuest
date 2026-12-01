@@ -7593,9 +7593,14 @@ export const newEntrances={
    {...scenario("以前の変換を残すとき、どんな変化を確かめますか？",workshopKeepOnlyAuthorizedPagesTrials.protection.choices,[workshopKeepOnlyAuthorizedPagesTrials.protection.answer],"番地、許可、CPUが共有する情報のうち何が関係するか見ます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-protection"},
   ]},
  'workshop-fit-the-busy-ledgers-in-fast-memory':{region:'workshop',title:"急いで使う台帳を、どれだけ手元に置くか決める",goal:"手元に置ける記録の量と取り出す速さを調べ、計算を急ぐ場合と比べる。",person:'lira',
+  choiceLabels:{
+   0:{"0":"管理役がどこに記録を置くかと、どの計算係が仕事をするかによって、必要な記録を取りに行く場所が変わります。"},
+   2:{"0":"作業棚を小さいままにして計算台を速くすれば、計算と棚からの読み出しは両方とも半分の時間で済みます。","1":"同じ費用で計算台か記録棚のどちらかを改善するなら、計算台を4 GHzにすると合計210 nsになります。"},
+   3:{"2":"この一回の比較だけで、管理役や計算台を替えても、手元の控えに見つからない回数が分かります。"},
+  },
   endingAlt:"工房で、仲間が高い棚から紙を取り、よく使うものを手元の机に移している。",
   intro:"台帳が増えて、よく使うページを小さな机に置くことにしました。広い机は多く置けますが、探す時間や費用が増えます。道具を速く動かすことと、近くに置ける記録を増やすことのどちらが仕事を早くするか見てみましょう。",
-  lesson:"記憶階層では、速く小さい記憶と、より大きく遅い記憶を組み合わせます。平均の読取り時間は、最初に調べる時間と、ミスしたときにかかる追加時間で決まります。OSが仕事を動かすコアやページを置く場所も影響するため、計算時間と記憶を待つ時間を分けて比べます。",
+  lesson:"記憶階層では、速く小さい記憶と、より大きく遅い記憶を組み合わせます。平均の読取り時間は、最初に調べる時間と、ミスしたときにかかる追加時間で決まります。OSが仕事を動かすコアやページを置く場所も影響するため、計算時間と記憶を待つ時間を分けて比べます。CPUが速くなったときも、主記憶を待つ時間まで同じ割合で短くなるとは限りません。",
   scenarios:[
    {...scenario("手元の小さな棚、作業中の記録を扱う大棚、あとまで残す保管庫には、何をどのように置きますか？",workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.answer],"OSが仕事のコアや記憶をどう割り当てるか見ます。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy"},
    {...scenario("追加の読取りが24 ns、使える費用が4枚のとき、どの設定が速いでしょうか？",workshopFitTheBusyLedgersInFastMemoryTrials.average.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.average.answer],"最初の時間に、ミスする割合に応じた追加時間を足します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average"},
