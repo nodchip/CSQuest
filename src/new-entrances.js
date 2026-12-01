@@ -8978,9 +8978,9 @@ export const newEntrances={
   intro:"港へ運ぶ命令札を小さくまとめたいと頼まれました。短くできる命令を調べ、同じ計算ができるか、どこから次の札を読むかを決めましょう。",
   lesson:"命令の長さを統一する方式と、いくつかの長さを使う方式があります。RISC-VではC拡張に対応する場合、短い命令と従来の長さの命令を混ぜられます。情報を小さく納めるために、指定できる値を絞ったり、一部を決まった場所から読む形式もあります。命令の形式によっては指定できるレジスタを絞ったり、スタックや累算器のような決まった場所を使ったりします。一命令の長さや指定する位置の数だけでは、プログラム全体で必要な命令数は決まりません。",
   scenarios:[
-   {...scenario("同じ加算を短く表せると、何が変わりますか？",eachInstructionBegins.length.choices,[eachInstructionBegins.length.answer],"二つの形式の長さと、どのレジスタを指定するか見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-length"},
+   {...scenario("同じ加算を短く表せると、何が変わりますか？",eachInstructionBegins.length.choices,[eachInstructionBegins.length.answer],"二つの書き方の長さと、どの小棚を指定するか見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-length"},
    {...scenario("長さが混じる場合、次の命令はどこから始まりますか？",eachInstructionBegins.walk.choices,[eachInstructionBegins.walk.answer],"今回の長さを、その命令の先頭に足します。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-walk"},
-   {...scenario("命令に書いていない値を、どこから取る場合がありますか？",eachInstructionBegins.operands.choices,[eachInstructionBegins.operands.answer],"スタック、累算器、レジスタの書き込み先を比べます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-operands"},
+   {...scenario("命令に書いていない値を、どこから取る場合がありますか？",eachInstructionBegins.operands.choices,[eachInstructionBegins.operands.answer],"積み札の一番上、計算結果をためる皿、番号付きの小棚のうち、どこへ書くかを比べます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-operands"},
    {...scenario("短い形式を使うか決めるには何を確かめますか？",eachInstructionBegins.trade.choices,[eachInstructionBegins.trade.answer],"同じ仕事を表す命令の総数とバイト数を見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-trade"},
   ]},
  'workshop-read-the-fields-on-an-instruction-plate':{region:'workshop',title:"命令札の欄に、操作と値の場所を刻む",goal:"何をするかと、どの値を使うかを分けて、命令札に刻む",person:'lira',
