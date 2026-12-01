@@ -12800,6 +12800,11 @@ export const newEntrances={
    {...scenario("別の面から来る光も含めると、何が必要ですか？",WorkshopRenderingEquation.many.choices,[WorkshopRenderingEquation.many.answer],"別の壁を反射して届く光も考える"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-many"},
   ]},
  'workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model':{region:'workshop',title:"立方体を描き、回して見える面を変える",resultTitle:"立方体を回して別の面を見られるようになった",goal:"描画の工程を並べ、立方体を表示する部品と、向きを変えて再描画する手順を選んでください。",person:'lira',
+  choiceLabels:{
+   0:{"2":"奥行きが必要なので、点を置く場所や塗る色を決める手順を使わず、すべての点を同じ色にする"},
+   1:{"2":"点の位置と色、三角形を作る点の番号、位置と色をそれぞれ決める二つの指示書をつなぎ、番号に従って描く"},
+   2:{"1":"変えた向きや奥行きの設定を渡し、もう一度描く。形を描くために用意した記録は使い続ける"},
+  },
   endingAlt:"工房の画面で色付きの立方体を回し、見える面が変わることを確かめる職人",
   intro:"図形を作る係が、画面で立方体の向きを変えたいそうです。形の記録を組み、何を渡すと描けるか確かめます。",
   lesson:"頂点バッファの位置や色、頂点を結ぶ索引、変換や色を計算するシェーダーをつなぐと立体を描けます。向きや深さの条件だけが変わるときは、同じ形を使って再描画できます。",
