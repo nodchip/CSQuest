@@ -9053,6 +9053,9 @@ export const newEntrances={
    {...scenario("装置から新しい値が届かないとき、どう扱いますか？",devicesSenseAndDo.failure.choices,[devicesSenseAndDo.failure.answer],"古い値、今の値、値がない場合を区別します。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-failure"},
   ]},
  'workshop-choose-how-to-keep-the-outside-archives':{region:'workshop',title:"回る棚と動かない棚のどちらに記録を置くか",goal:"装置の中を比べ、容量と読取り方の異なる二つの倉庫に使う装置を考えよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"指示書に書く同じ番号は、どちらの装置でも、実際の同じ部品を必ず指す"},
+  },
   endingAlt:"工房の保管係が、回転する円盤と読み取りの腕を持つ装置と、小さな記憶の部品を並べた装置を見比べている。",
   intro:"一つの倉庫は大きな台帳を長く置くため、もう一つは小さい見出しをすぐに引くために使います。二種類の保管道具には、たくさんしまえるものと、すばやく取り出せるものがあるそうです。どちらをどの倉庫で使うか考えましょう。",
   lesson:"HDDは回転する円盤とヘッドで値を読み書きします。NANDフラッシュを使うSSDは回る部品を持たず、半導体に記録した値を制御装置で読み書きします。大きな連続転送と離れた小さな読取りでは、準備時間が全体に与える影響が違います。",
