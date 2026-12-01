@@ -8139,6 +8139,12 @@ export const newEntrances={
    {...scenario("台帳の名前や、本文の実際の置き場所が変わったら、何を更新しますか？",workshopFollowANameToTheRightLedgerTrials.updates.choices,[workshopFollowANameToTheRightLedgerTrials.updates.answer],"名前から台帳を探す情報と、台帳の本文を探す情報を分けます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-updates"},
   ]},
  'workshop-open-different-shelves-through-one-place':{region:'workshop',title:"違う場所の書庫に、一つの入口から通う",goal:"装置を分けて管理し、目的に合う書庫をつないで使おう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"装置を区画に分ける、区画で記録を管理できるようにする、名前をたどる道筋につなぐ、の三つを区別します。","2":"書庫へつなぐたびに、記録の置き場所や中身を作り直します。"},
+   1:{"2":"同じ範囲を別の道から使うときは、すべての記録の写しを作ります。"},
+   2:{"0":"どの入口でも同じように記録を読み書きできるので、すべて保管庫の帳面です。","1":"帳面のように開けるなら、どの入口でも同じ操作ができます。"},
+   3:{"0":"どの記録棚も、同じ手順で、どんなときでもすぐ安全に外せます。"},
+  },
   endingAlt:"工房で仲間が異なる保管場所につながる入口を設け、それぞれの書庫を開いている。",
   intro:"広くなった工房には、近くの棚、遠くの仲間と共有する棚、一時的に使う棚があります。同じ道で入れるようにしながら、向こうでどの道具が何をしているか調べましょう。",
   lesson:"装置上の領域の分割、記録を管理するファイルシステム、名前空間へのマウントは違う段階です。共通の窓口から、ローカルや遠隔のファイルシステム、一時領域などにアクセスできます。共通の読み書きの窓口でも、下で引き受ける処理は対象によって異なります。",
