@@ -7418,10 +7418,15 @@ export const newEntrances={
    {...scenario("何度も台帳を読むとき、装置を守りながら回数を減らせますか？",workshopReturnTheLedgerThroughTheGateTrials.tradeoff.choices,[workshopReturnTheLedgerThroughTheGateTrials.tradeoff.answer],"頼む量と、それを許可する確認を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-tradeoff"},
   ]},
  'workshop-measure-the-cost-of-crossing-the-gate':{region:'workshop',title:"入口を通って仕事へ戻る時間を測る",goal:"台帳を小分けに頼むとき、どこで時間がかかるかを測る",person:'lira',
+  choiceLabels:{
+   0:{"2":"最初の方法は管理役が守る内側に入るので、何の負担もかかりません。"},
+   2:{"1":"番地を引き直す控えに見つかれば、値を置く控えにも必ずその値があります。"},
+   3:{"1":"Spectre への備えが働くたびに、値を置く控えも番地を引き直す控えも必ずすべて消えます。","2":"機械や作業台の管理役が違っても、すべての切替えはゲームと同じ刻数です。"},
+  },
   endingAlt:"工房の仲間が二つの作業机を使い、記録の札と砂時計で作業が終わるまでを比べている。",
   intro:"台帳をまとめて頼む日と、小分けに頼む日で、かかる時間が違うの。同じ量なのにどこで差がつくのか、一緒に測ってみない？",
   briefing:"小分けに依頼すると、そのたびにOSの入口を往復します。元の仕事に戻る際、以前使った記録が手元に残っていない場合もあります。二つの影響を一つずつ確かめます。 OSの入口、記憶の再利用、CPUの保護にかかる費用を分けよう。",
-  lesson:"OSの境界を通る処理と、別の作業の状態を保存して復元する処理には費用がかかります。仕事に戻ったときは、データキャッシュや番地の変換を覚えておくTLBの状態も影響します。Spectreへの緩和策の費用は、CPUやOS、負荷、選んだ緩和策で変わります。",
+  lesson:"OSの境界を通る処理と、別の作業の状態を保存して復元する処理には費用がかかります。仕事に戻ったときは、データキャッシュや番地の変換を覚えておくTLBの状態も影響します。Spectreへの緩和策の費用は、CPUやOS、負荷、選んだ緩和策で変わります。ユーザーモードからカーネルモードへ移る処理と、実行する仕事自体を切り替える処理は別に測れます。",
   scenarios:[
    {...scenario("境界を一往復するのに2刻、ほかの仕事に30刻かかるとき、頼み方を変えると何刻になりますか？",workshopMeasureTheCostOfCrossingTheGateTrials.cost.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.cost.answer],"10往復と4往復を比べます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-cost"},
    {...scenario("PからQに切り替えてPに戻るとき、番地の変換を使い直せますか？",workshopMeasureTheCostOfCrossingTheGateTrials.tlb.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.tlb.answer],"PとQの変換を区別して保持する方法を比べます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-tlb"},
