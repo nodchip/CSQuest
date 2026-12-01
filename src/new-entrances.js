@@ -7450,7 +7450,7 @@ export const newEntrances={
  'workshop-machines-keeping-their-place':{region:'workshop',title:"機関の命令と、橋を結ぶ通信の状態を追う",goal:"命令の番地を持つ機関と、接続の進み具合を覚える通信を調べよう。",person:'lira',
   endingAlt:"工房の機関が命令を実行し、向こう岸の中継塔とは合図を送り合う。",
   intro:"工房の機関は、記憶の値が0ならそのまま止まり、3なら2を足します。工房と橋の塔の通信は、用が済んだ側から送信を閉じます。機関の状態をたどり、通信の両端でもそれぞれ何を覚えているか調べてください。",
-  lesson:"計算機は命令の番地、レジスター、記憶などを状態として持ち、命令を解釈して次の状態に移ります。接続の通信規則も、合図や待機時間をきっかけに両端の状態が変わる状態機械として表せます。同じ計算を結果の式と状態の遷移の両方で表すと、目的に応じて詳細を選べます。",
+  lesson:"計算機は命令の番地、レジスター、記憶などを状態として持ち、命令を解釈して次の状態に移ります。接続の通信規則も、合図や待機時間をきっかけに両端の状態が変わる状態機械として表せます。同じ計算を結果の式と状態の遷移の両方で表すと、目的に応じて詳細を選べます。 TCP ではクライアントとサーバーの状態を別々に追います。片側が送信を閉じた後も、もう片側は送信を続けられます。",
   scenarios:[
    {...scenario("同じ命令の並びでも、入力が0と3で経過が違うのはなぜですか？",workshopMachinesKeepingTheirPlaceTrials.machine.choices,[workshopMachinesKeepingTheirPlaceTrials.machine.answer],"どの番地の命令を読むかと、途中の値を見ます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-machine"},
    {...scenario("停止時の結果だけを伝えるには、同じ計算をどう表せますか？",workshopMachinesKeepingTheirPlaceTrials.alternate.choices,[workshopMachinesKeepingTheirPlaceTrials.alternate.answer],"途中の動きと、入力を結果に結びつける規則を分けます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-alternate"},

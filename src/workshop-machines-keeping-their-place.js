@@ -21,7 +21,7 @@ const alternate={
  rows:[0,3].map(value=>[String(value),String(instructionFullRun(order,value).value),String(value===0?0:value+2)]),
 };
 const tcp={
- caption:'一方が先に閉じるTCP接続の状態。送信側と受信側を別々に見る',
+ caption:'片方だけ先に送り終えたときの状態。送る側と受け取る側を別々に見る',
  columns:['輸送の経過','先に閉じる側','後から閉じる側'],
  rows:[
   ['接続を始める','SYN-SENT','LISTENからSYN-RECEIVEDへ'],
@@ -33,10 +33,10 @@ const tcp={
 };
 const observed={
  caption:'同じPC内で接続し、OSの一覧で実際に見えた三時点',
- columns:['記録した時点','クライアント','サーバーの接続'],
+ columns:['記録した時点','依頼する側','受付の接続'],
  rows:[
   ['接続後','ESTABLISHED','ESTABLISHED'],
-  ['クライアントの送信を閉じた後','FIN_WAIT_2','CLOSE_WAIT'],
+  ['依頼する側の送信を閉じた後','FIN_WAIT_2','CLOSE_WAIT'],
   ['両方が閉じた後','TIME_WAIT','該当する接続なし'],
  ],
 };
