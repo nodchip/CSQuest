@@ -2507,7 +2507,7 @@ export const newEntrances={
    {...scenario('元の２行と結果の１行がすべて同じ記憶にあります。離れた計算器で処理する場合と、記憶の中で処理して結果もそこに残す場合で、記憶と計算器を行き来する行の中身を数えると？',memoryProcessingTrials.traffic.choices,[memoryProcessingTrials.traffic.answer],'計算器で処理すると、入力２行と結果１行を外の道で運びます。記憶の中の指示と、外へ運ぶ記録の中身を区別します。'),operationTrial:'ar-processing-traffic'},
    {...scenario('同じ仕事で記録を８回読み、３回は手元の棚にありません。毎回の確認は１ ns。ミスで追加20 ns の場合と、追加50 ns の場合では、全体で何 ns かかりますか？一度に１件ずつ実行します。',memoryProcessingTrials.penalty.choices,[memoryProcessingTrials.penalty.answer],'確認は８回、追加の待ち時間が掛かるのは３回です。'),operationTrial:'ar-processing-penalty'},
    {...scenario("工房の試験台でも読み方を比べます。次に読む場所の番号は、今の場所に書いてあります。近い順でたどるときと、ばらばらの順でたどるときで、時間を測る前に何をそろえますか？",memoryProcessingTrials.sample.choices,[memoryProcessingTrials.sample.answer],'同じ番地の数と同じ計算で比べます。一方だけ最初に測る影響も考えます。'),operationTrial:'ar-processing-sample'},
-   {...scenario('実際に測った結果を受け取りました。この時間から、どこまで言えるでしょうか？',memoryProcessingTrials.limits.choices,[memoryProcessingTrials.limits.answer],'ブラウザーで測ったのは、記憶だけを切り離した値ではありません。実行環境と時計の細かさも関わります。'),operationTrial:'ar-processing-limits'},
+   {...scenario('実際に測った結果を受け取りました。この時間から、どこまで言えるでしょうか？',memoryProcessingTrials.limits.choices,[memoryProcessingTrials.limits.answer],'閲覧の道具で測った値には、記憶以外の手間も入ります。どの仕事場で測ったか、時計がどれほど細かいかも関わります。'),operationTrial:'ar-processing-limits'},
   ]},
  'forge-virtual-workbenches':{region:'forge',title:'一つの炉で二つの作業場を分ける',goal:'二つの道具の番地を分け、必要な記憶と作業時間を割り当てる',person:'akari',
   choiceLabels:{
