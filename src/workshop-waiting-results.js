@@ -7,7 +7,7 @@ const timings={
  ],
 };
 const continuation={
- caption:'JavaScript で未確定の Promise を await する',
+ caption:'JavaScript の見本で Promise の答えを await で待つ',
  columns:['順','観察した処理','続きの処理は実行済みか'],
  rows:[
   ['1','await に到着して停止','いいえ'],
@@ -17,7 +17,7 @@ const continuation={
  ],
 };
 const states={
- caption:'JavaScript の Promise は、成功値か失敗の理由を持つ',
+ caption:'JavaScript の Promise の見本から、答えか失敗の理由を受け取る',
  columns:['観察','状態','await した側で起こること'],
  rows:[
   ['まだ結果を設定していない','保留中','続きが待つ'],
@@ -26,7 +26,7 @@ const states={
  ],
 };
 const futures={
- caption:'Python の Future を使い、別に走る仕事の結果を取る',
+ caption:'Python の Future の見本で、別に進めた仕事の答えを受け取る',
  columns:['時点','Future の状態','読む場合'],
  rows:[
   ['仕事を渡して、作業の完了前','保留中または実行中','result() は呼んだスレッドで待つ'],
