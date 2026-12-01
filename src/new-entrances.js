@@ -10001,7 +10001,7 @@ export const newEntrances={
   },
   endingAlt:"工房の係は伝言を窓口から届け、別の係は共通の帳面と書庫の写しを見比べている。",
   intro:"工房の係が数を伝えます。一通の伝言、ふたりが書ける場所、別館にも写しのある記録の違いを確かめましょう。",
-  briefing:"宛先へ知らせる、メモリを共有する、記録を読む方法を比べよう。",
+  briefing:"別の工房に知らせを送る、同じ記録棚を使う、保存した記録を読み直す、という三つの受け渡し方を比べます。",
   lesson:"通信路は、相手や受け取る窓口を定めて伝言をやりとりします。共有メモリでは、活動が同じ場所を読み書きします。一部のデータストアでは、名前を使って値を探し、他の場所に写しを保持します。写しが追いつく時刻や、別の装置との値の移動を考えて方法を選びます。",
   scenarios:[
    {...scenario("西の係は値1を送り、自分の札だけ2に替えました。東では何を読みますか？",channelSharedStoreMedia.channel.choices,[channelSharedStoreMedia.channel.answer],"いつ写された伝言かと、どの窓口かを見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-channel"},
