@@ -4120,6 +4120,9 @@ export const newEntrances={
    {...scenario('番号の異なる札が６枚あります。どんな番号でも、差が５の倍数になる二枚があることを示すには、何を同じ棚に入れますか？',gardenFeastTrials.residues.choices,[gardenFeastTrials.residues.answer],'番号を５で割った余りは何種類あるかを数えます。'),operationTrial:'msf-garden-feast-residues'},
   ]},
  'garden-notice-logic':{region:'garden',title:'庭の配達の知らせを条件の札にする',goal:'配達できる条件と村の担当の約束を、式にして確認する',person:'nagi',
+  choiceLabels:{
+   5:{"2":"北と南を名指しして両方を確かめれば、その二村なら表せる。村が増えるなら、どの村を当てはめても条件を満たすと表す"},
+  },
   endingAlt:'ナギが庭の門の知らせを整え、二人の配達係にそれぞれの村の札を渡す',
   intro:'門と水路のどちらを使えるかで、配達できる日が変わるよ。条件を札にして、村ごとの担当の決め方も間違いがないか確かめよう。',
   lesson:'論理式は、かっこや結び方を変えると真になる場合が変わります。真理値表で式を比較し、同じ条件を異なる標準形で表せます。村ごとの担当のように対象が変わる条件は、述語と量化を使って表し、量化の順や否定を確かめます。',
