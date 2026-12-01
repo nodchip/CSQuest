@@ -14581,7 +14581,7 @@ export const newEntrances={
   intro:"広場の案内は19時に閉じる版を検査しました。開発中の20時の案が同じ枝へ進んだとき、どちらが検査済みかを調べます。",
   lesson:"リリース管理では、確認した版と成果物、設定、検査、使う人への連絡を対応づけます。開発の先端が進んでも、前に使った版を特定できるようにします。戻す場合は保存や設定の互換性も確かめます。",
   scenarios:[
-   {...scenario("開発の先端が動いたあと、どの版を検査したかどう確かめますか？",releaseTagAndRollback.observe.choices,[releaseTagAndRollback.observe.answer],"実Gitで目印を読み直した結果"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-observe"},
+   {...scenario("開発の先端が動いたあと、どの版を検査したかどう確かめますか？",releaseTagAndRollback.observe.choices,[releaseTagAndRollback.observe.answer],"Git の作業見本で、目印が指す版を読み直す"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-observe"},
    {...scenario("次の版をやめて戻る場合、どんな条件を先に試しますか？",releaseTagAndRollback.review.choices,[releaseTagAndRollback.review.answer],"次の版で問題が出たとき"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-review"},
   ]},
  'workshop-compare-a-static-syntax-check-with-a-failed-runtime-test':{region:'workshop',title:"書き方が合っていても動かない指示書を調べる",goal:"指示書が書き方の決まりを守っていても、動かすと失敗する場面を確かめる",person:'lira',
