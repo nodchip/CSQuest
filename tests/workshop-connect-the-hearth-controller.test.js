@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=hearthController;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
  assert.deepEqual(trials.connect.run([trials.connect.answer].flat()).plot.rows.map(r=>r[2]),["取得する番地と命令","温度を表す値","測定値、しきい値、比較結果","加熱するか止めるかの指示"]);
- assert.deepEqual(trials.memory.run([trials.memory.answer].flat()).plot.rows.map(r=>r[1]),["共有のメモリからPCの示す場所を読む","命令用の記憶を読む","命令キャッシュを使う経路"]);
+ assert.deepEqual(trials.memory.run([trials.memory.answer].flat()).plot.rows.map(r=>r[1]),["共有のメモリからPCの示す場所を読む","命令用の記憶を読む","指図の手元の控えを使う経路"]);
  assert.deepEqual(trials.decide.run([trials.decide.answer].flat()).plot.rows.map(r=>r[2]),["1で加熱","1で加熱","0で停止","0で停止"]);
  assert.deepEqual(trials.restart.run([trials.restart.answer].flat()).plot.rows.map(r=>r[2]),["手順を読み、設定を取得","新しくセンサーを読み直す","有効な温度を確かめて運転"]);
 });
