@@ -12561,7 +12561,7 @@ export const newEntrances={
   },
   endingAlt:"規則の枝、確率の札、絵の格子を別々に並べて作業に割り当てる評議会",
   intro:"書庫、配達、図の読み取りから、違う学習模型を使いたいと相談されました。説明しやすさ、必要な記録、試した成績を比べます。",
-  lesson:"学習手法は、説明したい条件、観測どうしの関係、データの量、必要な特徴によって向く用途が変わります。単純な方法も含め、使う仕事に近い資料で比較します。ベイズネットワークは条件付き確率を使って、観測した条件のもとで他の事象が起こる確率を求めます。",
+  lesson:"学習手法は、説明したい条件、観測どうしの関係、データの量、必要な特徴によって向く用途が変わります。単純な方法も含め、使う仕事に近い資料で比較します。ベイズネットワークは条件付き確率を使って、観測した条件のもとで他の事象が起こる確率を求めます。ナイーブベイズは、クラスが分かっているとき各特徴が条件付きで独立だと仮定します。",
   scenarios:[
    {...scenario("仕事に合わせて決定木とロジスティック回帰をどう選びますか？",WorkshopMethodsByDomain.trees.choices,[WorkshopMethodsByDomain.trees.answer],"札を分類する二つの方法"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trees"},
    {...scenario("観測が結びつくかで、どんな確率の模型を考えますか？",WorkshopMethodsByDomain.probability.choices,[WorkshopMethodsByDomain.probability.answer],"言葉や目印を確率から判断する"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-probability"},
