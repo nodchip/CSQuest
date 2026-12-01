@@ -4712,7 +4712,7 @@ export const newEntrances={
   },
   endingAlt:'来館者とアオイが古い歯車から遠くの記録を使う道具までを並べ、違う地域での使い方を話し合う',
   intro:'展示がそろいました。違う場所で計算機や通信を使った人は、同じものを見ても別のことを話します。どんな変化があって、今の暮らしにどうつながったか、来館者と一緒に考えましょう。',
-  briefing:"実際の資料から、計算の道具や通信の歴史をたどります。道具が広まった背景や、初期のコンピューターウイルスなどの記録を、資料が確かめた範囲に注意して読みます。",
+  briefing:"昔の資料から計算と通信の道具をたどります。道具が広まった背景や、自分の写しを作って増える仕掛けも、資料で分かる範囲を確かめます。",
   lesson:'計算の道具は、部品やプログラム、制度や人の仕事とともに形を変えました。地域や目的によって広がったものも違います。過去の資料を比べると、今の技術で何を選び、これからどんな条件を確かめるかを考えられます。',
   scenarios:[
    {...scenario('フランスの Minitel、日本の iモード、ケニアの携帯送金を比べます。何がその場所で使われる理由になったか、どう展示しますか？',archiveHistoryPerspectivesTrials.practices.choices,[archiveHistoryPerspectivesTrials.practices.answer],'端末と通信のほか、仕事や暮らし、制度を見ます。'),operationTrial:'archive-history-perspectives-practices'},
