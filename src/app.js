@@ -9660,7 +9660,7 @@ const operationTrials={
 
  'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,reference:workshopTwoNewsSourcesTrials.roles.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'イベントの引数を使って、対象と増分を間違えず更新できました。',run:workshopTwoNewsSourcesTrials.payload.run,reference:workshopTwoNewsSourcesTrials.payload.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外からのイベントとプログラムからのイベントを比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,reference:workshopTwoNewsSourcesTrials.source.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外から届いた合図と、指示書の中で出した合図を比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,reference:workshopTwoNewsSourcesTrials.source.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-brief-signals-compare':{button:'workshop-brief-signals-trial',label:'決まった時刻の見回りと通知を比べる',success:'一瞬だけの点灯を、通知があれば確かめられました。',run:workshopBriefSignalsTrials.compare.run,reference:workshopBriefSignalsTrials.compare.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの場面で、異なる発生源と処理を見分けられました。',run:workshopBriefSignalsTrials.use.run,reference:workshopBriefSignalsTrials.use.reference,draw:drawNoticeLogicTable},
