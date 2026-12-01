@@ -7077,7 +7077,7 @@ export const newEntrances={
    {...scenario("「2 + 3 × 4」を計算します。それぞれの数を道具から受け取り、受け取った順に記録します。三つの数が届く順番と、掛け算や足し算をする順番はどうなりますか？",workshopExpressionRulesTrials.evaluation.choices,[workshopExpressionRulesTrials.evaluation.answer],"演算のまとまりと、値を取る順番を分けます。"),operationTrial:"fpl-workshop-expression-rules-evaluation"},
    {...scenario("計算の順番を変えると答えが変わることや、答えは同じでも途中の記録が変わることを、どんな式で確かめられますか？",workshopExpressionRulesTrials.cases.choices,[workshopExpressionRulesTrials.cases.answer],"答え、呼出し順、途中の更新も比べます。"),operationTrial:"fpl-workshop-expression-rules-cases"},
   ]},
- 'workshop-delayed-decisions':{region:'workshop',title:"必要になったときだけ道具を動かす",goal:"値を先に作る場合と、選んだ操作だけを後で動かす場合を比べよう。",person:'lira',
+ 'workshop-delayed-decisions':{region:'workshop',title:"必要になったときだけ道具を動かす",goal:"選ぶ前に両方の答えを出す場合と、選んだ側の道具だけをあとで動かす場合を比べよう。",person:'lira',
   endingAlt:"見習いが二つある操作のうち片方を選び、その先にある灯りだけが灯る。",
   intro:"工房の灯りには二つの手続きがあります。選ぶ前に両方を動かすと、使わない側の仕掛けにまで触れてしまいます。必要になってから計算する例も試しましょう。",
   lesson:"先行評価では必要かを判断する前に値を作ります。遅延評価では必要になったときに値を求められます。手続きを受け取る独自の選択や、終わりのない列から一部だけを取り出す処理に使えます。",
