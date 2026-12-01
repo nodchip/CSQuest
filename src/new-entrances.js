@@ -6252,7 +6252,7 @@ export const newEntrances={
    {...scenario('色と記録の組合せが四つあります。それぞれの灯りで同じ油の規則を使うには、継承と合成でどう組み立てますか？',workshopSwappableToolsTrials.base.choices,[workshopSwappableToolsTrials.base.answer],'四つの道具で、最初の油と油切れの条件をそろえます。'),operationTrial:'fpl-workshop-swappable-tools-base'},
    {...scenario("灯りをともす道具、色を決める道具、記録する道具の三つを重ねます。帳面には最後に決まった色を残すには、どの順で仕事をしますか？",workshopSwappableToolsTrials.order.choices,[workshopSwappableToolsTrials.order.answer],'前の処理が返す灯りを次に渡します。'),operationTrial:'fpl-workshop-swappable-tools-order'},
    {...scenario('青い灯りを一回使った後、赤い色を付けてもう二回使います。油の残りとこれまでの記録を保つにはどうしますか？',workshopSwappableToolsTrials.swap.choices,[workshopSwappableToolsTrials.swap.answer],'取り替える色の処理と、そのままにする状態を分けます。'),operationTrial:'fpl-workshop-swappable-tools-swap'},
-   {...scenario('赤色を加えます。組合せごとに設計する方法と仕掛けを付け足す方法では、どこを変え、何を決めますか？',workshopSwappableToolsTrials.tradeoff.choices,[workshopSwappableToolsTrials.tradeoff.answer],'組合せ別のクラスと、部品をつなぐ順番を比較します。'),operationTrial:'fpl-workshop-swappable-tools-tradeoff'},
+   {...scenario('赤色を加えます。組合せごとに設計する方法と仕掛けを付け足す方法では、どこを変え、何を決めますか？',workshopSwappableToolsTrials.tradeoff.choices,[workshopSwappableToolsTrials.tradeoff.answer],'組み合わせごとに道具を一から作る場合と、部品を順につなぐ場合を比べます。'),operationTrial:'fpl-workshop-swappable-tools-tradeoff'},
   ]},
  'workshop-spirits-and-properties':{region:'workshop',title:'精霊を選ぶ問いと性質を選ぶ問いを見分ける',goal:'全員、少なくとも一人、どちらかを使い分け、門で聞く問いを作ろう。',person:'lira',
   endingAlt:'石門の前でアオとビオがそれぞれの灯りと許可証を見せ、旅人とリラが使える条件を調べる。',

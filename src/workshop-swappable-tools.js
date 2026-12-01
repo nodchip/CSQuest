@@ -51,7 +51,7 @@ const options=[
 ];
 const pairs={
  caption:'同じ仕様を満たす二つの設計で、各道具を三回使う',
- columns:['色','記録','継承で作るクラス','継承の結果','合成の結果','継承の記録','合成の記録'],
+ columns:['色','記録','元の道具を受け継ぐ型紙','継承の結果','合成の結果','継承の記録','合成の記録'],
  rows:options.map(([shade,logging,name,Variant,color,recording])=>{
   const inherited=attempts(new Variant()),assembled=attempts(composed(color,recording));
   return [shade,logging,name,inherited[0],assembled[0],inherited[1],assembled[1]];
@@ -81,8 +81,8 @@ const change={
  ],
 };
 const costs={
- caption:'このクラス構成と関数の構成を変える場合',
- columns:['足す色','記録なし・ありのクラス案','合成の部品案'],
+ caption:'道具の型紙を替える場合と、手順をつなぎ直す場合',
+ columns:['足す色','記録なしと記録ありの型紙','合成の部品案'],
  rows:[
   ['青（既存）','BlueLantern、RecordedBlueLantern','tint(青) と、必要に応じて record'],
   ['赤（追加）','RedLantern、RecordedRedLantern','tint(赤) と、同じ record'],
