@@ -12531,8 +12531,8 @@ export const newEntrances={
   },
   endingAlt:"巻紙を順にたどる小さな帯と、離れた札に糸が伸びる仕掛けを比べる職人",
   intro:"違う長さの伝言を読む仕掛けを比べます。前の言葉を記憶に残すものと、過去の言葉を直接参照するものがあります。",
-  briefing:"再帰型の記憶と因果的なアテンションで過去の語を使う方法を比べ、生成する答えとの関係を調べます。",
-  lesson:"再帰型では前から順に状態を更新し、attention では必要な位置の値を重み付きで参照します。どちらの構造も、文章の続きなど新しい出力を生成するモデルで使えます。",
+  briefing:"前に覚えた状態を受け継ぐ方法と、前の言葉から必要なものを選ぶ方法を比べ、それぞれで新しい答えがどう作られるか考えます。",
+  lesson:"再帰型では前から順に状態を更新し、attention では必要な位置の値を重み付きで参照します。どちらの構造も、文章の続きなど新しい出力を生成するモデルで使えます。 Transformer は、位置の手がかりを使い、attention で参照する位置ごとに重みを付ける構造です。",
   scenarios:[
    {...scenario("語順が違うと、どんな記憶が残りますか？",WorkshopArchitectureCompare.recurrent.choices,[WorkshopArchitectureCompare.recurrent.answer],"前の語の表現を次へ渡す"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-recurrent"},
    {...scenario("どの札の値を、どんな重みで使いますか？",WorkshopArchitectureCompare.attention.choices,[WorkshopArchitectureCompare.attention.answer],"現在の位置から二つの前の札を見る"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-attention"},
