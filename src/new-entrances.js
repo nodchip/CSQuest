@@ -7613,9 +7613,13 @@ export const newEntrances={
    {...scenario("同じ表のすべての値を使うとき、取寄せが少ない順番はどれですか？",workshopFinishTheTableWithFewerPageLoadsTrials.traversal.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.traversal.answer],"一行に使うページと、手元の二枠を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-traversal"},
   ]},
  'workshop-copy-a-page-only-when-it-changes':{region:'workshop',title:"変えることになった台帳の一枚だけを写す",goal:"ページ保護と二段階の番地変換を使い、同じ記憶を効率よく扱おう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"書くときに写しを作る表示で変更しても、もとの帳面へは書き戻されません。","1":"どちらの表示で変更しても、もとの帳面へ自動で同じ変更を書き戻します。"},
+   2:{"2":"貸した作業場の中で使う番地の表と、実物の置き場所に合う番地の表を別々に持ち、中央の計算台に両方を引いてもらいます。"},
+  },
   endingAlt:"工房で二人が同じ木の版を読んだ後、それぞれの写しを確認し、片方だけ色を加えている。",
   intro:"二人が同じ台帳を参照し、一人だけ数字を書き換えたいと言っています。すべてを先に写さず、変更するページだけを分けられるでしょうか。別の機械に見える仕事にも、実機の記憶を安全に貸す方法を調べましょう。",
-  lesson:"書込み時の複製は、ページの保護を使って、変更する必要がある時点で記憶を分けます。仮想機械では、ゲスト内の番地を変換し、さらにゲストの物理番地を実機の記憶に結びつけます。CPUの支援や大きいページによって、変換を何度も求める費用を減らせる場合があります。",
+  lesson:"書込み時の複製は、ページの保護を使って、変更する必要がある時点で記憶を分けます。仮想機械では、ゲスト内の番地を変換し、さらにゲストの物理番地を実機の記憶に結びつけます。CPUの支援や大きいページによって、変換を何度も求める費用を減らせる場合があります。共有マッピングではファイルへの変更を共有できます。私有マッピングで起きる書込み時の複製は、その変更を元のファイルに書き戻しません。",
   scenarios:[
    {...scenario("二人で読むページを片方が書き換えるとき、いつ新しい枠を用意しますか？",workshopCopyAPageOnlyWhenItChangesTrials.copy.choices,[workshopCopyAPageOnlyWhenItChangesTrials.copy.answer],"読むだけのページと、変更が必要なページを分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-copy"},
    {...scenario("自分だけが使う台帳の写しを書き換えたとき、もとの帳面の値も変わりますか？",workshopCopyAPageOnlyWhenItChangesTrials.mapping.choices,[workshopCopyAPageOnlyWhenItChangesTrials.mapping.answer],"Windowsで同じファイルを開いた二つの表示の結果を見ます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-mapping"},
