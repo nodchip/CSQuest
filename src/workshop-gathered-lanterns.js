@@ -59,7 +59,7 @@ iterator.next();
 const firstOnly=history.length;
 [...iterator];
 const styles={
- caption:'JavaScriptとPythonで、一つずつ読む方法を選ぶ',
+ caption:'JavaScript と Python の見本で、一つずつ取り出す方法を選ぶ',
  columns:['言語・方法','自分で順を定める反復子','同じ結果を作る集約','最初の結果を受け取るまで'],
  rows:[
   ['JavaScriptの配列','配列のfilter、mapを順に呼ぶ','reduceでMapへ足す','filterで '+orders.length+' 件を先に調べる'],
