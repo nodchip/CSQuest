@@ -8383,9 +8383,12 @@ export const newEntrances={
    {...scenario("別の館へ置く控えも、必要な人が後から読めるようにするには何をしますか？",workshopKeepTheSpareLedgerEncryptedTrials.keys.choices,[workshopKeepTheSpareLedgerEncryptedTrials.keys.answer],"誰が写しを開けるか、鍵を失ったときにどう戻すかを見ます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-keys"},
   ]},
  'workshop-restore-the-archive-from-a-checked-copy':{region:'workshop',title:"確かめた写しから書庫を戻し、また仕事を始める",goal:"故障、記録の変化、古い版への復元に合う備えを選ぼう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"記録が変わったことを確かめ、別の写しから戻して、中身とそこから作った照合の印を確かめます。","1":"書き換わった台帳から作った照合の印を、そのまま正しい印にします。"},
+  },
   endingAlt:"工房の仲間が別に残していた台帳を確認し、修理した書庫で記録を再び読み始めている。",
   intro:"書庫の装置が故障したときや、台帳に間違った数字を保存したときに備えます。同じ内容を保つ写し、前の時点の写し、内容を照らし合わせる記録を用意しました。どれを使えば仕事を再開できるでしょうか。",
-  lesson:"ファイルシステムの耐障害性には、確定した更新を戻す記録、別の装置で使い続ける冗長性、内容の変化を見つけるチェックサム、以前の版へ戻すバックアップが関係します。戻したい時点と、仕事を再開するまでにかかる時間の両方を確かめます。",
+  lesson:"ファイルシステムの耐障害性には、確定した更新を戻す記録、別の装置で使い続ける冗長性、内容の変化を見つけるチェックサム、以前の版へ戻すバックアップが関係します。戻したい時点と、仕事を再開するまでにかかる時間の両方を確かめます。復元した内容は、信頼できる値から得たハッシュ値などとも照合できます。",
   scenarios:[
    {...scenario("装置が壊れる、内容が失われる、間違って書き換える場合に、どんな備えを使いますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.failures.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.failures.answer],"いま使う内容を保つことと、前の版へ戻ることを分けます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-failures"},
    {...scenario("写しから戻した台帳は、本当に以前の記録ですか？",workshopRestoreTheArchiveFromACheckedCopyTrials.restore.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.restore.answer],"戻した値と正常と分かっていた時点のハッシュを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-restore"},
