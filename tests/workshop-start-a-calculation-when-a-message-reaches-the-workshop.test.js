@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2]);
  assert.deepEqual(trials.event.run([trials.event.answer].flat()).plot.rows.map(r=>r[2]),["宛先に送る","届いた依頼を担当へ回す","結果をID付きで渡す"]);
  assert.deepEqual(trials.reply.run([trials.reply.answer].flat()).plot.rows.map(r=>r[2]),["A: 8","B: 12"]);
- assert.deepEqual(trials.transport.run([trials.transport.answer].flat()).plot.rows.map(r=>r[1]),["決めた窓口へデータを渡す","宛先に送る。TCPならバイト列の区切りは別に決める","離れた処理を呼び、引数と対応する答えを扱う"]);
+ assert.deepEqual(trials.transport.run([trials.transport.answer].flat()).plot.rows.map(r=>r[1]),["決めた窓口へデータを渡す","届け先へ送る。順に届く印の列は、どこまでが一件か別に決める","離れた処理を呼び、引数と対応する答えを扱う"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
