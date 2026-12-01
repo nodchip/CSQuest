@@ -15528,12 +15528,16 @@ export const newEntrances={
    {...scenario("公開の知らせを便ごとに一まとまりで読み、書くときの条件を比べます。どんな選び方ですか？",relationalAndDocumentWays.review.choices,[relationalAndDocumentWays.review.answer],"キーと文書の模型"),operationTrial:"fpl-workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service-review"},
   ]},
  'workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app':{region:'workshop',title:"持ち歩く案内を作る言語と、動きを確かめる道具を選ぼう",goal:"端末向けの言語と道具、汎用の計算と端末の確認を対応づけます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"同じ言語で計算できれば、作業台の管理役の権限や画面の動きも必ず同じと考える","2":"手元の道具向けに指示を書いて試す道具一式さえあれば、試す管理役の版を選ばず検査できる"},
+   1:{"0":"実機で起動したので、古い作業台の管理役や狭い画面での試験は不要と考える","2":"別の装置の動きをまねる道具で一度表示できれば、実際のどの装置でも、周りを測る部品や電池まで確かめたことになる"},
+  },
   endingAlt:"港は小さな端末でも使える案内を作ります。表示する時刻を決める計算は、机の道具と同じように調べられます。端末の権限や画面の開き直しは、端末の環境でも確かめます。",
   intro:"港は小さな端末でも使える案内を作ります。表示する時刻を決める計算は、机の道具と同じように調べられます。端末の権限や画面の開き直しは、端末の環境でも確かめます。",
-  lesson:"モバイル開発では、言語で書く計算に加え、OSのAPI、ライフサイクル、通信やセンサー、端末の画面を扱います。SDKや端末を選び、どの環境で何を確かめたかを残します。",
+  lesson:"モバイル開発では、言語で書く計算に加え、OSのAPI、ライフサイクル、通信やセンサー、端末の画面を扱います。SDKや端末を選び、どの環境で何を確かめたかを残します。エミュレーターで動いても、実機のセンサー、電池、画面やOSの版は別に試します。",
   scenarios:[
    {...scenario("台帳の時刻を選ぶ計算と、端末の画面で操作を受ける処理はどのように確かめますか？",mobileLanguagesAndToolchains.observe.choices,[mobileLanguagesAndToolchains.observe.answer],"言語と実行環境"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-observe"},
-   {...scenario("エミュレーターで案内が開きました。追加でどの場面を調べたいですか？",mobileLanguagesAndToolchains.review.choices,[mobileLanguagesAndToolchains.review.answer],"試験の根拠"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-review"},
+   {...scenario("実物の動きをまねる道具で案内を開けました。さらにどの場面を確かめますか？",mobileLanguagesAndToolchains.review.choices,[mobileLanguagesAndToolchains.review.answer],"試験の根拠"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-review"},
   ]},
  'workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions':{region:'workshop',title:"小さな案内を片手で使い、必要な場合だけ端末の情報を使おう",goal:"画面の条件と許可する情報を決め、断られた場合も使える方法を選びます。",person:'lira',
   endingAlt:"旅人は歩きながら、小さな端末で時刻を見ます。位置の利用を断ったり、文字を大きくしたりする人も、案内を開けるようにします。",
