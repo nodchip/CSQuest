@@ -16641,6 +16641,9 @@ export const newEntrances={
    {...scenario("どちらの描画で、暗部と明部を二段の色にしましたか？",gameFragmentShaderComparison.review.choices,[gameFragmentShaderComparison.review.answer],"左右二か所の緑の成分"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-review"},
   ]},
  'workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it':{region:'workshop',title:"立体を描くために、形と色と見る向きをそろえよう",goal:"三角形のつなぎ方と色を渡し、見る向きによって立体がどう見えるか試す",person:'lira',
+  choiceLabels:{
+   1:{"1":"絵を描く道具への頼み方はどれも同じなので、設定や渡す値の約束を調べず入れ替えられる"},
+  },
   endingAlt:"工房の立体の模型は、点と三角形のつなぎ方を持ちます。ゲームの画面では見る向きを変え、近い面が前に見えるようにします。",
   intro:"工房の立体の模型は、点と三角形のつなぎ方を持ちます。ゲームの画面では見る向きを変え、近い面が前に見えるようにします。",
   briefing:"形、描く命令、頂点と色を、対象の描画APIで使う仕組みを試します。",
