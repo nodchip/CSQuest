@@ -9565,7 +9565,7 @@ const operationTrials={
  'fpl-workshop-travelling-code-linkage':{button:'workshop-travelling-code-trial',label:'コードと外部データの参照を結ぶ',success:'参照を解決し、置く位置が違っても同じ計算結果を得られました。',run:workshopTravellingCodeTrials.linkage.run,reference:workshopTravellingCodeTrials.linkage.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-tile-addresses-address':{button:'workshop-tile-addresses-trial',label:'直接・間接・添字の読取りを比べる',success:'違う読取りで同じ数22を得られました。',run:workshopTileAddressesTrials.address.run,reference:workshopTileAddressesTrials.address.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-tile-addresses-grid':{button:'workshop-tile-addresses-trial',label:'多次元配列の相対位置を見つける',success:'行ごとに進む長さと列の長さを分けられました。',run:workshopTileAddressesTrials.grid.run,reference:workshopTileAddressesTrials.grid.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-tile-addresses-grid':{button:'workshop-tile-addresses-trial',label:'縦や横に並んだ札が、先頭から何番目にあるか求める',success:'行ごとに進む長さと列の長さを分けられました。',run:workshopTileAddressesTrials.grid.run,reference:workshopTileAddressesTrials.grid.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-tile-addresses-record':{button:'workshop-tile-addresses-trial',label:'レコードを並べたときの位置を求める',success:'二件目の始まりと、項目内の位置を組み合わせられました。',run:workshopTileAddressesTrials.record.run,reference:workshopTileAddressesTrials.record.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-tile-addresses-structures':{button:'workshop-tile-addresses-trial',label:'実行時データの表し方を比べる',success:'連続した配置と、参照する構造の読み方を区別できました。',run:workshopTileAddressesTrials.structures.run,reference:workshopTileAddressesTrials.structures.reference,draw:drawNoticeLogicTable},
 

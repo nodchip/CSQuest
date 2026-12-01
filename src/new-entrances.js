@@ -6269,9 +6269,14 @@ export const newEntrances={
    {...scenario("修理したときだけ帳面に印を足し、読むだけのときには足しません。手順の呼び出しを使う案と、目印を付ける案では、何を見て確かめますか？",workshopMarkedToolsTrials.changes.choices,[workshopMarkedToolsTrials.changes.answer],'実際の呼出し箇所と、注釈を読んでから動く入口を確かめます。'),operationTrial:'fpl-workshop-marked-tools-changes'},
   ]},
  'workshop-tile-addresses':{region:'workshop',title:'棚の番号を三つの方法で調べる',goal:"数の並びや帳面の置き方から、必要な値がある番地を見つける",person:'lira',
+  choiceLabels:{
+   0:{"2":"すべての札は同じ番地にあるので、列のどの位置から読んでも22です。"},
+   2:{"2":"一件は8バイトで、power は先頭の2バイト先からです。二件目の power は、並んだ札の先頭から10バイト先です。"},
+   3:{"1":"同じ場所への別の名前、列の中での位置、next からたどる方法、道具が自分の中から読む方法では、値の見つけ方が異なります。"},
+  },
   endingAlt:'旅人とリラが二行三列の仕切りの一枚を取り出し、机の参照札を比べる。',
   intro:'棚の番号を直接指す札、番号を持つ別の札、行と列の番号を使う札があります。同じ道具を三通りで探してください。記録の間に空きがある場合と、次の道具を指す札をたどる場合も考えます。',
-  lesson:'メモリの読取りには、既知の位置を使う方法、参照が持つ番地を読む方法、先頭から添字に応じた位置を計算する方法があります。並んだ配列や可変長ベクトルでは要素の大きさを使います。レコードには整列の空きが入り、リンクの次の要素は参照をたどります。',
+  lesson:'メモリの読取りには、既知の位置を使う方法、参照が持つ番地を読む方法、先頭から添字に応じた位置を計算する方法があります。並んだ配列や可変長ベクトルでは要素の大きさを使います。レコードには整列の空きが入り、リンクの次の要素は参照をたどります。メソッドから個体の値を調べる場合は、どのオブジェクトが操作を受けたかも使います。',
   scenarios:[
    {...scenario('既知の棚、札が持つ番地、行1・列2の指定から番号を求めます。棚の中身をどう読みますか？',workshopTileAddressesTrials.address.choices,[workshopTileAddressesTrials.address.answer],'札の名前、札に入る番地、計算した位置を分けます。'),operationTrial:'fpl-workshop-tile-addresses-address'},
    {...scenario("二行三列に数を置きます。一つの数は２バイトで、最初の行と列を０と数えます。行１、列２の位置は先頭から何バイト先ですか？",workshopTileAddressesTrials.grid.choices,[workshopTileAddressesTrials.grid.answer],'前の行は3要素あり、そのあと目的の列へ進みます。'),operationTrial:'fpl-workshop-tile-addresses-grid'},
