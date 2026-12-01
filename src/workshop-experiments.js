@@ -13,6 +13,7 @@ import {workshopTrayExperiment} from './workshop-tray-experiment.js';
 import {workshopFabricationExperiments} from './workshop-fabrication-experiments.js';
 import {workshopMazeExperiment} from './workshop-maze-experiment.js';
 import {workshopDeliveryLinksExperiments} from './workshop-delivery-links-experiments.js';
+import {workshopExhibitAccessExperiments} from './workshop-exhibit-access-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -188,6 +189,7 @@ const experiments = {
   ...workshopFabricationExperiments,
   'workshop-check-two-simulated-toolpaths-against-a-tabletop-maze':workshopMazeExperiment,
   ...workshopDeliveryLinksExperiments,
+  ...workshopExhibitAccessExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
