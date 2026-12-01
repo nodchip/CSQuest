@@ -14809,6 +14809,9 @@ export const newEntrances={
    {...scenario("具体的な初期状態、入力と期待をどう選びますか？",reservationTestMatrixAndDataGeneration.review.choices,[reservationTestMatrixAndDataGeneration.review.answer],"試験用のデータを用意"),operationTrial:"fpl-workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data-review"},
   ]},
  'workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage':{region:'workshop',title:"試した分岐と、試した環境を別々に数えよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"見本を入れて途中の状態と答えを確かめ、使った画面の幅・閲覧の道具・操作を書き残す。まだ試していないものも控える","2":"同じ閲覧の道具で二つの幅を試せば、ほかの閲覧の道具もすべて試したことにする"},
+  },
   endingAlt:"工房は予約の判定をまず一つの入力で試し、あとから拒否と境界の条件を足します。同じ数値でも判断できることが違います。",
   intro:"工房は予約の判定をまず一つの入力で試し、あとから拒否と境界の条件を足します。同じ数値でも判断できることが違います。",
   lesson:"コードカバレッジは実際に動いた行や分岐などを数えます。実行環境のカバレッジはブラウザー、OS、端末や入力の条件を数えます。試験を実行して期待と照合し、両方で確認した範囲を示します。",
