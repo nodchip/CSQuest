@@ -4491,6 +4491,9 @@ export const newEntrances={
    {...scenario('別の工房では、部屋に人がいると予想して灯りを付ける仕掛けを考えています。渡し場で調べた考えをどう使いますか？',guideContextDirectionsTrials.transfer.choices,[guideContextDirectionsTrials.transfer.answer],'使う目的と、機械の推定が違ったときに人ができることを考えます。'),operationTrial:'sep-guide-context-directions-transfer'},
   ]},
  'guide-notice-exposure':{region:'guide',title:'町の掲示でどんな知らせが届くか調べる',goal:'伝える手段と表示順を比べ、町の暮らしに大切な案内が届くか確かめる',person:'marta',
+  choiceLabels:{
+   3:{"0":"研究の前に同じ並べ方を見ていた人を比べる。知らせを選んで並べる方式に変えた組は、元の方式を続けた組と差が出た項目があり、逆向きの変更では同じ差が見つからなかったと読む","1":"新しい順から変えた人と、知らせを選んで並べる方式から変えた人だけを比べ、以前の条件も同じだったと考える"},
+  },
   endingAlt:'町の広場で案内係たちが二つの掲示を見比べ、旅人が大切な知らせと元の記録を手に取る',
   intro:'町に来られない人も案内の相談に加われるよう、後から読める掲示ができました。何を上に出すか、話をどうまとめるかで、受け取れる知らせが変わります。いくつかの方法と、現実の研究の記録を比べてみましょう。',
   briefing:'会での発言の要約にAIを使う場合も、少数意見や地区の表現をどのように伝えるかを考えます。',
