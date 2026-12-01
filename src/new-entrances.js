@@ -5439,13 +5439,13 @@ export const newEntrances={
  'valley-scroll-meaning':{region:'valley',title:'巻物の言葉を数と座標で表す',goal:'続けて出る語の重みを調べ、周りの語から学ぶ座標と比べよう。',person:'yuno',
   endingAlt:'谷の書庫で旅人が隣り合う言葉を表す札を集め、ユノと四冊の巻物を見比べる。',
   intro:'ユノが、決まった言葉の並びが出る巻物を探しています。言葉の使われ方が似た巻物も探したいそうです。並びの得点を付け、語の周りに出る言葉を手掛かりにする方法と比べましょう。',
-  lesson:'nグラムは続く n 個の語の組です。TF-IDF は巻物内でよく出る組に得点を付け、どの巻物にも出る組の重みを下げます。Word2Vec の Skip-gram は中心語から周りの語を予測するようにベクトルを学びます。巻物のベクトルを保存して検索する場合は、座標の作り方と距離の尺度をそろえます。',
+  lesson:'nグラムは続く n 個の語の組です。TF-IDF は巻物内でよく出る組に得点を付け、どの巻物にも出る組の重みを下げます。Word2Vec の Skip-gram は中心語から周りの語を予測するようにベクトルを学びます。巻物のベクトルを保存して検索する場合は、座標の作り方と距離の尺度をそろえます。頻度を二つ組にしたベクトルを比べるとき、距離は値の差を、コサイン類似度は向きの近さを測ります。',
   scenarios:[
    {...scenario('月・草・月・草のA、月・草のB、草・月のC、炎・石のDで、月のすぐ後に草が出る組を数えましょう。',valleyScrollMeaningTrials.pair.choices,[valleyScrollMeaningTrials.pair.answer],'巻物の中で何回出るかと、いくつの巻物に出るかを分けて数えます。'),operationTrial:'dm-valley-scroll-meaning-pair'},
    {...scenario('同じ巻物で月・草・月という三語の組を探したら、何冊で何回見つかりますか？',valleyScrollMeaningTrials.scale.choices,[valleyScrollMeaningTrials.scale.answer],'二語から三語にすると、最後に月もある並びが必要です。'),operationTrial:'dm-valley-scroll-meaning-scale'},
    {...scenario('中心の語が火で、近くに暖かい、または水が出ていました。Skip-gram はどんな手掛かりで値を変えますか？',valleyScrollMeaningTrials.context.choices,[valleyScrollMeaningTrials.context.answer],'同じ中心語でも、周りに実際に出た語を変えた二つの試行を見ます。'),operationTrial:'dm-valley-scroll-meaning-context'},
    {...scenario('火と暖かいは実際の組です。水や冷たいを負例として使う場合、何をするように学びますか？',valleyScrollMeaningTrials.contrast.choices,[valleyScrollMeaningTrials.contrast.answer],'全部の語を毎回候補にする方法に対し、手本と選んだ少数を区別します。'),operationTrial:'dm-valley-scroll-meaning-contrast'},
-   {...scenario('月草と解毒の頻度で作ったベクトルを (1, 0) と比べます。距離とコサイン類似度では、近い巻物がどう変わりますか？',valleyScrollMeaningTrials.lookup.choices,[valleyScrollMeaningTrials.lookup.answer],'距離は点と点の間、コサイン類似度は向きに注目します。長さ0の向きも考えます。'),operationTrial:'dm-valley-scroll-meaning-lookup'},
+   {...scenario('月草と解毒が出た回数を二つ組にして (1, 0) と比べます。値が近いか、二つの数の比が似ているかで、どの巻物が上位になりますか？',valleyScrollMeaningTrials.lookup.choices,[valleyScrollMeaningTrials.lookup.answer],'距離は点と点の間、コサイン類似度は向きに注目します。長さ0の向きも考えます。'),operationTrial:'dm-valley-scroll-meaning-lookup'},
   ]},
  'valley-array-and-lists':{region:'valley',title:'観測地図と色の並びを帳面に残す',goal:'行と列を保って切り出し、中身がないリストと欠測を区別して戻そう。',person:'yuno',
   choiceLabels:{

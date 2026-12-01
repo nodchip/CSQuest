@@ -10032,7 +10032,7 @@ const operationTrials={
  'dm-valley-scroll-meaning-scale':{button:'valley-scroll-meaning-trial',label:'二語と三語の回数を比べる',success:'組の長さを変えると、巻物に出る回数と重みが変わると分かりました。',run:valleyScrollMeaningTrials.scale.run,draw:drawNoticeLogicTable},
  'dm-valley-scroll-meaning-context':{button:'valley-scroll-meaning-trial',label:'周りの語を手本に予測する',success:'違う手本に対して、学習後の予測が変わりました。',run:valleyScrollMeaningTrials.context.run,draw:drawNoticeLogicTable},
  'dm-valley-scroll-meaning-contrast':{button:'valley-scroll-meaning-trial',label:'負例に選んだ語の変化を見る',success:'確かめる組を絞り、手本と負例の得点を違う方向へ調整できました。',run:valleyScrollMeaningTrials.contrast.run,draw:drawNoticeLogicTable},
- 'dm-valley-scroll-meaning-lookup':{button:'valley-scroll-meaning-trial',label:'同じベクトルを二つの尺度で比べる',success:'保存した座標の作り方をそろえ、尺度によって順位が変わることを確かめました。',run:valleyScrollMeaningTrials.lookup.run,draw:drawNoticeLogicTable},
+ 'dm-valley-scroll-meaning-lookup':{button:'valley-scroll-meaning-trial',label:'同じ二つ組の数を、近さと比率で比べる',success:'保存した座標の作り方をそろえ、尺度によって順位が変わることを確かめました。',run:valleyScrollMeaningTrials.lookup.run,draw:drawNoticeLogicTable},
 
  'dm-valley-procedure-calls-call':{button:'valley-procedure-calls-trial',label:'手続きの札を試す',success:'台帳に置いた手続きに数量を渡せました。',run:valleyProcedureCallsTrials.call.run,draw:drawNoticeLogicTable},
  'dm-valley-procedure-calls-allowed':{button:'valley-procedure-calls-trial',label:'数を変えて呼び出す',success:'在庫が足りる場合と足りない場合を確認できました。',run:valleyProcedureCallsTrials.allowed.run,draw:drawNoticeLogicTable},
