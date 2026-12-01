@@ -7,6 +7,9 @@ export function measurement(prompt, fields, measure, required) {
 }
 
 export function changingConditions(scenes) {
+  const missing = (stage, state) => scenes[stage].required.filter(expected => !state.trials.some(trial =>
+    Object.entries(expected).every(([name, value]) => trial[name] === String(value))));
+
   return {
     prompts: scenes.map(scene => scene.prompt),
     start(stage) {
@@ -40,8 +43,13 @@ export function changingConditions(scenes) {
       ];
     },
     complete(stage, state) {
-      return scenes[stage].required.every(expected => state.trials.some(trial =>
-        Object.entries(expected).every(([name, value]) => trial[name] === String(value))));
+      return missing(stage, state).length === 0;
+    },
+    pending(stage, state) {
+      return missing(stage, state).map(expected => scenes[stage].fields
+        .filter(([name]) => Object.hasOwn(expected, name))
+        .map(([name, label, choices]) => label + '：' + choices[expected[name]])
+        .join('、'));
     },
   };
 }

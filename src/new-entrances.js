@@ -7569,6 +7569,7 @@ export const newEntrances={
    {...scenario("どの方式を採るか、工房の目的にどう結びつけますか？",workshopChooseWhatTheQueueShouldProtectTrials.fit.choices,[workshopChooseWhatTheQueueShouldProtectTrials.fit.answer],"目的ごとに何を測ると判断できるか見ます。")},
   ]},
  'workshop-which-copy-should-we-read':{region:'workshop',title:"古い写しと新しい台帳を、どこで読み分けるか調べる",goal:"どの写しを見ているかと、新しい値が見える約束を確かめよう。",person:'lira',
+  resultThanks:'ノノの手元の札と、書き換えた台帳を見分けられたね。分館にも新しい数字が届いたよ。',
   choiceLabels:{
    0:{"2":"B が新しい7を読むには、A と B を一つの仕事の流れで動かします。"},
    1:{"0":"誰かが帳面を書き換えると、すでに読み取って手元に控えた値も自動で7になります。","1":"管理役に同じ位置を読み直してもらっても、記録を最初に開いたときの6しか返りません。","2":"作業台の管理役を通して同じ位置を読み直すと7です。すでに手元へ読み取った6は更新されません。"},
@@ -7577,10 +7578,10 @@ export const newEntrances={
   intro:"工房には、すぐ読める控えの札と、本館から運ばれる台帳の写しがあります。どの控えもいつも一斉に変わるわけではありません。一つの計算機の中で読むのか、同じ台帳を読み続けているのか、離れた場所に写しがあるのかを確かめてください。",
   lesson:"写しを使うと読取りを速くできます。CPUは古い行を使わないよう一貫性を保ちます。同じファイルをOS経由で読み直した結果と、アプリが以前得た値は別です。データベースの読取りは同じ版を保つことがあり、別の場所の複製は更新が届くまで古い値を返す構成もあります。新しい値を読み取れるかは、AとBが同じスレッドかだけで決まらず、共有する記録と読み直しの仕方に依存します。",
   scenarios:[
-   {...scenario("Aが7を書いた後、Bの手元に残っていた6をどう扱いますか？",workshopWhichCopyShouldWeReadTrials.shared.choices,[workshopWhichCopyShouldWeReadTrials.shared.answer],"無効にされた写しを、次に読むときの動きを考えます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-shared"},
-   {...scenario("同じ台帳を二つの窓口から開き、片方から７を書きました。もう一方からは何を読めますか？",workshopWhichCopyShouldWeReadTrials.file.choices,[workshopWhichCopyShouldWeReadTrials.file.answer],"同じ位置を読み直した場合と、手に覚えている数字を分けます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-file"},
-   {...scenario("台帳を読み続けている間に、別の係が新しい数を記録しました。いつ更新後の値が見えますか？",workshopWhichCopyShouldWeReadTrials.database.choices,[workshopWhichCopyShouldWeReadTrials.database.answer],"この台帳は、一回の読取りの間は同じ版を見ます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-database"},
-   {...scenario("本館の更新が分館に届いていません。どの時点で分館が新しい値を返しますか？",workshopWhichCopyShouldWeReadTrials.replicas.choices,[workshopWhichCopyShouldWeReadTrials.replicas.answer],"書いた時刻と、送った知らせが届く時刻は別です。"),operationTrial:"fpl-workshop-which-copy-should-we-read-replicas"},
+   {...scenario("Aが7を書いた後、Bの手元に残っていた6をどう扱いますか？",workshopWhichCopyShouldWeReadTrials.shared.choices,[workshopWhichCopyShouldWeReadTrials.shared.answer],"無効にされた写しを、次に読むときの動きを考えます。")},
+   {...scenario("同じ台帳を二つの窓口から開き、片方から７を書きました。もう一方からは何を読めますか？",workshopWhichCopyShouldWeReadTrials.file.choices,[workshopWhichCopyShouldWeReadTrials.file.answer],"同じ位置を読み直した場合と、手に覚えている数字を分けます。")},
+   {...scenario("台帳を読み続けている間に、別の係が新しい数を記録しました。いつ更新後の値が見えますか？",workshopWhichCopyShouldWeReadTrials.database.choices,[workshopWhichCopyShouldWeReadTrials.database.answer],"この台帳は、一回の読取りの間は同じ版を見ます。")},
+   {...scenario("本館の更新が分館に届いていません。どの時点で分館が新しい値を返しますか？",workshopWhichCopyShouldWeReadTrials.replicas.choices,[workshopWhichCopyShouldWeReadTrials.replicas.answer],"書いた時刻と、送った知らせが届く時刻は別です。")},
   ]},
  'workshop-measures-that-answer-the-question':{region:'workshop',title:"旅人の待ちと、受付がさばける件数を測る",goal:"待つ時間、処理できた量、失敗、使っている枠を別々に見よう。",person:'lira',
   endingAlt:"工房の係が近くと遠くの合図を観察し、待ち時間と仕事の数を調べる。",
@@ -8516,6 +8517,7 @@ export const newEntrances={
    {...scenario("途中で止まる場合と、保存する装置が壊れる場合は、どこまで戻せますか？",workshopRecoverTheLastCommittedLedgerTrials.claims.choices,[workshopRecoverTheLastCommittedLedgerTrials.claims.answer],"管理情報、本文、装置全体を分けて考えます。")},
   ]},
  'workshop-read-the-new-ledger-from-across-the-valley':{region:'workshop',title:"谷の向こうの工房から、新しい台帳を読む",goal:"手元の控えと共有先の新しい版を照合しよう。",person:'lira',
+  resultThanks:'向こうの職人が書いた分が消えずにすんだよ。両方の台帳を持ち寄って、どの数字を残すか相談できるね。',
   choiceLabels:{
    2:{"2":"遠くの棚とやりとりする決まりで、手元の写しを使える条件を定め、必要なら条件を見直します。"},
   },
@@ -8523,10 +8525,10 @@ export const newEntrances={
   intro:"二つの工房が、谷の向こうにある一つの書庫を使います。遠くの書庫を開く時間を減らすため控えを持っていますが、向こうで注文を変えたときに古い控えを読み続けることがあります。いつ新しい版を使えるかを確かめましょう。",
   lesson:"分散ファイルシステムでは、離れた機械から同じ記録を使えます。通信が途切れたり、手元の控えが古くなったりすることがあります。NFSやSMBには控えを使える条件を決める仕組みがあり、更新が見える時点や、複数の人の変更を扱う条件を確認します。NFSやSMBなどのプロトコルで、ローカルのキャッシュを使い続けられる条件が決まります。",
   scenarios:[
-   {...scenario("離れた工房で台帳を共用するには、何を決めますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.answer],"通信、手元の控え、別々の人が同時に直した場合を見ます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-need"},
-   {...scenario("書き手が台帳を閉じてから、読み手が古い版を読むことはありますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.answer],"今持っている参照を使う場合と、開き直す場合を比べます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-open"},
-   {...scenario("NFSとSMBでは、いつ手元の控えを使えますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.answer],"向こうの係が手元の控えを許す場合と、別の仕事で条件が変わる場合を見ます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-protocols"},
-   {...scenario("通信が切れた後に同じ記録を使うには、何を確かめますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.answer],"どんな権限で、どの版へ、どんな変更を行えたか考えます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-partition"},
+   {...scenario("離れた工房で台帳を共用するには、何を決めますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.answer],"通信、手元の控え、別々の人が同時に直した場合を見ます。")},
+   {...scenario("書き手が台帳を閉じてから、読み手が古い版を読むことはありますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.answer],"今持っている参照を使う場合と、開き直す場合を比べます。")},
+   {...scenario("NFSとSMBでは、いつ手元の控えを使えますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.answer],"向こうの係が手元の控えを許す場合と、別の仕事で条件が変わる場合を見ます。")},
+   {...scenario("通信が切れた後に同じ記録を使うには、何を確かめますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.answer],"どんな権限で、どの版へ、どんな変更を行えたか考えます。")},
   ]},
  'workshop-keep-the-spare-ledger-encrypted':{region:'workshop',title:"鍵を使って、工房の台帳と別に置いた写しを守る",goal:"鍵を使って守る範囲を決め、鍵と控えがそろって元に戻せるかを調べる",person:'lira',
   choiceLabels:{

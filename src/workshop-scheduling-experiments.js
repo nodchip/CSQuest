@@ -151,6 +151,9 @@ const clockStages = {
   complete(stage, state) {
     return stage === 1 ? state.done : comparisons.complete(stage === 0 ? 0 : stage - 1,state);
   },
+  pending(stage, state) {
+    return stage === 1 ? [] : comparisons.pending(stage === 0 ? 0 : stage - 1,state);
+  },
 };
 
 const tradeoffs = changingConditions([

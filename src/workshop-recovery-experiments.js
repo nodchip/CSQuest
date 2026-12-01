@@ -67,6 +67,9 @@ const shelf = {
   complete(stage,state) {
     return stage === 1 ? state.step === 5 && [1,2].every(step => state.checked.includes(step)) : writing.complete(otherStage(stage),state);
   },
+  pending(stage,state) {
+    return stage === 1 ? [] : writing.pending(otherStage(stage),state);
+  },
 };
 
 const ledger = changingConditions([
@@ -162,6 +165,9 @@ const delivery = {
   complete(stage,state) {
     if (stage === 1 || stage === 2) return orderExperiments.complete(stage - 1,state);
     return caseIds(stage).every(id => state.trials[id].phase === deviceRecoveryCases[id].expected);
+  },
+  pending(stage,state) {
+    return stage === 1 || stage === 2 ? orderExperiments.pending(stage - 1,state) : [];
   },
 };
 

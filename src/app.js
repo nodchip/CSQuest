@@ -911,7 +911,6 @@ import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
-import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
@@ -978,7 +977,6 @@ import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
-import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
@@ -8923,10 +8921,6 @@ const operationTrials={
  "fpl-workshop-keep-the-spare-ledger-encrypted-actual":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"保護した台帳の実験結果を比べる",success:"読めた場合と、検証で拒否した場合を区別しました。",run:workshopKeepTheSpareLedgerEncryptedTrials.actual.run,reference:workshopKeepTheSpareLedgerEncryptedTrials.actual.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-spare-ledger-encrypted-levels":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"暗号を使う層と保護の範囲を合わせる",success:"守る単位に応じて、確認する内容を選びました。",run:workshopKeepTheSpareLedgerEncryptedTrials.levels.run,reference:workshopKeepTheSpareLedgerEncryptedTrials.levels.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-spare-ledger-encrypted-keys":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"鍵と控えの権限を決める",success:"台帳の内容と、使う人の仕事を守れました。",run:workshopKeepTheSpareLedgerEncryptedTrials.keys.run,reference:workshopKeepTheSpareLedgerEncryptedTrials.keys.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-read-the-new-ledger-from-across-the-valley-need":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"共用する目的と確認することを選ぶ",success:"遠くの工房でも記録を扱う条件を考えられました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.run,reference:workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-read-the-new-ledger-from-across-the-valley-open":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"開いている記録の版を照合する",success:"どんな時点で新しい版を読めるか分かりました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.run,reference:workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-read-the-new-ledger-from-across-the-valley-protocols":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"どんなときに手元の控えを使えるか、二つの方式を比べる",success:"更新の見え方に関係する仕組みを区別しました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.run,reference:workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-read-the-new-ledger-from-across-the-valley-partition":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"再接続後の版と操作の結果を選ぶ",success:"古い記録のまま進めず、現在の状態を確認しました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.run,reference:workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-view-of-a-file-mapping":{button:'workshop-use-the-right-view-of-a-file-trial',label:"帳面を作業中の置き場につなぐ条件を選ぶ",success:"使いたい範囲を選べました。",run:workshopUseTheRightViewOfAFileTrials.mapping.run,reference:workshopUseTheRightViewOfAFileTrials.mapping.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-view-of-a-file-observable":{button:'workshop-use-the-right-view-of-a-file-trial',label:"対応づけと書戻しの実験結果を確認する",success:"開始位置を確かめ、必要な記録だけを書き換えました。",run:workshopUseTheRightViewOfAFileTrials.observable.run,reference:workshopUseTheRightViewOfAFileTrials.observable.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-view-of-a-file-special":{button:'workshop-use-the-right-view-of-a-file-trial',label:"違った働きを持つ記録棚の使い方を選ぶ",success:"必要な期間に合う置き場所を選べました。",run:workshopUseTheRightViewOfAFileTrials.special.run,reference:workshopUseTheRightViewOfAFileTrials.special.reference,draw:drawNoticeLogicTable},
@@ -9192,10 +9186,6 @@ const operationTrials={
  "fpl-workshop-measures-that-answer-the-question-distribution":{button:'workshop-measures-that-answer-the-question-trial',label:"応答時間の分布を比べる",success:"長い待ちを平均とは別に確かめました。",run:workshopMeasuresThatAnswerTheQuestionTrials.distribution.run,reference:workshopMeasuresThatAnswerTheQuestionTrials.distribution.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-throughput":{button:'workshop-measures-that-answer-the-question-trial',label:"成功した件数と失敗率を分ける",success:"一拍あたりの成功と返事の内訳が分かりました。",run:workshopMeasuresThatAnswerTheQuestionTrials.throughput.run,reference:workshopMeasuresThatAnswerTheQuestionTrials.throughput.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-metrics":{button:'workshop-measures-that-answer-the-question-trial',label:"工房の問いごとに指標を選ぶ",success:"見る指標を工房の問いに合わせられました。",run:workshopMeasuresThatAnswerTheQuestionTrials.metrics.run,reference:workshopMeasuresThatAnswerTheQuestionTrials.metrics.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-copy-should-we-read-shared":{button:'workshop-which-copy-should-we-read-trial',label:"二つのコアの写しが変わる順を追う",success:"次の読取りで古い値を使わない方法を確認しました。",run:workshopWhichCopyShouldWeReadTrials.shared.run,reference:workshopWhichCopyShouldWeReadTrials.shared.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-copy-should-we-read-file":{button:'workshop-which-copy-should-we-read-trial',label:"帳面を管理役の窓口から読み直した記録を見る",success:"読取りを頼むことと手元に持つ値を分けられました。",run:workshopWhichCopyShouldWeReadTrials.file.run,reference:workshopWhichCopyShouldWeReadTrials.file.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-copy-should-we-read-database":{button:'workshop-which-copy-should-we-read-trial',label:"続けた読取りと新しい読取りを比べる",success:"どの版を読んでいるか確かめられました。",run:workshopWhichCopyShouldWeReadTrials.database.run,reference:workshopWhichCopyShouldWeReadTrials.database.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-copy-should-we-read-replicas":{button:'workshop-which-copy-should-we-read-trial',label:"伝令の復旧と更新の配達を試す",success:"別の場所で新しい値が使える条件を見つけました。",run:workshopWhichCopyShouldWeReadTrials.replicas.run,reference:workshopWhichCopyShouldWeReadTrials.replicas.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-same-panels-sequential":{button:'workshop-count-the-same-panels-trial',label:"順に板を処理して合計する",success:"一人で処理する順番を組みました。",run:workshopCountTheSamePanelsTrials.sequential.run,reference:workshopCountTheSamePanelsTrials.sequential.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-same-panels-distribute":{button:'workshop-count-the-same-panels-trial',label:"分担する、計算する、集める順に並べる",success:"三人の担当をつなげて同じ合計になりました。",run:workshopCountTheSamePanelsTrials.distribute.run,reference:workshopCountTheSamePanelsTrials.distribute.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-same-panels-timeline":{button:'workshop-count-the-same-panels-trial',label:"二つの方法で操作を時刻表に置く",success:"同じ時刻にできる仕事を見つけました。",run:workshopCountTheSamePanelsTrials.timeline.run,reference:workshopCountTheSamePanelsTrials.timeline.reference,draw:drawNoticeLogicTable},
@@ -11308,10 +11298,11 @@ const operationTrials={
 };
 
 function workshopExperimentMarkup(experiment){
- const {prompt,controls,observations,readings,history,done}=experiment;
+ const {prompt,controls,observations,readings,history,pending,done}=experiment;
  return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
  <div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${history.length>=workshopExperimentLimit?'disabled':''}>${label}</button>`).join('')}</div>
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
+ ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
  ${observations.length?`<details><summary>作業の記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
  <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
 }
@@ -11358,11 +11349,20 @@ function newQuest(){
   });
  }
  if(experiment){
+  const nextConditions=app.querySelector('#experiment-next ul');
+  for(const condition of experiment.pending){
+   const item=document.createElement('li');
+   item.textContent=condition;
+   nextConditions.append(item);
+  }
   const saveHistory=history=>{
+   const showConditions=app.querySelector('#experiment-next')?.open;
    state.workshopExperiments??={};
    state.workshopExperiments[id]??=[];
    state.workshopExperiments[id][draft.length]=history;
    recordQuestProgress();newQuest();
+   const next=app.querySelector('#experiment-next');
+   if(next&&showConditions)next.open=true;
   };
   app.querySelectorAll('[data-experiment-action]').forEach(button=>button.onclick=()=>{
    const action=button.dataset.experimentAction;

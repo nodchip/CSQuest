@@ -130,6 +130,9 @@ const space = {
   complete(stage,state) {
     return stage === 2 ? state.reused : spaceMeasurements.complete(measurementStage(stage),state);
   },
+  pending(stage,state) {
+    return stage === 2 ? [] : spaceMeasurements.pending(measurementStage(stage),state);
+  },
 };
 
 export const workshopMemoryExperiments = {

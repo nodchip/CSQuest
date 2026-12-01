@@ -174,6 +174,9 @@ const divideAndMerge = {
   complete(stage, state) {
     return stage === 1 ? state.row.length === parcelCards.length : splitAndCount.complete(stage === 0 ? 0 : 1, state);
   },
+  pending(stage, state) {
+    return stage === 1 ? [] : splitAndCount.pending(stage === 0 ? 0 : 1, state);
+  },
 };
 
 export const workshopSearchExperiments = {
