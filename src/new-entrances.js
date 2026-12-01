@@ -5313,6 +5313,9 @@ export const newEntrances={
    {...scenario('Aを12束に直し、新しいCを7束にする通知が届きました。通知にないBが3束あるとき、どこをどう変えますか？',valleyTimedPricesTrials.merge.choices,[valleyTimedPricesTrials.merge.answer],'すでにある番号への変更、初めての番号の追加、今回の通知にない行を区別します。'),operationTrial:'dm-valley-timed-prices-merge'},
   ]},
  'valley-materialized-counts':{region:'valley',title:'元の台帳を何度も読まずに数える',goal:'保存した集計、条件を重ねる印、概算の箱を使い分けよう。',person:'yuno',
+  choiceLabels:{
+   2:{"1":"同じ方法で作った照合の印が付いた札が届くたび、箱に残した最大値に一つずつ足す"},
+  },
   endingAlt:'谷の受付で、ユノと旅人が原本の札を保ちながら、手元の集計と小さな数え札を確認する。',
   intro:'同じ取引を何度も数えるのに時間がかかります。ユノは集計を手元に置き、よく使う条件を印にすることにしました。正確な一覧が要る場合と、件数のおおよその値で足りる場合も分けましょう。',
   lesson:'実体化ビューは計算した結果を保存します。更新まで古い結果を返す場合があります。ビットマップでは同じ順の行に印を付けて条件を重ねます。HyperLogLog は箱に印の最大を残し、異なる値の個数を概算します。元の行の代わりに使えるかは、新しさや誤差の要件で決まります。',
