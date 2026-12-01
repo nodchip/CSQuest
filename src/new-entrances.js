@@ -11759,7 +11759,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("決めた色を毎回出す場合には、どちらかが別の色へ替える理由はありますか？",twoColorMixedStrategyCases.payoffs.choices,[twoColorMixedStrategyCases.payoffs.answer],"二人が別々に札を選び、同時に表にする"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-payoffs"},
    {...scenario("二人が白を半分の確率で出したら、一人だけが選び方を変えて得をしますか？",twoColorMixedStrategyCases.mixed.choices,[twoColorMixedStrategyCases.mixed.answer],"自分の札の色を確率で選べる"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-mixed"},
-   {...scenario("天気のような偶然と、別の人が最善を考えて行動する場合をどう区別しますか？",twoColorMixedStrategyCases.interactive.choices,[twoColorMixedStrategyCases.interactive.answer],"潮の確率と、対戦相手の行動の違いを整理する"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive"},
+   {...scenario("天気のような偶然と、別の人が最善を考えて行動する場合をどう区別しますか？",twoColorMixedStrategyCases.interactive.choices,[twoColorMixedStrategyCases.interactive.answer],"潮のように確率が決まっている出来事と、相手が考えて選ぶ行動を分けましょう。"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive"},
   ]},
  'workshop-make-clauses-that-keep-the-gate-rules-equivalent':{region:'workshop',title:"同じ門の決まりを保つ論理の節を選ぶ",resultTitle:"門の条件を、対象に合う論理の札にできました",goal:"対象と条件を選び、命題・述語・節がどんな事実を表すか確かめましょう。",person:'lira',
   choiceLabels:{
