@@ -13567,6 +13567,9 @@ export const newEntrances={
    {...scenario("色相を一周する場合と、明るさを同じにしたい場合は何を確かめますか？",rotateGlazedPigments.measure.choices,[rotateGlazedPigments.measure.answer],"色を変えた前後を確認する"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-measure"},
   ]},
  'workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening':{region:'workshop',title:"絵の窓を反転し、ぼかした場合と輪郭を強めた場合を比べよう",goal:"窓の向きと重み、輪郭の差の計算によって、中央の画素がどう変わるか判断します。",person:'lira',
+  choiceLabels:{
+   1:{"0":"真ん中を強く残す方法では64/9になる。真ん中とまわりの八つには、同じ重さを付ける","1":"九つを等しく混ぜると真ん中は64/9、真ん中を強く残す方法では16。後者は横と縦に分けて行っても同じになる","2":"九つを等しく混ぜると真ん中は64、真ん中を強く残す方法では0。まわりににじまない"},
+  },
   endingAlt:"ぼかした石版と輪郭を強めた石版を並べた工房",
   intro:"工房に、点の乱れと見えづらい輪郭のある絵が届きました。小さな窓の重みを使い、目的の違う処理を試します。",
   lesson:"畳み込みは反転した窓を動かして画素を重み付きで足します。ガウス型のぼかしは近い画素を重くし、小さな変化をならします。ラプラシアンによる鮮鋭化は周りと中心の差を強め、輪郭と同時に細かなノイズも強めることがあります。端の処理と値の範囲も確認します。",
