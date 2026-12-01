@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopBriefSignalsTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2]);
  assert.deepEqual(trials.compare.run([1]).plot.rows,[['短い点灯','消灯 → 消灯','1：点灯 → 2：消灯','通知のみ'],['続く点灯','消灯 → 点灯','1：点灯','両方']]);
- assert.deepEqual(trials.use.run([0]).plot.rows.map(r=>r[0]),['画面','携帯端末','ロボット','サーバー']);
+ assert.deepEqual(trials.use.run([0]).plot.rows.map(r=>r[0]),['画面','携帯端末','ロボット','受付']);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -662,8 +662,8 @@
       "files": {
         "src/event-worlds.js": "5b2b2fc9d3ff9e62f4b810fedbf0cce906a3f138e08f8afbb1b125bcedf18c2b",
         "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c",
-        "src/workshop-brief-signals.js": "14689e71f88687ceba7c1ec8dc9bdfe28302b89645b591edc8fa1d085730b4a0",
-        "tests/workshop-brief-signals.test.js": "70bbcc3af2196b0e59c34984c43810a37d31e96e02e65991dc5ac861323194b0"
+        "src/workshop-brief-signals.js": "64e895bbf3e1bf7a10bf57d917727862b19da4a0a8dc7b856fd1f7e626efe387",
+        "tests/workshop-brief-signals.test.js": "87c903a870abf8f9649ca101f8655da0fa6ff7022b442668d9bda7b66a8f4a49"
       }
     },
     "FPL-Scripting:トピック:CS Core:4": {
