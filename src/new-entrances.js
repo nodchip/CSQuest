@@ -12260,10 +12260,13 @@ export const newEntrances={
    {...scenario("運用全体で、何を同じ条件で調べますか？",CouncilInferenceEnergy.system.choices,[CouncilInferenceEnergy.system.answer],"二つの運用案で測る条件をそろえる"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-system"},
   ]},
  'workshop-choose-the-learning-style-and-tell-ai-from-deep-learning':{region:'workshop',title:"三つの仕事に合う仕掛けを選ぶ",resultTitle:"三つの学び方と、作る仕掛けの違いを見分けた",goal:"札を分ける、灯りを運ぶ、似た図を集める仕事に合う仕掛けを選ぶ",person:'lira',
+  choiceLabels:{
+   1:{"0":"道具に人のような判断をさせる仕組みは、すべて判断する部分を何段も重ねている","1":"見本から判断するための分かれ道を作っても、数を計算していなければ、見本から学んだとは言わない","2":"決まりをたどって答えを探すのも人の判断を助ける方法です。見本から判断する分かれ道を作る方法や、いくつもの段で覚える方法もあります"},
+  },
   endingAlt:"正解付きの札、報酬のある運び道、似た絵を集める台を見比べる見習い",
   intro:"見習いは、札に係を付ける、灯を運ぶ、似た図をまとめる三つの仕事を任されました。手元の手掛かりに合う仕掛けを選びます。",
   briefing:"三つの学習方法を選び、AIにおける探索と学習、分類と生成の違いを確かめます。",
-  lesson:"教師あり学習は正解付きの例、強化学習は選んだ行動への報酬、教師なし学習はラベルのないデータを使います。AI は探索なども含む分野で、深層学習は多層の表現を学ぶ機械学習の一部です。",
+  lesson:"教師あり学習は正解付きの例、強化学習は選んだ行動への報酬、教師なし学習はラベルのないデータを使います。AI は探索なども含む分野で、深層学習は多層の表現を学ぶ機械学習の一部です。AIの方法すべてでニューラルネットワークを使うわけではありません。",
   scenarios:[
    {...scenario("三つの仕事にはどの学び方を使いますか？",WorkshopLearningForms.forms.choices,[WorkshopLearningForms.forms.answer],"三つの仕事にある手掛かりを比べる"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-forms"},
    {...scenario("工房に三つの仕掛けがあります。道筋を自分で探すもの、例から決まりを学ぶもの、学ぶ決まりを何段にも重ねたものは、どう関係していますか？",WorkshopLearningForms.families.choices,[WorkshopLearningForms.families.answer],"工房にある三つの仕掛け"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-families"},
