@@ -9029,9 +9029,14 @@ export const newEntrances={
    {...scenario("今回のグラフから、どんなことを工房に報告しますか？",howManyTilesMove.interpret.choices,[howManyTilesMove.interpret.answer],"計測した機器と、結論を使う条件を確認します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-interpret"},
   ]},
  'workshop-add-each-pair-without-touching-extra-slots':{region:'workshop',title:"二列の札を一組ずつ足し、余る場所はそのままにする",goal:"整数の足し算を担当に割り当て、入力と出力の範囲を検査しよう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"最後の組も全員で計算する。足す札がない場所も、同じ一時置き場から読む"},
+   2:{"2":"中央の計算台で求めた全要素の結果と、範囲外に置いておいた値を照合する"},
+   3:{"0":"並列の計算台に計算を頼んだ直後に、中央の計算台が新しい値を必ず読める","1":"読み込みが終わってから検査し、並列の計算台に値を渡す時間や戻す時間は必要に応じて測り分ける","2":"結果を中央の計算台と比べる場合は、並列の計算台に入力を渡す必要がない"},
+  },
   endingAlt:"工房の仲間が二つの列から同じ位置の札を取り、空いた端を飛ばして結果を第三の列へ置いている。",
   intro:"工房で、二列に並んだたくさんの整数を、同じ位置のもの同士で足します。全員に担当を割り当て、最後の組で仕事が余った時に、どの人が止まるかを決めましょう。",
-  lesson:"整数のベクトル加算では、同じ添字にある二つの入力を足して、同じ添字の出力に置きます。要素同士が依存しないので、別々の担当に並行に任せられます。組を切り上げて用意した時は、配列の範囲に入らない担当を先に止めます。",
+  lesson:"整数のベクトル加算では、同じ添字にある二つの入力を足して、同じ添字の出力に置きます。要素同士が依存しないので、別々の担当に並行に任せられます。組を切り上げて用意した時は、配列の範囲に入らない担当を先に止めます。GPUの計算結果は完了を待って受け取り、CPUで求めた値や、範囲外の値が変わっていないことと照合します。配列の範囲外の担当が入出力のバッファを読み書きしないようにします。",
   scenarios:[
    {...scenario("担当番号に応じて、何を読み、どこへ置きますか？",pairsWithoutExtraSlots.definition.choices,[pairsWithoutExtraSlots.definition.answer],"二つの入力でも、出力でも、同じ番号を使います。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-definition"},
    {...scenario("一組128人で10,003要素を計算する時、最後の組はどうしますか？",pairsWithoutExtraSlots.groups.choices,[pairsWithoutExtraSlots.groups.answer],"全要素を覆い、残りの担当には読み書きさせません。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-groups"},
