@@ -9658,7 +9658,7 @@ const operationTrials={
  'fpl-workshop-cistern-views-views':{button:'workshop-cistern-views-trial',label:'モデルの同じ状態から二つの表示を更新する',success:'同じ状態を読んだ二つの表示を一致させられました。',run:workshopCisternViewsTrials.views.run,reference:workshopCisternViewsTrials.views.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,reference:workshopTwoNewsSourcesTrials.roles.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'イベントの引数を使って、対象と増分を間違えず更新できました。',run:workshopTwoNewsSourcesTrials.payload.run,reference:workshopTwoNewsSourcesTrials.payload.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'知らせに添えられた宛先と増やす数を読み、間違えず書き換えられました。',run:workshopTwoNewsSourcesTrials.payload.run,reference:workshopTwoNewsSourcesTrials.payload.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外から届いた合図と、指示書の中で出した合図を比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,reference:workshopTwoNewsSourcesTrials.source.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-brief-signals-compare':{button:'workshop-brief-signals-trial',label:'決まった時刻の見回りと通知を比べる',success:'一瞬だけの点灯を、通知があれば確かめられました。',run:workshopBriefSignalsTrials.compare.run,reference:workshopBriefSignalsTrials.compare.reference,draw:drawNoticeLogicTable},

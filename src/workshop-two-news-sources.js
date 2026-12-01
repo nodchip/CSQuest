@@ -39,11 +39,11 @@ const roles={
 };
 const events={
  caption:'同じ板へ、違う発生源の知らせを届ける',
- columns:['元の発生源','引数で指定した対象','加える数','更新後の値','event.target'],
+ columns:['元の発生源','渡す値で指定した相手','加える数','更新後の値','event.target'],
  rows:relay([bell,timer,red]).trace,
 };
 const orders={
- caption:'外の入力とプログラムが作った通知を別々に並べる',
+ caption:'外から届いた知らせと、道具が作った知らせを分けて並べる',
  columns:['外から届く時点と予約処理の順','発生順の処理','青の最終値','赤の最終値'],
  rows:[['青の鐘、赤の鐘、予約',[bell,red,timer]],['青の鐘、予約、赤の鐘',[bell,timer,red]]].map(([label,raw])=>{
   const {trace,totals}=relay([...raw,invalid]);
