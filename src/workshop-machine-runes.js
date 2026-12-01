@@ -36,11 +36,11 @@ function registers(n){
 }
 const stack={
  caption:'仮想機械で glow(3) を一手ずつ追う',
- columns:['命令','行うこと','スタック（右が上）'],
+ columns:['命令','行うこと','積み札（右が上）'],
  rows:virtualTrace(3).trace,
 };
 const machine={
- caption:'Windows x86-64の呼出規約とレジスタ',
+ caption:'Windows x86-64 の見本で、数をどの小棚へ渡すか',
  columns:['命令と場所','見ている値','結果'],
  rows:[
   ['呼び出し直後','ECX（RCXの下位32ビット）',registers(3)[0]],

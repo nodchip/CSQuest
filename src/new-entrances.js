@@ -5928,7 +5928,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("元の式は n*5 です。同じ式を二つの作業台がそれぞれ読める形にすると、指示の順や印の並びはどうなりますか？",workshopMachineRunesTrials.code.choices,[workshopMachineRunesTrials.code.answer],'16進数と2進数で表しても、同じバイトなら値は同じです。命令の読み方は機械で異なります。'),operationTrial:'fpl-workshop-machine-runes-code'},
    {...scenario("n が3のとき、local.get 0、i32.const 5、i32.mul をこの順に試します。一時的に数を積む山に、何が残りますか？",workshopMachineRunesTrials.stack.choices,[workshopMachineRunesTrials.stack.answer],'積む命令と、上の二つを消費する命令を分けます。'),operationTrial:'fpl-workshop-machine-runes-stack'},
-   {...scenario('Windows x86-64の lea eax, [rcx+4*rcx] と ret を通ります。3から求めた結果が、どこに残りますか？',workshopMachineRunesTrials.native.choices,[workshopMachineRunesTrials.native.answer],'入力に使うレジスタと、結果を返すレジスタに注目します。'),operationTrial:'fpl-workshop-machine-runes-native'},
+   {...scenario('Windows x86-64の lea eax, [rcx+4*rcx] と ret を通ります。3から求めた結果が、どこに残りますか？',workshopMachineRunesTrials.native.choices,[workshopMachineRunesTrials.native.answer],'受け取った数を置く小棚と、答えを置く小棚に注目します。'),operationTrial:'fpl-workshop-machine-runes-native'},
    {...scenario("0、3、7と、32個の０と１で表せる最大の数で試しました。同じ答えが出た二台で、指示を表す印の並びもそのまま使い回せますか？",workshopMachineRunesTrials.execution.choices,[workshopMachineRunesTrials.execution.answer],'同じ関数の動作と、どの実行環境が命令を読めるかを分けます。'),operationTrial:'fpl-workshop-machine-runes-execution'},
   ]},
  'workshop-execution-plans':{region:'workshop',title:'巻物をいつ機械の命令に直すか選ぶ',goal:'一度だけ使う場合と繰り返して使う場合を比べ、実行中の翻訳が戻る条件も調べよう。',person:'lira',
