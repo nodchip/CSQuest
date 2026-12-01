@@ -16442,7 +16442,7 @@ export const newEntrances={
  'workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked':{region:'workshop',title:"小さな車の迷路を調べ、道がなければ止まろう",goal:"出発と到着、通れないマスを設定し、道順と停止の条件を確認します。",person:'lira',
   endingAlt:"小さな車は、四方向の隣のマスへ進む模型です。壁のない道だけを通ります。通路の途中に新しい障害物が置かれることもあります。",
   intro:"小さな車は、四方向の隣のマスへ進む模型です。壁のない道だけを通ります。通路の途中に新しい障害物が置かれることもあります。",
-  lesson:"迷路では通れるマスと次の移動を決め、経路を探します。観測で通路が変わったら探し直し、道がなければ進まないようにします。",
+  lesson:"迷路では通れるマスと次の移動を決め、経路を探します。観測で通路が変わったら探し直し、道がなければ進まないようにします。移動ごとの費用が同じなら、幅優先探索で最少歩数の経路を見つけられます。",
   scenarios:[
    {...scenario("観測と計算と車の動きをどうつなぎますか？",arduinoModelMazeRoute.observe.choices,[arduinoModelMazeRoute.observe.answer],"模型の仕事"),operationTrial:"fpl-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-observe"},
    {...scenario("模型で、通路の(3,3)がふさがった場合、どんな結果でしたか？",arduinoModelMazeRoute.review.choices,[arduinoModelMazeRoute.review.answer],"実際に探索した結果"),operationTrial:"fpl-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-review"},
