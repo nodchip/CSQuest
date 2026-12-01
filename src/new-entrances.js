@@ -12705,6 +12705,10 @@ export const newEntrances={
    {...scenario("工程が分からない別の衣装札から、どの描画処理を推測できますか？",paintInkBands.recognize.choices,[paintInkBands.recognize.answer],"別の衣装札に見える造形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-recognize"},
   ]},
  'workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader':{region:'workshop',title:"灯りの絵が次の表示に間に合うか調べよう",goal:"一枚を描く計算を見積もり、短い間隔で描画を続けるための測り方を選びます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"手元の控えを使わなければ、毎秒必要な量は368.64 MB","1":"手元の控えを使わなければ、毎秒必要な量は307.20 MB","2":"手元の控えを使わなければ、毎秒必要な量は6.144 MB"},
+   2:{"1":"甲を試し、並列の計算台の作業と記録の受け渡しにかかる時間を測る。中央の計算台の仕事や、待つ時間も見積もりに入れる。"},
+  },
   endingAlt:"工房で灯りの模様と更新時間の記録を並べて調べている",
   intro:"工房の灯りの模様を何枚も描き、展示でなめらかに切り替えます。ミナは描くまでの時間と、色を読み書きする量を別々に調べます。",
   lesson:"リアルタイム描画では、目標とする更新間隔内に処理を収めます。GPU は多くの画素を並列に処理します。よく使う値をキャッシュに残したり、同時に走る処理で近いデータを読んだりすると、実際の転送量が変わります。分岐のばらつきや同期の影響は、同じシーンと機器で計測します。",
