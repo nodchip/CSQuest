@@ -9342,7 +9342,7 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が、多数の札を処理する台を動かしながら、測り台が示した値を図に並べている。",
   intro:"工房の計算台は、隣にある札をまとめて処理できます。同じ足し算を、隣の札を読む場合と離れた札を読む場合で試し、時間と電力の組を一枚の図にまとめましょう。",
-  lesson:"GPUでは、複数の担当が連続した場所を読むように並べると、メモリとのやり取りをまとめやすくなります。性能や電力を比べるときは、同じ仕事で測る範囲を揃え、実行時間とボード電力を記録します。同じ測定で得た二つの値を散布図の一つの点にします。",
+  lesson:"GPUでは、複数の担当が連続した場所を読むように並べると、メモリとのやり取りをまとめやすくなります。性能や電力を比べるときは、同じ仕事で測る範囲を揃え、実行時間とボード電力を記録します。同じ測定で得た二つの値を散布図の一つの点にします。 多数の処理が隣り合うアドレスを読むと、まとめて転送できる場合があります。離れたアドレスを読む場合は、追加の転送が必要になることがあります。",
   scenarios:[
    {...scenario("同じ足し算で、どの条件を変えると読み方の違いを調べられますか？",howManyTilesMove.access.choices,[howManyTilesMove.access.answer],"読む順を変えても、同じ要素の結果を残します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-access"},
    {...scenario("一回の時間と、繰り返している間の電力をどう記録しますか？",howManyTilesMove.measure.choices,[howManyTilesMove.measure.answer],"値の単位と、測った機器・時間の範囲を確認します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-measure"},
