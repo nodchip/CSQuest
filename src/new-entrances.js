@@ -7088,9 +7088,13 @@ export const newEntrances={
    {...scenario("複数の言語を使えるか調べます。読み直しのほかに何を試しますか？",workshopLettersInSharedRecordsTrials.support.choices,[workshopLettersInSharedRecordsTrials.support.answer],"見え方、読む方法、入力に使える長さも考えます。"),operationTrial:"fpl-workshop-letters-in-shared-records-support"},
   ]},
  'workshop-parts-of-a-computer':{region:'workshop',title:"計算機の中で、数と命令がどこを通るか調べる",goal:"命令を読む、値を運ぶ、計算する、記憶に書く仕事を分けて見よう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"手元の箱はいつも今の入力と同じで、値は持ち越しません。","2":"計算する回路は今の入力から値を出し、手元の箱は許された合図まで前の値を保ちます。"},
+   3:{"1":"リレーや真空管で計算した道具、指示も作業棚に置く道具、計算台の仕事を一枚の部品にまとめた道具を比べます。"},
+  },
   endingAlt:"工房に計算の部品が接続され、係が古いリレーから集積回路までを見比べる。",
   intro:"工房の小さな機関が、箱に入った数を読み、2を足して記録します。途中の数がどこにあり、いつ箱の値が変わるかをたどります。古い計算機では、どの部品で同じような役割を果たしたかも調べてください。",
-  lesson:"計算機のデータ経路は値を運び、演算する部品へ届けます。制御は命令から部品を動かす順を選び、記憶とレジスターは命令や値を保ちます。計算機の歴史には、信号を切り替える部品の変化と、命令を記憶に置く構成の変化が見られます。",
+  lesson:"計算機のデータ経路は値を運び、演算する部品へ届けます。制御は命令から部品を動かす順を選び、記憶とレジスターは命令や値を保ちます。計算機の歴史には、信号を切り替える部品の変化と、命令を記憶に置く構成の変化が見られます。CPUは命令を読み、演算器やレジスターを使って実行します。マイクロプロセッサではCPUの働きを一枚の集積回路にまとめます。",
   scenarios:[
    {...scenario("計算機の部品はどんな仕事を分けて行いますか？",workshopPartsOfAComputerTrials.components.choices,[workshopPartsOfAComputerTrials.components.answer],"値を計算する、保つ、運ぶ、動く順を選ぶ役割を分けます。"),operationTrial:"fpl-workshop-parts-of-a-computer-components"},
    {...scenario("番地12にある値3に2を足して戻します。どの時点で箱の値が変わりますか？",workshopPartsOfAComputerTrials.trace.choices,[workshopPartsOfAComputerTrials.trace.answer],"途中の数と、箱に書いた値を比べます。"),operationTrial:"fpl-workshop-parts-of-a-computer-trace"},
