@@ -48,11 +48,11 @@ const nextLevelPenalty=24;
 export const hierarchyAnswer=[1,4,0,3,2];
 
 export const hierarchySteps=[
- 'プロセッサ内の L2 キャッシュ',
+ '計算役の中にある広めの控え L2',
  'レジスター',
  'SSD の記録',
  '主記憶（DRAM）',
- 'プロセッサ内の L1 キャッシュ',
+ '計算役の中で最も近い控え L1',
 ];
 
 export function orderForgeHierarchy(selection){
@@ -61,7 +61,7 @@ export function orderForgeHierarchy(selection){
   ok:selection.length===hierarchyAnswer.length&&selection.every((index,position)=>index===hierarchyAnswer[position]),
   lines:[
    '選んだ順。'+(order.join(' → ')||'まだ選ばれていません。'),
-   '実行中の命令はプロセッサ内のレジスターで値を使います。アドレスを使ってメモリーを読むと、近い L1、より大きい L2、主記憶へと探す階層をたどります。',
+   '計算役は手元の小棚に値を置いて使います。番地を指定して記憶を読むときは、いちばん近い L1 の控え、次に広い L2 の控え、大もとの記憶の順に探します。',
    'SSD は電源を切っても残る記録装置です。必要なページが主記憶になければ、OS が記録装置から読み込む場合があります。',
   ],
  };
