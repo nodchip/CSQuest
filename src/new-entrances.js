@@ -11233,11 +11233,11 @@ export const newEntrances={
   ]},
  'workshop-tell-exactly-which-half-the-pattern-remembers':{region:'workshop',title:"帯のどの部分を覚える必要があるか調べる",resultTitle:"リボンの後半が前半と同じか確かめられました",goal:"二つの決まりが受け入れる帯を選び、覚えておく必要があるものを区別しましょう。",person:'lira',
   choiceLabels:{
-   2:{"0":"JavaScript で文字の並びを調べる働きはどれも、決まった数の状態だけを使って、見本どおりに判定できる"},
+   2:{"0":"JavaScript で文字の並びを調べる働きはどれも、決まった数の状態だけを使って、見本どおりに判定できる","1":"前に読んだ並びと後ろを比べられれば、入れ子の決まりで作れる巻物を全部見分けられる","2":"前に読んだ並びと後ろを比べる方法で、決まった数の部屋だけでは見分けられない巻物を見分けられる。入れ子の決まりでも作れない巻物の例がある"},
   },
   endingAlt:"書庫の作業台で、二人の職人が織り目の繰り返す帯を並べて確かめています。",
   intro:"帯の左右の模様を0と1で表し、中央を # の印で区切りました。左右の形を調べる決まりと、左にあったものを右に探す決まりを比べます。",
-  lesson:"理論の正規表現は有限状態で照合できる言語を表します。JavaScript の後方参照は捕まえた内容を照合する機能で、同じ順序を二度繰り返す列も表せます。",
+  lesson:"理論の正規表現は有限状態で照合できる言語を表します。JavaScript の後方参照は捕まえた内容を照合する機能で、同じ順序を二度繰り返す列も表せます。 同じ文字列 w を区切りの前後に同じ順で置いた w#w の集合は、正規言語でも文脈自由言語でもありません。後方参照で表現できる範囲と、文脈自由文法で表現できる範囲は区別します。",
   scenarios:[
    {...scenario("左に捕まえた内容を覚えて使うのは、どちらの記法ですか？",ribbonBackreferenceCases.operators.choices,[ribbonBackreferenceCases.operators.answer],"有限状態で読める形と、同じ内容を覚えて照らす形"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-operators"},
    {...scenario("01#10 は二つの決まりでどのような結果になりますか？",ribbonBackreferenceCases.examples.choices,[ribbonBackreferenceCases.examples.answer],"左右を捕まえて照らす実際の結果"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-examples"},

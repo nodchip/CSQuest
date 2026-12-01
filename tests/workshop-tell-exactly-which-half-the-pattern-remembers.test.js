@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.operators.run([trials.operators.answer].flat()).plot.rows.map(r=>r[1]),["区切りの左右がそれぞれ0か1の列","区切りの左全体を捕まえ、右側が同じ列なら合う"]);
  assert.deepEqual(trials.examples.run([trials.examples.answer].flat()).plot.rows.map(r=>r[2]),["合う","合わない","合わない","合う"]);
- assert.deepEqual(trials.limitations.run([trials.limitations.answer].flat()).plot.rows.map(r=>r[1]),["連結、選択、繰り返しで表す正規言語","入れ子や w#逆順(w) のような山札で照らせる形","同じ順序の w#w も表せる"]);
+ assert.deepEqual(trials.limitations.run([trials.limitations.answer].flat()).plot.rows.map(r=>r[1]),["札をつなぐ、どちらかを選ぶ、繰り返す決まりで見分ける並び","入れ子や w#逆順(w) のような山札で照らせる形","同じ順序の w#w も表せる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
