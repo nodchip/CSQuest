@@ -9142,7 +9142,7 @@ export const newEntrances={
   intro:"一つの倉庫は大きな台帳を長く置くため、もう一つは小さい見出しをすぐに引くために使います。二種類の保管道具には、たくさんしまえるものと、すばやく取り出せるものがあるそうです。どちらをどの倉庫で使うか考えましょう。",
   lesson:"HDDは回転する円盤とヘッドで値を読み書きします。NANDフラッシュを使うSSDは回る部品を持たず、半導体に記録した値を制御装置で読み書きします。大きな連続転送と離れた小さな読取りでは、準備時間が全体に与える影響が違います。",
   scenarios:[
-   {...scenario("HDDとSSDは、どこに値を置き、どう取り出しますか？",outsideArchives.physical.choices,[outsideArchives.physical.answer],"実際の部品と、プログラムが指定する番号を見ます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-physical"},
+   {...scenario("HDDとSSDは、どこに値を置き、どう取り出しますか？",outsideArchives.physical.choices,[outsideArchives.physical.answer],"実際に置いた部品と、手順書で指定する番号を見ます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-physical"},
    {...scenario("小さな値を読む時と、大きく続けて読む時で何が違いますか？",outsideArchives.time.choices,[outsideArchives.time.answer],"転送が始まるまでの時間と、読み続ける時間を分けます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-time"},
    {...scenario("容量や予算が違う二つの倉庫に、どんな装置を選びますか？",outsideArchives.choose.choices,[outsideArchives.choose.answer],"足りる容量と、よく読むときの待ち時間を比べます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-choose"},
    {...scenario("装置を置いたら、模型で分からなかった何を確かめますか？",outsideArchives.verify.choices,[outsideArchives.verify.answer],"実際の仕事の読み書きと、故障後に必要なことを見ます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-verify"},
