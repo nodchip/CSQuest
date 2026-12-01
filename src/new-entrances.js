@@ -8047,7 +8047,7 @@ export const newEntrances={
  'workshop-check-who-may-change-the-ledger':{region:'workshop',title:"台帳の持ち主と、操作してよい範囲を確かめる",goal:"台帳、設定、装置にできる操作を見分け、守りが機能するか確かめよう。",person:'lira',
   endingAlt:"工房で、仲間たちが別々の鍵と仕事箱を使い、記録係が許可の記録を確認している。",
   intro:"工房では使う人が増え、同じ装置で地区ごとの台帳を扱います。誰がどんな操作を頼めるか確かめ、間違った依頼を受けても必要な仕事が続くようにしましょう。",
-  lesson:"OSが操作を受け付ける場所では、依頼する人、対象、操作の種類に応じて権限を確かめます。入力の形式と範囲、装置の記憶領域、権限の変更もそれぞれ確認します。正当な仕事が通ることと、拒否された操作で守るものが変わらないことの両方が大切です。",
+  lesson:"OSが操作を受け付ける場所では、依頼する人、対象、操作の種類に応じて権限を確かめます。入力の形式と範囲、装置の記憶領域、権限の変更もそれぞれ確認します。正当な仕事が通ることと、拒否された操作で守るものが変わらないことの両方が大切です。 装置が使うアドレスにも、実際に読み書きしてよい記憶領域の割り当てが必要です。",
   scenarios:[
    {...scenario("台帳、管理設定、装置には、それぞれどこから操作の依頼が届きますか？",workshopCheckWhoMayChangeTheLedgerTrials.surface.choices,[workshopCheckWhoMayChangeTheLedgerTrials.surface.answer],"守りたい対象と、依頼を受け取る場所を見ます。"),operationTrial:"fpl-workshop-check-who-may-change-the-ledger-surface"},
    {...scenario("普段の仕事に必要な権限を、二人にどう渡しますか？",workshopCheckWhoMayChangeTheLedgerTrials.grant.choices,[workshopCheckWhoMayChangeTheLedgerTrials.grant.answer],"すべての対象について、片方に許可するときにもう片方も必要か考えます。"),operationTrial:"fpl-workshop-check-who-may-change-the-ledger-grant"},
