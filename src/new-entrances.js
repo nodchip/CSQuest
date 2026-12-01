@@ -8414,7 +8414,7 @@ export const newEntrances={
   intro:"工房の台帳が大きくなり、一部だけを取り出して作業したくなりました。作業途中に使う控えと、次の営業日にも残す控えがあります。どの見え方と置き場所が仕事に合うか確かめましょう。",
   lesson:"メモリマップトファイルでは、ファイルの一部をアドレス空間で使います。共有して書き込む場合と、自分の写しだけを変える場合があります。OSの状態を表示する特別なファイルシステムや、一時的に使う領域もあり、結果を長く残す用途と使い分けます。",
   scenarios:[
-   {...scenario("台帳の中の一部を記憶として使うには、どんな情報が必要ですか？",workshopUseTheRightViewOfAFileTrials.mapping.choices,[workshopUseTheRightViewOfAFileTrials.mapping.answer],"元のファイル、位置と長さ、書く許可を見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-mapping"},
+   {...scenario("台帳の中の一部を記憶として使うには、どんな情報が必要ですか？",workshopUseTheRightViewOfAFileTrials.mapping.choices,[workshopUseTheRightViewOfAFileTrials.mapping.answer],"元の巻物、読み始める位置と長さ、書き込む許可を見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-mapping"},
    {...scenario("実際に64 KiBから読み書きした台帳には、何が残りましたか？",workshopUseTheRightViewOfAFileTrials.observable.choices,[workshopUseTheRightViewOfAFileTrials.observable.answer],"開始位置と、変更後に読み直した結果を見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-observable"},
    {...scenario("今の動きを調べる場所、一時の控え、後で残す記録はどこに置きますか？",workshopUseTheRightViewOfAFileTrials.special.choices,[workshopUseTheRightViewOfAFileTrials.special.answer],"使われる期間や、記録がどこから来るかを見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-special"},
    {...scenario("大きな台帳の一部、一時の中間結果、長く残す結果には何を使いますか？",workshopUseTheRightViewOfAFileTrials.requirements.choices,[workshopUseTheRightViewOfAFileTrials.requirements.answer],"使い方と故障の後に必要なことから選びます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-requirements"},
