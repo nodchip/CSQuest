@@ -93,7 +93,7 @@ export function runGateTransitions(selection){
  const lines=table.rows.filter(row=>row.members.length&&row.members[0]!==3).map(row=>
   `${describe(row.members)} から、a で ${describe(table.rows[row.next.a].members)}、b で ${describe(table.rows[row.next.b].members)}。`);
  return {ok:pick(selection,[0,1,2]),lines:[...lines,
-  'DFA の表では、候補の集合一つを一行とし、一文字ごとに次の行が一つ決まります。',
+  '一つの行に候補をひとまとめにします。一文字読むごとに、次に進む行が一つ決まります。',
  ]};
 }
 
