@@ -4933,7 +4933,7 @@ export const newEntrances={
   ]},
  'guide-message-market':{region:'guide',title:'町の伝令網をどう支えるか考える',goal:'伝令網で話せる相手を数え、その網を選べる条件を調べよう。',person:'marta',
   endingAlt:'花の町の橋で赤と青の伝令が出会い、案内役マルタと店の人が配達経路を確かめている',
-  intro:'赤と青の伝令網が、治める人の異なる町に知らせを運んでいます。誰が誰に届けられるかをマルタと調べ、町の人や店にとって、商いの方法と決まりを変えると何が変わるかを比べましょう。',
+  intro:'赤と青の伝令網が、治める人の異なる町に知らせを運んでいます。どの町まで知らせが届くかをマルタと調べましょう。赤と青を結ぶ方法や商いの決まりを変えると、町の人や店が誰とやり取りできるかも比べましょう。',
   lesson:'別々の網を選ぶ人も相手に届けられるよう、町が共通の配達方法を試します。住民の費用、店が参加できる条件、案内の確かさを見ながら続けることにしました。',
   scenarios:[
    {...scenario('赤に三人、青に一人いる場合と、二人ずつで網をつないだ場合、連絡できる組はどう変わりますか？',guideMessageMarketTrials.reach.choices,[guideMessageMarketTrials.reach.answer],'青に残るダンがどこへ届けられるかも数えます。'),operationTrial:'sep-guide-message-market-reach'},
