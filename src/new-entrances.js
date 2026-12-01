@@ -6759,6 +6759,9 @@ export const newEntrances={
    {...scenario('鍵が必要と宣言して実行前にも検査すると、何が分かりますか？',workshopLockEvidenceTrials.tool.choices,[workshopLockEvidenceTrials.tool.answer],'調べた鍵の規則、実際に使った同期、検査できる範囲を分けます。'),operationTrial:'fpl-workshop-lock-evidence-tool'},
   ]},
  'workshop-two-machine-codes':{region:'workshop',title:'同じ道具を二つの機械に届ける',goal:'一枚の作業札が、二つの機械で使う命令へ変わるまでをたどろう。',person:'lira',
+  choiceLabels:{
+   0:{"2":"二つの部品を動かし終わってから、指示を書き直す道具が、どちらに進むかと何を返すかを選びます。"},
+  },
   endingAlt:'リラと旅人が、一枚の作業札をもとに二種類の機械の歯車を動かす。',
   intro:'正の数にだけ3を足す道具を、違う機械でも使いたいそうです。もとの札をたどって機械ごとの命令を読み、別に作った部品から呼び出せるようにしましょう。',
   lesson:'コンパイラーは文の構造や型を調べ、中間表現を経て対象の命令セットへ変換します。同じ条件を表す場合も、命令の名前や並べ方は変わります。別々に翻訳した部品は、リンクの段階で呼出し名と定義を結びつけます。',
