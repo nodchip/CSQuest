@@ -7958,6 +7958,7 @@ export const newEntrances={
   ]},
  'workshop-guard-the-tools-and-their-maps':{region:'workshop',title:"借りた道具に、必要な棚だけを開ける",goal:"作業係と装置が使える範囲を決め、仕事の重ね方を考えよう。",person:'lira',
   choiceLabels:{
+   0:{"2":"ほかの係の記憶だけ守れば、装置を動かす指図を書き込む番地は誰に教えてもよい"},
    1:{"2":"装置に依頼できる利用者を確かめ、装置が読み書きできる作業棚も制限します。"},
   },
   endingAlt:"工房では、仲間が通信の道具と演算の道具を、それぞれ決められた棚につないで使っている。",
