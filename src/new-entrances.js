@@ -7846,6 +7846,12 @@ export const newEntrances={
    {...scenario("仮想機械、コンテナ、装置の守りにある違いは何ですか？",workshopKeepTheHostAndEachGuestProtectedTrials.layers.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.layers.answer],"どの層への保護なのか、管理するものを確認します。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-layers"},
   ]},
  'workshop-choose-who-runs-the-virtual-machine':{region:'workshop',title:"二つの工房を動かす機械を、誰が管理するか決める",goal:"一台の機械で二つの作業場を動かし、それぞれに何を任せるか決める",person:'lira',
+  choiceLabels:{
+   0:{"2":"どの作業場も計算台を同じ状態で動かし、それぞれの状態は控えません。"},
+   1:{"1":"QEMU のような道具があれば、中央の計算台や管理の土台が、作業場を貸し出すために何をできるかは調べなくてよい。","2":"作業場を管理する部分、計算台を動かす部分、見本の装置を用意する部分が、それぞれどこにあるかを分けます。"},
+   2:{"0":"QEMU は、実物の機械に助けてもらわず、指示を書き直して動かせます。Linux が対応していれば KVM の助けも使えます。","2":"KVM がなくても、どんな構成でも機械の部品が助けてくれて、同じ速さで動きます。"},
+   3:{"0":"一つの窓口からの返事だけで、実物の計算台にどんな働きも備わっていないと証明できます。"},
+  },
   endingAlt:"大きな機械を囲む職人たちが、二つの作業場にそれぞれの道具と必要な力を届けている。",
   intro:"工房に届いた機械で、二つの仕事場を別々に動かすことになりました。実機を管理する役、別の命令を読み替える役、各作業場に装置を見せる役を決め、使える機能を調べましょう。",
   briefing:"実機と仮想機械の間を管理する仕組みと、CPUやOSの支援を選ぼう。",
