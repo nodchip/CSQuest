@@ -3567,7 +3567,7 @@ function queueLab(){
    <p>送信済み：${progress.waits.length?waitSummary(progress.waits):'まだありません'}。</p>
    <div class="actions">${tasks.map(([id])=>`<button data-queue-action="send:${id}">${id} を送る</button>`).join('')}<button data-queue-action="wait">１分待つ</button></div>`;
  }else if(comparison){
-  explanation='<p>回線交換では、通信の前に回線を確保します。この実験ではＡ村の専用回線を確保済みです。パケット交換では、両村の伝言を同じ回線で１通ずつ到着順に送ります。どちらの回線も１分に１通を送ります。同時に着いた場合はＡ村を先に並べます。</p>';
+  explanation='<p>専用の道では、送り始める前にＡ村の通り道を取り置きします。共用の道では、両村の伝言を着いた順に１通ずつ送ります。どちらも１分に１通を送れます。同時に着いた場合はＡ村から並べます。</p>';
   const {reserved,shared}=queueComparison(comparison.pattern,progress.minutes);
   const sent=row=>row.sent?`${village(row.sent)}（${row.wait}分待ち）`:'送信なし';
   const timeline=shared.trace.map((row,i)=>`<li>${i+1}分目。到着 ${row.arrivals.map(village).join('・')}。専用 ${sent(reserved.trace[i])}。共有 ${sent(row)}。</li>`);
