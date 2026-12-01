@@ -8598,7 +8598,7 @@ export const newEntrances={
   endingAlt:"大きな機械を囲む職人たちが、二つの作業場にそれぞれの道具と必要な力を届けている。",
   intro:"工房に届いた機械で、二つの仕事場を別々に動かすことになりました。実機を管理する役、別の命令を読み替える役、各作業場に装置を見せる役を決め、使える機能を調べましょう。",
   briefing:"実際の機械で別々の作業場を動かすとき、どこで仕事を管理し、中央の計算台と作業台の管理役が何を手伝えるか確かめます。",
-  lesson:"ハイパーバイザーは各ゲストの状態と資源を管理します。実機の上に仮想化する層を置く場合や、ホストのOSを使う場合があります。QEMUはソフトウェアで命令を変換でき、LinuxのKVMと組み合わせてCPUの支援を利用することもできます。",
+  lesson:"ハイパーバイザーは各ゲストの状態と資源を管理します。実機の上に仮想化する層を置く場合や、ホストのOSを使う場合があります。QEMUはソフトウェアで命令を変換でき、LinuxのKVMと組み合わせてCPUの支援を利用することもできます。 CPU の仮想化支援では、ゲスト仮想アドレスをゲスト物理アドレスに、さらに実機の物理アドレスに変換する構成があります。",
   scenarios:[
    {...scenario("二つのゲストが同じ実機を使うと、誰がそれぞれの状態と資源を管理しますか？",workshopChooseWhoRunsTheVirtualMachineTrials.roles.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.roles.answer],"計算役、記憶、装置を、各作業室からどう使えるようにするか考えます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-roles"},
    {...scenario("仮想機械を構成する層は、いつも同じ場所で動きますか？",workshopChooseWhoRunsTheVirtualMachineTrials.architectures.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.architectures.answer],"実物に近いところ、貸し出す工房の管理の土台、借りる作業場で使う装置の見本を見ます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-architectures"},
