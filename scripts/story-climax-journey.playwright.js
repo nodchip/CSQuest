@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause":[["bell:yes", "dew:yes", "run", "bell:no", "dew:no", "run"], ["sky:all", "run", "sky:fog", "run", "sky:clear", "run"], ["dew:any", "run", "dew:yes", "run", "dew:no", "run"]],
+  "workshop-draw-one-lantern-color-at-a-time-from-its-neighbors":[["same:1", "run", "same:3", "run"], ["order:left", "run", "order:right", "run"], ["hold:free", "start:white", "count:8", "run", "start:blue", "run", "count:64", "run", "hold:white", "run"]],
+  "workshop-count-shared-coin-outcomes-only-once":[["heads:0", "run", "heads:1", "run", "heads:2", "run"], ["set:any", "run", "set:both", "run"], ["partner:right", "run", "partner:reverse", "run"]],
   "workshop-ask-what-five-guaranteed-crates-are-worth":[["boat:small", "run", "boat:large", "run"], ["aim:quantity", "run", "aim:early", "run"], ["odds:0.5", "scale:plain", "run", "odds:0.75", "run", "scale:wide", "run"]],
   "workshop-choose-a-mixed-strategy-at-the-two-color-table":[["host:white", "guest:white", "run", "guest:black", "run", "host:black", "run", "guest:white", "run"], ["guest:0.25", "run", "guest:0.5", "run", "guest:0.75", "run"], ["host:0.5", "guest:0.5", "run", "host:0.75", "run", "host:0.5", "guest:0.75", "run"]],
   "workshop-cover-the-ledgers-when-the-expected-damage-justifies-it":[["weather:fog", "run", "weather:bright", "run"], ["goods:ledger", "run", "goods:box", "run"], ["aim:average", "run", "aim:worst", "run"]],
