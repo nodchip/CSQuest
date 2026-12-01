@@ -11420,7 +11420,7 @@ function newQuest(){
  const canTryFunction=id==='workshop-functions'&&draft.length===1;
  const operationTrial=content.operationTrials[scenario?.operationTrial]??operationTrials[scenario?.operationTrial];
  const reference=operationTrial?.reference;
- const trialName=canTryRules?'規則を試す':canTryFunction?'関数を試す':operationTrial?.label;
+ const trialName=canTryRules?'規則を試す':canTryFunction?'この数え方を試す':operationTrial?.label;
  const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':operationTrial?.button;
  const trialResults=trialButton+'-results';
  const choiceOrder=scenario?.choices.map((_,index)=>index)??[];

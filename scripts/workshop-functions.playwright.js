@@ -30,7 +30,7 @@ async page=>{
    await resume();
    if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('partial construction not restored');
    await choose([2]);await check();
-   if(!(await p.locator('#new-status').innerText()).includes('関数を試す'))throw Error('untested construction accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('この数え方を試す'))throw Error('untested construction accepted');
    await click('#workshop-function-trial');
    if(!(await report.innerText()).includes('3件中3件成功'))throw Error('correct construction failed');
    await check();
