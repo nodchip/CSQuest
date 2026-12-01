@@ -674,7 +674,7 @@
       "files": {
         "src/environment.js": "256cfa805807a20956820cbd7d53e9de69efa17336c4a8e7c25d2b84804618e7",
         "tests/environment.test.js": "6961c0c19a28a6f6a6d65c84af4fbe008a5fcf64eba9804c6b477e9f64e42789",
-        "src/workshop-courier-environment.js": "6c761c57d9e155a2160391f496ea5942ed3d2fd4e17088b28125f65ff16486d1",
+        "src/workshop-courier-environment.js": "f39f21dc6c618e672d0a00ff8716fb8fa8fbad2201b8f3cc86cec41e50f92d5f",
         "tests/workshop-courier-environment.test.js": "c5b830306223c1b6ad4e52692eeb01eb0904c85b14050dbba46b316adb620bfc"
       }
     },

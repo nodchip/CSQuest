@@ -6397,15 +6397,15 @@ export const newEntrances={
   ]},
  'workshop-courier-environment':{region:'workshop',title:'届け先ごとに違う設定を一回だけ渡す',goal:'案内係の子の仕事に、必要な値だけを渡そう。',person:'lira',
   choiceLabels:{
-   2:{"2":"何も書かれていない札を渡した場合と、札を渡さなかった場合を分けます。読み取る決まりで、どちらに代わりの値を使うか選べます。"},
+   2:{"0":"中身が空の札を渡しても、札そのものを抜いても、COLOR は必ず見つかる","1":"中身が空の札に、代わりの値を使う方法は一切ない","2":"何も書かれていない札を渡した場合と、札を渡さなかった場合を分けます。読み取る決まりで、どちらに代わりの値を使うか選べます。"},
   },
   endingAlt:'旅人が二つの受付窓へ異なる色の小袋を渡し、リラが工房に残った元の小袋を見守る。',
   intro:'二人の伝令に別々の色の指示を渡します。工房に残す値と子に渡す値、今回だけ変える値を区別してください。色の値を空にした場合と、値を取り除いた場合も比べます。',
-  lesson:'シェルで export した値は、子プロセスの環境変数として渡せます。コマンドの前で値を設定すると、その起動だけ環境を変えられます。子の変更は親へ戻りません。空の値が存在する場合と、変数が未設定の場合は、代わりの値を選ぶ条件を変えられます。',
+  lesson:'シェルで export した値は、子プロセスの環境変数として渡せます。コマンドの前で値を設定すると、その起動だけ環境を変えられます。子の変更は親へ戻りません。空の値が存在する場合と、変数が未設定の場合は、代わりの値を選ぶ条件を変えられます。 空文字列は文字を一つも持たない値です。環境変数が存在し、その値が空文字列である場合と、変数そのものが存在しない未設定は異なります。',
   scenarios:[
    {...scenario('COLOR は export、LOCAL は親のシェルだけに設定しました。新しく起動した子に何が渡りますか？',workshopCourierEnvironmentTrials.inheritance.choices,[workshopCourierEnvironmentTrials.inheritance.answer],'親で値を持つことと、子に渡すことを分けます。'),operationTrial:'fpl-workshop-courier-environment-inheritance'},
    {...scenario('一回の起動にだけ COLOR=blue を指定します。別の子が自分の中で green にした場合、親とそれぞれの子は何を見ますか？',workshopCourierEnvironmentTrials.override.choices,[workshopCourierEnvironmentTrials.override.answer],'起動時に渡す環境と、そのあと子の中で変えた値を分けます。'),operationTrial:'fpl-workshop-courier-environment-override'},
-   {...scenario('COLOR に空の値を渡す場合と、環境から取り除いた場合を比べます。未設定の場合だけ代替を使うと、どんな違いがありますか？',workshopCourierEnvironmentTrials.empty.choices,[workshopCourierEnvironmentTrials.empty.answer],'空文字が入っていることと、名前が存在しないことは別です。'),operationTrial:'fpl-workshop-courier-environment-empty'},
+   {...scenario('COLOR に空の値を渡す場合と、環境から取り除いた場合を比べます。未設定の場合だけ代替を使うと、どんな違いがありますか？',workshopCourierEnvironmentTrials.empty.choices,[workshopCourierEnvironmentTrials.empty.answer],'中身が何も書かれていない札にも名前があります。札そのものがないときと区別します。'),operationTrial:'fpl-workshop-courier-environment-empty'},
   ]},
  'workshop-archive-streams':{region:'workshop',title:'もとの帳面を残して一行を書き足す',goal:'同じ名前の帳面を、読む、足す、置き換える場合で使い分けよう。',person:'lira',
   choiceLabels:{
