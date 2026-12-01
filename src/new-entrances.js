@@ -7004,9 +7004,13 @@ export const newEntrances={
    {...scenario("どの方式を採るか、工房の目的にどう結びつけますか？",workshopChooseWhatTheQueueShouldProtectTrials.fit.choices,[workshopChooseWhatTheQueueShouldProtectTrials.fit.answer],"目的ごとに何を測ると判断できるか見ます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-fit"},
   ]},
  'workshop-which-copy-should-we-read':{region:'workshop',title:"古い写しと新しい台帳を、どこで読み分けるか調べる",goal:"どの写しを見ているかと、新しい値が見える約束を確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"B が新しい7を読むには、A と B を一つの仕事の流れで動かします。"},
+   1:{"0":"誰かが帳面を書き換えると、すでに読み取って手元に控えた値も自動で7になります。","1":"管理役に同じ位置を読み直してもらっても、記録を最初に開いたときの6しか返りません。","2":"作業台の管理役を通して同じ位置を読み直すと7です。すでに手元へ読み取った6は更新されません。"},
+  },
   endingAlt:"工房の係が二つの写しと本館の台帳を見比べ、古い写しの札を裏返す。",
   intro:"工房には、すぐ読める控えの札と、本館から運ばれる台帳の写しがあります。どの控えもいつも一斉に変わるわけではありません。一つの計算機の中で読むのか、同じ台帳を読み続けているのか、離れた場所に写しがあるのかを確かめてください。",
-  lesson:"写しを使うと読取りを速くできます。CPUは古い行を使わないよう一貫性を保ちます。同じファイルをOS経由で読み直した結果と、アプリが以前得た値は別です。データベースの読取りは同じ版を保つことがあり、別の場所の複製は更新が届くまで古い値を返す構成もあります。",
+  lesson:"写しを使うと読取りを速くできます。CPUは古い行を使わないよう一貫性を保ちます。同じファイルをOS経由で読み直した結果と、アプリが以前得た値は別です。データベースの読取りは同じ版を保つことがあり、別の場所の複製は更新が届くまで古い値を返す構成もあります。新しい値を読み取れるかは、AとBが同じスレッドかだけで決まらず、共有する記録と読み直しの仕方に依存します。",
   scenarios:[
    {...scenario("Aが7を書いた後、Bの手元に残っていた6をどう扱いますか？",workshopWhichCopyShouldWeReadTrials.shared.choices,[workshopWhichCopyShouldWeReadTrials.shared.answer],"無効にされた写しを、次に読むときの動きを考えます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-shared"},
    {...scenario("同じ台帳を二つの窓口から開き、片方から７を書きました。もう一方からは何を読めますか？",workshopWhichCopyShouldWeReadTrials.file.choices,[workshopWhichCopyShouldWeReadTrials.file.answer],"同じ位置を読み直した場合と、手に覚えている数字を分けます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-file"},
