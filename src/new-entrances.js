@@ -4635,6 +4635,9 @@ export const newEntrances={
    {...scenario('離れていても同じ掲示で交流できます。本人が端末で選ぶ範囲と、遠くの設備を運営する人の仕事について、何を比べますか？',archiveMobileCloudTrials.social.choices,[archiveMobileCloudTrials.social.answer],'いつでも話せることと、写真や位置を誰に渡すかを分けます。'),operationTrial:'archive-mobile-cloud-social'},
   ]},
  'archive-ai-history':{region:'archive',title:'ものを選び、勧め、書く道具を展示する',goal:'規則、推奨、分類と生成を比べ、人が確かめる仕事を選ぶ',person:'aoi',
+  choiceLabels:{
+   0:{"2":"どの資料も機械が人のような判断をする例なので、同じ仕事を同じ方法でしたと考える"},
+  },
   endingAlt:'アオイたちが規則の札、関連して借りられた本と、元の記録を調べるための巻物を並べる',
   intro:'部品を選ぶ機械、本を勧める道具、文章を書く道具の記録が書庫に届きました。それぞれ何ができるのか、見に来た人に伝わるように並べてくれませんか？',
   briefing:'同じ「AI」と呼ばれる道具でも、扱う情報、使う仕組み、できることは異なります。三つの例で、何をして何が残るかを比べます。',
