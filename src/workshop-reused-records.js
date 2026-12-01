@@ -1,7 +1,7 @@
 import {fibInitial,fibExpected,fibExecute} from './fib-tabling.js';
 
 const copy={
- caption:'何枚の札が同時に残るかを、二つの変数を使う反復で比較する',
+ caption:'二つの札を繰り返し書き換え、同時に残る枚数を比べる',
  columns:['繰返し回数','各回に二つを写して全部残す','処理後に同じ二つの場所を使う'],
  rows:[1,2,4,8].map(iterations=>[String(iterations),String(2*iterations),'2']),
 };
