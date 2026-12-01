@@ -1461,6 +1461,7 @@ import {runNestBound,runNestGrammar,runNestRules,runNestTrace} from './archive-n
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts,loadNewEntrance} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
+import {gardenGateExperimentMarkup,observeGardenGate,readGardenGateTrials} from './garden-gate-experiment.js';
 import {gardenBasics,gardenAdvanced,gardenAdvancedIds,gardenAdvancedReady} from './endgame-garden.js';
 import {shelf,searchCases,replaySearch} from './endgame-search.js';
 import {recordCases,replayRecords} from './endgame-records.js';
@@ -2250,6 +2251,9 @@ try{
     if(!validStoryHeard(storyHeard)||typeof storyReflectionSeen!=='boolean'||typeof storyGatheringSeen!=='boolean'||typeof storyKaedeMet!=='boolean')throw Error('invalid');
     state.storyHeard=[...storyHeard];state.storyReflectionSeen=storyReflectionSeen;state.storyGatheringSeen=storyGatheringSeen;state.storyKaedeMet=storyKaedeMet;
     if(adventureCompanions(state).includes(saved.travelCompanion))state.travelCompanion=saved.travelCompanion;
+    if(Array.isArray(saved.gardenGateTrials)){
+      state.gardenGateTrials=[0,1].map(scene=>readGardenGateTrials(scene,saved.gardenGateTrials[scene]).map(trial=>trial.setting));
+    }
   }
 }catch{state=null;saveProtected=true;}
 try{
@@ -6417,10 +6421,27 @@ function fourActivity(id,scenario,selected){
 }
 function fourQuest(){
  const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],draft=state.fourDrafts[id]??[],selected=state.fourSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
- app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(person.id,q.intro)}`,goal:`${q.goal}`,body:`<p>進み具合：${draft.length} / ${q.scenarios.length}</p>${done?'<p>すべての場面を終えました。</p>':`<p>${scenario.prompt}</p>${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、並べ終えたら「確かめる」を押してください。必要のない作業も混ざっています。':'当てはまるものを選び、「確かめる」を押してください。'}選んだものはもう一度押すと外せます。</p><div class="actions">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div><p><button id="four-check" class="primary">確かめる</button></p><details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`}<p id="four-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${warning()}<div class="actions"><button id="four-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="four-back">${fourRegions[q.region].name}へ戻る</button></div>`,after:`${done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"four-success",title:`${q.title}`,lesson:fourResults[state.fourActive].lesson,body:`${dialogue(person.id,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ const gate=id==='garden-logic';
+ const gateTrials=gate?readGardenGateTrials(draft.length,state.gardenGateTrials?.[draft.length]):[];
+ app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(person.id,q.intro)}`,goal:`${q.goal}`,body:`<p>進み具合：${draft.length} / ${q.scenarios.length}</p>${done?'<p>すべての場面を終えました。</p>':gate?gardenGateExperimentMarkup(draft.length,gateTrials):`<p>${scenario.prompt}</p>${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、並べ終えたら「確かめる」を押してください。必要のない作業も混ざっています。':'当てはまるものを選び、「確かめる」を押してください。'}選んだものはもう一度押すと外せます。</p><div class="actions">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div><p><button id="four-check" class="primary">確かめる</button></p><details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`}<p id="four-status" role="status" tabindex="-1">${done?'目標を達成しました！':gate?'':'選んだものを確かめながら進めましょう。'}</p>${warning()}<div class="actions"><button id="four-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="four-back">${fourRegions[q.region].name}へ戻る</button></div>`,after:`${done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"four-success",title:`${q.title}`,lesson:fourResults[state.fourActive].lesson,body:`${dialogue(person.id,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  app.querySelectorAll('[data-four-choice]').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.fourChoice);state.fourSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];recordQuestProgress();fourQuest();app.querySelector(`[data-four-choice="${i}"]`)?.focus({preventScroll:true});});
- app.querySelector('#four-check')?.addEventListener('click',()=>{if(!checkFourAnswer(id,draft.length,selected)){app.querySelector('#four-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#four-status').focus({preventScroll:true});return;}state.fourDrafts[id]=[...draft,[...selected]];state.fourSelections[id]=[];recordQuestProgress(id,{},state.fourDrafts[id].length===q.scenarios.length);fourQuest();if(state.fourDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else{app.querySelector('#four-status').textContent='できました！ 次の場面へ進みましょう。';app.querySelector('#four-status').focus({preventScroll:true});}});
- app.querySelector('#four-undo').onclick=()=>{state.fourDrafts[id]=draft.slice(0,-1);state.fourSelections[id]=[];recordQuestProgress();fourQuest();app.querySelector('#four-status').focus({preventScroll:true});};app.querySelector('#four-back').onclick=()=>show(q.region);
+ app.querySelector('#garden-gate-test')?.addEventListener('click',()=>{
+  const setting=Number(app.querySelector('#garden-gate-red').checked)+2*Number(app.querySelector('#garden-gate-blue').checked);
+  const result=observeGardenGate(draft.length,setting);
+  if(!result)return;
+  const known=gateTrials.some(trial=>trial.setting===setting);
+  if(!known){
+   state.gardenGateTrials??=[[],[]];
+   state.gardenGateTrials[draft.length]=[...gateTrials.map(trial=>trial.setting),setting];
+   recordQuestProgress();
+   fourQuest();
+  }
+  const status=app.querySelector('#four-status');
+  status.textContent=`${result.lamps}。${result.open?'門が開きました。':'門は閉じたままです。'}${known?' この組み合わせは記録済みです。':''}`;
+  if(!known)app.querySelector('#garden-gate-test').focus({preventScroll:true});
+ });
+ app.querySelector('#four-check')?.addEventListener('click',()=>{const submission=gate&&gateTrials.length===4?scenario.answer:selected;if(!checkFourAnswer(id,draft.length,submission)){app.querySelector('#four-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#four-status').focus({preventScroll:true});return;}state.fourDrafts[id]=[...draft,[...submission]];state.fourSelections[id]=[];recordQuestProgress(id,{},state.fourDrafts[id].length===q.scenarios.length);fourQuest();if(state.fourDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else{app.querySelector('#four-status').textContent='できました！ 次の場面へ進みましょう。';app.querySelector('#four-status').focus({preventScroll:true});}});
+ app.querySelector('#four-undo').onclick=()=>{state.fourDrafts[id]=draft.slice(0,-1);state.fourSelections[id]=[];if(gate&&state.gardenGateTrials)state.gardenGateTrials=state.gardenGateTrials.map((trials,scene)=>scene<draft.length-1?trials:[]);recordQuestProgress();fourQuest();app.querySelector('#four-status').focus({preventScroll:true});};app.querySelector('#four-back').onclick=()=>show(q.region);
  if(done){const dialog=app.querySelector('#success-dialog');app.querySelector('#open-result').onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#finish').onclick=()=>{dialog.close();show('four-result');};}
 }
 function fourResult(){

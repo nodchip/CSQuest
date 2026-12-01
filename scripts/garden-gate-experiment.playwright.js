@@ -1,0 +1,56 @@
+async page => {
+  const results = [];
+  for (const width of [390, 1280]) {
+    const context = await page.context().browser().newContext({viewport: {width, height: 900}});
+    const p = await context.newPage();
+    const errors = [];
+    p.on('pageerror', error => errors.push(String(error)));
+    try {
+      await p.goto(new URL('./', page.url()).href);
+      await p.evaluate(async () => {
+        const {storyRegions, worldRegionQuests} = await import('./src/world-progress.js');
+        const {climaxSteps} = await import('./src/story-climax.js');
+        localStorage.setItem('csquest-workshop-journey-story-v2', JSON.stringify({
+          place: 'four-quest', fourActive: 'garden-logic', program: ['forward', 'forward'], executed: true,
+          completed: [...new Set(storyRegions.flatMap(region => worldRegionQuests[region].slice(0, 2)))],
+          storyClimaxHistory: climaxSteps.map(step => step.answer), storyClimaxComplete: true,
+        }));
+      });
+      const resume = async () => {
+        await p.reload();
+        await p.locator('#continue').click();
+        await p.locator('#garden-gate-test').waitFor();
+      };
+      const testGate = async (setting, expectedOpen) => {
+        await p.locator('#garden-gate-red').setChecked(Boolean(setting & 1));
+        await p.locator('#garden-gate-blue').setChecked(Boolean(setting & 2));
+        await p.locator('#garden-gate-test').click();
+        const status = await p.locator('#four-status').innerText();
+        if (!status.includes(expectedOpen ? '門が開きました' : '門は閉じたまま')) {
+          throw Error('The gate did not respond to the selected lamps: ' + status);
+        }
+      };
+      await resume();
+      if (await p.locator('#four-check').count()) throw Error('Can finish before running the experiment');
+      await testGate(1, false);
+      await testGate(1, false);
+      await resume();
+      if (!await p.getByRole('heading', {name: '試した組み合わせ（1 / 4）'}).count()) throw Error('The recorded trial was lost');
+      for (const [setting, open] of [[3, true], [0, false], [2, false]]) await testGate(setting, open);
+      await p.locator('#four-check').click();
+      for (const [setting, open] of [[3, true], [0, false], [2, true], [1, true]]) await testGate(setting, open);
+      await p.locator('#four-check').click();
+      await p.locator('#success-dialog[open]').waitFor();
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error('The experiment overflows the screen');
+      await p.locator('#finish').click();
+      const completed = await p.evaluate(() => JSON.parse(localStorage.getItem('csquest-workshop-journey-story-v2')).completed);
+      if (!completed.includes('garden-logic')) throw Error('The achievement is missing');
+      results.push({width, ok: errors.length === 0, errors});
+    } catch (error) {
+      results.push({width, ok: false, error: String(error), errors});
+    } finally {
+      await context.close();
+    }
+  }
+  return {ok: results.every(result => result.ok), results};
+}
