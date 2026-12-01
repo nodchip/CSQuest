@@ -8,9 +8,9 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopFitThePiecesOfAnOperatingSystemTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
- assert.deepEqual(trials.designs.run([trials.designs.answer].flat()).plot.rows.map(r=>r[0]),["一体型","階層型","モジュール型","マイクロカーネル","ユニカーネル"]);
+ assert.deepEqual(trials.designs.run([trials.designs.answer].flat()).plot.rows.map(r=>r[0]),["一体型","階層型","モジュール型","小さな土台と、外で動く係","道具と必要な管理を一組にする"]);
  assert.deepEqual(trials.trace.run([trials.trace.answer].flat()).plot.rows.map(r=>r[2]),["2","8"]);
- assert.deepEqual(trials.repair.run([trials.repair.answer].flat()).plot.rows.map(r=>r[0]),["同じカーネル空間","別の利用者空間","同じ権限のモジュール"]);
+ assert.deepEqual(trials.repair.run([trials.repair.answer].flat()).plot.rows.map(r=>r[0]),["同じ管理の土台の中","別の利用者空間","同じ権限のモジュール"]);
  assert.deepEqual(trials.operation.run([trials.operation.answer].flat()).plot.rows.map(r=>r[0]),["装置担当を別の人が作る","記録を読む担当を別々に戻せるようにする","一定の仕事だけをする機器を配る"]);
 });
 
