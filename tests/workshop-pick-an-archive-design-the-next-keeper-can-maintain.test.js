@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=chooseAlgorithmsWithMaintenance;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2]);
- assert.deepEqual(trials.needs.run([trials.needs.answer].flat()).plot.rows.map(r=>r[2]),["整列した配列","平衡探索木","辞書のハッシュ表など"]);
+ assert.deepEqual(trials.needs.run([trials.needs.answer].flat()).plot.rows.map(r=>r[2]),["整列した配列","平衡探索木","名前を照合印で振り分けた帳面など"]);
  assert.deepEqual(trials.maintain.run([trials.maintain.answer].flat()).plot.rows.map(r=>r[1]),["担当者が使ったことがあり、既存のテストを再利用","少し短縮できそうだが、実装・確認・引継ぎが必要","必要な操作は、どちらも満たす予定"]);
  assert.deepEqual(trials.pattern.run([trials.pattern.answer].flat()).plot.rows.map(r=>r[1]),["元の順を残せるか","すでに並んだ区間を活用できるか","悪い場合の費用も説明できるか"]);
 });
