@@ -16690,6 +16690,9 @@ export const newEntrances={
    {...scenario("見た目の試験は通りました。何を実際にやってもらいますか？",makeAccessiblePocketRoute.review.choices,[makeAccessiblePocketRoute.review.answer],"同じ用事を最後まで"),operationTrial:"fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-review"},
   ]},
  'workshop-protect-a-mobile-ferry-booking-with-server-side-authorization':{region:'workshop',title:"携帯の案内と予約記録を分け、安全に更新しよう",goal:"どこで権限を確かめ、秘密の情報を保存・記録しないか決めます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"正式な受付で、知らせを受け取るたびに誰の控えかを確かめ、通信の道と保管先も守る","1":"手元の予約ボタンを隠すだけで、正式な受付では、届いた番号だけで控えを返す"},
+  },
   endingAlt:"港の時刻表は誰でも読めます。予約の控えには申し込んだ人が見られる内容があり、時刻表と同じ扱いにはできません。",
   intro:"港の時刻表は誰でも読めます。予約の控えには申し込んだ人が見られる内容があり、時刻表と同じ扱いにはできません。",
   lesson:"モバイルアプリの安全は、サーバーでの権限検査、通信、保管、更新を通して確かめます。成功する条件と、情報を返さずに終わる条件をどちらも試します。",
