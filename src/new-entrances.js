@@ -7562,10 +7562,16 @@ export const newEntrances={
    {...scenario("配達係が記録係になったら、どんな許可を整理しますか？",workshopReadTheCredentialAndCheckThePermissionTrials.design.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.design.answer],"新しく使う許可と、使わなくなる許可を見ます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-design"},
   ]},
  'workshop-who-guards-each-room-of-the-machine':{region:'workshop',title:"工房の中の入口を重ね、どこで何を守るか調べる",goal:"工房のどの入口で、誰がどんな記録と道具を守るかを調べる",person:'lira',
+  choiceLabels:{
+   0:{"0":"作業台の管理の土台が使える権限は、同じ機械で動く利用者向けの道具もいつも持っています。"},
+   1:{"0":"借りた作業場の管理役は、中で動く道具を管理できます。作業場を貸し出す側の権限は持ちません。","1":"借りた作業場の管理役がリング0で動くなら、別の作業場の記録も自動で変更できます。"},
+   2:{"0":"どの ME や PSP も、利用者の道具を動かす中央の計算台の中で、正式な権限の段 −2 を使う。","2":"負の番号は正式な呼び方ではありません。作業場を貸し出す仕組み、管理専用の動作、機械を守るための別の装置を区別します。"},
+   3:{"1":"道具を管理する部分、別々の作業場を支える部分、起動を守る部分は、守る範囲が違います。それぞれ何に頼っているか確かめます。"},
+  },
   endingAlt:"石造りの工房のいくつかの入口で、仲間が機械と記録を使える範囲を確認している。",
   intro:"王城の工房には職人が入る入口と、工房を建物ごと管理する通路があります。さらに、機械を起こす前に点検する係もいます。どの係がどこを守っているかを比べましょう。",
   briefing:"保護リング、仮想化、機械のファームウェアを分けよう。",
-  lesson:"Multicsやx86には、機械を使える範囲を分ける保護リングがあります。x86では、ゲストの中で使う特権レベルと、仮想化を管理するCPUの区分を分けます。初期の起動や機械の管理を支えるファームウェアと、それを実行する別のハードウェアが使われる場合もあります。",
+  lesson:"Multicsやx86には、機械を使える範囲を分ける保護リングがあります。x86では、ゲストの中で使う特権レベルと、仮想化を管理するCPUの区分を分けます。初期の起動や機械の管理を支えるファームウェアと、それを実行する別のハードウェアが使われる場合もあります。同じ装置のアプリケーションは、カーネルの特権で自由に動けるわけではありません。",
   scenarios:[
    {...scenario("Multicsとx86では、どんな区分を使って機械を守りますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.history.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.history.answer],"使える権限と、その権限を使う機能を見ます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-history"},
    {...scenario("一つの設備に置いた別の作業場では、そこを預かる係はどこまで管理できますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.guests.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.guests.answer],"ゲストの中と、ゲストそのものを管理する側を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-guests"},
