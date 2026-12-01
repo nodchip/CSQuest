@@ -11208,7 +11208,7 @@ const operationTrials={
  'sql-host-bind':{button:'valley-program-query-trial',label:'同じ文に３通りの値を渡す',success:'村番号と束数をそれぞれ渡せました',run:runHostBind},
  'sql-host-loop':{button:'valley-program-query-trial',label:'行を読み取って数を確かめる',success:'返った行の束数を合計できました',run:runHostLoop},
  'sql-host-flow':{button:'valley-program-query-trial',label:'通常とエラー時の順番を試す',success:'処理を終えたカーソルを閉じられました',run:runHostFlow},
- 'sql-host-embedded':{button:'valley-program-query-trial',label:'C の変数で３通りの条件を試す',success:'埋め込み SQL に二つの値を渡せました',run:runEmbeddedQuery},
+ 'sql-host-embedded':{button:'valley-program-query-trial',label:'C で値に名前を付け、三通りの条件を試す',success:'埋め込み SQL に二つの値を渡せました',run:runEmbeddedQuery},
  'sql-host-correlated':{button:'valley-program-query-trial',label:'村と在庫の関係を確かめる',success:'外側の村を参照する文を見つけました',run:choice=>runHostCorrelation(choice,1)},
  'sql-host-uncorrelated':{button:'valley-program-query-trial',label:'村番号の集まりと照合する',success:'内側だけで村番号の集まりを作れました',run:choice=>runHostCorrelation(choice,2)},
  'sql-stock-schema':{button:'valley-schema-cards-trial',label:'８つの札で制約を試す',success:'表の５つの決まりが働きました',run:runSchemaCards},
