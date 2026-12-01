@@ -7118,6 +7118,10 @@ export const newEntrances={
    {...scenario("台帳を読む道具や奥の装置が変わっても、同じ窓口を使い続けられるのはどんなときですか？",workshopLayersOfAToolTrials.replacements.choices,[workshopLayersOfAToolTrials.replacements.answer],"呼び出しの時と結果を受け取る時に何を約束したか見ます。"),operationTrial:"fpl-workshop-layers-of-a-tool-replacements"},
   ]},
  'workshop-requests-across-a-bridge':{region:'workshop',title:"離れた橋の台帳に、通れる幅を問い合わせる",goal:"橋の名前を向こうへ渡し、返事や失敗を見分けよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"橋の名前を渡して台帳係に頼む。同じ依頼番号の答えか、うまくいかなかった知らせを待つ。"},
+   1:{"2":"渡す値と依頼を見分ける番号を書いた通信を作業台の管理役の機能で送る"},
+  },
   endingAlt:"工房から橋向こうの詰所へ問い合わせが届き、詰所の係が台帳を確かめて合図を返す。",
   intro:"出発前に、荷車が北の橋を渡れる幅を知りたいそうです。橋の台帳を持っているのは向こうの詰所です。橋名を伝えて台帳を調べてもらい、正しい返事が来たか確かめてください。",
   lesson:"遠隔手続き呼出し（RPC）は、通信の向こうにある手続きへ引数を渡して、結果やエラーを受け取る仕組みです。アプリはライブラリを通してOSの通信機能を使えます。返事のIDを要求と照合し、期限切れでは結果が未確認と伝えます。",
