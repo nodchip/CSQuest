@@ -38,6 +38,7 @@ import {workshopLanternTideSearchExperiments} from './workshop-lantern-tide-sear
 import {workshopJugTrailExperiments} from './workshop-jug-trail-experiments.js';
 import {workshopStoneTowerExperiments} from './workshop-stone-tower-experiments.js';
 import {workshopArchiveReasoningExperiments} from './workshop-archive-reasoning-experiments.js';
+import {workshopGatePlanningExperiments} from './workshop-gate-planning-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -238,6 +239,7 @@ const experiments = {
   ...workshopJugTrailExperiments,
   ...workshopStoneTowerExperiments,
   ...workshopArchiveReasoningExperiments,
+  ...workshopGatePlanningExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
