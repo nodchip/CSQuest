@@ -5247,6 +5247,9 @@ export const newEntrances={
    {...scenario('この結果で、すぐ谷全体に予測を使ってもらいますか？',valleyAnalysisPilotTrials.acceptance.choices,[valleyAnalysisPilotTrials.acceptance.answer],'実際に受取をする人、別の方法で困りごとを伝えること、見直す担当を考えます。'),operationTrial:'dm-valley-analysis-pilot-acceptance'},
   ]},
  'valley-archive-storage':{region:'valley',title:'地図と台帳を入れる倉庫を整える',goal:'番号で探す控えと、地図や資料を保つ場所を分けよう。',person:'yuno',
+  choiceLabels:{
+   2:{"0":"north/map.png と south/map.png は、どちらも map.png で終わるので同じ記録を表し、一つだけ残る"},
+  },
   endingAlt:'谷の倉庫でユノと旅人が、手元の札、封をした原本、整理済みの束を別々の棚に置く。',
   intro:'谷に新しい倉庫ができ、受取の控えに加えて何年分もの地図と報告も預けることになりました。どんな鍵で探し、どの資料が元の版で何が整理した版かを区別できるようにしましょう。',
   lesson:'キー・バリューでは一つの鍵から値を取得し、オブジェクト保存では鍵で地図などのファイルを指定します。データレイクは多様な元資料と加工した資料を保ち、目録、区切り、権限を使って、どこをどう分析するか確かめます。',
