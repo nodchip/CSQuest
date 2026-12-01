@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-verify-paired-route-times-with-a-real-statistics-package":[["pair:labels", "run", "pair:sorted", "run"], ["sample:early", "direction:gain", "run", "direction:delay", "run", "sample:all", "direction:gain", "run"]],
+  "workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes":[["sample:early", "run", "sample:all", "run"], ["record:time", "sample:all", "run", "record:condition", "sample:early", "run", "sample:all", "run"]],
+  "workshop-choose-tests-for-paired-independent-and-small-count-research":[["case:same", "way:same", "run", "case:other", "run", "way:other", "run", "case:signs", "way:signs", "run"], ["case:same", "run", "case:other", "run", "case:signs", "run"]],
   "workshop-check-the-rules-before-recruiting-travelers-for-a-study":[["desk:waiting", "traveler:yes", "run", "desk:required", "run", "desk:ready", "traveler:no", "run", "traveler:yes", "run"], ["share", "amend", "share", "explain", "decline", "share", "allow", "share"]],
   "workshop-inspect-a-notice-prototype-with-three-usability-heuristics":[["task:send", "board:old", "run", "board:receipt", "run", "task:erase", "board:old", "run", "board:undo", "run", "task:route", "board:old", "run", "board:names", "run"], ["review:one", "board:receipt", "run", "review:journey", "run", "board:all", "run"]],
   "workshop-measure-energy-and-materials-across-two-repair-lifetimes":[["lamp:whole", "run", "lamp:repair", "run"], ["lamp:whole", "replace:none", "supply:smoky", "run", "lamp:repair", "run", "lamp:whole", "supply:clean", "run", "lamp:repair", "replace:once", "run"]],
