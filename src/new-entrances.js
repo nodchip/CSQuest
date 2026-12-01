@@ -15485,9 +15485,12 @@ export const newEntrances={
    {...scenario("結果を並べる列も変更できるようにするときはどうしますか？",parameterizedDockLookup.review.choices,[parameterizedDockLookup.review.answer],"実行の照合と新しい設定"),operationTrial:"fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-review"},
   ]},
  'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead':{region:'workshop',title:"旅人が書いた知らせを、書いた文字のまま掲示しよう",goal:"文字、文書の構造、リンク先を別々に扱う案を選びます。",person:'lira',
+  choiceLabels:{
+   1:{"0":"本文を文字として安全に出す仕事と、行き先の番地を確かめる仕事を分ける"},
+  },
   endingAlt:"港の掲示には『波 < 目盛り２』のような、記号を含む文があります。必要な場合は公式の案内へつなぐリンクも載せます。",
   intro:"港の掲示には『波 < 目盛り２』のような、記号を含む文があります。必要な場合は公式の案内へつなぐリンクも載せます。",
-  lesson:"XSS の防止では、信頼できない文を表示先に合う安全な方法で扱います。本文は文字として表示し、リンクのように意味のある入力はその構造と許す範囲を確認します。",
+  lesson:"XSS の防止では、信頼できない文を表示先に合う安全な方法で扱います。本文は文字として表示し、リンクのように意味のある入力はその構造と許す範囲を確認します。本文の扱いと、リンク先のURLが許された形式や行き先かの確認は別に行います。",
   scenarios:[
    {...scenario("知らせの本文を掲示するとき、どこに置きますか？",renderHarborNoticeSafely.observe.choices,[renderHarborNoticeSafely.observe.answer],"文字と掲示のつくり"),operationTrial:"fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-observe"},
    {...scenario("公式の案内へのリンクを入力に含めるとき、何を別に確かめますか？",renderHarborNoticeSafely.review.choices,[renderHarborNoticeSafely.review.answer],"本文とは違う出力先"),operationTrial:"fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-review"},
