@@ -6034,6 +6034,9 @@ export const newEntrances={
    {...scenario("同じ指示書を使い、別々に二つの仕事を始めます。作業台を預かる仕組みは、同じ指示書を使う二つの仕事をどう見分けますか？",workshopPipeStatusTrials.processes.choices,[workshopPipeStatusTrials.processes.answer],'実行ファイルと、その一回の実行を見分けます。'),operationTrial:'fpl-workshop-pipe-status-processes'},
   ]},
  'workshop-courier-environment':{region:'workshop',title:'届け先ごとに違う設定を一回だけ渡す',goal:'案内係の子の仕事に、必要な値だけを渡そう。',person:'lira',
+  choiceLabels:{
+   2:{"2":"何も書かれていない札を渡した場合と、札を渡さなかった場合を分けます。読み取る決まりで、どちらに代わりの値を使うか選べます。"},
+  },
   endingAlt:'旅人が二つの受付窓へ異なる色の小袋を渡し、リラが工房に残った元の小袋を見守る。',
   intro:'二人の伝令に別々の色の指示を渡します。工房に残す値と子に渡す値、今回だけ変える値を区別してください。色の値を空にした場合と、値を取り除いた場合も比べます。',
   lesson:'シェルで export した値は、子プロセスの環境変数として渡せます。コマンドの前で値を設定すると、その起動だけ環境を変えられます。子の変更は親へ戻りません。空の値が存在する場合と、変数が未設定の場合は、代わりの値を選ぶ条件を変えられます。',

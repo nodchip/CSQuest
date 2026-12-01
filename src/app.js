@@ -9679,7 +9679,7 @@ const operationTrials={
  'fpl-workshop-archive-streams-write':{button:'workshop-archive-streams-trial',label:'追記と上書きの内容を確かめる',success:'同じファイルの使い方で、残る行が違うことを確かめられました。',run:workshopArchiveStreamsTrials.write.run,reference:workshopArchiveStreamsTrials.write.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-archive-streams-failure':{button:'workshop-archive-streams-trial',label:'開く段階の失敗と診断を確認する',success:'入力の不足と上書きの拒否の両方を見つけられました。',run:workshopArchiveStreamsTrials.failure.run,reference:workshopArchiveStreamsTrials.failure.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'子へ渡す環境変数を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,reference:workshopCourierEnvironmentTrials.inheritance.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'次に動かす係へ渡す作業用の設定を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,reference:workshopCourierEnvironmentTrials.inheritance.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-courier-environment-override':{button:'workshop-courier-environment-trial',label:'起動ごとに値を変え、親への影響を確かめる',success:'起動ごとに値を分け、親の設定を保てました。',run:workshopCourierEnvironmentTrials.override.run,reference:workshopCourierEnvironmentTrials.override.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-courier-environment-empty':{button:'workshop-courier-environment-trial',label:'空と未設定で代わりの値を選ぶ',success:'空と未設定の違いが処理に反映されました。',run:workshopCourierEnvironmentTrials.empty.run,reference:workshopCourierEnvironmentTrials.empty.reference,draw:drawNoticeLogicTable},
 
