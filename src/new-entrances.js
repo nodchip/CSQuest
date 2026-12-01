@@ -16005,9 +16005,12 @@ export const newEntrances={
    {...scenario("予約側が止まった実験結果と、二つの画面部品を組み合わせる案をどう判断しますか？",timetableBookingMicroservices.review.choices,[timetableBookingMicroservices.review.answer],"実際のHTTPと画面の約束"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-review"},
   ]},
  'workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work':{region:'workshop',title:"現在の時刻を読む仕事と、後から知らせを配る仕事を分けよう",goal:"応答を待つ問い合わせ、出来事を受ける仕事、必要な時だけ動かす処理を区別します。",person:'lira',
+  choiceLabels:{
+   1:{"1":"必要なときだけ計算を借りるなら、計算する装置が存在しないので、動き出す時間も料金も考えなくてよい"},
+  },
   endingAlt:"旅人は時刻を今すぐ読みたい時があります。欠航が決まった時は、担当が後から多い数の通知を配る仕事もあります。",
   intro:"旅人は時刻を今すぐ読みたい時があります。欠航が決まった時は、担当が後から多い数の通知を配る仕事もあります。",
-  lesson:"資源の状態を問い合わせて応答する構成と、出来事を後で処理する構成は、利用する時期や失敗の扱いが違います。必要な時だけ実行する方式でも、状態、開始時間、費用を確認します。",
+  lesson:"資源の状態を問い合わせて応答する構成と、出来事を後で処理する構成は、利用する時期や失敗の扱いが違います。必要な時だけ実行する方式でも、状態、開始時間、費用を確認します。サーバーレスは運用を提供者に任せる方式でもあり、実行する機器や起動の遅れ、利用料金は考慮が必要です。",
   scenarios:[
    {...scenario("時刻を読む依頼と、欠航後に全員へ知らせる仕事に何を使いますか？",webRequestsEventsServerless.observe.choices,[webRequestsEventsServerless.observe.answer],"今返す情報と後から処理する知らせ"),operationTrial:"fpl-workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work-observe"},
    {...scenario("例外の日だけ通知の仕事が多くなるとき、必要な時だけ処理を実行する案をどう比べますか？",webRequestsEventsServerless.review.choices,[webRequestsEventsServerless.review.answer],"必要時の実行と運用条件"),operationTrial:"fpl-workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work-review"},
