@@ -33,7 +33,7 @@ const truth={
  }))),
 };
 const head={
- caption:'同じ変数を二つの副目標で使う',
+ caption:'二つの小さな問いで同じ目印を使う',
  columns:['置く場所','確かめる内容'],
  rows:[
   ['事実','edge(mill, bridge) と edge(bridge, gate)'],
