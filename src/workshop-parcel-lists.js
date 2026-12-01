@@ -25,7 +25,7 @@ function reverseTrace(items){
  return {rows,reversed};
 }
 const reverse={
- caption:'reversed(残り, 結果, 一時の列) の再帰規則を追う',
+ caption:'reversed(残り, 結果, 一時の列) で、残りに同じ決まりを使う',
  columns:['いま読む物','一時の列の先頭に付けた結果'],
  rows:[['開始','空'],...reverseTrace([...front,...back]).rows,['何も残らない','一時の列を結果として返す']],
 };

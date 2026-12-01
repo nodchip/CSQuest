@@ -9688,7 +9688,7 @@ const operationTrials={
  'fpl-workshop-pipe-status-processes':{button:'workshop-pipe-status-trial',label:'指示書と、それに従って働く一回ごとの仕事を見分ける',success:'別々のプロセスとして識別し、それぞれの終了を確認できました。',run:workshopPipeStatusTrials.processes.run,reference:workshopPipeStatusTrials.processes.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-parcel-lists-different':{button:'workshop-parcel-lists-trial',label:'差分リストの開いた末尾をつなぐ',success:'最初の要素を並べ直さず、開いた末尾へ後ろの列を渡せました。',run:workshopParcelListsTrials.different.run,reference:workshopParcelListsTrials.different.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-parcel-lists-reverse':{button:'workshop-parcel-lists-trial',label:'逆順を作る再帰の規則を組む',success:'末尾まで読んで、一時の列に逆順を作れました。',run:workshopParcelListsTrials.reverse.run,reference:workshopParcelListsTrials.reverse.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parcel-lists-reverse':{button:'workshop-parcel-lists-trial',label:'残りにも同じ決まりを使い、札を逆順にする',success:'末尾まで読んで、一時の列に逆順を作れました。',run:workshopParcelListsTrials.reverse.run,reference:workshopParcelListsTrials.reverse.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-parcel-lists-examples':{button:'workshop-parcel-lists-trial',label:'通常・空・重複の入力で試す',success:'三種類の入力で逆順の結果を確かめられました。',run:workshopParcelListsTrials.examples.run,reference:workshopParcelListsTrials.examples.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-parcel-lists-solutions':{button:'workshop-parcel-lists-trial',label:'構造化した項から答えを集める',success:'答えがある場合と空の場合、重複を保つ場合と消す場合を比べられました。',run:workshopParcelListsTrials.solutions.run,reference:workshopParcelListsTrials.solutions.reference,draw:drawNoticeLogicTable},
 
