@@ -44,8 +44,8 @@ const showOrder=nodes=>nodes.join(' → ');
 const table=(caption,columns,rows)=>({caption,columns,rows});
 const pathTable=table('片道の直接の行き先',['地点','行き先'],Object.entries(gardenPaths).map(([node,targets])=>[node,targets.join('、')||'なし']));
 const searchTable=table('探索の結果',['探索','訪問順','E への道'],[
- ['幅優先',showOrder(breadth.visits),showOrder(breadth.path)],
- ['深さ優先',showOrder(depth.visits),showOrder(depth.path)],
+ ['近い場所から訪ねる',showOrder(breadth.visits),showOrder(breadth.path)],
+ ['枝の奥までたどる',showOrder(depth.visits),showOrder(depth.path)],
 ]);
 const treeTable=table('枝分かれした二分木',['地点','左の子','右の子'],Object.entries(tree.nodes).map(([node,[left,right]])=>[node,left??'なし',right??'なし']));
 const walkRows=tree.nodes.A.map(node=>[node,['A',...tree.nodes[node].filter(Boolean)].join('、')]);
@@ -74,15 +74,15 @@ export const gardenGraphTrials={
   '地点は頂点、片道は有向辺です。A → B → D → A は途中で同じ地点を繰り返さない閉路です。A → C → E は E までの道です。F は孤立しています。道に時間を付けたら重み付き、同じ端点の対を結ぶ別々の道を許すと多重辺も表せます。',
   '戻ってくる歩き方と閉路は区別します。無向の木は全頂点がつながり、閉路を持ちません。道を往復するだけなら木にもできます。',
  ],pathTable),
- breadth:order(nodes,breadth.visits.map(node=>nodes.indexOf(node)),'先に見つけた地点から調べるので、幅優先では距離が 0、1、2 の順です。見つけた時点で印を付けるとループや合流で同じ地点が何度も並びません。',pathTable),
- depth:order(nodes,depth.visits.map(node=>nodes.indexOf(node)),'深さ優先では見つけた行き先へすぐ進みます。行ける新しい道がなくなったら、最後の分かれ道へ戻ります。A の次の候補 C を最後に訪れます。',pathTable),
+ breadth:order(nodes,breadth.visits.map(node=>nodes.indexOf(node)),'先に見つけた地点から調べると、出発点から通る道が 0、1、2 本の順になります。見つけた時点で印を付けると、輪や合流があっても同じ地点は一度しか並びません。',pathTable),
+ depth:order(nodes,depth.visits.map(node=>nodes.indexOf(node)),'行き先を見つけたらその枝へすぐ進みます。新しく進める道がなければ、最後の分かれ道へ戻ります。この例では A の次の候補 C は最後に訪れます。',pathTable),
  routes:trial([
   '幅優先の道は、辺の本数が最少。道ごとの時間が違うなら最短時間は別に調べる',
   '深さ優先で最初にたどった道が、辺の本数でも必ず最少',
   'どちらも必ず同じ道を返す。どちらも F を最後に訪れる',
  ],0,[
-  '幅優先はキューを使い、近い地点から先に発見します。探索で付けた親を E から逆にたどると最少本数の道を取り出せます。深さ優先は最後の足あとを使うスタックや再帰で書けます。',
-  'この地図では、深さ優先の E への道は 3 本、幅優先は 2 本です。道の見つけ方と本数は別です。',
+  '近い場所から調べるには、先に見つけた場所を列の先頭から調べます。E から、見つけたときに記した一つ前の地点をたどると、最も少ない本数の道が分かります。枝を奥までたどるときは、最後の足あとから戻ります。',
+  'この地図の E への道は、枝を奥まで調べると3本、近い場所から調べると2本でした。探し方によって見つかる道が変わります。',
   '出発点を A に決めた探索です。A から F に行く道はなく、E までにたどった道も違います。',
  ],searchTable),
  trees:order(['先行順','中間順','後行順'],[2,0,1],
