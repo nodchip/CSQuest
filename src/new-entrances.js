@@ -14920,7 +14920,7 @@ export const newEntrances={
  'workshop-substitute-workshop-components-and-compare-three-integration-orders':{region:'workshop',title:"部品を代役に換えて試し、どちらから組み立てるか比べよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
   endingAlt:"工房の受付は利用する画面、申し込みの判断、外へ届ける伝令の三つを使います。完成を待たず、どこから合わせて試せるか考えます。",
   intro:"工房の受付は利用する画面、申し込みの判断、外へ届ける伝令の三つを使います。完成を待たず、どこから合わせて試せるか考えます。",
-  lesson:"テストダブルには、決まった返事、呼ばれ方の確認、簡易な代わりの動作などがあります。依存を渡せる設計なら切り替えられます。上から、下から、両方からの統合は先に確かめる部分が異なります。実部品を組んだ試験も行います。",
+  lesson:"テストダブルには、決まった返事、呼ばれ方の確認、簡易な代わりの動作などがあります。依存を渡せる設計なら切り替えられます。上から、下から、両方からの統合は先に確かめる部分が異なります。実部品を組んだ試験も行います。 全体側から確かめるのがトップダウン統合、末端の部品側から確かめるのがボトムアップ統合です。",
   scenarios:[
    {...scenario("伝令を変えずに、成功や失敗を試すにはどのように代役を使いますか？",testDoublesAndIntegrationOrders.observe.choices,[testDoublesAndIntegrationOrders.observe.answer],"まだ使えない部品を補う方法"),operationTrial:"fpl-workshop-substitute-workshop-components-and-compare-three-integration-orders-observe"},
    {...scenario("三つの組み立て方で最初に試せる範囲はどう違いますか？",testDoublesAndIntegrationOrders.review.choices,[testDoublesAndIntegrationOrders.review.answer],"三つの組み立て方"),operationTrial:"fpl-workshop-substitute-workshop-components-and-compare-three-integration-orders-review"},
