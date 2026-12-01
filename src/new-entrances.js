@@ -15962,6 +15962,9 @@ export const newEntrances={
    {...scenario("横に並んだ作業台の窓口に仕事を預けました。どんな知らせが返ったら結果を読みますか？",embeddedGpuOffload.review.choices,[embeddedGpuOffload.review.answer],"処理の入出力"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review"},
   ]},
  'workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge':{region:'workshop',title:"同じ周期の処理と、あとから規則が変わる処理を、どこで動かすか決めよう",goal:"計算機で命令を実行する処理と、再構成できる回路、接続の約束を比べます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"同じ周期の固定処理は専用の回路を候補にし、変更が多い判断は中央の計算台を検討する"},
+  },
   endingAlt:"灯りの計測値を毎回同じ形に整える作業があります。後から手順が変わる仕事は別の部品で扱い、二つの間で数値と時点を渡します。",
   intro:"灯りの計測値を毎回同じ形に整える作業があります。後から手順が変わる仕事は別の部品で扱い、二つの間で数値と時点を渡します。",
   lesson:"FPGAでは用途に合わせた回路を構成し、連続して処理できる間隔を設計できます。CPUなど別の基盤と接続するときは、値の形式、時刻、状態と失敗の扱いを決めます。",
