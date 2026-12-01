@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-sum-only-the-hidden-weather-states-that-are-needed":[["bell:any", "run", "bell:heard", "run"], ["length:3", "run", "length:5", "run", "length:8", "run"], ["first:A", "run", "first:B", "run"]],
+  "workshop-read-the-second-bell-to-reconsider-the-first-days-fog":[["weather:clear", "run", "weather:fog", "run"], ["bell:shut", "run", "bell:quiet", "run", "bell:ring", "run"], ["bell:shut", "run", "bell:quiet", "run", "bell:ring", "run"]],
+  "workshop-share-one-mountain-weather-record-between-the-travelers":[["first:west", "second:west", "run", "second:east", "run", "first:east", "run"], ["first:west", "second:west", "run", "second:east", "run"], ["third:west", "run", "third:east", "run"]],
   "workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes":[["sheet:past", "run", "sheet:clues", "run"], ["subset:fogOrLookout", "run", "subset:time", "run"], ["distance:60", "run", "distance:20", "run"]],
   "workshop-close-or-open-an-evidence-path-before-reading-the-lamps":[["shape:fork", "seen:none", "run", "seen:middle", "run", "shape:chain", "run", "seen:none", "run"], ["seen:none", "run", "seen:X", "run", "seen:C", "run"], ["child:shut", "other:shut", "run", "child:open", "run", "other:open", "run"]],
   "workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types":[["sky:all", "run", "sky:rain", "run", "sky:dry", "run"], ["wet:unknown", "misted:unknown", "run", "wet:found", "run", "misted:found", "run"], ["middle:covered", "left:gold", "run", "left:blue", "run", "middle:gold", "run", "left:gold", "run"]],

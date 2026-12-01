@@ -41,6 +41,7 @@ import {workshopArchiveReasoningExperiments} from './workshop-archive-reasoning-
 import {workshopGatePlanningExperiments} from './workshop-gate-planning-experiments.js';
 import {workshopMillRulesExperiments} from './workshop-mill-rules-experiments.js';
 import {workshopMountainEvidenceExperiments} from './workshop-mountain-evidence-experiments.js';
+import {workshopWeatherBookExperiments} from './workshop-weather-book-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -244,6 +245,7 @@ const experiments = {
   ...workshopGatePlanningExperiments,
   ...workshopMillRulesExperiments,
   ...workshopMountainEvidenceExperiments,
+  ...workshopWeatherBookExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
