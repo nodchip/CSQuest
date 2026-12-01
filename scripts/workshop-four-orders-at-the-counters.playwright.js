@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,30 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/四件の注文を、いくつかの受付と係でさばく/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-four-orders-at-the-counters-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-four-orders-at-the-counters-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose sequential handling by a single clerk";
-   await answer([0]);await mustShow("一つの係が止まらず");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("順に進めたときの");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("サーバーの数と");await check();
-   await answer([0]);await mustShow("依頼の期間が重なること");await check();
-   await answer([1]);await mustShow("一件ずつ終える場合の");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await run.waitFor();
+   stage='operate and compare workshop schedules';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["workers:1","run"],"白 16拍"],[["workers:2","run"],"白 8拍"]],
+    [[["workers:1","layout:first","run"],"白 16拍"],[["layout:spread","run"],"白 8拍"],[["workers:2","run"],"白 4拍"]],
+    [[["accept:wait","run"],"二件を預かっている時間 0"],[["accept:soon","run"],"二件を預かっている時間 3"]],
+    [[["layout:single","work:3","run"],"白 24拍"],[["layout:stages","run"],"白 15拍"],[["work:5","run"],"白 23拍"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await run.waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("パイプライン"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

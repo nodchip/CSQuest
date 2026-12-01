@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,32 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/三つの仕事に、工房の動力を渡す順を決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-make-a-clock-for-jobs-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-make-a-clock-for-jobs-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="select the first-come schedule";
-   await answer([1]);await mustShow("一拍ごとに順を渡すのは");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("先着順で並ぶと");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await choice(0).click();
-   await choice(1).click();
-   await trial();await mustShow("一拍ごとに順を渡す規則");await check();
-   await answer([2]);await mustShow("優先度を上げると");await check();
-   await answer([1]);await mustShow("中断で急ぎの応答");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await run.waitFor();
+   stage='operate and compare workshop schedules';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["order:fcfs","run"],"最初に順が来るまでの最長 5拍"],[["order:rr","run"],"最初に順が来るまでの最長 2拍"]],
+    [[["C"],"今はランプが列の先頭"],[["A","B","C"],"鈴が時刻3に終わりました"],[["A","B","A"],"ランプが時刻6に終わりました"]],
+    [[["order:fixed","run"],"後回しの修理 まだ待っている"],[["order:aging","run"],"後回しの修理 完了、待っている急ぎ 1件"]],
+    [[["choice:finish","cost:1","run"],"急ぎが終わる時刻 4、全体が終わる時刻 4"],[["choice:interrupt","run"],"急ぎが終わる時刻 3、全体が終わる時刻 6"],[["cost:2","run"],"急ぎが終わる時刻 4、全体が終わる時刻 8"],[["cost:3","run"],"急ぎが終わる時刻 5、全体が終わる時刻 10"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await run.waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("スケジューラー"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

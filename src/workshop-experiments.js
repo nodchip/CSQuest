@@ -2,6 +2,7 @@ import {workshopWorkOrder} from './workshop-work-order.js';
 import {workshopMeasurements} from './workshop-measurements.js';
 import {workshopCircuitExperiments} from './workshop-circuit-experiments.js';
 import {workshopBlackboardExperiments} from './workshop-blackboard-experiments.js';
+import {workshopSchedulingExperiments} from './workshop-scheduling-experiments.js';
 import {workshopSearchExperiments} from './workshop-search-experiments.js';
 
 const cisternControls = {pour: '水を注ぐ', release: '水を抜く', latch: '水槽を閉じる'};
@@ -124,6 +125,7 @@ const experiments = {
   ...workshopCircuitExperiments,
   ...workshopBlackboardExperiments,
   ...workshopSearchExperiments,
+  ...workshopSchedulingExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
