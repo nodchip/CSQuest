@@ -46,12 +46,14 @@ async page=>{
    if(!(await p.locator('#http-status').innerText()).includes('library.example'))throw Error('DNS host hint missing');
    await p.locator('[data-http-action="uri:host"]').focus();await p.keyboard.press('Space');
    if(await p.evaluate(()=>document.activeElement.id)!=='http-uri-heading')throw Error('next URI heading lost focus');
+   if(/URL|アドレス/.test(await p.locator('#http-uri-choices').innerText()))throw Error('technical wording in the map choices');
    await act('uri:reuse');await resume();
    if(!(await heading.innerText()).includes('今いる頁から地図の場所をたどる'))throw Error('URI progress not restored');
    await act('uri:resolved');await act('uri:fragment');
-   if(!(await p.locator('#http-status').innerText()).includes('要求行から外します'))throw Error('request target hint missing');
+   if(!(await p.locator('#http-status').innerText()).includes('注文の最初の行に書きません'))throw Error('request target hint missing');
    await seq(['uri:target','uri:browser']);
-   if(!await p.locator('#success-dialog').isVisible())throw Error('URI success missing');
+   const uriLesson=await p.locator('#success-dialog').innerText();
+   if(!uriLesson.includes('URL')||!uriLesson.includes('IP アドレス'))throw Error('address terminology missing from the achievement lesson');
    await p.locator('#http-finish').click();
    await p.waitForFunction(()=>document.activeElement.id==='http-uri-heading',null,{timeout:3000});
    await resume();
