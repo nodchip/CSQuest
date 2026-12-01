@@ -136,7 +136,7 @@ export async function drawCodecSample(report,plot){
   }
  }catch{
   const message=document.createElement('p');
-  message.textContent='このブラウザーでは画像の比較を表示できませんでした。選んだ形式の結果は上の説明で確かめられます。';
+  message.textContent='この閲覧の道具では画像の比較を表示できませんでした。選んだ形式の結果は上の説明で確かめられます。';
   previews.append(message);
  }
 }
