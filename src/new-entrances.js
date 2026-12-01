@@ -12352,7 +12352,7 @@ export const newEntrances={
    {...scenario("目的によって、波形から何を残しますか？",WorkshopAudioTasks.signal.choices,[WorkshopAudioTasks.signal.answer],"同じ波形から三つの特徴を作る"),operationTrial:"fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-signal"},
    {...scenario("音が重なり、言葉が聞こえないときに何を記録しますか？",WorkshopAudioTasks.missing.choices,[WorkshopAudioTasks.missing.answer],"声に呼び鈴が重なった"),operationTrial:"fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-missing"},
   ]},
- 'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones':{region:'workshop',title:"触れた場所を絵にして灯りの位置を音に変える",resultTitle:"触れた場所を絵に、灯の位置を音に変えた",goal:"関節と指の観測を分け、触覚を絵に、見た灯を音に変えて、何が残るかを見てください。",person:'lira',
+ 'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones':{region:'workshop',title:"触れた場所を絵にして灯りの位置を音に変える",resultTitle:"触れた場所を絵に、灯の位置を音に変えた",goal:"関節の動きと指先が触れた場所を区別しましょう。触れた場所を絵で、灯りを音で伝えたとき、元の情報がどこまで分かるか確かめてください。",person:'lira',
   endingAlt:"色の鍵と四区画の触覚板を使い、形の違いを確かめる工房の職人",
   intro:"工房は触った形と灯の並びを、人形や利用する人が別の形でも読めるようにしたいそうです。",
   lesson:"関節の位置を知る固有感覚と、外の物に触れる触覚は違います。触覚の場所を絵にしたり、灯の位置を音の高さにしたりするときは、どんな情報を残すかを決めます。",
