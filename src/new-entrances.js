@@ -14906,6 +14906,9 @@ export const newEntrances={
    {...scenario("測定結果を別の人も比べられるように、どう図と数字にしますか？",benchmarkScanAndIndexedLookup.review.choices,[benchmarkScanAndIndexedLookup.review.answer],"Node.jsの一度の計測（各８回）"),operationTrial:"fpl-workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-review"},
   ]},
  'workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components':{region:'workshop',title:"計算、データを運ぶ時間、返事を待つ時間のどれが大きいか調べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  choiceLabels:{
+   1:{"2":"計算が多いなら、作業棚から値を運ぶ時間や、届くまでの待ち時間は測らなくてよい"},
+  },
   endingAlt:"三つの工房が、全部で100ミリ秒かかる仕事を調べます。内訳が違えば、どこを速くすると効くかも違います。",
   intro:"三つの工房が、全部で100ミリ秒かかる仕事を調べます。内訳が違えば、どこを速くすると効くかも違います。",
   lesson:"性能の制約には計算、メモリー帯域と個別の遅延があります。内訳と負荷を測り、改善した箇所と他への影響を確認します。実際は処理が重なる場合もあり、時間を足す模型と区別します。",
