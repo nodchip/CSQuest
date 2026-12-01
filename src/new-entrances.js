@@ -12740,7 +12740,7 @@ export const newEntrances={
  'workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points':{region:'workshop',title:"つながりから案内の順位と棚の分類を求める",resultTitle:"図のつながりで案内の順位と棚の分類を考えた",goal:"矢印を使う順位と、一部に付いた印を広げる分類を計算し、違いを調べてください。",person:'lira',
   endingAlt:"五つの棚の間に糸を張り、印と重みが伝わる先を調べる工房の係",
   intro:"町の案内の参照先を調べます。別の作業では、印を付けていない棚に、似ている棚の印を手掛かりとして使います。",
-  lesson:"グラフ解析では、矢印によって重みを移し、どの位置がよく参照されるか調べられます。半教師あり学習は、少数の正解と、ラベルなしの記録どうしの関係を使って分類を広げます。",
+  lesson:"グラフ解析では、矢印によって重みを移し、どの位置がよく参照されるか調べられます。半教師あり学習は、少数の正解と、ラベルなしの記録どうしの関係を使って分類を広げます。 PageRank は、他のページからリンクで流れ込む重みと、全ページに配る重みを合わせ、各ページの重要度を求めます。",
   scenarios:[
    {...scenario("矢印の先に重みを一回移すと、三か所がどう変わりますか？",WorkshopRankAndLabels.rank.choices,[WorkshopRankAndLabels.rank.answer],"三か所の案内のつながりを調べる"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-rank"},
    {...scenario("二色の印を隣に広げると、どの見込みになりますか？",WorkshopRankAndLabels.spread.choices,[WorkshopRankAndLabels.spread.answer],"印のある棚から、印のない棚へ広げる"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-spread"},
