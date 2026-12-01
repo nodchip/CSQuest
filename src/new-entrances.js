@@ -8876,7 +8876,7 @@ export const newEntrances={
   },
   endingAlt:"書き手、絵師、楽師が、知らせの紙、小さな色絵、音を記録する道具を一つの工房の台に並べた。",
   intro:"旅の仲間へ知らせと絵と鐘の音を届けます。運び屋に渡す箱には、知らせや絵や音を表す印を並べて入れます。受け取った人が知らせを読み、絵を見て、音を聞けるように、形式ごとのきまりを添えましょう。",
-  briefing:"知らせの文字札は UTF-8、色の札と音の札はそれぞれ別の書き方で読みます。",
+  briefing:"知らせの文字札は UTF-8 の決まりに従って読みます。色の札と音の札では、別の決まりを調べます。",
   lesson:"文字は符号位置を決めた文字コードで並べます。画像は画素の位置と色、音は決めた時刻で採った振幅などを数にして記録できます。同じバイトでも、形式ごとの決まりに従って初めて意味が分かります。",
   scenarios:[
    {...scenario("知らせの「A灯」を、帳面に決められた読み方で印に変えます。何バイトになりますか？",messagePictureAndChime.text.choices,[messagePictureAndChime.text.answer],"二つの文字が、同じ幅のバイト数になるとは限りません。"),operationTrial:"fpl-workshop-keep-a-message-picture-and-chime-text"},
