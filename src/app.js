@@ -9734,7 +9734,7 @@ const operationTrials={
 
  'fpl-workshop-labeled-lamps-access':{button:'workshop-labeled-lamps-trial',label:'宣言型から呼べる操作を調べる',success:'宣言型から使えるメンバーと、実行時の道具を区別できました。',run:workshopLabeledLampsTrials.access.run,reference:workshopLabeledLampsTrials.access.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-labeled-lamps-calls':{button:'workshop-labeled-lamps-trial',label:'実行時に選ぶ処理と静的に選ぶ処理を比べる',success:'Display と Stamp で、処理を選ぶ条件が違うことを確かめました。',run:workshopLabeledLampsTrials.calls.run,reference:workshopLabeledLampsTrials.calls.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-labeled-lamps-storage':{button:'workshop-labeled-lamps-trial',label:'インスタンスと型のフィールドを確かめる',success:'二つの明るさと、型で共有する台数を区別できました。',run:workshopLabeledLampsTrials.storage.run,reference:workshopLabeledLampsTrials.storage.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-labeled-lamps-storage':{button:'workshop-labeled-lamps-trial',label:'道具ごとの欄と、同じ設計で共有する欄を確かめる',success:'二つの明るさと、型で共有する台数を区別できました。',run:workshopLabeledLampsTrials.storage.run,reference:workshopLabeledLampsTrials.storage.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-promises-abstract':{button:'workshop-shared-promises-trial',label:'抽象基底クラスの必須操作を確かめる',success:'必須の操作がそろったクラスを選べました。',run:workshopSharedPromisesTrials.abstract.run,reference:workshopSharedPromisesTrials.abstract.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-promises-mixin':{button:'workshop-shared-promises-trial',label:'ミックスインで共通の操作を加える',success:'灯りの共通の約束を保ちながら、必要な道具だけに鈴を加えられました。',run:workshopSharedPromisesTrials.mixin.run,reference:workshopSharedPromisesTrials.mixin.reference,draw:drawNoticeLogicTable},

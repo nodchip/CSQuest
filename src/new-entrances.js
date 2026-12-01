@@ -5920,10 +5920,14 @@ export const newEntrances={
    {...scenario('Rust で Lamp は Light と Record を実装し、両方が status を持ちます。二つを使い分けるにはどう呼びますか？',workshopSharedPromisesTrials.names.choices,[workshopSharedPromisesTrials.names.answer],'呼ぶトレイトを指定できる書き方を探します。'),operationTrial:'fpl-workshop-shared-promises-names'},
   ]},
  'workshop-labeled-lamps':{region:'workshop',title:'灯りに貼った札と実際の道具を見分ける',goal:'呼べる操作、実際に動く操作、値を持つ場所を確かめよう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"実際に使う道具は Lamp なので、a から a.Adjust() を直接呼べます。"},
+   1:{"1":"a.Display() も a.Stamp() も、実際の道具に合わせて選ぶようになっていますが、常に a の名札に書いた Tool が決めます。"},
+  },
   endingAlt:'旅人が手にした灯りを一段明るくし、リラが隣の灯りと工房共通の計器を見比べる。',
   intro:'二つの灯りに同じ種類の札を付けたの。札の約束どおりに使えるか、中の仕掛けはそれぞれどう動くか、試してくれる？',
   briefing:'二つを Tool 型で扱い、型から呼べる操作と、実体の Lamp が動かす操作を比べます。灯りごとの明るさと、工房で共通の道具の数も確認します。',
-  lesson:'C# では式のコンパイル時の型に基づいて使えるメンバーを調べます。仮想メソッドの上書きは実行時の型から選びます。同じ名前を隠すメソッドの場合は、式の型によって使う定義が変わります。インスタンスフィールドは道具ごと、静的フィールドは型で共有します。',
+  lesson:'C# では式のコンパイル時の型に基づいて使えるメンバーを調べます。仮想メソッドの上書きは実行時の型から選びます。同じ名前を隠すメソッドの場合は、式の型によって使う定義が変わります。インスタンスフィールドは道具ごと、静的フィールドは型で共有します。変数に宣言された型と、その変数が実際に指すオブジェクトの型は区別します。',
   scenarios:[
    {...scenario('Tool a = new Lamp(2) としました。Lamp だけが Adjust を持ちます。a で Adjust を呼ぶにはどうしますか？',workshopLabeledLampsTrials.access.choices,[workshopLabeledLampsTrials.access.answer],'変数を宣言した型と、実際に作った型を分けます。'),operationTrial:'fpl-workshop-labeled-lamps-access'},
    {...scenario('Tool の仮想 Display を Lamp が上書きします。Stamp は仮想を使わず、Lamp が同名の定義を持ちます。a から呼ぶとどの定義を使いますか？',workshopLabeledLampsTrials.calls.choices,[workshopLabeledLampsTrials.calls.answer],'仮想メソッドの上書きと同じ名前を隠すメソッドを比べます。'),operationTrial:'fpl-workshop-labeled-lamps-calls'},
