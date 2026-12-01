@@ -16,7 +16,7 @@ function observe(order){
  return [order.join(' → '),String(reads.a),String(reads.b)];
 }
 const sequential={
- caption:'逐次一貫の全体順で、各スレッドの順を保つ',
+ caption:'全体の順を一つ決め、担当ごとの仕事の順は保つ',
  columns:['全体順','A が読んだ y','B が読んだ x'],
  rows:orders(['Wx','Ry'],['Wy','Rx']).map(observe),
 };
