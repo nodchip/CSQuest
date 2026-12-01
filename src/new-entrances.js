@@ -9076,9 +9076,14 @@ export const newEntrances={
    {...scenario("別の工房の計算機でも、それぞれの接続をどう比べますか？",intermediateWorkNearBench.test.choices,[intermediateWorkNearBench.test.answer],"待つ時間と、一定の時間に送れる量を分けて見ます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-test"},
   ]},
  'workshop-keep-the-record-after-the-lamps-go-out':{region:'workshop',title:"計算の再開に必要な記録を選ぶ",resultTitle:"灯りを消した後も記録が残りました",goal:"途中の計算と再開に必要な値を分け、どの記録をいつ保存するか選ぼう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"並列の計算台から値が読めたので、もう給電なしでもその値を読み出せる","1":"作業中の値は電源が切れると消える棚に置く。再開に必要な値は保管を終えたことを確かめる"},
+   1:{"0":"別の仕事から帳面の14を読めた。電源が落ちたあとに戻せるかは別に確かめる","2":"作業棚にあった9も、別の処理を始めるだけで自動的に保存される"},
+   3:{"0":"どの作業棚も電源断で同じように消えるとして、区別せずに配置する","2":"電源を切っても残る棚なら、途中で書き込みが止まったときや書く順番を考えなくてよい"},
+  },
   endingAlt:"工房の灯りが落ちると計算台の光が消え、職人が棚に残した金属札の記録をもう一人に見せている。",
   intro:"夜の作業を終えたあと、次の朝に注文の続きから始めたいそうです。途中で計算する場所と、後でも読める記録庫を使い分けましょう。",
-  lesson:"揮発性メモリは給電がなくなると値を保てません。不揮発性の媒体に確定したデータは給電が戻った後も使えます。異種の記憶をまたぐ時は、どこまで書かれたかと保存順を確認し、途中で中断しても再開できる記録を選びます。",
+  lesson:"揮発性メモリは給電がなくなると値を保てません。不揮発性の媒体に確定したデータは給電が戻った後も使えます。異種の記憶をまたぐ時は、どこまで書かれたかと保存順を確認し、途中で中断しても再開できる記録を選びます。ファイルの値を別のプロセスが読めても、電源断のあとに復旧できることまでは確認できません。GPUで読み出せたことは、電源断後も残る媒体に書けたことの根拠にはなりません。",
   scenarios:[
    {...scenario("電源を止めたあとに必要な値は、どこに置きますか？",recordAfterLamps.layer.choices,[recordAfterLamps.layer.answer],"どこから読めるかに加え、そこで給電なしに残るか見ます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-layer"},
    {...scenario("別の係が保管庫に残した帳面を読みました。帳面から、作業のどこまでが終わったと分かりますか？",recordAfterLamps.restart.choices,[recordAfterLamps.restart.answer],"今回実際に止めたのは、もとの処理です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-restart"},
