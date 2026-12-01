@@ -17,7 +17,7 @@ export const legacyQuestTitles={
   "loop": "工房の水路へ：消えた灯り",
   "workshop-sharingjourney-value": "先に値を計算する",
   "workshop-sharingjourney-name": "使うたびに計算する",
-  "workshop-sharingjourney-need": "必要になってから計算を分け合う",
+  "workshop-sharingjourney-need": "最初に使うときだけ計算する",
   "archive-listjourney-mutable": "同じ鎖を書き換える",
   "archive-listjourney-persistent": "古い鎖を残して変える",
   "archive-listjourney-compare": "二つの鎖の作り方を比べる",
