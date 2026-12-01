@@ -6286,7 +6286,7 @@ export const newEntrances={
   lesson:'Prolog の単一化は、項の形や変数の値を互いに合わせます。is は右辺を算術評価して結果を合わせ、assertz は事実を増やします。再帰では途中の場所を次の目標へ渡し、戻ってきた重さと今の辺を足します。バックトラックで別の事実を選ぶと、同じ問い合わせから次の答えを得られます。',
   scenarios:[
    {...scenario("札には T = 2 + 3、T is 2 + 3、assertz(mark(bridge)) とあります。試すと、T の印と、帳面にある事実はどう変わりますか？",workshopCopperRouteTrials.arithmetic.choices,[workshopCopperRouteTrials.arithmetic.answer],'項を合わせる、計算する、記録を増やす操作を区別します。'),operationTrial:'fpl-workshop-copper-route-arithmetic'},
-   {...scenario('route(mill, gate, Path, W) の途中で、橋まで行く事実が見つかりました。次の route には何を渡しますか？',workshopCopperRouteTrials.bindings.choices,[workshopCopperRouteTrials.bindings.answer],'同じ節の中で、中継点を表す変数を使う場所を探します。'),operationTrial:'fpl-workshop-copper-route-bindings'},
+   {...scenario('route(mill, gate, Path, W) の途中で、橋まで行く事実が見つかりました。次の route には何を渡しますか？',workshopCopperRouteTrials.bindings.choices,[workshopCopperRouteTrials.bindings.answer],'同じ決まりの中で、中継点を表す印がどこに出てくるか探します。'),operationTrial:'fpl-workshop-copper-route-bindings'},
    {...scenario('水車から橋へは2、橋から門へは3、水車から森へは4、森から門へは2です。二つの枝をどう調べますか？',workshopCopperRouteTrials.solve.choices,[workshopCopperRouteTrials.solve.answer],'各経由地で一つの答えを求め、次の事実へ戻ります。'),operationTrial:'fpl-workshop-copper-route-solve'},
    {...scenario('route に合計の重さも渡すとき、4、5、6はそれぞれどの道で成立しますか？',workshopCopperRouteTrials.constrained.choices,[workshopCopperRouteTrials.constrained.answer],'計算した各枝の重さと、指定した重さを合わせます。'),operationTrial:'fpl-workshop-copper-route-constrained'},
   ]},

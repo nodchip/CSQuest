@@ -40,7 +40,7 @@ const bindings={
  ],
 };
 const solve={
- caption:'一つの問い合わせで再帰を解き、戻って別の事実を選ぶ',
+ caption:'一つの問いで同じ規則を何度も使い、手前へ戻って別の記録を選ぶ',
  columns:['試す順','経由地','末端から受け取る値を足す','合計'],
  rows:weights.map(({path,weights,cost},i)=>[String(i+1),names[path[1]],weights.join(' + '),String(cost)]),
 };
