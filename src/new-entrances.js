@@ -6641,6 +6641,10 @@ export const newEntrances={
    {...scenario("成立、不成立、判定できない場合の結果はどう使いますか？",workshopPossiblePathConditionsTrials.review.choices,[workshopPossiblePathConditionsTrials.review.answer],"調べた条件や範囲と、確かめられたことを分けます。"),operationTrial:"fpl-workshop-possible-path-conditions-review"},
   ]},
  'workshop-functions-with-free-names':{region:'workshop',title:"名前の結び付きを守り、式を最後まで簡約する",goal:"同じ道具を二度使う札を作り、名前が指すものを保ったまま書き換える",person:'lira',
+  choiceLabels:{
+   0:{"2":"内側で決める名前と、外から渡す y の両方を z に変えます。"},
+   2:{"2":"入れた値をそのまま返す手順を使うたび、渡したものだけが残り、最後は a だけになります。"},
+  },
   endingAlt:"学び手が木の札の名前を変え、別の札と正しい順で組み合わせる。",
   intro:"工房には、同じ道具を二度使うと書いた巻物があります。値を渡したときに、同じ名前が別の意味にならないようにしながら、もう書き換えられないところまで進めましょう。",
   lesson:"ラムダ計算は変数・関数の抽象・適用から式を作ります。束縛名の変更は自由な名前を保ち、関数へ引数を渡すときの捕捉を避けます。適用を簡約し、これ以上縮められない形を正規形と呼びます。",
