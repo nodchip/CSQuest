@@ -6611,9 +6611,13 @@ export const newEntrances={
    {...scenario('この二つの処理を現場で比べ、環境への負荷も調べます。測るものをどう選びますか？',workshopEnergyBalanceTrials.choose.choices,[workshopEnergyBalanceTrials.choose.answer],'時間や電力と、機器を作る負荷などの範囲を分けます。'),operationTrial:'fpl-workshop-energy-balance-choose'},
   ]},
  'workshop-joined-definitions':{region:'workshop',title:'分かれ道で作った値を合流で選ぶ',goal:'どこを通ったかと、どの値を使うかを別々に確かめよう。',person:'lira',
+  choiceLabels:{
+   1:{"1":"値に付けた名前は次に行う指示の場所だけを表し、どの値を使うかには関係しません。"},
+   2:{"1":"SSA では t と f を同じ名札の箱へ順に入れ、最後に書いた値だけを読みます。"},
+  },
   endingAlt:'旅人とリラが別々の台から板を持ち寄り、一つの合流台でその場に届いた方を使う。',
   intro:'一つの数から、2を足す道と、2倍する道があります。通った道から来た値だけを使い、最後にもとの数を足してください。次に進む場所を表す矢印と、値を渡す矢印は別々に確かめます。',
-  lesson:'基本ブロックは途中で別の道へ分かれない命令のまとまりです。制御フローは実行の順を、データフローは値の定義から使う場所への関係を表します。SSA では値を一箇所で定義する名前に分け、φ で通ってきた枝の値を選びます。',
+  lesson:'基本ブロックは途中で別の道へ分かれない命令のまとまりです。制御フローは実行の順を、データフローは値の定義から使う場所への関係を表します。SSA では値を一箇所で定義する名前に分け、φ で通ってきた枝の値を選びます。SSA の名前には、一つの値を定義する代入が対応します。通常の変数を何度も上書きする表現とは異なります。',
   scenarios:[
    {...scenario('入口で条件を調べます。真は2を足し、偽は2倍します。選んだ値を使う最後の命令へ向けて、道をどうつなぎますか？',workshopJoinedDefinitionsTrials.graph.choices,[workshopJoinedDefinitionsTrials.graph.answer],'一つの実行で両方の枝を通るか考えます。'),operationTrial:'fpl-workshop-joined-definitions-graph'},
    {...scenario('元の base、加算で作る t、倍増で作る f は、それぞれどこで使いますか？',workshopJoinedDefinitionsTrials.values.choices,[workshopJoinedDefinitionsTrials.values.answer],'別の場所で作った値が、実行の順に沿ってどこへ届くかを見ます。'),operationTrial:'fpl-workshop-joined-definitions-values'},
