@@ -9020,6 +9020,9 @@ export const newEntrances={
    {...scenario("同じ荷物を計算台が運んだ場合とどう比べますか？",carrierMoveCrates.compare.choices,[carrierMoveCrates.compare.answer],"転送が終わる時と、他の仕事が終わる時を分けます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-compare"},
   ]},
  'workshop-compare-one-long-step-with-two-short-ones':{region:'workshop',title:"同じ計算を、一刻と二刻に分けて動かす",goal:"値が通る道を選び、同じ答えになる二つの計算台を時間や部品で比べよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"計算台の手元の箱と棚をつなぎ、命令が指定する時だけ書き込むようにする","1":"毎回すべての手元の箱と棚へ現在の値を書き込む"},
+  },
   endingAlt:"工房の職人らが、長い経路を一度で動かす台と、二つの短い段を使う別の台の動きを見比べている。",
   intro:"工房で、同じ動きをする二台の計算台を作ります。一台は長い作業を一刻で行い、もう一台は途中の値を置いて二刻で行います。二つの入力を試し、答えと仕事にかかる時間を比べましょう。",
   lesson:"データパスは、レジスタ、演算器、記憶などの間で値を運びます。同じ命令でも、一刻で処理する方式と、途中の値を保持しながら複数の刻で処理する方式を作れます。処理を重ねる場合は、先の結果が届く時刻や使う部品の競合も調べます。",
