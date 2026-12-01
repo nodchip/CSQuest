@@ -6739,6 +6739,9 @@ export const newEntrances={
    {...scenario('全体の印、呼出しの一時値、必要な時に取る箱を、機械はどう扱いますか？',workshopAgreedCallSlotsTrials.memory.choices,[workshopAgreedCallSlotsTrials.memory.answer],'どの命令でその場所に触れるかと、いつ片付けるかを比べます。'),operationTrial:'fpl-workshop-agreed-call-slots-memory'},
   ]},
  'workshop-less-machine-work':{region:'workshop',title:'機械が同じ答えを出すように作業を整理する',goal:'使える札、値を読む順序、二つの小箱を見ながら、余分な作業を減らそう。',person:'lira',
+  choiceLabels:{
+   3:{"2":"手元の箱が不足しても、同時に使う値を同じ場所で上書きして解決します。"},
+  },
   endingAlt:'職人たちが細長い机に作業札を並べ、あふれた札を少し離れた棚に置く。',
   intro:'同じ答えを出す道具でも、どの札を使うか、いつ動かすか、値をどこに置くかで作業が変わります。調整しても答えが変わらないかを見届けてください。',
   lesson:'命令選択では、同じ計算を対象の機械で使える命令へ変換します。命令を並べ替えるときは、必要な値が届く時刻を守ります。レジスター割当てでは、同時に使う値を別々の場所に置き、足りなければメモリーへ退避します。',
