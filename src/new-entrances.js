@@ -8673,9 +8673,13 @@ export const newEntrances={
    {...scenario("この計算台の段階は、他の計算台でも同じ時間で動きますか？",instructionThroughTheBench.compare.choices,[instructionThroughTheBench.compare.answer],"働きの説明と、実装ごとの速さを区別します。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-compare"},
   ]},
  'workshop-sort-the-orders-by-how-they-run':{region:'workshop',title:"同じ作業をまとめる台と、別々に進める台",goal:"命令とデータの流れを見分け、作業ごとに計算台を選ぼう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"仕事の流れをいくつも作れば、いつでも装置の中の別々の計算係で同時に進む"},
+   3:{"0":"複数の仕事を並べて進める台と、中央の台で一つの指示に複数の値を渡す方法では、指示書から見える作業の単位もすべて同じです。"},
+  },
   endingAlt:"工房の広間で、同じ道具を並べて使う人たちと、別の品物を作る人たちがそれぞれ仕事をしている。",
   intro:"工房に、同じ加工をいくつも行う注文と、まったく違う二つの注文が届きました。計算台の指示と値の流れを調べて、どのように仕事を分けるか決めましょう。",
-  lesson:"SIMDは、一つの命令で複数のデータを処理する構成です。MIMDでは、複数の処理装置が独立した命令列を使います。どこを見るかで一つの機械を複数の方法に分類できるため、命令とデータの流れを確かめます。",
+  lesson:"SIMDは、一つの命令で複数のデータを処理する構成です。MIMDでは、複数の処理装置が独立した命令列を使います。どこを見るかで一つの機械を複数の方法に分類できるため、命令とデータの流れを確かめます。GPUのSIMTでは複数の論理スレッドをまとめて実行します。CPUのSIMD命令で明示的に複数の値を扱う方法とは、プログラムから見える単位が異なります。",
   scenarios:[
    {...scenario("一つの命令で四つを計算する場合と、二人で別の計算をする場合をどう分類しますか？",ordersByHowTheyRun.kind.choices,[ordersByHowTheyRun.kind.answer],"命令と値の並びのどちらがいくつあるか比べます。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-kind"},
    {...scenario("四つずつ同じ操作をするとき、残りの値はどうしますか？",ordersByHowTheyRun.vector.choices,[ordersByHowTheyRun.vector.answer],"端の一つには、まだ計算が必要です。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-vector"},
