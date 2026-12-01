@@ -10023,8 +10023,8 @@ const operationTrials={
  'dm-valley-parcel-indexes-bloom':{button:'valley-parcel-indexes-trial',label:'分類の候補を絞る',success:'候補に残る薬草と、候補から外せる炎を区別できました。',run:valleyParcelIndexesTrials.bloom.run,draw:drawNoticeLogicTable},
  'dm-valley-parcel-indexes-inverted':{button:'valley-parcel-indexes-trial',label:'転置索引の二つの分類を組み合わせる',success:'二つの条件を満たす札だけを残し、連続するビットをまとめられました。',run:valleyParcelIndexesTrials.inverted.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-array-and-lists-crop':{button:'valley-array-and-lists-trial',label:'配列から矩形を切り出す',success:'値の位置が分かる形で、欠測も含めて取り出せました。',run:valleyArrayAndListsTrials.crop.run,draw:drawNoticeLogicTable},
- 'dm-valley-array-and-lists-shape':{button:'valley-array-and-lists-trial',label:'大きい配列で読む範囲を決める',success:'必要な場所の座標と、それを含む区画を区別できました。',run:valleyArrayAndListsTrials.shape.run,draw:drawNoticeLogicTable},
+ 'dm-valley-array-and-lists-crop':{button:'valley-array-and-lists-trial',label:'縦横に並んだ札から四角い範囲を取り出す',success:'値の位置が分かる形で、欠測も含めて取り出せました。',run:valleyArrayAndListsTrials.crop.run,draw:drawNoticeLogicTable},
+ 'dm-valley-array-and-lists-shape':{button:'valley-array-and-lists-trial',label:'札が多いとき、読む範囲を決める',success:'必要な場所の座標と、それを含む区画を区別できました。',run:valleyArrayAndListsTrials.shape.run,draw:drawNoticeLogicTable},
  'dm-valley-array-and-lists-nulls':{button:'valley-array-and-lists-trial',label:'境界と有効性の札を読む',success:'四つのリストを元どおりに分け、空と欠測を区別できました。',run:valleyArrayAndListsTrials.nulls.run,draw:drawNoticeLogicTable},
  'dm-valley-array-and-lists-codes':{button:'valley-array-and-lists-trial',label:'辞書と番号列から色を戻す',success:'辞書を替えたときの番号を直し、同じリストを戻せました。',run:valleyArrayAndListsTrials.codes.run,draw:drawNoticeLogicTable},
 

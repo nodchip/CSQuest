@@ -34,7 +34,7 @@ const groups=[
  {id:'concurrent-orders',title:'同時の注文を受ける',quests:['valley-transaction-stamps']},
  {id:'query-languages',title:'台帳の問いを組み立てる',quests:['valley-example-ledger','valley-paths-and-links']},
  {id:'shared-procedures',title:'台帳に共通の手続きを置く',quests:['valley-procedure-calls']},
- {id:'structured-scrolls',title:'巻物を数や配列で表す',quests:['valley-scroll-meaning','valley-array-and-lists']},
+ {id:'structured-scrolls',title:'巻物を数や札の並びで表す',quests:['valley-scroll-meaning','valley-array-and-lists']},
  {id:'nested-indexes',title:'入れ子の配達札を早く探す',quests:['valley-parcel-indexes','valley-mapped-parcels']},
  {id:'working-ledgers',title:'受付と収穫報告の台帳を運用する',quests:['valley-ledger-workloads']},
 ];

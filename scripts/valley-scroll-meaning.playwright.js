@@ -22,7 +22,7 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#valley-open-quests').click();
-    const group=p.getByRole('button',{name:/巻物を数や配列で表す/});
+    const group=p.getByRole('button',{name:/巻物を数や札の並びで表す/});
     for(let i=0;i<40;i++){
      if(await group.count()){await group.click();return;}
      const next=p.getByRole('button',{name:'次の種類 →'});
