@@ -1,4 +1,4 @@
-# 案内の灯りを、修理や引退まで含めて選ぼう
+# 道しるべの灯りを長く使おう
 
 CS2023 の HCI-Accountability を扱う。工房は決めたことと環境や人への影響を記録しました。
 
@@ -8,6 +8,10 @@ CS2023 の HCI-Accountability を扱う。工房は決めたことと環境や�
 - 灯りの管理人／交換部品の在庫と修理手順が分からない、旅人／故障時に道の状態を別の方法で見たい、回収係／外した部品を誰が回収するのか分からない。人数・費用・条件は教材の仮定。
 
 仮の単位を使った比較です。現物の寿命、環境影響評価や排出原単位、実際の負担の測定は評価しません。
+
+## 操作型での確認
+
+初年は全交換型11、部品交換型14。稼働四年中に一度壊れる仮定では製作・使用・交換を足すと26と23になり、比較が逆転する。取り寄せと手元に部品がある場合、案内のための紙を出す場合、回収係を決めた場合を別々に試す。目盛りや故障期間は模型の設定で、廃棄の量や実際の負荷を測ったわけではない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [European Commission: Environmental Footprint methods](https://green-forum.ec.europa.eu/environmental-footprint-methods_en)

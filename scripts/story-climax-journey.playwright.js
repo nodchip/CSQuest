@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-include-repair-and-disposal-when-choosing-a-guide-lantern":[["kind:whole", "period:1", "run", "kind:parts", "run", "kind:whole", "period:4", "run", "kind:parts", "run"], ["stock:missing", "notice:none", "return:none", "run", "notice:paper", "run", "stock:ready", "return:named", "run"]],
+  "workshop-check-who-can-use-the-guilds-new-trail-map":[["weather:desk", "design:first", "run", "weather:sunlight", "run", "design:readable", "run", "weather:cargo", "run", "design:simple", "run"], ["weather:cargo", "copy:none", "run", "weather:rain", "run", "copy:paper", "run"]],
+  "workshop-keep-a-library-token-useful-without-publishing-reader-records":[["notice:token", "run", "notice:initials", "run", "notice:full", "run"], ["arrival:lost", "check:number", "cue:written", "run", "check:staff", "run", "arrival:other", "check:number", "run", "check:staff", "run", "arrival:spoken", "run", "cue:both", "run"]],
   "workshop-combine-live-and-recorded-notices-with-a-paper-copy":[["plan:live", "run", "plan:paper", "run", "plan:all", "run"], ["update:none", "run", "update:record", "run", "update:both", "run"]],
   "workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages":[["stop:west", "repair:none", "run", "stop:center", "run", "repair:add", "run"], ["order:east", "rule:last", "run", "order:west", "run", "order:east", "rule:check", "run"]],
   "workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures":[["channel:public", "steward:none", "run", "channel:private", "run", "steward:named", "run"], ["signal:gesture", "run", "signal:text", "run", "signal:kept", "run"]],
