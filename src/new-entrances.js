@@ -4373,7 +4373,7 @@ export const newEntrances={
   intro:'広場で案内を試すため、旅人の記録を預かります。ほかの地域の制度を学ぶ巻物も届きました。集められることと、調査を引き受ける人にどう尋ねるかを、どちらも確かめましょう。',
   lesson:'個人データの保護、診療など特定分野の規則、AI の使い方の制度ではそれぞれ適用の条件があります。人を対象に調べるときは、法を確かめたうえで、本人の選択、危険と利益、負担の分かれ方を見ます。',
   scenarios:[
-   {...sequence('案内所に、三つの地方の制度を比べる資料が届きました。EU にある団体の予約記録、米国で適用対象になる診療所の委託、EU の職場で生体情報から感情を推測する装置。この順に、まず確かめる制度を選びましょう。',guideResearchPrivacyTrials.jurisdictions.choices,guideResearchPrivacyTrials.jurisdictions.answer,'地域と組織、扱うデータ、AI の用途を確認します。'),operationTrial:'sep-guide-research-privacy-jurisdictions'},
+   {...sequence('案内所に、三つの地方の制度を比べる資料が届きました。EU にある団体の予約記録、米国で適用対象になる診療所の委託、EU の職場で生体情報から感情を推測する装置。この順に、まず確かめる制度を選びましょう。',guideResearchPrivacyTrials.jurisdictions.choices,guideResearchPrivacyTrials.jurisdictions.answer,'どこのどの組織か、どんな情報を扱い、考える道具を何に使うかを確かめます。'),operationTrial:'sep-guide-research-privacy-jurisdictions'},
    {...scenario('GDPR が適用される団体で、配達に必要な住所を記録します。別の係が、同じ住所を広告にも使いたいと言いました。何を先に考えますか？',guideResearchPrivacyTrials.purposes.choices,[guideResearchPrivacyTrials.purposes.answer],'集めた理由が異なるときは、新しい目的で使える根拠を調べます。'),operationTrial:'sep-guide-research-privacy-purposes'},
    {...scenario('GDPR が適用される配達の帳面で、自分の住所を見たい、前の住所を直したい、終わった注文の記録を消せるか知りたいと連絡がありました。この三つにどう答えますか？',guideResearchPrivacyTrials.rights.choices,[guideResearchPrivacyTrials.rights.answer],'どんな権利があるか、条件や保存の理由が残るかをそれぞれ調べます。'),operationTrial:'sep-guide-research-privacy-rights'},
    {...scenario("米国で HIPAA の対象となる診療所が、診療記録の保管を別の組織に頼みます。一方で、個人が自分で選んだ健康メモの道具もあります。記録の名前が似ていても、まず何を確かめますか？",guideResearchPrivacyTrials.health.choices,[guideResearchPrivacyTrials.health.answer],'誰がどの仕事のために情報を扱うかを確認します。'),operationTrial:'sep-guide-research-privacy-health'},

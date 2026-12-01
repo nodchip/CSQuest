@@ -10648,7 +10648,7 @@ const operationTrials={
  'sep-guide-research-privacy-purposes':{button:'guide-research-privacy-trial',label:'二つの目的で集める情報と根拠を比べる',success:'必要な情報と別用途の確認を区別できました',run:guideResearchPrivacyTrials.purposes.run},
  'sep-guide-research-privacy-rights':{button:'guide-research-privacy-trial',label:'知る・訂正する・消去を求める条件を分ける',success:'申出に応じて調べる条件と返事を整理できました',run:guideResearchPrivacyTrials.rights.run},
  'sep-guide-research-privacy-health':{button:'guide-research-privacy-trial',label:'診療所と委託、個人用アプリの範囲を比べる',success:'条件がどの組織や委託先に関わるか確かめられました',run:guideResearchPrivacyTrials.health.run,draw:drawNoticeLogicTable},
- 'sep-guide-research-privacy-ai':{button:'guide-research-privacy-trial',label:'装置の目的と AI の規則の条件を照合する',success:'禁止が問題になる場面と対象を区別できました',run:guideResearchPrivacyTrials.ai.run,draw:drawNoticeLogicTable},
+ 'sep-guide-research-privacy-ai':{button:'guide-research-privacy-trial',label:'装置の使い道を、見本の規則が対象とする条件と照らし合わせる',success:'禁止が問題になる場面と対象を区別できました',run:guideResearchPrivacyTrials.ai.run,draw:drawNoticeLogicTable},
  'sep-guide-research-privacy-belmont':{button:'guide-research-privacy-trial',label:'人を対象とする研究の三つの原則を比べる',success:'調査の説明、危険を減らすこと、負担の分かれ方を確かめられました',run:guideResearchPrivacyTrials.belmont.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-opinion':{button:'guide-public-notices-trial',label:'意見を伝えられる条件を確かめる',success:'ルールと意見の賛否を分けて考えられました',run:guideModerationTrials.opinion.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-narrow':{button:'guide-public-notices-trial',label:'必要な範囲だけ見直す案を比べる',success:'他の人の記録を広めず、苦情を出せるようにできました',run:guideModerationTrials.narrow.run,draw:drawNoticeLogicTable},
