@@ -2440,7 +2440,7 @@ export const newEntrances={
    {...scenario('使える道具のそばには「準備できた」という灯がともります。確認の合図が途絶え、道具が使えるか分かりません。待っている人に何を知らせますか？',safeOutputCards,[1],'状態が確かめられない間は、使えることを示す灯を「確認中」に切り替えます。'),operationTrial:'os-recover-output'},
    {...scenario('炉は再起動しました。記録した設定が使えることと、新しい合図が届くことを確かめてから「準備できた」と知らせたいそうです。いつ表示を戻しますか？',checkedRestartCards,[2],'起動、設定の確認、新しい合図の確認は別の出来事です。二つの確認がそろうまで待ちます。'),operationTrial:'os-recover-restart'},
    {...scenario('FreeRTOS の模型です。時刻２に優先度の高い仕事が実行可能になり、１刻で終わります。低い優先度の仕事はまだ終わらず、自分から譲りません。急ぐ仕事を時刻３までに終える設定は？',rtosPreemptCards,[0],'優先度の高い仕事が実行可能になったとき、進行中の仕事から途中で切り替えます。'),operationTrial:'os-recover-rtos'},
-   {...scenario('時刻２に届く点検を時刻４までに終える必要があります。処理は１刻で、必要な頁が外れていると取寄せに３刻かかります。低い優先度の仕事は途中で自分から譲りません。頁の準備と切替えをどう組み合わせますか？',recoveryPairCards,[0],'点検をすぐに始めるには、CPU の順番と、頁が手元にあることの両方が必要です。'),operationTrial:'os-recover-pair'},
+   {...scenario('時刻２に届く点検を時刻４までに終える必要があります。処理は１刻で、必要な頁が外れていると取寄せに３刻かかります。低い優先度の仕事は途中で自分から譲りません。頁の準備と切替えをどう組み合わせますか？',recoveryPairCards,[0],'すぐ点検するには、計算役の順番が回り、必要な頁が手元にあることが必要です。'),operationTrial:'os-recover-pair'},
   ]},
  'forge-memory-latencies':{region:'forge',title:'記録が届くまでの時間を調べる',goal:'手元と遠くの記録を比べ、よく使う記録を速く取り出せるようにする',person:'akari',
   choiceLabels:{
