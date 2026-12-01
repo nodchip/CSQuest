@@ -10280,13 +10280,16 @@ export const newEntrances={
    {...scenario("組合が方式を選ぶとしたら、どの条件まで確かめますか？",resourceWeightedConsensusCases.conditions.choices,[resourceWeightedConsensusCases.conditions.answer],"二方式の選び方を組合で話し合う"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-conditions"},
   ]},
  'workshop-match-three-ai-research-examples-to-their-tasks':{region:'workshop',title:"三つの研究が得意な仕事を見分ける",resultTitle:"三つの研究の得意な仕事と評価条件が分かりました",goal:"予報、音の書き起こし、図形の証明について、何を使い、何ができれば役立つかを比べる",person:'lira',
+  choiceLabels:{
+   1:{"0":"人のように判断する道具はすべて、過去の記録から判断の仕方を覚える","1":"見本から判断を学ぶ仕組みなら、必ず判断する部分を何段も重ねて使う","2":"判断する部分を何段も重ねて見本から覚える方法は、記録から判断を学ぶ方法の一つです。学んで判断する方法と、決まりをたどって答えを探す方法を一緒に使う仕組みもあります"},
+  },
   endingAlt:"工房の展示で、職人たちが空の様子を映す球、音を集める道具、図形を描く道具を並べています。",
   intro:"工房の展示に、天気を予測する研究、音声を文字にする研究、図形の証明を探す研究の記録が届きました。どんな問題に向き、何を調べて役立つと判断したかを確かめます。",
   briefing:"各研究の入力・出力・評価を確認し、AI、機械学習、深層学習の関係を整理します。",
-  lesson:"AIには規則や探索で答えを探す手法があり、データから手順を調整する機械学習も使われます。深層学習は機械学習の一部です。応用が役立つかは、入力と評価の条件を見て判断します。",
+  lesson:"AIには規則や探索で答えを探す手法があり、データから手順を調整する機械学習も使われます。深層学習は機械学習の一部です。応用が役立つかは、入力と評価の条件を見て判断します。多数の層を持つニューラルネットワークを用いた深層学習のほかにも、機械学習の手法があります。",
   scenarios:[
    {...scenario("三つの応用が解く問題と評価をどう区別しますか？",aiExhibitionResearchCases.tasks.choices,[aiExhibitionResearchCases.tasks.answer],"記録された三つの研究例"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-tasks"},
-   {...scenario("規則を探索する方法、データから学ぶ方法、深層学習の関係はどうなっていますか？",aiExhibitionResearchCases.families.choices,[aiExhibitionResearchCases.families.answer],"どのように答えを得るかで手法を整理する"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-families"},
+   {...scenario("決まりを使って答えを探す方法、例から判断の仕方を覚える方法、その中でいくつもの段を重ねて覚える方法は、どう関係していますか？",aiExhibitionResearchCases.families.choices,[aiExhibitionResearchCases.families.answer],"どのように答えを得るかで手法を整理する"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-families"},
    {...scenario("研究と違う場所で使う前に、何を確かめますか？",aiExhibitionResearchCases.verification.choices,[aiExhibitionResearchCases.verification.answer],"研究の成績が別の場面でも役立つか調べる"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-verification"},
   ]},
  'workshop-check-the-messenger-when-words-and-pictures-disagree':{region:'workshop',title:"伝令が言葉と絵の手がかりを使えるか確かめる",resultTitle:"返答が人らしく見える条件と、その限界が分かりました",goal:"外から見える振る舞いと、手掛かりを理解して使えたかどうかを分けて確かめましょう。",person:'lira',
