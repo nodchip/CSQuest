@@ -5879,9 +5879,10 @@ export const newEntrances={
    {...scenario("同じ名の灯りを１ずつ増やす三つの指示書を見比べます。手元の箱、ひとつ外の作業場の箱、工房全体で使う箱を指定したとき、どの値が変わりますか？",workshopBindingPathsTrials.update.choices,[workshopBindingPathsTrials.update.answer],'今いる部屋、その部屋を囲む部屋、同じ巻物全体で共用する机を分けます。'),operationTrial:'fpl-workshop-binding-paths-update'},
    {...sequence('この巻物の規則では、宣言が現れてから名前を使えます。ブロックの内外で、各行の名前を宣言に結びつける手順を組んでください。',workshopBindingPathsTrials.analysis.choices,workshopBindingPathsTrials.analysis.answer,'ブロックに入るときの環境、順に読む宣言、名前を探した結果の順を考えます。'),operationTrial:'fpl-workshop-binding-paths-analysis'},
   ]},
- 'workshop-shared-lanterns':{region:'workshop',title:'灯りの数が知らない間に変わる理由を探す',goal:'大域・非局所・別名による更新を追い、呼ぶ側から見える計算に直そう。',person:'lira',
+ 'workshop-shared-lanterns':{region:'workshop',title:'灯りの数が知らない間に変わる理由を探す',goal:'工房の共用の札、外側の机の札、別の名前で指す箱の変化を追い、頼んだ側に分かる手順に直す。',person:'lira',
   choiceLabels:{
-   3:{"2":"答えを返すときに工房全体の箱も書き換えれば、同じものを渡すたびに同じ答えが返ります。"},
+   0:{"1":"頼むたびに工房の共用の札が変わり、12、15が返る。二度目は最初に書き換えた札を読む"},
+   3:{"1":"工房の共用の札を、外側の作業台だけが使う同名の札へ移せば、気付かない書き換えはどこからも起きなくなる","2":"答えを返すときに工房全体の箱も書き換えれば、同じものを渡すたびに同じ答えが返ります。"},
   },
   endingAlt:'旅人が木の机で小さな光の玉を載せた盆を精霊と受け渡し、背後の共有の引き出しは閉まっている。',
   intro:'工房の灯りを数える巻物は、続けて使うと、前に数えた灯りまで参照します。別々の仕事で同じ値を使えるように、どの帳面が更新されたかを見つけて、値の渡し方を直してください。',
