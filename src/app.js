@@ -10003,7 +10003,7 @@ const operationTrials={
 
  'fpl-workshop-typed-lanterns-scalar':{button:'workshop-typed-lanterns-trial',label:'基本型の値と操作を比べる',success:'それぞれの型に入る値と使える操作を確認できました。',run:workshopTypedLanternsTrials.scalar.run,draw:drawNoticeLogicTable},
  'fpl-workshop-typed-lanterns-built':{button:'workshop-typed-lanterns-trial',label:'組み合わせた型に入る値を見る',success:'いくつかの基本型を使い、目的に合う型を選べました。',run:workshopTypedLanternsTrials.built.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-typed-lanterns-call':{button:'workshop-typed-lanterns-trial',label:'引数・結果・記録の欄をつなぐ',success:'束数の引数から点灯の結果まで、合う型を渡せました。',run:workshopTypedLanternsTrials.call.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typed-lanterns-call':{button:'workshop-typed-lanterns-trial',label:'渡す値、返る値、記録の欄を結びつける',success:'束数の引数から点灯の結果まで、合う型を渡せました。',run:workshopTypedLanternsTrials.call.run,draw:drawNoticeLogicTable},
  'fpl-workshop-typed-lanterns-legal':{button:'workshop-typed-lanterns-trial',label:'型が合う接続で結果を比べる',success:'型で見つかる接続の誤りと、結果を確かめて見つけた誤りを区別できました。',run:workshopTypedLanternsTrials.legal.run,draw:drawNoticeLogicTable},
 
  'dm-valley-ledger-workloads-needs':{button:'valley-ledger-workloads-trial',label:'窓口と集計の処理を比べる',success:'それぞれの目的に合う処理を選べました。',run:valleyLedgerWorkloadsTrials.needs.run,draw:drawNoticeLogicTable},

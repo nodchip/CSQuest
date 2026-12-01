@@ -22,7 +22,7 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
-    const group=p.getByRole('button',{name:/灯りの道具を型でつなぐ/});
+    const group=p.getByRole('button',{name:/灯りの道具が扱える値をそろえる/});
     for(let i=0;i<40;i++){
      if(await group.count()){await group.click();return;}
      const next=p.getByRole('button',{name:'次の種類 →'});
