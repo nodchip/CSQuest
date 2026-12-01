@@ -11319,10 +11319,10 @@ export const newEntrances={
    {...scenario("二つの並びを合わせます。少し短くした並びを同じ方法で処理しても順番を保つには、どの札を選びますか？",threeProofInvariantsCases.recursive.choices,[threeProofInvariantsCases.recursive.answer],"二つの並んだ品の列を一つに合わせる"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-recursive"},
    {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"小さい番号は左、大きい番号は右にある棚で、探す範囲を見失わないようにします。"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
   ]},
- 'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"置き換える前に束縛された名前を付け替える",resultTitle:"札が指すものを保って計算できました",goal:"束縛されている名前と外から来た名前を分け、置き換えで二つの札のうち一つを選びましょう。",person:'lira',
+ 'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"置き換える前に内側の名前を付け替える",resultTitle:"札が指すものを保って計算できました",goal:"内側で決めた名前と外から来た名前を見分け、置き換えに使う札を二つから一つ選びましょう。",person:'lira',
   choiceLabels:{
-   0:{"2":"外から渡す y を、内側で名前を決める λy に結び付ける"},
-   1:{"0":"渡された値は、式の中で一度しか使えない"},
+   0:{"1":"先に λy. y を作ってから、最後に内側で決めた名 y を替える","2":"外から渡す y を、内側で名前を決める λy に結び付ける"},
+   1:{"0":"渡された値は、式の中で一度しか使えない","1":"同じ文字でも、別の λ が受け持つ箇所は置き換えない"},
   },
   endingAlt:"製本工房で職人が、ひもで結ぶ印と外から持ち込む札を分けて作業しています。",
   intro:"書庫では、値を一つ渡すと動く決まりを記録します。同じ名前が別の札を指すことがあるので、渡した値を入れる場所を確かめましょう。",

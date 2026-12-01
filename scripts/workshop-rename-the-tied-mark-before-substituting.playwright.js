@@ -47,14 +47,14 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage="choose a fresh binder and trace two beta reductions";
-   await answer([1]);await mustShow("捕捉した後では、自由だったという情報が失われています。");await check();
+   await answer([1]);await mustShow("外から来た札を内側の受け口に結び付けてしまうと、もともとどこから来たか分からなくなります。");await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
    await choice(1).click();
-   await answer([0]);await mustShow("名前を変えて、外から持ち込んだ自由な y が束縛されるのを防ぎます。");await check();
+   await answer([0]);await mustShow("内側で決めた名前を替えたので、外から来た y を内側の印と取り違えずに済みます。");await check();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("どの λ が名前を束縛しているかに従って置き換えます。");await check();
-   await answer([0]);await mustShow("関数適用ごとに対応する引数を入れます。b は本体で使われないので Q は残りません。");
+   await trial();await mustShow("どの λ がその名前を受け持つかを確かめてから置き換えます。");await check();
+   await answer([0]);await mustShow("手順を一つ進めるごとに、渡されたものを対応する場所へ入れます。b は手順の中で使わないので、Q は残りません。");
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes("代入で自由な名前が束縛されるのを防げます"))throw Error('lesson missing');
    stage='ending';
