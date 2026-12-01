@@ -6851,6 +6851,9 @@ export const newEntrances={
    {...scenario("作り方を共用すると何が変わり、何を試しますか？",workshopModelledMachinesTrials.tradeoffs.choices,[workshopModelledMachinesTrials.tradeoffs.answer],"構造、品質、作業量を分けます。"),operationTrial:"fpl-workshop-modelled-machines-tradeoffs"},
   ]},
  'workshop-writing-as-pattern-or-rule':{region:'workshop',title:"札の文字を取り出す・処理として動かす",goal:"同じ文字を、表示、置換、計算で使い分けよう。",person:'lira',
+  choiceLabels:{
+   3:{"1":"札の文字が決めた並び方に合うか確かめ、数を扱うときはあらかじめ許した手順だけを使います。"},
+  },
   endingAlt:"見習いが品の札の種類と番号を並べ替え、隣で計算を確かめる。",
   intro:"工房の札の種類と番号を読み取って並べ直し、別に届いた在庫の式を確かめます。",
   lesson:"正規表現は文字の並びを調べ、一致した部分を取り出せます。動的な評価は実行時に文字を処理として解釈します。文字を表示する時と、今の値を読んで計算する時は結果が変わります。",
