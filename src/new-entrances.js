@@ -1921,7 +1921,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("P/R の札は、P から R まで移り、最初からあった札に触れずに山の高さを元に戻す道の印を表します。門全体の始めと終わりに合う札はどれですか？",mirrorStartCards,[0],'門は P から始まり、最後の印を読み終えたときに R にいる必要があります。'),operationTrial:'mirror-select-start'},
    {...scenario('門は # で札 Z を積んで M に進み、M からは Z を取るだけで R に進みます。M/M は ε に置き換えられます。P/R の規則のうち、この区切りと、左右で対応する a・b を表すものを３つ選びましょう。',mirrorPairCards,[0,1,2],'外側で積んだ札は、最後に同じ種類の札として取り出します。'),operationTrial:'mirror-pair-moves'},
-   {...scenario('R では c を読んで C を積み、すぐに C を取って R に戻ることもできます。この道は R/R です。# のあとに c を置けるよう、P/R と R/R をどの順につなぎますか。',mirrorSplitCards,[0],'左の変数で終わる状態を、右の変数で始まる状態と同じにします。'),operationTrial:'mirror-join-paths'},
+   {...scenario('R では c を読んで C を積み、すぐに C を取って R に戻ることもできます。この道は R/R です。# のあとに c を置けるよう、P/R と R/R をどの順につなぎますか。',mirrorSplitCards,[0],'左の式のあとに残った札の値を、右の式を始めるときに使います。'),operationTrial:'mirror-join-paths'},
    {...scenario("門を通れる並びを、書き換え札に三つの決まりとしてまとめましょう。何も書いていない並びを示す ε も使います。",mirrorCompareCards,[0,1,2],'山札を同じ深さに戻すには、同じ札を積んで取り出すか、そのような道を順につなぎます。'),operationTrial:'mirror-compare-grammar'},
   ]},
  'archive-state-elimination':{region:'archive',title:'門の表を一枚の規則にまとめる',goal:'門を通れる印の並びを変えずに、一枚の札にまとめる',person:'aoi',

@@ -11331,7 +11331,7 @@ const operationTrials={
  'bounded-derive-three':{button:'archive-bounded-scroll-trial',label:'選んだ順で書き換える',success:'書き換えの札で aabbcc を作れました',run:runBoundedRewrite},
  'bounded-compare-three':{button:'archive-bounded-scroll-trial',label:'門と文法を比べる',success:'空の列の扱いを見分けました',run:runBoundedCompare},
  'bounded-search-three':{button:'archive-bounded-scroll-trial',label:'書き換えの候補を調べる',success:'どこまで調べればよいか確かめました',run:runBoundedSearch},
- 'mirror-select-start':{button:'archive-mirror-rules-trial',label:'門の始まりと終わりを試す',success:'文法の開始変数を決めました',run:runMirrorStart},
+ 'mirror-select-start':{button:'archive-mirror-rules-trial',label:'門の始まりと終わりを試す',success:'読み始める印を決めました',run:runMirrorStart},
  'mirror-pair-moves':{button:'archive-mirror-rules-trial',label:'組み合わせた規則で試す',success:'札を積む動きと取る動きを組にしました',run:runMirrorPairs},
  'mirror-join-paths':{button:'archive-mirror-rules-trial',label:'つないだ規則で試す',success:'同じ状態を境目に道をつなぎました',run:runMirrorSplit},
  'mirror-compare-grammar':{button:'archive-mirror-rules-trial',label:'門と文法を比べる',success:'門と文法が通す並びを比べました',run:runMirrorCompare},
