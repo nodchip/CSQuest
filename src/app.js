@@ -9919,7 +9919,7 @@ const operationTrials={
  'fpl-workshop-parser-plates-generate':{button:'workshop-parser-plates-trial',label:'ことばの規則を変えて解析器を作り直す',success:'字句規則を保ち、値が必須の文法から先読み表を作りました。',run:workshopParserPlatesTrials.generate.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-plates-verify':{button:'workshop-parser-plates-trial',label:'生成した二台を続けて試す',success:'字句と構文のどちらの規則で止まるかを確かめました。',run:workshopParserPlatesTrials.verify.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-parser-directions-table':{button:'workshop-parser-directions-trial',label:'LLの先読み表を引く',success:'各規則の最初の札と、空にできる記号の後ろの札を使い分けました。',run:workshopParserDirectionsTrials.table.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-directions-table':{button:'workshop-parser-directions-trial',label:'次の札を見て案内表を引く',success:'各規則の最初の札と、空にできる記号の後ろの札を使い分けました。',run:workshopParserDirectionsTrials.table.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-directions-top':{button:'workshop-parser-directions-trial',label:'空の部分を先読みで選ぶ',success:'内側の S を空にしたあと、閉じ括弧を読み進められました。',run:workshopParserDirectionsTrials.top.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-directions-bottom':{button:'workshop-parser-directions-trial',label:'状態を見て移動と還元を選ぶ',success:'読んだ部品から、右辺を左辺へまとめて根を作れました。',run:workshopParserDirectionsTrials.bottom.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-directions-compare':{button:'workshop-parser-directions-trial',label:'二つの解析の受理結果を比べる',success:'文法を同じにして、二台の進み方と受理条件の違いを見分けました。',run:workshopParserDirectionsTrials.compare.run,draw:drawNoticeLogicTable},

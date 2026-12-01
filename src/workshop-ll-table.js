@@ -76,7 +76,7 @@ export function predictTrace(table,start,input){
     return {ok:false,rows};
    }
    const [rule]=rules;
-   rows.push([...view,top+' → '+(rule.join(' ')||'ε')+' で展開']);
+   rows.push([...view,rule.length?top+' → '+rule.join(' ')+' を置く':top+' は何も置かない']);
    stack.splice(0,1,...rule);
   }else if(top!==look){
    rows.push([...view,'必要な札がない']);

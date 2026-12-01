@@ -5768,9 +5768,12 @@ export const newEntrances={
    {...scenario('巻物が三枚届きます。if (x) {} else、int x、while (x) {} のうち、読み取り機が受け取るものを見分けましょう。',workshopGrammarRoutesTrials.check.choices,[workshopGrammarRoutesTrials.check.answer],'分かれ道へ入ったら途中で終われるか、最後まで矢印をたどって確かめます。'),operationTrial:'fpl-workshop-grammar-routes-check'},
   ]},
  'workshop-parser-directions':{region:'workshop',title:'二台の読み取り機で同じ巻物を読む',goal:'次の札を一つ読み、根から広げる方法と、読んだ部品から根を作る方法を比べよう。',person:'lira',
+  choiceLabels:{
+   0:{"2":"次にどんな札が見えても、必ず S に何も置かず終えられる"},
+  },
   endingAlt:'工房の机でリラと旅人が、同じ括弧の巻物を二台の木製の解析機に通し、札の山を比べる。',
   intro:"リラは二台の読み取り機に同じ決まりを渡しました。S は ( S ) にも a にも、中身のない並びにも置き換えられます。目の前の印と札の山を手がかりに、二台がどの順で枝を組むか確かめましょう。",
-  lesson:'トップダウンのLLは、まだ読んでいない部分の規則を先に選びます。山の先頭にある記号と次の札から、先読み表を引きます。ボトムアップのLRは、読んだ札を山に移し、規則の右辺がそろったときに左辺へ還元します。状態と次の札が、還元できる時点を決めます。',
+  lesson:'トップダウンのLLは、まだ読んでいない部分の規則を先に選びます。山の先頭にある記号と次の札から、先読み表を引きます。ボトムアップのLRは、読んだ札を山に移し、規則の右辺がそろったときに左辺へ還元します。状態と次の札が、還元できる時点を決めます。 ε は空列を表します。S → ε で展開しても入力は読み進めません。FIRST は規則の先頭に来られる札、FOLLOW は非終端記号の直後に来られる札を集めます。SLR は LR の一種で、GLR は分かれた解析経路を並行して追えます。',
   scenarios:[
    {...scenario('読み取り機の山の先頭が S です。次の札が (、a、)、巻物の末尾のとき、それぞれどう展開しますか？',workshopParserDirectionsTrials.table.choices,[workshopParserDirectionsTrials.table.answer],'次に読める最初の札を確かめます。S を空にできるかは、その直後に何が来られるかで決まります。'),operationTrial:'fpl-workshop-parser-directions-table'},
    {...scenario('トップダウンで、() の ( を照合できました。内側の S が山の先頭で、次に見える札は ) です。何をしますか？',workshopParserDirectionsTrials.top.choices,[workshopParserDirectionsTrials.top.answer],'S の右辺を選ぶ展開と、札を一つ消費する照合を分けます。'),operationTrial:'fpl-workshop-parser-directions-top'},

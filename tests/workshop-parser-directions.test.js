@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopParserDirectionsTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
- assert.deepEqual(trials.table.run([1]).plot.rows,[['(','S → ( S )'],['a','S → a'],[')','S → ε'],['$','S → ε'],['+','規則なし']]);
- assert.deepEqual(trials.top.run([0]).plot.rows[2],['S ) $',')','S → ε で展開']);
+ assert.deepEqual(trials.table.run([1]).plot.rows,[['(','S → ( S )'],['a','S → a'],[')','S は何も置かない'],['$','S は何も置かない'],['+','規則なし']]);
+ assert.deepEqual(trials.top.run([0]).plot.rows[2],['S ) $',')','S は何も置かない']);
  assert.match(trials.bottom.run([2]).plot.rows[2][3],/S → a で還元/);
  assert.match(trials.bottom.run([2]).plot.rows[4][3],/S → \( S \) で還元/);
  assert.deepEqual(trials.compare.run([1]).plot.rows.map(([,ll,lr])=>[ll,lr]),[
