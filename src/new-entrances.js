@@ -8251,9 +8251,15 @@ export const newEntrances={
    {...scenario("通知を受け取った後に何を調べますか？",bellAndResumeWork.separate.choices,[bellAndResumeWork.separate.answer],"通知を受けたことと、作業の結果を確認したことは別です。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-separate"},
   ]},
  'workshop-choose-where-each-workpiece-lives':{region:'workshop',title:"仕事中だけ使うものと、あとから使うものを分ける",goal:"命令や値の場所を調べ、いつまで使うかに合う記憶を選ぼう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"作業中に借りる棚へ置けば、指示を動かし直しても前の値を読める"},
+   1:{"2":"動いてから場所を借りてできた値も、組み立て途中の指示書の .rdata に最初の値として入っている"},
+   2:{"1":"手順の途中だけ使う箱の番地を返せば、そこにあった値をあとで必ず使える"},
+   3:{"2":"手順の中だけで使う値は、どの道具でどんな設定で指示を書き直しても、必ず積み重ねた作業机に置かれる"},
+  },
   endingAlt:"工房の仲間が作業台の小皿を返し、長く使う数の引き出しや形を変えられる棚を見直している。",
   intro:"工房の計算台には、手順を読む場所、一時的に値を置く場所、あとで使う値を置く場所があります。どんな値を置き、いつ取り出して片づけるかを調べましょう。",
-  lesson:"計算機では、命令を置くコード領域、実行中ずっとある静的なデータ、呼出しのためのスタック、必要な分を確保するヒープなどを使います。値がどこに置かれるかと、いつまで使えるかは、言語の規則や実装に従って確かめます。",
+  lesson:"計算機では、命令を置くコード領域、実行中ずっとある静的なデータ、呼出しのためのスタック、必要な分を確保するヒープなどを使います。値がどこに置かれるかと、いつまで使えるかは、言語の規則や実装に従って確かめます。寿命の終わった局所変数のアドレスを持っていても、その変数の値を後から使えるとは限りません。ヒープは実行中に確保する領域です。オブジェクトファイルの .rdata にある初期値や、再起動後まで残したい記録とは区別します。",
   scenarios:[
    {...scenario("計算台の値を、どの場所にどのくらい置きますか？",whereEachWorkpieceLives.areas.choices,[whereEachWorkpieceLives.areas.answer],"命令、設定、一時的な値、途中で必要な領域を比べます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-areas"},
    {...scenario("機械が読める形に直した部品を調べます。することを示す指示と、後から変えない値は、どこに置かれていますか？",whereEachWorkpieceLives.object.choices,[whereEachWorkpieceLives.object.answer],"初期値が入っている欄と、ゼロで始まる欄を区別します。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-object"},
