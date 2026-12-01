@@ -15367,7 +15367,7 @@ export const newEntrances={
  'workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability':{region:'workshop',title:"設計の点検、実際の試験、状態の検査を一緒に使おう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
   endingAlt:"工房は二席の予約で、残りと受付の合計を二席に保ちます。仕様の見直し、小さなプログラムの試験、状態をたどる検査を比べます。",
   intro:"受付の席は二つだけなの。空いている席と受け付けた席を合わせて、いつも二つになるように、違う方法で確かめてくれない？",
-  briefing:"仕様のレビュー、小さなプログラムの試験、状態をたどるモデル検査を比べます。",
+  briefing:"作り方の約束を読む、見本の指示書を動かす、取り得る状態を順にたどる、という三つの調べ方を比べます。",
   lesson:"信頼性を調べるために、レビューで要件や設計を点検し、動く道具を試し、モデル検査で規則内の状態と遷移を探索します。根拠は調べた範囲を示すので、モデルと実際の動作の違いも確かめます。",
   scenarios:[
    {...scenario("レビューと試験、モデル検査で何を分けて確かめますか？",combineEvidenceForReservationReliability.observe.choices,[combineEvidenceForReservationReliability.observe.answer],"同じ用件に三つの根拠を使う"),operationTrial:"fpl-workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-observe"},
