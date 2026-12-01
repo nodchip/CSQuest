@@ -11125,7 +11125,7 @@ const operationTrials={
  'dm-parallel-average':{button:'valley-parallel-queries-trial',label:'二人分の集計を合わせる',success:'すべての荷物の平均を求められました',run:runGatherMean},
  'dm-parallel-join':{button:'valley-parallel-queries-trial',label:'札を配り同じ番号を照合する',success:'すべての一致を１回ずつ集めました',run:runShuffleJoin},
  'dm-parallel-skew':{button:'valley-parallel-queries-trial',label:'集中した番号を二人で照合する',success:'組を漏らさず二人に分担できました',run:runSkewJoin},
- 'dm-parallel-arch':{button:'valley-parallel-queries-trial',label:'棚と手元のメモリを比べる',success:'棚だけを共有する構成を選べました',run:runShelfArchitecture},
+ 'dm-parallel-arch':{button:'valley-parallel-queries-trial',label:'棚と手元の置き場を比べる',success:'棚だけを共有する構成を選べました',run:runShelfArchitecture},
  'dm-parallel-time':{button:'valley-parallel-queries-trial',label:'かかる刻を比べる',success:'二人で早く終えられる場合を選べました',run:runShelfSchedule},
  'dm-tune-covering':{button:'valley-index-tuning-trial',label:'索引で品名を探す',success:'必要な品名まで索引に載せられました',run:runCoveringDesign},
  'dm-tune-visibility':{button:'valley-index-tuning-trial',label:'可視性と台帳を確かめる',success:'必要な頁の可視性を確かめられました',run:runCoveringVisibility},
