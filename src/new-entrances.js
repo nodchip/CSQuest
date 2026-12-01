@@ -7113,10 +7113,14 @@ export const newEntrances={
    {...scenario("二つの測定を比べるとき、どの範囲を記録しますか？",workshopEnergyAcrossALanguageToolTrials.boundary.choices,[workshopEnergyAcrossALanguageToolTrials.boundary.answer],"翻訳、実行、待機、装置の製造のどれが含まれるか考えます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-boundary"},
   ]},
  'workshop-languages-and-reading-tools':{region:'workshop',title:"使う言葉を選び、手順を読める形にする",goal:"読む人に合わせて、指示書の説明や名前、読み上げに渡す情報を確かめる",person:'lira',
+  choiceLabels:{
+   0:{"2":"指示に使う決まった言葉が英語なら、添え書きや自分で付ける名前も必ず英語にします。"},
+   1:{"2":"指示に使う決まった言葉をすべて書き換え、同じ手順で動くかは確かめません。"},
+  },
   endingAlt:"何人かの見習いが異なる言語の手引きと、名前の分かる札を使う。",
   intro:"工房では、慣れた言葉で手順を読みたい人や、画面の名前を支援技術で読み取りたい人がいます。同じ操作へ進むには何を選べるようにし、操作にどう名前を付けるとよいでしょうか。",
   briefing:"説明、プログラムの名前、支援技術へ伝える情報を確かめよう。",
-  lesson:"英語を中心としたプログラミング環境では、構文に加えて説明や共同作業の言葉が学びやすさに関わります。翻訳、使える名前、支援技術に伝える名前や役割をそれぞれ確かめます。アクセシビリティには、キー操作や状態の説明も必要です。",
+  lesson:"英語を中心としたプログラミング環境では、構文に加えて説明や共同作業の言葉が学びやすさに関わります。翻訳、使える名前、支援技術に伝える名前や役割をそれぞれ確かめます。アクセシビリティには、キー操作や状態の説明も必要です。予約語、コメント、手元で決める変数名は、使用できる文字や言語の決まりがそれぞれ異なる場合があります。手引きを翻訳しても、プログラムの予約語をその言語の構文が認めない語に置き換えることはできません。",
   scenarios:[
    {...scenario("手引き、仕事の名前、特別な意味が決まっている印を見比べます。どの部分を使う人の言葉にできますか？",workshopLanguagesAndReadingToolsTrials.languages.choices,[workshopLanguagesAndReadingToolsTrials.languages.answer],"処理系が受け付ける決まりと、説明を分けます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-languages"},
    {...scenario("初めて言葉を使う人に、どんな説明と例を渡しますか？",workshopLanguagesAndReadingToolsTrials.audiences.choices,[workshopLanguagesAndReadingToolsTrials.audiences.answer],"使いたい言葉で同じ操作ができるか考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-audiences"},
