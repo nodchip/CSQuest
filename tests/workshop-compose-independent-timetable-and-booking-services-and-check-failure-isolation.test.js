@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=timetableBookingMicroservices;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["時刻と予約の依頼をそれぞれの決まった場所へ渡す","予約を待たず、確かめた時刻だけを返す","自分の空席を扱い、停止時は受け付けられないと伝える"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["時刻・空席ともHTTP 200","時刻は200で09:10、予約は503","別々のチームが部品を渡す場合にも、見出し・状態・操作・外見を一つの画面で確かめる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["時刻も空席も、返事の番号は200","時刻は200で09:10、予約は503","別々のチームが部品を渡す場合にも、見出し・状態・操作・外見を一つの画面で確かめる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

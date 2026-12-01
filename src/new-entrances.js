@@ -16288,10 +16288,10 @@ export const newEntrances={
  'workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation':{region:'workshop',title:"時刻と予約を別々に動かし、一方が止まっても時刻を見られるようにしよう",goal:"分ける仕事、同じ入口で受ける問い合わせ、止まったときの表示を選びます。",person:'lira',
   endingAlt:"港は時刻の案内と、空席の予約を別の係へ任せます。旅人は同じ入口から使い、予約が止まったときも時刻は読めるようにします。",
   intro:"港は時刻の案内と、空席の予約を別の係へ任せます。旅人は同じ入口から使い、予約が止まったときも時刻は読めるようにします。",
-  lesson:"マイクロサービスは仕事の境界を分け、各サービスを別に変更・運用できる構成です。どの仕事が他に依存するかを確かめ、画面も一部だけが使えないときの状態を伝えます。",
+  lesson:"マイクロサービスは仕事の境界を分け、各サービスを別に変更・運用できる構成です。どの仕事が他に依存するかを確かめ、画面も一部だけが使えないときの状態を伝えます。 HTTP の応答コードと、利用者が画面で確認できる状態を照合します。200 はその要求が成功したことを表し、別のサービスの成功までは表しません。",
   scenarios:[
    {...scenario("予約を受け付けられなくても時刻を読むには、どの構成ですか？",timetableBookingMicroservices.observe.choices,[timetableBookingMicroservices.observe.answer],"役割と呼出し"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-observe"},
-   {...scenario("予約側が止まった実験結果と、二つの画面部品を組み合わせる案をどう判断しますか？",timetableBookingMicroservices.review.choices,[timetableBookingMicroservices.review.answer],"HTTP の通信記録と、利用者に見せる画面の約束を見比べる"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-review"},
+   {...scenario("予約側が止まった実験結果と、二つの画面部品を組み合わせる案をどう判断しますか？",timetableBookingMicroservices.review.choices,[timetableBookingMicroservices.review.answer],"窓口どうしのやり取りと、利用者に見せる画面の約束を見比べる"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-review"},
   ]},
  'workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work':{region:'workshop',title:"現在の時刻を読む仕事と、後から知らせを配る仕事を分けよう",goal:"応答を待つ問い合わせ、出来事を受ける仕事、必要な時だけ動かす処理を区別します。",person:'lira',
   choiceLabels:{
