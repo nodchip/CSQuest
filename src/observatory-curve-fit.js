@@ -72,7 +72,7 @@ export const calibrationTrials={
   '残差と、X の三つの列との内積をすべて零にする。観測を列が張る空間へ直交射影した点が予測になる',
  ],2,index=>({
   lines:[
-   '最尤の予測は '+format(ordinary.fitted)+'。残差は '+format(ordinary.residuals)+'。三列と残差との内積は '+format(ordinary.innerProducts)+' です。',
+   'この記録に最も合う予測は '+format(ordinary.fitted)+'。残差は '+format(ordinary.residuals)+'。三列と残差との内積は '+format(ordinary.innerProducts)+' です。',
    ['残差の合計を零にすると、１の列との内積が零です。残りの列も別々に確かめます。','直交するのは、観測から予測を引いた残差と、予測を作れる空間です。','任意の列の線形結合にも残差が直交するため、予測は作れる空間の中で観測に最も近い点です。'][index],
    '例えば c を１から０にすると、残差二乗和は10から '+calibrationResult([5,2,0]).sse+' になります。別の係数による予測との差と残差が直交しているので、その差の二乗が誤差に加わります。',
   ],
@@ -96,7 +96,7 @@ export const calibrationTrials={
    '罰なしの係数は '+format(ordinary.coefficients)+'、二乗の罰を c に掛けた係数は '+format(ridge.coefficients)+' です。',
    ['定数を係数から引く操作ではありません。c² の項が増えるので、c の傾きに応じた項が加わります。','直交するこの例では、正規方程式に加わるのは c の対角成分だけです。','罰を掛ける係数は c のみで、他の二つは c の列と直交します。'][index],
    'c の方程式は、残差の二乗和と罰の傾きを足して零と置き、2(14c−14) + 28c = 0 から求めます。',
-   '残差の二乗和に14c² を足した値は、最尤の係数では '+(ordinary.sse+14*ordinary.coefficients[2]**2)+'、最大事後の係数では '+ridge.loss+' です。',
+   'ずれの二乗和に14c² を足すと、罰なしで選んだ係数では '+(ordinary.sse+14*ordinary.coefficients[2]**2)+'、最大事後の係数では '+ridge.loss+' です。',
   ],
   plot:{comparison:[ordinary,ridge]},
  })),
@@ -116,9 +116,9 @@ export const calibrationTrials={
    const ok=selected.length===orderAnswer.length&&orderAnswer.every((value,i)=>selected[i]===value);
    if(!ok)return {ok:false,lines:['二乗の列を作ってから、記録で係数を求めます。最後に取り置いた時刻を使います。']};
    return {ok:true,lines:[
-    '同じ記録で、罰なしの最尤推定と、罰14の最大事後推定を実行しました。',
-    'x=3 の予測は最尤で '+ordinary.prediction+'、最大事後で '+ridge.prediction+'。別に測った値15との差の二乗は '+(ordinary.prediction-15)**2+' と '+(ridge.prediction-15)**2+' です。',
-    '当てはめに使った記録では、最尤の残差二乗和が最小です。新しい時刻は訓練の範囲の外で、この一例の結果だけから、いつも罰を掛ける方がよいとは判断できません。',
+    '同じ記録で、罰を付けない場合と、罰を14にする場合を試しました。',
+    'x=3 の予測は罰なしで '+ordinary.prediction+'、最大事後で '+ridge.prediction+'。別に測った値15との差の二乗は '+(ordinary.prediction-15)**2+' と '+(ridge.prediction-15)**2+' です。',
+    '今回の記録では、罰を付けないときにずれの二乗和が最小になります。新しい時刻は記録の範囲外です。この一例で、いつも罰を掛けた方がよいとは判断できません。',
    ],plot:{comparison:[ordinary,ridge]}};
   },
  },
@@ -126,6 +126,6 @@ export const calibrationTrials={
 
 export function drawCalibrationFit(report,plot){
  if(!plot)return;
- const rows=plot.comparison.map(({coefficients,prediction},i)=>'<tr><th scope="row">'+['最尤','最大事後'][i]+'</th><td>'+format(coefficients)+'</td><td>'+prediction+'</td></tr>').join('');
+ const rows=plot.comparison.map(({coefficients,prediction},i)=>'<tr><th scope="row">'+['罰なし','最大事後'][i]+'</th><td>'+format(coefficients)+'</td><td>'+prediction+'</td></tr>').join('');
  report.insertAdjacentHTML('beforeend','<table class="quest-study-table"><caption>二つの当てはめの結果</caption><thead><tr><th scope="col">方法</th><th scope="col">係数</th><th scope="col">予測</th></tr></thead><tbody>'+rows+'</tbody></table>');
 }

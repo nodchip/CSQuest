@@ -3936,13 +3936,16 @@ export const newEntrances={
    {...scenario('平均のための95％信頼区間を計算しました。観測所の記録に、この95％が表すことをどう書きますか？',inferenceTrials.meaning.choices,[inferenceTrials.meaning.answer],'同じ条件で測り直して標本を変えると、その標本で計算した区間がどうなるか考えます。'),operationTrial:'msf-inference-meaning'},
   ]},
  'observatory-curve-fit':{region:'observatory',title:'水晶の明るさに曲線を合わせる',goal:'測った明るさに曲線を合わせる方法を二つ試し、次の明るさの見立てを比べる',person:'sena',
+  choiceLabels:{
+   2:{"1":"係数を減らし、五件の予想が示す向きと、五件の観測が示す向きを直角にする"},
+  },
   endingAlt:'セナと仲間が観測所で弧を描く真鍮の器具を調整し、光の強さを比べる',
   intro:'水晶の光は、時間がたつと曲がるように変わるんだ。測った値に曲線を合わせ、曲がり方をどれだけ抑えるかで次の予測が変わるか調べよう。',
-  lesson:'同じ分散の独立な正規誤差を仮定すると、線形回帰の最尤推定は残差二乗和を最小にします。正規事前分布を使うと、係数が事前分布の中心から離れるほど大きな罰を二乗和に足す形になります。時間の二乗を新しい列として作れば、曲線も係数について線形な回帰で表せます。',
+  lesson:'同じ分散の独立な正規誤差を仮定すると、線形回帰の最尤推定は残差二乗和を最小にします。正規事前分布を使うと、係数が事前分布の中心から離れるほど大きな罰を二乗和に足す形になります。時間の二乗を新しい列として作れば、曲線も係数について線形な回帰で表せます。 事前分布と観測の両方を使い、事後分布が最大になる係数を選ぶ方法が最大事後推定（MAP推定）です。',
   scenarios:[
    {...scenario('明るさの予測に二つの値 x と z を使い、式を a + bx + cz とします。各測定の誤差が独立な平均０、分散１の正規分布に従うなら、尤度を最大にする係数はどのように求めますか？',calibrationTrials.likelihood.choices,[calibrationTrials.likelihood.answer],'一つの測定値と予測との差を残差と呼びます。密度の積の対数を取ると、各残差の二乗が足されます。'),operationTrial:'msf-curve-likelihood'},
    {...scenario('五件で x は −2、−1、0、1、2、z は 2、−1、−2、−1、2、観測した明るさは 4、0、3、8、10 です。これに１の列を足した行列 X を使い、正規方程式からどの係数を求めますか？',calibrationTrials.coefficients.choices,[calibrationTrials.coefficients.answer],'三つの列は互いに直交します。各列と観測の内積を、その列の長さの二乗で割ります。'),operationTrial:'msf-curve-coefficients'},
-   {...scenario('係数を選ぶと、五件の予測を並べた一本のベクトルができます。観測したベクトルから、最尤になる予測を幾何学ではどのように選びますか？',calibrationTrials.projection.choices,[calibrationTrials.projection.answer],'予測は三つの列の線形結合です。観測から予測を引いた残差と、列の空間との関係を見ます。'),operationTrial:'msf-curve-projection'},
+   {...scenario('係数を決めると五件の予想が一組できます。観測した五件にもっとも合いそうな予想は、図のどこに置けばよいですか？',calibrationTrials.projection.choices,[calibrationTrials.projection.answer],'予測は三つの列の線形結合です。観測から予測を引いた残差と、列の空間との関係を見ます。'),operationTrial:'msf-curve-projection'},
    {...scenario('曲がり方を表す係数 c は、先に平均０、分散 1/14 の正規分布に従うと仮定します。a と b には罰を掛けません。観測したあとの分布で最も密度が大きい係数を求めるには、残差の二乗和に何を加えますか？',calibrationTrials.prior.choices,[calibrationTrials.prior.answer],'事後密度は尤度と事前密度の積に比例します。対数の符号を逆にすると、二つの罰を足す形になります。'),operationTrial:'msf-curve-prior'},
    {...scenario('c に対する罰を 14c² とします。罰を掛ける前の c の方程式は 14c = 14。罰の項を加えた目的の傾きが零になるとき、方程式と c の値はどうなりますか？',calibrationTrials.map.choices,[calibrationTrials.map.answer],'c² の罰を加えると、その傾きによって c の対角成分が増えます。'),operationTrial:'msf-curve-map'},
    {...scenario('表の z は、時間 x の二乗から２を引いて作った列でした。これで時間 x に対する曲線を表すとき、係数の当てはめと、まだ見ていない x=3 の予測はどうしますか？',calibrationTrials.polynomial.choices,[calibrationTrials.polynomial.answer],'係数を掛ける前に、時間から二乗の列を作ります。取り置いた時刻にも同じ式を使います。'),operationTrial:'msf-curve-polynomial'},
