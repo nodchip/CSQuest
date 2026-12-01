@@ -9270,6 +9270,9 @@ export const newEntrances={
    {...scenario("鍵や担当が変わる時、点検をどう続けますか？",assetsThatKeepItRunning.check.choices,[assetsThatKeepItRunning.check.answer],"最初の検査結果と、使う間に変わる前提を見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-check"},
   ]},
  'workshop-seal-the-records-at-the-right-workbench':{region:'workshop',title:"暗号の出力と鍵の保護を確かめる",resultTitle:"確認した封印で記録が届きました",goal:"封をした記録を照らし合わせ、準備の時間、送り手と中身の確認、鍵を預ける場所を調べる",person:'lira',
+  choiceLabels:{
+   1:{"0":"一個では中央の計算台の専用命令、100個では外付け器。準備と転送を含めて比べる"},
+  },
   endingAlt:"工房の記録係が真鍮の補助具で箱を封じ、別の職人が鍵を持つ箱の外で封印を確認している。",
   intro:"工房の記録を一度にたくさん封じる道具が届きました。今までと同じように読めることを確かめ、少ない注文と多い注文で使い分けましょう。",
   lesson:"暗号のハードウェア加速は、CPUの専用命令や外付け装置で、同じ暗号の計算を助けます。準備や転送を含めると、仕事の量で選ぶ装置が変わります。認証を確認する手順と、鍵を守る仕組みは、加速とは別に確かめます。",
