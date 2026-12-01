@@ -11814,7 +11814,7 @@ export const newEntrances={
   ]},
  'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared':{region:'workshop',title:"行動による状態の変化と道の重なりを調べる",resultTitle:"扉が変わる順と、荷車が道を使う時刻を確かめられました",goal:"行動と出来事で変わる状態を選び、道と時刻が同時に重なるか確かめましょう。",person:'lira',
   endingAlt:"工房に立つ見習いが、扉の鍵と時を示す道具、荷車が通る線路を確かめています。",
-  intro:"書庫の扉を開き、灯りをつけたあと、荷車に同じ道を使わせます。行動のあと何が変わるかと、出来事がいつから効くかを分けます。",
+  intro:"書庫の扉を開き、灯りをつけたあと、荷車に同じ道を使わせます。扉や灯りが変わる時点を記録し、荷車が同じ道を使えるようになる時刻を確かめましょう。",
   lesson:"状況計算では行動の前提と後の状況を、イベント計算では出来事が事実の開始や終了にいつ効くかを表します。時間の重なりと場所の重なりを合わせれば、同時に使うかを調べられます。",
   scenarios:[
    {...scenario("扉を開ける行動のあと、何が変わり何が残りますか？",situationEventAndIntervalsCases.action.choices,[situationEventAndIntervalsCases.action.answer],"閉じて鍵のかかった扉を、違う順で開ける"),operationTrial:"fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-action"},
