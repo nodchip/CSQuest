@@ -7867,6 +7867,9 @@ export const newEntrances={
    {...scenario("一つの仕事が止まっても、ほかの仕事を続けられるように、作業台を預かる仕組みは何をしますか？",workshopKeepTheHarborLightsAvailableTrials.os.choices,[workshopKeepTheHarborLightsAvailableTrials.os.answer],"異常の確認、使っている状態、復旧で必要な情報を見ます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-os"},
   ]},
  'workshop-rebuild-one-missing-shelf':{region:'workshop',title:"一つなくなった棚の記録を、残った棚から組み立てる",goal:"有効な容量と、失った記録を戻せる範囲を比べよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"同じ帳面を一つの装置に二冊置けば、装置が壊れても必ず残ります。","1":"記録を保つための独立性と、作業台の管理役が行う配置、戻れる版の用意を組み合わせます。"},
+  },
   endingAlt:"工房の仲間が二列の別の棚に保管した木の札を見て、失った一枚を用意している。",
   intro:"工房は二つの別の棚に台帳を置き、片方が壊れても作業を続けたいそうです。同じ内容を保つ方法と、確認の札で足りない内容を戻す方法を比べ、何枚を保存に使えるか考えましょう。",
   lesson:"OSや装置の制御は、記録を複製したり、残った値とパリティから失った値を作り直したりします。許せる故障数、使える容量、書込みの時間、故障中の復旧の負荷を比べます。間違って保存した記録を戻すためのバックアップも別に考えます。",
