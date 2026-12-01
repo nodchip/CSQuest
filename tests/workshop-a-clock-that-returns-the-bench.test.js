@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopAClockThatReturnsTheBenchTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,2,0,1]);
- assert.deepEqual(trials.batch.run([trials.batch.answer].flat()).plot.rows.map(r=>r[0]),["一件ずつ処理","バッチ処理","多重プログラミング"]);
+ assert.deepEqual(trials.batch.run([trials.batch.answer].flat()).plot.rows.map(r=>r[0]),["一件ずつ処理","バッチ処理","一台にいくつもの仕事を載せる"]);
  assert.deepEqual(trials.clock.run([trials.clock.answer].flat()).plot.rows.map(r=>r[0]),["複数の仕事と記憶保護","保護されたタイマー","スケジューラ"]);
  assert.deepEqual(trials.history.run([trials.history.answer].flat()).plot.rows.map(r=>r[0]),["System/360","System/360 Model 67","VM/370"]);
  assert.deepEqual(trials.modern.run([trials.modern.answer].flat()).plot.rows.map(r=>r[0]),["複数のCPUコア","CPUの仮想化支援","IOMMU"]);

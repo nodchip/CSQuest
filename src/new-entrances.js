@@ -7947,7 +7947,7 @@ export const newEntrances={
   },
   endingAlt:"古い作業機と新しい作業機の間で、仲間が時計と複数の作業机を使っている。",
   intro:"工房が小さかったころは、一つの注文が終わるまで次を待たせていたの。今は注文が多くてね。台帳を待つ間にも、別の仕事を進められないかしら？",
-  briefing:"昔と今の例で、機械とOSがそれぞれどんな仕事を受け持ち、待ち時間の使い方がどう変わったかを考えます。",
+  briefing:"昔と今の例で、機械の部品と作業台の管理役がそれぞれ何を受け持ち、待ち時間の使い方がどう変わったか比べます。",
   lesson:"バッチ処理では仕事をまとめて扱い、多重プログラミングでは待っている間に別の仕事を進めます。時分割を支える保護されたタイマーや動的アドレス変換などをOSが利用します。複数コアや仮想化支援、IOMMUでも、機械が支える操作とシステムが決める配分を分けて考えます。CPUの高速化だけで仕事を切り替えられるわけではありません。タイマー割込みを使うと、OSが実行中の仕事から制御を取り戻せます。",
   scenarios:[
    {...scenario("台帳を読む間に次の仕事を進めるには、何を組み合わせますか？",workshopAClockThatReturnsTheBenchTrials.batch.choices,[workshopAClockThatReturnsTheBenchTrials.batch.answer],"一件ずつ預かるか、別の仕事を動かせるかを見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-batch"},
