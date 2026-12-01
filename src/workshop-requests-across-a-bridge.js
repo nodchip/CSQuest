@@ -16,8 +16,8 @@ const fixtures=[
  {jsonrpc:'2.0',method:'bridge.width',params:['west'],id:10},
 ];
 const calls={
- caption:'同じ手続きを、引数を変えて別の場所で呼び出す',
- columns:['要求ID','手続きと引数','返事のID','受け取る内容'],
+ caption:'同じ手順に違う値を渡し、別の場所から頼む',
+ columns:['要求ID','頼む手順と、渡す値','返事のID','受け取る内容'],
  rows:fixtures.map(request=>{
   const serverRequest=JSON.parse(JSON.stringify(request));
   const reply=JSON.parse(JSON.stringify(readBridgeRequest(serverRequest)));
@@ -52,7 +52,7 @@ const handling={
  ],
 };
 const ending={
- caption:'橋の引数と、受け取る結果や失敗を組にして試す',
+ caption:'橋の窓口に渡す値と、受け取る答えや失敗を組にして試す',
  columns:['試す場面','選んだ表示が保証すること'],
  rows:[
   ['有効な橋名','正しい橋のIDと幅が合うとき出発できる'],
