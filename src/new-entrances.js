@@ -12334,6 +12334,9 @@ export const newEntrances={
    {...scenario("語を参照した結果から、何を確かめますか？",LatentImageCrossAttention.check.choices,[LatentImageCrossAttention.check.answer],"違う位置に同じ文を渡した"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-check"},
   ]},
  'workshop-follow-local-and-global-attention-while-generating-a-long-notice':{region:'workshop',title:"長い知らせを作るときに参照する範囲を比べる",resultTitle:"離れた言葉を見ながら次の語を作る仕組みを調べた",goal:"先に読んだ言葉のうち、どこまで参照すると次の言葉が変わるか確かめる",person:'lira',
+  choiceLabels:{
+   0:{"0":"文を小さなまとまりに分け、各段で必要なまとまりを参照して次の候補の点を求める。選んだまとまりを文の続きに加える"},
+  },
   endingAlt:"長い折りたたみ紙の近くと遠くを見比べて、次の言葉を選ぶ書記",
   intro:"巻紙の初めに書いた名前を、最後の文にも使いたいそうです。言葉を作る仕掛けが、近い場所と全体をどう見ているか調べます。",
   briefing:"トークンが次の語に変わる流れと、参照する範囲による違いを調べてください。",
