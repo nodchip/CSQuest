@@ -9034,6 +9034,9 @@ export const newEntrances={
    {...scenario("西の小計札が再送され、東の札も届きました。どう集計しますか？",countFewerSharedUpdates.repeat.choices,[countFewerSharedUpdates.repeat.answer],"数と、どの仕事の小計かを示す記号を見ます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-repeat"},
   ]},
  'workshop-let-many-calculators-filter-and-sum-the-tags':{region:'workshop',title:"札の変換と集計を複数の係に分ける",resultTitle:"並行に処理した札の合計を確かめられました",goal:"札を選び、値を変換し、小計をまとめる二つの方法を比べよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"並列の計算台の小計を中央の計算台で足して、300になるか照合する","2":"三組で同時に集計するので、中央の計算台の結果を必ず上回る"},
+  },
   endingAlt:"工房の計算係が何列もの札を選り分け、各組の小計を一枚の集計板にまとめている。",
   intro:"値が4以上の札を選び、その値を二倍した合計を出します。札を一枚ずつ見た合計と、計算機でまとめて処理した合計を合わせましょう。",
   lesson:"データ並列では、多くの要素に同じ処理を当てます。SIMD では一つの命令で複数の要素を扱えます。ここでは GPU で選択と変換を各要素に行い、小計を組ごとにまとめ、CPUで全体を足します。命令を重ねる方法とは、並列にする対象が異なります。",
