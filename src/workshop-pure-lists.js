@@ -99,7 +99,7 @@ export const workshopPureListTrials={
   const record=[1,2,3];
   return {lines:[
    'その場で０から数える方は '+runWorkshopTotals(record).join(' → ')+'。外に合計を残す方は '+runWorkshopTotals(record,true).join(' → ')+'。',
-   '状態が外に残らず、同じ引数で同じ値を返す計算は、この式の中で同じ値に置き換えて考えられます。合計を持ち越す方は前に何をしたかも必要です。',
+   '外に途中の記録を残さず、同じ数を渡すと同じ答えになる手順は、式の中でその答えに置き換えられます。合計を持ち越す手順では、それまでに何をしたかも見ます。',
   ]};
  }),
 };
