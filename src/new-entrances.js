@@ -16026,9 +16026,12 @@ export const newEntrances={
    {...scenario("同じ端末で10万回の計算を９回ずつ行いました。何を報告しますか？",gameRotationRecurrence.review.choices,[gameRotationRecurrence.review.answer],"実行した結果"),operationTrial:"fpl-workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-review"},
   ]},
  'workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs':{region:'workshop',title:"音、絵、形、文字を、使う場面に合う形で用意しよう",goal:"情報の種類で表現を選び、必要な容量と代わりの見せ方を考えます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"262,144バイト（256KiB）。配る絵の記録の大きさと、絵を読み出してから使う置き場の広さを分ける","2":"配る絵の記録が小さくまとまっていれば、読み出したあとの置き場の広さも必ず変わらない"},
+  },
   endingAlt:"工房の短い場面には、絵の札、立体の模型、音、文章があります。しまうときの大きさと、実際に表示・再生するときの大きさは違う場合があります。",
   intro:"工房の短い場面には、絵の札、立体の模型、音、文章があります。しまうときの大きさと、実際に表示・再生するときの大きさは違う場合があります。",
-  lesson:"ゲームの素材には音、画像、立体、文章や触覚などがあります。配る大きさ、表示や再生で使う領域、同じ情報を利用できる方法を媒体ごとに考えます。",
+  lesson:"ゲームの素材には音、画像、立体、文章や触覚などがあります。配る大きさ、表示や再生で使う領域、同じ情報を利用できる方法を媒体ごとに考えます。圧縮済みの画像ファイルの大きさと、展開した画像を置くメモリの容量は別々に見積もります。",
   scenarios:[
    {...scenario("縦横256画素の絵を、色と透け具合も含めてそのまま画面用に置きます。一画素が４バイトなら、絵全体は何バイトですか？",gameMediaRepresentations.observe.choices,[gameMediaRepresentations.observe.answer],"素材と表示の領域"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-observe"},
    {...scenario("音や振動で知らせる場面を、別の道具でも使えるようにするには何を用意しますか？",gameMediaRepresentations.review.choices,[gameMediaRepresentations.review.answer],"素材ごとの使い方"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-review"},
