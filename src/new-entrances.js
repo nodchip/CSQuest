@@ -9273,7 +9273,7 @@ export const newEntrances={
   lesson:"CPIは、完了した命令一つ当たりにかかったクロックの平均です。命令ごとの処理時間、キャッシュや分岐による待ちを含めて刻を数え、完了した命令数で割ります。処理全体の時間を比べるときは、一刻の長さも調べます。",
   scenarios:[
    {...scenario("100命令に基本で何刻かかりますか？",clocksEachOrderNeeds.base.choices,[clocksEachOrderNeeds.base.answer],"種類ごとの個数と、一つの命令の刻数を掛けて足します。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-base"},
-   {...scenario("途中で発生した待ちに何刻かかりましたか？",clocksEachOrderNeeds.wait.choices,[clocksEachOrderNeeds.wait.answer],"キャッシュにない回数と、一回ごとの追加の刻数を見ます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-wait"},
+   {...scenario("途中で発生した待ちに何刻かかりましたか？",clocksEachOrderNeeds.wait.choices,[clocksEachOrderNeeds.wait.answer],"手元の控えになかった回数と、そのたびに余分にかかる刻数を見ます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-wait"},
    {...scenario("完了した命令一つ当たりの刻数はどれですか？",clocksEachOrderNeeds.average.choices,[clocksEachOrderNeeds.average.answer],"全体の刻数を、命令の種類数でなく完了した数で割ります。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-average"},
    {...scenario("早く終わるのはどちらの台ですか？",clocksEachOrderNeeds.time.choices,[clocksEachOrderNeeds.time.answer],"CPIと一刻の長さの両方を調べます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-time"},
   ]},
