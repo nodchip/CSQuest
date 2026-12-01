@@ -7228,7 +7228,7 @@ export const newEntrances={
   },
   endingAlt:"同じ部品を二つの工房へ運び、異なる作業台で返る数を比べる。",
   intro:"別の工房が作った部品を、二つの作業場で使いたいの。同じ数を渡したら同じように動くか、受け渡しの約束から確かめてくれる？",
-  briefing:"C で作った同じ部品を、二つの環境で JavaScript から呼びます。名前と数の受け渡しの約束をそろえ、同じ入力を渡します。",
+  briefing:"同じ部品を二つの作業場で動かします。呼びたい手順の名前と渡す数をそろえ、同じ値を入れたときの答えを比べます。",
   lesson:"相互運用性は違う言語の部品が名前や型、値の約束をそろえて連携することです。移植性は同じプログラムや変換済みの部品を別の環境で使える性質です。WebAssemblyを動かせる環境でも、必要な外部機能がある場合は別に確かめます。部品を呼び出すときは、名前だけでなく引数と戻り値の型の約束もそろえます。WebAssemblyを使う場合も、実際のブラウザーや外部の実行環境が必要な機能に対応しているかを確かめます。",
   scenarios:[
    {...scenario("この部品が受け取るのは決めた範囲の整数です。どんな値を選ぶと確かめられますか？",workshopOneBinaryTwoHostsTrials.boundary.choices,[workshopOneBinaryTwoHostsTrials.boundary.answer],"型に合わない値は、呼ぶ前に判定します。"),operationTrial:"fpl-workshop-one-binary-two-hosts-boundary"},

@@ -6,7 +6,7 @@ function adjust(value){
  return Number.isInteger(value)&&value>=-100&&value<=100?String(wasm.adjust(value)):'受け付けない';
 }
 const boundary={
- caption:'JavaScriptから、Cで作った部品へ数を渡す',
+ caption:'JavaScript の見本から、C の見本で作った部品へ数を渡す',
  columns:['渡す値','受け取る型と範囲に合うか','結果'],
  rows:[-2,0,4,2.5,'4'].map(value=>{
   const result=adjust(value);
