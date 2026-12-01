@@ -15380,6 +15380,9 @@ export const newEntrances={
    {...scenario("三つをUTCへ揃えたとき、先に現れた記録はどれですか？",normalizeHarborForensicTimeline.review.choices,[normalizeHarborForensicTimeline.review.answer],"SQLite で並べた観測"),operationTrial:"fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-review"},
   ]},
  'workshop-recover-a-permitted-note-from-a-verified-training-disk-image':{region:'workshop',title:"調べてよい帳面だけを、原本と同じ写しから探そう",goal:"写しを照合し、許可された範囲だけを読取り専用で検索します。",person:'lira',
+  choiceLabels:{
+   0:{"2":"原本を直接見て、探しやすいように記録の名前と中身を変える"},
+  },
   endingAlt:"港の調査係が、訓練用の保管箱を中身ごと写した控えを持ってきました。調べてよいのは、指定された場所にある『FERRY』を含む案内です。",
   intro:"港の調査係が、訓練用の保管箱を中身ごと写した控えを持ってきました。調べてよいのは、指定された場所にある『FERRY』を含む案内です。",
   briefing:"記録媒体を中身ごと写したものをディスクイメージと呼びます。この依頼では原本を使わず、照合済みの写しのうち許可された場所を調べます。",
