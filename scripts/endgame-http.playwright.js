@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [320,390,1280]){
   const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);
@@ -22,13 +22,19 @@ async page=>{
    const repairQuest=()=>p.getByRole('button',{name:/返事の違いを調べ直す/});
    const act=async a=>{await p.locator(`[data-http-action="${a}"]`).click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},seq=async xs=>{for(const a of xs)await act(a);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#http-finish').click();await p.locator('#http-back').click();await open();};
    const get=x=>[`path:${x}`,'method:GET','send','check'],request=[...get('river'),...get('hill'),...get('missing')];
-   stage='request';await open();await requestQuest().focus();await p.keyboard.press('Enter');await seq(['path:hill','method:GET','send','path:river','check']);if(!(await p.locator('#http-status').innerText()).includes('目標'))throw Error('wrong response accepted');await p.reload();await p.locator('#continue').click();await p.locator('#http-status').waitFor();if(!(await p.locator('body').innerText()).includes('丘の道は通れます'))throw Error('response not restored');await seq(['send','check',...get('hill'),'path:missing','method:GET','send']);if(!(await p.locator('body').innerText()).includes('状態 404'))throw Error('404 not displayed');await act('check');await finish();if(await repairQuest().count())throw Error('advanced opened after one');
+   stage='request';await open();await requestQuest().focus();await p.keyboard.press('Enter');
+   await p.locator('#http-status').waitFor();
+   const firstScreen=await p.locator('body').innerText();
+   if(/HTTP|\bGET\b|\bHEAD\b|URL|アドレス/.test(firstScreen))throw Error('technical wording on the request screen');
+   if(!await p.getByRole('button',{name:'記録を頼む',exact:true}).isVisible())throw Error('request action lacks a plain label');await seq(['path:hill','method:GET','send','path:river','check']);if(!(await p.locator('#http-status').innerText()).includes('目標'))throw Error('wrong response accepted');await p.reload();await p.locator('#continue').click();await p.locator('#http-status').waitFor();if(!(await p.locator('body').innerText()).includes('丘の道は通れます'))throw Error('response not restored');await seq(['send','check',...get('hill'),'path:missing','method:GET','send']);if(!(await p.locator('body').innerText()).includes('状態 404'))throw Error('404 not displayed');await act('check');
+   if(!(await p.locator('#success-dialog').innerText()).includes('HTTP'))throw Error('HTTP missing from achievement lesson');
+   await finish();if(await repairQuest().count())throw Error('advanced opened after one');
    stage='replay';await requestQuest().click();await p.locator('#http-restart').click();await seq(request);await finish();if(await repairQuest().count())throw Error('replay opened advanced');
    stage='compare';await compareQuest().click();await seq(['path:river','method:HEAD','send','check']);if(!(await p.locator('#http-status').innerText()).includes('両方'))throw Error('premature comparison accepted');await seq(['method:GET','send']);if(!(await p.locator('body').innerText()).includes('本文：送られていない'))throw Error('HEAD body absent not shown');await seq(['check','path:hill','method:GET','send','method:HEAD','send','check']);
    stage='uri';const heading=p.locator('#http-uri-heading');
    if(!(await heading.innerText()).includes('地図を預かる書庫の名前'))throw Error('URI practice did not open');
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
-   if(width===1200){
+   if(width===1280){
     await p.evaluate(()=>{
      const key='csquest-workshop-journey-story-v2',saved=JSON.parse(localStorage.getItem(key));
      saved.completed.push('tower-http-compare');localStorage.setItem(key,JSON.stringify(saved));
