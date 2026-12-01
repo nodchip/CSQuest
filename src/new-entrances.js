@@ -9667,9 +9667,9 @@ export const newEntrances={
   intro:"二つの工房では、自分の帳面を見せず、合計だけを知りたいそうです。帳面を閉じたまま計算を頼み、答えを読める係を決めましょう。",
   lesson:"準同型暗号では、暗号文を使って計算し、復号すると元の値を計算した答えを得られます。使える演算と、正しく計算できる値の範囲や回数は方式や設定に左右されます。暗号文の容量や計算費用に加え、答えを誰にどこまで見せるかも考えます。",
   scenarios:[
-   {...scenario("記録を開かない合計係に何を渡しますか？",recordsWithoutOpeningSeals.roles.choices,[recordsWithoutOpeningSeals.roles.answer],"暗号化、暗号文の計算、結果の復号を別の役割にします。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-roles"},
+   {...scenario("記録を開かない合計係に何を渡しますか？",recordsWithoutOpeningSeals.roles.choices,[recordsWithoutOpeningSeals.roles.answer],"記録を読めないように封じる役、封を開けずに計算する役、答えを読めるように戻す役を分けます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-roles"},
    {...scenario("封をした数を足し、できた答えの封を開けると、どんな数になりますか？",recordsWithoutOpeningSeals.actual.choices,[recordsWithoutOpeningSeals.actual.answer],"元の二種類の数字を位置ごとに比べます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-actual"},
-   {...scenario("加算と乗算で、どのような違いを調べますか？",recordsWithoutOpeningSeals.cost.choices,[recordsWithoutOpeningSeals.cost.answer],"一例の大きさと、正しい復号を続けられる余裕を見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-cost"},
+   {...scenario("加算と乗算で、どのような違いを調べますか？",recordsWithoutOpeningSeals.cost.choices,[recordsWithoutOpeningSeals.cost.answer],"目の前の例の大きさと、最後に正しい答えを読み戻せる余裕を見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-cost"},
    {...scenario("答えを渡す前に、何を確認しますか？",recordsWithoutOpeningSeals.publish.choices,[recordsWithoutOpeningSeals.publish.answer],"誰に何回渡すか、どの値まで必要かを見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-publish"},
   ]},
  'workshop-send-one-light-mark-through-two-paths':{region:'workshop',title:"二つの経路を通る光の分布を比べる",resultTitle:"二つの経路を通った光の記録が揃いました",goal:"光子を一つずつ送る模型で、経路と位相によって検出の分布が変わることを調べよう。",person:'lira',
