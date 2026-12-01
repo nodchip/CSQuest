@@ -16867,7 +16867,7 @@ export const newEntrances={
  'workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis':{region:'workshop',title:"たくさんの札を所ごとに集計し、正しい平均を出そう",goal:"必要な荷札だけを選び、分けて数えた枚数と合計を正しく合わせる",person:'lira',
   endingAlt:"工房には、四つの場所について20万件の架空の札があります。最初から一件ずつ見る代わりに、どの場所でいくつか、必要な範囲を先に調べます。",
   intro:"工房には、四つの場所について20万件の架空の札があります。最初から一件ずつ見る代わりに、どの場所でいくつか、必要な範囲を先に調べます。",
-  briefing:"SQLや分散処理で札を絞り、分けて数えた結果を安全に合わせます。",
+  briefing:"札から必要なものを選んで作業場ごとに分け、件数と合計を数えます。別々に数えた結果を、二重に数えずに合わせましょう。",
   lesson:"大きなデータを分析するときは、必要な範囲を絞り、整理した結果を対話的に調べます。分けて処理した結果は、件数や合計など後で正しく統合できる値を渡します。",
   scenarios:[
    {...scenario("札を場所ごとに比べるため、初めに何を問い合わせますか？",interactivePartitionedSql.observe.choices,[interactivePartitionedSql.observe.answer],"20万件の架空の札"),operationTrial:"fpl-workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis-observe"},
