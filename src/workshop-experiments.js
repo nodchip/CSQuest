@@ -32,6 +32,7 @@ import {workshopGateBenchExperiments} from './workshop-gate-bench-experiments.js
 import {workshopFieldStudyExperiments} from './workshop-field-study-experiments.js';
 import {workshopRouteTimeExperiments} from './workshop-route-time-experiments.js';
 import {workshopRouteServiceExperiments} from './workshop-route-service-experiments.js';
+import {workshopPathSearchExperiments} from './workshop-path-search-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -226,6 +227,7 @@ const experiments = {
   ...workshopFieldStudyExperiments,
   ...workshopRouteTimeExperiments,
   ...workshopRouteServiceExperiments,
+  ...workshopPathSearchExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;

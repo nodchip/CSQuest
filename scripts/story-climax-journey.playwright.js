@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge":[["mode:lower", "run", "mode:free", "run"], ["site:ridge", "bearing:both", "run", "site:saddle", "bearing:east", "run", "bearing:both", "run", "site:bowl", "run"], ["mode:free", "run", "mode:memory", "run"]],
+  "workshop-keep-two-route-candidates-until-the-searches-meet":[["notes:first", "run", "notes:replace", "run"], ["limit:one", "run", "limit:two", "run", "limit:all", "run"], ["back:out", "run", "back:incoming", "run"]],
+  "workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path":[["fence:middle", "by:direct", "run", "by:detour", "run", "fence:top", "by:direct", "run"], ["marks:first", "method:sum", "run", "method:estimate", "run", "marks:high", "method:sum", "run"], ["marks:first", "run", "marks:high", "run"]],
   "workshop-test-who-can-view-shared-kiosk-information-after-a-visit":[["viewer:traveler", "after:leave", "run", "after:clear", "run", "viewer:clerk", "run", "viewer:public", "run"], ["restart:old", "fields:extra", "run", "restart:fresh", "run", "fields:needed", "run"]],
   "workshop-compare-broad-side-effects-before-choosing-a-route-notice-system":[["plan:crystal", "area:clear", "run", "area:remote", "run", "plan:paper", "run"], ["plan:crystal", "update:late", "tracking:keep", "run", "plan:paper", "run", "update:early", "run", "tracking:drop", "run"]],
   "workshop-verify-paired-route-times-with-a-real-statistics-package":[["pair:labels", "run", "pair:sorted", "run"], ["sample:early", "direction:gain", "run", "direction:delay", "run", "sample:all", "direction:gain", "run"]],
