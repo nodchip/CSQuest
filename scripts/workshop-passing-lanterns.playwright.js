@@ -62,7 +62,7 @@ async page=>{
    await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('lazy parameter choice not saved');
    await trial();await mustShow('使うたびに計算する');await check();
-   await answer([1]);await mustShow('手元の数は書き戻さない');await check();
+   await answer([1]);await mustShow('写した板の数は戻さない');await check();
    await answer([2]);await mustShow('別の巻物から、公開された手順を借りる');await check();
    const lesson=await p.locator('#success-dialog').innerText();
    for(const term of ['値渡し','参照渡し','値結果渡し','名前呼び','必要呼び'])if(!lesson.includes(term))throw Error(term+' missing from lesson');
