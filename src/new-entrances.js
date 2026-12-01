@@ -7968,9 +7968,12 @@ export const newEntrances={
    {...scenario("記録を保存するときや、使っている状況を調べる機能はどんな情報を扱いますか？",workshopMoveBeforeTheOldSupportEndsTrials.privacy.choices,[workshopMoveBeforeTheOldSupportEndsTrials.privacy.answer],"診断、広告、クラウドの機能を一つずつ見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-privacy"},
   ]},
  'workshop-build-a-circuit-that-follows-the-inputs':{region:'workshop',title:"今届いた信号から、計算台の灯りをつける",goal:"組合せ回路を選び、八種類の入力で一桁の計算を照合しよう。",person:'lira',
+  choiceLabels:{
+   1:{"2":"番号を読み分ける回路は、番号に関係なく、すべての灯りを一度につけます。"},
+  },
   endingAlt:"工房の職人が小さな三つの取っ手を操作し、計算台の二つの灯りを確認している。",
   intro:"工房で、二つの数字と前の桁から届く繰上がりを、一桁ずつ足すことになりました。入力を変えたら二つの灯りがどう変わるかを調べましょう。",
-  lesson:"組合せ回路の出力は今の入力から決まります。入力の一つを選ぶ回路、番号で出力を決める回路、足し算を行う回路があります。FPGAでは、小さなルックアップ表と配線を設定して、必要な組合せを作れます。",
+  lesson:"組合せ回路の出力は今の入力から決まります。入力の一つを選ぶ回路、番号で出力を決める回路、足し算を行う回路があります。FPGAでは、小さなルックアップ表と配線を設定して、必要な組合せを作れます。番号を受け取り、対応する出力を選ぶ回路を復号回路、またはデコーダーと呼びます。",
   scenarios:[
    {...scenario("一つの桁に入る三つの０と１を足します。今の桁に書く値と、隣の桁へ渡す値をどう決めますか？",workshopBuildACircuitThatFollowsTheInputsTrials.adder.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.adder.answer],"1がいくつあると、どの灯りがつくか見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-adder"},
    {...scenario("二つの信号から一つを選ぶ場合と、番号で一つの灯りを選ぶ場合では何を使いますか？",workshopBuildACircuitThatFollowsTheInputsTrials.shapes.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.shapes.answer],"入力のどれを出力に使うかを見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-shapes"},
