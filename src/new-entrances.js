@@ -14774,7 +14774,7 @@ export const newEntrances={
   },
   endingAlt:"工房には案内、受付、分析など違う仕組みがあります。図の名前だけでなく、誰が何を渡し、何を頼むかを比べます。",
   intro:"工房には案内、受付、分析など違う仕組みがあります。図の名前だけでなく、誰が何を渡し、何を頼むかを比べます。",
-  lesson:"標準的な設計方式は、依存の向き、処理の流れ、状態と入出力の分離、要求を送る関係、運用単位など、見ている境目が違います。複数を組み合わせる場合もあり、部品と実際の関係から方式を読み取ります。同じようなURLを使う構成でも、サービスを別々に運用できるかや実際の依存は方式ごとに異なります。",
+  lesson:"標準的な設計方式は、依存の向き、処理の流れ、状態と入出力の分離、要求を送る関係、運用単位など、見ている境目が違います。複数を組み合わせる場合もあり、部品と実際の関係から方式を読み取ります。同じようなURLを使う構成でも、サービスを別々に運用できるかや実際の依存は方式ごとに異なります。 クライアントとサーバーは依頼する側と応える側です。REST の設計では資源に対する統一インターフェースがあり、HTTP API では URL などで資源を識別します。",
   scenarios:[
    {...scenario("三つの道具は、部品の関係を見るとそれぞれどの設計方式ですか？",recognizeStandardArchitectureStyles.observe.choices,[recognizeStandardArchitectureStyles.observe.answer],"仕事が進む仕組みを読む"),operationTrial:"fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-observe"},
    {...scenario("複数の端末やサービスが関わる場合、どの境目を見て区別しますか？",recognizeStandardArchitectureStyles.review.choices,[recognizeStandardArchitectureStyles.review.answer],"他の場所とつながる設計"),operationTrial:"fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-review"},
