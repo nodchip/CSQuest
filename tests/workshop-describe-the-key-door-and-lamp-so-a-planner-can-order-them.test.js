@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.facts.run([trials.facts.answer].flat()).plot.rows.map(r=>r[1]),["At(入口)、LampAt(入口)、KeyAt(入口)","Sealed(入口, 書庫)","LampAt(書庫)"]);
  assert.deepEqual(trials.actions.run([trials.actions.answer].flat()).plot.rows.map(r=>r[2]),["鍵を持つ。そこに置かれた鍵を削除","門が開く。閉まっている記録を削除","書庫に移り灯りを置く。入口から人と灯りを削除"]);
- assert.deepEqual(trials.planner.run([trials.planner.answer].flat()).plot.rows.map(r=>r[1]),["使える述語、行動の引数、前提、効果","入口、書庫、初期の事実、LampAt(書庫)という目標","鍵を取る → 門を開く → 灯りを運ぶ"]);
+ assert.deepEqual(trials.planner.run([trials.planner.answer].flat()).plot.rows.map(r=>r[1]),["使える述語、行動の渡す値、前提、効果","入口、書庫、初期の事実、LampAt(書庫)という目標","鍵を取る → 門を開く → 灯りを運ぶ"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
