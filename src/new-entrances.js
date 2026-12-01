@@ -6910,7 +6910,7 @@ export const newEntrances={
    {...scenario('二つの機械では、分岐に使う命令も分岐の向きも違います。どの結果になりますか？',workshopTwoMachineCodesTrials.paths.choices,[workshopTwoMachineCodesTrials.paths.answer],'xが正の場合と、0以下の場合を別々に追います。'),operationTrial:'fpl-workshop-two-machine-codes-paths'},
    {...scenario('道具の部品と試験の部品をつないで使います。何を確かめますか？',workshopTwoMachineCodesTrials.linked.choices,[workshopTwoMachineCodesTrials.linked.answer],'呼出し先の名前、条件の境目、正の入力を確かめます。'),operationTrial:'fpl-workshop-two-machine-codes-linked'},
   ]},
- 'workshop-agreed-call-slots':{region:'workshop',title:'機械の部品どうしで値を受け渡す',goal:'渡す値を置く場所をそろえ、呼出し先と片付け方を確かめよう。',person:'lira',
+ 'workshop-agreed-call-slots':{region:'workshop',title:'機械の部品どうしで値を受け渡す',goal:'渡す値を置く場所をそろえ、頼む手順と片付け方を確かめる。',person:'lira',
   choiceLabels:{
    0:{"2":"機械が違っても、同じ名前の手元の箱だけを使います。"},
    1:{"0":"つないだ手順の名前が合っていても、渡す値の置き場所が食い違うと47が74になります。","1":"手順の名前が合えば、渡す値をどこに置いても47になります。","2":"渡す値を置く場所を逆にしたときだけ、元と同じ47になります。"},
@@ -6918,7 +6918,7 @@ export const newEntrances={
   },
   endingAlt:'二人が同じ並びのくぼみに部品を置き、奥で別々の種類の道具を動かす。',
   intro:"別々の職人が作った二つの部品をつなぐと、同じ名前なのに値が逆に渡りました。二つの機械はそれぞれどこに数を置くのか、仕事を始める場所と終わった後の片づけ方も含めて調べましょう。",
-  lesson:'呼出し規約は、引数や戻り値の場所などを部品どうしでそろえます。仮想メソッドの呼出しでは、実物の種類から入口を求める実装があります。機械の命令には、全体で使う領域、呼出しの枠、必要な時に確保する領域の違いも現れます。引数を渡すレジスターなどの取り決めは機械や呼出し規約によって異なります。',
+  lesson:'呼出し規約は、引数や戻り値の場所などを部品どうしでそろえます。仮想メソッドの呼出しでは、実物の種類から入口を求める実装があります。機械の命令には、全体で使う領域、呼出しの枠、必要な時に確保する領域の違いも現れます。引数を渡すレジスターなどの取り決めは機械や呼出し規約によって異なります。 仮想メソッド表は、実際のオブジェクトの型に応じて、どのメソッドの実装を呼ぶか選ぶのに使えます。',
   scenarios:[
    {...scenario('Windows x64向けの部品に、4と7をこの順で渡します。どこに置きますか？',workshopAgreedCallSlotsTrials.abi.choices,[workshopAgreedCallSlotsTrials.abi.answer],'渡す数をどの順で置くかと、答えを返す場所を別々に調べます。'),operationTrial:'fpl-workshop-agreed-call-slots-abi'},
    {...scenario("別々に作った二つの部品は、仕事の名前は合っていますが、渡す数を置く場所が逆です。どんな違いが起きますか？",workshopAgreedCallSlotsTrials.agreement.choices,[workshopAgreedCallSlotsTrials.agreement.answer],'最初に渡した数だけを10倍する道具で比べましょう。'),operationTrial:'fpl-workshop-agreed-call-slots-agreement'},
