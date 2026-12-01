@@ -8209,6 +8209,11 @@ export const newEntrances={
    {...scenario("実際の温室の装置へつなぐには、何を別に確認しますか？",ordersForTheShutter.io.choices,[ordersForTheShutter.io.answer],"試験で使った変数と、装置が読む書込み先を区別します。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-io"},
   ]},
  'workshop-use-the-right-starting-point-for-an-address':{region:'workshop',title:"番地によって、数える出発点を変える",goal:"どの札を起点に数えるか決めて、欲しい記録や次の命令がある場所を探す",person:'lira',
+  choiceLabels:{
+   0:{"1":"同じ数字でも、値として使うか、手元の箱や今の命令の番地を基準に場所を決めるかで働きが変わる","2":"分岐先は、手元の箱のx6に入っている値に4を足して決める"},
+   1:{"0":"4バイトずつ値を置いた列で、位置3の札は先頭から3バイト先にある","2":"札一枚の幅に関係なく、128から3を引けば置き場所が分かる"},
+   2:{"1":"条件が合えば今の指示の番地から16バイト先の20へ進むので、並んだ札は読まない"},
+  },
   endingAlt:"工房の職人が大きい基準の印と棚の小さい仕切りを使い、手を伸ばす位置を弟子に示している。",
   intro:"工房の棚には、読む数を指す番地と、次に見る札を指す番地があります。どちらの番地を出発点にするのか確かめて、数と次に行う札を取り違えないようにしましょう。",
   briefing:"基底やプログラムカウンタ（PC）からの差を使って位置を計算します。",
