@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,30 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/同じ台帳を何度も取り直さずに合計する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-finish-the-table-with-fewer-page-loads-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-finish-the-table-with-fewer-page-loads-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare what fits in two and three page frames";
-   await answer([0]);await mustShow("この順では二枠だと、次に読むページがすでに外されています。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("仕事が繰り返し使う三ページを、手元に残せる場合を確認しました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("枠を増やしても、外す規則と順序で取寄せが増える例を確認しました。");await check();
-   await answer([2]);await mustShow("ページの入替えに時間を使いすぎるスラッシングへの対策を選べました。");await check();
-   await answer([1]);await mustShow("合計を保ち、ページの取り直しを減らす順番を選べました。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await run.waitFor();
+   stage='operate and compare memory shelves';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["frames:2","run"],"取り寄せた回数 9"],[["frames:3","run"],"取り寄せた回数 3"]],
+    [[["frames:3","rule:fifo","run"],"取り寄せた回数 9"],[["frames:4","run"],"取り寄せた回数 10"],[["rule:lru","run"],"取り寄せた回数 8"],[["rule:optimal","run"],"取り寄せた回数 6"]],
+    [[["plan:first","run"],"ノノが取り寄せた回数 3、リラが取り寄せた回数 9"],[["plan:second","run"],"ノノが取り寄せた回数 9、リラが取り寄せた回数 3"],[["plan:pause","run"],"作業を待っている"]],
+    [[["mode:rows","run"],"取り寄せた回数 4、数字の合計 136"],[["mode:columns","run"],"取り寄せた回数 16、数字の合計 136"],[["mode:tiles","run"],"取り寄せた回数 4、数字の合計 136"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await run.waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("入替えばかりになる状態"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

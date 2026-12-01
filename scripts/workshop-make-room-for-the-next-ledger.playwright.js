@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,30 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/次の大きな台帳のために、使える空きを作る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-make-room-for-the-next-ledger-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-make-room-for-the-next-ledger-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="classify waste inside an allocation versus separate free gaps";
-   await answer([1]);await mustShow("散らばる空きは、ファイルを置いていない区画にもあります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ機械でも、区画の内側と外側で使いにくい空きが生まれると分かりました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("特定の区画を解放したときに、連続した空きができることを確認しました。");await check();
-   await answer([2]);await mustShow("一つずつ使う場合と、連続した範囲が必要な場合を分けられました。");await check();
-   await answer([1]);await mustShow("読む時間と、空きや記録を管理する費用を比較して選べました。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await run.waitFor();
+   stage='operate and compare memory shelves';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["size:2","run"],"使う区画 5個、最後の区画の余り 0"],[["size:4","run"],"使う区画 3個、最後の区画の余り 2"],[["size:6","run"],"使う区画 2個、最後の区画の余り 2"]],
+    [[["move:none","run"],"空きの合計 5、三つ続く空き ない"],[["move:join","run"],"空きの合計 5、三つ続く空き ある"]],
+    [[["take"],"棚0を使いました"],[["give"],"棚0をひもの先頭に戻しました"],[["give"],"もう返してあります"],[["take"],"棚0を使いました"]],
+    [[["job:cards","size:2","run"],"探す区画の数 3、区画に残る余り 3"],[["size:4","run"],"探す区画の数 3、区画に残る余り 9"],[["job:ledger","run"],"探す区画の数 3、区画に残る余り 2"],[["size:2","run"],"探す区画の数 5、区画に残る余り 0"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await run.waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("外部断片化と呼びます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

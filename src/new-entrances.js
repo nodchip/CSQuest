@@ -8308,10 +8308,10 @@ export const newEntrances={
   intro:"台帳が増えて、よく使うページを小さな机に置くことにしました。広い机は多く置けますが、探す時間や費用が増えます。道具を速く動かすことと、近くに置ける記録を増やすことのどちらが仕事を早くするか見てみましょう。",
   lesson:"記憶階層では、速く小さい記憶と、より大きく遅い記憶を組み合わせます。平均の読取り時間は、最初に調べる時間と、ミスしたときにかかる追加時間で決まります。OSが仕事を動かすコアやページを置く場所も影響するため、計算時間と記憶を待つ時間を分けて比べます。CPUが速くなったときも、主記憶を待つ時間まで同じ割合で短くなるとは限りません。",
   scenarios:[
-   {...scenario("手元の小さな棚、作業中の記録を扱う大棚、あとまで残す保管庫には、何をどのように置きますか？",workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.answer],"管理役が、計算する役と記憶の場所を各仕事にどう割り振るか見ます。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy"},
-   {...scenario("追加の読取りが24 ns、使える費用が4枚のとき、どの設定が速いでしょうか？",workshopFitTheBusyLedgersInFastMemoryTrials.average.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.average.answer],"最初の時間に、ミスする割合に応じた追加時間を足します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average"},
-   {...scenario("計算を速くすることと、棚に置ける記録を増やすことに、同じ費用を使えます。一方だけを選ぶ場合、何が変わりますか？",workshopFitTheBusyLedgersInFastMemoryTrials.speed.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.speed.answer],"計算100周期と、主記憶を待つ時間を別に計算します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed"},
-   {...scenario("同じ表を違う順で読むと、実際の時間は変わりましたか？",workshopFitTheBusyLedgersInFastMemoryTrials.actual.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.actual.answer],"合計を比べて、同じ仕事の時間かを確認します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-actual"},
+   {...scenario("手元の小さな棚、作業中の記録を扱う大棚、あとまで残す保管庫には、何をどのように置きますか？",workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.answer],"管理役が、計算する役と記憶の場所を各仕事にどう割り振るか見ます。")},
+   {...scenario("追加の読取りが24 ns、使える費用が4枚のとき、どの設定が速いでしょうか？",workshopFitTheBusyLedgersInFastMemoryTrials.average.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.average.answer],"最初の時間に、ミスする割合に応じた追加時間を足します。")},
+   {...scenario("計算を速くすることと、棚に置ける記録を増やすことに、同じ費用を使えます。一方だけを選ぶ場合、何が変わりますか？",workshopFitTheBusyLedgersInFastMemoryTrials.speed.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.speed.answer],"計算100周期と、主記憶を待つ時間を別に計算します。")},
+   {...scenario("同じ表を違う順で読むと、実際の時間は変わりましたか？",workshopFitTheBusyLedgersInFastMemoryTrials.actual.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.actual.answer],"合計を比べて、同じ仕事の時間かを確認します。")},
   ]},
  'workshop-finish-the-table-with-fewer-page-loads':{region:'workshop',title:"同じ台帳を何度も取り直さずに合計する",goal:"枠の配分とページを外す方法を選び、使う順番を工夫しよう。",person:'lira',
   choiceLabels:{
@@ -8322,10 +8322,10 @@ export const newEntrances={
   intro:"工房の台は、大きな台帳のすべてのページを一度に置けません。途中で外したページを、すぐまた取りに行くことがありました。どのページを残し、どんな順で読むかを決めましょう。",
   lesson:"ページを置く物理枠に余裕がないと、OSは置換方式でどのページを外すか決めます。よく使うページが残らず、入替えばかりになる状態をスラッシングと呼びます。作業に割り当てる枠や、繰り返し使うページを近い順序で読むことでも、取寄せを減らせます。物理メモリの枠が限られると、仕事を増やすだけでは枠を増やせません。",
   scenarios:[
-   {...scenario("A、B、Cを3回繰り返すと、二枠と三枠で何回ページを取り寄せますか？",workshopFinishTheTableWithFewerPageLoadsTrials.working.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.working.answer],"手元から外したページが次に使われる順番を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-working"},
-   {...scenario("置換方式と枠の数を変えると、同じ順で読んでも結果は変わりますか？",workshopFinishTheTableWithFewerPageLoadsTrials.policies.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.policies.answer],"最初に入れたもの、最近使ったもの、次に使うものの違いを見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-policies"},
-   {...scenario("合計5枠の機械で、三ページずつ使う二件の仕事をどう進めますか？",workshopFinishTheTableWithFewerPageLoadsTrials.allocation.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.allocation.answer],"いつも必要なページが手元にない仕事を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-allocation"},
-   {...scenario("同じ表のすべての値を使うとき、取寄せが少ない順番はどれですか？",workshopFinishTheTableWithFewerPageLoadsTrials.traversal.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.traversal.answer],"一行に使うページと、手元の二枠を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-traversal"},
+   {...scenario("A、B、Cを3回繰り返すと、二枠と三枠で何回ページを取り寄せますか？",workshopFinishTheTableWithFewerPageLoadsTrials.working.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.working.answer],"手元から外したページが次に使われる順番を見ます。")},
+   {...scenario("置換方式と枠の数を変えると、同じ順で読んでも結果は変わりますか？",workshopFinishTheTableWithFewerPageLoadsTrials.policies.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.policies.answer],"最初に入れたもの、最近使ったもの、次に使うものの違いを見ます。")},
+   {...scenario("合計5枠の機械で、三ページずつ使う二件の仕事をどう進めますか？",workshopFinishTheTableWithFewerPageLoadsTrials.allocation.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.allocation.answer],"いつも必要なページが手元にない仕事を見ます。")},
+   {...scenario("同じ表のすべての値を使うとき、取寄せが少ない順番はどれですか？",workshopFinishTheTableWithFewerPageLoadsTrials.traversal.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.traversal.answer],"一行に使うページと、手元の二枠を見ます。")},
   ]},
  'workshop-copy-a-page-only-when-it-changes':{region:'workshop',title:"変えることになった台帳の一枚だけを写す",goal:"ページ保護と二段階の番地変換を使い、同じ記憶を効率よく扱おう。",person:'lira',
   choiceLabels:{
@@ -8438,10 +8438,10 @@ export const newEntrances={
   intro:"工房では空きの合計を数えましたが、次の大きな台帳を置ける場所がありません。一つの区画の余りと、散らばった空きを調べ、空きを確かめながら場所を用意しましょう。",
   lesson:"使っている区画の内側の余りを内部断片化、使っていない空きが散らばる状態を外部断片化と呼びます。空きをビット表やリストで管理し、必要な長さの連続区画を探す方法を選びます。記録を移すと、空きをまとめられることがあります。ファイルを移すときは割り当てを更新し、空いた区画を再び使えるようにします。",
   scenarios:[
-   {...scenario("台帳が使う区画の末尾の余りと、棚に散らばった空きの違いは何ですか？",workshopMakeRoomForTheNextLedgerTrials.fragmentation.choices,[workshopMakeRoomForTheNextLedgerTrials.fragmentation.answer],"余りが区画の中か、区画の外にあるかを見ます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-fragmentation"},
-   {...scenario("空きが五つあるとき、三つ続く場所が必要なら何を見ますか？",workshopMakeRoomForTheNextLedgerTrials.bitmap.choices,[workshopMakeRoomForTheNextLedgerTrials.bitmap.answer],"空いている区画の番号と、特定の区画を返した後を比べます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-bitmap"},
-   {...scenario("一つの区画を貸したり返したりする場合、空きリストのどこを変えますか？",workshopMakeRoomForTheNextLedgerTrials.list.choices,[workshopMakeRoomForTheNextLedgerTrials.list.answer],"空きの次の項目が、実際の装置で隣かどうか見ます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-list"},
-   {...scenario("小さい記録と長い記録には、どんな配置や空きの管理を選びますか？",workshopMakeRoomForTheNextLedgerTrials.select.choices,[workshopMakeRoomForTheNextLedgerTrials.select.answer],"使う区画の数や、書き足すことを考えます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-select"},
+   {...scenario("台帳が使う区画の末尾の余りと、棚に散らばった空きの違いは何ですか？",workshopMakeRoomForTheNextLedgerTrials.fragmentation.choices,[workshopMakeRoomForTheNextLedgerTrials.fragmentation.answer],"余りが区画の中か、区画の外にあるかを見ます。")},
+   {...scenario("空きが五つあるとき、三つ続く場所が必要なら何を見ますか？",workshopMakeRoomForTheNextLedgerTrials.bitmap.choices,[workshopMakeRoomForTheNextLedgerTrials.bitmap.answer],"空いている区画の番号と、特定の区画を返した後を比べます。")},
+   {...scenario("一つの区画を貸したり返したりする場合、空きリストのどこを変えますか？",workshopMakeRoomForTheNextLedgerTrials.list.choices,[workshopMakeRoomForTheNextLedgerTrials.list.answer],"空きの次の項目が、実際の装置で隣かどうか見ます。")},
+   {...scenario("小さい記録と長い記録には、どんな配置や空きの管理を選びますか？",workshopMakeRoomForTheNextLedgerTrials.select.choices,[workshopMakeRoomForTheNextLedgerTrials.select.answer],"使う区画の数や、書き足すことを考えます。")},
   ]},
  'workshop-follow-a-name-to-the-right-ledger':{region:'workshop',title:"たくさんの名前から、必要な台帳を探す",goal:"名前を探す順番を決め、台帳の番号と置き場所を確かめよう。",person:'lira',
   choiceLabels:{
