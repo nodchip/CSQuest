@@ -10,7 +10,7 @@ export const pipelineCards=[
 ];
 export const compileFoldCards=['先に ２＋３ を実行し、４倍した結果を使う','数２を積む命令だけにする','計算を済ませ、結果の14を積む命令にまとめる'];
 export const linkSymbolCards=['「灯を増やす」の定義を１件だけ選んで呼出しにつなぐ','呼出しを載せた部品だけでつなぐ','同じ名前の強い定義を２件とも持つ部品をつなぐ'];
-export const relativeCallCards=['100 から 200 までの差を入れる','呼出しの次の位置105から 200 までの差を入れる','呼出し先の 200 をそのまま距離として入れる'];
+export const relativeCallCards=['100 から 200 までの差を入れる','呼出しの次の位置105から 200 までの差を入れる','仕事を頼む位置の200を、そのまま進む距離として入れる'];
 export const executableLoadCards=[
  'ファイル全部を一つの書換え可能な箱に載せ、最初の１枠から動かす',
  '命令とデータを指定された場所へ別々に置き、続くデータを０にし、開始位置から動かす',
@@ -131,8 +131,8 @@ export function runForgeSymbol(choice){
  if(choice.length!==1)return oneCard;
  const options=forgeStaticLinks(),chosen=options[choice[0]];
  const message={
-  ok:'定義が１件に決まり、配置後の呼出し先 '+options[0].target+' に結びました。',
-  missing:'呼出し先の定義が見つからず、リンクで止まります。',
+  ok:'頼める手順が一つに決まり、組み上げた後はその手順へ進む '+options[0].target+' に結びました。',
+  missing:'頼む手順が見つからず、部品をつなぐところで止まります。',
   duplicate:'同名の強い定義が複数あるため、リンクで止まります。',
  };
  return {ok:chosen.status==='ok',lines:[
@@ -157,7 +157,7 @@ export function runForgeExecutableLoad(choice){
  return {ok:choice[0]===1,lines:[
   ...segments.map(segment=>segment.kind+'。先頭 '+segment.start+'。ファイル '+segment.file.join('・')+
    '。読込み後 '+segment.memory.join('・')+'。許可 '+segment.access+'。'),
-  '最初の命令位置は '+entry+'。引数や呼出しに使うスタックを '+stack+' に用意して実行します。',
+  '最初の命令位置は '+entry+'。渡す数や戻る場所を置く作業枠を '+stack+' に用意して実行します。',
   'ローダーは実行ファイルの配置情報から領域を用意し、ファイルのデータがない末尾を０で初期化します。',
  ]};
 }
