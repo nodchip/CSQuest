@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,1,2]);
  assert.deepEqual(trials.signals.run([trials.signals.answer].flat()).plot.rows.map(r=>r[0]),["子プロセスが定期的に返事をする","新しい注文の確定を知らせる"]);
  assert.deepEqual(trials.restart.run([trials.restart.answer].flat()).plot.rows.map(r=>r[1]),["終了コード31","oil:4、ink:2","終了コード0"]);
- assert.deepEqual(trials.scope.run([trials.scope.answer].flat()).plot.rows.map(r=>r[0]),["一つのサービスの処理","記憶装置や通信装置の状態","カーネルや機器のため全体が使えない"]);
+ assert.deepEqual(trials.scope.run([trials.scope.answer].flat()).plot.rows.map(r=>r[0]),["一つのサービスの処理","記憶装置や通信装置の状態","管理の土台や機器に問題があり、全体が使えない"]);
  assert.deepEqual(trials.policy.run([trials.policy.answer].flat()).plot.rows.map(r=>r[0]),["いつ終了・再開を試すか","続けて失敗したらどうするか","再開したと判断するには何を見るか"]);
 });
 
