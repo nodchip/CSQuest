@@ -36,7 +36,7 @@ const layersChoices=[
 ];
 const pathOrder=[1,3,0,2];
 const path={
- caption:'ファイルにもとづく台帳を読む例の依頼経路',
+ caption:'保管した帳面を読むときに、どこへ頼むか',
  columns:['順番','引き渡すもの','次の役割'],
  rows:[
   ['1 アプリ','台帳の指定','実行環境の読み取り機能を使う'],

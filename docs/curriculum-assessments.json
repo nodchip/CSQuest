@@ -314,7 +314,7 @@
       "files": {
         "src/library-framework.js": "a47562772de853ceb6ac245fb7e0707d0c856bfb8812f11657b6555fa6909088",
         "tests/library-framework.test.js": "e27c3bc44bde92423b16f96728bdde7af28d523dd45eb2a4b91085592c5b62ea",
-        "src/workshop-layers-of-a-tool.js": "317ea96d61e97a7aadaee8ba36ddc91afda7d9229cda153920899b6866bf2a02",
+        "src/workshop-layers-of-a-tool.js": "eae2cff3cc6d0f5e109333d305ee41f8639aac668b7c48f5ec4de34123522037",
         "tests/workshop-layers-of-a-tool.test.js": "52b85df93a90bc47df3b1bda4360da6ff2c44204330daed318503e56a4be4146"
       }
     },
