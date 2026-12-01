@@ -7531,6 +7531,10 @@ export const newEntrances={
    {...scenario("鍵を使わないリストで、それぞれの仕事が正しく進むには何を確かめますか？",workshopChooseHowToGuardSharedDrawersTrials.progress.choices,[workshopChooseHowToGuardSharedDrawersTrials.progress.answer],"いつ更新されるか、誰かが進めるか、外した項目の使い手がいないかを見ます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-progress"},
   ]},
  'workshop-keep-the-access-paths-safe':{region:'workshop',title:"受付も集計も続けられるように、工房を守る",goal:"記録と利用できる資源を確認し、必要な仕事を残そう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"一つの保護の方法で中央の計算台、記憶、ディスクをすべて同じ単位で制限します。"},
+   2:{"0":"20％という上限を作業台の管理役のグループ設定で確認し、予定どおりの実行量かは別の検証で確かめます。","1":"上限を登録すると、グループ内の一人ひとりに必ず中央の計算台の20％が保証されます。"},
+  },
   endingAlt:"工房で、管理係が使う場所を案内し、別の場所では仲間が受付と集計をそれぞれ続けている。",
   intro:"道具が増えた工房では、台帳の持ち主と、台帳を使ってよい人を確かめます。長い集計が始まると、新しい注文の受付も待たされるようになりました。読み書きの権限と、仕事を続けるために必要な時間や記憶を守りましょう。",
   lesson:"OSは扱ってよい記録を制限し、作業に割り当てる資源を管理します。機密性、完全性、可用性を守るため、権限の確認、分離、更新の検証、CPUや記憶などの利用制限、回復の手段を組み合わせます。利用の上限を設定したら、通常の受付が続くかも確かめます。",
