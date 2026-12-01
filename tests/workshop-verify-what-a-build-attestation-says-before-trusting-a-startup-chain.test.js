@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=buildAttestationAndTrustedBoot;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["信頼を設定した製造元または作成環境が署名したか","受け取った部品と証明が同じ対象を指すか","許可した環境、入力、予定した版に合うか","実際に必要な条件で試した結果があるか"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["保護された信頼の基点から次の部品を確認し、検査に失敗すれば所定の復旧へ","開封や改変に備え、秘密鍵を扱う範囲と権限を限る","仮想機械やコンテナが共有する基盤を調べる。一般的なコンテナはホストのカーネルを共有する"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["保護された信頼の基点から次の部品を確認し、検査に失敗すれば所定の復旧へ","開封や改変に備え、秘密鍵を扱う範囲と権限を限る","設備ごと分ける場合と管理を共用する場合で、どこまで土台が共通かを調べる。管理を共用して仕事を分ける場合、貸す側の土台を使うことが多い"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
