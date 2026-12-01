@@ -23,7 +23,7 @@ export const legacyQuestTitles={
   "archive-listjourney-compare": "二つの鎖の作り方を比べる",
   "workshop-lambdajourney-simple": "名前を返す巻物を使う",
   "workshop-lambdajourney-capture": "内側の受け口に別の名をつける",
-  "workshop-lambdajourney-compare": "二つの巻物を比べる",
+  "workshop-lambdajourney-compare": "受け口の名前を変える理由を調べる",
   "workshop-streamjourney-eager": "先に灯を全部作る",
   "workshop-streamjourney-lazy": "必要な灯だけ作る",
   "workshop-streamjourney-infinite": "尽きない灯の列を比べる",
