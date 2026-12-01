@@ -7586,9 +7586,12 @@ export const newEntrances={
    {...scenario("鍵や宛先を確かめるとき、何を変えず何を使い回さないようにしますか？",workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.choices,[workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.answer],"署名を確かめる鍵と、秘密にする鍵には違いがあります。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-keyHandling"},
   ]},
  'workshop-different-locks-for-different-doors':{region:'workshop',title:"公開の掲示と、担当しか読めない台帳を別々に守る",goal:"誰が何を使うかを決め、受付と記録と起動をそれぞれ守ろう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"記録を保管する道具に封をするだけで、誰がどの台帳を読んでよいかは決めません。"},
+  },
   endingAlt:"工房の仲間が公開の窓口を開けたまま、担当する人だけが使う台帳を別の場所に保管する。",
   intro:"工房の玄関では誰でも掲示を見られます。奥の台帳は担当の係だけが読み、変更を確定する人も限ります。窓口の権限だけでなく、台帳を置く媒体や工房の装置が起動するときに、どう守るかも決めてください。",
-  lesson:"安全なシステムでは、本人の確認と操作の許可を分け、役割が使う最低限の権限を与えます。受付の前後、保存媒体、起動など別の境界に応じて、暗号や署名の検証、権限の確認を組み合わせます。失敗を監視しても、鍵や記録の秘密はログに残しません。",
+  lesson:"安全なシステムでは、本人の確認と操作の許可を分け、役割が使う最低限の権限を与えます。受付の前後、保存媒体、起動など別の境界に応じて、暗号や署名の検証、権限の確認を組み合わせます。失敗を監視しても、鍵や記録の秘密はログに残しません。保存媒体を暗号化しても、開いた台帳を誰が読めるかは、認可などで別に決めます。",
   scenarios:[
    {...scenario("旅人、作業係、管理係には何をできるようにしますか？",workshopDifferentLocksForDifferentDoorsTrials.access.choices,[workshopDifferentLocksForDifferentDoorsTrials.access.answer],"読む範囲と、変更を確定する権限を分けます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-access"},
    {...scenario("受付の検査だけで、媒体の内容や新しい起動部品も守れますか？",workshopDifferentLocksForDifferentDoorsTrials.layers.choices,[workshopDifferentLocksForDifferentDoorsTrials.layers.answer],"同じ台帳に違う道から触れる場合を考えます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-layers"},
