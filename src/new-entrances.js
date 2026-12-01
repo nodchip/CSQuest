@@ -5604,6 +5604,9 @@ export const newEntrances={
    {...sequence('この巻物の規則では、宣言が現れてから名前を使えます。ブロックの内外で、各行の名前を宣言に結びつける手順を組んでください。',workshopBindingPathsTrials.analysis.choices,workshopBindingPathsTrials.analysis.answer,'ブロックに入るときの環境、順に読む宣言、名前を探した結果の順を考えます。'),operationTrial:'fpl-workshop-binding-paths-analysis'},
   ]},
  'workshop-shared-lanterns':{region:'workshop',title:'灯りの数が知らない間に変わる理由を探す',goal:'大域・非局所・別名による更新を追い、呼ぶ側から見える計算に直そう。',person:'lira',
+  choiceLabels:{
+   3:{"2":"答えを返すときに工房全体の箱も書き換えれば、同じものを渡すたびに同じ答えが返ります。"},
+  },
   endingAlt:'旅人が木の机で小さな光の玉を載せた盆を精霊と受け渡し、背後の共有の引き出しは閉まっている。',
   intro:'工房の灯りを数える巻物は、続けて使うと、前に数えた灯りまで参照します。別々の仕事で同じ値を使えるように、どの帳面が更新されたかを見つけて、値の渡し方を直してください。',
   lesson:'関数の副作用には、結果を返すほかに別の場所の値を変えることが含まれます。大域の変数、外側の関数で作った非局所の変数、別名で共有する箱を更新すると、ほかの処理から見える値が変わることがあります。値を引数で受け取って変更後の値を返すと、呼ぶ側が状態を引き継ぐ順を選べます。',

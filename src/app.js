@@ -9886,7 +9886,7 @@ const operationTrials={
  'fpl-workshop-stored-steps-invalidation':{button:'workshop-stored-steps-trial',label:'保存した合計を帳面の版に合わせる',success:'保存した合計と入力の版の対応を保てました。',run:workshopStoredStepsTrials.invalidation.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-lanterns-global':{button:'workshop-shared-lanterns-trial',label:'大域の帳面を更新した結果を追う',success:'後の呼び出しが、先に書き換えた値を読むと分かりました。',run:workshopSharedLanternsTrials.global.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-lanterns-nonlocal':{button:'workshop-shared-lanterns-trial',label:'外側の変数を持つ数取りを比べる',success:'二つの数取りが、それぞれ別の外側の値を持つと分かりました。',run:workshopSharedLanternsTrials.nonlocal.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-lanterns-nonlocal':{button:'workshop-shared-lanterns-trial',label:'外側の作業で使った値を覚えている数取りを比べる',success:'二つの数取りが、それぞれ別の外側の値を持つと分かりました。',run:workshopSharedLanternsTrials.nonlocal.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-lanterns-alias':{button:'workshop-shared-lanterns-trial',label:'札の別名と箱の複製を比べる',success:'共有している場合だけ、片方からの更新がもう片方に見えました。',run:workshopSharedLanternsTrials.alias.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-lanterns-repair':{button:'workshop-shared-lanterns-trial',label:'値を渡して受け取る計算に直す',success:'別々の計算も、値を順に引き継ぐ計算も、呼ぶ側で選べるようになりました。',run:workshopSharedLanternsTrials.repair.run,draw:drawNoticeLogicTable},
 
