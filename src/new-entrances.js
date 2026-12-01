@@ -15865,9 +15865,12 @@ export const newEntrances={
    {...scenario("件数の少ない道は安全とみなして案内を変え続けると、何を見落としますか？",warningFeedbackEmergence.review.choices,[warningFeedbackEmergence.review.answer],"次の判断に戻る情報"),operationTrial:"fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-review"},
   ]},
  'workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident':{region:'workshop',title:"原本に手を加えず、港の案内が止まった理由を記録から調べよう",goal:"記録を守って取得し、複数の情報と照合し、言える範囲を報告します。",person:'lira',
+  choiceLabels:{
+   1:{"0":"照合の印が同じなので、二つの窓口の記録が示すことはすべて正しいと判断する"},
+  },
   endingAlt:"港の掲示が変わったと連絡がありました。調べる係には、時刻表の原本と写し、別の受付が残した観測があります。",
   intro:"港の掲示が変わったと連絡がありました。調べる係には、時刻表の原本と写し、別の受付が残した観測があります。",
-  lesson:"デジタル調査では、許可された範囲で記録を取得・保全し、確認済みの写しから事実を調べます。道具の結果、独立した記録、残る仮説を分けて報告します。",
+  lesson:"デジタル調査では、許可された範囲で記録を取得・保全し、確認済みの写しから事実を調べます。道具の結果、独立した記録、残る仮説を分けて報告します。信頼できる値とのハッシュ照合で写しが同じか調べても、記録の内容にある主張まで正しいと判断することはできません。",
   scenarios:[
    {...scenario("調査に使える原本が届きました。どこから始めますか？",harborInvestigationProcess.observe.choices,[harborInvestigationProcess.observe.answer],"調べる前に決める条件"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-observe"},
    {...scenario("控えを照らし合わせるための印は一致しましたが、二つの窓口に残った書き換え時刻は違います。分かったことをどう報告しますか？",harborInvestigationProcess.review.choices,[harborInvestigationProcess.review.answer],"道具から得た観測"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-review"},
