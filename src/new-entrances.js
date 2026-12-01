@@ -14685,6 +14685,9 @@ export const newEntrances={
    {...scenario("内部で安全に扱えることと、利用者の確認が必要なことをどう分けますか？",apiActionableErrorsAndReliableRecovery.review.choices,[apiActionableErrorsAndReliableRecovery.review.answer],"回復できる条件を確かめる"),operationTrial:"fpl-workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it-review"},
   ]},
  'workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation':{region:'workshop',title:"予約の種類、保存する情報、やりとりを別の図に表そう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"部品のつくりと動き方を分け、道具の設計の約束、保存する記録どうしの関係、頼む順番をそれぞれ示す","1":"頼む順番を示す図だけで、各予約を見分ける目印や、すべての設計が持つ欄まで表したとする","2":"道具の設計の数が分かれば、いつどの手順に頼むかは調べなくてよい"},
+  },
   endingAlt:"工房は『一つの便にいくつもの予約があり、一件の予約は一つの便のもの』という説明を受け取りました。何を示したいかで図を使い分けます。",
   intro:"工房は『一つの便にいくつもの予約があり、一件の予約は一つの便のもの』という説明を受け取りました。何を示したいかで図を使い分けます。",
   lesson:"構造のモデルはクラスや保存する実体の関係を表し、振る舞いのモデルは部品がどんな順にやりとりするかを表します。目的に応じてクラス図、ER図、シーケンス図を使い、言葉から対象、関係する数、操作を確認します。",
