@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2,1]);
  assert.deepEqual(trials.early.run([trials.early.answer].flat()).plot.rows.map(r=>r[2]),["相手が誰かを対話から見分ける模倣ゲームを論じる","翌年の研究会で、言語、抽象化、問題解決、学習などを研究する計画"]);
  assert.deepEqual(trials.rules.run([trials.rules.answer].flat()).plot.rows.map(r=>r[2]),["計算機の注文から足りない部品を調べる","候補を比べて目的に合うものを探す"]);
- assert.deepEqual(trials.learning.run([trials.learning.answer].flat()).plot.rows.map(r=>r[2]),["畳み込みニューラルネットワークを訓練して画像を分類","注意の仕組みを中心にしたモデルで機械翻訳を評価"]);
+ assert.deepEqual(trials.learning.run([trials.learning.answer].flat()).plot.rows.map(r=>r[2]),["畳み込みつながりに重みを付けた計算の網を訓練して画像を分類","注意の仕組みを中心にしたモデルで機械翻訳を評価"]);
  assert.deepEqual(trials.mixed.run([trials.mixed.answer].flat()).plot.rows.map(r=>r[1]),["学習で補助の構成を提案し、記号規則で証明の手順を探す","問題の表現、探索、学習、性能の評価"]);
 });
 
