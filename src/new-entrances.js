@@ -8485,6 +8485,10 @@ export const newEntrances={
    {...scenario("作った加算回路を検査し、合成した後にどんなことが残りますか？",workshopBuildACircuitThatFollowsTheInputsTrials.check.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.check.answer],"すべての入力が合うことと、装置が決められた時間で動くことを分けます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-check"},
   ]},
  'workshop-build-a-clocked-calculation-bench':{region:'workshop',title:"鐘の合図で動く計算台を組む",goal:"部品を選び、命令が進むごとに何が変わるか確かめよう。",person:'lira',
+  choiceLabels:{
+   2:{"1":"計算台の手元の箱が0でなくても、次は命令6を読む"},
+   3:{"2":"この結果で、どんな中央の計算台でも命令や配線が正しいと判断する"},
+  },
   endingAlt:"職人と仲間が、工房の計算台で作業レジスタと仕分け棚の灯りを順に確認している。",
   intro:"計算台には、今の数を覚える場所と、保存した数を後から取り出す棚が必要です。工房の合図で一つずつ命令を進め、計算と保存を確かめましょう。",
   briefing:"クロックの合図に合わせて計算台の状態を更新します。",
