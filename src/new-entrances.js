@@ -7511,10 +7511,13 @@ export const newEntrances={
    {...scenario("通信を待つ工程も長いとき、どの記録を合わせて見ますか？",workshopListenForTheBusyStepTrials.interpretation.choices,[workshopListenForTheBusyStepTrials.interpretation.answer],"CPUが働く時間と、機械が待つ時間を分けます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-interpretation"},
   ]},
  'workshop-test-one-ledger-setting':{region:'workshop',title:"台帳を探す速さを、設定を一つずつ変えて測る",goal:"同じ台帳を使い、窓口で返事を待つ時間と、係が台帳を調べる手順を比べる。",person:'lira',
+  choiceLabels:{
+   1:{"1":"同じ頼み方で台帳の答えと処理時間を記録し、時間の真ん中の値と、どの道筋で調べたかを比べる"},
+  },
   endingAlt:"工房の仲間が検索用の控えのある台帳ともう一つを並べ、同じ注文に答える時間を比べる。",
   intro:"二つの台帳から同じ印の行を探して組にするの。目印を作る設定だけを変えると、品を見つける時間が変わるかしら？",
   briefing:"データベースには検索用の索引を自動で作る設定があります。設定の影響を比べるため、ほかのどの条件をそろえ、どこで時間を測るかを決めます。",
-  lesson:"階層のあるシステムでは、アプリで見える時間と、内部の実行計画は別の記録です。負荷と答えをそろえ、設定を一つ変えて繰り返します。実行計画が複数箇所で変わった場合は、設定の効果を測ったと言えますが、その中の一つだけの効果を知るには別の試験が必要です。",
+  lesson:"階層のあるシステムでは、アプリで見える時間と、内部の実行計画は別の記録です。負荷と答えをそろえ、設定を一つ変えて繰り返します。実行計画が複数箇所で変わった場合は、設定の効果を測ったと言えますが、その中の一つだけの効果を知るには別の試験が必要です。同じ SQL を繰り返して正答が同じか確認し、実行時間の中央値と実行計画を比べます。",
   scenarios:[
    {...scenario("自動索引の設定で速さが変わったと判断するには、何をそろえますか？",workshopTestOneLedgerSettingTrials.tests.choices,[workshopTestOneLedgerSettingTrials.tests.answer],"変更する設定と、同じにする仕事を分けます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-tests"},
    {...sequence("準備から結果の比較まで、どの順で試しますか？",workshopTestOneLedgerSettingTrials.prepare.choices,workshopTestOneLedgerSettingTrials.prepare.answer,"同じ仕事を始める前に、測る区間と条件を決めます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-prepare"},
