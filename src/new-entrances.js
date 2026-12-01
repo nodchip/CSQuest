@@ -6476,6 +6476,9 @@ export const newEntrances={
    {...scenario("三つの仕組みは、処理の流れをどう変えますか？",workshopRestartedRoutesTrials.compare.choices,[workshopRestartedRoutesTrials.compare.answer],"いつ次へ進むかと、記録が残るかを比べます。"),operationTrial:"fpl-workshop-restarted-routes-compare"},
   ]},
  'workshop-two-character-tools':{region:'workshop',title:"品と台の組合せで道具を選ぶ",goal:"機能を共用する仕組みと、呼ぶ操作を決める仕組みを使い分けよう。",person:'lira',
+  choiceLabels:{
+   3:{"0":"二つの道具に合う仕事を選ぶ場合も、どんな道具を渡されたかに関係なく、元になった設計を探す順番だけで決めます。","1":"元になった設計を探す順、道具が備えるべき操作の約束、渡された二つの道具に合わせて手順を選ぶ方法は、用途が違います。","2":"道具が備える操作の約束が二つあれば、渡された二つの道具に合わせて手順を選ぶのと同じ動きになります。"},
+  },
   endingAlt:"二組の職人が品と台を持ち込み、係が使う道具を選ぶ。",
   intro:"共通の点検機能を受け継ぎながら、品と台に合う固定具も選びたいそうです。",
   lesson:"多重継承やミックスインで機能を組み合わせ、トレイトで型が使える操作を表します。多重メソッドでは、渡した複数の引数の種類から処理を選べます。",
