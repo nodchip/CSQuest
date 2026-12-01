@@ -7270,10 +7270,16 @@ export const newEntrances={
    {...sequence("異常を確認してから窓口に伝えるまではどう進みますか？",workshopReadTheIncidentBeforeNamingItTrials.response.choices,workshopReadTheIncidentBeforeNamingItTrials.response.answer,"事実や秘密を扱う範囲を考えます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-response"},
   ]},
  'workshop-an-operating-system-between-tools':{region:'workshop',title:"共通の機械で、いくつもの道具が働く仕組みを調べる",goal:"同じ機械で複数の道具が働くとき、記録や装置を誰が取り持つかを調べる",person:'lira',
+  choiceLabels:{
+   0:{"1":"使う人の道具が用途ごとの仕事を決め、作業台の管理役が資源と装置の窓口をいくつもの道具に提供します。","2":"作業台の管理役が灯油の意味と使う人への案内まで自動で決めます。"},
+   1:{"0":"作業台の管理役には画面だけあればよく、実行する処理や記録の扱いは不要です。","1":"作業台の管理役の窓口は保存の時だけ使い、中央の計算台や入力装置とは関係がありません。"},
+   2:{"0":"書き込んだ道具が仕事を終えても、別の仕事から同じ帳面を開いて値を読めます。","1":"書き込んだ道具が仕事を終えると、保管した帳面も必ず消えます。","2":"別の道具で同じ帳面を読んだら、道具が進める仕事も必ず同じです。"},
+   3:{"0":"帳面の名前が同じなら、誰の道具か確かめずにすべて開きます。","1":"表示や使うデータは使う人の道具が選び、中央の計算台、装置、保存した記録を使うことは作業台の管理役に依頼します。"},
+  },
   endingAlt:"工房でいくつもの道具が共通の制御装置を通して入力を受け取り、記録を保存する。",
   intro:"工房では、同じ機械を灯油の記録や注文の整理に使います。道具を交換しても前の記録は残り、別の道具からも開けます。小さな動力や記録箱をどう分けて、道具が同じ機械を使えるかを調べてください。",
   briefing:"実行する処理、入力、装置、保存をOSがどう取り持つかを見よう。",
-  lesson:"オペレーティングシステム（OS）は、用途の違うアプリが共通のハードウェアを使えるよう仲介します。プロセスにCPUと主記憶を割り当て、利用者や装置との入出力、データの保存、権限を扱います。アプリが決める仕事と、OSの共通機能を分けると、同じ機械で用途を変えられます。",
+  lesson:"オペレーティングシステム（OS）は、用途の違うアプリが共通のハードウェアを使えるよう仲介します。プロセスにCPUと主記憶を割り当て、利用者や装置との入出力、データの保存、権限を扱います。アプリが決める仕事と、OSの共通機能を分けると、同じ機械で用途を変えられます。ファイルへ保存した値は、書き込んだプロセスが終わっても、別のプロセスから開いて読めます。",
   scenarios:[
    {...scenario("灯油の記録を読む道具と、注文を並べる道具が、同じ機械を使うには？",workshopAnOperatingSystemBetweenToolsTrials.shared.choices,[workshopAnOperatingSystemBetweenToolsTrials.shared.answer],"道具に共通するものと、それぞれで決めることを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-shared"},
    {...scenario("人が道具を使ってから記録が残るまで、ほかの道具と共通の仕組みはどの仕事を引き受けますか？",workshopAnOperatingSystemBetweenToolsTrials.functions.choices,[workshopAnOperatingSystemBetweenToolsTrials.functions.answer],"人、装置、使う資源、後で読む記録を考えます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-functions"},
