@@ -10979,7 +10979,7 @@ export const newEntrances={
   },
   endingAlt:"市場の係が少ない枚数の組を示し、工房の係が時間の重ならない仕事札を広げている。",
   intro:"市場で小さな札を選び、工房では時間が重ならない仕事を選びます。どちらも目の前のよい候補を先に選ぶと、最後までうまくいくでしょうか。",
-  lesson:"貪欲法では、その段階でよいと判断した候補を選びます。最適になることを言うには、選んでも最良の結果を失わない理由が要ります。時間の重ならない仕事を多く選ぶ例では、最初の仕事を早く終わる候補に替えても後の仕事を妨げません。額面が1、3、4の例では最大から選んでも最少枚数になりません。",
+  lesson:"貪欲法では、その段階でよいと判断した候補を選びます。最適になることを言うには、選んでも最良の結果を失わない理由が要ります。時間の重ならない仕事を多く選ぶ例では、最初の仕事を早く終わる候補に替えても後の仕事を妨げません。額面が1、3、4の例では最大から選んでも最少枚数になりません。 局所最適は、周囲の候補を比べた範囲で最良であることを指します。全体で最良の大域最適と一致するとは限りません。",
   scenarios:[
    {...scenario("価値6をできるだけ少ない札で作ります。最大から選ぶと最少ですか？",greedyCounterexampleAndExchange.coins.choices,[greedyCounterexampleAndExchange.coins.answer],"少ない組が他にないか比べます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-coins"},
    {...scenario("重ならない仕事を多く選びます。最初にどれを選びますか？",greedyCounterexampleAndExchange.intervals.choices,[greedyCounterexampleAndExchange.intervals.answer],"後の仕事を選べる時間を考えます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-intervals"},
