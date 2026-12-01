@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-check-real-handwriting-data-for-bias-at-each-decision-stage":[["test:unseen", "run", "test:copied", "run"], ["strokes:normal", "digit:3", "run", "strokes:thin", "run", "digit:5", "run", "digit:8", "run"], ["review:auto", "run", "review:hand", "run"]],
+  "workshop-read-a-convolution-filter-and-reuse-it-across-an-image":[["image:rise", "run", "image:fall", "run", "image:even", "run"], ["edge:left", "run", "edge:right", "run"], ["shape:stripe", "run", "shape:square", "run"]],
+  "workshop-compare-recurrent-memory-causal-attention-and-generative-output":[["row:early", "run", "row:late", "run"], ["scope:past", "run", "scope:all", "run"], ["device:memory", "row:early", "run", "device:refer", "run", "row:late", "run", "device:memory", "run"]],
   "workshop-choose-the-learning-style-and-tell-ai-from-deep-learning":[["mode:labels", "run", "mode:drawings", "run", "mode:reward", "run"], ["tool:map", "run", "tool:sorter", "run", "tool:picture", "run"], ["word:common", "run", "word:other", "run"]],
   "workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed":[["input:0", "run", "input:2", "run"], ["record:old", "search:both", "run", "record:added", "search:short", "run", "search:both", "run", "record:ridge", "run"], ["script:late", "budget:3", "run", "script:repeat", "run", "script:late", "budget:5", "run"]],
   "workshop-trace-a-readable-model-and-find-what-it-cannot-see":[["mend:no", "gate:unknown", "run", "mend:yes", "run", "mend:no", "gate:open", "run", "gate:shut", "run"], ["method:bag", "run", "method:links", "run"], ["rule:forward", "run", "rule:hold", "run"]],
