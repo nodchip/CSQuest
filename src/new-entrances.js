@@ -9473,7 +9473,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("台Aが14を書いたあと、台Bはどうやって新しい値を読みますか？",tradeOldCopyForCurrent.copies.choices,[tradeOldCopyForCurrent.copies.answer],"右の台の写しがSのままか、Iに変わるかをたどります。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-copies"},
    {...scenario("記録が別の装置の記憶にある時は、何を待ってから使いますか？",tradeOldCopyForCurrent.handoff.choices,[tradeOldCopyForCurrent.handoff.answer],"更新した値が何によってコピー先に届くかを見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-handoff"},
-   {...scenario("二人が別の値を書いているのに、どうして持ち主が交代しますか？",tradeOldCopyForCurrent.sharing.choices,[tradeOldCopyForCurrent.sharing.answer],"変数は別でも、同じキャッシュ行に置いていないか見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-sharing"},
+   {...scenario("二人が別の値を書いているのに、どうして持ち主が交代しますか？",tradeOldCopyForCurrent.sharing.choices,[tradeOldCopyForCurrent.sharing.answer],"別々の値でも、手元へ一度に写す同じ区画に載っていないか見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-sharing"},
    {...scenario("三つの観測を調べる時、同じ対処でよいですか？",tradeOldCopyForCurrent.diagnose.choices,[tradeOldCopyForCurrent.diagnose.answer],"古い写し、失った更新、増えたやり取りを分けます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-diagnose"},
   ]},
  'workshop-send-each-number-through-the-multiply-grid':{region:'workshop',title:"格子の計算台で二枚の数表を掛ける",resultTitle:"計算台の格子から積が届きました",goal:"数表を格子に通して掛け合わせ、どの注文を計算台に預けるか選ぶ",person:'lira',
