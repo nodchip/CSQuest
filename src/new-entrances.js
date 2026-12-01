@@ -6677,7 +6677,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("作業中の札の並びを、後まで使える別の棚に写します。その棚を指す別名から最初の値を A から B へ変えると、どこが変わりますか？",workshopTravellingCodeTrials.storage.choices,[workshopTravellingCodeTrials.storage.answer],'値のコピーと、同じ場所を指す別名を区別します。'),operationTrial:'fpl-workshop-travelling-code-storage'},
    {...scenario("印を A、0、é を表す２バイト分、0 の順に置きます。最初の0で止める方法と、先頭の４バイトを読む方法では、それぞれどこまで読みますか？",workshopTravellingCodeTrials.text.choices,[workshopTravellingCodeTrials.text.answer],'途中の0は、長さを使う場合にも終わりとは限りません。'),operationTrial:'fpl-workshop-travelling-code-text'},
-   {...scenario('同じ WebAssembly のコードを A と B に読み込みました。どちらも初期値7です。Aの値を12にすると、同じ相対番地をBで読んだ値はどうなりますか？',workshopTravellingCodeTrials.machine.choices,[workshopTravellingCodeTrials.machine.answer],'同じ番号が、別のメモリを指す場合を考えます。'),operationTrial:'fpl-workshop-travelling-code-machine'},
+   {...scenario('同じ WebAssembly のコードを A と B に読み込みました。どちらも初期値7です。Aの値を12にすると、同じ相対番地をBで読んだ値はどうなりますか？',workshopTravellingCodeTrials.machine.choices,[workshopTravellingCodeTrials.machine.answer],'同じ番地でも、使う部屋が違えば別の記録を指すことがあります。'),operationTrial:'fpl-workshop-travelling-code-machine'},
    {...scenario('別に翻訳したコードが catalog_count を使います。コードやデータを置く場所を決めるとき、何をつなぎ、結果をどう検証しますか？',workshopTravellingCodeTrials.linkage.choices,[workshopTravellingCodeTrials.linkage.answer],'翻訳した時点で、外部の名前がどの記録を指すか分かるかを確かめます。'),operationTrial:'fpl-workshop-travelling-code-linkage'},
   ]},
  'workshop-machine-trays':{region:'workshop',title:'作業の呼出しを重ね、別の箱で数える',goal:'呼出しの枠と、別に確保した箱を片付ける時点を分けよう。',person:'lira',

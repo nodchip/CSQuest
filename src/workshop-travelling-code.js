@@ -9,12 +9,12 @@ const storage={
  columns:['場所・参照','指すもの','先頭の値'],
  rows:[
   ['スタックの配列','呼出しで使うバイト列',String.fromCodePoint(frame[0])],
-  ['ヒープの配列','コピーを置いた別の領域',String.fromCodePoint(heap[0])],
-  ['ヒープを指す別名','同じヒープの領域を指す',String.fromCodePoint(alias[0])],
+  ['別に置き場を取った列','コピーを置いた別の領域',String.fromCodePoint(heap[0])],
+  ['別の名で同じ場所を指す札','同じ置き場を指す',String.fromCodePoint(alias[0])],
  ],
 };
 const text={
- caption:'同じバイト列のどこを文字列として読むか',
+ caption:'同じ印の列のどこまでを文字として読むか',
  columns:['表現','何を記録するか','読んだ結果'],
  rows:[
   ['終端の0がある C 文字列','最初の0まで',decoder.decode(frame.subarray(0,zero))+'／'+zero+'バイト'],
@@ -32,7 +32,7 @@ const machine={
  ],
 };
 const linkage={
- caption:'固定の名前は、実行可能なファイルを作るときに解決する',
+ caption:'道具を動かせる形に組むとき、固定の名前を実際の場所と結ぶ',
  columns:['段階','コードや値を置く場所','確認'],
  rows:[
   ['別々に翻訳','外部の catalog_count を参照する情報','コード側は参照用の欄の位置を使う'],
@@ -48,8 +48,8 @@ function step(choices,answer,feedback,plot){
 }
 export const workshopTravellingCodeTrials={
  storage:step([
-  'ヒープにコピーすると、元のスタックの配列が同じ場所になります。',
-  'ヒープにコピーした配列だけが変わります。その同じ領域を指す別名からも、変更した値を読めます。',
+  '列を別の置き場へ写すと、元の作業枠にある列も同じ場所になります。',
+  '別の置き場に写した列だけが変わります。その置き場を別の名で指す札からも、変えた値を読めます。',
   '別名が一つ増えると、配列の内容が自動で二つコピーされます。',
  ],1,[
   'コピーして別に置いた二つの配列は、別の場所を使います。',
