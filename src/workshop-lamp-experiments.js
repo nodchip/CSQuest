@@ -23,7 +23,7 @@ function lampColors(brightness){
   const colors={'#':rim,'.':outside,'+':glass,'*':flame};
   return lantern.join('').split('').map(symbol=>colors[symbol]);
 }
-const lampPicture=brightness=>colorGrid(lampColors(brightness),7,'灯りの強さ '+asPercent(brightness),12);
+export const lampPicture=brightness=>colorGrid(lampColors(brightness),7,'灯りの強さ '+asPercent(brightness),12);
 function rowOfLamps(brightness){
   const samples=brightness.map(lampColors);
   const pixels=lantern.flatMap((_,y)=>samples.flatMap(sample=>sample.slice(y*7,(y+1)*7)));

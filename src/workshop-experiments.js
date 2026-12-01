@@ -8,6 +8,8 @@ import {workshopImageRestorationExperiments} from './workshop-image-restoration-
 import {workshopImageRecordExperiments} from './workshop-image-record-experiments.js';
 import {digitCardExperiment} from './workshop-digit-experiment.js';
 import {workshopLampExperiments} from './workshop-lamp-experiments.js';
+import {workshopConnectedToolsExperiments} from './workshop-connected-tools-experiments.js';
+import {workshopTrayExperiment} from './workshop-tray-experiment.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -178,6 +180,8 @@ const experiments = {
   ...workshopImageRecordExperiments,
   'workshop-follow-the-image-operations-of-a-trained-digit-recognition-model':digitCardExperiment,
   ...workshopLampExperiments,
+  ...workshopConnectedToolsExperiments,
+  'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package':workshopTrayExperiment,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
