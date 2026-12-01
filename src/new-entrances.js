@@ -8056,6 +8056,9 @@ export const newEntrances={
    {...scenario("後から来た仕事が続くとき、古い一件にもどう順番を回しますか？",workshopLendTheToolsInASafeOrderTrials.fairness.choices,[workshopLendTheToolsInASafeOrderTrials.fairness.answer],"待った順と時間、持ち主が工具を返す条件を見ます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-fairness"},
   ]},
  'workshop-share-the-workbench-slots':{region:'workshop',title:"空いた作業枠を次の人に渡す",goal:"台帳の鍵、残りの枠、棚に記録がある条件を使い分けよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"二人分の空きがあっても、どんなときも一人分しか許さない鍵で表します。"},
+  },
   endingAlt:"工房で、仲間が二枚の作業札を使って二つの机を交代で使い、空いた札を次の人へ渡している。",
   intro:"工房に二つの作業机ができました。机を使う人数を二人までにしながら、別の係が届いた記録を待てるようにもします。台帳を変える鍵、机の残数、記録が届いたことを区別して扱いましょう。",
   lesson:"ミューテックスは同時に変更すると困る場所を一人ずつ使うために役立ちます。セマフォは同時に使える枠の数を管理します。条件変数では、鍵を一時的に解放して知らせを待ち、戻ったら鍵を取り直して、待っていた条件が成り立つか確かめます。",
