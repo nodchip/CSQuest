@@ -9132,10 +9132,15 @@ export const newEntrances={
    {...scenario("ほかの工房にも使ってもらうなら、何を点検しますか？",sealAtRightWorkbench.compare.choices,[sealAtRightWorkbench.compare.answer],"計算の速さと、使う鍵をどこに置くか調べます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-compare"},
   ]},
  'workshop-give-each-workroom-a-separate-map':{region:'workshop',title:"一つの計算機で二つの仕事部屋を分ける",resultTitle:"二つの仕事部屋の道具が分かれました",goal:"同じ番号でも別の道具が届くように、二つの作業場の記録と権限を分ける",person:'lira',
+  choiceLabels:{
+   1:{"0":"作業台の管理役を起動できれば、すべての特権操作が実際の装置に直に届いてよい","1":"借りた作業場の管理役で行う計算と、監督役が仲介する操作を分け、装置の読み書きの範囲も確かめる"},
+   2:{"0":"別の管理の土台が必要な仕事でも、貸し出す工房の同じ土台を使えばすべて同じようにできる","1":"別の作業場に設備の動きを用意すれば、監督役や実物の装置の手入れは要らない","2":"別の管理の土台を動かせるように作業場ごとに設備を用意し、監督役など共用している部分も更新できるか確かめる"},
+   3:{"2":"現在の作業環境で機能が表示されないなら、実物の計算台にその機能がないと断定する"},
+  },
   endingAlt:"工房に作られた二つの仮想仕事部屋へ別々の通路が続き、中央の監督役が運ぶ道具を部屋ごとに管理している。",
   intro:"一台の計算機を二組で使います。それぞれに同じ札番号でも別の道具が届くようにし、計算機全体の動きを変える操作が誰に任されるか見ましょう。",
   briefing:"部屋ごとの記憶と特権操作を分け、共通の計算機で別々のOSを動かす仕組みを調べよう。",
-  lesson:"仮想化を支えるハードウェアは、ゲストOSの操作と監督役の操作を分けます。二段のアドレス変換では、ゲストが使う記憶を別々の実際の場所に割り当てます。装置の割当てと、コンテナが共有するカーネルも、どこまで隔離できるかに関わります。",
+  lesson:"仮想化を支えるハードウェアは、ゲストOSの操作と監督役の操作を分けます。二段のアドレス変換では、ゲストが使う記憶を別々の実際の場所に割り当てます。装置の割当てと、コンテナが共有するカーネルも、どこまで隔離できるかに関わります。ゲストへ見せるCPUの機能を絞ることがあるため、ゲストで機能が見えないことだけでは物理CPUの機能を判断できません。",
   scenarios:[
    {...scenario("部屋AとBで同じ番号が使われる時、外の記憶はどう割り当てますか？",eachWorkroomSeparateMap.map.choices,[eachWorkroomSeparateMap.map.answer],"内側と外側の地図を順に見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-map"},
    {...scenario("計算機全体に関わる操作は、誰が確かめますか？",eachWorkroomSeparateMap.rights.choices,[eachWorkroomSeparateMap.rights.answer],"ゲストが任される範囲と、監督役が調べる装置を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-rights"},
