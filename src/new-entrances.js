@@ -8602,6 +8602,9 @@ export const newEntrances={
    {...scenario("回路を変換した後、何を確認しますか？",twoTransfersForOneClock.limits.choices,[twoTransfersForOneClock.limits.answer],"同じ計算ができることと、実装の制約は別に調べます。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-limits"},
   ]},
  'workshop-wait-until-the-signal-can-arrive':{region:'workshop',title:"信号が届くまでの時間を測る",goal:"合図を送る間隔を選び、前の指示の結果が次の合図までに届くか確かめる。",person:'lira',
+  choiceLabels:{
+   3:{"2":"周期はゲートの個数だけで決まり、手元の箱や配線の時間は加えない"},
+  },
   endingAlt:"工房の仲間が長い導線をたどり、二段の計算台と砂時計で信号が届く時刻を確認している。",
   intro:"港向けの計算台を急いで動かしたら、ときどき古い値を読んでしまいます。信号が通る経路をたどり、次の合図までに新しい値がそろう条件を探しましょう。",
   lesson:"クロックの周期は、送信側のレジスタを出る時間、回路と配線を伝わる時間、受信側で値を安定させる時間から考えます。パイプラインで処理を分けると周期を短くできる場合があります。途中の命令が前の結果を使うときは、結果を直接渡せるか、待つ必要があるかを調べます。",
