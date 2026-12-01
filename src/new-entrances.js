@@ -11425,6 +11425,9 @@ export const newEntrances={
    {...scenario("Bの来る時刻が早まったら、二台を続けて使わせてよいかどう変わりますか？",situationEventAndIntervalsCases.change.choices,[situationEventAndIntervalsCases.change.answer],"Bが早く来たので、使う時刻が[2,5)へ変わる"),operationTrial:"fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-change"},
   ]},
  'workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan':{region:'workshop',title:"到達できる門と条件を満たす計画を探す",resultTitle:"道の問いに答える規則と、条件を満たす選択の組を使えました",goal:"道の問いに入る値を選び、東西の選択が制約を追加するとどう変わるか確かめましょう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"reach(a,Y) の Y に b、d、c を当てはめられる。探す条件に合う値を順に決めながら調べる"},
+  },
   endingAlt:"工房の職人が作業台で、道をつなぐ札と、選択肢ごとの札の組を見比べています。",
   intro:"案内帳に到達できる行き先を尋ねる規則と、東西どちらを選ぶかの条件を用意しました。問いから候補を探す場合と、条件を同時に満たす組を探す場合を比べます。",
   lesson:"Prologの問いでは、規則と事実に合う変数を探します。答え集合プログラミングでは、規則と制約から成る問題に対し、選択の組が安定モデルになるかを調べます。",
