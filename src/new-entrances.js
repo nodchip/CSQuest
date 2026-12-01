@@ -12394,6 +12394,9 @@ export const newEntrances={
    {...scenario("事前の割合が変わるとどうなり、どんな順で札を生成できますか？",WorkshopNaiveBayesOdds.generate.choices,[WorkshopNaiveBayesOdds.generate.answer],"係が違う日にこの模型を使う"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-generate"},
   ]},
  'workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types':{region:'workshop',title:"観測から隠れた原因を推定する図を比べる",resultTitle:"観測を結ぶ見えない条件を図から推定した",goal:"条件と観測の関係で雨の見込みを計算し、向きのない図との使い分けを確かめてください。",person:'lira',
+  choiceLabels:{
+   2:{"1":"矢印の向きをなくせば、どの値も互いに関係なく決まる"},
+  },
   endingAlt:"見えない雨と二つの手掛かりを糸でつなぎ、原因役の札を読む工房の係",
   intro:"工房の窓が曇り、地面も濡れました。二つには共通の原因がありそうです。別の掲示では、原因を決めずに隣の相性だけを表します。",
   lesson:"グラフィカルモデルは、どんな変数が直接結びつくかを図にします。有向のベイズネットでは親に条件を付けた確率を使い、無向の模型は隣どうしの因子から全体の確率を表せます。",
