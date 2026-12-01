@@ -15248,6 +15248,9 @@ export const newEntrances={
    {...scenario("二つの確認窓口が同じ台帳から答えると分かったら、どう判断しますか？",archiveTrustEvidence.review.choices,[archiveTrustEvidence.review.answer],"確認先の依存関係"),operationTrial:"fpl-workshop-review-evidence-before-trusting-an-external-archive-review"},
   ]},
  'workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service':{region:'workshop',title:"掲示、保管、持ち歩く道具で、港の記録を分けて守ろう",goal:"三か所で必要な保護を組にし、紛失時に何が残るかを確かめます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"保管庫で使う許しを取り消し、手元に何が残り得るか確かめる。前もって封をすることと、持つ記録を減らすことの効果も調べる"},
+  },
   endingAlt:"港の掲示は誰でも読み、受付は保管庫へ名簿を送り、見回り係は外で利用します。見回りの道具はなくすこともあります。",
   intro:"港の掲示は誰でも読み、受付は保管庫へ名簿を送り、見回り係は外で利用します。見回りの道具はなくすこともあります。",
   lesson:"端末が紛失しても、保管庫の認可は取り消せます。端末に保存済みの記録には保持範囲、期限、暗号化を先に決め、公開画面には公開用のデータだけを渡します。",
