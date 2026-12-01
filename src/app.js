@@ -9665,7 +9665,7 @@ const operationTrials={
  'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外から届いた合図と、指示書の中で出した合図を比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,reference:workshopTwoNewsSourcesTrials.source.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-brief-signals-compare':{button:'workshop-brief-signals-trial',label:'決まった時刻の見回りと通知を比べる',success:'一瞬だけの点灯を、通知があれば確かめられました。',run:workshopBriefSignalsTrials.compare.run,reference:workshopBriefSignalsTrials.compare.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの場面で、異なる発生源と処理を見分けられました。',run:workshopBriefSignalsTrials.use.run,reference:workshopBriefSignalsTrials.use.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの知らせがどこから届き、受け取った側が何をするか確かめられました。',run:workshopBriefSignalsTrials.use.run,reference:workshopBriefSignalsTrials.use.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-brief-signals-choose':{button:'workshop-brief-signals-trial',label:'外からの出来事に合う方式を選ぶ',success:'必要な情報に合わせて見回り・通知・記録を選べました。',run:workshopBriefSignalsTrials.choose.run,reference:workshopBriefSignalsTrials.choose.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-checked-scripts-modes':{button:'workshop-checked-scripts-trial',label:'二つの仕事に共通するスクリプトを選ぶ',success:'読み取りと形式の検査を使い回せました。',run:workshopCheckedScriptsTrials.modes.run,reference:workshopCheckedScriptsTrials.modes.reference,draw:drawNoticeLogicTable},
