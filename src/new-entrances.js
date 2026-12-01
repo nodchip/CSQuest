@@ -6590,9 +6590,13 @@ export const newEntrances={
    {...scenario("同じ仕事に、動かせる形へ直すときと、作業台へ読み込むときの二通りで記録の仕掛けを足します。動いたときの記録と、元からある動作用の巻物は、それぞれどうなりますか？",workshopWovenRecordsTrials.logs.choices,[workshopWovenRecordsTrials.logs.answer],'実行したものと、保存されているファイルを別々に調べます。'),operationTrial:'fpl-workshop-woven-records-logs'},
   ]},
  'workshop-marked-tools':{region:'workshop',title:'記録する道具に目印を付け、確認する係を置く',goal:'目印を読む方法と、共通の処理を明示して呼ぶ方法を比べよう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"書く手順に目印が付いていれば、いつもどおり動かしただけで、必ず控えが残ります。"},
+   2:{"0":"修理の手順に仕掛けを足すなら、読む手順も同じ控えを残すように必ず変えます。"},
+  },
   endingAlt:'旅人とリラが札の角の小さな印を確かめ、印の付いた二つの道具だけを記録する。',
   intro:'書く道具と修理する道具にだけ記録を付けます。目印を付けた道具をそのまま使うときと、目印を調べる係を通すときの違いを比べてください。工房では、別に共通の記録処理を作って呼び出すこともできます。',
-  lesson:'注釈は、操作の意味などを追加する目印です。Java の実行時注釈は、読み取る処理がなければ本体の動きを変えません。共通の関数を明示的に呼んだり、IDE で重複を関数へ移したりする方法もあります。どの操作に共通の処理が付くかを確かめます。',
+  lesson:'注釈は、操作の意味などを追加する目印です。Java の実行時注釈は、読み取る処理がなければ本体の動きを変えません。共通の関数を明示的に呼んだり、IDE で重複を関数へ移したりする方法もあります。どの操作に共通の処理が付くかを確かめます。メソッドに注釈を付けるだけでログが出るとは限らず、注釈を調べて記録する仕掛けが必要です。',
   scenarios:[
    {...scenario('書く操作と修理に @Trace を付けました。直接呼ぶ場合と、目印を調べる係を通す場合で、どこに記録が出ますか？',workshopMarkedToolsTrials.marks.choices,[workshopMarkedToolsTrials.marks.answer],'目印を付けたことと、実際に目印を読んだことを区別します。'),operationTrial:'fpl-workshop-marked-tools-marks'},
    {...scenario("目印で記録を足す代わりに、何度も出る記録の手順を一つにまとめます。手で直す場合と、指示書を直す道具を使う場合で、元の場所からどう呼び出しますか？",workshopMarkedToolsTrials.alternatives.choices,[workshopMarkedToolsTrials.alternatives.answer],'どの処理を共通にし、どこから呼ぶかを決めます。'),operationTrial:'fpl-workshop-marked-tools-alternatives'},
