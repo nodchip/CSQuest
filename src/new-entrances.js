@@ -9158,9 +9158,12 @@ export const newEntrances={
    {...scenario("新しい印や測る場所が増えたら、何を確かめ直しますか？",recognizeEachSeal.repeat.choices,[recognizeEachSeal.repeat.answer],"合うべき測定と、通してはいけない測定を別々に集めます。"),operationTrial:"fpl-workshop-recognize-each-seal-without-confusing-their-marks-repeat"},
   ]},
  'workshop-check-the-source-of-each-unpredictable-mark':{region:'workshop',title:"揺らぎを使う道具の信号を点検する",resultTitle:"揺らぎを使う道具を点検できました",goal:"変化する信号と数を作る規則を分け、異常な信号で保護の仕事を続けない方法を選ぼう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"専用の指示が使えない作業場では、管理役も予測できない値を用意できない"},
+  },
   endingAlt:"工房の職人が水滴の揺らぎを拾う測定器と、同じ位置で止まった計器の記録を見比べている。",
   intro:"工房では、毎回同じにならない数を使って記録を守ります。揺らぎが届く所と数を作る所を見て、装置が異常な時にどう気づくか確かめましょう。",
-  lesson:"乱数の仕組みは、予測しにくい物理情報を取り込む部分と、内部状態から決まった規則で出力する部分を組み合わせることがあります。ハードウェア命令で出力を受け取る時は、値が用意できたかを確認します。簡単な健全性試験では、長い繰り返しや偏りの一部を見つけられます。",
+  lesson:"乱数の仕組みは、予測しにくい物理情報を取り込む部分と、内部状態から決まった規則で出力する部分を組み合わせることがあります。ハードウェア命令で出力を受け取る時は、値が用意できたかを確認します。簡単な健全性試験では、長い繰り返しや偏りの一部を見つけられます。専用のCPU命令がなくても、OSが複数の情報源から得たエントロピーを使って乱数を提供する場合があります。",
   scenarios:[
    {...scenario("物理的な揺らぎを集める所と、数を作る所はどう違いますか？",sourceOfEachMark.source.choices,[sourceOfEachMark.source.answer],"初期状態を得る方法と、その状態でどんな計算をするかを見ます。"),operationTrial:"fpl-workshop-check-the-source-of-each-unpredictable-mark-source"},
    {...scenario("専用命令から値を受け取る時、何を確かめますか？",sourceOfEachMark.ready.choices,[sourceOfEachMark.ready.answer],"値が今すぐ用意できるかと、出力の由来は別です。"),operationTrial:"fpl-workshop-check-the-source-of-each-unpredictable-mark-ready"},
