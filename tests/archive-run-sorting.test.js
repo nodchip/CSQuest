@@ -39,7 +39,7 @@ test('adjacent choices show stable output, merge weight, growth and uneven quick
   assert.deepEqual(mergeArchivePasses(cards).writes,Array(Math.log2(length)).fill(length));
  }
  const lines=runArchiveMergeGrowth([0,1,2,3]).lines.join('\n');
- assert.match(lines,/32 枚のマージソート。併合 5 段階、各段階 32 枚、合計 160 枚/);
+ assert.match(lines,/32 枚を短い列から順に合わせました。段の数は 5、一段で 32 枚、合計 160 枚/);
  assert.match(lines,/先頭を基準にすると 21 回、中央の札なら 10 回/);
 });
 
