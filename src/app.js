@@ -11160,7 +11160,7 @@ const operationTrials={
  'dm-page-parts':{button:'valley-ledger-pages-trial',label:'行の位置を確かめる',success:'頁の三つの部分が分かりました',run:runPageParts},
  'dm-page-compact':{button:'valley-ledger-pages-trial',label:'空きを調べて札を置く',success:'札の参照先を保ったまま空きを使えました',run:runPageRoom},
  'dm-page-heap':{button:'valley-ledger-pages-trial',label:'札を増やして全頁を調べる',success:'空きを再利用して札を見つけました',run:runHeapPage},
- 'dm-page-buffer':{button:'valley-ledger-pages-trial',label:'メモリの枠を入れ替える',success:'変更を失わず次の頁を読み込めました',run:runBufferMove},
+ 'dm-page-buffer':{button:'valley-ledger-pages-trial',label:'手元の棚の枠を入れ替える',success:'変更を失わず次の頁を読み込めました',run:runBufferMove},
  'dm-page-policy':{button:'valley-ledger-pages-trial',label:'外せる頁を調べて読み込む',success:'外せる中で最も古い頁を交換できました',run:runBufferPolicy},
  'dm-page-design':{button:'valley-ledger-pages-trial',label:'保存先と索引で読む頁を比べる',success:'追加・一致・範囲の仕事に合う方法を選べました',run:runStorageChoice},
  'dm-map-stages':{button:'valley-map-reduce-trial',label:'選んだ順で集計する',success:'分担した集計を薬草ごとにまとめられました',run:runMapStages},
