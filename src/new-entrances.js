@@ -8793,9 +8793,15 @@ export const newEntrances={
    {...scenario("他の計算台と処理を呼び合うには、何を同じ約束にしますか？",wayBackFromTwoCalls.agreement.choices,[wayBackFromTwoCalls.agreement.answer],"引数と戻り値と、作業前の値へ戻す場所を見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-agreement"},
   ]},
  'workshop-answer-the-bell-and-resume-the-work':{region:'workshop',title:"装置からの知らせに応じ、元の仕事に戻る",goal:"装置を何度も見に行く方法と、鐘を待つ方法を比べ、知らせの後に元の仕事へ戻る手順を選ぶ。",person:'lira',
+  choiceLabels:{
+   0:{"0":"装置が完了するまで、終わったとき合図する方法でも中央の計算台が必ず同じ状態を読み続ける"},
+   1:{"1":"すべての計算台がいろいろな仕事で使う手元の箱は同じ場所に自動保存され、処理側で考える必要はない"},
+   2:{"0":"答えとして返った258は、待っていた合図が届いたことを示す","2":"この調べ方で、計算台が手を止める合図を受けてから、対応が始まるまでに何ナノ秒かかったか測れた"},
+   3:{"1":"計算台が手を止める合図を受けてから、使う人の道具に知らせが届くまで、どの装置でもまったく同じ仕組みで直接つながる"},
+  },
   endingAlt:"作業を続ける弟子の隣で、係の職人が鳴った鐘に振り向き、装置の状態を確かめている。",
   intro:"倉庫の装置が仕分けを続ける間に、工房では別の計算を進めたいそうです。何度も装置を見に行く方法と、装置の知らせで手を止める方法を比べ、元の計算に戻る手順を組みましょう。",
-  lesson:"ポーリングでは、処理が装置の状態を繰り返し確認します。割込みでは、CPUが通知を受けると、対応する処理に一時的に移ります。処理側は原因を確かめ、必要な状態を保存して戻します。アプリが受ける完了通知は、OSが用意する仕組みでも受け取れます。",
+  lesson:"ポーリングでは、処理が装置の状態を繰り返し確認します。割込みでは、CPUが通知を受けると、対応する処理に一時的に移ります。処理側は原因を確かめ、必要な状態を保存して戻します。アプリが受ける完了通知は、OSが用意する仕組みでも受け取れます。この見本で待機処理の戻り値258はタイムアウトを表します。通知を受けたときの結果と区別します。復帰に必要な汎用レジスタのうち、どの値が自動で保存され、どれを処理側が保存するかは環境によって異なります。",
   scenarios:[
    {...scenario("装置が仕事を終えたことを、どの方法で知りますか？",bellAndResumeWork.notice.choices,[bellAndResumeWork.notice.answer],"状態を読み直す場合と、装置側から知らせる場合を比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-notice"},
    {...scenario("割込みに対応してから元の作業を再開するには、何をしますか？",bellAndResumeWork.resume.choices,[bellAndResumeWork.resume.answer],"割込みの理由、再開する場所、途中で使っていた値を見ます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-resume"},
