@@ -14628,7 +14628,7 @@ export const newEntrances={
   intro:"工房の道具が予約を断った理由を確認します。実行を止めてその場の値を調べ、見つけた役割から直す範囲を選びます。",
   lesson:"IDEのデバッガーは実行中の値を調べ、索引や検索は関連するコードや試験を見つけます。リファクタリングやコード支援で変更したときは、意図と影響を確認し、試験の結果と版を記録します。変数名の検索と、デバッガーで実行中の変数の値や通った順を観測することは、得られる情報が異なります。",
   scenarios:[
-   {...scenario("処理を止めて見た三つの値から、次の動作をどう読みますか？",modernIdeFacilitiesForReservationWork.observe.choices,[modernIdeFacilitiesForReservationWork.observe.answer],"デバッガーで止めた例"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-observe"},
+   {...scenario("処理を止めて見た三つの値から、次の動作をどう読みますか？",modernIdeFacilitiesForReservationWork.observe.choices,[modernIdeFacilitiesForReservationWork.observe.answer],"動かした道具を途中で止め、手元の値を調べた例"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-observe"},
    {...scenario("道具の提案や名前の変更を受けたら、何を検索してどの結果を試しますか？",modernIdeFacilitiesForReservationWork.review.choices,[modernIdeFacilitiesForReservationWork.review.answer],"チームの道具の中で使う機能"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-review"},
   ]},
  'workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement':{region:'workshop',title:"渡し舟の受付で、誰が何をできるようにするか決めよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
