@@ -16061,9 +16061,12 @@ export const newEntrances={
    {...scenario("常に使う通知が一つの端末で遅いと分かりました。どう決めますか？",nativeAndCrossPlatformMobile.review.choices,[nativeAndCrossPlatformMobile.review.answer],"機能と観測"),operationTrial:"fpl-workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work-review"},
   ]},
  'workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice':{region:'workshop',title:"端末を閉じて開き直しても、確認した時刻と途中の操作を区別しよう",goal:"画面の状態、記録を扱う部品、送ったかどうかを分けて決めます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"閲覧の道具で開く案内はいつでも保存や通知ができず、手元の機器に入れた道具なら必ずできると考える"},
+  },
   endingAlt:"旅人は端末を開いて東の便を選び、その途中で別の画面へ移りました。通信が止まり、最後に確認した案内だけが保存されています。",
   intro:"旅人は端末を開いて東の便を選び、その途中で別の画面へ移りました。通信が止まり、最後に確認した案内だけが保存されています。",
-  lesson:"モバイルでは表示する状態と、記録を取得・保存する仕事を分けます。端末のアプリと Web は、通知、保管、通信断や再開の条件を実際の構成に合わせて確かめます。",
+  lesson:"モバイルでは表示する状態と、記録を取得・保存する仕事を分けます。端末のアプリと Web は、通知、保管、通信断や再開の条件を実際の構成に合わせて確かめます。ブラウザーと端末に入れたアプリのどちらも、保存や通知を利用できる条件を確かめます。",
   scenarios:[
    {...scenario("画面を作る仕事と、時刻を調べて保つ仕事をどこに置きますか？",mobileOfflinePatterns.observe.choices,[mobileOfflinePatterns.observe.answer],"責任を分ける"),operationTrial:"fpl-workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-observe"},
    {...scenario("携帯の道具と、案内所の掲示の両方で知らせを出すとき、何を共通にできますか？",mobileOfflinePatterns.review.choices,[mobileOfflinePatterns.review.answer],"配布方法と実際の体験"),operationTrial:"fpl-workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-review"},
