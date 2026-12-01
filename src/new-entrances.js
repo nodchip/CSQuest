@@ -15580,6 +15580,10 @@ export const newEntrances={
    {...scenario("譲渡の署名は正しいものの、同じ持ち分の記録が採用済みの帳面で使われました。どうしますか？",distributedLedgerTransfers.review.choices,[distributedLedgerTransfers.review.answer],"取引と使われた記録"),operationTrial:"fpl-workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history-review"},
   ]},
  'workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench':{region:'workshop',title:"同じ大きさの手紙で、封印にかかる時間と出来上がる長さを比べよう",goal:"処理時間と送る長さを分け、何が測れて何が未確認かを選びます。",person:'lira',
+  choiceLabels:{
+   0:{"2":"1040バイトが同じだから、内部で使う一時的な作業棚もすべて同じである"},
+   1:{"1":"一つの中央値を示しただけで、通信する時間や手元の道具に必要な置き場の広さまで分かったとする"},
+  },
   endingAlt:"工房は同じ長さの手紙を、二つの認証付き暗号で封じました。一回の時間だけではばらつくので、同じ計測を繰り返しています。",
   intro:"同じ長さの手紙を、二通りのやり方で封じてみたの。どれだけ時間がかかって、封じた手紙の長さがどうなったか、一緒に比べてくれる？",
   briefing:"同じ長さの入力に対して、二つの認証付き暗号方式を比べます。測定時間は一回ごとにばらつくため、同じ条件で繰り返し測ります。",
