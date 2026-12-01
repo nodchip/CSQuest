@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[2,0,1,0]);
  assert.deepEqual(trials.kernels.run([trials.kernels.answer].flat()).plot.rows.map(r=>r[1]),["動かない","動く"]);
  assert.deepEqual(trials.capacity.run([trials.capacity.answer].flat()).plot.rows.map(r=>r[2]),["4","1","2","2"]);
- assert.deepEqual(trials.limits.run([trials.limits.answer].flat()).plot.rows.map(r=>r[0]),["別々の仮想アドレス空間や装置の割当て","仕事ごとの名前空間","CPUや記憶などの配分"]);
+ assert.deepEqual(trials.limits.run([trials.limits.answer].flat()).plot.rows.map(r=>r[0]),["作業室ごとに番地表を分け、使える装置を割り当てる","仕事ごとの名前空間","CPUや記憶などの配分"]);
  assert.deepEqual(trials.selection.run([trials.selection.answer].flat()).plot.rows.map(r=>r[0]),["別のOSが必要","同じOSで小さな仕事を別々に扱う","仕事を取り合っても、必要な数を終えたい"]);
 });
 
