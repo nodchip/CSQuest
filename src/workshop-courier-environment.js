@@ -7,7 +7,7 @@ const prefixed=child(parent,[['COLOR','blue']]);
 const changed=child(parent,[]);
 changed.set('COLOR','green');
 const scope={
- caption:'親のシェルの変数と子へ渡す環境を比べる',
+ caption:'最初の作業室の札と、次の作業室へ引き渡すものを比べる',
  columns:['起動または設定','親の COLOR','親の LOCAL','子の COLOR','子の LOCAL'],
  rows:[
   ['COLOR は export、LOCAL はシェルだけ',show(parent,'COLOR'),show(local,'LOCAL'),show(inherited,'COLOR'),show(inherited,'LOCAL')],
@@ -16,7 +16,7 @@ const scope={
  ],
 };
 const empty={
- caption:'変数が空のときと、存在しないときの違い',
+ caption:'名前の札はあるが中身が空の場合と、札自体がない場合',
  columns:['渡した環境','COLOR の状態','未設定の場合だけ代替','未設定か空なら代替'],
  rows:[['COLOR= を export',new Map([['COLOR','']])],['COLOR を unset',new Map()]].map(([label,env])=>[
   label,show(env,'COLOR'),env.has('COLOR')?'空':'代わりの値','代わりの値',
