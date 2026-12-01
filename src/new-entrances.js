@@ -5465,6 +5465,9 @@ export const newEntrances={
    {...scenario('中央で札を一枚読む手間を1とします。区間を一つ開く手間を1、次に3として、結果がどう変わるか比べましょう。',valleyMappedParcelsTrials.cost.choices,[valleyMappedParcelsTrials.cost.answer],'開く区間は一つまたは四つで、読む札は10枚または4枚です。'),operationTrial:'dm-valley-mapped-parcels-cost'},
   ]},
  'valley-ledger-workloads':{region:'valley',title:'窓口の配達と月の集計を支える',goal:'一件ずつの台帳を直し、現在の合計と控えを区別して、適した操作を選ぼう。',person:'yuno',
+  choiceLabels:{
+   3:{"0":"PostgreSQL の JSONB で一つの値を取り出し、MongoDB では文書の束数を書き換え、Snowflake では VARIANT の中に並んだ値を一つずつ取り出して調べる","1":"Snowflake の FLATTEN は元の文書を書き換え、PostgreSQL の #>> は必ず並んだ値を別々の行に広げる","2":"三つの製品では、文書の中に並んだ値を同じ名前の指示と同じ動きで扱う"},
+  },
   endingAlt:'谷の配達窓口で一つの荷を渡す係と、複数の台帳を集めて集計するユノと旅人。',
   intro:'配達窓口は一件ずつ荷を届け、ユノは月の束数を村ごとに知りたがっています。変更した札だけを見る場面と、多くの札を集計する場面を分け、書庫の控えをどう使うか考えましょう。',
   lesson:'OLTP は窓口の受付のような短い読取り・更新を扱い、OLAP は多くの記録から集計や比較をする用途です。集計済みの控えがあれば読む手間を減らせますが、札の追加・更新・削除をいつ反映するか決める必要があります。半構造データでは、各製品の入れ子の読取り、更新、配列を展開する機能を確かめます。',
