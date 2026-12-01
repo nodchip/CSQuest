@@ -231,7 +231,7 @@ export const legacyQuestTitles={
   "archive-linkedletters-compare": "つなぐ順番を比べる",
   "archive-scrollretrieval-narrow": "薬の題名で探す",
   "archive-scrollretrieval-broad": "月草の題名で探す",
-  "archive-scrollretrieval-compare": "二つの探し方を比べる",
+  "archive-scrollretrieval-compare": "「薬」と「月草」で見つかる巻物を比べる",
   "archive-stack-stack": "山札を積み下ろす",
   "archive-stack-compare": "山札と待ち列を比べる",
   "archive-stack-undo": "書き直しを順に戻す",
