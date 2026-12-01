@@ -7898,7 +7898,7 @@ export const newEntrances={
   endingAlt:"工房の仲間が、共通の機械の基礎と、分けた二つの作業場所の境界を確かめる。",
   intro:"一台の機械をいくつかの作業場で使っているの。道具が別の作業場の記録に触れないか、機械を動かし始めるところから確かめてくれる？",
   briefing:"動き出す前に働く部品、同じ機械の中に設けた別の作業場、装置が記録を直接読み書きする仕掛けを見ます。作業台の管理役が動く前に、何を確かめ、どれだけ時間がかかるかも比べます。",
-  lesson:"ファームウェアはOSより前から動き、OSだけの再設置ではその状態が変わらない場合があります。仮想マシンではCPUの特権処理、記憶、装置をそれぞれ隔離します。CPUやファームウェアの弱点を抑える対策でOSが追加の仕事を行うことがあり、負担は通る境界と仕事の種類によります。",
+  lesson:"ファームウェアはOSより前から動き、OSだけの再設置ではその状態が変わらない場合があります。仮想マシンではCPUの特権処理、記憶、装置をそれぞれ隔離します。CPUやファームウェアの弱点を抑える対策でOSが追加の仕事を行うことがあり、負担は通る境界と仕事の種類によります。 IOMMU は装置が使うアドレスを変換して、装置が読み書きできるメモリの範囲を制限します。",
   scenarios:[
    {...scenario("作業台を預かる仕組みを入れ直しても、動き始めたあとに同じ問題が起きます。次はどこを調べますか？",workshopProtectTheLayerUnderTheSystemTrials.firmware.choices,[workshopProtectTheLayerUnderTheSystemTrials.firmware.answer],"起動より先に動く部品と、仕事場を管理する道具が置かれた記録を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-firmware"},
    {...scenario("一つの設備に別々の作業場を置きます。計算する時間、記録を置く場所、作業に使う道具をそれぞれどう分けますか？",workshopProtectTheLayerUnderTheSystemTrials.guests.choices,[workshopProtectTheLayerUnderTheSystemTrials.guests.answer],"道具自身が使える範囲と、装置が届く範囲も考えます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-guests"},
