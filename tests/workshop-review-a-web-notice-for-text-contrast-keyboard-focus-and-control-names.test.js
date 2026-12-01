@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=webStandardsNoticeReview;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["#949494 と白、約3.03:1","#333333 と白、約12.63:1","ここでは普通の大きさの文字を4.5:1以上とする"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["二つのボタンの名前が異なり、その機能の意味を伝えられる","Tabで順に移動し、選んだ操作を実行して変化が分かる","この部品と、この表示・操作。実サイト全体は別途点検が必要"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["二つのボタンの名前が異なり、その機能の意味を伝えられる","Tab キーでボタンを順に選べて、押したあとに何が変わったか分かる","この部品と、この表示・操作。実サイト全体は別途点検が必要"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
