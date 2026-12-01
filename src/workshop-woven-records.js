@@ -46,21 +46,21 @@ function step(choices,answer,feedback,plot){
 }
 export const workshopWovenRecordsTrials={
  select:step([
-  'write から始まれば引数と戻り値が違っても、三つとも選びます。',
-  'write から始まり、引数と結果が両方 String の writeNote の実行を選びます。',
-  '引数と戻り値が String なら、読み取りの readNote も選びます。',
+  'write から始まれば渡す値と返す答えが違っても、三つとも選びます。',
+  'write から始まり、渡す値と結果が両方 String の writeNote の実行を選びます。',
+  '渡す値と返す答えが String なら、読み取りの readNote も選びます。',
  ],1,[
-  '名前に加えて、引数と返す型の条件も確認します。',
+  '名前に加えて、渡す値と返す型の条件も確認します。',
   '一つの指定で、対象となるジョインポイントを選べました。',
   '対象は write から始まる名前の実行に限ります。',
  ],select),
  points:step([
   'call は呼び出す側、execution は呼ばれたメソッドへ入る節目です。この例のログは call、execution、本体の順です。',
   'call と execution は必ず同じ節目なので、別々の記録は実行できません。',
-  'execution が先に終わってから、呼出し元の call を行います。',
+  '頼まれた仕事 execution が先に終わってから、頼む仕事 call が起きる',
  ],0,[
   '呼ぶ場所と呼ばれた先の実行を、実際の記録から区別できました。',
-  '呼出し元でのイベントと、呼び出された処理でのイベントを選べます。',
+  '仕事を頼んだ所で起きることと、頼まれた仕事の中で起きることを分けて選べます。',
   'この例では、呼出し側の記録は呼ばれた処理より前です。',
  ],points),
  phases:step([
