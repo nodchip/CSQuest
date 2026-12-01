@@ -8146,7 +8146,7 @@ export const newEntrances={
   lesson:"OSは扱ってよい記録を制限し、作業に割り当てる資源を管理します。機密性、完全性、可用性を守るため、権限の確認、分離、更新の検証、CPUや記憶などの利用制限、回復の手段を組み合わせます。利用の上限を設定したら、通常の受付が続くかも確かめます。",
   scenarios:[
    {...scenario("台帳が読める、勝手に変更されない、必要な仕事が続く。この三つをどう守りますか？",workshopKeepTheAccessPathsSafeTrials.goals.choices,[workshopKeepTheAccessPathsSafeTrials.goals.answer],"誰が何を読み書きでき、受付に必要な資源があるか確かめます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-goals"},
-   {...scenario("同じ種類の作業が一つの資源を使い続けるとき、別の仕事をどう残しますか？",workshopKeepTheAccessPathsSafeTrials.load.choices,[workshopKeepTheAccessPathsSafeTrials.load.answer],"CPU、記憶、ディスクのどれが不足するか見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-load"},
+   {...scenario("同じ種類の作業が一つの資源を使い続けるとき、別の仕事をどう残しますか？",workshopKeepTheAccessPathsSafeTrials.load.choices,[workshopKeepTheAccessPathsSafeTrials.load.answer],"計算役の持ち時間、手元の記憶、保管棚のどれが足りないか見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-load"},
    {...scenario("上限20％を設定できたとき、どこまで確認できていますか？",workshopKeepTheAccessPathsSafeTrials.cap.choices,[workshopKeepTheAccessPathsSafeTrials.cap.answer],"設定を書いて読んだことと、実際の仕事の状態を分けます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-cap"},
    {...scenario("集計が増えた日も受付を続けるには、何を確かめますか？",workshopKeepTheAccessPathsSafeTrials.review.choices,[workshopKeepTheAccessPathsSafeTrials.review.answer],"台帳の権限と、受付が使う実行時間や空きを見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-review"},
   ]},
