@@ -23,18 +23,18 @@ const hierarchy={
  rows:['Tool','Light','Record','Festival'].map(name=>[name,parents[name].join('、'),lookup(name,true)]),
 };
 const overrides={
- caption:'メソッドを上書きした場合と、その先を呼ぶ場合',
+ caption:'受け継いだ仕事を上書きした場合と、元の手順にも頼む場合',
  columns:['道具','最初に呼ばれる処理','super() で次へつなぐと'],
  rows:['Tool','Light','Record','Festival'].map(name=>[name,lookup(name,false),lookup(name,true)]),
 };
 const merge={
- caption:'Python のメソッドを探す順番',
+ caption:'Python の見本で、どの手順から探すか',
  columns:['道具','親の指定順','解決順','処理の結果'],
  rows:['Festival','Mirror'].map(name=>[name,parents[name].join(' → '),resolutionOrder(name).join(' → '),lookup(name,true)]),
 };
 const conflict={
  caption:'親が要求する順を同時に守れるか',
- columns:['道具','親が要求する順','クラスを作った結果'],
+ columns:['道具','親が要求する順','新しい道具を組み上げた結果'],
  rows:['Festival','Mirror','Conflict'].map((name,index)=>[
   name,['Light が Record より先','Record が Light より先','二つの順を同時に守る'][index],
   resolutionOrder(name)?.join(' → ')??'TypeError',
