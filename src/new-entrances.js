@@ -3542,7 +3542,7 @@ export const newEntrances={
    {...scenario('案内に出す文字を大きくしてほしいと言われました。申込みの規則と在庫の記録はそのまま使います。どの係で変更しますか？',counterTrials.deployment.choices,[counterTrials.deployment.answer],'文字の見せ方は表示の役割です。処理とデータの役割が別なら、それぞれの仕組みを使い続けられます。'),operationTrial:'spd-counter-deployment'},
    {...scenario('旅人Ａは１件申し込んで窓口を離れ、旅人Ｂはまだ申し込んでいません。Ａが戻ったら、Ｂの記録と混ぜずにＡの控えを出します。何を手がかりにしますか？',counterTrials.identify.choices,[counterTrials.identify.answer],'受付が前に渡した番号に対応する記録を探します。'),operationTrial:'spd-counter-identify'},
    {...scenario('Ａのしおりを端末で消した場合と、しおりを残したまま受付で記録の期限が切れた場合を比べます。改めて窓口を開くとどうなりますか？',counterTrials.expiry.choices,[counterTrials.expiry.answer],'端末の目印と受付の記録は別々です。現在使える目印と記録がそろえば、前の結果を取り出せます。'),operationTrial:'spd-counter-expiry'},
-   {...scenario('文字サイズはこの端末だけで使います。予約した薬草の控えは、本人が別の端末で窓口を開いても読みたいそうです。どこに何を残しますか？',counterTrials.place.choices,[counterTrials.place.answer],'端末の好みはブラウザーで、別端末でも読む予約は受付で、本人に対応づけて保存します。'),operationTrial:'spd-counter-place'},
+   {...scenario('文字サイズはこの端末だけで使います。予約した薬草の控えは、本人が別の端末で窓口を開いても読みたいそうです。どこに何を残しますか？',counterTrials.place.choices,[counterTrials.place.answer],'手元だけの好みは閲覧の道具に、別の場所でも読める予約は本人の分として受付に記録します。'),operationTrial:'spd-counter-place'},
    {...scenario('山道では薬草の窓口につながりません。地図は手元にあり、区間の時間を計算する道具もあります。窓口用の画面と、手元の道具で何ができますか？',counterTrials.offline.choices,[counterTrials.offline.answer],'手元の値だけで合計は出せます。予約が受理されたかは、窓口の返事で確かめます。'),operationTrial:'spd-counter-offline'},
   ]},
  'guide-sign-study':{region:'guide',title:'旅人と案内板を試す',goal:'旅人が目的の道を見つけられるか調べ、案内を直す',person:'marta',
