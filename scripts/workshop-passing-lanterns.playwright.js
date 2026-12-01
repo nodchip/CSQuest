@@ -32,42 +32,38 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/精霊と黒板に残る数を調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-passing-lanterns-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-passing-lanterns-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
    await resume();await open();
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
-   stage='observe value, reference, copy-back, and delayed calls';
-   await choice(0).waitFor({state:'visible'});
-   const firstPrompt=await p.locator('body').innerText();
-   if(!firstPrompt.includes('小さな黒板にチョークで「10」')||
-      !firstPrompt.includes('どちらの欄にも机の上の同じ黒板')||
-      !firstPrompt.includes('作業後、元の黒板には何と書いてあるでしょう？'))throw Error('the shared blackboard setup is unclear');
-   await answer([0]);await mustShow('別々に変えます');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('copy-back confused with aliasing');
-   await choice(0).click();await answer([1]);await mustShow('B、A の順に書き戻す');
-   await mustShow('作業後の数（A ／ B）');await mustShow('元の黒板の数');
-   if(/値渡し|参照渡し|値結果渡し/.test(await report.innerText()))throw Error('formal passing modes shown during trial');
-   await check();
-   await answer([2]);await mustShow('ノノの札が示す黒板（棚）');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('lazy parameter choice not saved');
-   await trial();await mustShow('使うたびに計算する');await check();
-   if(!(await p.locator('body').innerText()).includes('机の黒板に書いてある数字は、それぞれ何でしょう？'))throw Error('the question should ask what is written on the blackboard');
-   await answer([1]);await mustShow('机の黒板に書いてある数字');
-   const blackboardNumbers=await report.locator('tbody tr td:nth-child(3)').allTextContents();
-   if(blackboardNumbers.join(',')!=='11,10')throw Error('incorrect numbers on the blackboard');
-   await check();
-   await answer([2]);await mustShow('別の巻物から、公開された手順を借りる');await check();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='operate and compare blackboard work';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["mode:copy"],"数字 10"],[["mode:direct"],"ときの答え 11、2を足したときの答え 13"],[["mode:forward"],"数字 12"],[["mode:reverse"],"数字 11"]],
+    [[["where:desk"],"黒板の数字 11"],[["where:shelf"],"黒板の数字 99、リラの札が示す黒板 机、机の黒板に書いてある数字 11"]],
+    [[["when:before","uses:2"],"回数 1、使った数字の合計 2"],[["when:each"],"回数 2、使った数字の合計 3"],[["when:first"],"回数 1、使った数字の合計 2"],[["uses:0"],"回数 0"],[["when:before"],"回数 1"]],
+    [[["mode:direct","stop:early"],"机の黒板に書いてある数字 11"],[["mode:forward"],"机の黒板に書いてある数字 10"],[["stop:finish"],"机の黒板に書いてある数字 12、書き戻し 行った"]],
+    [[["place:guest","task:double"],"受け取った数字 6"],[["task:note"],"この手順は借りられない"],[["place:local"],"工房の帳面 3"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions)await act(action);
+     const run=p.locator('[data-experiment-action="run"]');
+     await run.focus();
+     await p.keyboard.press('Space');
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await run.waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    const lesson=await p.locator('#success-dialog').innerText();
    for(const term of ['値渡し','参照渡し','値結果渡し','名前呼び','必要呼び'])if(!lesson.includes(term))throw Error(term+' missing from lesson');
    stage='ending';

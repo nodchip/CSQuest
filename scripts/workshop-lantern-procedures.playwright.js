@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,32 +32,37 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/灯りの手入れをくり返す巻物を組む/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-lantern-procedures-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-lantern-procedures-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
    await resume();await open();
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
-   stage='trace declarations, command effects, loops, and the iterator end';
-   await answer([1]);await mustShow('作業室で1を足したとき、壁の板は変わりません');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('inner assignment changed the outer declaration');
-   await choice(1).click();await answer([0]);await mustShow('壁の板（戻った直後）');await check();
-   await answer([1]);await mustShow('function が返す数');await check();
-   await answer([2]);await mustShow('最初から条件が偽');await check();
-   await answer([2,1,3]);await mustShow('終わりの印');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 4'))throw Error('0 was treated as the final signal');
-   for(const index of [2,1,3])await choice(index).click();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('iterator procedure not saved');
-   await answer([0,3]);await mustShow('値なし');await check();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='operate and compare blackboard work';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["room:inside","amount:1"],"壁の黒板に書いてある数字 1、作業室の黒板に書いてある数字 3"],[["room:outside","amount:2"],"壁の黒板に書いてある数字 3、作業室の黒板に書いてある数字 2"],[["room:limit"],"封印つきの札の数字 4、書き込み 封印があるため書き換えられない"]],
+    [[["place:east","task:oil"],"油の量 4さじ"],[["place:west"],"油の量 0さじ"],[["task:record"],"帳面の記入 西"]],
+    [[["method:count","line:second"],"作業した回数 2"],[["method:ready"],"作業した回数 1"],[["line:first"],"作業した回数 0"]],
+    [[["draw:2"],"2回目 「0」の札"],[["draw:4"],"4回目 札がない"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions)await act(action);
+     const run=p.locator('[data-experiment-action="run"]');
+     await run.focus();
+     await p.keyboard.press('Space');
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await run.waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes('反復子'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

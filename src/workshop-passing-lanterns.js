@@ -1,12 +1,13 @@
-function parameterCopies(mode,order=['a','b'],exception=false){
+export function parameterCopies(mode,order=['a','b'],exception=false){
  const outside={value:10};
  const local=mode==='reference'?{a:outside,b:outside}:{a:{...outside},b:{...outside}};
  local.a.value++;
+ const firstResult=local.a.value;
  if(!exception)local.b.value+=2;
  const localValues=[local.a.value,local.b.value];
  if(mode==='copyback'&&!exception)
   for(const name of order)outside.value=local[name].value;
- return {localValues,outside:outside.value,result:exception?'例外':'正常'};
+ return {firstResult,localValues,outside:outside.value,result:exception?'例外':'正常'};
 }
 const pass={
  caption:'作業が終わったとき、机の黒板に残る数',
@@ -21,11 +22,11 @@ const pass={
   return [label,localValues.join(' ／ '),String(outside),reason];
  }),
 };
-function refValue(){
+export function refValue(retarget=true){
  const caller={count:10};
  function touch(copy){
   copy.count++;
-  copy={count:99};
+  if(retarget)copy={count:99};
   return copy.count;
  }
  const result=touch(caller);
@@ -36,7 +37,7 @@ const identity={
  columns:['試したこと','ノノの札が示す黒板（棚）','リラの札が示す黒板（机）'],
  rows:[['机の黒板を11にしてから、ノノの札を「棚の黒板」に書き換える',...refValue()]],
 };
-function evaluateArgument(mode,count){
+export function evaluateArgument(mode,count){
  let calls=0,memo;
  const expression=()=>++calls;
  if(mode==='value')memo=expression();
