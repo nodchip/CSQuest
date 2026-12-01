@@ -3,7 +3,7 @@ import {createReplica,replicaStep} from './replica-lag.js';
 
 const shared={
  caption:'二つのコアが同じ場所を読むCPUの一貫性の模型',
- columns:['操作','Aのキャッシュ','Bのキャッシュ','読んだ値'],
+ columns:['操作','Aの手元の控え','Bの手元の控え','読んだ値'],
  rows:coherentLineTrace([['write','A',6],['read','B'],['write','A',7],['read','B']])
   .map(({kind,core,caches,read})=>[
    core+(kind==='write'?'が書く':'が読む'),
