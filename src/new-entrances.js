@@ -7616,6 +7616,10 @@ export const newEntrances={
    {...scenario("古い窓口が必要な道具を残して、範囲外の操作には新しい検査を使えますか？",workshopKeepAnOldToolWorkingInANewShopTrials.evolution.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.evolution.answer],"共通に続けられる動きと、無理に引き継がない動きを見ます。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-evolution"},
   ]},
  'workshop-before-the-gate-starts-working':{region:'workshop',title:"閉じた記録箱、起動する装置、開いた受付を守る",goal:"受付の権限が使えないときも、記録と装置を守れるようにしよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"作業台の管理役で読んでよい人を決めたら、保存媒体を電源から離しても内容はいつも同じように守られます。"},
+   1:{"1":"作業台の管理役が起動した後で最初に動いた仕組みを信頼するか決めます。"},
+  },
   endingAlt:"工房の仲間が、閉じた保管箱、起動前の仕掛け、利用者に向いた窓口を別々に確かめる。",
   intro:"工房で保存した記録を、閉じた装置に入れて保管しています。装置を動かす前にも、開けた受付で別の人の記録を求められた時にも判断が必要です。受付だけで調べられることと、別の場所で守ることを選んでください。",
   lesson:"OSが動く間に確かめる許可だけでは、すべての境界を守れません。保存媒体には暗号などが必要で、起動時には信頼できる部品を順に確かめます。窓口では、依頼を実行する側の権限と、依頼者が対象に対して持つ権限を分けて検査します。",
