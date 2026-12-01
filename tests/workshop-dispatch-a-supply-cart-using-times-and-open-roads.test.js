@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=clinicSupplyRoutingCases;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.route.run([trials.route.answer].flat()).plot.rows.map(r=>r[2]),[9,5,7]);
- assert.deepEqual(trials.records.run([trials.records.answer].flat()).plot.rows.map(r=>r[1]),["行き先と移動時間を持つ隣接リスト","見つかった時間が短いものから出す優先度付きキュー","移動時間はすべて0以上、通行止めの道は候補から除く"]);
+ assert.deepEqual(trials.records.run([trials.records.answer].flat()).plot.rows.map(r=>r[1]),["行き先と移動時間を控えた道の一覧","今分かっている到着時間が短い候補から取る列","移動時間はすべて0以上、通行止めの道は候補から除く"]);
  assert.deepEqual(trials.report.run([trials.report.answer].flat()).plot.rows.map(r=>r[2]),["通れる","通れる","途中の道が閉じた"]);
 });
 

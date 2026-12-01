@@ -11186,12 +11186,9 @@ export const newEntrances={
    {...scenario("最小化で番号が返る場合と、値が返らない場合をどう区別しますか？",recursiveMinimizationCases.minimize.choices,[recursiveMinimizationCases.minimize.answer],"最初に判定の値が0になる番号を探す"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-minimize"},
   ]},
  'workshop-dispatch-a-supply-cart-using-times-and-open-roads':{region:'workshop',title:"通れる道から物資を早く運べる経路を選ぶ",resultTitle:"手当てに必要な荷物を送る道が決まりました",goal:"道の記録と時間を比べる手順を選び、通れる道の中で到着が早い経路を説明しましょう。",person:'lira',
-  choiceLabels:{
-   1:{"2":"場所ごとに隣へ通じる道を控え、今分かっている到着時刻が早い場所から順に調べて、所要時間を求める"},
-  },
   endingAlt:"村の門から出る青い荷車を見送りながら、係が手元の地図で曲がり道を確かめています。",
   intro:"手当て所へ運ぶ荷物が届きました。道ごとの移動時間は分かっていますが、通れなくなった道の知らせも来ます。早く届けられる道を選びます。",
-  lesson:"時間が0以上の道では、隣接リストと優先度付きキューを使うダイクストラ法で所要時間が最短の経路を求められます。道の条件が変わったら、通れる経路をもう一度調べます。",
+  lesson:"時間が0以上の道では、隣接リストと優先度付きキューを使うダイクストラ法で所要時間が最短の経路を求められます。道路の重みが全部同じなら、通る道の数が最少の経路を幅優先探索で求められます。道の条件が変わったら、通れる経路をもう一度調べます。",
   scenarios:[
    {...scenario("移動時間が最も短い経路はどれですか？",clinicSupplyRoutingCases.route.choices,[clinicSupplyRoutingCases.route.answer],"門から手当て所に物資を運ぶ"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-route"},
    {...scenario("道の時間に基づいて答えを出すには、何を記録し、どの順で候補を調べますか？",clinicSupplyRoutingCases.records.choices,[clinicSupplyRoutingCases.records.answer],"交差点と、通れる道の記録を作る"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-records"},
