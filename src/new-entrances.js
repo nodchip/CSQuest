@@ -8125,9 +8125,13 @@ export const newEntrances={
    {...scenario("小さい記録と長い記録には、どんな配置や空きの管理を選びますか？",workshopMakeRoomForTheNextLedgerTrials.select.choices,[workshopMakeRoomForTheNextLedgerTrials.select.answer],"使う区画の数や、書き足すことを考えます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-select"},
   ]},
  'workshop-follow-a-name-to-the-right-ledger':{region:'workshop',title:"たくさんの名前から、必要な台帳を探す",goal:"名前を探す順番を決め、台帳の番号と置き場所を確かめよう。",person:'lira',
+  choiceLabels:{
+   1:{"2":"名前を調べる回数が減れば、どの帳面も必ず同じ時間で読み終わります。"},
+   2:{"0":"名前から作った照合の印が同じなら、名前そのものを比べなくても、必ず同じ帳面だと分かります。"},
+  },
   endingAlt:"広い書庫で二人が読みたい台帳の名前をたどり、別の仲間が読み取り台に正しい台帳を届けている。",
   intro:"書庫が広がり、同じ名前の台帳が別々の場所にあります。一覧から一枚ずつ探す方法と、名前で目当ての場所を絞る方法を試しましょう。名前を変えた台帳を前の場所へ探しに行かないようにします。",
-  lesson:"ディレクトリはそれぞれの場所で名前とファイルの識別番号を対応づけます。小さな一覧を順に探す方法や、大きいディレクトリで索引を使う方法があります。名前から番号を見つけた後、管理情報によってファイルの実際の置き場所へたどります。",
+  lesson:"ディレクトリはそれぞれの場所で名前とファイルの識別番号を対応づけます。小さな一覧を順に探す方法や、大きいディレクトリで索引を使う方法があります。名前から番号を見つけた後、管理情報によってファイルの実際の置き場所へたどります。異なる名前から同じハッシュ値を得ることがあるため、実際の名前も照合します。",
   scenarios:[
    {...scenario("二つの書庫で同じ名前を見つけたら、同じ台帳かどうかをどう判断しますか？",workshopFollowANameToTheRightLedgerTrials.paths.choices,[workshopFollowANameToTheRightLedgerTrials.paths.answer],"名前を見つけた場所と、そこに載る識別番号を見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-paths"},
    {...scenario("32件のうち後ろのほうにある台帳29を、いくつの名前で見つけられますか？",workshopFollowANameToTheRightLedgerTrials.indices.choices,[workshopFollowANameToTheRightLedgerTrials.indices.answer],"最初から確かめる場合と、並びを使って候補を減らす場合を比べます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-indices"},
