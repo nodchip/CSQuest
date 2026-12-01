@@ -51,7 +51,7 @@ async page=>{
    await p.keyboard.press('Escape');
    await assertFocused(heading);
    const review=await p.locator('main').innerText();
-   if(!review.includes('44 刻と 24 刻')||!review.includes('空間的局所性'))throw Error('missing locality and timing review');
+   if(!review.includes('44 刻と 24 刻')||!review.includes('近い番地が同じ組に入っていれば'))throw Error('missing locality and timing review');
    await p.locator('#cache-back').click();
    await p.reload();
    await p.locator('#continue').click();

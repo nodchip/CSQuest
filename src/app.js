@@ -4591,7 +4591,7 @@ function cacheLab(kind){
  const timingPhase=kind==='mapping'&&p.scene>=cases.length;
  const timingQuestion=questions[p.scene-cases.length];
  const timing=timingPhase?(p.done
-   ?`<h3 id="cache-timing-step" tabindex="-1">時間を比べた結果</h3><ol>${questions.map(q=>`<li>${q.review}</li>`).join('')}</ol><p>空間的局所性では、同じブロック内の近い番地を続けて読むことでミスを減らします。実機では棚と主記憶にかかる時間や、同時に進む処理によって時間が変わります。</p>`
+   ?`<h3 id="cache-timing-step" tabindex="-1">時間を比べた結果</h3><ol>${questions.map(q=>`<li>${q.review}</li>`).join('')}</ol><p>近い番地が同じ組に入っていれば、続けて読むときに、大もとの記憶から何度も取り寄せずに済みます。実際にかかる時間は、棚の速さや同時に進む仕事にも左右されます。</p>`
    :`<h3 id="cache-timing-step" tabindex="-1">${timingQuestion.title}</h3>
     ${p.scene>cases.length?`<p>${questions[p.scene-cases.length-1].review}</p>`:''}
     <p>${timingQuestion.prompt}</p><div class="actions">${timingQuestion.options.map(([value,label])=>`<button data-cache-action="performance:${value}">${label}</button>`).join('')}</div>`):'';
