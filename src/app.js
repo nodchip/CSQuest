@@ -2373,7 +2373,8 @@ function travelJournal(region,entry,readyQuests){
  const [goal,count]=journal.querySelector('.travel-journal-goal').children;
  const local=journal.querySelector('.travel-journal-local'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
  const options=journal.querySelector('[role="group"]');
- let companion=state.travelCompanion??(unlocked(state.completed)?companions.at(-1):'nono');
+ const localSuggestion=adventurePlan(state,region,reachable,readyQuests,'nono');
+ let companion=state.travelCompanion??(localSuggestion.quest&&localSuggestion.advice?'nono':unlocked(state.completed)?companions.at(-1):'nono');
  const currentPlan=()=>adventurePlan(state,region,reachable,readyQuests,companion);
  for(const id of companions){
   const option=document.createElement('button');
@@ -2414,7 +2415,7 @@ function travelJournal(region,entry,readyQuests){
  function showAdvice(plan){
   for(const option of options.children)option.setAttribute('aria-pressed',String(option.dataset.companion===companion));
   const questTitle=plan.quest?questCatalogTitle(plan.quest):null;
-  advice.textContent=`${names[companion]}「${questTitle?`『${questTitle}』を、ここで手伝えるよ。`:plan.advice}」`;
+  advice.textContent=`${names[companion]}「${plan.advice??`『${questTitle}』を、ここで手伝えるよ。`}」`;
   action.hidden=!plan.quest&&!plan.action;
   if(plan.quest){
    action.textContent=`「${questTitle}」を開く`;

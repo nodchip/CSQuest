@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { adventureCompanions, adventurePlan } from '../src/adventure-plan.js';
+import { getQuestDefinition } from '../src/quest-registry.js';
 import { fourRegionIds, fourRegions } from '../src/four-regions.js';
 import { travelPlaces } from '../src/travel-map.js';
 import { storyRegions, worldRegionQuests } from '../src/world-progress.js';
@@ -35,6 +36,32 @@ test('companions offer different actions in a region that still needs help', () 
   assert.equal(travel.count, 1);
   assert.equal(travel.quest, undefined);
   assert.equal(adventurePlan(state, 'city', unlockedPlaces, [], 'nono').action, 'board');
+});
+
+test('Nono recommends a playable story activity ahead of supplementary requests', () => {
+  const completed = ['forest', 'branch'];
+  const routes = {
+    river: 'river',
+    city: 'city-sort',
+    harbor: 'harbor-message',
+    archive: 'archive-search',
+    windmill: 'windmill-lamp',
+    mountain: 'mountain-connect',
+    valley: 'data-record',
+    sky: 'tower-forward',
+    mist: 'gate-verify',
+    forge: 'forge-bits',
+    station: 'station-fcfs',
+  };
+  for (const [region, quest] of Object.entries(routes)) {
+    assert.equal(getQuestDefinition(quest).region, region);
+    const ready = ['another-ready-lesson', quest];
+    const plan = adventurePlan({ completed }, region, travelPlaces, ready, 'nono');
+    assert.equal(plan.quest, quest);
+    assert.ok(plan.advice);
+    assert.equal(adventurePlan({ completed }, region, travelPlaces, [ready[0]], 'nono').quest, ready[0]);
+    assert.equal(adventurePlan({ completed: [...completed, quest] }, region, travelPlaces, ready, 'nono').quest, ready[0]);
+  }
 });
 
 test('the journal follows story, festival and open adventure milestones', () => {
