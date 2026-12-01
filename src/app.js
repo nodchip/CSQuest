@@ -9774,7 +9774,7 @@ const operationTrials={
  'fpl-workshop-three-styles-integration':{button:'workshop-three-styles-trial',label:'箱に使い分ける関数を渡す',success:'箱の持つ状態と、交換する関数を組み合わせられました。',run:workshopThreeStylesTrials.integration.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-four-trays-parts':{button:'workshop-four-trays-trial',label:'四つの皿の役割を選ぶ',success:'値、名前の環境、命令、戻るための記録を分けられました。',run:workshopFourTraysTrials.parts.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-four-trays-nested':{button:'workshop-four-trays-trial',label:'入れ子のラムダ式を機械で動かす',success:'戻るときに前の記録を復元し、捕捉した3と新しく受け取った4を足せました。',run:workshopFourTraysTrials.nested.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-four-trays-nested':{button:'workshop-four-trays-trial',label:'入れ子のラムダ式を機械で動かす',success:'仕事の終わりに前の記録を戻し、控えの３と新しく受け取った４を足せました。',run:workshopFourTraysTrials.nested.run,draw:drawNoticeLogicTable},
  'fpl-workshop-four-trays-kept':{button:'workshop-four-trays-trial',label:'関数が使う環境の寿命を確かめる',success:'呼び出しが終わった時点と、環境を回収できる時点を区別できました。',run:workshopFourTraysTrials.kept.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-reductions-strategy':{button:'workshop-shared-reductions-trial',label:'いつ計算するかを変え、回数を比べる',success:'渡した式が使われる回数と、実際に計算した回数を比べられました。',run:workshopSharedReductionsTrials.strategy.run,draw:drawNoticeLogicTable},
