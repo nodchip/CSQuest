@@ -11450,10 +11450,14 @@ export const newEntrances={
    {...scenario("一度の更新で、それぞれの予測はいくつになりますか？",NeuralTangentWorkshop.step.choices,[NeuralTangentWorkshop.step.answer],"一組の実験例で、最初の更新を見比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-step"},
    {...scenario("近似をどのような条件で使いますか？",NeuralTangentWorkshop.limit.choices,[NeuralTangentWorkshop.limit.answer],"近似の使い方を決める"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-limit"},
   ]},
- 'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct':{region:'workshop',title:"像を圧縮して復元したときに残る形を調べる",resultTitle:"像を小さくまとめ、作り直したときに残る形を見た",goal:"符号化と復号の規則を使い、どの情報が減り、どんな用途に残せるか確かめてください。",person:'lira',
+ 'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct':{region:'workshop',title:"像を圧縮して復元したときに残る形を調べる",resultTitle:"像を小さくまとめ、作り直したときに残る形を見た",goal:"二つの値を一つにまとめて元に戻す決まりを試し、どんな情報が失われ、残った情報が何に使えるか確かめてください。",person:'lira',
+  choiceLabels:{
+   0:{"1":"一枚の札にまとめた結果が同じでも、開き直すと元の三組をすべて見分けられる"},
+   1:{"1":"ずれを二乗して足すと、最初は2、次は0になる。元の値に近づくように、札にまとめる決まりと読み直す決まりを学ぶ"},
+  },
   endingAlt:"大きな模様を少ない札にまとめ、元の模様に戻した差を調べる工房の見習い",
   intro:"工房は大きな図の記録を短い札にまとめたいそうです。元の形を作り直して、どの部分が変わったかを調べます。",
-  lesson:"オートエンコーダは入力を別の表現に符号化し、そこから元に近いものを作るように学びます。短い表現では一部の区別を落とすことがあるため、再構成と用途の両方で確かめます。",
+  lesson:"オートエンコーダは入力を別の表現に符号化し、そこから元に近いものを作るように学びます。短い表現では一部の区別を落とすことがあるため、再構成と用途の両方で確かめます。復号器で元に近い値を再構成し、元との二乗誤差などで差を確かめます。",
   scenarios:[
    {...scenario("三つの図は一つの札だけで見分けられますか？",WorkshopCodeAndReconstruction.code.choices,[WorkshopCodeAndReconstruction.code.answer],"二つの値を一つの札に変える"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-code"},
    {...scenario("元との二乗誤差はいくつですか？",WorkshopCodeAndReconstruction.loss.choices,[WorkshopCodeAndReconstruction.loss.answer],"一つの札から二つの値を作り直す"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-loss"},
