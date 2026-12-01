@@ -5971,9 +5971,12 @@ export const newEntrances={
    {...scenario("道具が動く前、動いている間、仕事を終えるときに、裏で作業を支える仕組みは何を引き受けますか？",workshopStartingToolsTrials.services.choices,[workshopStartingToolsTrials.services.answer],'OSから使うしくみと、言語や実装によって変わる働きを分けます。'),operationTrial:'fpl-workshop-starting-tools-services'},
   ]},
  'workshop-recompiling-tools':{region:'workshop',title:'よく使う処理を作り直す時を決める',goal:'観測して翻訳し、条件が変わった場合に、いつ作り直せばよいか試そう。',person:'lira',
+  choiceLabels:{
+   2:{"2":"進める指示を増やせば増やすほど、時間も、置き場に必要な広さも必ず減ります。"},
+  },
   endingAlt:'旅人が何度も使う型を木箱に合わせ、形が変わるとリラが元の手順書を取り出す。',
   intro:'工房で、同じ形の箱が続くときに使える速い手順を作りました。次の荷物には飾りの欄があり、前の手順をそのまま使えません。安全に計算を続け、費用をかけて作り直すとよい時を選びましょう。',
-  lesson:'実行時コンパイルは、よく出る入力に合わせて処理を変えられます。前提が外れたら標準の処理へ戻り、途中の値を使って続けます。新しい傾向が続くと分かれば再コンパイルできます。観測する費用、生成物を保管する場所、何度も前提が外れるときの負担も考えます。',
+  lesson:'実行時コンパイルは、よく出る入力に合わせて処理を変えられます。前提が外れたら標準の処理へ戻り、途中の値を使って続けます。新しい傾向が続くと分かれば再コンパイルできます。観測する費用、生成物を保管する場所、何度も前提が外れるときの負担も考えます。最適化で速くなる場合も、追加した命令や生成物を置くメモリの負担を測ります。',
   scenarios:[
    {...sequence('箱Aを何度も使い、速い処理を作れました。そのあと箱Bを受け取りました。最初の観測、前提の違い、次の翻訳を順に並べてください。',workshopRecompilingToolsTrials.order.choices,workshopRecompilingToolsTrials.order.answer,'新しい形でよく使う処理を調べ直すには、安全に続けられる手順が必要です。'),operationTrial:'fpl-workshop-recompiling-tools-order'},
    {...scenario('Aを20回、AとBを4回ずつ切り替える仕事、毎回切り替える仕事を比べます。どんな場合に合計の負担が減りますか？',workshopRecompilingToolsTrials.costs.choices,[workshopRecompilingToolsTrials.costs.answer],'翻訳の費用も数え、速い処理を何回使えたかを確かめます。'),operationTrial:'fpl-workshop-recompiling-tools-costs'},
