@@ -11919,6 +11919,9 @@ export const newEntrances={
    {...scenario("どんな資料から、何が分かりますか？",IntersectionalCouncilAudit.explain.choices,[IntersectionalCouncilAudit.explain.answer],"結果の信頼性を確かめる説明"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-explain"},
   ]},
  'workshop-audit-data-access-and-make-human-supervision-able-to-intervene':{region:'workshop',title:"仕掛けが読む記録を調べ、誤りを止められるようにする",resultTitle:"監督する人の操作と、学習資料の管理を点検した",goal:"仕掛けに渡す記録と返ってくる答えを調べ、誤りに気づいた係が止められるようにする",person:'lira',
+  choiceLabels:{
+   0:{"0":"もとの記録、手を加えた記録、道具が返した結果で、確かめることを分ける"},
+  },
   endingAlt:"学習資料の鍵と判断を止める手段を机の上で確認する評議会",
   intro:"試した仕掛けに、誤った順位と不要な個人情報が出ました。担当者がどこで止め、誰と確かめるかを決めます。",
   briefing:"AIの学習資料と出力の範囲を確認し、問題に気づいた人が停止して見直せるようにします。",
