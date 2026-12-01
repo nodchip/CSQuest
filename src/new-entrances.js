@@ -12478,7 +12478,7 @@ export const newEntrances={
   },
   endingAlt:"正解付きの札、報酬のある運び道、似た絵を集める台を見比べる見習い",
   intro:"見習いは、札に係を付ける、灯を運ぶ、似た図をまとめる三つの仕事を任されました。手元の手掛かりに合う仕掛けを選びます。",
-  briefing:"三つの学習方法を選び、AIにおける探索と学習、分類と生成の違いを確かめます。",
+  briefing:"見本の答え、行動への報い、答えのない記録。どれを使うかを選び、答えを探す仕事、見本から学ぶ仕事、種類を分ける仕事、新しく作る仕事を比べます。",
   lesson:"教師あり学習は正解付きの例、強化学習は選んだ行動への報酬、教師なし学習はラベルのないデータを使います。AI は探索なども含む分野で、深層学習は多層の表現を学ぶ機械学習の一部です。AIの方法すべてでニューラルネットワークを使うわけではありません。",
   scenarios:[
    {...scenario("三つの仕事にはどの学び方を使いますか？",WorkshopLearningForms.forms.choices,[WorkshopLearningForms.forms.answer],"三つの仕事にある手掛かりを比べる"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-forms"},
