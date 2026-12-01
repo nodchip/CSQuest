@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=renderHarborNoticeSafely;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["書いたとおりの文字として見せる","工房が決めた文書の構造を使う","送った直後の表示、保存後の再表示、画面内で組み立てる表示を確認"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["文字のまま出す","URLとして解釈し、方式と公式の行き先を許可した範囲で選ぶ","必要な構造は工房の決めた部品だけを使う"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["文字のまま出す","札から通り方と届け先を読み、許可した方法で、許可した受付に行くものだけを使う","必要な構造は工房の決めた部品だけを使う"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
