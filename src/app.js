@@ -9785,8 +9785,8 @@ const operationTrials={
  'fpl-workshop-guest-machines-threads':{button:'workshop-guest-machines-trial',label:'実行ごとの枠と共有する箱を調べる',success:'局所の値は別々に保ち、共有の箱への書き込みを順に進められました。',run:workshopGuestMachinesTrials.threads.run,draw:drawNoticeLogicTable},
  'fpl-workshop-guest-machines-access':{button:'workshop-guest-machines-trial',label:'外へ出る操作を一つにしぼる',success:'部品が伝える知らせを受け取りながら、使わせる操作を決められました。',run:workshopGuestMachinesTrials.access.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-exchanged-tiles-agreement':{button:'workshop-exchanged-tiles-trial',label:'二つの言語で引数の約束をそろえる',success:'行への参照と行数を渡し、合計を正しい型で受け取れました。',run:workshopExchangedTilesTrials.agreement.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-exchanged-tiles-layout':{button:'workshop-exchanged-tiles-trial',label:'配列の位置と中身を調べる',success:'行の幅と一つの要素の幅で、値5の置き場所を確かめました。',run:workshopExchangedTilesTrials.layout.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-exchanged-tiles-agreement':{button:'workshop-exchanged-tiles-trial',label:'二つの言語で値の渡し方をそろえる',success:'行への参照と行数を渡し、合計を正しい型で受け取れました。',run:workshopExchangedTilesTrials.agreement.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-exchanged-tiles-layout':{button:'workshop-exchanged-tiles-trial',label:'札が置かれた場所と中身を調べる',success:'行の幅と一つの要素の幅で、値5の置き場所を確かめました。',run:workshopExchangedTilesTrials.layout.run,draw:drawNoticeLogicTable},
  'fpl-workshop-exchanged-tiles-endianness':{button:'workshop-exchanged-tiles-trial',label:'バイト順をそろえて値を読む',success:'同じ札の並びでも、重みの約束で値が変わると分かりました。',run:workshopExchangedTilesTrials.endianness.run,draw:drawNoticeLogicTable},
  'fpl-workshop-exchanged-tiles-transfer':{button:'workshop-exchanged-tiles-trial',label:'場所を借りる場合と値を送る場合を分ける',success:'置き場所を共有できる場合と、相手に値を復元してもらう場合を区別できました。',run:workshopExchangedTilesTrials.transfer.run,draw:drawNoticeLogicTable},
 
