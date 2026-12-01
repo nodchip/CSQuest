@@ -16,13 +16,13 @@ const counters=[
 ];
 const [onFirst,onSecond,afterGlobal]=globalUpdates();
 const global={
- caption:'大域を更新した後の戻り値と共有の値',
- columns:['呼び方','戻り値','最後の共有値'],
+ caption:'外の札を書き換えたあとの答えと、共用する値',
+ columns:['呼び方','返された答え','最後の共有値'],
  rows:[['初めて 2 の札、次に 3 の札',[onFirst,onSecond].join(' ／ '),String(afterGlobal)],
   ['10から別々に試し直したとき','12 ／ 13','10から始めるたび独立']],
 };
 const nonlocal={
- caption:'同じ外側の変数を持つか、別々か',
+ caption:'外の同じ札を使うか、別々の札を持つか',
  columns:['操作','結果','見る場所'],
  rows:counters.map(([action,value],index)=>[
   action,String(value),[0,3].includes(index)?'Aの外側の変数':'Bの外側の変数',

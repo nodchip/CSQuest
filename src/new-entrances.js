@@ -5828,7 +5828,7 @@ export const newEntrances={
   lesson:'関数の副作用には、結果を返すほかに別の場所の値を変えることが含まれます。大域の変数、外側の関数で作った非局所の変数、別名で共有する箱を更新すると、ほかの処理から見える値が変わることがあります。値を引数で受け取って変更後の値を返すと、呼ぶ側が状態を引き継ぐ順を選べます。',
   scenarios:[
    {...scenario('共有帳面の初期値は10です。2を足して次に3を足すと、二つの呼び出しは何を返し、共有帳面はどうなりますか？',workshopSharedLanternsTrials.global.choices,[workshopSharedLanternsTrials.global.answer],'一度目の後で、帳面に書かれた値を読み直します。'),operationTrial:'fpl-workshop-shared-lanterns-global'},
-   {...scenario('同じしくみで、工房A用とB用の小さな数取りを別々に作りました。AとBを交互に呼んだとき、どの数が変わりますか？',workshopSharedLanternsTrials.nonlocal.choices,[workshopSharedLanternsTrials.nonlocal.answer],'外側の関数を一度呼ぶごとに、その数取り用の変数が作られます。'),operationTrial:'fpl-workshop-shared-lanterns-nonlocal'},
+   {...scenario('同じしくみで、工房A用とB用の小さな数取りを別々に作りました。AとBを交互に呼んだとき、どの数が変わりますか？',workshopSharedLanternsTrials.nonlocal.choices,[workshopSharedLanternsTrials.nonlocal.answer],'外側の手順を一度頼むごとに、新しい数取りの札が一枚できます。'),operationTrial:'fpl-workshop-shared-lanterns-nonlocal'},
    {...scenario('一つの箱を二枚の札で呼びます。箱を複製して札をつけた場合と比べると、更新した数はどこから見えますか？',workshopSharedLanternsTrials.alias.choices,[workshopSharedLanternsTrials.alias.answer],'札を増やすことと、札の付いた箱そのものを複製することを分けます。'),operationTrial:'fpl-workshop-shared-lanterns-alias'},
    {...scenario('別々の仕事に同じ10を渡し、順につなぐときだけ前の数を渡したいです。数える巻物をどう直しますか？',workshopSharedLanternsTrials.repair.choices,[workshopSharedLanternsTrials.repair.answer],'巻物が裏で帳面を読む代わりに、何を読んで何を返すかを選びます。'),operationTrial:'fpl-workshop-shared-lanterns-repair'},
   ]},
