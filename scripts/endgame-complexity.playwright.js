@@ -17,7 +17,7 @@ async page=>{
    };
    const linearQuest=p.getByRole('button',{name:/順番に本を探す/});
    const binaryQuest=p.getByRole('button',{name:/中央から本を探す/});
-   const compareQuest=p.getByRole('button',{name:/二つの探し方を比べる/});
+   const compareQuest=p.getByRole('button',{name:/順に探す方法と候補を半分にする方法を比べる/});
    await open();
    if(await compareQuest.count())throw Error('advanced opened early');
    const probe=async n=>p.locator(`[data-complexity-probe="${n}"]`).click(),next=async()=>p.locator('#complexity-next').click(),finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#complexity-finish').click();await p.locator('#complexity-back').click();};

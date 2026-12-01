@@ -306,7 +306,7 @@ export const legacyQuestTitles={
   "archive-expression-evaluate": "組み立てた木から計算する",
   "archive-complexity-linear": "順番に本を探す",
   "archive-complexity-binary": "中央から本を探す",
-  "archive-complexity-compare": "二つの探し方を比べる",
+  "archive-complexity-compare": "順に探す方法と候補を半分にする方法を比べる",
   "archive-strings-split": "札を区切って分ける",
   "archive-strings-replace": "札の文字を書き直す",
   "archive-strings-pipeline": "届け先を整える",
