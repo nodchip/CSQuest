@@ -13858,7 +13858,7 @@ export const newEntrances={
   intro:"工房は絵から模様を学ぶ試作をし、新しい絵を公開する案を考えています。作品についた作者の印と、実際に許された用途を確かめます。",
   lesson:"生成AIの知的財産を考えるときは、学習用画像の出所と利用の条件、生成画像を使う条件を分けます。透かしは出所の手がかりになっても、使用できる範囲はそれだけでは決まりません。生成した絵の制作の記録、既存の作品との関係、公開する条件を調べます。",
   scenarios:[
-   {...scenario("作者の透かし、許可、出所の不明な絵で、何を確かめますか？",artworkPermissionAndWatermark.training.choices,[artworkPermissionAndWatermark.training.answer],"工房が生成AIの学習用に絵を集める"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-training"},
+   {...scenario("作者の透かし、許可、出所の不明な絵で、何を確かめますか？",artworkPermissionAndWatermark.training.choices,[artworkPermissionAndWatermark.training.answer],"工房が、絵を作るお手本として他の人の絵を集める"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-training"},
    {...scenario("生成した絵を公開するとき、訓練時に確認した記録のほかに何を調べますか？",artworkPermissionAndWatermark.publication.choices,[artworkPermissionAndWatermark.publication.answer],"学習に使ったあと、生成画像を展示する"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-publication"},
   ]},
  'workshop-match-three-graphics-contributions-to-the-original-work-that-records-them':{region:'workshop',title:"画面で描く工夫、光を描く工夫、動きを測る工夫をたどろう",goal:"古い研究と新しい共同研究を対応させ、貢献と記録を確かめます。",person:'lira',
