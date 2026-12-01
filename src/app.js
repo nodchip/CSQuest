@@ -9648,7 +9648,7 @@ const operationTrials={
  'fpl-workshop-shared-counter-compare':{button:'workshop-shared-counter-trial',label:'共同の置き場と、途中で割り込めない作業を分けて考える',success:'同じ共有値で、途中の操作の重なり方を制御できました。',run:workshopSharedCounterTrials.compare.run,reference:workshopSharedCounterTrials.compare.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-signal-subscriptions-contract':{button:'workshop-signal-subscriptions-trial',label:'反応型の仕組みの決まりを選ぶ',success:'同じ決まりを使って別々の板を扱えるようになりました。',run:workshopSignalSubscriptionsTrials.contract.run,reference:workshopSignalSubscriptionsTrials.contract.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-signal-subscriptions-wiring':{button:'workshop-signal-subscriptions-trial',label:'変換・選別・集計をつなぐ',success:'必要な引数を取り出してから、指定の値だけを合計できました。',run:workshopSignalSubscriptionsTrials.wiring.run,reference:workshopSignalSubscriptionsTrials.wiring.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-signal-subscriptions-wiring':{button:'workshop-signal-subscriptions-trial',label:'変換・選別・集計をつなぐ',success:'知らせに添えられた値を取り出し、指定したものだけを合計できました。',run:workshopSignalSubscriptionsTrials.wiring.run,reference:workshopSignalSubscriptionsTrials.wiring.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-values':{button:'workshop-signal-subscriptions-trial',label:'通知の列から合計へ届く値を追う',success:'北の合計に2と3が届くことを確かめました。',run:workshopSignalSubscriptionsTrials.values.run,reference:workshopSignalSubscriptionsTrials.values.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-lifecycle':{button:'workshop-signal-subscriptions-trial',label:'購読の開始・解除を比較する',success:'同じ発生源から、選んだ時点以降に購読別の結果を得られました。',run:workshopSignalSubscriptionsTrials.lifecycle.run,reference:workshopSignalSubscriptionsTrials.lifecycle.reference,draw:drawNoticeLogicTable},
 
