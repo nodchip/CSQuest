@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-compare-reach-and-target-size-at-a-trail-control":[["placement:narrow", "run", "placement:near", "run", "placement:far", "run"], ["height:high", "gap:tight", "run", "height:low", "run", "gap:spaced", "run"]],
+  "workshop-design-for-resumption-and-review-a-default-choice":[["interruption:after", "cue:none", "run", "cue:color", "run", "cue:labels", "run", "interruption:during", "run"], ["preset:yes", "run", "preset:no", "run"]],
+  "workshop-redesign-a-map-for-two-different-travel-conditions":[["style:color", "spacing:tight", "run", "style:marked", "run", "spacing:wide", "run"], ["view:glare", "hand:gloves", "run", "view:inside", "run", "hand:bare", "run"]],
   "workshop-turn-two-needs-into-user-stories-and-check-them":[["notice:paper", "weather:dry", "run", "weather:rain", "run", "notice:covered", "run"], ["method:separate", "arrival:yes", "run", "method:shared", "arrival:no", "run", "arrival:yes", "run"]],
   "workshop-trace-a-travelers-journey-through-a-route-closure":[["weather:rain", "notice:none", "run", "notice:plain", "run", "weather:clear", "notice:none", "run"], ["weather:rain", "notice:plain", "run", "weather:dark", "run", "notice:lit", "run"]],
   "workshop-include-distant-and-present-members-in-a-gate-decision":[["agenda:room", "close:now", "run", "agenda:call", "run", "agenda:shared", "close:later", "run"], ["signal:gesture", "close:later", "run", "signal:written", "close:now", "run", "close:later", "run"]],

@@ -20,6 +20,7 @@ import {workshopExhibitCreditsExperiments} from './workshop-exhibit-credits-expe
 import {workshopTravelerResearchExperiments} from './workshop-traveler-research-experiments.js';
 import {workshopTravelerObservationExperiments} from './workshop-traveler-observation-experiments.js';
 import {workshopGateJourneyExperiments} from './workshop-gate-journey-experiments.js';
+import {workshopTravelControlsExperiments} from './workshop-travel-controls-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -202,6 +203,7 @@ const experiments = {
   ...workshopTravelerResearchExperiments,
   ...workshopTravelerObservationExperiments,
   ...workshopGateJourneyExperiments,
+  ...workshopTravelControlsExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
