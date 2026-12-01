@@ -48,7 +48,7 @@ async page=>{
    await check();
    for(const index of [1,2]){await choose([index]);await check();}
    await choose([4,3,2]);await trial();
-   if(!(await report.innerText()).includes('GET 赤 → 200。 数：2個'))throw Error('incorrect target was not reported');
+   if(!(await report.innerText()).includes('赤を読む → 200。 数：2個'))throw Error('incorrect target was not reported');
    if((await report.innerText()).includes('目的の値を確認できました'))throw Error('incorrect target accepted');
    await choose([3,2,1,2]);await trial();await check();
    for(const index of [0,1,2,0]){await choose([index]);await check();}

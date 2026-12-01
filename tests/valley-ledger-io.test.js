@@ -17,7 +17,7 @@ test('a separate file write and reload are required to see the new value after r
 test('retrieval before and after update checks the intended resource',()=>{
  const good=runValleyLedgerTrial('api',[4,1,2]);
  assert.equal(good.ok,true);
- assert.deepEqual(good.lines,['GET 赤 → 200。 数：2個','PUT 赤 → 200。 更新後の数：3個','GET 赤 → 200。 数：3個']);
+ assert.deepEqual(good.lines,['赤を読む → 200。 数：2個','赤を書き換える → 200。 更新後の数：3個','赤を読む → 200。 数：3個']);
  const wrong=runValleyLedgerTrial('api',[4,3,2]);
  assert.equal(wrong.ok,false);
  assert.match(wrong.lines.at(-1),/数：2個/);

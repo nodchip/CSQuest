@@ -35,6 +35,6 @@ export function runValleyLedgerTrial(kind,selection){
  const outcome=apiReplay(history);
  return {
   ok:outcome.updateStage===3&&outcome.values.red===3&&outcome.values.blue===4,
-  lines:outcome.trace.map(({request,status,body})=>`${request.method} ${request.target==='red'?'赤':'青'} → ${status}。 ${body}`),
+  lines:outcome.trace.map(({request,status,body})=>`${request.target==='red'?'赤':'青'}を${request.method==='GET'?'読む':'書き換える'} → ${status}。 ${body}`),
  };
 }
