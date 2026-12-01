@@ -10671,7 +10671,7 @@ const operationTrials={
  'sep-guide-dissent-protections':{button:'guide-safety-dissent-trial',label:'内部、外部、公表の条件を比べる',success:'どの窓口が使え、どんな保護があるかを確かめられました',run:guideDissentTrials.protections.run,draw:drawNoticeLogicTable},
  'sep-guide-dissent-safeguard':{button:'guide-safety-dissent-trial',label:'相談の記録と不利益を防ぐ方法を選ぶ',success:'相談した人を守りながら確認を進められました',run:guideDissentTrials.safeguard.run},
  'sep-guide-work-patterns':{button:'guide-work-conditions-trial',label:'嫌がる行為や参加の制限に気づく',success:'どの行動が仕事への参加を妨げるか確認できました',run:guideWorkConditionsTrials.patterns.run,draw:drawNoticeLogicTable},
- 'sep-guide-work-assistance':{button:'guide-work-conditions-trial',label:'同じ上司以外に相談できる先を調べる',success:'本人がどう相談でき、情報がどう扱われるかを説明できました',run:guideWorkConditionsTrials.assistance.run},
+ 'sep-guide-work-assistance':{button:'guide-work-conditions-trial',label:'同じ上司以外に相談できる先を調べる',success:'本人が誰に相談でき、相談の内容を誰が確認するかを説明できました',run:guideWorkConditionsTrials.assistance.run},
  'sep-guide-work-response':{button:'guide-work-conditions-trial',label:'不利益を防ぎ、事実を確かめる対応を選ぶ',success:'事情を必要な範囲で調べ、対応のあとも確認できます',run:guideWorkConditionsTrials.response.run},
  'sep-guide-work-posture':{button:'guide-work-conditions-trial',label:'画面と入力台、身体の支えを合わせる',success:'使う人と作業に合わせて負担を減らせました',run:guideWorkConditionsTrials.posture.run,draw:drawNoticeLogicTable},
  'sep-guide-work-light':{button:'guide-work-conditions-trial',label:'明かりと画面の位置を確かめる',success:'見やすさを保ちながら反射を減らせました',run:guideWorkConditionsTrials.light.run,draw:drawNoticeLogicTable},
