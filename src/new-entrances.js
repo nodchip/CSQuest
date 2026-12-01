@@ -15931,7 +15931,7 @@ export const newEntrances={
   briefing:"同じ長さの入力に対して、二つの認証付き暗号方式を比べます。測定時間は一回ごとにばらつくため、同じ条件で繰り返し測ります。",
   lesson:"暗号の性能を比べるときは、同じ端末と入力の大きさ、反復回数とばらつき、出力や別に送る値の長さを記録します。出力長と処理中のメモリ使用量は別に測ります。",
   scenarios:[
-   {...scenario("この端末の１KiBの試験で、処理時間と長さをどう比べますか？",authenticatedEncryptionBenchmark.observe.choices,[authenticatedEncryptionBenchmark.observe.answer],"１KiB、100回の暗号化を７回"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-observe"},
+   {...scenario("この端末の１KiBの試験で、処理時間と長さをどう比べますか？",authenticatedEncryptionBenchmark.observe.choices,[authenticatedEncryptionBenchmark.observe.answer],"１KiB の記録を100回封じる試験を７回行う"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-observe"},
    {...scenario("64KiBに変えたとき、どんな結果と未確認の範囲を残しますか？",authenticatedEncryptionBenchmark.review.choices,[authenticatedEncryptionBenchmark.review.answer],"64KiB、同じ反復"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-review"},
   ]},
  'workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures':{region:'workshop',title:"事故や誤りで受付が止まっても、出航の知らせを届けよう",goal:"どの仕事を続け、どの変更を止めて確認するか決めます。",person:'lira',
