@@ -5462,11 +5462,14 @@ export const newEntrances={
    {...scenario('赤が0、青が1の辞書で色の列を保存しました。辞書の順を逆にするときに、何を更新しますか？',valleyArrayAndListsTrials.codes.choices,[valleyArrayAndListsTrials.codes.answer],'番号と色を対応させます。リストの区切りを表す記録も確認します。'),operationTrial:'dm-valley-array-and-lists-codes'},
   ]},
  'valley-parcel-indexes':{region:'valley',title:'配達の札に四つの索引を使う',goal:'配送番号・束数・分類ごとに、候補を絞る仕組みを使い分けよう。',person:'yuno',
+  choiceLabels:{
+   0:{"1":"枝をたどって20がある棚を見つけ、となりにつながる棚を番号順に50までたどります"},
+  },
   endingAlt:'谷の書庫で旅人が小さな引き出しと札の束を使って、配達の荷を見つける。',
   intro:'配達の札には番号のほかに、荷の束数や複数の分類が入っています。倉番が札や区画を全部読む日が続いています。探す条件に合わせて索引を使い、候補と実際に条件に合う札を見分けましょう。',
   lesson:'B+木は順に並ぶ鍵を範囲で探せます。スキップ索引と Bloom フィルタは要約から条件に合わない候補を除けます。候補に残るだけでは、条件に合うとは限りません。転置索引は分類から文書の番号を引けます。番号の順に並べたビット列では、条件を組み合わせ、連続する値をまとめて保存する方法があります。',
   scenarios:[
-   {...scenario('配送番号は10、20、30、40、50、60です。B+木にある20から50の札を探すにはどうたどりますか？',valleyParcelIndexesTrials.tree.choices,[valleyParcelIndexesTrials.tree.answer],'案内頁の境目と、順に並んでつながる葉を使います。'),operationTrial:'dm-valley-parcel-indexes-tree'},
+   {...scenario('配送番号は10、20、30、40、50、60です。最後の枝先が番号順につながった棚で、20から50の札をどんな順で探しますか？',valleyParcelIndexesTrials.tree.choices,[valleyParcelIndexesTrials.tree.answer],'案内頁の境目と、順に並んでつながる葉を使います。'),operationTrial:'dm-valley-parcel-indexes-tree'},
    {...scenario('区画ごとの束数はA1・B3、C4・D6、E2・F8です。5束以上を探すとき、どこを読んでどれを返しますか？',valleyParcelIndexesTrials.skips.choices,[valleyParcelIndexesTrials.skips.answer],'各区画の最大値を見れば、読んでも該当しない場合が分かります。'),operationTrial:'dm-valley-parcel-indexes-skips'},
    {...scenario('最初の区画でBが3束から7束に変わりました。7束以上を探すとき、区画の最大値が3のままだとどうなりますか？',valleyParcelIndexesTrials.upkeep.choices,[valleyParcelIndexesTrials.upkeep.answer],'最初の区画を読まなければ、札を見て再確認することもできません。'),operationTrial:'dm-valley-parcel-indexes-upkeep'},
    {...scenario("月草は０と２、別の分類は１と４の場所に印を付けました。薬草を探すときは０と４、炎を探すときは３と５を確認します。どちらについて、何が分かりますか？",valleyParcelIndexesTrials.bloom.choices,[valleyParcelIndexesTrials.bloom.answer],'全部1のときに、それぞれの1を立てた分類が同じとは限りません。'),operationTrial:'dm-valley-parcel-indexes-bloom'},
