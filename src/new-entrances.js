@@ -10688,11 +10688,16 @@ export const newEntrances={
    {...scenario("五種類の花と、種類の数が決まらない花を扱います。表し方はどう決めますか？",setOperationsAndRepresentations.layout.choices,[setOperationsAndRepresentations.layout.answer],"すべての候補と、実際に記録する数の違いを見ます。"),operationTrial:"fpl-workshop-keep-one-entry-for-each-kind-of-flower-layout"},
   ]},
  'workshop-follow-a-tree-path-or-check-every-branch':{region:'workshop',title:"木を深く進む方法と近い層から調べる方法を比べる",resultTitle:"深さと幅の違いを使い、探す費用を比べられました",goal:"深く進む方法と近い層を調べる方法で、何か所を訪れるか確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"枝を奥までたどると A→B→D。近い場所から訪ねると A→B→C→D","2":"近い場所から訪ねると、遠くの枝先を、B や C よりも先にすべて見る"},
+   1:{"2":"近い場所から訪ねると、札が何枚あっても、枝先の G を先に見る"},
+   2:{"1":"近い場所から訪ねるときは、直前に通った道さえ覚えておけば、次にどこを調べるか分かる"},
+  },
   endingAlt:"枝のような二本の谷道を工房の係が別の順で進み、見つけた場所を振り返って照合している。",
   intro:"木のように分かれる道で、探したい印はどの場所にあるか分かりません。調べる順を変えて、何か所を訪れるか比べましょう。",
   lesson:"深さ優先は道を深くたどり、幅優先は根から近い層を先に調べます。進むべき枝が分からない場合、どちらも最悪時に全ての節を調べます。木が平衡で高さが小さくても、調べるべき節の数とは別です。途中を記録する方法も、深い道と広い層で違います。",
   scenarios:[
-   {...scenario("Dを探します。深さ優先と幅優先では、どの順に訪れますか？",treeSearchDepthAndWidth.order.choices,[treeSearchDepthAndWidth.order.answer],"近い場所を先に調べる場合と、道を深く進む場合を分けます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-order"},
+   {...scenario("D を探します。分かれ道を奥までたどる方法と、近い場所から訪ねる方法では、それぞれどんな順に進みますか？",treeSearchDepthAndWidth.order.choices,[treeSearchDepthAndWidth.order.answer],"近い場所を先に調べる場合と、道を深く進む場合を分けます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-order"},
    {...scenario("Gが最後の葉にあります。枝を知らない場合と、分かっている場合をどう比べますか？",treeSearchDepthAndWidth.worst.choices,[treeSearchDepthAndWidth.worst.answer],"深さだけでなく、訪れた全ての場所を数えます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-worst"},
    {...scenario("広い木を調べます。方法ごとに、どんな記録が必要ですか？",treeSearchDepthAndWidth.space.choices,[treeSearchDepthAndWidth.space.answer],"いま進む道と、次に調べる距離の組を分けます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-space"},
   ]},
