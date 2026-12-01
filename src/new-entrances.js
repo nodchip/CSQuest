@@ -8259,6 +8259,9 @@ export const newEntrances={
    {...scenario("工房ごとに、どんなときに設備の動きごと別に用意し、どんなときに管理の土台を共用しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.selection.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.selection.answer],"必要なカーネル、保守するもの、使う資源を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-selection"},
   ]},
  'workshop-align-two-maps-before-opening-a-box':{region:'workshop',title:"二枚の地図を合わせて、工房ごとに別の棚を使う",goal:"二枚の地図を順に見て、作業場ごとに開ける棚を確かめる",person:'lira',
+  choiceLabels:{
+   3:{"0":"多くの作業は中央の計算台の支援や共有の待ち列で進め、管理が必要な操作と許可を確認します。","2":"装置が手助けしてくれるなら、記録棚が誰のものか、どの作業場にどの装置を貸すかは確かめなくてよいです。"},
+  },
   endingAlt:"工房で仲間が二枚の地図を重ね、同じ番号でも別の棚を安全に開いている。",
   intro:"二つの工房が同じ番号の棚を持ちますが、一つの建物の別の場所に置きたいそうです。工房の中の地図と、建物全体で使う地図を重ね、案内どおりに記録や装置を使えるか調べましょう。",
   briefing:"番地と装置の対応を二段階で調べ、仮想化を支える機能を選ぼう。",
