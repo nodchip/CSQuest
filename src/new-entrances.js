@@ -4809,6 +4809,9 @@ export const newEntrances={
    {...scenario('町の読者が買った本の文字を読めず、図書室に相談しました。読者、作者と図書室が使える方法を調べるには、次に何をしますか？',guideReadingControlsTrials.response.choices,[guideReadingControlsTrials.response.answer],'別の版や正規の入手の方法、適用される制度を確かめます。'),operationTrial:'sep-guide-reading-controls-response'},
   ]},
  'guide-market-services':{region:'guide',title:'町で案内を使う料金と条件を比べる',goal:'案内を何に使うかを確かめ、料金と使える条件を比べよう。',person:'marta',
+  choiceLabels:{
+   2:{"0":"一度買う形なら、どんな案内道具でも、必ず写しに手を加えてほかの人へ配る権利が付く","1":"代金と使う権利は同じなので、無料の案内道具ならどれも自由に配れる"},
+  },
   endingAlt:'花の市場で、旅人や工房の職人が案内の見本と料金を見比べている',
   intro:'案内を読むだけの旅人もいれば、毎月記録を持ち出したい工房もいます。マルタと同じ仕事をする場合の料金を計算し、許諾、修理や更新、契約を終えた後の条件も比べましょう。',
   lesson:'案内を選ぶ人が、必要な仕事、合計の料金、利用の権利、いつまで使えるかをその場で比べられるようになりました。',
