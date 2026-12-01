@@ -13902,7 +13902,7 @@ export const newEntrances={
   ]},
  'workshop-decide-whether-face-recognition-is-justified-at-a-museum-door':{region:'workshop',title:"書庫の入口で顔を使う必要があるか確かめよう",goal:"顔の確認が必要か、どう誤りが起こり、利用者がどう選べるかを整理します。",person:'lira',
   endingAlt:"書庫の入口でカメラと顔を使わない会員札を選べる案内台",
-  intro:"書庫の入口で顔を使う案が出ました。顔を使わずに入れる方法もあり、同じ人物が同じように扱われるかを確かめます。",
+  intro:"書庫の係から、入口で顔を見て本人か確かめる案が出ました。ほかの入り方もあります。どの方法なら、同じ人が同じように入れるかを確かめましょう。",
   lesson:"顔認識では本人の写真を間違って退けたり、別の人を一致と判断したりすることがあります。利用の目的、人の数、誤りで起きることを把握します。利用する場合も、必要性、本人が選べること、顔を使わない方法、異議を伝える手順、データの範囲と誤りの点検を考えます。",
   scenarios:[
    {...scenario("会員証の確認と、通行人全体を照合する案では、何が違いますか？",ethicalFaceRecognitionScope.impact.choices,[ethicalFaceRecognitionScope.impact.answer],"同じ書庫で、顔の一致を調べる二つの案"),operationTrial:"fpl-workshop-decide-whether-face-recognition-is-justified-at-a-museum-door-impact"},
