@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=webLanguageRoles;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["案内を区切る見出しや、ボタンとしての意味を示す","色、読みやすい行の幅、画面の広さで変わる配置","選んだ便に合わせ、すでに得た情報から画面を更新する"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["入力しやすくし、送信して返事を見せる","例えばPHPやサーバー側JavaScriptで、正式な状態と条件を検査する","利用できる空きと、確定した予約を保存する"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["入力しやすくし、送信して返事を見せる","例えば PHP や JavaScript の見本を受付で使い、今の正式な記録と条件を確かめる","利用できる空きと、確定した予約を保存する"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
