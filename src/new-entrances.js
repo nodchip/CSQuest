@@ -5795,7 +5795,7 @@ export const newEntrances={
    {...scenario("同じ灯りの巻物を、すぐ動かす台、別の道具が動かせる形にする台、使える値の種類を調べる台、説明書を作る台へ渡します。それぞれ何が返りますか？",workshopProgramToolsTrials.tools.choices,[workshopProgramToolsTrials.tools.answer],'値を求める仕事、後で使う命令を作る仕事、宣言や式を調べる仕事を分けます。'),operationTrial:'fpl-workshop-program-tools-tools'},
    {...scenario('計算の一部を変える、機械で動かす、別の工房に構造を渡す。どの形で巻物を使いますか？',workshopProgramToolsTrials.formats.choices,[workshopProgramToolsTrials.formats.answer],'もとの文字、演算のまとまり、機械が読む命令、相手が元に戻すデータを比べます。'),operationTrial:'fpl-workshop-program-tools-formats'},
    {...scenario("巻物には n: Int と記され、n*(2+3)、n*true、m*5 の三つが続きます。値の種類が合うか確かめる台は、どの順で調べますか？",workshopProgramToolsTrials.types.choices,[workshopProgramToolsTrials.types.answer],'演算の子と、名前に対応した宣言を確かめます。'),operationTrial:'fpl-workshop-program-tools-types'},
-   {...sequence('n*(2+3) を短くする道具の手順を組みます。どの順に木をたどり、何を変えて、元の動きと比べますか？',workshopProgramToolsTrials.fold.choices,workshopProgramToolsTrials.fold.answer,'引数が未定でも計算できる部分だけを、木の内側から探します。'),operationTrial:'fpl-workshop-program-tools-fold'},
+   {...sequence('n*(2+3) を短くする道具の手順を組みます。どの順に木をたどり、何を変えて、元の動きと比べますか？',workshopProgramToolsTrials.fold.choices,workshopProgramToolsTrials.fold.answer,'渡される数が決まっていなくても計算できる枝を、内側から探します。'),operationTrial:'fpl-workshop-program-tools-fold'},
   ]},
  'workshop-name-boxes':{region:'workshop',title:'札の名前が指す箱を確かめる',goal:'同じ名前が別の箱を指すことや、違う名前が同じ箱を指すことを確かめよう。',person:'lira',
   endingAlt:'木机でリラと旅人が、二枚の札からひもをたどり、同じ引き出しにつながることを確かめる。',

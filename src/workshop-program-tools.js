@@ -69,7 +69,7 @@ const shorter=Uint8Array.from(compile(optimized));
 const received=JSON.parse(new TextDecoder().decode(new TextEncoder().encode(JSON.stringify(spell))));
 
 const tools={
- caption:'同じプログラムを渡した道具の出力',
+ caption:'同じ手順書を渡したときの、道具ごとの答え',
  columns:['道具','入力','出力'],
  rows:[
   ['インタプリタ','木と引数 n=4',String(interpret(spell.body,new Map([['n',4]])))],
@@ -79,7 +79,7 @@ const tools={
  ],
 };
 const formats={
- caption:'処理する相手に合わせてプログラムの表し方を選ぶ',
+ caption:'仕事を引き受ける相手に合わせて手順書の形を選ぶ',
  columns:['表し方','この巻物の例','どこで使うか'],
  rows:[
   ['ソースの文字列',source,'人が読み、空白や記号も含めて編集する'],
@@ -95,7 +95,7 @@ const checks={
 };
 const results={
  caption:'式の書き換えと実行結果を比較',
- columns:['引数 n','元のASTとその命令','定数をまとめたASTとその命令'],
+ columns:['渡す数 n','元のASTとその命令','定数をまとめたASTとその命令'],
  rows:[0,4,7].map(argument=>[String(argument),
   display(spell.body)+' ／ '+Array.from(bytecode).join(' ')+' ／ 値 '+machine(bytecode,argument),
   display(optimized)+' ／ '+Array.from(shorter).join(' ')+' ／ 値 '+machine(shorter,argument),
@@ -147,8 +147,8 @@ export const workshopProgramToolsTrials={
   run(selected){
    const ok=selected.length===3&&selected[0]===2&&selected[1]===0&&selected[2]===3;
    return {ok,lines:[ok
-    ?'木の内側から定数だけの部分を置き換え、残りの枝を保てました。別々の引数で元の値と一致します。'
-    :'初めに枝をたどり、値が決まった部分式だけを計算します。引数が必要な枝を残してください。'],plot:results};
+    ?'枝の内側から、値が決まっている部分だけを計算できました。違う数を渡しても、元の答えと一致します。'
+    :'枝を先にたどり、値が決まった部分だけを計算します。あとで受け取る数が必要な枝は残してください。'],plot:results};
   },
  },
 };

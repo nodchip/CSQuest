@@ -9901,7 +9901,7 @@ const operationTrials={
  'fpl-workshop-program-tools-tools':{button:'workshop-program-tools-trial',label:'巻物を四台の道具に渡す',success:'同じ巻物から、道具の目的に合う四つの出力を得られました。',run:workshopProgramToolsTrials.tools.run,draw:drawNoticeLogicTable},
  'fpl-workshop-program-tools-formats':{button:'workshop-program-tools-trial',label:'目的に合う表し方を選ぶ',success:'道具の目的に合わせて巻物を表し、伝送先で復元できました。',run:workshopProgramToolsTrials.formats.run,draw:drawNoticeLogicTable},
  'fpl-workshop-program-tools-types':{button:'workshop-program-tools-trial',label:'名前の宣言と子の型を確かめる',success:'演算の子の型と、宣言にない名前を区別できました。',run:workshopProgramToolsTrials.types.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-program-tools-fold':{button:'workshop-program-tools-trial',label:'定数だけをまとめる手順を実行する',success:'書き換えた木は少ない命令で、別々の引数に対して元と同じ数を返しました。',run:workshopProgramToolsTrials.fold.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-program-tools-fold':{button:'workshop-program-tools-trial',label:'定数だけをまとめる手順を実行する',success:'組み直した枝は少ない指図で済み、違う数を渡しても元と同じ答えを返しました。',run:workshopProgramToolsTrials.fold.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-broken-scrolls-panic':{button:'workshop-broken-scrolls-trial',label:'区切りまで読み飛ばす',success:'区切りの欠落で、次の正常な文まで失うことを確かめました。',run:workshopBrokenScrollsTrials.panic.run,draw:drawNoticeLogicTable},
  'fpl-workshop-broken-scrolls-repair':{button:'workshop-broken-scrolls-trial',label:'次の指示の手がかりを使う',success:'新しい文の印があるときだけ、区切りを仮に補えました。',run:workshopBrokenScrollsTrials.repair.run,draw:drawNoticeLogicTable},
