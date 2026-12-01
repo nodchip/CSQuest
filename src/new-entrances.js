@@ -11364,9 +11364,12 @@ export const newEntrances={
    {...scenario("天気のような偶然と、別の人が最善を考えて行動する場合をどう区別しますか？",twoColorMixedStrategyCases.interactive.choices,[twoColorMixedStrategyCases.interactive.answer],"潮の確率と、対戦相手の行動の違いを整理する"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive"},
   ]},
  'workshop-make-clauses-that-keep-the-gate-rules-equivalent':{region:'workshop',title:"同じ門の決まりを保つ論理の節を選ぶ",resultTitle:"門の条件を、対象に合う論理の札にできました",goal:"対象と条件を選び、命題・述語・節がどんな事実を表すか確かめましょう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"一つの門についての「はい・いいえ」と、門を指定すれば、いくつもの門に使える確かめ方を分ける","1":"P に門の名前を入れる欄がないので、どの門にも自動で当てはまる"},
+  },
   endingAlt:"書庫の扉で、見習いが異なる形の留め金と、それぞれに通じる木の札を確認しています。",
   intro:"門の開閉や灯りについて、どの門にも当てはまる条件と、ある門だけの事実を記録します。条件がいくつも重なるときに、節の形でも意味を保ちます。",
-  lesson:"命題は一つの条件の真偽を表し、述語は対象と性質や関係を結びます。否定や含意を同じ意味の形に直すと、ORで結んだ節を複数組み合わせて扱えます。",
+  lesson:"命題は一つの条件の真偽を表し、述語は対象と性質や関係を結びます。否定や含意を同じ意味の形に直すと、ORで結んだ節を複数組み合わせて扱えます。述語は引数に対象を取り、例えば異なる門にも同じ判定を適用できます。",
   scenarios:[
    {...scenario("一つの命題と、対象を指定して使う述語にはどんな違いがありますか？",firstOrderAndClauseCases.propositions.choices,[firstOrderAndClauseCases.propositions.answer],"門が開いていることと、灯りがあることを記録する"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-propositions"},
    {...scenario("開いているのに灯りがない門がある、という文を表す式はどれですか？",firstOrderAndClauseCases.quantifier.choices,[firstOrderAndClauseCases.quantifier.answer],"開いているのに灯りがない門がある"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-quantifier"},
