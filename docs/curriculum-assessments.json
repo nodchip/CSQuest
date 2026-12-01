@@ -409,7 +409,7 @@
         "tests/ida-star.test.js": "5af0482906fa58f61a198ec9232f799406211bf508a9334ec8c4abb30c61241e",
         "src/graph-cycle-search.js": "c07bb8f895e42c6d6cc82aa1d6ac3a423e3e147cfb05eeec72b88990d0eb7276",
         "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250",
-        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "b1d9beeed4d63ab7cc0879dbb45031af8642e6a6b296258abbee06d7a7c7c5ee",
+        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "c8788291b77b0ff90577195fc1076a1e06494d1810d3d3333f756f29b6886aa1",
         "tests/workshop-choose-which-unmarked-trail-to-examine-next.test.js": "2c877b62ba70d9fcc6b385c54b48c93ff2819e3d84add931aea36a950942cbbf"
       }
     },
@@ -430,7 +430,7 @@
         "tests/ida-star.test.js": "5af0482906fa58f61a198ec9232f799406211bf508a9334ec8c4abb30c61241e",
         "src/graph-cycle-search.js": "c07bb8f895e42c6d6cc82aa1d6ac3a423e3e147cfb05eeec72b88990d0eb7276",
         "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250",
-        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "b1d9beeed4d63ab7cc0879dbb45031af8642e6a6b296258abbee06d7a7c7c5ee",
+        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "c8788291b77b0ff90577195fc1076a1e06494d1810d3d3333f756f29b6886aa1",
         "tests/workshop-choose-which-unmarked-trail-to-examine-next.test.js": "2c877b62ba70d9fcc6b385c54b48c93ff2819e3d84add931aea36a950942cbbf"
       }
     },
