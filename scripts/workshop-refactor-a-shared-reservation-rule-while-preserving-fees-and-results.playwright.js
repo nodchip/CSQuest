@@ -50,7 +50,7 @@ async page=>{
    await answer([1]);await mustShow("料金はこの例では使う人との約束です。");await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
    await choice(1).click();
-   await answer([0]);await mustShow("リファクタリングは外から見える振る舞いを保って内部を整理することです。共通にできる知識と、保持する違いを分けます。");await check();
+   await answer([0]);await mustShow("外から頼んだときの答えや動きを保ったまま、中の手順を整えます。共通にできる決まりと、そのまま残す違いを分けます。");await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
    await trial();await mustShow("内部を整理した後に、既知の使い方から同じ結果が返るかを検証します。変更した知識と保持した振る舞いを記録します。");await check();
