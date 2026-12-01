@@ -45,7 +45,7 @@ const replicaOrder={
  },
 };
 const quorumScenarios=[['single',['A'],['B'],4],['single',['A'],['A'],3],['overlap',['A','B'],['B','C'],3]];
-const quorum=table('更新した版に出会える条件',['書いた場所','読んだ場所','重なる写し','読めた値'],
+const quorum=table('書き換えた記録を読める条件',['書いた場所','読んだ場所','重なる写し','読めた値'],
  quorumScenarios.map(([mode,writes,reads,expected])=>{
   const trial=quorumStep(quorumStep(createQuorumTrial(mode),['write',writes]),['read',reads,expected]);
   return [writes.join('・'),reads.join('・'),reads.filter(id=>writes.includes(id)).join('・')||'なし',trial.observed];
