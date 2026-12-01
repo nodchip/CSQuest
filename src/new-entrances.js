@@ -8644,9 +8644,14 @@ export const newEntrances={
    {...scenario("別の工房が同じ値を読むには、どこまで形式を決めますか？",recordsAnotherShopCanRead.share.choices,[recordsAnotherShopCanRead.share.answer],"誰もが同じ順番で欄を読み、名前が終わる位置を知る必要があります。"),operationTrial:"fpl-workshop-pack-records-so-another-shop-can-read-them-share"},
   ]},
  'workshop-connect-the-hearth-controller':{region:'workshop',title:"温室の炉を動かす部品をつなぐ",goal:"温度の入力から炉の操作までを組み立て、どの記憶を使うかを決めよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"温度が届いたら、指示書を読まずに、いつも温める装置をつける","2":"記録棚が温度を判断し、中央の計算台はヒーターの出した値を受け取るだけにする"},
+   1:{"0":"命令とデータで手元の控えを分けた計算機では、主記憶も必ず二つに分かれる","2":"同じ作業の記録棚で数字を保持する場合、指示書は中央の計算台の外に置けない"},
+   3:{"0":"指示書と設定を読んで始める。前に測った温度で仕事を続けず、今の温度を測り直す","1":"作業中に使う記録棚は電源を切っても値が残るので、温度は測り直さなくてよい"},
+  },
   endingAlt:"温室の窓の近くで、職人が温度を測る部品と出力を操作する機械を作業台につないでいる。",
   intro:"工房の温室が冷えすぎないように、温度を読んで加熱する装置を取り付けます。命令と温度をどこから読み、どの部品が判断し、電源を入れ直したときに何をするかを決めましょう。",
-  lesson:"フォン・ノイマン型の構成では、CPUが共有の記憶から命令とデータを読みます。組込み機器では、センサーの入力、制御や演算、出力をつなぎます。保持する設定と、電源を入れるたびに計り直す値には、役割に合う記憶を使います。",
+  lesson:"フォン・ノイマン型の構成では、CPUが共有の記憶から命令とデータを読みます。組込み機器では、センサーの入力、制御や演算、出力をつなぎます。保持する設定と、電源を入れるたびに計り直す値には、役割に合う記憶を使います。命令用とデータ用のキャッシュを分けても、主記憶は共通にできます。この例ではプログラムと設定を読み、起動のたびに温度を測り直します。作業に使う揮発性のRAMには、電源を切ったあとも値が残るとは限りません。",
   scenarios:[
    {...scenario("温室の温度が届いてから、炉が動くまでをどうつなぎますか？",hearthController.connect.choices,[hearthController.connect.answer],"各部品の役割と、受け渡される値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-connect"},
    {...scenario("命令と数は、いつも別の記憶に置かれますか？",hearthController.memory.choices,[hearthController.memory.answer],"主記憶と、CPUの近くで先に参照するキャッシュを分けて見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-memory"},
