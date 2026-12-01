@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopReturnTheLedgerThroughTheGateTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
- assert.deepEqual(trials.modes.run([trials.modes.answer].flat()).plot.rows.map(r=>r[0]),["利用者モードのアプリ","カーネルモードの処理","OSへ頼む窓口"]);
+ assert.deepEqual(trials.modes.run([trials.modes.answer].flat()).plot.rows.map(r=>r[0]),["利用者モードのアプリ","管理役だけに許された作業","OSへ頼む窓口"]);
  assert.deepEqual(trials.arguments.run([trials.arguments.answer].flat()).plot.rows.map(r=>r[1]),["a0、a1、a2","a7","保存されたレジスタと入口の原因","a0"]);
  assert.deepEqual(trials.branches.run([trials.branches.answer].flat()).plot.rows.map(r=>r[1]),["システムコール","ハードウェア割込み","スケジューラが実行を切り替える"]);
  assert.deepEqual(trials.tradeoff.run([trials.tradeoff.answer].flat()).plot.rows.map(r=>r[0]),["台帳を一行分ずつ、個々にOSへ依頼する","必要な量をまとめて依頼し、結果を手元で分ける","利用者へ装置そのものの制御を広く渡す"]);
