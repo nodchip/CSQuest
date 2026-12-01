@@ -5860,9 +5860,14 @@ export const newEntrances={
    {...scenario('同じ形の箱を何度も渡してから、装飾欄が増えた箱を渡しました。最適化された処理は、どのように結果を保ちますか？',workshopExecutionPlansTrials.jit.choices,[workshopExecutionPlansTrials.jit.answer],'いつ速い処理を使ってよいか、その条件から外れた場合を考えます。'),operationTrial:'fpl-workshop-execution-plans-jit'},
   ]},
  'workshop-cross-targets':{region:'workshop',title:'別の工房にも届く形に巻物を直す',goal:'作る機械と使う機械を分け、別の言語に直しても計算の約束を守ろう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"作業台で Windows 用を選ぶだけで、出来上がった指示書は必ず Linux でも動きます。","2":"中央の計算台だけ合わせれば、組み立て途中の指示書の形も、作業台に頼むときの約束も見なくてよい。"},
+   1:{"0":"別の機械で使える形に指示を直す作業と、人が書ける指示書を別の言語で書き直す作業は、出来上がる指示の形が違います。","1":"Python の指示書に書き直すのも、Linux で他の部品と組み合わせるための指示を作るのも、出力は同じ形になります。","2":"Windows の機械から別の機械向けの指示書を作るには、すでに相手の機械で指示を書き直す道具が動いていなければなりません。"},
+   2:{"1":"どの手順も名前を glow、受け取る値の名前を n に変え、数字も5にそろえます。","2":"手順の名前、受け取る値、掛ける数を取り出して Python で書き直す。元の C の32ビットの計算結果を保つ手順も添える。"},
+  },
   endingAlt:'異なる工房に届ける二つの木箱と、翻訳した巻物を手に取る旅人とリラ。',
   intro:'隣の工房から、別の機械で灯りをともしたいと頼まれました。もう一人は、命令の箱ではなく、別の言語で読める巻物を必要としています。何を渡すかを選び、同じ灯りの数になるか確かめましょう。',
-  lesson:'クロスコンパイルは、コンパイラを動かす環境と、成果物を使う環境を別々に指定します。ソース間翻訳は、高水準の言語から別の高水準の言語のソースへ変換します。変換先で数の扱いが異なっても、必要な処理を足して元の約束を保てます。',
+  lesson:'クロスコンパイルは、コンパイラを動かす環境と、成果物を使う環境を別々に指定します。ソース間翻訳は、高水準の言語から別の高水準の言語のソースへ変換します。変換先で数の扱いが異なっても、必要な処理を足して元の約束を保てます。対象のCPUが同じでも、オブジェクトファイルの形式やOSの呼出し規約まで同じとは限りません。この演習では、C の関数名、引数、掛ける数を拾って Python のソースを作り、元の32ビットの演算結果を保ちました。',
   scenarios:[
    {...scenario("手元の作業台で、別の種類の作業台を使う工房に届ける部品を作ります。指示書を作り直す道具には、どちらの作業台の決まりを伝えますか？",workshopCrossTargetsTrials.target.choices,[workshopCrossTargetsTrials.target.answer],'コンパイラが動く環境と、出来上がる部品を使う環境を分けます。'),operationTrial:'fpl-workshop-cross-targets-target'},
    {...scenario("ある工房は組み合わせて使う部品を、別の職人は読み書きできる指示書を頼みました。それぞれに何を渡しますか？",workshopCrossTargetsTrials.stages.choices,[workshopCrossTargetsTrials.stages.answer],'出来上がったものを読んで処理する次の道具に注目します。'),operationTrial:'fpl-workshop-cross-targets-stages'},
