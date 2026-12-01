@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2]);
  assert.deepEqual(trials.search.run([trials.search.answer].flat()).plot.rows.map(r=>r[2]),["一つずつ値を確かめる","真ん中の値と比べ、候補を半分に減らす","訪れる順を決める"]);
  assert.deepEqual(trials.sort.run([trials.sort.answer].flat()).plot.rows.map(r=>r[1]),["すでに並べた範囲へ次の札を入れる","それぞれ並べてから、両方の先頭を比べてまとめる","元の順を保つ必要があるか確かめる"]);
- assert.deepEqual(trials.graph.run([trials.graph.answer].flat()).plot.rows.map(r=>r[2]),["二地点をつなぐ辺","AからCまで経由すると合計3","AからCまで直接なら合計2"]);
+ assert.deepEqual(trials.graph.run([trials.graph.answer].flat()).plot.rows.map(r=>r[2]),["二地点をつなぐ道","AからCまで経由すると合計3","AからCまで直接なら合計2"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

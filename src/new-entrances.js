@@ -10708,10 +10708,10 @@ export const newEntrances={
    {...scenario("札を外す、節を外す、道を加える時に何を確かめますか？",reviewDataStructuresAndOperations.shapes.choices,[reviewDataStructuresAndOperations.shapes.answer],"位置の替わり方と、保つ関係を比べます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-shapes"},
    {...scenario("品名と数量を一緒に扱います。何を使って読んだり更新したりしますか？",reviewDataStructuresAndOperations.records.choices,[reviewDataStructuresAndOperations.records.answer],"項目の名前、順、操作に着目します。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-records"},
   ]},
- 'workshop-show-how-the-archive-solves-search-sort-and-route-tasks':{region:'workshop',title:"文庫の探索・整列・経路の手順を確かめる",resultTitle:"探す、並べる、道を選ぶ手順を使い分けられました",goal:"探索・整列・グラフの手順が保つ条件と、代表例の結果を確認しよう。",person:'lira',
+ 'workshop-show-how-the-archive-solves-search-sort-and-route-tasks':{region:'workshop',title:"文庫で札を探し、並べ、道を選ぶ",resultTitle:"探す、並べる、道を選ぶ手順を使い分けられました",goal:"札の探し方、並べ方、地図で道を選ぶ方法を試し、どんなときに使えるか確かめる",person:'lira',
   endingAlt:"書庫で一つの札を探す係、整列済みの列を合わせる係、地図の道を確認する係が別々に作業している。",
   intro:"書庫でどの仕事を解くかに合わせて手順を選びます。入力と途中の状態を見て、必要な結果を求めましょう。",
-  lesson:"アルゴリズムの手順を考える時は、入力が満たす条件、途中で保つ性質、求める結果を確かめます。探索では順序や枝の条件、整列では並べた部分、地図では最短で移動するか全地点を結ぶかが判断の手がかりです。",
+  lesson:"アルゴリズムの手順を考える時は、入力が満たす条件、途中で保つ性質、求める結果を確かめます。探索では順序や枝の条件、整列では並べた部分、地図では最短路と最小全域木を区別します。最短路では二地点間の移動費用を、最小全域木では全地点を結ぶ辺の合計費用を最小にします。線形探索は一つずつ、二分探索は整列済みの列を半分ずつ調べます。幅優先探索は近い場所から、深さ優先探索は枝の先までたどります。挿入ソートは整列済みの範囲に次を入れ、マージソートは整列済みの列を組み合わせます。",
   scenarios:[
    {...scenario("順不同の列、整列した列、枝のある地図から探します。どう手順を選びますか？",algorithmStepReview.search.choices,[algorithmStepReview.search.answer],"先に分かっている順序や道の条件を見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-search"},
    {...scenario("挿入する方法と、整列した列を合わせる方法はどう進みますか？",algorithmStepReview.sort.choices,[algorithmStepReview.sort.answer],"どの部分がすでに並んでいるか見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-sort"},
