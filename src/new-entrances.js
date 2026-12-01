@@ -8469,7 +8469,7 @@ export const newEntrances={
   lesson:"ファイルシステムの耐障害性には、確定した更新を戻す記録、別の装置で使い続ける冗長性、内容の変化を見つけるチェックサム、以前の版へ戻すバックアップが関係します。戻したい時点と、仕事を再開するまでにかかる時間の両方を確かめます。復元した内容は、信頼できる値から得たハッシュ値などとも照合できます。",
   scenarios:[
    {...scenario("装置が壊れる、内容が失われる、間違って書き換える場合に、どんな備えを使いますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.failures.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.failures.answer],"いま使う内容を保つことと、前の版へ戻ることを分けます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-failures"},
-   {...scenario("写しから戻した台帳は、本当に以前の記録ですか？",workshopRestoreTheArchiveFromACheckedCopyTrials.restore.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.restore.answer],"戻した値と正常と分かっていた時点のハッシュを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-restore"},
+   {...scenario("写しから戻した台帳は、本当に以前の記録ですか？",workshopRestoreTheArchiveFromACheckedCopyTrials.restore.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.restore.answer],"取り戻した値を、傷む前に残した照合印と比べます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-restore"},
    {...scenario("障害が11:20で再開が11:55なら、どれだけの変更が戻らない可能性がありますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.goals.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.goals.answer],"正常な最後の写しは10:00です。二つの時間を分けます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-goals"},
    {...scenario("書庫を開き直す前に、復元したどの情報を確かめますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.plan.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.plan.answer],"名前、本文、権限、必要な人が仕事を続けられるかを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-plan"},
   ]},
