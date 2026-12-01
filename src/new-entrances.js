@@ -11394,12 +11394,15 @@ export const newEntrances={
    {...scenario("見積もりが実際より高くないか、道を一つ進んだときに見積もりが下がりすぎていないかを見ます。今の見積もりは、どんな条件で使えますか？",safeHeuristicComparisonCases.guarantee.choices,[safeHeuristicComparisonCases.guarantee.answer],"見積もりと実際の最小の残り費用を比べる"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-guarantee"},
   ]},
  'workshop-keep-two-route-candidates-until-the-searches-meet':{region:'workshop',title:"経路の候補を残す方法と両側から探す方法を比べる",resultTitle:"候補を何本残すかで、道が見つかるか変わると分かりました",goal:"到着までの費用の記録を更新し、候補を残す幅と両側からの探索を選びましょう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"二つだけ残して今回は着いたので、どんな地図でも、費用順に調べ続ける場合と同じ保証がある"},
+  },
   endingAlt:"橋の中央で二組の使者が合流し、残して持ってきた経路の札を照らし合わせています。",
   intro:"一番よさそうな道を一つだけ残すと、その先が行き止まりだった場合に戻れません。候補を残す幅や、目標の側からも調べる方法を比べます。",
-  lesson:"ビーム探索は各深さで残す候補を絞り、場所を節約する一方で必要な道を捨てる場合があります。双方向に調べるときは、進む側と戻る側で見る辺の向きに気を付けます。",
+  lesson:"ビーム探索は各深さで残す候補を絞り、場所を節約する一方で必要な道を捨てる場合があります。双方向に調べるときは、進む側と戻る側で見る辺の向きに気を付けます。幅を二つにしたビーム探索で到達できた一例から、A*と同じ最短路の保証は得られません。",
   scenarios:[
-   {...scenario("同じ場所へもっと安く行ける道を見つけたら、どの記録を更新しますか？",routeBeamAndBidirectionalCases.maintain.choices,[routeBeamAndBidirectionalCases.maintain.answer],"A*の候補に、同じ場所までのもっと安い道が届く"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-maintain"},
-   {...scenario("ビーム幅1、幅2、A*の展開と結果を比べて、何が言えますか？",routeBeamAndBidirectionalCases.beam.choices,[routeBeamAndBidirectionalCases.beam.answer],"深さごとに見積もりの良い場所だけを残す"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-beam"},
+   {...scenario("同じ場所へもっと安く行ける道を見つけたら、どの記録を更新しますか？",routeBeamAndBidirectionalCases.maintain.choices,[routeBeamAndBidirectionalCases.maintain.answer],"同じ場所まで、ここまでに払う費用が少ない道が見つかりました。"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-maintain"},
+   {...scenario("候補を一つ残す場合、二つ残す場合、費用順に調べ続ける場合の、調べた場所と結果を比べると何が分かりますか？",routeBeamAndBidirectionalCases.beam.choices,[routeBeamAndBidirectionalCases.beam.answer],"深さごとに見積もりの良い場所だけを残す"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-beam"},
    {...scenario("矢印のある道で、目的地の側から戻る探索は何をたどりますか？",routeBeamAndBidirectionalCases.twoEnds.choices,[routeBeamAndBidirectionalCases.twoEnds.answer],"道は矢印の向きにしか進めない。ここでは辺の本数を数える"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-twoEnds"},
   ]},
  'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge':{region:'workshop',title:"最初の谷を越えて別の候補を探す",resultTitle:"近くの谷と、地図全体で一番低い場所を見分けられました",goal:"隣だけを調べる手順をたどり、より遠くへ進むとどの候補が見つかるか選びましょう。",person:'lira',
