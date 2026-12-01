@@ -8291,14 +8291,18 @@ export const newEntrances={
    {...scenario("依頼をまとめる方法で、どんな結果を確かめますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.answer],"仕事全体で終わる数と、一件の待ち時間を比べます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-compare"},
   ]},
  'workshop-keep-the-host-and-each-guest-protected':{region:'workshop',title:"作業場を分けて、管理室への鍵を守る",goal:"仮想の工房に必要な資源だけを渡し、管理と共有の境界を確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"同じ管理の土台を借りて作業場を分けるなら、貸し手の管理の土台は手入れしなくてよいです。"},
+   1:{"2":"読むだけの仕事にも、工房全体のどの帳面でも書き換えられるよう許します。"},
+  },
   endingAlt:"工房の管理係が二人の職人へそれぞれの作業場の鍵を渡し、共有する入口を確かめている。",
   intro:"同じ建物の中で、いくつもの工房が仕事をしています。普段の作業に使う鍵と、建物全体を管理する鍵を分け、どの工房にも必要な分の資源だけを渡しましょう。",
   lesson:"仮想機械やコンテナの中の処理が、意図しない範囲まで届くことを防ぎます。共有するカーネルや仮想装置、ファイル、ホストの管理機能を分け、役割に必要な権限だけを渡します。許可された仕事ができ、設定した境界が保たれているかを確認します。",
   scenarios:[
-   {...scenario("コンテナと仮想機械で、どの場所に他の仕事への境界がありますか？",workshopKeepTheHostAndEachGuestProtectedTrials.surface.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.surface.answer],"共有するカーネル、仮想装置、管理の入口を分けて見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-surface"},
+   {...scenario("管理の土台を共用する場合と、設備の動きごと別にする場合では、どこで隣の仕事と分かれますか？",workshopKeepTheHostAndEachGuestProtectedTrials.surface.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.surface.answer],"共有するカーネル、仮想装置、管理の入口を分けて見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-surface"},
    {...scenario("工房の仕事を続けるため、何への操作だけを許しますか？",workshopKeepTheHostAndEachGuestProtectedTrials.capability.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.capability.answer],"読む記録、必要な通信、装置が使う記憶を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-capability"},
    {...scenario("新しい環境の設定が、予定した範囲で機能しているかどう確かめますか？",workshopKeepTheHostAndEachGuestProtectedTrials.assessment.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.assessment.answer],"通常の作業と、他の工房や管理の入口を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-assessment"},
-   {...scenario("仮想機械、コンテナ、装置の守りにある違いは何ですか？",workshopKeepTheHostAndEachGuestProtectedTrials.layers.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.layers.answer],"どの層への保護なのか、管理するものを確認します。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-layers"},
+   {...scenario("設備の動きごと別にする仕組み、管理の土台を共用する仕組み、実物の装置では、何をどう守りますか？",workshopKeepTheHostAndEachGuestProtectedTrials.layers.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.layers.answer],"どの層への保護なのか、管理するものを確認します。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-layers"},
   ]},
  'workshop-choose-who-runs-the-virtual-machine':{region:'workshop',title:"二つの工房を動かす機械を、誰が管理するか決める",goal:"一台の機械で二つの作業場を動かし、それぞれに何を任せるか決める",person:'lira',
   choiceLabels:{
