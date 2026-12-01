@@ -15593,7 +15593,7 @@ export const newEntrances={
    {...scenario("届いた写しを今の公式の記録として使う前に何をしますか？",archiveTrustEvidence.observe.choices,[archiveTrustEvidence.observe.answer],"根拠と確認日時"),operationTrial:"fpl-workshop-review-evidence-before-trusting-an-external-archive-observe"},
    {...scenario("二つの確認窓口が同じ台帳から答えると分かったら、どう判断しますか？",archiveTrustEvidence.review.choices,[archiveTrustEvidence.review.answer],"確認先の依存関係"),operationTrial:"fpl-workshop-review-evidence-before-trusting-an-external-archive-review"},
   ]},
- 'workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service':{region:'workshop',title:"掲示、保管、持ち歩く道具で、港の記録を分けて守ろう",goal:"三か所で必要な保護を組にし、紛失時に何が残るかを確かめます。",person:'lira',
+ 'workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service':{region:'workshop',title:"掲示、保管、持ち歩く道具で、港の記録を分けて守ろう",goal:"案内を使う画面、記録を預かる場所、持ち歩く端末に合う守り方を選びます。端末をなくしたときに誰が記録を見られるかも確かめます。",person:'lira',
   choiceLabels:{
    1:{"1":"保管庫で使う許しを取り消し、手元に何が残り得るか確かめる。前もって封をすることと、持つ記録を減らすことの効果も調べる"},
   },
