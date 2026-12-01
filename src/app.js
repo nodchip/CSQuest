@@ -9675,7 +9675,7 @@ const operationTrials={
  'fpl-workshop-patterned-notices-totals':{button:'workshop-patterned-notices-trial',label:'色と枚数を対応させて数える',success:'色と枚数を対応づけ、同じ札を枚数分数えられました。',run:workshopPatternedNoticesTrials.totals.run,reference:workshopPatternedNoticesTrials.totals.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-patterned-notices-summary':{button:'workshop-patterned-notices-trial',label:'三つのテキスト処理を使い分ける',success:'同じ記録から三つの目的に合う出力を作れました。',run:workshopPatternedNoticesTrials.summary.run,reference:workshopPatternedNoticesTrials.summary.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-archive-streams-read':{button:'workshop-archive-streams-trial',label:'既存ファイルを入力に選ぶ',success:'もとの行を保ったまま読めました。',run:workshopArchiveStreamsTrials.read.run,reference:workshopArchiveStreamsTrials.read.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-archive-streams-read':{button:'workshop-archive-streams-trial',label:'もとの記録を読み込む',success:'もとの行を保ったまま読めました。',run:workshopArchiveStreamsTrials.read.run,reference:workshopArchiveStreamsTrials.read.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-archive-streams-write':{button:'workshop-archive-streams-trial',label:'追記と上書きの内容を確かめる',success:'同じファイルの使い方で、残る行が違うことを確かめられました。',run:workshopArchiveStreamsTrials.write.run,reference:workshopArchiveStreamsTrials.write.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-archive-streams-failure':{button:'workshop-archive-streams-trial',label:'開く段階の失敗と診断を確認する',success:'入力の不足と上書きの拒否の両方を見つけられました。',run:workshopArchiveStreamsTrials.failure.run,reference:workshopArchiveStreamsTrials.failure.reference,draw:drawNoticeLogicTable},
 
