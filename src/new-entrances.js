@@ -10945,7 +10945,7 @@ export const newEntrances={
    {...scenario("重さ5の条件を満たし、価値が最も高い組はどれですか？",exhaustiveCargoSelection.valid.choices,[exhaustiveCargoSelection.valid.answer],"いちばん価値が高くても、重さの条件が必要です。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-valid"},
    {...scenario("荷が増えると、確認する組はどう変わりますか？",exhaustiveCargoSelection.growth.choices,[exhaustiveCargoSelection.growth.answer],"元の各候補に、新しい荷を入れるか考えます。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-growth"},
   ]},
- 'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step':{region:'workshop',title:"候補を一つずつ減らす方法と半分にする方法を比べる",resultTitle:"一枚ずつ進む方法と、候補を半分にする方法を区別できました",goal:"各段階で何が残るかを調べ、少なくする手順を比べよう。",person:'lira',
+ 'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step':{region:'workshop',title:"候補を一つずつ減らす方法と半分にする方法を比べる",resultTitle:"一枚ずつ進む方法と、候補を半分にする方法を区別できました",goal:"札を1枚ずつ減らす場合と、半分ずつに減らす場合で、残る札の枚数を順に比べよう。",person:'lira',
   endingAlt:"棚を半分ずつ狭める係と、一枚ずつ列に追加する係が、それぞれの札を確認している。",
   intro:"工房で札を整列し、並べた棚から13を探します。二つの作業で、どれだけ次の仕事が小さくなるでしょう。",
   lesson:"縮小統治では、元の問題より小さい一つの問題を使って進めます。挿入ソートの例では、扱う範囲の違いが一枚ずつ変わります。二分探索は、整列済みという条件を使って候補をおおむね半分に減らします。縮む回数に加えて、各段階で行う仕事も確かめます。",
