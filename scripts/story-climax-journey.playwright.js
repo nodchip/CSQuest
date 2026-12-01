@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim":[["hands:one", "signal:clear", "run", "hands:both", "signal:wait", "run", "signal:clear", "run"], ["delay:none", "tell:no", "run", "delay:late", "run", "tell:yes", "run"], ["rule:first", "other:7", "run", "rule:second", "run", "other:10", "run"]],
+  "workshop-update-every-bird-from-the-same-neighbor-snapshot":[["rule:leave", "run", "rule:align", "run", "rule:collect", "run"], ["timing:same", "run", "timing:serial", "run"], ["range:2", "strength:soft", "run", "range:4", "run", "strength:strong", "run"]],
+  "workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too":[["other:red", "run", "other:blue", "run"], ["trial:no", "run", "trial:yes", "run"], ["trial:no", "run", "trial:once", "run", "trial:twice", "run"]],
   "workshop-learn-from-the-route-you-chose-before-choosing-again":[["route:east", "trips:1", "run", "route:west", "run", "trips:3", "run"], ["place:hub", "run", "place:end", "run"], ["mode:example", "run", "mode:shape", "run", "mode:reward", "run"]],
   "workshop-let-two-scouts-collect-different-facts-for-one-courier":[["ask:bridge", "run", "ask:ridge", "run", "ask:both", "run"], ["clock:received", "run", "clock:seen", "run"], ["check:later", "run", "check:now", "run"]],
   "workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules":[["gate:unknown", "key:yes", "run", "gate:shut", "run", "key:no", "run"], ["key:no", "run", "key:yes", "run"], ["note:none", "run", "note:east", "run", "note:west", "run"], ["gate:open", "run", "gate:shut", "run", "gate:unknown", "run"]],
