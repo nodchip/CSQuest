@@ -4080,6 +4080,9 @@ export const newEntrances={
    {...scenario('二色の並びを三進小数にします。白い花の桁は０、紫の花の桁は２です。違う並びが違う数になるのはなぜでしょうか。実数全体の大きさについて何が分かりますか？',infinitePlantTrials.real.choices,[infinitePlantTrials.real.answer],'最初に異なる桁と、それより後の桁を全部変えたときの差を比べます。'),operationTrial:'msf-infinite-plant-real'},
   ]},
  'garden-trellis-recurrences':{region:'garden',title:'小さな枝をつないで花の棚を作る',goal:'小さな棚から大きな棚を作り、葉や点検回数を求める',person:'nagi',
+  choiceLabels:{
+   4:{"1":"n=1 で１回。n>1 では今の１回に、左右それぞれを n/2 として同じ手順で調べた回数を足す"},
+  },
   endingAlt:'ナギたちが木の枝をつないだ棚に花と金色の飾りを付ける',
   intro:'小さな棚を二つつなぐと、大きな花の棚になるよ。葉や点検の数も、小さい棚で分かったことから求められるかな。',
   lesson:'再帰では、一番小さい場合と、小さい結果から大きい結果を作る場合を定めます。帰納法でもその順に確かめれば、全ての段や形について成り立つ理由を説明できます。漸化式を解くと、前の値を順に求めなくても回数を出せます。',
