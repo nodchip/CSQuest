@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=tradeOldCopyForCurrent;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
  assert.deepEqual(trials.copies.run([trials.copies.answer].flat()).plot.rows.map(r=>r[3]),["7","7","Aは14","14"]);
- assert.deepEqual(trials.handoff.run([trials.handoff.answer].flat()).plot.rows.map(r=>r[2]),["別アドレスの通知と値の順は同期で保証","書き終わってから送り、受信完了を確かめる","対応する同期と使用規則を確かめる"]);
+ assert.deepEqual(trials.handoff.run([trials.handoff.answer].flat()).plot.rows.map(r=>r[2]),["別の番地に置く合図と値を読む順は、合図を交わす手順でそろえる","書き終わってから送り、受信完了を確かめる","対応する同期と使用規則を確かめる"]);
  assert.deepEqual(trials.sharing.run([trials.sharing.answer].flat()).plot.rows.map(r=>r[2]),["7回","0回","最後の値は両方同じ"]);
  assert.deepEqual(trials.diagnose.run([trials.diagnose.answer].flat()).plot.rows.map(r=>r[2]),["一貫性の範囲と受渡しの同期","不可分な演算やロック","配置を変え、処理量と余分な通信を比較"]);
 });

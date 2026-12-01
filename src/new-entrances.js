@@ -9504,7 +9504,7 @@ export const newEntrances={
   },
   endingAlt:"二人の職人が木の記録台で古い写しを脇に置き、現在の記録が刻まれた同じ棚を確認している。",
   intro:"別の作業台で更新したはずの注文が、こちらでは古いままです。写しを持つ場合と、別の計算機に記録を送る場合で、新しい値が届く条件を調べましょう。",
-  lesson:"キャッシュ一貫性の規則は、同じ記憶位置について、どの写しが有効かを管理します。MESIの一例をたどると、片方が更新した後に古い写しを無効にする流れが分かります。装置間の別コピーや、異なる場所への操作順、同時に合計を変える操作には、それぞれに合う同期が必要です。CPUとGPUが別々のメモリに写しを持つ場合は、古い写しが自動で更新されるか、コピーや同期が必要かを確かめます。",
+  lesson:"キャッシュ一貫性の規則は、同じ記憶位置について、どの写しが有効かを管理します。MESIの一例をたどると、片方が更新した後に古い写しを無効にする流れが分かります。装置間の別コピーや、異なる場所への操作順、同時に合計を変える操作には、それぞれに合う同期が必要です。CPUとGPUが別々のメモリに写しを持つ場合は、古い写しが自動で更新されるか、コピーや同期が必要かを確かめます。 異なるアドレスにある通知と値の見える順序は、キャッシュ一貫性だけでは保証できません。",
   scenarios:[
    {...scenario("台Aが14を書いたあと、台Bはどうやって新しい値を読みますか？",tradeOldCopyForCurrent.copies.choices,[tradeOldCopyForCurrent.copies.answer],"右の台の写しがSのままか、Iに変わるかをたどります。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-copies"},
    {...scenario("記録が別の装置の記憶にある時は、何を待ってから使いますか？",tradeOldCopyForCurrent.handoff.choices,[tradeOldCopyForCurrent.handoff.answer],"更新した値が何によってコピー先に届くかを見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-handoff"},
