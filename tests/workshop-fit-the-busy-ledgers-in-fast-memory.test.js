@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopFitTheBusyLedgersInFastMemoryTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
- assert.deepEqual(trials.hierarchy.run([trials.hierarchy.answer].flat()).plot.rows.map(r=>r[0]),["CPUのキャッシュ","主記憶","SSDなどの記憶装置"]);
+ assert.deepEqual(trials.hierarchy.run([trials.hierarchy.answer].flat()).plot.rows.map(r=>r[0]),["CPUの手元の控え","主記憶","SSDなどの記憶装置"]);
  assert.deepEqual(trials.average.run([trials.average.answer].flat()).plot.rows.map(r=>r[2]),["10.4 ns","6.4 ns","8.48 ns"]);
  assert.deepEqual(trials.speed.run([trials.speed.answer].flat()).plot.rows.map(r=>r[3]),["690 ns","665 ns","210 ns","185 ns"]);
  assert.deepEqual(trials.actual.run([trials.actual.answer].flat()).plot.rows.map(r=>r[2]),["6.15 ms","48.61 ms"]);
