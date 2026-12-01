@@ -9008,8 +9008,8 @@ export const newEntrances={
   scenarios:[
    {...scenario("「温度が20未満」は、どの命令に対応しますか？",ordersForTheShutter.read.choices,[ordersForTheShutter.read.answer],"19より大きいかを比較すると、反対側の経路を選べます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-read"},
    {...scenario("19と20で、どの設定を読み、何を書きますか？",ordersForTheShutter.cold.choices,[ordersForTheShutter.cold.answer],"飛ぶかどうかを決めてから、経路の設定を見ます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-cold"},
-   {...scenario("読み出しや書き込みと、次の命令を決める操作はどれですか？",ordersForTheShutter.store.choices,[ordersForTheShutter.store.answer],"同じ値を引数にしても、命令の働きが違います。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-store"},
-   {...scenario("実際の温室の装置へつなぐには、何を別に確認しますか？",ordersForTheShutter.io.choices,[ordersForTheShutter.io.answer],"試験で使った変数と、装置が読む書込み先を区別します。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-io"},
+   {...scenario("読み出しや書き込みと、次の命令を決める操作はどれですか？",ordersForTheShutter.store.choices,[ordersForTheShutter.store.answer],"同じ値を渡しても、選んだ指図によって働きが違います。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-store"},
+   {...scenario("実際の温室の装置へつなぐには、何を別に確認しますか？",ordersForTheShutter.io.choices,[ordersForTheShutter.io.answer],"試しに手元へ控えた数と、装置が読み取る書き込み先を区別します。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-io"},
   ]},
  'workshop-use-the-right-starting-point-for-an-address':{region:'workshop',title:"番地によって、数える出発点を変える",goal:"どの札を起点に数えるか決めて、欲しい記録や次の命令がある場所を探す",person:'lira',
   choiceLabels:{
