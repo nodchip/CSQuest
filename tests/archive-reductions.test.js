@@ -19,11 +19,11 @@ test('the comparison reference determines which two recognized languages can be 
  assert.match(runReductionDirection([0,2,3]).lines[3],/答えを逆にして元の停止/);
  const correct=runReductionEquivalence([0,2]).lines;
  assert.match(correct[1],/\{0\}.*異なる/);
- assert.match(correct[2],/∅.*等しい/);
+ assert.match(correct[2],/通れる巻物なし.*等しい/);
  const wrong=runReductionEquivalence([1]).lines;
  assert.match(wrong[1],/異なる/);
  assert.match(wrong[2],/異なる/);
- assert.match(runReductionRice([0,1,2]).lines[0],/∅ にはなく \{0\} にはあります/);
+ assert.match(runReductionRice([0,1,2]).lines[0],/通れる巻物が一つもない場合には当てはまらず、0 だけが通る場合には当てはまります/);
 });
 
 test('run results agree with quest answers and a partial reduction selection can resume',()=>{

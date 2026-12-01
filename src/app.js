@@ -11304,7 +11304,7 @@ const operationTrials={
  'iris-fieldwork-leak':{button:'observatory-iris-fieldwork-trial',label:'変換に使う記録を比べる',success:'テストの情報が混ざる影響を確かめました',run:runFlowerLeak},
  'reduction-build':{button:'archive-reductions-trial',label:'新しい門を動かす',success:'停止に合わせて受理する門を作れました',run:runReductionBuild},
  'reduction-direction':{button:'archive-reductions-trial',label:'空かどうかから停止を調べる',success:'帰着の向きと答えの関係を確かめました',run:runReductionDirection},
- 'reduction-equivalence':{button:'archive-reductions-trial',label:'二つの門を比べる',success:'受理集合の比較で空かを調べました',run:runReductionEquivalence},
+ 'reduction-equivalence':{button:'archive-reductions-trial',label:'二つの門を比べる',success:'別の門と比べ、通れる巻物が一つもないかを調べました',run:runReductionEquivalence},
  'reduction-problems':{button:'archive-reductions-trial',label:'問いの違いを比べる',success:'機械によって判定できる範囲が違うと分かりました',run:runReductionProblems},
  'reduction-rice':{button:'archive-reductions-trial',label:'判定したい性質を試す',success:'Rice の定理が当てはまる性質を確かめました',run:runReductionRice},
  'halt-code':{button:'archive-halting-review-trial',label:'手順を番号にして戻す',success:'番号から手順を読み戻せました',run:runHaltCode},

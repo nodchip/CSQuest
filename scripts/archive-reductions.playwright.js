@@ -51,14 +51,14 @@ async page=>{
    await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('wrong peer selection not restored');
    await choose([1,0,2]);await trial.click();
-   if(!(await report.innerText()).includes('∅。相手の受理集合と等しい'))throw Error('empty comparison witness missing');
+   if(!(await report.innerText()).includes('通れる巻物なし。相手の門を通る巻物と等しい'))throw Error('empty comparison witness missing');
    await check();
    await choose([0,1,3]);await trial.click();
    if(!(await report.innerText()).includes('拒否して止まる手順'))throw Error('acceptance and halting distinction missing');
    await check();
    await choose([0,1,2]);await trial.click();
    const tested=await report.innerText();
-   if(!tested.includes('∅ にはなく {0} にはあります')||!tested.includes('受理集合を保ったまま変えられる'))throw Error('Rice property boundary missing');
+   if(!tested.includes('通れる巻物が一つもない場合には当てはまらず、0 だけが通る場合には当てはまります')||!tested.includes('受理集合を保ったまま変えられる'))throw Error('Rice property boundary missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('Rice の定理'))throw Error('lesson missing');

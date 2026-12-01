@@ -8,7 +8,7 @@ export function reducedGateTrial(program,word,steps,mode='full'){
  return reductionTrace(mode,program,'0',boundedSteps).status;
 }
 
-const knownLanguage=program=>reductionCases[program].haltAt===null?'∅':'{0}';
+const knownLanguage=program=>reductionCases[program].haltAt===null?'通れる巻物なし':'{0}';
 const statusText={accept:'受理',reject:'拒否',running:'まだ実行中'};
 
 export const reductionBuildCards=[
@@ -32,8 +32,8 @@ export const reductionEquivalenceCards=[
 export const reductionProblemCards=[
  '停止問題は、与えられた機械がその入力で止まるかを問う',
  '受理問題は、与えられた機械がその入力を受理するかを問う',
- '有限オートマトンの受理集合が等しいか調べる問題も、いつでも決定不能である',
- 'チューリング機械の空言語問題と等価性問題には、常に正しく答える手順が存在しない',
+ '部屋の数が決まった二つの門でも、同じ巻物を通すかを必ず答える方法はない',
+ '帯を読み書きするどんな門にも、通る巻物があるか、別の門と同じ巻物を通すかを必ず答える方法はない',
 ];
 export const reductionRiceCards=[
  '受理する集合が同じなら、手順の書き方が違っても性質の答えは同じである必要がある',
@@ -59,8 +59,8 @@ export function runReductionBuild(choice){
 export function runReductionDirection(choice){
  return {ok:exact(choice,[0,2,3]),lines:[
   '門の手順に、元の手順と固定した入力を書き込みます。この作業は元の手順を実行せずに終えられます。',
-  '元が停止する例では門の受理集合は '+knownLanguage('late')+'。空か尋ねると「空ではない」です。',
-  '元が停止しない例では門の受理集合は '+knownLanguage('loop')+'。「空」です。',
+  '元が停止する例で新しい門を通る巻物は '+knownLanguage('late')+'。空か尋ねると「空ではない」です。',
+  '元が停止しない例で新しい門を通る巻物は '+knownLanguage('loop')+'。「空」です。',
   '空か調べる判定器があれば、その答えを逆にして元の停止を判定できます。',
  ]};
 }
@@ -71,7 +71,7 @@ export function runReductionEquivalence(choice){
   '比較の相手が受理する集合は '+peer+'。',
   ...['late','loop'].map(program=>{
    const gate=knownLanguage(program);
-   return '新しい門が受理する集合は '+gate+'。相手の受理集合と'+(gate===peer?'等しい。':'異なる。');
+   return '新しい門が受理する集合は '+gate+'。相手の門を通る巻物と'+(gate===peer?'等しい。':'異なる。');
   }),
   'どの門でも、この比較が判定できれば、何も受理しない門かどうかも判定できます。',
  ]};
@@ -81,18 +81,18 @@ export function runReductionProblems(choice){
  return {ok:exact(choice,[0,1,3]),lines:[
   '停止は「止まるか」、受理は「受け入れるか」。拒否して止まる手順では二つの答えが違います。',
   '元の手順が停止したら受理させると、停止問題を受理問題に移せます。',
-  '受理する列が一つもないか、二つの機械が同じ列を受理するかも、チューリング機械では一般に判定できません。',
+  '帯を自由に読み書きする門では、一つも通る巻物がないか、二つの門が同じ巻物を通すかを、どの場合にも答えられる方法はありません。',
   '部屋の数が決まっている二つの門なら、今いる部屋の組をたどって、片方だけが通れる場合があるか調べられます。',
  ]};
 }
 
 export function runReductionRice(choice){
  return {ok:exact(choice,[0,1,2]),lines:[
-  riceProperties.zero.name+'性質は、∅ にはなく {0} にはあります。',
+  riceProperties.zero.name+'性質は、通れる巻物が一つもない場合には当てはまらず、0 だけが通る場合には当てはまります。',
   riceProperties.empty.name+'性質では、同じ二つの集合で答えが逆になります。',
   '作る門は、元が停止しなければ何も受理しません。停止したら、空の集合と答えが違う機械の手順に進みます。',
   'その性質を判定できれば、新しい門の答えを、空の集合での答えと比べて元の停止が分かります。',
-  'どの受理集合にも当てはまる条件には、機械を調べずに答えられます。',
+  'どの通し方にも当てはまる条件なら、門の動きを調べずに答えられます。',
   riceProperties.states.name+'は、同じ印を通すまま変えられるので、ここで確かめている条件には当てはまりません。',
  ]};
 }
