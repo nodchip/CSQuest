@@ -15301,7 +15301,7 @@ export const newEntrances={
   ]},
  'workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components':{region:'workshop',title:"計算、データを運ぶ時間、返事を待つ時間のどれが大きいか調べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
   choiceLabels:{
-   1:{"2":"計算が多いなら、作業棚から値を運ぶ時間や、届くまでの待ち時間は測らなくてよい"},
+   1:{"2":"計算が多ければ、棚から記録を送る時間も、最初の記録が届くまでの待ち時間も測らなくてよい"},
   },
   endingAlt:"三つの工房が、全部で100ミリ秒かかる仕事を調べます。内訳が違えば、どこを速くすると効くかも違います。",
   intro:"三つの工房が、全部で100ミリ秒かかる仕事を調べます。内訳が違えば、どこを速くすると効くかも違います。",
