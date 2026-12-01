@@ -48,12 +48,14 @@ async page=>{
    if((await order.getByRole('columnheader').allTextContents()).join(',')!=='項番号,順番に並べる,１を間に入れる')throw Error('sequence table headings missing');
    if(!(await order.getByRole('row').nth(3).innerText()).endsWith('1'))throw Error('third repeated term missing');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(1);await mustShow('幅未満にするには５番目から');
+   await answer(1);await mustShow('境目より内側に入るのは５番目から');
    await choice(1).click();await choice(0).click();await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('epsilon selection was not saved');
-   await trial();await mustShow('ε = 1/10 なら N = 11');await check();
+   await trial();await mustShow('幅が 1/10 なら 11');await check();
    await answer(0);await mustShow('x=2 そのもの以外');
-   await choice(0).click();await choice(2).click();await trial();await mustShow('|x²−4|');await check();
+   await choice(0).click();await choice(2).click();await trial();await mustShow('指定幅の５分の１');
+   if(/[εδ]/.test(await report.innerText()))throw Error('formal limit notation shown in the trial');
+   await check();
    stage='series and indeterminate form';
    await answer(0);await mustShow('各日に足す量と、初日からの合計は別');
    await choice(0).click();await choice(1).click();await trial();await mustShow('0.9375');await check();
@@ -64,7 +66,8 @@ async page=>{
    await answer(2);await mustShow('0/0 は不定形');
    await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
    await mustShow('cos x / 2 で、極限は 1/2');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('部分和の極限'))throw Error('lesson missing');
+   const lesson=await p.locator('#success-dialog').innerText();
+   if(!lesson.includes('部分和の極限')||!lesson.includes('ε–δ'))throw Error('formal limit notation missing from the lesson');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
