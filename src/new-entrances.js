@@ -12465,10 +12465,10 @@ export const newEntrances={
  'workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle':{region:'workshop',title:"案内や下絵を作る道具が使う電気を調べる",resultTitle:"道具が使う電気と排出を比べられた",goal:"研究の条件を読み、仮の使用回数と電気から排出を試算して、比べる範囲をそろえてください。",person:'lira',
   endingAlt:"作業回数と電力計の記録を照らし、運用の総量を計算する工房の係",
   intro:"評議会が、案内や下絵を作るための電気を調べます。公開研究の平均を使って試算し、どんな負担はその範囲に入らないか考えます。",
-  briefing:"AIを使う回数を仮定し、一回当たりの電力消費から排出を試算します。使用時の負担と、製造や学習など前後の負担を区別します。",
+  briefing:"答えを作る道具を何回使うか決め、一回に使う電力から排出を見積もります。使う時の負担と、作ったり覚えさせたりする時の負担を分けます。",
   lesson:"AI の環境影響を分析するときは、どの仕事を何回行ったか、どんな設備と電気を使ったかを調べます。推論と学習や設備の負担を区別し、同じ成果に要る総量で比べます。",
   scenarios:[
-   {...scenario("研究の二つの平均は、何を示していますか？",CouncilInferenceEnergy.inference.choices,[CouncilInferenceEnergy.inference.answer],"AI を使うときの電力量を比べた研究"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-inference"},
+   {...scenario("研究の二つの平均は、何を示していますか？",CouncilInferenceEnergy.inference.choices,[CouncilInferenceEnergy.inference.answer],"道具に答えを出させるときの電力量を比べた研究"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-inference"},
    {...scenario("同じ条件で１万回生成すると電力量と排出はいくつですか？",CouncilInferenceEnergy.carbon.choices,[CouncilInferenceEnergy.carbon.answer],"同じ条件で画像生成を１万回使うと仮定する"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-carbon"},
    {...scenario("運用全体で、何を同じ条件で調べますか？",CouncilInferenceEnergy.system.choices,[CouncilInferenceEnergy.system.answer],"二つの運用案で測る条件をそろえる"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-system"},
   ]},
