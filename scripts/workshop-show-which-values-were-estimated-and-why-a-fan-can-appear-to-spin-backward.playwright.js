@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,45 +31,77 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/測っていない値を区別し、羽根が逆に回って見える理由を調べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="missing";
-   await answer([1]);await mustShow("線形に補完した11が本当に起きた値とは限りません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("欠けた時刻には測れた値がありません。補完した値や、滑らかに変えた値の作り方を示せば、図から分かる範囲を読めます。");await check();
-   const reading=p.locator('#new-reference figure').filter({has:p.locator('canvas')});
-   const snapshot=()=>reading.locator('canvas').evaluate(canvas=>canvas.toDataURL());
-   const before=await snapshot();
-   await reading.getByRole('button',{name:'\u6b21\u306e\u6a19\u672c\u3092\u898b\u308b'}).focus();
+   const quest=p.locator('[data-board-quest="workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["style:blank","run"],"7時に図へ出す値 空白"],[["style:guess","run"],"7時に図へ出す値 11、7時の値の扱い 前後から見積もった値"]],
+    [[["rate:4","mark:same","run"],"二つの絵を見分けられるか 見分けられない"],[["rate:8","run"],"二つの絵を見分けられるか 見分けられる"],[["rate:4","mark:marked","run"],"二つの絵を見分けられるか 見分けられる"]]
+   ];
+   const illustrated=[0, 1];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
    await p.keyboard.press('Space');
-   const forward=await snapshot();
-   if(before===forward)throw Error('fan did not move between samples');
-   await reading.getByRole('button',{name:'\u4e00\u56de\u306740\u5ea6\u623b\u308b\u3068\u4eee\u5b9a'}).click();
-   if(await snapshot()!==forward)throw Error('aliased fan samples expose different rotations');
-   if(!(await reading.getByRole('status').textContent()).includes('-40'))throw Error('alternative direction missing from status');
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("+80と−40の差は120°なので、その区間で見える羽根の位置が同じです。標本を取る間隔や、羽根に別々の目印を付けると分けられる場合があります。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("標本の取り方で違う現象"))throw Error('lesson missing');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===1){
+       const equal=await canvas.evaluate(c=>{
+        const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        const half=bytes.length/2;
+        return bytes.subarray(0,half).every((value,index)=>value===bytes[index+half]);
+       });
+       if(equal!==(j===0))throw Error('the two fan sequences did not paint the expected comparison');
+      }
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("可視化では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("羽根には目印を付けて"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
