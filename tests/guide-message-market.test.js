@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(trial=>trial.answer),[0,1,2,0,1,2]);
  assert.deepEqual(trials.reach.run([0]).plot.rows.map(row=>row.slice(1)),[['2','1'],['3','0'],['6','3'],['6','3']]);
  assert.equal(trials.reach.run([1]).ok,false);
- assert.match(trials.network.run([1]).lines[0],/ネットワーク効果/);
+ assert.match(trials.network.run([1]).lines[0],/仲間を見つけやすく.*連絡を続けられます/);
  assert.match(trials.market.run([2]).lines[0],/守る費用/);
  assert.match(trials.concentration.run([0]).lines[0],/切り替える費用/);
  assert.match(trials.knowledge.run([1]).lines[0],/誘因/);
