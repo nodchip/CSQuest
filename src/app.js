@@ -9813,8 +9813,8 @@ const operationTrials={
 
  'fpl-workshop-call-frames-stack':{button:'workshop-call-frames-trial',label:'呼び出しと復帰の順を追う',success:'呼んだ順に枠を積み、戻る順に値を受け取れました。',run:workshopCallFramesTrials.stack.run,draw:drawNoticeLogicTable},
  'fpl-workshop-call-frames-native':{button:'workshop-call-frames-trial',label:'機械の枠と戻り先を確認する',success:'数を置く場所、作業台の基準、頼んだあとに戻る場所を見分けました。',run:workshopCallFramesTrials.native.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-call-frames-chains':{button:'workshop-call-frames-trial',label:'静的リンクと呼び出し元を比べる',success:'値を探す範囲と、制御が戻る相手の違いを追えました。',run:workshopCallFramesTrials.chains.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-call-frames-lifetime':{button:'workshop-call-frames-trial',label:'関数を返したあとも使う情報を残す',success:'呼び出しの枠を返しても、後で使う環境を保てました。',run:workshopCallFramesTrials.lifetime.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-call-frames-chains':{button:'workshop-call-frames-trial',label:'手順を書いた場所と、仕事を頼んだ場所を比べる',success:'値を探す範囲と、制御が戻る相手の違いを追えました。',run:workshopCallFramesTrials.chains.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-call-frames-lifetime':{button:'workshop-call-frames-trial',label:'関数を返したあとも使う情報を残す',success:'仕事の枠を片付けても、後で使う控えは残せました。',run:workshopCallFramesTrials.lifetime.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-memory-rooms-manual':{button:'workshop-memory-rooms-trial',label:'連続した空きと手動で返す条件を調べる',success:'合計と連続する空きを区別し、返せる条件を確かめられました。',run:workshopMemoryRoomsTrials.manual.run,draw:drawNoticeLogicTable},
  'fpl-workshop-memory-rooms-copying':{button:'workshop-memory-rooms-trial',label:'印を付ける回収とコピーする回収を比べる',success:'届かない箱を置かず、残る箱を詰める方法を選べました。',run:workshopMemoryRoomsTrials.copying.run,draw:drawNoticeLogicTable},

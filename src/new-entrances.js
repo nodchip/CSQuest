@@ -6078,7 +6078,7 @@ export const newEntrances={
   },
   endingAlt:'旅人とリラが、積んだ作業皿を一枚ずつ外しながら、ひもが元の皿と別の小箱につながる様子を追う。',
   intro:'工房の指示には、調べる仕事の途中で別の仕事を呼ぶものがあります。戻ったら次の作業を続け、外側の部屋にある数は決めた範囲から読んでください。どの記録が必要で、どの箱を片付けられるかを選びましょう。',
-  lesson:'呼び出しの枠は、引数や途中の値、戻る位置を扱うための記録です。スタックに枠を積むと、最後に呼んだ側から戻せます。名前を解決する静的リンクは、呼び出した相手とは違う範囲を指すことがあります。関数を返したあとも使う環境は、元の呼び出しの枠とは別に残せます。',
+  lesson:'呼び出しの枠は、引数や途中の値、戻る位置を扱うための記録です。スタックに枠を積むと、最後に呼んだ側から戻せます。名前を解決する静的リンクは、呼び出した相手とは違う範囲を指すことがあります。関数を返したあとも使う環境は、元の呼び出しの枠とは別に残せます。 フレームポインターは、呼び出しの枠にある引数や局所変数の位置を調べる基準に使えます。',
   scenarios:[
    {...scenario('main が outer(3) を呼び、outer は inner(3) を呼びます。inner が1足して返すと、どの枠へ戻って何をしますか？',workshopCallFramesTrials.stack.choices,[workshopCallFramesTrials.stack.answer],'枠の一番上から外し、呼び出しの次の指示へ戻ります。'),operationTrial:'fpl-workshop-call-frames-stack'},
    {...scenario("作業台向けに直した札には rbp、受け取った数を入れる小箱、call、ret が現れます。どの札が帰る場所や今の作業枠を扱いますか？",workshopCallFramesTrials.native.choices,[workshopCallFramesTrials.native.answer],'計算する数と、実行する命令の位置は別の情報です。'),operationTrial:'fpl-workshop-call-frames-native'},
