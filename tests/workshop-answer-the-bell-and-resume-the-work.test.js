@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[2,0,1,2]);
  assert.deepEqual(trials.notice.run([trials.notice.answer].flat()).plot.rows.map(r=>r[2]),["読み取る頻度と、見落とさない方法","通知を許可し、対応する処理を用意","通知の回数と、返事の遅れの条件"]);
  assert.deepEqual(trials.resume.run([trials.resume.answer].flat()).plot.rows.map(r=>r[2]),["sepcに再開に使う番地、scauseに理由","状態を読み、必要なら装置側の要因に応答する","再開するPCや権限・割込みの状態"]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["待ち時間0の問い合わせは258","2、5、7を足す","待ちを解除する戻り値0","戻り値258"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["待ち時間0の問い合わせは258","2、5、7を足す","待ちを解除する返す答え0","返す答え258"]);
  assert.deepEqual(trials.separate.run([trials.separate.answer].flat()).plot.rows.map(r=>r[2]),["読み出した値、書き込む指示","どの装置で何が起きたかを調べる","通知と、結果が読める条件を区別"]);
 });
 
