@@ -7759,7 +7759,7 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が、道具、名称の印、調整資料を並べて共有の条件を確認する。",
   intro:"工房で使う仕掛けを、別の土地の係にも渡したいの。指示書や工房の印、それに外に出せない調整記録もあるわ。誰のものか、どこまで渡せるか調べてくれる？",
-  briefing:"プログラム、識別に使う印、秘密の調整情報で、適用される権利や共有の条件を比べます。",
+  briefing:"道具の指示書、品を見分ける印、外に出さない調整の記録で、どんな権利があり、誰と共有できるかを比べます。",
   lesson:"計算機のシステムには、プログラムなどの表現を守る著作権、技術の発明に関わる特許、名称や印を扱う商標、有用で秘密として管理された情報を守る制度が関わる場合があります。一つの道具に含まれるものを分け、権利者と利用・共有の条件を確かめます。",
   scenarios:[
    {...scenario("工房が書いた指示書、発明、道具の名前、公開していない調整値は、どれも同じ決まりで守られますか？",workshopWhoseWorkMayWeShareTrials.subjects.choices,[workshopWhoseWorkMayWeShareTrials.subjects.answer],"それぞれ何を守りたいかと、制度の役割を合わせます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-subjects"},
