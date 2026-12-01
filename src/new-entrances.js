@@ -5148,6 +5148,9 @@ export const newEntrances={
    {...scenario('保管所と窓口で使う記録の計画をまとめます。どの期間の、何を決めますか？',valleyRecordProtectionTrials.review.choices,[valleyRecordProtectionTrials.review.answer],'最初に必要な情報を選ぶところから、役目が終わって廃棄するまで考えます。'),operationTrial:'dm-valley-record-protection-review'},
   ]},
  'valley-restore-audit':{region:'valley',title:'台帳の変化を調べ、使える記録を取り戻す',goal:'調べる記録を選び、証拠を守って、安全な控えから谷の台帳を戻そう。',person:'yuno',
+  choiceLabels:{
+   3:{"1":"台帳に封をすれば、係が数を書き間違えたり同時に書き換えて記録をなくしたりしても、自動で直る"},
+  },
   endingAlt:'ユノと旅人が独立した保管所から戻った控えを、広げた台帳と照合している。',
   intro:'谷の台帳で大きな変更が見つかり、控えの一部も開けなくなりました。どうやって調べるか、どんな記録を使って台帳を戻すかをユノと試します。',
   lesson:'監査では、記録を残したアカウント、時刻、操作と結果を手掛かりに、他の資料と照合します。信頼できる記録を別の権限で保護し、情報を必要以上に集めないようにします。入力の誤りや更新の競合を防ぎ、破損や悪意ある変更から復元できるように、独立した控えを定期的に試します。',
