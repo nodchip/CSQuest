@@ -9548,7 +9548,7 @@ const operationTrials={
 
  'fpl-workshop-reused-call-frames-compare':{button:'workshop-reused-call-frames-trial',label:'三つの処理で結果と枠を比べる',success:'同じ合計が出て、仕事を頼むたび戻り先を残す方法では枠が増えることを確かめました。',run:workshopReusedCallFramesTrials.compare.run,reference:workshopReusedCallFramesTrials.compare.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-call-frames-tail':{button:'workshop-reused-call-frames-trial',label:'call と末尾のジャンプを区別する',success:'この翻訳例で、枠を戻して次の処理へ移れました。',run:workshopReusedCallFramesTrials.tail.run,reference:workshopReusedCallFramesTrials.tail.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-call-frames-arguments':{button:'workshop-reused-call-frames-trial',label:'値の渡し方と参照先の変更を確かめる',success:'答えが同じでも、渡したものに変更が残る場合が分かりました。',run:workshopReusedCallFramesTrials.arguments.run,reference:workshopReusedCallFramesTrials.arguments.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-call-frames-arguments':{button:'workshop-reused-call-frames-trial',label:'数だけ写す場合と、同じ箱に書く場合を比べる',success:'答えが同じでも、渡したものに変更が残る場合が分かりました。',run:workshopReusedCallFramesTrials.arguments.run,reference:workshopReusedCallFramesTrials.arguments.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-call-frames-call':{button:'workshop-reused-call-frames-trial',label:'渡す値、戻る場所、返す値を対応させる',success:'呼出しと復帰の間で情報がどう伝わるかを確かめられました。',run:workshopReusedCallFramesTrials.call.run,reference:workshopReusedCallFramesTrials.call.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-branching-machine-graph':{button:'workshop-branching-machine-trial',label:'選択と反復の矢印をつなぐ',success:'二つの道が合流してから、次の条件へ戻れました。',run:workshopBranchingMachineTrials.graph.run,reference:workshopBranchingMachineTrials.graph.reference,draw:drawNoticeLogicTable},

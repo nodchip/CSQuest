@@ -54,7 +54,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('tail call choice not saved');
    await trial();await mustShow('jmp tail');await check();
    await answer([2]);await mustShow('呼んだ側に残る値');await check();
-   await answer([1]);await mustShow('呼出し元の続きへ戻る');await check();
+   await answer([1]);await mustShow('仕事を頼んだ場所の続きへ戻る');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('末尾呼出し'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
