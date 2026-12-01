@@ -32,7 +32,7 @@ const writes=[
  {address:1,value:'00',load:false},
 ];
 const memory={
- caption:'二つの番地のレジスター。許可がある時だけ選んだ番地へ書く',
+ caption:'番地の付いた二つの小棚。許しがあるときだけ選んだ番地へ書く',
  columns:['書込む番地','合図時の入力','書込み許可','読んだ番地0','読んだ番地1'],
  rows:writes.reduce(({values,rows},{address,value,load})=>{
   const next=[...values];
