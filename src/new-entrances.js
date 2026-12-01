@@ -8220,10 +8220,15 @@ export const newEntrances={
    {...scenario("番地を求めた後、読み出す前に何を確かめますか？",rightStartingPointForAddress.check.choices,[rightStartingPointForAddress.check.answer],"読む幅、使える範囲、位置の条件を見ます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-check"},
   ]},
  'workshop-build-a-loop-for-tiles-and-letters':{region:'workshop',title:"札と文字を終わりまで順に調べる",goal:"読み込み、次に進む幅、止める条件を選び、二つの処理を完成させよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"残りを減らさず、番地だけを1ずつ進めればすべての札を数えられる"},
+   1:{"0":"札が一枚もないなら値を読まず0を返し、ほかでは指定した要素だけを足す","1":"札が一枚もないなら最初の番地に残った値を必ず一つ読む"},
+   3:{"2":"どの進み先にも同じ印の並びを使えば、どの位置からも繰り返しの先頭に戻る"},
+  },
   endingAlt:"工房の仲間が、決まった幅の石板と終わりの印がある札の列を、それぞれ別の道具で順に読んでいる。",
   intro:"品物の数を足す台と、知らせの長さを数える台に札を渡します。数を一つ読むたびに進む幅と、知らせの終わりを探すときに進む幅を比べましょう。",
   briefing:"配列と文字列で、最後まで走査して必要な処理を繰り返します。",
-  lesson:"アセンブリの命令を組んで、繰り返し、読み込み、終了条件を決められます。配列は要素の幅と件数を、終端付きの文字列は1バイトずつ調べる終端と、読める長さを使います。機械語にした後も、通常の入力、空の入力、範囲内に終端がない入力を試して確かめます。",
+  lesson:"アセンブリの命令を組んで、繰り返し、読み込み、終了条件を決められます。配列は要素の幅と件数を、終端付きの文字列は1バイトずつ調べる終端と、読める長さを使います。機械語にした後も、通常の入力、空の入力、範囲内に終端がない入力を試して確かめます。相対分岐のバイト列を作るときは、その命令の位置と分岐先の差を計算します。",
   scenarios:[
    {...scenario("並んだ数を、決められた範囲からはみ出さずに足します。どの指示札をどの順に使いますか？",loopForTilesAndLetters.array.choices,[loopForTilesAndLetters.array.answer],"最初に読む前に、残りの件数を見る必要があります。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-array"},
    {...scenario("同じ札の順を、三通りの数の並びで試します。それぞれいくつと返りますか？",loopForTilesAndLetters.results.choices,[loopForTilesAndLetters.results.answer],"何個を足せば停止するか、空の場合も確認します。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-results"},
