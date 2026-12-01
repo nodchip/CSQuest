@@ -9090,10 +9090,14 @@ export const newEntrances={
    {...scenario("最後の書き口が閉じました。すでに届いたABCが残っているときはどうしますか？",pipeReadStates.eof.choices,[pipeReadStates.eof.answer],"残りの情報と、その次の読取りを順に考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-eof"},
   ]},
  'workshop-put-each-kind-of-tag-near-the-work-that-uses-it':{region:'workshop',title:"仕事ごとにデータを置く場所を選ぶ",resultTitle:"使う記録を計算する場所の近くに置けました",goal:"荷札を使う作業の近くに置き、運ぶ時間と並べる順を比べる",person:'lira',
+  choiceLabels:{
+   0:{"0":"並列の計算台が別の記憶を持っていても中央の計算台が持つ値をそのまま読める","1":"必要な入力を並列の計算台に転送し、同じ入力への操作を続ける","2":"毎回小計をすべて中央の計算台へ戻してから同じ入力を転送し直す"},
+   2:{"0":"32と36は別の値を置く場所なので、手元へ運ぶまとまりも必ず別","2":"別々の値でも、手元の控えへ同じまとまりとして運ぶ場所を、それぞれが書き換える場合を考える"},
+  },
   endingAlt:"大きな棚と小さな作業棚を前に、係が重さの札だけを順に並べ、別の計算機へ運んでいる。",
   intro:"工房はたくさんの荷札から重さを集計します。別の計算機の記憶に何を置くか、どの順で並べるかを決めましょう。",
   briefing:"装置間の転送、記録の並べ方、キャッシュの共有範囲を比べよう。",
-  lesson:"同じメモリを共有する場合と、別の装置のメモリに明示的に転送する場合があります。近い値を続けて使うときは、値の配置も負担に関わります。共有キャッシュ行に別々の変数を置くと、異なる値への書込みでも写しの更新が重なる場合があります。必要な転送を減らし、独立した計算と転送を重ねる設計も考えられます。",
+  lesson:"同じメモリを共有する場合と、別の装置のメモリに明示的に転送する場合があります。近い値を続けて使うときは、値の配置も負担に関わります。共有キャッシュ行に別々の変数を置くと、異なる値への書込みでも写しの更新が重なる場合があります。必要な転送を減らし、独立した計算と転送を重ねる設計も考えられます。GPUがCPUとは別のメモリを持つ場合は、必要な値をいつGPUに渡し、どの途中結果を残すか設計します。",
   scenarios:[
    {...scenario("自分用の記録棚を持つ別の計算台で、同じ入力を使う仕事を続けます。入力をどこに置きますか？",layoutNearWork.memory.choices,[layoutNearWork.memory.answer],"必要な時に、どの装置から読めるか確認します。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-memory"},
    {...scenario("得たいのは重さだけです。四件の重さを連続して読みたいなら、どちらの配置にしますか？",layoutNearWork.layout.choices,[layoutNearWork.layout.answer],"重さだけの列を作った場合と比べます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-layout"},
