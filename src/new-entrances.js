@@ -4148,9 +4148,12 @@ export const newEntrances={
    {...scenario('最後の袋は札が付いています。乾いたかはまだ確認していません。どの袋にも使える規則から、ナギはこの袋を貸し出せると今すぐ言えるでしょうか？',gardenLoanTrials.records.choices,[gardenLoanTrials.records.answer],'推論の形式を使えることと、今回の前提が確認できたことを分けます。'),operationTrial:'msf-garden-loan-records'},
   ]},
  'garden-path-graphs':{region:'garden',title:'庭の片道と枝道を地図にする',goal:'道のつながりを記録し、探索の順と木の性質を確かめる',person:'nagi',
+  choiceLabels:{
+   5:{"2":"出発点のある木。物入れとその中の記録を点として置き、物入れからすぐ内側にあるものをたどる"},
+  },
   endingAlt:'庭園の分かれ道でナギが仲間と道しるべを立て、旅人が泉や橋へ向かう',
   intro:'祭りの片付けが済むと、庭の道を初めて歩く人が増えました。ナギは、通れる向きと行き先が分かる地図を作るため、枝分かれした道を見に来ました。',
-  lesson:'地点と関係を頂点と辺にすると、グラフの向き、つながり、閉路を調べられます。幅優先はキュー、深さ優先は足あとのスタックを使います。根付き木では部分木に分けて、走査、証明、数え上げを行えます。',
+  lesson:'地点と関係を頂点と辺にすると、グラフの向き、つながり、閉路を調べられます。幅優先はキュー、深さ優先は足あとのスタックを使います。根付き木では一つの頂点を出発点とします。フォルダーとファイルが入れ子になった構造が一例です。部分木に分けて走査、証明、数え上げを行えます。',
   scenarios:[
    {...scenario('花の庭の片道を記します。直接の行き先は A: B・C、B: D、C: E、D: A・E、E: B、F: なしです。この地図で正しい説明を選んでください。',gardenGraphTrials.terms.choices,[gardenGraphTrials.terms.answer],'直接の矢印と、いくつかの矢印をつないだ道を分けましょう。'),operationTrial:'msf-garden-graph-terms'},
    {...sequence('A から幅優先で見つけた順に並べます。直接の行き先は A: B・C、B: D、C: E、D: A・E、E: B、F: なしです。同じ地点は一度だけ並べます。',gardenGraphTrials.breadth.choices,gardenGraphTrials.breadth.answer,'新しい行き先を名前順に列の最後へ置き、列の先頭から調べます。'),operationTrial:'msf-garden-graph-breadth'},
