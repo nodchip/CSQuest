@@ -5910,7 +5910,7 @@ export const newEntrances={
   lesson:'C#の静的解析は、どの条件を通った場所かを使って、値が null かもしれないかを調べます。関数の注釈で、真が返ったときに空でなくなる条件も知らせられます。注釈で表した約束は、実装が守る必要があります。警告の有無に加え、空の入力を渡したときの動きも確かめます。',
   scenarios:[
    {...scenario('Lamp? と宣言した灯りを、確認せずに読む場所と、lamp is not null が真の枝で読む場所があります。警告は同じですか？',workshopNullableLanternsTrials.flow.choices,[workshopNullableLanternsTrials.flow.answer],'宣言の型に加えて、どんな条件を通ってきたかを確かめます。'),operationTrial:'fpl-workshop-nullable-lanterns-flow'},
-   {...scenario('HasOil(lamp) が真なら灯りがあり、油を読めると、呼び出す側にも知らせたいです。どんな注釈を使いますか？',workshopNullableLanternsTrials.contract.choices,[workshopNullableLanternsTrials.contract.answer],'関数から返す真偽のどちらが、引数が空でないことを知らせるか考えます。'),operationTrial:'fpl-workshop-nullable-lanterns-contract'},
+   {...scenario('HasOil(lamp) が真なら灯りがあり、油を読めると、呼び出す側にも知らせたいです。どんな注釈を使いますか？',workshopNullableLanternsTrials.contract.choices,[workshopNullableLanternsTrials.contract.answer],'「はい」と「いいえ」のどちらが、最初に渡したものが空でないと知らせるか考えます。'),operationTrial:'fpl-workshop-nullable-lanterns-contract'},
    {...scenario('片方の HasOil は灯りを確認し、もう片方は空でも常に真を返します。同じ注釈を添えたとき、何を確かめる必要がありますか？',workshopNullableLanternsTrials.verify.choices,[workshopNullableLanternsTrials.verify.answer],'書いた約束、静的解析の結果、空を渡したときの動きを比べます。'),operationTrial:'fpl-workshop-nullable-lanterns-verify'},
    {...scenario('空、空でないが油0、油2の三つを渡します。注釈のほかに、何を残しておきますか？',workshopNullableLanternsTrials.runtime.choices,[workshopNullableLanternsTrials.runtime.answer],'空でも真を返す版と、実際に空かどうかを調べた版を比べます。'),operationTrial:'fpl-workshop-nullable-lanterns-runtime'},
   ]},

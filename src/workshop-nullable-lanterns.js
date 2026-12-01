@@ -22,7 +22,7 @@ const cases={
 };
 const guarantees={
  caption:'真を返すなら lamp がnullでないか',
- columns:['実装','lamp が null のとき','注釈の約束を満たすか','コンパイラの確認'],
+ columns:['実装','lamp が null のとき','注釈の約束を満たすか','道具を組むときの確認'],
  rows:[['正しい HasOil',safe],['いつでも真を返す版',bad]].map(([name,test])=>[
   name,test(null)?'true':'false',checkContract(test)?'満たす':'満たさない','この用例は警告なし',
  ]),
