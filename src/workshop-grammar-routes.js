@@ -64,7 +64,7 @@ export const workshopGrammarRoutesTrials={
   'elseだけを省略可にすると、同じ組を表せます。',
  ],1,[
   '構文図からは else を通らず終了できます。else を通るなら後ろにブロックが必要です。',
-  'BNFでは Tail ::= ε | "else" Block。拡張BNFでは [ "else" Block ] が一つの省略できる区間です。',
+  'BNF の見本では Tail ::= ε | "else" Block と書きます。拡張BNF の見本では [ "else" Block ] で囲んだ部分を省けます。',
   'elseだけを省略するとブロックが二つ続く巻物も通ってしまいます。',
  ],flow),
  declaration:single([
