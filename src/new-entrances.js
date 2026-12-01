@@ -8970,6 +8970,10 @@ export const newEntrances={
    {...scenario("灯りの点検を途中で中止しました。次に何をしますか？",cartWorkOrder.failure.choices,[cartWorkOrder.failure.answer],"仕事が終わった理由も区別しましょう。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-failure"},
   ]},
  'workshop-find-which-worker-and-address-to-use':{region:'workshop',title:"仕事の担当と知らせの宛先を見分ける",resultTitle:"荷物を担当する係に知らせを届けられました",goal:"仕事の担当、処理する活動、知らせの届く場所を区別しよう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"その作業場の中で一つひとつの仕事に番号を使い、何を担当するかを対応させる","2":"一つの作業場で仕事に付けた番号を、別の装置でもそのまま宛先にする"},
+   2:{"0":"すべてを一つの仕事の流れとして数える","1":"人や装置を指示書の中へ移す","2":"外から来る値と、指示に従って進む一件一件の仕事を、別の目印で見分ける"},
+  },
   endingAlt:"東と西の窓口を示す札を前に、連絡係が受け持ちと新しい届け先を確認している。",
   intro:"東門と西門には別々の集計係がいます。西の係が別の窓口に移っても、担当の係に到着の知らせを届けましょう。",
   lesson:"並行に進む仕事では、担当の名前、処理するプロセスやスレッド、通信に使う届け先を区別します。一つのプロセスに複数のスレッドが存在できます。人や装置から届く出来事は、発信元をプログラム内の活動と分けて扱います。",
