@@ -9112,9 +9112,12 @@ export const newEntrances={
    {...scenario("早く終わるのはどちらの台ですか？",clocksEachOrderNeeds.time.choices,[clocksEachOrderNeeds.time.answer],"CPIと一刻の長さの両方を調べます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-time"},
   ]},
  'workshop-compare-speed-with-energy-and-space':{region:'workshop',title:"速さだけで決めず、仕事に使った力と場所を比べる",goal:"同じ仕事で処理率、遅い応答、電力、記憶と通信の量を比べよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"一秒当たりの処理が多いAを選び、必要な応答や作業棚は見なくてよい","1":"運ぶ量が小さい B なら、どの通信の道でも届け先に着くまでの時間は必ず同じになる"},
+  },
   endingAlt:"工房の弟子たちが、二台の計算台の前で、時間を量る道具、記憶を置く棚、荷物が通る道を見比べている。",
   intro:"工房に計算台を入れる計画で、伝票を一秒に何件さばけるかだけが報告されました。待たされる時間や、台帳を置く場所、仕事に使うエネルギーも比べて、依頼に合う台を選びましょう。",
-  lesson:"性能には一秒当たりに完了する量や、個々の応答時間があります。電力はエネルギーを使う速さです。平均電力と時間からエネルギーを求め、同じ量の仕事で比較します。記憶に使う容量や通信するデータの量も、決める条件に合わせて確かめます。",
+  lesson:"性能には一秒当たりに完了する量や、個々の応答時間があります。電力はエネルギーを使う速さです。平均電力と時間からエネルギーを求め、同じ量の仕事で比較します。記憶に使う容量や通信するデータの量も、決める条件に合わせて確かめます。処理量が多くても、応答時間の条件や使えるメモリの上限を外せません。通信するデータ量が同じでも、ネットワークの経路や混み方によって遅延が異なります。",
   scenarios:[
    {...scenario("一秒当たりに多く処理するのはどちらで、遅い応答が短いのはどちらですか？",speedWithEnergySpace.speed.choices,[speedWithEnergySpace.speed.answer],"全体の件数と、一件ずつの応答を分けます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-speed"},
    {...scenario("同じ件数に使ったエネルギーはどちらが少ないですか？",speedWithEnergySpace.energy.choices,[speedWithEnergySpace.energy.answer],"平均電力、時間、完了した件数を見ます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-energy"},
