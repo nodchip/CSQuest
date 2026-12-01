@@ -4685,7 +4685,7 @@ export const newEntrances={
   endingAlt:'アオイたちが離れた書庫の絵を結び、二人の来館者が同じ資料を別の場所で開く',
   intro:'離れた書庫にある巻物を、道を歩かずに読みたいと言った人がいました。網と網をつなぎ、名前とリンクで資料を開けるようになるまで、どんなことがあったか調べましょう。',
   briefing:'離れた道具をつなぐ仕組み、文書を行き来して読む道具、遠くから仕事をするための仕掛けを比べます。',
-  lesson:'違う網をつなぐ通信の規則があり、その上で Web の文書をリンクして開けます。ブラウザーや共通の形式と、遠くのサーバーで行う仕事が、資料、連絡、買い物を変えました。ネットが使えるか、記録の扱いがどう変わったかも調べます。',
+  lesson:'違う網をつなぐ通信の規則があり、その上で Web の文書をリンクして開けます。ブラウザーや共通の形式と、遠くのサーバーで行う仕事が、資料、連絡、買い物を変えました。ネットが使えるか、記録の扱いがどう変わったかも調べます。 Web では HTML が文書の構造を表し、HTTP が要求と応答の手順を取り決め、URL が文書などの資源を指します。ブラウザーが文書を取得して表示します。 TCP/IP は異なるネットワークを結ぶ共通の規則として使われます。Web や電子メールは、そのネットワークを使う別々のサービスです。',
   scenarios:[
    {...scenario('一つの地域の中だけで使う網と、違う種類の網をまたいで届けるときの約束を調べます。これらは文書を表示する道具とどう違いますか？',archiveNetworkHistoryTrials.networks.choices,[archiveNetworkHistoryTrials.networks.answer],'データを届けることと、届いた文書を表示することを区別します。'),operationTrial:'archive-network-history-networks'},
    {...scenario('CERN で離れた計算機を使う人たちが、研究の資料をリンクして開こうと考えました。名前を知って別の場所の資料を読むには、何を組み合わせますか？',archiveNetworkHistoryTrials.hypertext.choices,[archiveNetworkHistoryTrials.hypertext.answer],'資料の名前、内容、届け方と表示を考えます。'),operationTrial:'archive-network-history-hypertext'},
