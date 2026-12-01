@@ -6663,7 +6663,7 @@ export const newEntrances={
    {...scenario('既知の棚、札が持つ番地、行1・列2の指定から番号を求めます。棚の中身をどう読みますか？',workshopTileAddressesTrials.address.choices,[workshopTileAddressesTrials.address.answer],'札の名前、札に入る番地、計算した位置を分けます。'),operationTrial:'fpl-workshop-tile-addresses-address'},
    {...scenario("二行三列に数を置きます。一つの数は２バイトで、最初の行と列を０と数えます。行１、列２の位置は先頭から何バイト先ですか？",workshopTileAddressesTrials.grid.choices,[workshopTileAddressesTrials.grid.answer],'前の行は3要素あり、そのあと目的の列へ進みます。'),operationTrial:'fpl-workshop-tile-addresses-grid'},
    {...scenario("一件分の箱は８バイトで、power は箱の先頭から２バイト先にあります。箱を順に並べたとき、二件目の power は全体の先頭からどこにありますか？",workshopTileAddressesTrials.record.choices,[workshopTileAddressesTrials.record.answer],'一件全体の長さには整列のための空きも入ります。'),operationTrial:'fpl-workshop-tile-addresses-record'},
-   {...scenario("数の箱一つ、札の列、next と書いた次の札への手がかりがある帳面、値を持つ道具があります。それぞれの値をどこから読みますか？",workshopTileAddressesTrials.structures.choices,[workshopTileAddressesTrials.structures.answer],'並ぶ順に計算する場合と、参照やメソッドを使う場合を分けます。'),operationTrial:'fpl-workshop-tile-addresses-structures'},
+   {...scenario("数の箱一つ、札の列、next と書いた次の札への手がかりがある帳面、値を持つ道具があります。それぞれの値をどこから読みますか？",workshopTileAddressesTrials.structures.choices,[workshopTileAddressesTrials.structures.answer],'並び順で置き場所を計算する場合と、指し札や道具への頼みごとで取り出す場合を分けます。'),operationTrial:'fpl-workshop-tile-addresses-structures'},
   ]},
  'workshop-travelling-code':{region:'workshop',title:'同じ処理を別の作業場で動かす',goal:'道具を移しても、元の場所の記録と混ざらないことを確かめよう。',person:'lira',
   choiceLabels:{
