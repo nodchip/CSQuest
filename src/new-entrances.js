@@ -4969,6 +4969,9 @@ export const newEntrances={
    {...scenario('次に同じような相談があったとき、町では何を見直しておきますか？',guideTrustedReportsTrials.review.choices,[guideTrustedReportsTrials.review.answer],'住民が確認する方法のほか、窓口の人が扱える範囲や、回復の準備も考えます。'),operationTrial:'sep-guide-trusted-reports-review'},
   ]},
  'guide-service-continuity':{region:'guide',title:'診療所の案内を続け、安全に戻す',goal:'被害の記録を読み、診療所が安全を確かめながら案内を続ける方法を決めよう。',person:'marta',
+  choiceLabels:{
+   0:{"0":"別の記録に付いて広がるもの、自分の写しを通信の道で増やすもの、便利な道具を装って隠れた動きをするものを分ける。被害や金銭の要求は別に見る","2":"金銭を求める仕掛けは、自分の写しを作って増えたり、別の道具を装ったりすることはない"},
+  },
   endingAlt:'花の町の診療所で、係が紙の予約と届けられた控えを照合しながら来訪者を迎えている',
   intro:'町の診療所で共有する予約台帳が使えなくなりました。病気やけがの人を待たせず案内するために、マルタと確認した事実と推測を分け、別の受付や回復の方法を考えましょう。',
   lesson:'診療所は、正しさを確認した控えと近くの窓口で急ぐ予約を扱えました。係は被害の範囲を調べ、守っていた記録を確認してから、元の台帳を段階的に戻すことにしました。',
