@@ -11992,6 +11992,9 @@ export const newEntrances={
    {...scenario("集めた規則の資料をこの案内所の場面に当てはめると、旅人に誰が答えているかをどう知らせますか？",agentEthicsAndDisclosureCases.law.choices,[agentEthicsAndDisclosureCases.law.answer],"人と直接やり取りする案内役に、資料の決まりが何を求めているか確かめる"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-law"},
   ]},
  'workshop-build-a-sentence-one-adjacent-span-at-a-time':{region:'workshop',title:"隣り合う語の区間をつないで文を組み立てる",resultTitle:"語をつなぐ規則から、文の形を調べられました",goal:"規則に合う語の組を作り、読み方を一通りに決める場合と、複数の候補を比べる場合を選びましょう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"出やすさを付けずに入れ子の決まりを書くと、どんな巻物でも読み方は必ず一つだけになる"},
+  },
   endingAlt:"書庫の係が、三枚の語の札から文になる組を作業台の表に並べています。",
   intro:"書庫に短い外国語の記録が届きました。一語の札から隣の語との組を作り、文として読めるかを調べます。読み方が複数ある場合に用意するものも考えます。",
   lesson:"表を使う構文解析は、一語の区間から始め、文法の規則で隣り合う区間をつなぎます。文法が複数の構造を許すとき、確率を付けた文法で候補を比べられます。",
