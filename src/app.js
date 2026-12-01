@@ -10192,7 +10192,7 @@ const operationTrials={
  'dm-valley-stream-ledger-output':{button:'valley-stream-ledger-trial',label:'再開後の集計の伝え方を選ぶ',success:'同じ窓の集計が二度足されない条件を確認できました。',run:valleyStreamLedgerTrials.output.run},
 
  'dm-valley-cloud-ledgers-compare':{button:'valley-cloud-ledgers-trial',label:'四つの構成を比べる',success:'台帳を分けるか、基盤をどこから借りるかを区別できました。',run:valleyCloudLedgersTrials.compare.run,reference:valleyCloudLedgersTrials.compare.reference,draw:drawNoticeLogicTable},
- 'dm-valley-cloud-ledgers-read':{button:'valley-cloud-ledgers-trial',label:'二つの経路で読取りを試す',success:'二村の値がそろわない場合を見分けられました。',run:valleyCloudLedgersTrials.read.run,reference:valleyCloudLedgersTrials.read.reference,draw:drawNoticeLogicTable},
+ 'dm-valley-cloud-ledgers-read':{button:'valley-cloud-ledgers-trial',label:'二つの経路で読取りを試す',success:'二つの村で台帳の数字がそろわない場合が分かりました。',run:valleyCloudLedgersTrials.read.run,reference:valleyCloudLedgersTrials.read.reference,draw:drawNoticeLogicTable},
  'dm-valley-cloud-ledgers-standby':{button:'valley-cloud-ledgers-trial',label:'待機系と切り替えを確かめる',success:'待機系を使って仕事を戻す条件が分かりました。',run:valleyCloudLedgersTrials.standby.run,reference:valleyCloudLedgersTrials.standby.reference,draw:drawNoticeLogicTable},
  'dm-valley-cloud-ledgers-restore':{button:'valley-cloud-ledgers-trial',label:'取り戻せる状態を調べる',success:'切り替えと過去の記録からの復元を区別できました。',run:valleyCloudLedgersTrials.restore.run,reference:valleyCloudLedgersTrials.restore.reference,draw:drawNoticeLogicTable},
  'dm-valley-cloud-ledgers-choose':{button:'valley-cloud-ledgers-trial',label:'台帳を運用する条件を決める',success:'東と西の村で、読む方法と障害に備える分担が決まりました。',run:valleyCloudLedgersTrials.choose.run,reference:valleyCloudLedgersTrials.choose.reference,draw:drawNoticeLogicTable},
