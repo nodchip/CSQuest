@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-turn-two-needs-into-user-stories-and-check-them":[["notice:paper", "weather:dry", "run", "weather:rain", "run", "notice:covered", "run"], ["method:separate", "arrival:yes", "run", "method:shared", "arrival:no", "run", "arrival:yes", "run"]],
+  "workshop-trace-a-travelers-journey-through-a-route-closure":[["weather:rain", "notice:none", "run", "notice:plain", "run", "weather:clear", "notice:none", "run"], ["weather:rain", "notice:plain", "run", "weather:dark", "run", "notice:lit", "run"]],
+  "workshop-include-distant-and-present-members-in-a-gate-decision":[["agenda:room", "close:now", "run", "agenda:call", "run", "agenda:shared", "close:later", "run"], ["signal:gesture", "close:later", "run", "signal:written", "close:now", "run", "close:later", "run"]],
   "workshop-write-a-neutral-survey-and-interpret-who-did-not-answer":[["visitor:partial", "question:praised", "run", "question:paired", "run", "question:focused", "run", "visitor:skipped", "question:paired", "run", "question:focused", "run"], ["time:day", "run", "time:evening", "run", "time:all", "run"]],
   "workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem":[["request:goal", "run", "request:guide", "run", "request:opinion", "run"], ["notice:first", "run", "notice:split", "run", "notice:plain", "run"]],
   "workshop-separate-who-uses-a-notice-from-who-is-affected":[["person:courier", "run", "person:resident", "run", "person:guard", "run"], ["note:observation", "run", "note:quote", "run", "note:explanation", "run", "note:followup", "run"]],
