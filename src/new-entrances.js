@@ -14032,9 +14032,12 @@ export const newEntrances={
    {...scenario("共有コードの状態を、どの実行と版で判断しますか？",buildAutomationAndCiRevision.review.choices,[buildAutomationAndCiRevision.review.answer],"共通の枝の検査記録"),operationTrial:"fpl-workshop-match-a-build-and-continuous-integration-report-to-its-revision-review"},
   ]},
  'workshop-check-a-version-range-and-a-lockfile-before-updating-a-component':{region:'workshop',title:"材料の版を選ぶ範囲と、いま使っている版を調べよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"範囲は選べる候補、版の控えは実際に使った版を示す。新しい版を選ぶ前に変更を読み、選んだ版で試す"},
+  },
   endingAlt:"工房は案内の文字を整える部品を更新します。選んでもよい版の範囲と、今の成果を作った正確な版を区別します。",
   intro:"工房は案内の文字を整える部品を更新します。選んでもよい版の範囲と、今の成果を作った正確な版を区別します。",
-  lesson:"依存関係の管理では、選ぶ版の範囲と採用した版を区別し、他の部品が必要とする版も記録します。互換性の目安としてSemVerを読み、更新記録とロックを確認して、固定された構成から作り直して試験します。",
+  lesson:"依存関係の管理では、選ぶ版の範囲と採用した版を区別し、他の部品が必要とする版も記録します。互換性の目安としてSemVerを読み、更新記録とロックを確認して、固定された構成から作り直して試験します。ロックファイルには実際に選んだ版を記録します。指定範囲には、ほかにも選べる版が入る場合があります。",
   scenarios:[
    {...scenario("部品の候補の範囲と、現在使った版は何が違いますか？",componentSemverAndLockfile.observe.choices,[componentSemverAndLockfile.observe.answer],"npmのSemVer処理で確かめた候補"),operationTrial:"fpl-workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-observe"},
    {...scenario("部品を更新する場合、どの内容を確認して共有しますか？",componentSemverAndLockfile.review.choices,[componentSemverAndLockfile.review.answer],"安全に更新する手順"),operationTrial:"fpl-workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-review"},
