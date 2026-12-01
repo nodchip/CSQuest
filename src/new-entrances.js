@@ -7577,13 +7577,13 @@ export const newEntrances={
   },
   endingAlt:"工房の係が、機械のどの部品が長く動いていたか測定の道具で見る。",
   intro:"板を加工する仕事と、できた板を数える仕事があるの。装置が遅くなったけれど、どちらに時間がかかっているのか見てくれる？",
-  briefing:"加工と集計の二つの区間を測り、CPUでどの関数が動いていたかを記録した結果と照らし合わせます。",
+  briefing:"加工と集計にどれだけ時間がかかるか測ります。計算台がしていた仕事の控えと比べ、どこを調べるとよいか考えましょう。",
   lesson:"時間を測る道具は、処理の始めと終わりから経過時間を知るのに使います。CPUプロファイラーは、一定間隔で実行場所を記録し、時間を占める処理を探します。待ちの時間を含むか、短い仕事を観察できるかは道具によって異なります。プログラムの行数だけから実行時間は判断できません。何度実行したか、何を待ったか、実際にどこで時間を使ったかを測ります。",
   scenarios:[
    {...scenario("待っていた長さと、装置が実際に仕事をしていた場所を、どうやって調べますか？",workshopListenForTheBusyStepTrials.purposes.choices,[workshopListenForTheBusyStepTrials.purposes.answer],"二つの問いで残したい記録が違います。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-purposes"},
    {...scenario("板の処理と集計の長さを分けて測るにはどうしますか？",workshopListenForTheBusyStepTrials.measure.choices,[workshopListenForTheBusyStepTrials.measure.answer],"二つの区間に境目を置きます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-measure"},
    {...scenario("計算台が何をしているか、途中で何度か印を付けた表があります。遅い理由を探すには、どの仕事から調べますか？",workshopListenForTheBusyStepTrials.profile.choices,[workshopListenForTheBusyStepTrials.profile.answer],"どの関数で実行が見えたかを比べます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-profile"},
-   {...scenario("通信を待つ工程も長いとき、どの記録を合わせて見ますか？",workshopListenForTheBusyStepTrials.interpretation.choices,[workshopListenForTheBusyStepTrials.interpretation.answer],"CPUが働く時間と、機械が待つ時間を分けます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-interpretation"},
+   {...scenario("通信を待つ工程も長いとき、どの記録を合わせて見ますか？",workshopListenForTheBusyStepTrials.interpretation.choices,[workshopListenForTheBusyStepTrials.interpretation.answer],"計算役が手を動かす時間と、道具が返事を待つ時間を分けます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-interpretation"},
   ]},
  'workshop-test-one-ledger-setting':{region:'workshop',title:"台帳を探す速さを、設定を一つずつ変えて測る",goal:"同じ台帳を使い、窓口で返事を待つ時間と、係が台帳を調べる手順を比べる。",person:'lira',
   choiceLabels:{
