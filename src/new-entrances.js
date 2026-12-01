@@ -7353,10 +7353,16 @@ export const newEntrances={
    {...scenario("部品を替え、再び仕事を始める時に何を試しますか？",workshopFitThePiecesOfAnOperatingSystemTrials.operation.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.operation.answer],"交換する部分と、外から頼む約束を分けます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-operation"},
   ]},
  'workshop-refer-to-a-shared-resource':{region:'workshop',title:"同じ棚を使う二つの道具が、どこから読み続けるか調べる",goal:"同じ棚を借りる二人が、読む位置を別々に覚えておける仕組みを確かめる",person:'lira',
+  choiceLabels:{
+   0:{"0":"実行中の仕事にも保存した記録にも、同じ一つの番地を使って直接書き込みます。","1":"道具が持つ引換札を、管理役が守っている仕事の状態や帳面に結びつけます。","2":"作業台の管理役が名前を付けたものなら、どの道具に使わせてよいかは決めません。"},
+   1:{"0":"一つの処理が待つ間はその状態を保ち、別の処理に中央の計算台を渡せます。","2":"台帳係が待っているときも、ほかの処理には中央の計算台を渡しません。"},
+   2:{"0":"同じ帳面への別々の引換札でも、読む位置はすべて共有します。"},
+   3:{"0":"作業棚にある二つの値を足すたび、保管した帳面を開いてよいかも確かめます。","1":"道具の中で値を足し、帳面を開くことや新しい仕事を始めることは、作業台の管理役に頼みます。"},
+  },
   endingAlt:"工房の仲間が別の作業机で、同じ棚を開く別々の道具と共有する参照を比べる。",
   intro:"台帳を読む係と品を数える係が、同じ棚を使うの。途中まで読んだ場所をそれぞれ覚えておけるよう、どの道具が何を受け持つか考えてくれる？",
   briefing:"同じ棚を二人で読んでも、読み進めた位置は別々に持てます。何をOSが管理し、何をそれぞれの道具で計算するかを考えます。",
-  lesson:"OSは、プロセス、アドレス空間、開いたファイル、通信口といった使いやすい形で資源を扱います。異なる仕事の途中の状態と、実際に使う時間や記憶を管理します。すでにある値の計算はアプリででき、ファイルを開くことなどはOSの窓口を使います。",
+  lesson:"OSは、プロセス、アドレス空間、開いたファイル、通信口といった使いやすい形で資源を扱います。異なる仕事の途中の状態と、実際に使う時間や記憶を管理します。すでにある値の計算はアプリででき、ファイルを開くことなどはOSの窓口を使います。一つのプロセスが入出力の完了を待つ間に、その状態を保ったまま別のプロセスへCPUを割り当てられます。",
   scenarios:[
    {...scenario("道具を使う側からは、いま動いている仕事や名前の付いた帳面が見えます。作業台を預かる係は、それぞれに何を割り当てていますか？",workshopReferToASharedResourceTrials.abstractions.choices,[workshopReferToASharedResourceTrials.abstractions.answer],"使う人に見える取り扱いと、その裏の記録を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-abstractions"},
    {...scenario("台帳係が待っているとき、別の係は同じ機械で働けますか？",workshopReferToASharedResourceTrials.work.choices,[workshopReferToASharedResourceTrials.work.answer],"何を保っていれば元の仕事へ戻れるか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-work"},
