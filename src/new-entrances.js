@@ -6834,7 +6834,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('pへAを入れ、qへ写し、pへBを入れます。各位置を区別しない解析では、pとqの候補をどう集めますか？',workshopPossibleAliasesTrials.summary.choices,[workshopPossibleAliasesTrials.summary.answer],'代入の制約で届く候補を、前の候補を残して合わせます。'),operationTrial:'fpl-workshop-possible-aliases-summary'},
    {...scenario('今度は決まった順に処理します。qへ番地を写した後にpをBへ変えると、qはどこを指しますか？',workshopPossibleAliasesTrials.program.choices,[workshopPossibleAliasesTrials.program.answer],'どの時点で番地を写したか追います。'),operationTrial:'fpl-workshop-possible-aliases-program'},
-   {...scenario('pは条件でAまたはBを指し、AとBは異なる箱です。どの二つなら、同じ場所を読み書きする可能性がありますか？',workshopPossibleAliasesTrials.pairs.choices,[workshopPossibleAliasesTrials.pairs.answer],'参照先の候補集合を比べます。'),operationTrial:'fpl-workshop-possible-aliases-pairs'},
+   {...scenario('pは条件でAまたはBを指し、AとBは異なる箱です。どの二つなら、同じ場所を読み書きする可能性がありますか？',workshopPossibleAliasesTrials.pairs.choices,[workshopPossibleAliasesTrials.pairs.answer],'それぞれの札がどの箱を指せるか比べます。'),operationTrial:'fpl-workshop-possible-aliases-pairs'},
    {...scenario('Aから3を読んだ後、pを使って9を書きます。pがAの場合とBの場合で、続けてAを読む値はどうなりますか？',workshopPossibleAliasesTrials.reads.choices,[workshopPossibleAliasesTrials.reads.answer],'書いた場所が以前読んだ場所と同じかを見ます。'),operationTrial:'fpl-workshop-possible-aliases-reads'},
   ]},
  'workshop-flow-rounds':{region:'workshop',title:'書いた値が届く先と、あとで必要な値を調べる',goal:'同じ繰返しの道を、前にも後ろにもたどろう。',person:'lira',
