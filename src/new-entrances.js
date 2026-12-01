@@ -8666,10 +8666,14 @@ export const newEntrances={
    {...scenario("命令を読む場所と数を読む場所を変えるときに、何を確かめますか？",sameTilesAsNumberOrCommand.boundary.choices,[sameTilesAsNumberOrCommand.boundary.answer],"値の並びだけでなく、許可や使う規則も見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-boundary"},
   ]},
  'workshop-match-the-bits-to-the-word-width':{region:'workshop',title:"計算台ごとに、値を置く幅を調べる",goal:"計算台に値を置く幅を比べ、同じ数を渡せるようにする",person:'lira',
+  choiceLabels:{
+   1:{"0":"同じ印の並びでも、大きい位と小さい位をそれぞれどの番地に置くかで、読んだ数が変わります","2":"同じ印の並びを2バイトずつ読めば、32ビットの値をどんな順に読むかは考えなくてよい"},
+   2:{"1":"手元の箱の広さと、値の種類ごとに記録棚で使う幅を別々に調べる","2":"手元の箱の幅とCのlongが違う環境では、バイトが8ビットでなくなる"},
+  },
   endingAlt:"工房の弟子が小さな札を同じ幅の枠に並べ、別の幅の計算台にも置けるか確かめている。",
   intro:"工房の二台の計算台は、値を置く棚の大きさが違います。小さな札の組み方と、数を取り出す順番をそろえて、どちらの台でも同じ数が読めるようにしましょう。",
   briefing:"ビット、バイト、レジスタの幅を区別し、同じ数になるように値を受け渡そう。",
-  lesson:"ビットが表す値は0と1です。この例の1バイトには8ビットが入ります。ワードには機械や命令セットごとの意味があります。数を別の台に渡す場合は、機械の呼び方に頼らず、何バイトでどの順番かを指定します。",
+  lesson:"ビットが表す値は0と1です。この例の1バイトには8ビットが入ります。ワードには機械や命令セットごとの意味があります。数を別の台に渡す場合は、機械の呼び方に頼らず、何バイトでどの順番かを指定します。レジスタの幅と、Cの型の幅や記憶上で占めるバイト数は別に確かめます。同じバイト列を整数として読むときは、何バイト読むかに加え、エンディアン、つまりどちらの位を先に置くかを決めます。",
   scenarios:[
    {...scenario("０と１の印が32個ある数を、印が８個ずつ入る箱へ置きます。箱はいくつ必要ですか？",bitsToWordWidth.sizes.choices,[bitsToWordWidth.sizes.answer],"一つの箱に入るビット数を調べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-sizes"},
    {...scenario("同じ四つの札が違う整数になるのはなぜですか？",bitsToWordWidth.bytes.choices,[bitsToWordWidth.bytes.answer],"低い番地の札が、数のどの場所に入るかを見ます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-bytes"},
