@@ -13163,7 +13163,7 @@ export const newEntrances={
  'workshop-place-in-between-frames-along-a-smooth-motion-curve':{region:'workshop',title:"決めた姿勢のあいだを滑らかな動きでつなごう",goal:"次の原画までの途中を計算する方法を選び、位置や向きがつながるか確かめます。",person:'lira',
   endingAlt:"開始と終了の原画の間に、緩やかな軌道を描く工房の舞台係",
   intro:"精霊は橋を渡り、向きを変えて舞台の端で止まります。位置と向きの記録は、間のコマすべてにはありません。",
-  lesson:"キーフレームで位置や角度の要点を指定し、間は補間で埋めます。線形補間、回転に使う球面線形補間、接線を使うスプラインには違う性質があります。３次 Hermite 補間では端点の値と接線を使います。回転成分をスプライン補間する方式では、符号と接線を整えて単位長に戻し、境目を確かめます。",
+  lesson:"キーフレームで位置や角度の要点を指定し、間は補間で埋めます。線形補間、回転に使う球面線形補間、接線を使うスプラインには違う性質があります。３次 Hermite 補間では端点の値と接線を使います。回転成分をスプライン補間する方式では、符号と接線を整えて単位長に戻し、境目を確かめます。四元数の補間では、向きの符号をそろえ、零ベクトルを避けて正規化します。時間の取り方に合わせて接線も換算します。",
   scenarios:[
    {...scenario("橋を一定に進む場面、向きを変える場面、止まる場面にはどの補間を使いますか？",inBetweenCurveFrames.interpolate.choices,[inBetweenCurveFrames.interpolate.answer],"６秒の演技のあいだに必要な補間"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-interpolate"},
    {...scenario("時刻0.25の位置を、端の速度を考えた場合と直線の場合で比べてください。",inBetweenCurveFrames.position.choices,[inBetweenCurveFrames.position.answer],"位置 0 から 2 への３次 Hermite 補間"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-position"},
