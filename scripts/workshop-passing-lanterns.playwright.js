@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/精霊へ渡した箱がどう戻るか確かめる/});
+   const quest=p.getByRole('button',{name:/精霊に仕事を頼み、箱に残る数を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -9,13 +9,13 @@ function parameterCopies(mode,order=['a','b'],exception=false){
  return {localValues,outside:outside.value,result:exception?'例外':'正常'};
 }
 const pass={
- caption:'同じ箱を a と b に渡したとき、外の箱に何が残るか',
- columns:['方式','引き受けた側の a ／ b','外側の数','理由'],
+ caption:'渡し方を変えたとき、作業後にあなたの箱に残る数',
+ columns:['渡し方','精霊が見る数（A ／ B）','元の箱の数','理由'],
  rows:[
-  ['数だけ写す','value',undefined,'a と b は数を写したもの。書き換えは外の箱に戻さない'],
-  ['同じ箱を使う','reference',undefined,'a と b は、どちらも同じ箱を指す'],
-  ['写して a、b の順に書き戻す','copyback',['a','b'],'aの11を戻したあと、bの12を同じ箱に書く'],
-  ['写して b、a の順に書き戻す','copyback',['b','a'],'bの12を戻したあと、aの11を同じ箱に書く'],
+  ['数だけ写す','value',undefined,'精霊は A と B に10を写し、写した数だけを変える'],
+  ['同じ箱を使う','reference',undefined,'精霊は A と B の両方から元の箱に書く。箱の数は10、11、13と変わる'],
+  ['別々に写し、A、B の順に書き戻す','copyback',['a','b'],'元の箱に A の11を書き、そのあと B の12で上書きする'],
+  ['別々に写し、B、A の順に書き戻す','copyback',['b','a'],'元の箱に B の12を書き、そのあと A の11で上書きする'],
  ].map(([label,mode,order,reason])=>{
   const {localValues,outside}=parameterCopies(mode,order);
   return [label,localValues.join(' ／ '),String(outside),reason];
@@ -56,9 +56,9 @@ const delayed={
 };
 const exits={
  caption:'一つ目を書き換えたところで仕事を打ち切ったとき',
- columns:['方式','戻る経路','外側の箱','書き戻すか'],
+ columns:['渡し方','作業の結果','元の箱の数','その数が残る理由'],
  rows:[
-  ['同じ箱を使う','reference','外の箱にはもう書き込んである'],
+  ['同じ箱を使う','reference','精霊は元の箱に足した数をもう書いている'],
   ['写して、作業を終えたときに書き戻す','copyback','仕事を終えられなかったので、手元の数は書き戻さない'],
  ].map(([label,mode,reason])=>{
   const {outside,result}=parameterCopies(mode,undefined,true);
