@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=measureSustainableNoticeDelivery;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["200 kBを1000回","差のない900回は２ kB、他の100回は200 kB","更新済みの内容を受け取れたか、接続が切れたときに何を表示するか"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["転送、サーバー稼働、端末側のデータ使用の前後比較","通信や端末に制約のある地域の到達と失敗","転送量だけで総消費電力や温室効果ガスを確定できない"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["転送、受付稼働、端末側のデータ使用の前後比較","通信や端末に制約のある地域の到達と失敗","転送量だけで総消費電力や温室効果ガスを確定できない"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
