@@ -9874,7 +9874,7 @@ const operationTrials={
  'fpl-workshop-module-boundaries-control':{button:'workshop-module-boundaries-trial',label:'同じ片付けのしくみを別の仕事にも使う',success:'毎回変わる作業と、開け閉めの共通手順を分けられました。',run:workshopModuleBoundariesTrials.control.run,draw:drawNoticeLogicTable},
  'fpl-workshop-module-boundaries-recover':{button:'workshop-module-boundaries-trial',label:'例外を区別して台を片付ける',success:'原因に合う結果を返し、どの場合も作業台を閉じられました。',run:workshopModuleBoundariesTrials.recover.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-lantern-procedures-names':{button:'workshop-lantern-procedures-trial',label:'入れ子の宣言と代入を追う',success:'内側の変数と外側の変数を分け、値を更新できました。',run:workshopLanternProceduresTrials.names.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-procedures-names':{button:'workshop-lantern-procedures-trial',label:'入れ子の宣言と代入を追う',success:'内と外の札を取り違えずに、数を書き換えられました。',run:workshopLanternProceduresTrials.names.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-procedures-commands':{button:'workshop-lantern-procedures-trial',label:'値を求める式と命令を選ぶ',success:'条件で決まる値と、帳面を更新する命令を区別できました。',run:workshopLanternProceduresTrials.commands.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-procedures-repeat':{button:'workshop-lantern-procedures-trial',label:'回数と条件のどちらで止めるか選ぶ',success:'回数が決まるときと、状態で止まるときを区別できました。',run:workshopLanternProceduresTrials.repeat.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-procedures-iterator':{button:'workshop-lantern-procedures-trial',label:'次の札を順に受け取る',success:'値の0と列の終わりを区別できました。',run:workshopLanternProceduresTrials.iterator.run,draw:drawNoticeLogicTable},
