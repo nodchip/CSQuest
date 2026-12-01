@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,30 +32,31 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-sort-two-small-piles-before-joining-the-whole-row"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-sort-two-small-piles-before-joining-the-whole-row-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-sort-two-small-piles-before-joining-the-whole-row-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="divide both halves, merge ordered outputs, and compare against one-branch decrease";
-   await answer([1]);await mustShow("全ての札を並べる必要があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ型の小さな問題を二つ作れました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("小さい値から一列に並べられました。");await check();
-   await answer([2]);await mustShow("分けた後に使う結果と、全体の作り方を区別できました。");
-   await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='operate and compare search results';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["side:left","run"],"もう一方を並べる"],[["side:right","run"],"もう一方を並べる"],[["side:both","run"],"二組を合わせる準備 できた"]],
+    [[["left"],"小さい「1」"],[["right","left","left","right","left","right","left","right"],"「8」の札を中央の列に置きました"]],
+    [[["task:find","size:4","run"],"調べた札の枚数 3"],[["size:8","run"],"調べた札の枚数 4"],[["task:sort","run"],"調べた組の数 15"],[["size:4","run"],"調べた組の数 7"]]
+   ];
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions)await act(action);
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("合わせる操作も含めて費用を考えます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

@@ -10856,9 +10856,9 @@ export const newEntrances={
   intro:"書庫でどの仕事を解くかに合わせて手順を選びます。入力と途中の状態を見て、必要な結果を求めましょう。",
   lesson:"アルゴリズムの手順を考える時は、入力が満たす条件、途中で保つ性質、求める結果を確かめます。探索では順序や枝の条件、整列では並べた部分、地図では最短路と最小全域木を区別します。最短路では二地点間の移動費用を、最小全域木では全地点を結ぶ辺の合計費用を最小にします。線形探索は一つずつ、二分探索は整列済みの列を半分ずつ調べます。幅優先探索は近い場所から、深さ優先探索は枝の先までたどります。挿入ソートは整列済みの範囲に次を入れ、マージソートは整列済みの列を組み合わせます。",
   scenarios:[
-   {...scenario("順不同の列、整列した列、枝のある地図から探します。どう手順を選びますか？",algorithmStepReview.search.choices,[algorithmStepReview.search.answer],"先に分かっている順序や道の条件を見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-search"},
-   {...scenario("挿入する方法と、整列した列を合わせる方法はどう進みますか？",algorithmStepReview.sort.choices,[algorithmStepReview.sort.answer],"どの部分がすでに並んでいるか見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-sort"},
-   {...scenario("AからCへ早く行く方法と、全地点を最小費用で結ぶ方法の結果は何ですか？",algorithmStepReview.graph.choices,[algorithmStepReview.graph.answer],"何のために、どこまでの道を数えるか考えます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-graph"},
+   {...scenario("順不同の列、整列した列、枝のある地図から探します。どう手順を選びますか？",algorithmStepReview.search.choices,[algorithmStepReview.search.answer],"先に分かっている順序や道の条件を見ます。")},
+   {...scenario("挿入する方法と、整列した列を合わせる方法はどう進みますか？",algorithmStepReview.sort.choices,[algorithmStepReview.sort.answer],"どの部分がすでに並んでいるか見ます。")},
+   {...scenario("AからCへ早く行く方法と、全地点を最小費用で結ぶ方法の結果は何ですか？",algorithmStepReview.graph.choices,[algorithmStepReview.graph.answer],"何のために、どこまでの道を数えるか考えます。")},
   ]},
  'workshop-pick-an-archive-design-the-next-keeper-can-maintain':{region:'workshop',title:"次の係が引き継ぎやすい記録の構造を選ぶ",resultTitle:"使う人と仕事の条件に合う方法を選べました",goal:"必要な操作、入力の傾向、保守や引継ぎを比べよう。",person:'lira',
   choiceLabels:{
@@ -10968,9 +10968,9 @@ export const newEntrances={
   intro:"札を八枚、番号順に整えます。左右の組を小さくしてから、二つの答えで全体を作りましょう。",
   lesson:"分割統治では、問題を複数の小さな問題に分け、解いた結果を合わせます。併合する整列では、両方の整列が必要です。片側だけを使う探索とは、分けた後に解く仕事の数が違います。合わせる操作も含めて費用を考えます。",
   scenarios:[
-   {...scenario("八枚を左右に分けた後、どこを整列しますか？",divideAndConquerMerge.divide.choices,[divideAndConquerMerge.divide.answer],"全体に必要な値がどこにあるか考えます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-divide"},
-   {...scenario("二つの整列した組をどう合わせますか？",divideAndConquerMerge.combine.choices,[divideAndConquerMerge.combine.answer],"二つの先頭より小さい値はない条件を使います。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-combine"},
-   {...scenario("片側を使う探索と、両側を使う整列をどう比べますか？",divideAndConquerMerge.shape.choices,[divideAndConquerMerge.shape.answer],"分けた後に結果がいくつ要るかを見ます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-shape"},
+   {...scenario("八枚を左右に分けた後、どこを整列しますか？",divideAndConquerMerge.divide.choices,[divideAndConquerMerge.divide.answer],"全体に必要な値がどこにあるか考えます。")},
+   {...scenario("二つの整列した組をどう合わせますか？",divideAndConquerMerge.combine.choices,[divideAndConquerMerge.combine.answer],"二つの先頭より小さい値はない条件を使います。")},
+   {...scenario("片側を使う探索と、両側を使う整列をどう比べますか？",divideAndConquerMerge.shape.choices,[divideAndConquerMerge.shape.answer],"分けた後に結果がいくつ要るかを見ます。")},
   ]},
  'workshop-check-whether-the-first-best-choice-stays-best':{region:'workshop',title:"最初の有利な選択で最良の答えが得られるか試す",resultTitle:"目の前のよい選択が、全体でもよい条件を確かめました",goal:"いま一番よい手を選び続ける方法で、うまくいく場合といかない場合を比べる。",person:'lira',
   choiceLabels:{
@@ -11085,9 +11085,9 @@ export const newEntrances={
   intro:"8冊を先頭から調べます。司書は見つかる注文と棚にない注文を合わせて、比較の回数を知りたがっています。",
   lesson:"同じ入力規模でも比較回数は探す対象によって変わります。平均は探す対象の確率分布が決め、最悪はその規模で起こる最大の回数を指します。",
   scenarios:[
-   {...scenario("先頭と最後を含む探索では、最良と最悪は何回ですか？",mixedLibrarySearchCases.firstAndLast.choices,[mixedLibrarySearchCases.firstAndLast.answer],"本の番号を左から一つずつ確かめる"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-firstAndLast"},
-   {...scenario("存在する本の選び方を変えると、平均に何が起きますか？",mixedLibrarySearchCases.uniform.choices,[mixedLibrarySearchCases.uniform.answer],"存在する本を同じ確率で選ぶ"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-uniform"},
-   {...scenario("本が棚にない注文を含め、平均と最悪を選んでください。",mixedLibrarySearchCases.withMisses.choices,[mixedLibrarySearchCases.withMisses.answer],"注文の四分の一では本が棚にない"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-withMisses"},
+   {...scenario("先頭と最後を含む探索では、最良と最悪は何回ですか？",mixedLibrarySearchCases.firstAndLast.choices,[mixedLibrarySearchCases.firstAndLast.answer],"本の番号を左から一つずつ確かめる")},
+   {...scenario("存在する本の選び方を変えると、平均に何が起きますか？",mixedLibrarySearchCases.uniform.choices,[mixedLibrarySearchCases.uniform.answer],"存在する本を同じ確率で選ぶ")},
+   {...scenario("本が棚にない注文を含め、平均と最悪を選んでください。",mixedLibrarySearchCases.withMisses.choices,[mixedLibrarySearchCases.withMisses.answer],"注文の四分の一では本が棚にない")},
   ]},
  'workshop-time-the-same-archive-queries-at-two-scales':{region:'workshop',title:"棚の規模を変えて探索手順を測る",resultTitle:"大小二つの書庫の探索を比べられました",goal:"棚の規模を変えた二つの手順の回数と時間を比べ、次の計測方法を選びましょう。",person:'lira',
   choiceLabels:{
