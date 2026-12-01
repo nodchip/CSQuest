@@ -8374,7 +8374,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの書庫で同じ名前を見つけたら、同じ台帳かどうかをどう判断しますか？",workshopFollowANameToTheRightLedgerTrials.paths.choices,[workshopFollowANameToTheRightLedgerTrials.paths.answer],"名前を見つけた場所と、そこに載る識別番号を見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-paths"},
    {...scenario("32件のうち後ろのほうにある台帳29を、いくつの名前で見つけられますか？",workshopFollowANameToTheRightLedgerTrials.indices.choices,[workshopFollowANameToTheRightLedgerTrials.indices.answer],"最初から確かめる場合と、並びを使って候補を減らす場合を比べます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-indices"},
-   {...scenario("大きな書庫で、名前から候補を絞ったら何を確認しますか？",workshopFollowANameToTheRightLedgerTrials.real.choices,[workshopFollowANameToTheRightLedgerTrials.real.answer],"似た表示や同じハッシュでも、本当に同じ名前かを見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-real"},
+   {...scenario("大きな書庫で、名前から候補を絞ったら何を確認しますか？",workshopFollowANameToTheRightLedgerTrials.real.choices,[workshopFollowANameToTheRightLedgerTrials.real.answer],"見え方や照合印が同じでも、元の名前まで一致するか見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-real"},
    {...scenario("台帳の名前や、本文の実際の置き場所が変わったら、何を更新しますか？",workshopFollowANameToTheRightLedgerTrials.updates.choices,[workshopFollowANameToTheRightLedgerTrials.updates.answer],"名前から台帳を探す情報と、台帳の本文を探す情報を分けます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-updates"},
   ]},
  'workshop-open-different-shelves-through-one-place':{region:'workshop',title:"違う場所の書庫に、一つの入口から通う",goal:"装置を分けて管理し、目的に合う書庫をつないで使おう。",person:'lira',
