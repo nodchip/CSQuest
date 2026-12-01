@@ -11090,7 +11090,7 @@ const operationTrials={
  'os-link-shared':{button:'forge-link-and-load-trial',label:'共有巻物を探して名前を結ぶ',success:'必要な名前がある共有巻物で動かせました',run:runForgeSharedModule},
  'os-link-lazy':{button:'forge-link-and-load-trial',label:'名前を結ぶ時点を比べる',success:'関数を初めて呼ぶときに名前を結べました',run:runForgeLazyBinding},
  'os-link-private':{button:'forge-link-and-load-trial',label:'同じ命令を使う二つの仕事を動かす',success:'命令を共有して回数は別々に記録できました',run:runForgeSharedCode},
- 'os-layout-image':{button:'forge-memory-layout-trial',label:'ファイルから道具を動かす',success:'命令と変更する記録を別々に置けました',run:choice=>runForgeImage(choice,0)},
+ 'os-layout-image':{button:'forge-memory-layout-trial',label:'保存した指示書から道具を動かす',success:'命令と変更する記録を別々に置けました',run:choice=>runForgeImage(choice,0)},
  'os-layout-zero':{button:'forge-memory-layout-trial',label:'起動時に必要な値を用意する',success:'初めに０になる領域を用意できました',run:choice=>runForgeImage(choice,1)},
  'os-layout-lifetime':{button:'forge-memory-layout-trial',label:'関数から戻って箱を確かめる',success:'呼出しの後も使える箱を残せました',run:runForgeLifetime},
  'os-layout-fit':{button:'forge-memory-layout-trial',label:'４枠と６枠の空きを探す',success:'続いた６枠を後の仕事に残せました',run:runForgeFit},
