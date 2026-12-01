@@ -5911,6 +5911,9 @@ export const newEntrances={
    {...scenario('操作を番号で引く表と、作ったときの値を覚えている手順を比べます。それぞれ使うときは、何を取り出しますか？',workshopRuntimeHoldersTrials.compare.choices,[workshopRuntimeHoldersTrials.compare.answer],'方法ごとに、選ぶ処理と渡す状態を確かめます。'),operationTrial:'fpl-workshop-runtime-holders-compare'},
   ]},
  'workshop-compiler-checks':{region:'workshop',title:'灯りを翻訳する道具の約束を守る',goal:'受け取れない指示の結果と、翻訳の道具を用意する手順を確かめよう。',person:'lira',
+  choiceLabels:{
+   2:{"0":"出来上がった物から作った照合の印が同じなら、どの道具が作ったかまで自動で分かります。"},
+  },
   endingAlt:'リラと旅人が、作った命令板を元の図面と照合し、欠けた板を分けて置く。',
   intro:'灯りの数は0から8までにすると約束しました。巻物を翻訳する道具を新しくしたので、読めない指示や範囲を越える指示で、ふだんの数が書き換わらないか確かめてください。隣から借りた道具の出どころと、出来上がりも確認します。',
   lesson:'コンパイラを安全に開発するために、指示の形と範囲を確かめ、翻訳したあとも拒否すべき場合の動きを保ちます。仕様の結果と照合するテストに加え、対応を証明する方法もあります。使う道具の出どころと権限、同じ設定で同じ結果を作れるかは、それぞれ確かめます。',
