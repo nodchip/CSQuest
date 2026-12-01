@@ -7580,6 +7580,9 @@ export const newEntrances={
    {...scenario("道具の係が最初から最後まで行う仕事と、作業台を預かる係に頼む仕事をどう分けますか？",workshopAnOperatingSystemBetweenToolsTrials.boundaries.choices,[workshopAnOperatingSystemBetweenToolsTrials.boundaries.answer],"表示する意味と、共有する機器の割り当てを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-boundaries"},
   ]},
  'workshop-the-same-system-in-different-places':{region:'workshop',title:"庭の制御、記録の受付、音の装置で必要な機能を選ぶ",goal:"役立つ機能の違いと、共通の窓口を保つ理由を確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"装置の中で動きを決める、記録や閲覧の依頼を受ける、音声を再生する、といった仕事ごとに、必要な働きや時間の使い方を変えます。","2":"再生中に待たされても、音を鳴らす装置は、管理役に関係なくいつも間に合います。"},
+  },
   endingAlt:"工房の仲間が、庭の制御、受付と演奏のための別々の道具を同じ仕組みの上に組む。",
   intro:"同じ工房が、庭を動かす小さな装置、記録を渡す受付、音を出す道具を作ります。起動の前は使う部品を確かめます。動き始めた後は、用途ごとに必要な機能と、どの装置にも使える頼み方を分けてください。",
   lesson:"OSと周りの仕組みには、組込み制御、ファイルやWebのサービス、音声や映像、起動の機能があります。共通の窓口を使うと道具を扱いやすく、完了の通知は待つ間に他の仕事を進める助けになります。同じ窓口を保つと、新しい装置へ対応を広げられます。",
