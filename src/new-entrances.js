@@ -9048,9 +9048,12 @@ export const newEntrances={
    {...scenario("決めていない番号の札が届いたら、信号をどうしますか？",signalsForEachCommand.invalid.choices,[signalsForEachCommand.invalid.answer],"どこの値も誤って書き換えないようにします。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-invalid"},
   ]},
  'workshop-read-a-control-card-at-each-step':{region:'workshop',title:"計算を進める刻ごとに、制御の札を読む",goal:"加算に必要な信号を固定回路と制御語の表で出し、同じ順に動くか確かめよう。",person:'lira',
+  choiceLabels:{
+   1:{"2":"制御語の1010は、手元の箱の計算結果10そのものとして書き込む"},
+  },
   endingAlt:"工房の職人が何枚かの制御札を順に読み、隣で同じ作業をする固定の歯車の機構を仲間が見ている。",
   intro:"古い計算台は、その時刻に読む札に従って信号を出します。新しい固定回路の台でも同じ加算ができるように、最初の刻と二番目の刻に出す信号を決めましょう。",
-  lesson:"マイクロプログラムによる制御では、制御記憶から制御語を選び、今の刻に必要な信号を出します。固定回路は、命令と今の状態などから信号を作ります。どちらでも、同じデータパスを同じ順番の信号で動かせます。",
+  lesson:"マイクロプログラムによる制御では、制御記憶から制御語を選び、今の刻に必要な信号を出します。固定回路は、命令と今の状態などから信号を作ります。どちらでも、同じデータパスを同じ順番の信号で動かせます。制御語はレジスタなどを動かす信号として解釈されます。演算した結果そのものを表す値とは別です。",
   scenarios:[
    {...scenario("加算の途中の値と最後の値を、どの刻に書きますか？",controlCardEachStep.build.choices,[controlCardEachStep.build.answer],"計算した値を保持してから、最後の場所に移します。"),operationTrial:"fpl-workshop-read-a-control-card-at-each-step-build"},
    {...scenario("加算で、どの制御語をどの順に読みますか？",controlCardEachStep.micro.choices,[controlCardEachStep.micro.answer],"最初の語が演算と一時保存を指定しています。"),operationTrial:"fpl-workshop-read-a-control-card-at-each-step-micro"},
