@@ -9693,9 +9693,12 @@ export const newEntrances={
    {...scenario("一つの装置でも、複数の仕事を進行中にできます。何を区別しますか？",twoBenchJobs.time.choices,[twoBenchJobs.time.answer],"同じ瞬間に装置が処理できる仕事の数を考えます。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-time"},
   ]},
  'workshop-send-the-count-to-another-workshop':{region:'workshop',title:"別の工房に依頼を送り返事を確かめる",resultTitle:"離れた工房に荷の数を確かめられました",goal:"通信で依頼を送り、返信が来なかった依頼を確認しよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"北の工房の箱に付いている名前だけを知らせる"},
+  },
   endingAlt:"離れた二つの工房の間で、同じ依頼札を持つ使いが集計の返事を運んでいる。",
   intro:"離れた工房に荷の集計を頼みます。鐘で知らせても向こうの帳面は見えません。知らせが途切れた場合も、同じ荷を二度数えないようにしましょう。",
-  lesson:"別の場所で進む処理は、依頼や結果を共有できる形式で伝えます。返信が長く来ないとき、受け手の処理が済んだかは確定しません。依頼に同じ識別子を付け、受け手が処理結果を記録すれば、同じ仕事の再送を見分けられる場合があります。記録と実際の処理を一緒に保つ方法も必要です。",
+  lesson:"別の場所で進む処理は、依頼や結果を共有できる形式で伝えます。返信が長く来ないとき、受け手の処理が済んだかは確定しません。依頼に同じ識別子を付け、受け手が処理結果を記録すれば、同じ仕事の再送を見分けられる場合があります。記録と実際の処理を一緒に保つ方法も必要です。別のプロセスの変数名だけでは、その値は相手に伝わりません。",
   scenarios:[
    {...scenario("離れた工房に荷の集計を頼みます。何を届けますか？",remoteTally.message.choices,[remoteTally.message.answer],"相手が読める情報を選びます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-message"},
    {...scenario("時間を過ぎても返信がありません。次にどうしますか？",remoteTally.lost.choices,[remoteTally.lost.answer],"依頼が届かなかった場合と、返信が失われた場合を比べます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-lost"},
