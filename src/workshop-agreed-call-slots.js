@@ -1,12 +1,12 @@
 const abi={
  caption:'同じ整数の受渡しを、二つの機械の規約で確認',
- columns:['規約','第1引数','第2引数','整数の戻り値'],
+ columns:['規約','一番目に渡す数','二番目に渡す数','整数で返す答え'],
  rows:[['Windows x64','ECX','EDX','EAX'],['RISC-V 64','a0','a1','a0']],
 };
 const score=(first,second)=>first*10+second;
 const combinations={
- caption:'第1引数を10倍し、第2引数を足す道具へ4と7を渡す',
- columns:['渡し方','処理が読む第1引数','処理が読む第2引数','出力'],
+ caption:'一番目の数を10倍し、二番目の数を足す道具へ4と7を渡す',
+ columns:['渡し方','手順が読む一番目の数','手順が読む二番目の数','出力'],
  rows:[
   ['規約通りに渡す','4','7',String(score(4,7))],
   ['二つの場所を逆にする','7','4',String(score(7,4))],

@@ -6851,9 +6851,9 @@ export const newEntrances={
   intro:"別々の職人が作った二つの部品をつなぐと、同じ名前なのに値が逆に渡りました。二つの機械はそれぞれどこに数を置くのか、仕事を始める場所と終わった後の片づけ方も含めて調べましょう。",
   lesson:'呼出し規約は、引数や戻り値の場所などを部品どうしでそろえます。仮想メソッドの呼出しでは、実物の種類から入口を求める実装があります。機械の命令には、全体で使う領域、呼出しの枠、必要な時に確保する領域の違いも現れます。引数を渡すレジスターなどの取り決めは機械や呼出し規約によって異なります。',
   scenarios:[
-   {...scenario('Windows x64向けの部品に、4と7をこの順で渡します。どこに置きますか？',workshopAgreedCallSlotsTrials.abi.choices,[workshopAgreedCallSlotsTrials.abi.answer],'引数の番号と戻り値の場所を別々に調べます。'),operationTrial:'fpl-workshop-agreed-call-slots-abi'},
-   {...scenario("別々に作った二つの部品は、仕事の名前は合っていますが、渡す数を置く場所が逆です。どんな違いが起きますか？",workshopAgreedCallSlotsTrials.agreement.choices,[workshopAgreedCallSlotsTrials.agreement.answer],'第1引数だけ10倍する道具で比べましょう。'),operationTrial:'fpl-workshop-agreed-call-slots-agreement'},
-   {...scenario('同じ呼出しの式で二つの種類の道具を動かすとき、入口はどう決まりますか？',workshopAgreedCallSlotsTrials.dispatch.choices,[workshopAgreedCallSlotsTrials.dispatch.answer],'この実装では、実物が持つ仮想メソッド表を読みます。'),operationTrial:'fpl-workshop-agreed-call-slots-dispatch'},
+   {...scenario('Windows x64向けの部品に、4と7をこの順で渡します。どこに置きますか？',workshopAgreedCallSlotsTrials.abi.choices,[workshopAgreedCallSlotsTrials.abi.answer],'渡す数をどの順で置くかと、答えを返す場所を別々に調べます。'),operationTrial:'fpl-workshop-agreed-call-slots-abi'},
+   {...scenario("別々に作った二つの部品は、仕事の名前は合っていますが、渡す数を置く場所が逆です。どんな違いが起きますか？",workshopAgreedCallSlotsTrials.agreement.choices,[workshopAgreedCallSlotsTrials.agreement.answer],'最初に渡した数だけを10倍する道具で比べましょう。'),operationTrial:'fpl-workshop-agreed-call-slots-agreement'},
+   {...scenario('同じ呼出しの式で二つの種類の道具を動かすとき、入口はどう決まりますか？',workshopAgreedCallSlotsTrials.dispatch.choices,[workshopAgreedCallSlotsTrials.dispatch.answer],'この道具は、実物に付いている仕事の一覧から、実際に使う手順を選びます。'),operationTrial:'fpl-workshop-agreed-call-slots-dispatch'},
    {...scenario('全体の印、呼出しの一時値、必要な時に取る箱を、機械はどう扱いますか？',workshopAgreedCallSlotsTrials.memory.choices,[workshopAgreedCallSlotsTrials.memory.answer],'どの命令でその場所に触れるかと、いつ片付けるかを比べます。'),operationTrial:'fpl-workshop-agreed-call-slots-memory'},
   ]},
  'workshop-less-machine-work':{region:'workshop',title:'機械が同じ答えを出すように作業を整理する',goal:'使える札、値を読む順序、二つの小箱を見ながら、余分な作業を減らそう。',person:'lira',
