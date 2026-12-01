@@ -15902,10 +15902,14 @@ export const newEntrances={
    {...scenario("港の通信が長く止まり、将来は別の保管庫へ移るかもしれません。何を試しますか？",harborCloudOutsourcing.review.choices,[harborCloudOutsourcing.review.answer],"依存する条件"),operationTrial:"fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-review"},
   ]},
  'workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer':{region:'workshop',title:"港の案内の見出し、見た目、操作、受付の処理を分担しよう",goal:"時刻表の内容、見た目、旅人の操作、予約台帳の処理を分けて考える",person:'lira',
+  choiceLabels:{
+   0:{"0":"HTML で見出しなど文書の意味を記し、CSS で見え方を整え、JavaScript で選んだときに行う仕事を書く","2":"JavaScript がなければ、HTML の文書に押しボタンや行き先を入れることもできない"},
+   1:{"0":"手元の画面で人数を調べたので、正式な受付は届いた内容を無条件で保存する","1":"PHP を入力の画面に載せれば、受付がなくても必ず台帳を共有できる","2":"受付で空きと決まりを確かめ、保管した結果を手元の閲覧画面に返す"},
+  },
   endingAlt:"旅人が読む時刻表と、予約の結果を届ける窓口があります。案内の文書、色と配置、読む人の操作、台帳を扱う側の処理を別々に考えます。",
   intro:"旅人が読む時刻表と、予約の結果を届ける窓口があります。案内の文書、色と配置、読む人の操作、台帳を扱う側の処理を別々に考えます。",
   briefing:"HTML、CSS、JavaScript、PHPなどを、必要な役割に合わせて選びます。",
-  lesson:"Web では、文書の意味、表示、操作、サーバー側の処理を分けて考えます。JavaScriptはブラウザーとサーバーの両方で使われることがあり、PHPのような言語も受付側の処理に使えます。",
+  lesson:"Web では、文書の意味、表示、操作、サーバー側の処理を分けて考えます。JavaScriptはブラウザーとサーバーの両方で使われることがあり、PHPのような言語も受付側の処理に使えます。HTMLで見出しやボタンなどを記し、CSSで表示を整え、JavaScriptで操作に応じた処理を追加できます。",
   scenarios:[
    {...scenario("見出しを作り、広さに合わせて配置を変え、ボタンで表示する便を変えるときに何を使いますか？",webLanguageRoles.observe.choices,[webLanguageRoles.observe.answer],"ブラウザーで使う材料"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-observe"},
    {...scenario("旅人が人数を選んで送りました。空席を確定する処理はどこで行いますか？",webLanguageRoles.review.choices,[webLanguageRoles.review.answer],"画面と受付"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-review"},
