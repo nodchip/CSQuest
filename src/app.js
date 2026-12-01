@@ -9950,7 +9950,7 @@ const operationTrials={
  'fpl-workshop-proofs-as-tools-either':{button:'workshop-proofs-as-tools-trial',label:'選言の両側を確かめる',success:'二つの場合のどちらでも、目的の型の箱を作れました。',run:workshopProofsAsToolsTrials.either.run,draw:drawNoticeLogicTable},
  'fpl-workshop-proofs-as-tools-compose':{button:'workshop-proofs-as-tools-trial',label:'連言と選言の手順を合わせる',success:'印による場合分けと、二つの値を組にする操作をつなげられました。',run:workshopProofsAsToolsTrials.compose.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-type-equations-collect':{button:'workshop-type-equations-trial',label:'関数の適用の制約を作る',success:'引数と結果を一つの矢印の型に組み合わせられました。',run:workshopTypeEquationsTrials.collect.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-type-equations-collect':{button:'workshop-type-equations-trial',label:'関数の適用の制約を作る',success:'渡すものの種類と返すものの種類を、矢印でつなげられました。',run:workshopTypeEquationsTrials.collect.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-equations-solve':{button:'workshop-type-equations-trial',label:'条件を分けて置き換える',success:'入口の型から結果の型まで、等式をそろえられました。',run:workshopTypeEquationsTrials.solve.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-equations-errors':{button:'workshop-type-equations-trial',label:'二つの解けない条件を見分ける',success:'衝突と出現検査の失敗を区別できました。',run:workshopTypeEquationsTrials.errors.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-equations-order':{button:'workshop-type-equations-trial',label:'型推論の流れを組む',success:'制約作りから単一化を経て結果型を復元できました。',run:workshopTypeEquationsTrials.order.run,draw:drawNoticeLogicTable},

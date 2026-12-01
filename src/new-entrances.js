@@ -5671,7 +5671,7 @@ export const newEntrances={
   intro:"工房の道具から、受け取る品と返す品の札が外れていました。道具のつなぎ方と手順を手がかりに、どの種類の品を受け渡せるか調べましょう。どうしても決まりが合わない札も見分けてください。",
   lesson:'型推論では、式の作り方から型に必要な等式を集め、単一化で型変数を置き換えます。関数の等式は入口と出口に分けます。異なる基本型を同じにする条件や、自分自身を含む有限の型を求める条件は解けません。得られた置換を結果の型に当てると、その式の型が分かります。',
   scenarios:[
-   {...scenario("渡したものと同じ種類を返す道具に、灯りを渡します。道具の約束を α、返る値の種類を β と置いて、どんな等式を書きますか？",workshopTypeEquationsTrials.collect.choices,[workshopTypeEquationsTrials.collect.answer],'関数の入口には引数の型、出口には式の結果の型が入ります。'),operationTrial:'fpl-workshop-type-equations-collect'},
+   {...scenario("渡したものと同じ種類を返す道具に、灯りを渡します。道具の約束を α、返る値の種類を β と置いて、どんな等式を書きますか？",workshopTypeEquationsTrials.collect.choices,[workshopTypeEquationsTrials.collect.answer],'手順の入口には渡すものの種類、出口には計算でできるものの種類が入ります。'),operationTrial:'fpl-workshop-type-equations-collect'},
    {...scenario("受け取りと返事の約束 α→α と 灯り→β が同じ形です。受け取る側と返す側を分けて比べると、αとβはそれぞれ何ですか？",workshopTypeEquationsTrials.solve.choices,[workshopTypeEquationsTrials.solve.answer],'入口どうし、出口どうしをそれぞれ整理します。先に求めた置換を残りにも使います。'),operationTrial:'fpl-workshop-type-equations-solve'},
    {...scenario("αが数でもあり灯りでもある、または、αが中に自分と同じ種類の袋を入れる、という二つの決まりを調べます。書き方がいつか終わる種類だけを使う場合、それぞれどうなりますか？",workshopTypeEquationsTrials.errors.choices,[workshopTypeEquationsTrials.errors.answer],'基本型の食い違いと、自分を繰り返し含む場合を分けます。'),operationTrial:'fpl-workshop-type-equations-errors'},
    {...sequence('この小さな式の推論器が行う三つの仕事を、最初から順に並べましょう。',workshopTypeEquationsTrials.order.choices,workshopTypeEquationsTrials.order.answer,'式と等式を調べた後、結果の型に置換を適用します。'),operationTrial:'fpl-workshop-type-equations-order'},
