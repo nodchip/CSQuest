@@ -5747,9 +5747,12 @@ export const newEntrances={
    {...scenario('内側で順に y = x + 1、x = y + 1 を行います。場所AとBは、それぞれいくつになりますか？',workshopNameBoxesTrials.alias.choices,[workshopNameBoxesTrials.alias.answer],'各行で右側を読んでから左側が指す箱に書きます。内側のxと外側のxは場所が異なります。'),operationTrial:'fpl-workshop-name-boxes-alias'},
   ]},
  'workshop-binding-paths':{region:'workshop',title:'名前が通じる部屋と値が残る時間を調べる',goal:'宣言の場所、呼び出し元、値の寿命を分けて、巻物の名前を解決しよう。',person:'lira',
+  choiceLabels:{
+   2:{"2":"その場で付けた名前なら手元の値を、nonlocal ならこの手順を囲む手順の値を、global なら巻物全体の値を変えます。"},
+  },
   endingAlt:'職人と小さな精霊がいくつも重なる部屋を通り、作業台の灯りと出入口に残る灯りを見比べている。',
   intro:'工房で同じ名の灯りがいくつも見つかりました。リラは、巻物を別の場所で呼んだときにどの灯りを使うか、作業を二度頼んだあとも点灯の記録が残るかを知りたがっています。名前の札が通じる範囲と、値が残る時間を比べましょう。',
-  lesson:'スコープは、名前がどの範囲で使えるかを決めます。静的スコープは宣言が書かれた場所を使い、動的スコープは実行中の呼び出しの順を使います。Cの関数内の静的変数は、名前がブロックの外から見えなくても値が残ります。静的な名前解決では、各行で使った名前を、その言語の規則に従って宣言へ結びつけます。',
+  lesson:'スコープは、名前がどの範囲で使えるかを決めます。静的スコープは宣言が書かれた場所を使い、動的スコープは実行中の呼び出しの順を使います。Cの関数内の静的変数は、名前がブロックの外から見えなくても値が残ります。静的な名前解決では、各行で使った名前を、その言語の規則に従って宣言へ結びつけます。Python では nonlocal が外側の関数の束縛を、global がモジュールの束縛を参照します。',
   scenarios:[
    {...scenario("lantern の箱には、手順を書いた場所の近くで10、手順を頼んだ人の机で１、工房全体の箱で100が入っています。手順を書いた場所をたどる場合と、頼んだ人をたどる場合では、それぞれいくつ読みますか？",workshopBindingPathsTrials.visibility.choices,[workshopBindingPathsTrials.visibility.answer],'外側を探す順を、定義の位置と呼び出した順に分けます。'),operationTrial:'fpl-workshop-binding-paths-visibility'},
    {...scenario("指示書に int temporary = 0 と static int pin = 0 と書き、どちらの数も一回の作業で１増やします。同じ仕事を二度頼むと、どこからそれぞれの名前で読めて、いくつになりますか？",workshopBindingPathsTrials.storage.choices,[workshopBindingPathsTrials.storage.answer],'ブロック外から名前を読めるかと、次の呼び出しで値が残るかは別々に確かめます。'),operationTrial:'fpl-workshop-binding-paths-storage'},
