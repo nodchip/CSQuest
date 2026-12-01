@@ -2,14 +2,14 @@ import {debugInputs,replayDebug} from './endgame-debug.js';
 
 const countFlowers=(rule,input)=>input.filter(color=>rule==='all'||color==='赤').length;
 const buildCards=[
- ['build-original','誤りがある状態でビルドする'],
+ ['build-original','元の指示書で動かせる版を作ってみる'],
  ['fix-syntax','２番の「返す」の書き方を直す'],
- ['build-fixed','直した手順でビルドする'],
+ ['build-fixed','直した指示書で動かせる版を作る'],
  ['run','赤・青・赤で実行する'],
 ];
 const repairCards=[
  ['fix-condition','赤い札のときだけ数を増やすよう直す'],
- ['build','編集した手順でビルドする'],
+ ['build','書き直した指示書で動かせる版を作る'],
  ['run','赤・青・赤で実行する'],
  ['run-empty','空の列で実行する'],
 ];
@@ -57,11 +57,11 @@ export function runWorkshopBuildTrial(phase,choices){
 }
 
 const debuggerCards=[
- ['point:1','１枚目の直前にブレークポイントを置く'],
- ['point:2','２枚目の直前にブレークポイントを置く'],
- ['run','実行してブレークポイントで止める'],
+ ['point:1','１枚目を数える前に止まるよう印を置く'],
+ ['point:2','２枚目を数える前に止まるよう印を置く'],
+ ['run','装置を動かして印の所で止める'],
  ['step','止まった場所から１回分進める'],
- ['mark','期待値とのずれを記録する'],
+ ['mark','数えるはずの枚数と違うところを記録する'],
 ];
 export const workshopDebuggerCards=debuggerCards.map(([,label])=>label);
 

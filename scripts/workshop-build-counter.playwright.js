@@ -19,7 +19,7 @@ async page=>{
    };
    for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
    await open();await quest.click();
-   if(!(await p.locator('#new-briefing').innerText()).includes('ビルド'))throw Error('the workshop terminology is missing before the task');
+   if(!(await p.locator('#new-briefing').innerText()).includes('動かせる版を作る道具'))throw Error('the workshop tools are not introduced before the task');
    if((await p.locator('.speech .dialogue').innerText()).includes('ビルド'))throw Error('build terminology leaked into dialogue');
    await choose([0]);await check();
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next heading lacks focus');
