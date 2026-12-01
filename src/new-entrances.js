@@ -6227,6 +6227,9 @@ export const newEntrances={
    {...scenario('route に合計の重さも渡すとき、4、5、6はそれぞれどの道で成立しますか？',workshopCopperRouteTrials.constrained.choices,[workshopCopperRouteTrials.constrained.answer],'計算した各枝の重さと、指定した重さを合わせます。'),operationTrial:'fpl-workshop-copper-route-constrained'},
   ]},
  'workshop-stamped-routes':{region:'workshop',title:'通れる道を一つ選び、確かめてから探索を終える',goal:'印のある道を探し、どこで探索を打ち切るか決めよう。',person:'lira',
+  choiceLabels:{
+   0:{"2":"印があるのは森か門のどちらか一つです。どちらにするかは、指示書が毎回くじで決めます。"},
+  },
   endingAlt:'森と門へ続く分かれ道で旅人が灯りを掲げ、リラが印のある道と記録のない丘を見分ける。',
   intro:'分かれ道に橋、森、門への道があります。印がある道を探すと、初めの橋では失敗します。すべて探す方法、最初の通れる道で止める方法、早く止めすぎる方法を比べてください。',
   lesson:'論理型プログラムは、枝で失敗したときや次の答えが必要なときにバックトラックして別の候補を試せます。Prolog のカットは、その時点までの選択へ戻るのを抑えます。閉世界の仮定では証明できないことを偽と扱います。開世界の仮定では、足りない情報が真か偽かを決めずに残せます。',
