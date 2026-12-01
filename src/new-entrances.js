@@ -16768,11 +16768,11 @@ export const newEntrances={
   },
   endingAlt:"工房は札が当たるか計算する模型を繰り返します。処理が動いている所を記録する道具と、データが占める大きさを測る道具があります。",
   intro:"工房は札が当たるか計算する模型を繰り返します。処理が動いている所を記録する道具と、データが占める大きさを測る道具があります。",
-  briefing:"CPUのサンプリングで時間を使う処理を調べ、メモリの指標を別に確かめます。",
+  briefing:"計算台が何をしていたかを一定間隔で控え、どこに時間がかかったかを見ます。作業の置き場の広さは別に確かめます。",
   lesson:"ゲームの時間とメモリは、目的に合う道具で別々に測ります。サンプリングと呼出しの記録、配列が持つデータとプロセス全体のメモリの違いを考えます。",
   scenarios:[
    {...scenario("止まる場所を追う仕事、時間を使う場所を見つける仕事、素材の版を残す仕事にどの道具を使いますか？",gameProfileTimeAndMemory.observe.choices,[gameProfileTimeAndMemory.observe.answer],"使う言語、確認と運用"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-observe"},
-   {...scenario("計算台が何をしているかを何度か記録しましたが、個々の手順の名前までは分かりませんでした。測った結果をどう報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector の記録とメモリ"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
+   {...scenario("計算台が何をしているかを何度か記録しましたが、個々の手順の名前までは分かりませんでした。測った結果をどう報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector に残った記録と、使った記憶の量を調べる"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
   ]},
  'workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader':{region:'workshop',title:"同じ面を、なだらかな色と二段の色で描き比べよう",goal:"頂点を変えずに、画素ごとの色を決める処理を選んで試します。",person:'lira',
   choiceLabels:{

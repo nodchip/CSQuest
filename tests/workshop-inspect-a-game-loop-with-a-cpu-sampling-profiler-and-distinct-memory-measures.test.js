@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=gameProfileTimeAndMemory;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["対象言語に合うデバッガーと実行時の状態","CPUサンプル、割当やメモリの内訳を見る道具","開発キットやエミュレーター、画像なども扱う版管理"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["見本の書き方に合った、途中で止める道具と、その時点での状態","CPUサンプル、割当やメモリの内訳を見る道具","開発キットやエミュレーター、画像なども扱う版管理"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["実行中の一定間隔で記録したサンプルの結果。関数の呼出し全件の数ではない","座標の要素から32,768バイトを実際に照合","プロセス全体の値。座標の配列のバイト数と同じ意味ではない"]);
 });
 
