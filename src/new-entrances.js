@@ -15766,6 +15766,9 @@ export const newEntrances={
    {...scenario("光の装置を使わず、普段の計算台で ML-KEM-768 と書いた試験を行いました。その結果から何が分かりますか？",quantumAndPostQuantum.review.choices,[quantumAndPostQuantum.review.answer],"耐量子の標準の確認"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-review"},
   ]},
  'workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history':{region:'workshop',title:"取引の記録を比べ、同じ持ち分を二度渡さないようにしよう",goal:"前の記録とのつながり、取引の資格、皆で履歴を選ぶ決まりを区別します。",person:'lira',
+  choiceLabels:{
+   0:{"1":"照合の印が一致する帳面を一冊でも見つければ、それだけで全員が選んだ記録だと判断する"},
+  },
   endingAlt:"三つの取引所には、前の記録の目印を付けた帳面があります。二つの候補の履歴が届き、どこまでの記録を採るかを決めます。",
   intro:"三つの取引所には、前の記録の目印を付けた帳面があります。二つの候補の履歴が届き、どこまでの記録を採るかを決めます。",
   lesson:"ブロックチェーンは、前の記録をハッシュで結びつけ、参加者がどの履歴を採るかを取り決めます。暗号資産の取引では権限の署名と、同じ持ち分がすでに使われていないことを別に確認します。",
