@@ -27,17 +27,17 @@ async page=>{
    stage='relay';await relayQuest().click();await act('remove');await set('outer','city');await act('send');if(!(await p.locator('#layers-status').innerText()).includes('次の区間'))throw Error('wrong hop feedback missing');await act('remove');await set('outer','archive');if(!(await p.locator('body').innerText()).includes('内側の最終届け先：水辺の村'))throw Error('final destination changed');await act('send');await act('next');await act('remove');await set('outer','windmill');await act('send');await act('next');await finish();if(!await routeQuest().isVisible())throw Error('advanced missing');
    stage='route';await routeQuest().click();await set('outer','archive');await act('send');if(!(await p.locator('#layers-status').innerText()).includes('道順'))throw Error('wrong route feedback missing');for(const x of ['sky','archive','river']){await set('outer',x);await act('send');}await act('next');for(const x of ['windmill','sky','city']){await set('outer',x);await act('send');}await act('next');
    stage='stack';const heading=p.locator('#layers-review-heading');
-   if(!(await heading.innerText()).includes('要求を作る'))throw Error('review not opened');
+   if(!(await heading.innerText()).includes('書庫への頼みごとを書く'))throw Error('review not opened');
    if(width===1200){
     await p.evaluate(()=>{
      const key='csquest-workshop-journey-story-v2',saved=JSON.parse(localStorage.getItem(key));
      saved.completed.push('tower-layers-route');localStorage.setItem(key,JSON.stringify(saved));
     });
     await p.reload();await p.locator('#continue').click();
-    if(!(await heading.innerText()).includes('要求を作る'))throw Error('old completed save did not reopen the review');
+    if(!(await heading.innerText()).includes('書庫への頼みごとを書く'))throw Error('old completed save did not reopen the review');
    }
    await act('layer:transport');
-   if(!(await p.locator('#layers-status').innerText()).includes('HTTP'))throw Error('stack hint missing');
+   if(!(await p.locator('#layers-status').innerText()).includes('注文の書き方'))throw Error('stack hint missing');
    await p.locator('[data-layers-action="layer:application"]').focus();await p.keyboard.press('Space');
    if(await p.evaluate(()=>document.activeElement.id)!=='layers-review-heading')throw Error('focus lost after correct answer');
    await act('layer:port');await p.reload();await p.locator('#continue').click();
