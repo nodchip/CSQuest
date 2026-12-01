@@ -5916,8 +5916,8 @@ export const newEntrances={
   scenarios:[
    {...scenario("Light の約束では light() が必要です。Lamp と Tower は灯をともせますが、Unfinished は鈴しか持ちません。そのまま道具を作れるのはどれですか？",workshopSharedPromisesTrials.abstract.choices,[workshopSharedPromisesTrials.abstract.answer],'抽象メソッドを具体化したか確かめます。'),operationTrial:'fpl-workshop-shared-promises-abstract'},
    {...scenario("小型の Lamp だけに、鈴を鳴らす仕掛け Chime を足したいそうです。どの指示札を使えばできますか？",workshopSharedPromisesTrials.mixin.choices,[workshopSharedPromisesTrials.mixin.answer],'点灯の約束を変えずに鈴の操作を追加します。'),operationTrial:'fpl-workshop-shared-promises-mixin'},
-   {...scenario("Rust の Light には、必ず用意する light と、すでに light を使う手順がある status が載っています。使う道具ごとに何を書き足しますか？",workshopSharedPromisesTrials.trait.choices,[workshopSharedPromisesTrials.trait.answer],'処理が書いてあるメソッドには既定の実装があります。'),operationTrial:'fpl-workshop-shared-promises-trait'},
-   {...scenario('Rust で Lamp は Light と Record を実装し、両方が status を持ちます。二つを使い分けるにはどう呼びますか？',workshopSharedPromisesTrials.names.choices,[workshopSharedPromisesTrials.names.answer],'呼ぶトレイトを指定できる書き方を探します。'),operationTrial:'fpl-workshop-shared-promises-names'},
+   {...scenario("Rust の Light には、道具ごとに用意する light と、すでに light を使う手順が書いてある status があります。道具ごとにどこを書き足しますか？",workshopSharedPromisesTrials.trait.choices,[workshopSharedPromisesTrials.trait.answer],'処理が書いてあるメソッドには既定の実装があります。'),operationTrial:'fpl-workshop-shared-promises-trait'},
+   {...scenario('Rust の Lamp は Light と Record の両方の約束に従い、どちらにも status があります。どちらに頼むかは、どう指定しますか？',workshopSharedPromisesTrials.names.choices,[workshopSharedPromisesTrials.names.answer],'呼ぶトレイトを指定できる書き方を探します。'),operationTrial:'fpl-workshop-shared-promises-names'},
   ]},
  'workshop-labeled-lamps':{region:'workshop',title:'灯りに貼った札と実際の道具を見分ける',goal:'呼べる操作、実際に動く操作、値を持つ場所を確かめよう。',person:'lira',
   choiceLabels:{
