@@ -11298,6 +11298,9 @@ export const newEntrances={
    {...scenario("平均と最大の損失をどう扱うか決めるとき、どんな条件も確かめますか？",fogUtilitySelectionCases.preference.choices,[fogUtilitySelectionCases.preference.answer],"安いことと、最大の損失を小さくすることを比べる"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-preference"},
   ]},
  'workshop-sum-only-the-hidden-weather-states-that-are-needed':{region:'workshop',title:"必要な天気の状態に絞って確率を求める",resultTitle:"記録した関係から、橋の滑りやすさを見積もれました",goal:"観測の確率をまとめ、条件付き独立で計算を減らし、厳密な計算に必要な表の大きさを確かめましょう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"途中の表で扱う条件の組み合わせが多いと、正確な値を求める仕事が急に増える。大きな問題では、一部の例から見積もる方法も考える","1":"調べ終わった欄を順にまとめれば、どんな問題でも、最初の欄の数と同じ行数の表で済む"},
+  },
   endingAlt:"窓の外の霧を見ながら、書庫の係が観測の色札を木の仕切りに分けて並べています。",
   intro:"鐘が鳴ったとき、露で橋が滑りやすいことがあります。直接見ていない天気や露を考えながら、必要な関係を順に数えます。",
   lesson:"条件付き独立が分かれば、小さい確率表を使って推論できます。必要な状態だけが残るよう順に計算しますが、多くの変数を同時に含む表では行数が急増します。",
