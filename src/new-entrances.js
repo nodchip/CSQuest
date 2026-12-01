@@ -8532,6 +8532,12 @@ export const newEntrances={
    {...scenario("公開されていることの長所と、続けるために要る仕事は何ですか？",workshopCheckThePublicRepairNoticeTrials.balance.choices,[workshopCheckThePublicRepairNoticeTrials.balance.answer],"調べる人、確認、使う人への配布を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-balance"},
   ]},
  'workshop-maintain-the-host-and-each-guest':{region:'workshop',title:"工房の土台も、中で動く仕事場も別々に保守する",goal:"公開された設計をたどり、機械の土台と中の作業場をどう手入れするか確かめる",person:'lira',
+  choiceLabels:{
+   0:{"0":"GNU計画は、Linux の中心になる仕組みが公開された後に始まりました。","1":"GNU計画、Linux の中心になる仕組みの最初の公開、配る条件を変えた経緯を分けます。"},
+   1:{"0":"管理の土台を一箇所直せば、すべての作業台の管理役が同じ日に必ず更新されます。","1":"管理の土台が同じなら、使える道具、更新を受けられる期間、配る条件はいつも同じです。"},
+   2:{"1":"貸す工房を更新すれば、借りた作業場にある管理役もすべて一緒に更新されます。","2":"借りた作業場が別の管理役を使っていれば、貸す工房の手入れも、実際の装置の管理もなくなります。"},
+   3:{"0":"借りた作業場が公開された管理の土台を使っていれば、実際に使っている版は調べなくてよいです。"},
+  },
   endingAlt:"工房で仲間が大きな作業場の土台と、その中の小さな仕事場を別々に点検している。",
   intro:"別の工房でも、ここで使う土台の設計を調べられるようになりました。公開された設計を使うと何が広がり、土台と中の仕事場はどう保守するのでしょうか。",
   briefing:"Linuxの公開の歴史をたどり、ホストとゲストの更新を確認しよう。",
