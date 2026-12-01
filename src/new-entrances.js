@@ -15348,9 +15348,12 @@ export const newEntrances={
    {...scenario("新しい部品で値を取れることが確認できたとき、何がまだ必要ですか？",safeRustShelfRewrite.review.choices,[safeRustShelfRewrite.review.answer],"両実装で照合する結果"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-review"},
   ]},
  'workshop-check-the-size-of-a-bounded-receipt-before-reserving-space':{region:'workshop',title:"伝票の大きさを先に確かめ、記入欄の外に書かないようにしよう",goal:"演算の前と書く直前の両方で、守る範囲を確かめます。",person:'lira',
+  choiceLabels:{
+   1:{"2":"仕事用に積んだ机を守る仕組みがあれば、どの置き場でも、範囲をはみ出す書き込みはすべてなくなる"},
+  },
   endingAlt:"工房の伝票には一件８字を書き、表紙４字を足します。印刷に使える欄は64字までで、件数を書いた札は別の窓口から届きます。",
   intro:"工房の伝票には一件８字を書き、表紙４字を足します。印刷に使える欄は64字までで、件数を書いた札は別の窓口から届きます。",
-  lesson:"整数の演算が表せる範囲と、書込みが届いてよい領域は別です。長さを検査して計算し、確保した長さを超えない操作を選びます。",
+  lesson:"整数の演算が表せる範囲と、書込みが届いてよい領域は別です。長さを検査して計算し、確保した長さを超えない操作を選びます。スタック保護の機能があっても、確保した領域を越える書き込みをすべて防げるとは限りません。",
   scenarios:[
    {...scenario("64字の領域に収まる件数はいくつまでですか？",checkedReceiptSize.observe.choices,[checkedReceiptSize.observe.answer],"表紙４字、各件８字"),operationTrial:"fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-observe"},
    {...scenario("長さを確保した後、書くときは何を確認しますか？",checkedReceiptSize.review.choices,[checkedReceiptSize.review.answer],"長さと書く位置"),operationTrial:"fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-review"},
