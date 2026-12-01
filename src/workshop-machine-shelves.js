@@ -16,7 +16,7 @@ function place(fields){
 }
 const wide=place([kind,lights,flags]),tight=place([lights,flags,kind]);
 const layout={
- caption:'構造体のフィールドの位置と、配列で使う幅',
+ caption:'記録の中の各欄の位置と、列に並べたときの一つ分の幅',
  columns:['並べ方','フィールドと先頭からの位置','一つの大きさ','3つ並べる大きさ'],
  rows:[['kind → lights → flags',wide],['lights → flags → kind',tight]].map(([label,{locations,size}])=>[
   label,locations.map(([name,offset])=>name+' '+offset).join(' ／ '),size+'バイト',3*size+'バイト',
@@ -41,7 +41,7 @@ function modelAllocation(){
  return [
   ['静的な値',String(a.saved),String(b.saved),'呼び出しの間も残る'],
   ['スタックの自動変数',String(a.local),String(b.local),'呼ぶたびに初期化。この枠の復帰で不要'],
-  ['ヒープで確保した箱',String(a.heap.count),String(b.heap.count),'呼び出し元が受け取れば、復帰後も使える'],
+  ['仕事に合わせて場所を取った箱',String(a.heap.count),String(b.heap.count),'呼び出し元が受け取れば、復帰後も使える'],
  ];
 }
 const storage={
@@ -51,7 +51,7 @@ const storage={
 };
 const managedArray=[{lamp:1},{lamp:2},{lamp:3}];
 const metadata={
- caption:'プログラムの値を使うための付帯情報',
+ caption:'手順の途中にある値を扱うための印',
  columns:['情報','教示例','何に必要か'],
  rows:[
   ['クラスを選ぶポインタ','実際の型で対応する表へ','呼ぶメソッドの参照を選ぶ'],
