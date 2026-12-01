@@ -6279,9 +6279,14 @@ export const newEntrances={
    {...scenario("数の箱一つ、札の列、next と書いた次の札への手がかりがある帳面、値を持つ道具があります。それぞれの値をどこから読みますか？",workshopTileAddressesTrials.structures.choices,[workshopTileAddressesTrials.structures.answer],'並ぶ順に計算する場合と、参照やメソッドを使う場合を分けます。'),operationTrial:'fpl-workshop-tile-addresses-structures'},
   ]},
  'workshop-travelling-code':{region:'workshop',title:'同じ処理を別の作業場で動かす',goal:'道具を移しても、元の場所の記録と混ざらないことを確かめよう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"別に借りた棚に札を写すと、作業机にあった元の札も同じ場所を指すようになります。","1":"借りた棚に写した札だけが変わります。その棚の同じ場所を指す別の名前で読んでも、新しい値になります。","2":"同じ場所を指す名前を一つ足すたび、並べた札の写しが自動で二組できます。"},
+   2:{"0":"指示を別の場所に写せば、もとの作業棚の置き方も自動で同じになります。"},
+   3:{"2":"指示を書き直す時点で、別に保管された指示が仕事のときに置かれる番地まで決まり、部品同士をつないでも何も変わりません。"},
+  },
   endingAlt:'旅人が隣の作業場へ道具を運び、リラが別の棚を指す銀の札を確かめる。',
   intro:'道具に付いた印の並びを、決まった長さまで読む場合と、終わりの印まで読む場合で比べます。二つの作業場で同じ処理を始めて、片方で書いた数がどこから読めるかも試してください。',
-  lesson:'スタックの配列とヒープのコピーは別の場所にあり、別名は同じ場所を指せます。添字のある列を読むとき、長さを使う表現と終端を探す表現があります。同じコードを移しても、その実行場所の相対番地はそれぞれのメモリに対して使います。外部の名前を持つコードは、リンクで必要なデータにつなげます。',
+  lesson:'スタックの配列とヒープのコピーは別の場所にあり、別名は同じ場所を指せます。添字のある列を読むとき、長さを使う表現と終端を探す表現があります。同じコードを移しても、その実行場所の相対番地はそれぞれのメモリに対して使います。外部の名前を持つコードは、リンクで必要なデータにつなげます。別のオブジェクトファイルにある名前と位置を結びつけるのが、リンクの仕事の一つです。',
   scenarios:[
    {...scenario("作業中の札の並びを、後まで使える別の棚に写します。その棚を指す別名から最初の値を A から B へ変えると、どこが変わりますか？",workshopTravellingCodeTrials.storage.choices,[workshopTravellingCodeTrials.storage.answer],'値のコピーと、同じ場所を指す別名を区別します。'),operationTrial:'fpl-workshop-travelling-code-storage'},
    {...scenario("印を A、0、é を表す２バイト分、0 の順に置きます。最初の0で止める方法と、先頭の４バイトを読む方法では、それぞれどこまで読みますか？",workshopTravellingCodeTrials.text.choices,[workshopTravellingCodeTrials.text.answer],'途中の0は、長さを使う場合にも終わりとは限りません。'),operationTrial:'fpl-workshop-travelling-code-text'},
