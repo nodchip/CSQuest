@@ -522,7 +522,7 @@
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
         "tests/game-scene-workshop.test.js": "75d30a4389d6e1ecdce82d6dcd5f27e6d579f6a4bdfeb17dff16a7483ec8bab6",
         "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6",
-        "src/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js": "d3786d7082faf9609132dff4ca033753e2e6d11195e896a396361ed55e9349fe",
+        "src/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js": "28bac1a1dbaca6cc240d6050c9c6e3f713835c3d724bdc994ca10a905f36541b",
         "tests/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.test.js": "cf3f795cec6fa898ffa2a16cd55a2996b7adb67579cb5f6e412dc73ab5c7afc7"
       }
     },
