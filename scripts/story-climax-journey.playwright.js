@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls":[["barrier:reader", "aid:lens", "run", "aid:reader", "run", "barrier:lens", "aid:lens", "run", "barrier:switch", "aid:reader", "run", "aid:switch", "run"], ["gate", "gate"]],
+  "workshop-inspect-a-keyboard-operated-gate-control-against-web-standards":[["gate", "gate"], ["site:bench", "check:keys", "run", "site:square", "check:names", "run", "check:keys", "run", "check:walker", "run"]],
+  "workshop-trace-historical-exclusion-to-choices-in-data-and-media-design":[["record:play", "run", "record:aid", "run", "record:seal", "run"], ["record:play", "plan:changed", "run", "record:aid", "run", "record:seal", "plan:original", "run", "plan:changed", "run"]],
   "workshop-question-assumptions-about-who-needs-an-accessible-gate":[["visitor:steady", "run", "visitor:splint", "run", "visitor:cargo", "run"], ["visitor:steady", "handle:push", "height:high", "run", "visitor:splint", "run", "visitor:cargo", "run", "height:low", "run"]],
   "workshop-plan-user-research-and-co-design-a-gate-grip":[["visit:builder", "invite:none", "run", "visit:final", "invite:agreed", "run", "visit:together", "run"], ["visitor:palm", "fixture:solid", "run", "fixture:plate", "run", "visitor:cord", "run", "fixture:both", "run", "visitor:palm", "run"]],
   "workshop-calculate-the-cost-and-benefits-of-more-accessible-directions":[["years:1", "run", "years:3", "run"], ["annual:22", "run", "annual:14", "run"]],

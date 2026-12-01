@@ -28,6 +28,7 @@ import {workshopNoticeOversightExperiments} from './workshop-notice-oversight-ex
 import {workshopGardenRestExperiments} from './workshop-garden-rest-experiments.js';
 import {workshopAccessibleRouteExperiments} from './workshop-accessible-route-experiments.js';
 import {workshopGateCommunityExperiments} from './workshop-gate-community-experiments.js';
+import {workshopGateBenchExperiments} from './workshop-gate-bench-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -218,6 +219,7 @@ const experiments = {
   ...workshopGardenRestExperiments,
   ...workshopAccessibleRouteExperiments,
   ...workshopGateCommunityExperiments,
+  ...workshopGateBenchExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
@@ -241,6 +243,7 @@ export function replayWorkshopExperiment(id, stage, actions) {
     readings: experiment.view(state, stage),
     pending: experiment.pending?.(stage, state) ?? [],
     picture: experiment.picture?.(stage, state),
+    disclosure: experiment.disclosure?.(stage, state),
     done: experiment.complete(stage, state, traces),
   };
 }

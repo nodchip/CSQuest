@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,56 +31,94 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/案内のどこで困るかを調べ、支援する道具を選ぼう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const summary=p.locator('#new-reference details summary');
-   const detail=p.locator('#new-reference details p');
-   await p.locator('#new-step').focus();
-   await p.keyboard.press('Tab');
-   if(!await summary.evaluate(el=>el===document.activeElement&&el.matches(':focus-visible')))throw Error('native summary is not in the visible tab order');
-   const ax=await p.context().newCDPSession(p);
-   const {root}=await ax.send('DOM.getDocument');
-   const {nodeId}=await ax.send('DOM.querySelector',{nodeId:root.nodeId,selector:'#new-reference details summary'});
-   const expanded=async()=>{
-    const {nodes}=await ax.send('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
-    const control=nodes.find(item=>item.name?.value==='\u897f\u9580\u306e\u9589\u9396\u3068\u8fc2\u56de\u5148\u3092\u898b\u308b');
-    if(!control||!/disclosure|button/i.test(control.role?.value))throw Error('disclosure is missing its accessible name or role');
-    return control.properties.find(item=>item.name==='expanded')?.value?.value;
-   };
-   if(await detail.isVisible()||await expanded()!==false)throw Error('closed disclosure unexpectedly exposes contents');
+   const quest=p.locator('[data-board-quest="workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["barrier:reader","aid:lens","run"],"この道具では、旅人が困った操作を終えられなかった"],[["aid:reader","run"],"東門への迂回を聞き取れた"],[["barrier:lens","aid:lens","run"],"折り返して最後まで読めた"],[["barrier:switch","aid:reader","run"],"この道具では、旅人が困った操作を終えられなかった"],[["aid:switch","run"],"案内にたどり着き、自分で開けた"]],
+    [[["gate"],"東門へ回ってください"],[["gate"],"札を閉じました"]]
+   ];
+   const illustrated=[0];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
    await p.keyboard.press('Space');
-   await detail.waitFor({state:'visible'});
-   if(!await expanded()||!(await detail.innerText()).includes('\u6771\u9580\u3078'))throw Error('opened disclosure does not expose its state or destination');
-   await p.keyboard.press('Space');
-   await detail.waitFor({state:'hidden'});
-   await ax.detach();
-   await answer([1]);await mustShow("音声と視覚表示や入力操作は別の壁です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("支援技術ごとにできることが異なり、ソフトウェアから名前、役割、状態を正しく得られる必要があります。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("開発の検査と、支援技術の実際の操作は相補的です。ツリーで名前があることから説明の分かりやすさまでは分かりません。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("支援技術は利用者とソフトウェアのやりとりを支えます"))throw Error('lesson missing');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else if(action==='gate'){
+       const gate=p.locator('summary[data-experiment-action="gate"]');
+       const content=gate.locator('..').locator('p');
+       const wasOpen=await content.isVisible();
+       if(j===0){
+        await p.locator('#new-step').focus();
+        await p.keyboard.press('Tab');
+        if(!await gate.evaluate(node=>node===document.activeElement&&node.matches(':focus-visible')))throw Error('the gate is missing a visible focus indicator');
+       }
+       const protocol=await p.context().newCDPSession(p);
+       const readState=async()=>{
+        const {root}=await protocol.send('DOM.getDocument');
+        const {nodeId}=await protocol.send('DOM.querySelector',{nodeId:root.nodeId,selector:'summary[data-experiment-action="gate"]'});
+        const {nodes}=await protocol.send('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
+        const control=nodes.find(node=>node.name?.value==='西門の閉鎖と迂回先を見る');
+        if(!control||!/disclosure|button/i.test(control.role?.value))throw Error('the gate is missing its accessible name or role');
+        return control.properties.find(item=>item.name==='expanded')?.value?.value;
+       };
+       if(await readState()!==wasOpen)throw Error('wrong accessible state before toggling');
+       await gate.focus();
+       await p.keyboard.press(j===0?'Space':'Enter');
+       await content.waitFor({state:wasOpen?'hidden':'visible'});
+       if(await readState()===wasOpen)throw Error('the gate did not change its accessible state');
+       if(!wasOpen&&!(await content.innerText()).includes('東門へ'))throw Error('the gate failed to show the detour');
+       await protocol.detach();
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(illustrated.includes(i)&&await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("支援技術は利用者"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("次の札も、旅人がいつも使う道具で開いてもらいましょう"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -328,9 +328,6 @@ import {evaluateSocialImpactAndConsent} from "./workshop-check-whom-a-signup-des
 import {evaluateEnergyAndMaterialUse} from "./workshop-measure-energy-and-materials-across-two-repair-lifetimes.js";
 import {inspectThreeUsabilityHeuristics} from "./workshop-inspect-a-notice-prototype-with-three-usability-heuristics.js";
 import {checkResearchReviewBeforeRecruiting} from "./workshop-check-the-rules-before-recruiting-travelers-for-a-study.js";
-import {historicalDesignBiasEvidence} from "./workshop-trace-historical-exclusion-to-choices-in-data-and-media-design.js";
-import {inspectAccessibleGateControl,drawWcagGateControlExample} from "./workshop-inspect-a-keyboard-operated-gate-control-against-web-standards.js";
-import {assistiveToolsForWayfinding,drawGateControlExample} from "./workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.js";
 import {archiveNaturalLanguageDialog} from "./workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result.js";
 import {eyeTrackingAndArGlasses} from "./workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes.js";
 import {brainSignalAndIntent} from "./workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal.js";
@@ -7051,12 +7048,6 @@ const operationTrials={
  "fpl-workshop-inspect-a-notice-prototype-with-three-usability-heuristics-review":{button:'workshop-inspect-a-notice-prototype-with-three-usability-heuristics-trial',label:"この判断を試す",success:"評価者の点検で問題を発見し、次に使う人の行動でも確かめます。点検の数と問題の大きさは別です。",run:inspectThreeUsabilityHeuristics.review.run,reference:inspectThreeUsabilityHeuristics.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-rules-before-recruiting-travelers-for-a-study-observe":{button:'workshop-check-the-rules-before-recruiting-travelers-for-a-study-trial',label:"この判断を試す",success:"審査の要否と、本人が説明を受けて参加を選ぶことは別です。この工房では募集前に窓口の判断を受けます。",run:checkResearchReviewBeforeRecruiting.observe.run,reference:checkResearchReviewBeforeRecruiting.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-rules-before-recruiting-travelers-for-a-study-review":{button:'workshop-check-the-rules-before-recruiting-travelers-for-a-study-trial',label:"この判断を試す",success:"計画が変わったときは、既存の承認や本人への説明の範囲を確かめます。新しい記録の取り扱いを、始める前に確認します。",run:checkResearchReviewBeforeRecruiting.review.run,reference:checkResearchReviewBeforeRecruiting.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-observe":{button:'workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-trial',label:"この判断を試す",success:"情報にアクセスできる方法、何を測るか、誰で試すかは別の設計の選択です。資料の対象、時期、測定したことを分けます。",run:historicalDesignBiasEvidence.observe.run,reference:historicalDesignBiasEvidence.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-review":{button:'workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-trial',label:"この判断を試す",success:"歴史的な実例から、欠けた条件を見つけ、設計前に代替経路と評価を用意することを学べます。別の状況への当てはまりは再確認します。",run:historicalDesignBiasEvidence.review.run,reference:historicalDesignBiasEvidence.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-observe":{button:'workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-trial',label:"この判断を試す",success:"三つの確認点はユーザーの体験の異なる部分を扱います。焦点が当たること、見えること、名前が伝わり操作できることを別々に調べます。",run:inspectAccessibleGateControl.observe.run,reference:inspectAccessibleGateControl.observe.reference,draw:drawWcagGateControlExample},
- "fpl-workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-review":{button:'workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-trial',label:"この判断を試す",success:"アクセシビリティを組み込むには再利用部品、変更ごとの検査、実操作による評価を組み合わせます。",run:inspectAccessibleGateControl.review.run,reference:inspectAccessibleGateControl.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-observe":{button:'workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-trial',label:"この判断を試す",success:"手助けの道具ごとにできることが違います。名前、何をするものか、今使えるかが、どの道具にも正しく伝わる必要があります。",run:assistiveToolsForWayfinding.observe.run,reference:assistiveToolsForWayfinding.observe.reference,draw:drawGateControlExample},
- "fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-review":{button:'workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-trial',label:"この判断を試す",success:"開発の検査と、支援技術の実際の操作は相補的です。ツリーで名前があることから説明の分かりやすさまでは分かりません。",run:assistiveToolsForWayfinding.review.run,reference:assistiveToolsForWayfinding.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-intent":{button:'workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-trial',label:"この判断を試す",success:"入力を操作の目的と、本や時刻のような必要な値に分けます。値が決まらなければ候補を示し、確定を伴う処理の前に確認します。",run:archiveNaturalLanguageDialog.intent.run,reference:archiveNaturalLanguageDialog.intent.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-score":{button:'workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-trial',label:"この判断を試す",success:"３と４では別の箇所が違います。目的の成功率と正しい一連の操作の割合は同じとは限りません。どの箇所で確認が役立つかも記録します。",run:archiveNaturalLanguageDialog.score.run,reference:archiveNaturalLanguageDialog.score.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-gaze":{button:'workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-trial',label:"この判断を試す",success:"視線は確認や読み取りにも使われます。どの札を見ているかと、押したいという意図を分けます。",run:eyeTrackingAndArGlasses.gaze.run,reference:eyeTrackingAndArGlasses.gaze.reference,draw:drawNoticeLogicTable},
@@ -10900,9 +10891,11 @@ const operationTrials={
 };
 
 function workshopExperimentMarkup(experiment){
- const {prompt,controls,observations,readings,history,pending,picture,done}=experiment;
+ const {prompt,controls,observations,readings,history,pending,picture,disclosure,done}=experiment;
+ const disabled=history.length>=workshopExperimentLimit;
  return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
- <div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${history.length>=workshopExperimentLimit?'disabled':''}>${label}</button>`).join('')}</div>
+ ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
+ `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
  ${picture?'<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas></figure>':''}
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
@@ -10981,11 +10974,13 @@ function newQuest(){
    const next=app.querySelector('#experiment-next');
    if(next&&showConditions)next.open=true;
   };
-  app.querySelectorAll('[data-experiment-action]').forEach(button=>button.onclick=()=>{
+  app.querySelectorAll('[data-experiment-action]').forEach(button=>button.onclick=event=>{
+   if(button.tagName==='SUMMARY')event.preventDefault();
+   if(experiment.history.length>=workshopExperimentLimit)return;
    const action=button.dataset.experimentAction;
    saveHistory([...experiment.history,action]);
    const next=app.querySelector(`[data-experiment-action="${action}"]`);
-   (next?.disabled?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
+   (next?.disabled||next?.getAttribute('aria-disabled')==='true'?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
   });
   app.querySelector('#experiment-reset').onclick=()=>{saveHistory([]);app.querySelector('[data-experiment-action]')?.focus();};
  }
