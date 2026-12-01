@@ -9292,6 +9292,10 @@ export const newEntrances={
    {...scenario("季節の違う注文にも使えるように、次は何を測りますか？",howManyBenches.survey.choices,[howManyBenches.survey.answer],"同じ量の注文と、人数に合わせて増やした注文を分けます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-survey"},
   ]},
  'workshop-choose-a-bench-for-each-kind-of-order':{region:'workshop',title:"注文に合う計算台を選ぶ",resultTitle:"注文の種類に合う台が揃いました",goal:"一緒に行える計算と受け渡しの時間を調べ、注文に合う計算機を提案しよう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"どの作り方でも、指示書を動く形に直すときに、同じ方法ですべての順番を決める"},
+   3:{"2":"指示を書き直す道具が作った束が少ない方を、時間を測らずにどんな仕事にも選ぶ"},
+  },
   endingAlt:"工房の職人が、大きな歯車で小さな部品をまとめて作る台と、手元の汎用作業台を使い分けている。",
   intro:"新しい計算台を置く話が出ています。一つの注文を素早く受ける台と、大量の注文をまとめて受ける台の使いどころを調べましょう。",
   lesson:"VLIWでは、同時に出せる命令をコンパイラが束にまとめます。EPICの一例であるItaniumは、命令を束ね、どこまで並行に扱えるかを区切りで明示できます。計算を専用機に任せる時は、セットアップやデータの転送にかかる時間も含めて比べます。",
