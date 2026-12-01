@@ -21,10 +21,11 @@ test('production separates the adventure entry, lessons, and later views',async(
   assert.ok(!app.includes(lesson) && !app.includes(view));
   assert.match(await readFile(`dist/${lesson}`,'utf8'),/お願いを順番にたどって目的地を確かめる/);
   const expressions=await readFile(`dist/${manifest['workshop-expressions']}`,'utf8');
-  const {intro,briefing}=newEntrances['workshop-expressions'];
-  assert.match(briefing,/JavaScript/);
+  const {intro,briefing,lesson:connection}=newEntrances['workshop-expressions'];
+  assert.doesNotMatch(briefing,/JavaScript|オペランド/);
+  assert.match(connection,/JavaScript/);
   assert.doesNotMatch(intro,/JavaScript|オペランド/);
-  assert.ok(expressions.includes(intro) && expressions.includes(briefing));
+  assert.ok(expressions.includes(intro) && expressions.includes(briefing) && expressions.includes(connection));
   assert.ok(!app.includes(briefing));
   assert.match(await readFile(`dist/${view}`,'utf8'),/掲示板の相談/);
   await assert.rejects(access('dist/app.js'),{code:'ENOENT'});
