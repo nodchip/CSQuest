@@ -16142,10 +16142,13 @@ export const newEntrances={
    {...scenario("同じ計算を机の計算機から時計の中へ移す時、何を変えて調べますか？",embeddedSystemTimeClasses.review.choices,[embeddedSystemTimeClasses.review.answer],"機器に入る条件"),operationTrial:"fpl-workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-review"},
   ]},
  'workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller':{region:'workshop',title:"小さな計算機に、測定の札と作業の余裕が収まるか調べよう",goal:"測定の数と一件の大きさ、必要な余裕と時間を考えます。",person:'lira',
+  choiceLabels:{
+   1:{"0":"表だけで作業棚がいっぱいになるので、置き方を変える。表を小さくするなら、測り方や合図に応える時間の条件も見直す","2":"機器を増やしたとみなして、使える作業棚と締切を調べない"},
+  },
   endingAlt:"灯りの模型のRAMは2,048バイトです。交互に使う二つの測定の表、状態を持つ場所、計算をするときの作業領域を確保します。",
   intro:"灯りの模型は、測った値を置く場所に限りがあるの。交互に使う二枚の表と、いまの状態を覚える場所、それに計算の机をどう分けるか考えてくれる？",
   briefing:"RAMは2,048バイトです。二つの測定用バッファ、状態を保持する場所、計算の作業領域を確保します。",
-  lesson:"組込みでは、限られたRAMをデータ、状態、一時の作業に割り当てます。容量が足りても処理が期限を越えることがあるので、両方の余裕を見ます。",
+  lesson:"組込みでは、限られたRAMをデータ、状態、一時の作業に割り当てます。容量が足りても処理が期限を越えることがあるので、両方の余裕を見ます。メモリの見積もりには二つのバッファに加え、呼出しなどに使うスタックの余裕も含めます。",
   scenarios:[
    {...scenario("二つの表には各64件あり、一件に２バイト必要です。道具の状態に256バイト、途中の作業に512バイト使うと、あと何バイト置けますか？",embeddedRamBudget.observe.choices,[embeddedRamBudget.observe.answer],"この設計のRAMの見積り"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe"},
    {...scenario("各表に512件置くように変更したらどうしますか？",embeddedRamBudget.review.choices,[embeddedRamBudget.review.answer],"増えた容量と応答時間"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-review"},
