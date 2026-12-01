@@ -8431,13 +8431,13 @@ export const newEntrances={
   },
   endingAlt:"二つの仕事場で仲間が作業を続け、管理係がそれぞれに割り当てる機械の力を調整している。",
   intro:"一つの建物に、違う土台が必要な道具を持ち込むことになりました。どちらかの作業が増えても、もう片方の注文が止まらないように力を分けましょう。",
-  briefing:"カーネルを共有するか分けるかを決め、負荷が変わった時の仕事を比べよう。",
+  briefing:"管理の土台を共用する場合と別にする場合で、忙しくなったときの仕事を比べましょう。",
   lesson:"コンテナはホストのカーネルを使いながら、見えるものや使う資源を分けます。仮想機械はゲストのカーネルを用意できます。隔離と使う資源の配分は別に決め、仕事が集中したときの進み方と、空きが残る場合を比べます。用途ごとに別のゲストOSが必要なら、ホストOSのカーネルを共有するコンテナと別の構成を選ぶ理由になります。CPU時間の上限と、コンテナが読み取れるファイルの範囲は別に設定します。",
   scenarios:[
-   {...scenario("二つの道具は、それぞれ違う土台の決まりで動きます。一つの設備の上で両方を動かすには、どの作業場の組み合わせを選びますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.answer],"共有するホストのカーネルと、ゲストが使うカーネルを比べます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-kernels"},
+   {...scenario("二つの道具は、それぞれ違う土台の決まりで動きます。一つの設備の上で両方を動かすには、どの作業場の組み合わせを選びますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.answer],"工房が貸している管理の土台と、借りた作業場に別に用意する土台を比べます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-kernels"},
    {...scenario("Bの仕事が増えても、Aが二件を終えるにはどう配分しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.answer],"同じ四枠で、Bが休む場合と仕事が多い場合を比べます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-capacity"},
-   {...scenario("別の工房に見えるものと、使える時間はどう管理しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.limits.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.limits.answer],"名前や記憶、許可、CPU時間を分けます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-limits"},
-   {...scenario("工房ごとに、どんなときに設備の動きごと別に用意し、どんなときに管理の土台を共用しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.selection.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.selection.answer],"必要なカーネル、保守するもの、使う資源を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-selection"},
+   {...scenario("別の工房に見えるものと、使える時間はどう管理しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.limits.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.limits.answer],"名前の範囲、記憶、許可、計算役の持ち時間を分けます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-limits"},
+   {...scenario("工房ごとに、どんなときに設備の動きごと別に用意し、どんなときに管理の土台を共用しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.selection.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.selection.answer],"必要な管理の土台、手入れするもの、仕事で使うものを見ます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-selection"},
   ]},
  'workshop-align-two-maps-before-opening-a-box':{region:'workshop',title:"二枚の地図を合わせて、工房ごとに別の棚を使う",goal:"二枚の地図を順に見て、作業場ごとに開ける棚を確かめる",person:'lira',
   choiceLabels:{
