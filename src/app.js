@@ -9970,7 +9970,7 @@ const operationTrials={
  'fpl-workshop-type-rules-nested':{button:'workshop-type-rules-trial',label:'部分ごとの規則で式を調べる',success:'数の操作と、型が合わない分岐を区別できました。',run:workshopTypeRulesTrials.nested.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-rules-product':{button:'workshop-type-rules-trial',label:'組の値を作って二つの欄を読む',success:'積を作る規則と、左右から値を取る規則を使えました。',run:workshopTypeRulesTrials.product.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-rules-sum':{button:'workshop-type-rules-trial',label:'二つの場合の結果の型を照合する',success:'和に入れる規則と、どちらの値も処理する規則を選べました。',run:workshopTypeRulesTrials.sum.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-type-rules-functions':{button:'workshop-type-rules-trial',label:'関数の引数と結果を確かめる',success:'関数で受け取る型と、具体的な型に決めた後の結果を確かめました。',run:workshopTypeRulesTrials.functions.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-type-rules-functions':{button:'workshop-type-rules-trial',label:'手順に渡す値と、返ってくる値を確かめる',success:'関数で受け取る型と、具体的な型に決めた後の結果を確かめました。',run:workshopTypeRulesTrials.functions.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-rules-recursive':{button:'workshop-type-rules-trial',label:'空とつなぐ札で列を作る',success:'再帰する部分の型をそろえて、有限の列を作れました。',run:workshopTypeRulesTrials.recursive.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-types-in-use-permit':{button:'workshop-types-in-use-trial',label:'使ってよい値の種類を定める',success:'型の規則を付けたときに使える品を確かめました。',run:workshopTypesInUseTrials.permit.run,draw:drawNoticeLogicTable},

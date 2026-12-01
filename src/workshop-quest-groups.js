@@ -17,7 +17,7 @@ const groups=[
  {id:'typed-lanterns',title:'灯りの道具を型でつなぐ',quests:['workshop-typed-lanterns','workshop-typing-time']},
  {id:'reusable-pouches',title:'同じ設計で違う品を扱う',quests:['workshop-shared-pouch','workshop-lamp-dispatch']},
  {id:'compatible-tools',title:'名前・形と振る舞いを比べる',quests:['workshop-matching-tools','workshop-types-in-use']},
- {id:'type-reasoning',title:'組み合わせた式の型を調べる',quests:['workshop-type-rules','workshop-analysis-limits']},
+ {id:'type-reasoning',title:'組み合わせた式が扱う値の種類を調べる',quests:['workshop-type-rules','workshop-analysis-limits']},
  {id:'valid-transformations',title:'式が一手ずつ進むことを確かめる',quests:['workshop-safe-transform','workshop-type-equations']},
  {id:'propositions-and-types',title:'証明と型を一緒に組む',quests:['workshop-proofs-as-tools','workshop-counted-vectors']},
  {id:'reading-spell-scrolls',title:'呪文の文字と文を読む',quests:['workshop-token-rules','workshop-grammar-trees','workshop-grammar-routes','workshop-parser-directions','workshop-parser-plates','workshop-grammar-repair','workshop-broken-scrolls']},
