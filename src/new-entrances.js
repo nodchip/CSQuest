@@ -16279,7 +16279,7 @@ export const newEntrances={
   lesson:"マイクロサービスは仕事の境界を分け、各サービスを別に変更・運用できる構成です。どの仕事が他に依存するかを確かめ、画面も一部だけが使えないときの状態を伝えます。",
   scenarios:[
    {...scenario("予約を受け付けられなくても時刻を読むには、どの構成ですか？",timetableBookingMicroservices.observe.choices,[timetableBookingMicroservices.observe.answer],"役割と呼出し"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-observe"},
-   {...scenario("予約側が止まった実験結果と、二つの画面部品を組み合わせる案をどう判断しますか？",timetableBookingMicroservices.review.choices,[timetableBookingMicroservices.review.answer],"実際のHTTPと画面の約束"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-review"},
+   {...scenario("予約側が止まった実験結果と、二つの画面部品を組み合わせる案をどう判断しますか？",timetableBookingMicroservices.review.choices,[timetableBookingMicroservices.review.answer],"HTTP の通信記録と、利用者に見せる画面の約束を見比べる"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-review"},
   ]},
  'workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work':{region:'workshop',title:"現在の時刻を読む仕事と、後から知らせを配る仕事を分けよう",goal:"応答を待つ問い合わせ、出来事を受ける仕事、必要な時だけ動かす処理を区別します。",person:'lira',
   choiceLabels:{
