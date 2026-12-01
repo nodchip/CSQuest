@@ -12,8 +12,8 @@ function tail(n,total){
  return n===0?total:tail(n-1,total+n);
 }
 const strategies={
- caption:'同じ和を、反復・戻ってから足す再帰・末尾呼出しで計算する',
- columns:['入力','反復の結果','通常の再帰の結果','通常の再帰の最大枠','末尾呼出しの結果'],
+ caption:'同じ合計を、繰り返す、戻って足す、次の仕事に任せる方法で出す',
+ columns:['入力','反復の結果','戻って足す方法の答え','戻って足す方法で同時に使った枠の最大数','末尾呼出しの結果'],
  rows:[0,1,4].map(n=>{
   const result=ordinary(n);
   return [n,loop(n),result.result,result.peak,tail(n,0)].map(String);
@@ -21,7 +21,7 @@ const strategies={
 };
 const code={
  caption:'Windows x86-64 向けに二つの関数を翻訳した例',
- columns:['関数の形','本体の次の処理','観察した再帰命令','同時に必要な枠'],
+ columns:['関数の形','本体の次の処理','同じ仕事に頼む指図','同時に必要な枠'],
  rows:[
   ['戻ってから足す','返った値を受け取り、今の n を足す','callq normal','戻るまで今の枠を保つ'],
   ['次へ合計を渡す末尾呼出し','返った値をそのまま最終結果にする','jmp tail','今の枠を戻してから次へ渡す'],
@@ -34,7 +34,7 @@ const resultByValue=byValue(caller.value);
 const unchanged=caller.value;
 const resultByReference=throughReference(caller);
 const argumentsTable={
- caption:'引数の渡し方で、呼んだ側の値が変わるかを比べる',
+ caption:'渡し方を変え、頼んだ側の値まで変わるかを比べる',
  columns:['関数へ渡すもの','最初の値','返った値','呼んだ側に残る値'],
  rows:[
   ['整数値の写し','5',String(resultByValue),String(unchanged)],
