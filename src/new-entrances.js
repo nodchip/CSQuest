@@ -14996,9 +14996,12 @@ export const newEntrances={
    {...scenario("両方の方法で得た条件をどう組み合わせますか？",opaqueAndTransparentReservationTests.review.choices,[opaqueAndTransparentReservationTests.review.answer],"両方を使う理由"),operationTrial:"fpl-workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check-review"},
   ]},
  'workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation':{region:'workshop',title:"分岐を通った記録、動かさない検査、入力を変える試験を選ぼう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  choiceLabels:{
+   0:{"2":"指示の大部分を試したなら、間違った答えや受け付ける値の検査は必要ないと考える"},
+  },
   endingAlt:"会場の受付を検査します。違う道具から異なる根拠が出るので、目的に合わせて使います。",
   intro:"会場の受付を検査します。違う道具から異なる根拠が出るので、目的に合わせて使います。",
-  lesson:"試験の道具は通ったコードを数えたり、実行しないで性質を調べたり、入力を自動で作って検査できたりします。結果と期待を比べ、対象の版と条件、用途への適合を確かめる別の根拠を示します。",
+  lesson:"試験の道具は通ったコードを数えたり、実行しないで性質を調べたり、入力を自動で作って検査できたりします。結果と期待を比べ、対象の版と条件、用途への適合を確かめる別の根拠を示します。カバレッジは実行できた範囲を示します。期待した結果や、不正な入力を拒めることは別に確かめます。",
   scenarios:[
    {...scenario("三種類の道具からそれぞれ何が分かりますか？",validationToolChoicesCoverageAndData.observe.choices,[validationToolChoicesCoverageAndData.observe.answer],"三つの道具を使う場面"),operationTrial:"fpl-workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation-observe"},
    {...scenario("道具の結果が後から検討できるよう、何を記録しますか？",validationToolChoicesCoverageAndData.review.choices,[validationToolChoicesCoverageAndData.review.answer],"検査の記録を共有する"),operationTrial:"fpl-workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation-review"},
