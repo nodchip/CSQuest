@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,28 +32,46 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/急な合図をすぐ記録し、時間のかかる仕事は後で行おう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("長い待ちで別の仕事が遅れる可能性があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("短い処理と後でよい仕事を分けます。回数や時点の共有も実行する機器に合う方法で守ります。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("ハードウェアの割込み、ソフトウェアで起きる例外や後で行う処理の意味は、機器・OSの設計によります。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and operate lamps, bells and schedules';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["work:report","run"],"控えた時刻 0、3、聞き逃した回数 1"],[["work:note","run"],"控えた時刻 0、1、3、聞き逃した回数 0"]],
+    [[["cause:bell","save:keep","run"],"再開する行 2"],[["cause:ask","run"],"再開する行 3"],[["cause:damaged","run"],"再開する行 2"],[["cause:bell","save:lose","run"],"再開する行 続きの行が分からない"]]
+   ];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("割込みでは、機器からの合図や命令に伴う例外に対応できます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

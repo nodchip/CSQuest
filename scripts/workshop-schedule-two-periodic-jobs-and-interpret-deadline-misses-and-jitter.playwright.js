@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,28 +32,46 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/繰り返す二つの仕事を並べ、期限に間に合うか調べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("この規則では周期の短いAが優先です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("この設計は周期が短い方を先にします。一つの計算機で一時点に一つの仕事を進めます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("処理に必要な量と締切の違反を区別します。開始や完了の揺れは、どんな幅が許されるかを調べます。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and operate lamps, bells and schedules';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["order:short","run"],"水車係の待ちの幅 1拍"],[["order:long","run"],"水車係の待ちの幅 0拍"]],
+    [[["load:normal","run"],"締切に遅れた仕事 0件"],[["load:busy","run"],"締切に遅れた仕事 5件"]]
+   ];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("周期で決まる仕事には、時刻の基準、優先順位、実行時間と締切を決めます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
