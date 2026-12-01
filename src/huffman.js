@@ -1,6 +1,6 @@
 export const huffmanLevel={id:'archive-huffman',number:'110',kind:'huffman',name:'短い印の伝言木',tag:'ハフマン符号と貪欲法',title:'伝言の印を短くしよう',story:'書庫の伝言には４種類の印があります。よく使う印に短い道を与え、伝言を少ない光で届けましょう。'};
 export const huffmanWeights={A:5,B:2,C:2,D:1};
-export function createHuffman(){return {pool:Object.entries(huffmanWeights).map(([symbol,weight])=>({id:symbol,symbol,weight})),selected:[],history:[],message:'回数の小さい２つの札を選びましょう。'};}
+export function createHuffman(weights=huffmanWeights){return {pool:Object.entries(weights).map(([symbol,weight])=>({id:symbol,symbol,weight})),selected:[],history:[],message:'回数の小さい２つの札を選びましょう。'};}
 export function toggleHuffman(state,id){if(state.pool.length<=1||!state.pool.some(node=>node.id===id))throw new RangeError('札を選べません。');if(state.selected.includes(id))return {...state,selected:state.selected.filter(x=>x!==id)};if(state.selected.length===2)return {...state,message:'２つ選んでいます。選び直すには札を外してください。'};return {...state,selected:[...state.selected,id]};}
 export function mergeHuffman(state){
  if(state.pool.length<=1)throw new RangeError('木は完成しています。');if(state.selected.length!==2)return {...state,message:'結ぶ札を２つ選びましょう。'};
