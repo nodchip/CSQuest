@@ -16138,7 +16138,7 @@ export const newEntrances={
   },
   endingAlt:"港は集計を渡すつもりで、氏名と連絡先を含む写しを作っていました。別の工房が受ける記録にも、案内には不要な氏名が混じります。",
   intro:"港は集計を渡すつもりで、氏名と連絡先を含む写しを作っていました。別の工房が受ける記録にも、案内には不要な氏名が混じります。",
-  briefing:"プログラムのログとデータベースから作る写しを確認し、目的に不要な個人情報が渡る箇所と対処の順を選びます。",
+  briefing:"道具が残す作業の控えと、台帳から外へ渡す写しを読みます。目的に要らない名前などがどこに混じるかを見て、直す順を選びます。",
   lesson:"プログラムやデータベースの漏えいリスクは、出力、権限、保存先、共有した写しをたどって評価します。必要な情報だけ届き、不要な明細が出ないかを確かめます。",
   scenarios:[
    {...scenario("作った道具と保管庫で、どの弱点をまず確認しますか？",infrastructureDataExposure.observe.choices,[infrastructureDataExposure.observe.answer],"二つの別の開示"),operationTrial:"fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-observe"},
