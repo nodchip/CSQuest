@@ -9820,6 +9820,9 @@ export const newEntrances={
    {...scenario("二つの計算の方法を比べると、どんな説明ができますか？",newComputingModels.limits.choices,[newComputingModels.limits.answer],"扱う情報と、必要な費用も見ます。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-limits"},
   ]},
  'workshop-choose-how-the-workshops-pass-a-value':{region:'workshop',title:"二つの工房で値を渡す方法を比べる",resultTitle:"三つの受け渡し方を使い分けられました",goal:"知らせを直接送る、帳面を共有する、記録を読みに行く方法を比べる",person:'lira',
+  choiceLabels:{
+   2:{"2":"名前付きの記録を使えば、すべて同じ作業棚を読む"},
+  },
   endingAlt:"工房の係は伝言を窓口から届け、別の係は共通の帳面と書庫の写しを見比べている。",
   intro:"工房の係が数を伝えます。一通の伝言、ふたりが書ける場所、別館にも写しのある記録の違いを確かめましょう。",
   briefing:"宛先へ知らせる、メモリを共有する、記録を読む方法を比べよう。",
