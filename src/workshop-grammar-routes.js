@@ -32,11 +32,11 @@ const flow={
  ],
 };
 const rules={
- caption:'同じ道をBNFと拡張BNFで表す',
- columns:['構文','BNF（空は ε）','拡張BNF（[ ] は省略可）'],
+ caption:'同じ道を二つの書き方で表す',
+ columns:['構文','通り方を一つずつ並べる書き方','省ける部分を [ ] で囲む書き方'],
  rows:[
-  ['条件文','If ::= "if" "(" Cond ")" Block Tail ／ Tail ::= ε | "else" Block','If ::= "if" "(" Cond ")" Block [ "else" Block ]'],
-  ['宣言','Decl ::= Type name Init ";" ／ Init ::= ε | "=" num','Decl ::= Type name [ "=" num ] ";"'],
+  ['条件文','If ::= "if" "(" Cond ")" Block Tail ／ Tail は何も置かず終えるか、"else" Block を置く','If ::= "if" "(" Cond ")" Block [ "else" Block ]'],
+  ['宣言','Decl ::= Type name Init ";" ／ Init は何も置かないか、"=" num を置く','Decl ::= Type name [ "=" num ] ";"'],
   ['反復文','Loop ::= "while" "(" Cond ")" Block','Loop ::= "while" "(" Cond ")" Block'],
   ['ここで使う札','Type ::= "int" | "long" ／ Cond ::= name ／ Block ::= "{" "}"','name は名前、num は整数の札。ブロックを空のものに限定する'],
  ],
@@ -64,7 +64,7 @@ export const workshopGrammarRoutesTrials={
   'elseだけを省略可にすると、同じ組を表せます。',
  ],1,[
   '構文図からは else を通らず終了できます。else を通るなら後ろにブロックが必要です。',
-  'BNF の見本では Tail ::= ε | "else" Block と書きます。拡張BNF の見本では [ "else" Block ] で囲んだ部分を省けます。',
+  'Tail には、何も置かない道と、else に続けてひとまとまり書く道があります。[ "else" Block ] なら、その一組を省けると示せます。',
   'elseだけを省略するとブロックが二つ続く巻物も通ってしまいます。',
  ],flow),
  declaration:single([

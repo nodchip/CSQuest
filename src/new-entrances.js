@@ -5759,8 +5759,8 @@ export const newEntrances={
  'workshop-grammar-routes':{region:'workshop',title:"巻物の読み方を地図から札へ写す",goal:'指示書の分かれ道を図でたどり、通れる書き方を規則の札にまとめる',person:'lira',
   endingAlt:'精霊の工房でリラと旅人が、巻物の分かれ道を指でたどり、必要な記号の札を集める。',
   intro:"工房の奥で、巻物を読む順を地図にした古い紙を見つけました。読み取り機に使えるよう、地図の道順を書き換えの札に写し、届いた巻物を通してみてください。",
-  briefing:'Cの条件文、宣言、反復文を構文図から読み、BNFと拡張BNFで表します。',
-  lesson:'構文図は、使える文字や記号の順を矢印で表します。BNFでは、分かれ道を規則の候補に分けます。拡張BNFでは、この巻物の角括弧のように、省略できる部分をまとめて表せます。while の構文図では書く条件とブロックは一組です。実行時には条件を調べ直して処理を繰り返します。',
+  briefing:'書き方の道をたどり、条件を書くとき、名前を登録するとき、仕事を繰り返すときの決まりを二通りに書きます。省ける部分がどこか比べましょう。',
+  lesson:'構文図は、使える文字や記号の順を矢印で表します。BNFでは、分かれ道を規則の候補に分けます。拡張BNFでは、この巻物の角括弧のように、省略できる部分をまとめて表せます。while の構文図では書く条件とブロックは一組です。実行時には条件を調べ直して処理を繰り返します。 何も置かない選択肢は空列 ε で表せます。例えば Tail ::= ε | “else” Block は、拡張BNFでは [ “else” Block ] と表せます。',
   scenarios:[
    {...scenario('条件文の道では、最初のブロックのあとに分かれ道があります。省略できる区間をどう区切りますか？',workshopGrammarRoutesTrials.if.choices,[workshopGrammarRoutesTrials.if.answer],'else の札を通る道は、そのあとにブロックを通ってから出口に着きます。'),operationTrial:'fpl-workshop-grammar-routes-if'},
    {...scenario('int x; と long x = 3; を同じ構文図に通します。型と名前のあと、どの札を省略できますか？',workshopGrammarRoutesTrials.declaration.choices,[workshopGrammarRoutesTrials.declaration.answer],'初期値を省いた道も、ひとつの記号に合流します。'),operationTrial:'fpl-workshop-grammar-routes-declaration'},
