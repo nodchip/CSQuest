@@ -8355,9 +8355,12 @@ export const newEntrances={
    {...scenario("途中で止まる場合と、保存する装置が壊れる場合は、どこまで戻せますか？",workshopRecoverTheLastCommittedLedgerTrials.claims.choices,[workshopRecoverTheLastCommittedLedgerTrials.claims.answer],"管理情報、本文、装置全体を分けて考えます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-claims"},
   ]},
  'workshop-read-the-new-ledger-from-across-the-valley':{region:'workshop',title:"谷の向こうの工房から、新しい台帳を読む",goal:"手元の控えと共有先の新しい版を照合しよう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"遠くの棚とやりとりする決まりで、手元の写しを使える条件を定め、必要なら条件を見直します。"},
+  },
   endingAlt:"谷を渡る橋の両側の工房で、仲間が届いた新しい台帳と手元の写しを比べている。",
   intro:"二つの工房が、谷の向こうにある一つの書庫を使います。遠くの書庫を開く時間を減らすため控えを持っていますが、向こうで注文を変えたときに古い控えを読み続けることがあります。いつ新しい版を使えるかを確かめましょう。",
-  lesson:"分散ファイルシステムでは、離れた機械から同じ記録を使えます。通信が途切れたり、手元の控えが古くなったりすることがあります。NFSやSMBには控えを使える条件を決める仕組みがあり、更新が見える時点や、複数の人の変更を扱う条件を確認します。",
+  lesson:"分散ファイルシステムでは、離れた機械から同じ記録を使えます。通信が途切れたり、手元の控えが古くなったりすることがあります。NFSやSMBには控えを使える条件を決める仕組みがあり、更新が見える時点や、複数の人の変更を扱う条件を確認します。NFSやSMBなどのプロトコルで、ローカルのキャッシュを使い続けられる条件が決まります。",
   scenarios:[
    {...scenario("離れた工房で台帳を共用するには、何を決めますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.answer],"通信、手元の控え、別々の人が同時に直した場合を見ます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-need"},
    {...scenario("書き手が台帳を閉じてから、読み手が古い版を読むことはありますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.answer],"今持っている参照を使う場合と、開き直す場合を比べます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-open"},
