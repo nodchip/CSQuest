@@ -34,7 +34,7 @@ test('EM improves the observed likelihood but identical starts can stay indistin
  }
  assert.ok(separate.at(-1).logLikelihood>same.at(-1).logLikelihood+4);
  assert.deepEqual(same.at(-1).components[0],same.at(-1).components[1]);
- assert.match(runMixtureCompare([0,2,3]).lines.join('\n'),/新しい値 4。k-means は組 1.*0\.0536 と 0\.9464/);
+ assert.match(runMixtureCompare([0,2,3]).lines.join('\n'),/新しい値 4。近い中心で分ける方法は組 1.*0\.0536 と 0\.9464/);
 });
 
 test('the five stages accept only the intended selections',()=>{

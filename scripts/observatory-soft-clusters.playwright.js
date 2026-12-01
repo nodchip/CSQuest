@@ -54,7 +54,7 @@ async page=>{
    await choose([0,2,3]);await trial.click();await claim('20回 -25.6132','20回 -30.0168','分散を 0.04 未満にしません');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('likelihood report overflow');
    await click('#new-check');
-   await choose([0,2,3]);await trial.click();await claim('新しい値 4。k-means は組 1','0.0536 と 0.9464');await click('#new-check');
+   await choose([0,2,3]);await trial.click();await claim('新しい値 4。近い中心で分ける方法は組 1','0.0536 と 0.9464');await click('#new-check');
    if(!(await p.locator('#success-dialog').innerText()).includes('EM 法'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

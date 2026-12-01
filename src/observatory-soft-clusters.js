@@ -119,10 +119,10 @@ export function runMixtureCompare(choice){
  const {components}=mixtureTrace(observations,initial,20).at(-1);
  const {centers}=clusterLloyd(observations.map(x=>[x]),[[2],[6]]);
  return {ok:exact(choice,[0,2,3]),lines:[
-  '同じ12件から、k-means の中心は '+centers.map(([x])=>number(x)).join(' と ')+'。混合モデルの平均は '+components.map(c=>number(c.mean)).join(' と ')+'。',
+  '同じ12件から、近い中心で分ける方法でできた中心は '+centers.map(([x])=>number(x)).join(' と ')+'。混合モデルの平均は '+components.map(c=>number(c.mean)).join(' と ')+'。',
   ...[2.1,3.4,4,8.8].map(x=>{
    const {responsibilities}=mixtureEvidence(x,components);
-   return '新しい値 '+x+'。k-means は組 '+(closestCluster([x],centers)+1)+'。混合モデルの源１と源２の割合はおよそ '+
+   return '新しい値 '+x+'。近い中心で分ける方法は組 '+(closestCluster([x],centers)+1)+'。混合モデルの源１と源２の割合はおよそ '+
     responsibilities.map(number).join(' と ')+'。';
   }),
   '組の番号と源の名前は計算の目印です。混合モデルの割合は、仮定した分布から計算しています。',
