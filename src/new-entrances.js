@@ -7250,6 +7250,11 @@ export const newEntrances={
    {...scenario("別の土地へ持っていく前に、誰に何を確かめますか？",workshopWhoseWorkMayWeShareTrials.release.choices,[workshopWhoseWorkMayWeShareTrials.release.answer],"見る範囲と、許諾を与えられる人を確かめます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-release"},
   ]},
  'workshop-share-with-the-right-terms':{region:'workshop',title:"仕掛けを渡す箱に、使い方と守る条件を添える",goal:"代表的な四つのライセンスを、実際に配るものに照らし合わせよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"MIT、Apache-2.0、MPL-2.0、GPL-3.0で、表示、特許、条件がかかる記録、元の指示書の扱いを比べます。"},
+   2:{"1":"特許の許しがどこまで及ぶかを読み、MPL の条件は対象になる記録ごとに扱います。","2":"MPL の対象を一緒に配れば、別の記録もすべて同じ条件に変えます。"},
+   3:{"2":"実際に配る版と、対象の記録、表示する内容、元の指示書の渡し方を、原文と照合します。"},
+  },
   endingAlt:"工房の仲間が、別の土地に渡す道具の箱と、それぞれの利用条件の札を準備する。",
   intro:"工房の仕掛けを使った道具を、別の土地の係に渡します。借りた部品ごとに、許可の条件が違います。誰でも見てよいか、変えて配れるか、どの版を渡すのかを確かめてください。",
   lesson:"ソフトウェアライセンスは、どのように使い、変え、配れるかを定めます。MIT、Apache-2.0、MPL-2.0、GPL-3.0では表示、特許、条件が及ぶファイル、対応するソースの扱いが違います。名前だけで決めず、実際にすることと条文を合わせます。",
