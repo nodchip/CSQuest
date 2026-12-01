@@ -2,7 +2,7 @@ import * as kit from './workshop-lantern-kit.js';
 
 const api={
  caption:'別の巻物から使えるものと、部屋の内側にあるもの',
- columns:['機能またはデータ','他のモジュールで読み込めるか','用途'],
+ columns:['機能またはデータ','別の巻物から読めるか','用途'],
  rows:[
   ['makeLampStock',typeof kit.makeLampStock==='function'?'公開':'非公開','予備の置き場と操作を受け取る'],
   ['atWorktable',typeof kit.atWorktable==='function'?'公開':'非公開','台を開いてから指定の処理を行う'],
