@@ -16053,6 +16053,9 @@ export const newEntrances={
    {...scenario("基盤を外に置く場合、何を任せて何を確かめますか？",webFrameworkHostingChoices.review.choices,[webFrameworkHostingChoices.review.answer],"置き場所と担当"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-review"},
   ]},
  'workshop-reuse-a-web-component-with-two-timetable-api-responses':{region:'workshop',title:"同じ案内の部品で、東と西の時刻を表示しよう",goal:"受付が返す約束と、話を表示する部品を分けて確かめます。",person:'lira',
+  choiceLabels:{
+   1:{"0":"窓口に頼むときの約束と、案内の部品が受け取るものを別々に確かめ、前からある画面と新しい返事の両方で試す","1":"部品の中身を変えるなら、別の窓口が使う頼み方や返事の項目も勝手に変えてよい"},
+  },
   endingAlt:"港は二つの受付に同じ案内の枠を置きます。案内の窓口名は画面から渡し、時刻は受付が返す固定の例に従います。",
   intro:"港は二つの受付に同じ案内の枠を置きます。案内の窓口名は画面から渡し、時刻は受付が返す固定の例に従います。",
   lesson:"Web Components は画面の構造と操作を再利用する仕組みです。API はデータを提供する側との約束で、応答の項目や使えない時の状態を決めておきます。",
