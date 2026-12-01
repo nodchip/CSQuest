@@ -7843,6 +7843,9 @@ export const newEntrances={
    {...scenario("計算台、記録を読む道具、使用できる枠が空くのを待つ三つの仕事には、どんな共通点がありますか？",workshopGiveTheNextWorkerATurnTrials.compare.choices,[workshopGiveTheNextWorkerATurnTrials.compare.answer],"仕事を選ぶ条件に、待った時間や順番をどう加えるか考えます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-compare"},
   ]},
  'workshop-keep-two-forges-working-safely':{region:'workshop',title:"二つの炉で一度に作業して、途中の仕事を守る",goal:"空いている鍵を安全に取り、同じ道具を途中で呼ぶときの記録を守ろう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"長く待ちそうなら、途中で止まってよい場所では作業を休み、その間は別の仕事に計算台を使ってもらいます。","1":"待ち時間が長いほど、鍵が空いたかを繰り返し調べる方が計算台の仕事を減らせます。","2":"一つの計算台しかないときに、鍵を持つ仕事を止め、その鍵が空くまで調べ続けます。"},
+  },
   endingAlt:"二つの炉が動く工房で、二人が一枚の札を使って一つの戸棚を順番に使う。",
   intro:"工房に二つ目の炉を設けました。二人が同じ瞬間に戸棚の空きを確かめられます。また、片方の仕事を終える前に、同じ道具を別の仕事から呼ぶことがあります。二つの仕事が互いの記録を壊さない方法を考えましょう。",
   lesson:"原子的に鍵を取るスピンロックは、空くまで繰り返し試すため、待っているコアもCPUを使います。再入可能な処理は、途中で同じ処理を呼んでも元の処理の状態を守ります。呼出しごとの状態と、複数コアや割込みから一緒に使う状態を区別します。",
