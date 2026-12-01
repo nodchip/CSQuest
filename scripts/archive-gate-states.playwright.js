@@ -46,7 +46,7 @@ async page=>{
    await choose([1]);await trial.click();
    if(!(await report.innerText()).includes('{B, C} から、a で {B, C}、b で {D}'))throw Error('subset transition missing');
    await check();await choose([0,1,2]);await trial.click();
-   if(!(await report.innerText()).includes('aba は {A, B} → {B, C} → {D} → ∅。通らない。'))throw Error('reject after an accepting prefix missing');
+   if(!(await report.innerText()).includes('aba は {A, B} → {B, C} → {D} → 行き先なし。通らない。'))throw Error('reject after an accepting prefix missing');
    await check();await choose([0,1,2]);await trial.click();
    const tested=await report.innerText();
    if(!tested.includes('4 組で同じ受理結果')||!tested.includes('最短の反例は a'))throw Error('product equivalence evidence missing');

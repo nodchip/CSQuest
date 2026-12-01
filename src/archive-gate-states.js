@@ -30,7 +30,7 @@ export const gateEquivalenceCards=[
  'たとえば ab の一つだけが同じ結果なら、残りのすべての入力も同じ結果になる',
 ];
 
-const describe=mask=>mask.length?`{${mask.map(i=>stateNames[i]).join(', ')}}`:'∅';
+const describe=mask=>mask.length?`{${mask.map(i=>stateNames[i]).join(', ')}}`:'行き先なし';
 const pick=(selection,answer)=>selection.length===answer.length&&answer.every(i=>selection.includes(i));
 
 export function subsetGate(machine,symbols){
