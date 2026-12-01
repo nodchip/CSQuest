@@ -7132,9 +7132,13 @@ export const newEntrances={
    {...scenario("旅人に使ってもらう前に、どの場面を試しますか？",workshopRequestsAcrossABridgeTrials.ending.choices,[workshopRequestsAcrossABridgeTrials.ending.answer],"渡ってよいと判断できる場合と、まだ判断できない場合を調べます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-ending"},
   ]},
  'workshop-trace-the-ledger-failure':{region:'workshop',title:"在庫の表示が変わった行を突き止めて直す",goal:"どの層で異常に気づき、どこで在庫の値が変わったかをたどろう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"台帳が見つからないときは管理役が知らせ、書き方が壊れているときは借りた部品が知らせます。在庫が0なら、そのまま表示します。","1":"台帳がないときも在庫0のときも、毎回作業台の管理役が同じエラーを返します。"},
+   2:{"0":"保存した記録の読取り前に、作業台の管理役が9を返したと分かります。"},
+  },
   endingAlt:"工房の仲間が、台帳を読む三つの工程を見渡し、値を取り違えた表示の箇所を確かめる。",
   intro:"台帳に在庫0とあるのに、係の画面には9が出ています。台帳が空だったり壊れていたりする場合もあるため、異常を知らせる仕組みは残します。処理を一つずつ止めて、どの段階で値が変わったか調べてください。",
-  lesson:"層をまたぐ処理では、失敗を検出した層が理由を伝え、上の層で利用者が取れる行動を案内します。デバッガーで実行を一行ずつ進め、途中の値を調べると、期待した結果から外れた箇所を絞れます。修正後は正常な0と、欠落や破損を区別して試します。",
+  lesson:"層をまたぐ処理では、失敗を検出した層が理由を伝え、上の層で利用者が取れる行動を案内します。デバッガーで実行を一行ずつ進め、途中の値を調べると、期待した結果から外れた箇所を絞れます。修正後は正常な0と、欠落や破損を区別して試します。開こうとしたファイルがない場合はOSのファイル操作が失敗し、ファイルの書式の壊れ方は内容を解釈するライブラリで検出できます。",
   scenarios:[
    {...scenario("台帳がない、書式が壊れた、在庫が0の三つは、どこで区別できますか？",workshopTraceTheLedgerFailureTrials.errors.choices,[workshopTraceTheLedgerFailureTrials.errors.answer],"ファイルを開く操作と、そのデータの意味を確認する操作は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-errors"},
    {...scenario("読取りに失敗したことを、どのように係へ知らせますか？",workshopTraceTheLedgerFailureTrials.propagation.choices,[workshopTraceTheLedgerFailureTrials.propagation.answer],"下の層が分かることと、係が次にできることをつなぎます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-propagation"},
