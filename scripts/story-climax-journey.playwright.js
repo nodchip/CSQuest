@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-test-who-can-view-shared-kiosk-information-after-a-visit":[["viewer:traveler", "after:leave", "run", "after:clear", "run", "viewer:clerk", "run", "viewer:public", "run"], ["restart:old", "fields:extra", "run", "restart:fresh", "run", "fields:needed", "run"]],
+  "workshop-compare-broad-side-effects-before-choosing-a-route-notice-system":[["plan:crystal", "area:clear", "run", "area:remote", "run", "plan:paper", "run"], ["plan:crystal", "update:late", "tracking:keep", "run", "plan:paper", "run", "update:early", "run", "tracking:drop", "run"]],
   "workshop-verify-paired-route-times-with-a-real-statistics-package":[["pair:labels", "run", "pair:sorted", "run"], ["sample:early", "direction:gain", "run", "direction:delay", "run", "sample:all", "direction:gain", "run"]],
   "workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes":[["sample:early", "run", "sample:all", "run"], ["record:time", "sample:all", "run", "record:condition", "sample:early", "run", "sample:all", "run"]],
   "workshop-choose-tests-for-paired-independent-and-small-count-research":[["case:same", "way:same", "run", "case:other", "run", "way:other", "run", "case:signs", "way:signs", "run"], ["case:same", "run", "case:other", "run", "case:signs", "run"]],
