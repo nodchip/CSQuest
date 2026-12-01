@@ -64,7 +64,7 @@ export function runHeapBuild(selection){
  const {heap,builds}=traceHeapWork(heapInput,rootOnly);
  const violation=heap.findIndex((card,i)=>i>0&&card.value>heap[Math.floor((i-1)/2)].value);
  const describe=violation<0?`根の ${heap[0].id} が全体の最大です。`:
-  `位置 ${Math.floor((violation-1)/2)} の親より位置 ${violation} の子の値が大きく、最大ヒープになっていません。`;
+  `位置 ${Math.floor((violation-1)/2)} の親より位置 ${violation} の子の値が大きく、上に大きい値を置く約束が守られていません。`;
  return {ok:!rootOnly,lines:[
   `最初の列 ${show(heapInput)}。`,
   ...builds.map(({focus,items})=>`位置 ${focus} を根にした部分を整えました。列 ${show(items)}。`),describe,
@@ -79,7 +79,7 @@ export function runHeapExtract(sequence){
   '最後の位置に移して確定した札は、次に根を整えるときの範囲から外します。',
  ]};
  return {ok:true,lines:[
-  `最初の最大ヒープ ${show(heap)}。`,
+  `最初に上ほど大きく並べた棚 ${show(heap)}。`,
   ...extractions.map(({active,afterSwap,items})=>`最大の ${afterSwap[active].id} を確定。根を整えたあとの未確定部分 ${show(items.slice(0,active))}。確定済み ${show(items.slice(active))}。`),
   '最後の１枚は最小として先頭に残ります。',
  ]};
@@ -90,7 +90,7 @@ export function runHeapOrder(selection){
  const cards=[{id:'2A',value:2},{id:'2B',value:2},...numbered([1])];
  const trial=traceHeapWork(cards);
  return {ok:selection.includes(1),lines:[
-  `最初のヒープ ${show(trial.heap)}。最大の 2A を末尾に移すと ${show(trial.extractions[0].afterSwap)}。`,
+  `最初に荷を並べた棚 ${show(trial.heap)}。最大の 2A を末尾に移すと ${show(trial.extractions[0].afterSwap)}。`,
   `最終順 ${show(trial.items)}。同じ値の到着順が逆になりました。`,
  ]};
 }

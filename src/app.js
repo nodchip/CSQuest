@@ -11375,7 +11375,7 @@ const operationTrials={
  'radix-distribution':{button:'archive-distribution-trial',label:'桁ごとに仕分ける',success:'２桁の札を番号順に並べました',run:runRadixDistribution},
  'bucket-distribution':{button:'archive-distribution-trial',label:'２つの列を箱に分ける',success:'箱の中も番号順に整えました',run:runBucketDistribution},
  'cost-distribution':{button:'archive-distribution-trial',label:'仕分けの手間を比べる',success:'仕分けの手間を決める条件が分かりました',run:runDistributionCosts},
- 'build-heap-work':{button:'archive-heap-work-trial',label:'山を組み立てる',success:'最大ヒープを作れました',run:runHeapBuild},
+ 'build-heap-work':{button:'archive-heap-work-trial',label:'山を組み立てる',success:'上ほど数字が大きい棚を作れました',run:runHeapBuild},
  'extract-heap-work':{button:'archive-heap-work-trial',label:'この順で取り出す',success:'同じ箱で位置を確定できました',run:runHeapExtract},
  'ties-heap-work':{button:'archive-heap-work-trial',label:'同じ値の札で試す',success:'同じ値の順序を確かめました',run:runHeapOrder},
  'measure-heap-work':{button:'archive-heap-work-trial',label:'枚数を変えて試す',success:'構築と整え直しの手間を比べました',run:runHeapCosts},

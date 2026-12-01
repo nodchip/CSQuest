@@ -36,7 +36,7 @@ async page=>{
    };
    await resume();await open();await quest.click();
    await choose([1]);await trial.focus();await p.keyboard.press('Space');
-   if(!(await report.innerText()).includes('最大ヒープになっていません'))throw Error('root-only counterexample missing');
+   if(!(await report.innerText()).includes('上に大きい値を置く約束が守られていません'))throw Error('root-only counterexample missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await choose([1,0]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('山を組み立てる'))throw Error('accepted without trial');

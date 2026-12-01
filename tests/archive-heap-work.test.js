@@ -25,7 +25,7 @@ test('heap building and extraction preserve the active heap, sorted suffix and a
   }
   inputs=inputs.flatMap(input=>[0,1,2].map(value=>[...input,value]));
  }
- assert.match(runHeapBuild([1]).lines.at(-1),/最大ヒープになっていません/);
+ assert.match(runHeapBuild([1]).lines.at(-1),/上に大きい値を置く約束が守られていません/);
  assert.match(runHeapBuild([0]).lines.at(-1),/根の 7 が全体の最大/);
  assert.match(runHeapOrder([1]).lines[1],/1・2B・2A/);
 });
