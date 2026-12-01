@@ -7831,9 +7831,14 @@ export const newEntrances={
    {...scenario("いくつもの計算係が使う道具を、急な知らせを受けた係も使います。同時に使うことになったとき、何を確かめますか？",workshopKeepTwoForgesWorkingSafelyTrials.rules.choices,[workshopKeepTwoForgesWorkingSafelyTrials.rules.answer],"呼出しごとに置く記録と、みんなで使うものを分けます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-rules"},
   ]},
  'workshop-wait-for-the-apprentice-to-finish':{region:'workshop',title:"見習いが仕事を終えるのを待ち、結果を受け取る",goal:"作業が進める状態を追い、仕事の開始と終了を待つ操作を選ぼう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"実行可能になった仕事は、必ずその場で中央の計算台を使い始めます。","2":"台帳を待っている間、作業は中央の計算台で命令を進め続けます。"},
+   1:{"0":"二つの仕事で積んだ作業机も、どの指示から再開するかも、必ず一つにまとめます。","1":"管理役が動かす一つの仕事の流れには、どこから再開するかを知る情報が必要ありません。","2":"どの指示を実行するかや積んだ作業机は仕事ごとに持ち、同じ作業場の道具は共同で使います。"},
+   3:{"1":"先に detach で終わりを待たないと決めても、あとでその仕事を join で待って結果を受け取れます。"},
+  },
   endingAlt:"工房で見習いが注文を仕上げ、仕事の終わりを待っていた親方に結果を渡している。",
   intro:"見習いに一つずつ作業を頼みます。台帳の到着を待つ見習い、今仕事を進められる見習い、すでに仕事を終えた見習いがいます。誰から結果を受け取れるか確かめましょう。",
-  lesson:"スレッドには、開始前、実行できる状態、実行中、待機中、終了などの状態があります。実行する場所やスタックを個別に持ち、同じプロセスの資源を共有できます。joinは終了を待つために使います。POSIXのdetachは、スレッドが終わってから資源を回収する指定です。",
+  lesson:"スレッドには、開始前、実行できる状態、実行中、待機中、終了などの状態があります。実行する場所やスタックを個別に持ち、同じプロセスの資源を共有できます。joinは終了を待つために使います。POSIXのdetachは、スレッドが終わってから資源を回収する指定です。実行可能なスレッドはCPUの割り当てを待つことがあり、待機中のスレッドは命令を実行しません。",
   scenarios:[
    {...scenario("台帳を待っている作業が、知らせを受けた後にどの状態へ移りますか？",workshopWaitForTheApprenticeToFinishTrials.life.choices,[workshopWaitForTheApprenticeToFinishTrials.life.answer],"実行可能になった時間と、実際に始まった時間を分けます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-life"},
    {...scenario("作業がいったん止まっても続けられるように、何を持たせますか？",workshopWaitForTheApprenticeToFinishTrials.structure.choices,[workshopWaitForTheApprenticeToFinishTrials.structure.answer],"作業ごとの記録と、プロセス全体の資源を分けます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-structure"},
