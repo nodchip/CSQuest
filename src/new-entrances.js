@@ -7075,10 +7075,16 @@ export const newEntrances={
    {...scenario("千件のうち一件しかない遅い経路も、全体に影響しますか？",workshopTrackTheSlowPathTrials.cost.choices,[workshopTrackTheSlowPathTrials.cost.answer],"回数だけでなく、一件の費用を掛けます。"),operationTrial:"fpl-workshop-track-the-slow-path-cost"},
   ]},
  'workshop-listen-for-the-busy-step':{region:'workshop',title:"二つの道具で、工房の装置が時間を使う場所を調べる",goal:"板を加工する仕事と集計する仕事を測り、どちらに時間がかかるかを確かめる",person:'lira',
+  choiceLabels:{
+   0:{"0":"初めから終わりまでの時間だけで、どの手順が計算台を最も長く使ったか分かります。","1":"最初に動いた手順が、どんな場合でもいちばん長く計算台を使います。","2":"初めから終わりまでの時間は時計で測る。計算台で何に時間がかかったかは、何をしていたかを間を置いて記録して調べる。"},
+   1:{"2":"時計を読まず、指示書の行数だけから時間を出します。"},
+   2:{"0":"板を処理する手順が何度も控えに出てくるので、今回、計算台が何に時間を使ったかを調べるときの第一候補です。"},
+   3:{"0":"計算台で進んでいた仕事の控えだけで待ち時間も分かるので、他の測定は要りません。","1":"計算台が実際に働いた時間と経過時間を比べ、通信などで待つ場合は待ちの記録も調べます。"},
+  },
   endingAlt:"工房の係が、機械のどの部品が長く動いていたか測定の道具で見る。",
   intro:"板を加工する仕事と、できた板を数える仕事があるの。装置が遅くなったけれど、どちらに時間がかかっているのか見てくれる？",
   briefing:"加工と集計の二つの区間を測り、CPUでどの関数が動いていたかを記録した結果と照らし合わせます。",
-  lesson:"時間を測る道具は、処理の始めと終わりから経過時間を知るのに使います。CPUプロファイラーは、一定間隔で実行場所を記録し、時間を占める処理を探します。待ちの時間を含むか、短い仕事を観察できるかは道具によって異なります。",
+  lesson:"時間を測る道具は、処理の始めと終わりから経過時間を知るのに使います。CPUプロファイラーは、一定間隔で実行場所を記録し、時間を占める処理を探します。待ちの時間を含むか、短い仕事を観察できるかは道具によって異なります。プログラムの行数だけから実行時間は判断できません。何度実行したか、何を待ったか、実際にどこで時間を使ったかを測ります。",
   scenarios:[
    {...scenario("待っていた長さと、装置が実際に仕事をしていた場所を、どうやって調べますか？",workshopListenForTheBusyStepTrials.purposes.choices,[workshopListenForTheBusyStepTrials.purposes.answer],"二つの問いで残したい記録が違います。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-purposes"},
    {...scenario("板の処理と集計の長さを分けて測るにはどうしますか？",workshopListenForTheBusyStepTrials.measure.choices,[workshopListenForTheBusyStepTrials.measure.answer],"二つの区間に境目を置きます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-measure"},
