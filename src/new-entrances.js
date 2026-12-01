@@ -6872,7 +6872,7 @@ export const newEntrances={
  'workshop-reviewed-suggestions':{region:'workshop',title:'生成された道具を使う前に確かめる',goal:'受付に必要な条件を伝え、三つの提案を試して選ぼう。',person:'lira',
   endingAlt:'工房で見習いが三つの仕掛けに同じ札を入れ、結果の並びを見比べる。',
   intro:'ギルドの受付から、同じ名前の札をまとめる道具を頼まれたの。仕掛けが考えた案が三つあるから、受付の仕事に合うか一つずつ試してくれる？',
-  briefing:'三つの案は生成AIが作ったものです。空白を残す案や名前順に並べる案があるので、必要な条件を決め、実際に試してから使う案を選びます。',
+  briefing:'書き方の案を作る道具から、三つの案が届きました。余分な空白が残る案や名前順に並べる案もあります。必要な条件を決め、試してから選びましょう。',
   lesson:'生成AIに処理を作らせるときは、入力と期待する出力、保つべき順序などを具体的に伝えます。提案を選ぶときは、間違いが現れる入力を用意し、処理の手順と試験の両方を確かめます。扱う範囲は、決めた条件と確かめた例に合わせて記録します。',
   scenarios:[
    {...scenario('受付に必要な処理を提案してもらいます。何を伝えますか？',workshopReviewedSuggestionsTrials.request.choices,[workshopReviewedSuggestionsTrials.request.answer],'何を捨てるか、どの順で返すか、元の記録を変更してよいかを考えます。'),operationTrial:'fpl-workshop-reviewed-suggestions-request'},
