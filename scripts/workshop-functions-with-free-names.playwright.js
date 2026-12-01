@@ -47,7 +47,7 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage="preserve free names and reduce an application to normal form";
-   await answer([0]);await mustShow("新しい束縛");await check();
+   await answer([0]);await mustShow("内側で決めた同じ名前");await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
    await choice(0).click();
    await answer([1]);await mustShow("λz.y");await check();
