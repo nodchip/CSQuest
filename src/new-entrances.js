@@ -5395,13 +5395,16 @@ export const newEntrances={
    {...scenario('道具の後で仕様を変えます。静的な検査の利点と、実行で調べる必要があることを選びましょう。',workshopTypingTimeTrials.evidence.choices,[workshopTypingTimeTrials.evidence.answer],'型の約束を守れることと、仕様どおりの答えになることを分けます。'),operationTrial:'fpl-workshop-typing-time-evidence'},
   ]},
  'workshop-shared-pouch':{region:'workshop',title:'数と灯りに同じ袋の設計を使う',goal:"一つの袋の作り方を使い、入れた品と同じ種類のものを先頭から取り出す",person:'lira',
+  choiceLabels:{
+   1:{"1":"受け取る列と返す答えに同じ T を使う preview<T>(values: &[T]) -> Option<&T> を選びます","2":"受け取る値の種類 T と関係のない種類を答えに決め、どんな列を渡されてもその答えを返します"},
+  },
   endingAlt:'精霊の工房でリラが共通の袋の型紙を持ち、旅人が数の石と灯りを別々の袋に入れる。',
   intro:"リラは、数の石を運ぶ袋と灯りを運ぶ袋を、同じ仕組みで作りたいそうです。袋ごとに入れられる品を決め、先頭に何があるか調べられるようにしましょう。",
   lesson:'ジェネリックな型や関数では、型の一部を型変数 T にし、使うときに具体的な型を決めます。同じ T を使う場所は一回の呼出しでそろえます。Rust の Vec はこの考え方で再利用できます。大小比較などの操作が必要なときは、T にその操作を持つという条件を付けられます。',
   scenarios:[
    {...scenario('数用と灯り用の袋を一つずつ作ります。両方で仕組みを使い回す方法を選びましょう。',workshopSharedPouchTrials.design.choices,[workshopSharedPouchTrials.design.answer],'袋の設計を共通にすることと、中身の種類を決めることを分けます。'),operationTrial:'fpl-workshop-shared-pouch-design'},
    {...scenario("並びの先頭にある品を知らせる道具を作ります。並びに品が一つもないときもあります。受け取れるものと返せるものを、どう約束しますか？",workshopSharedPouchTrials.contract.choices,[workshopSharedPouchTrials.contract.answer],'同じTを使えば、先頭の参照の型は渡した列の要素とそろいます。'),operationTrial:'fpl-workshop-shared-pouch-contract'},
-   {...scenario('Rust の Vec で、数2・3の列と、点灯・消灯の列を作ります。同じライブラリのどの使い方が合いますか？',workshopSharedPouchTrials.collection.choices,[workshopSharedPouchTrials.collection.answer],'設計は同じで、どの要素を追加できるかはそれぞれの型で決まります。'),operationTrial:'fpl-workshop-shared-pouch-collection'},
+   {...scenario('Rust の Vec で数2・3の列と、点灯・消灯の列を作ります。同じ道具でそれぞれを作るには、どう使いますか？',workshopSharedPouchTrials.collection.choices,[workshopSharedPouchTrials.collection.answer],'設計は同じで、どの要素を追加できるかはそれぞれの型で決まります。'),operationTrial:'fpl-workshop-shared-pouch-collection'},
    {...scenario('先頭を取り出す道具と、二品の大小を小なりで比べる道具を作ります。それぞれ T にどんな条件が必要ですか？',workshopSharedPouchTrials.bound.choices,[workshopSharedPouchTrials.bound.answer],'先頭を取る処理は、要素に大小があるかを使うでしょうか。'),operationTrial:'fpl-workshop-shared-pouch-bound'},
   ]},
  'workshop-lamp-dispatch':{region:'workshop',title:'灯りの札から動く手順を選ぶ',goal:"同じ品を異なる約束で扱い、どの時点で使う手順が決まるかを調べる",person:'lira',
