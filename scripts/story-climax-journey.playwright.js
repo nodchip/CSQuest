@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path":[["other:a", "run", "other:b", "run"], ["steps:0", "run", "steps:1", "run"], ["rate:small", "run", "rate:large", "run"]],
+  "workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct":[["panel:left", "run", "panel:right", "run", "panel:even", "run"], ["panel:left", "split:even", "run", "panel:even", "run", "panel:left", "split:left", "run", "panel:even", "run"], ["keep:sum", "run", "keep:sides", "run"]],
+  "workshop-train-a-shape-generator-and-check-its-variety":[["style:one", "steps:0", "run", "steps:2", "run", "style:mixed", "steps:0", "run"], ["style:one", "run", "style:mixed", "run", "style:rough", "run"], ["train:clean", "test:clean", "run", "test:faint", "run", "train:mixed", "run", "test:clean", "run"]],
   "workshop-check-real-handwriting-data-for-bias-at-each-decision-stage":[["test:unseen", "run", "test:copied", "run"], ["strokes:normal", "digit:3", "run", "strokes:thin", "run", "digit:5", "run", "digit:8", "run"], ["review:auto", "run", "review:hand", "run"]],
   "workshop-read-a-convolution-filter-and-reuse-it-across-an-image":[["image:rise", "run", "image:fall", "run", "image:even", "run"], ["edge:left", "run", "edge:right", "run"], ["shape:stripe", "run", "shape:square", "run"]],
   "workshop-compare-recurrent-memory-causal-attention-and-generative-output":[["row:early", "run", "row:late", "run"], ["scope:past", "run", "scope:all", "run"], ["device:memory", "row:early", "run", "device:refer", "run", "row:late", "run", "device:memory", "run"]],
