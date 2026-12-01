@@ -13996,10 +13996,13 @@ export const newEntrances={
    {...scenario("本流を進めながら公開済み版を直すには、どの枝で何をしますか？",branchingAndRepositoryModels.review.choices,[branchingAndRepositoryModels.review.answer],"開発と公開済みの保守"),operationTrial:"fpl-workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work-review"},
   ]},
  'workshop-compare-git-merge-and-rebase-with-the-same-final-tree':{region:'workshop',title:"二人が直した案内と、直した跡を比べる",goal:"二人の修正を合わせ、案内の出来上がりと変更の記録を比べる",person:'lira',
+  choiceLabels:{
+   0:{"1":"最後の記録が同じなので、双方の最後の変更に付いた番号も必ず同じと考える"},
+  },
   endingAlt:"一方は営業時間を、もう一方は進む道を変更しました。Gitで二つの方法を試すと、できたファイルは同じでも履歴が違いました。",
   intro:"二人が同じ案内を直してくれたの。一人は開いている時間を、もう一人は通る道を直したのよ。出来上がりが同じでも、直した跡がどう残るか見てみよう。",
   briefing:"Gitでマージとリベースを試し、最終的なファイルが同じ場合でも、履歴に違いがあることを確かめます。",
-  lesson:"マージとリベースは変更を合わせる方法ですが、履歴の親とコミットの識別子が異なります。マージで二つの流れを結ぶ方法と、未共有の変更を別の基点へ作り直す方法を、共有と方針に合わせて選びます。結果は試験します。",
+  lesson:"マージとリベースは変更を合わせる方法ですが、履歴の親とコミットの識別子が異なります。マージで二つの流れを結ぶ方法と、未共有の変更を別の基点へ作り直す方法を、共有と方針に合わせて選びます。結果は試験します。最後のファイルの内容が同じでも、親のコミットが異なればコミット識別子も異なります。",
   scenarios:[
    {...scenario("二つの方法を試すと、作業中の中身と、これまでの変更の記録はそれぞれどうなりましたか？",compareMergeAndRebaseHistory.observe.choices,[compareMergeAndRebaseHistory.observe.answer],"実Gitで二通りを試した結果"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-observe"},
    {...scenario("手元だけの作業と共有済みの作業では、何を確かめて選びますか？",compareMergeAndRebaseHistory.review.choices,[compareMergeAndRebaseHistory.review.answer],"どの履歴を使うか"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-review"},
