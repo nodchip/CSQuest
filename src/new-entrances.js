@@ -8504,7 +8504,7 @@ export const newEntrances={
   intro:"同じ建物の中で、いくつもの工房が仕事をしています。普段の作業に使う鍵と、建物全体を管理する鍵を分け、どの工房にも必要な分の資源だけを渡しましょう。",
   lesson:"仮想機械やコンテナの中の処理が、意図しない範囲まで届くことを防ぎます。共有するカーネルや仮想装置、ファイル、ホストの管理機能を分け、役割に必要な権限だけを渡します。許可された仕事ができ、設定した境界が保たれているかを確認します。",
   scenarios:[
-   {...scenario("管理の土台を共用する場合と、設備の動きごと別にする場合では、どこで隣の仕事と分かれますか？",workshopKeepTheHostAndEachGuestProtectedTrials.surface.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.surface.answer],"共有するカーネル、仮想装置、管理の入口を分けて見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-surface"},
+   {...scenario("管理の土台を共用する場合と、設備の動きごと別にする場合では、どこで隣の仕事と分かれますか？",workshopKeepTheHostAndEachGuestProtectedTrials.surface.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.surface.answer],"共同で使う管理の土台、借りた設備の動き、管理する人が使う入口を分けて見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-surface"},
    {...scenario("工房の仕事を続けるため、何への操作だけを許しますか？",workshopKeepTheHostAndEachGuestProtectedTrials.capability.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.capability.answer],"読む記録、必要な通信、装置が使う記憶を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-capability"},
    {...scenario("新しい環境の設定が、予定した範囲で機能しているかどう確かめますか？",workshopKeepTheHostAndEachGuestProtectedTrials.assessment.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.assessment.answer],"通常の作業と、他の工房や管理の入口を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-assessment"},
    {...scenario("設備の動きごと別にする仕組み、管理の土台を共用する仕組み、実物の装置では、何をどう守りますか？",workshopKeepTheHostAndEachGuestProtectedTrials.layers.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.layers.answer],"どの層への保護なのか、管理するものを確認します。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-layers"},
