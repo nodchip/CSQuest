@@ -11386,6 +11386,9 @@ export const newEntrances={
    {...scenario("温度を下げる二つのやり方を、どんな条件で比較しますか？",annealingScheduleCases.compareRuns.choices,[annealingScheduleCases.compareRuns.answer],"温度を下げる案を比較する"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-compareRuns"},
   ]},
  'workshop-test-a-new-lantern-pattern-from-two-parent-patterns':{region:'workshop',title:"二つの灯りの並びから新しい候補を試す",resultTitle:"灯りの組み合わせから、次に試す模様を選べました",goal:"並びと評価を表し、組み合わせて得た候補を試し、他の探索方法と使える条件を比べましょう。",person:'lira',
+  choiceLabels:{
+   2:{"1":"二つの親から新しい模様を作ってよいものを選び続ける方法なら、全部を試したときと必ず同じ答えが、短い時間で出る"},
+  },
   endingAlt:"工房の見習いが、木の梁に並べた灯りの覆いを変えて、二つの模様を見比べています。",
   intro:"祭りで四つの灯りを決めた並びにしたいと相談されました。いくつかの並びを残し、部分を組み合わせたり、一つの灯りを変えたりします。",
   lesson:"遺伝的アルゴリズムでは、候補の表し方と評価を決め、選んだ候補の交叉や変異で新しい候補を作ります。最適を確認できる条件や、変化の向きを使える場合と比べて手法を選びます。",
