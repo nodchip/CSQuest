@@ -10875,6 +10875,9 @@ export const newEntrances={
    {...scenario("固定の種で試した値と、全通りで得た値は同じですか？",randomizedCutExpectation.sample.choices,[randomizedCutExpectation.sample.answer],"有限回の試行の結果と、全候補から計算した値を比べます。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-sample"},
   ]},
  'workshop-review-why-each-method-fits-its-problem':{region:'workshop',title:"小さな問いへの分け方で解法を見分ける",resultTitle:"手順を見て、どの考え方を使ったか説明できました",goal:"小さい問いの使い方、途中の判断、必要な費用で手法を分類しよう。",person:'lira',
+  choiceLabels:{
+   4:{"1":"渡す値と答えをそろえ、同じ操作を繰り返す方法と、残りの仕事を同じ手順に頼む方法で、どこで終わり、途中に何を覚えるか比べる"},
+  },
   endingAlt:"書庫の展示で、工房の係が計算手順ごとの途中経過を並べ直し、同じ問いを解く別の方法を見比べている。",
   intro:"工房で行ったいくつかの仕事を、手順を見ながら整理します。似た道具を使っても、候補や途中の結果を扱う方法はどう違うでしょう。",
   lesson:"アルゴリズムの考え方は、問題を小さくする数、途中で保存する性質、同じ結果を再利用するかなどから判断できます。一つの問題に複数の方法を使える場合もあります。例の名前に頼らず、手順のどこがその考え方に当てはまり、どの条件で使えるかを確かめます。",
