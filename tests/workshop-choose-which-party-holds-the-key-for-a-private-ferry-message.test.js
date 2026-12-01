@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=ferrySecretAndPublicKeys;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["東と西があらかじめ同じ秘密を持つ","送る側が正規の受取人の公開鍵、受取人が対になる秘密鍵を持つ","西の公開鍵が登録簿の正規の鍵であることを確認"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["必要な相手だけが復号できる","認証済みの東の鍵と署名やプロトコルを使う","文に入れる情報、外から見える宛先、保管期間も別に決める"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["必要な相手だけが復号できる","確かに東のものだと分かった鍵と、署名や決められた受け渡しの手順を使う","文に入れる情報、外から見える宛先、保管期間も別に決める"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
