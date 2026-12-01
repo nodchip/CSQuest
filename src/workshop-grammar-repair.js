@@ -6,7 +6,7 @@ const leftRecursive={E:[['E','-','num'],['num']]};
 const before=createPredictionTable(leftRecursive,'E'),after=createPredictionTable(transformed,'E');
 const generation={
  caption:'変換の前後で同じ長さの巻物を作る',
- columns:['数字の回数','左再帰の並び（aを数字の位置に置く）','変換後の並び'],
+ columns:['数字の回数','左から同じ決まりを繰り返す列（aを数字の位置に置く）','変換後の並び'],
  rows:[1,2,3].map(count=>[
   String(count),priorTrace('left',[...Array(count-1).fill('grow'),'base']).map(word=>word.replaceAll('+','-')).join(' ⇒ '),
   priorTrace('right',['begin',...Array(count-1).fill('add'),'end']).map(word=>word.replaceAll('+','-')).join(' ⇒ '),
@@ -14,8 +14,8 @@ const generation={
 };
 const stuck=parserTrace('left',6);
 const parser={
- caption:'左再帰を取り除くと、先読み表と読み方が変わる',
- columns:['状態','左再帰の E → E - num | num','変換後の E → num R、R → - num R | ε'],
+ caption:'左から同じ仕事を頼む決まりを組み替え、次の札で進み方を決める',
+ columns:['状態','左から同じ仕事を頼む E → E - num | num','変換後の E → num R、R → - num R | ε'],
  rows:[
   ['E の先読みが num',String(before.E.get('num').length)+'候補が衝突','E → num R を使う'],
   ['次に見る札で進めるか','6回展開しても残る入力は '+stuck.input.replace('+','-')+' のまま',

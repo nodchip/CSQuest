@@ -442,7 +442,7 @@
       "files": {
         "src/left-recursion.js": "ff899a29afd6a6584a3f4e8960f24efd703fca7b1fc02a7af923ff5b34c5a91a",
         "tests/left-recursion.test.js": "4b2a91b48b5c69e3a6df526b4c8811ce1150fe2b5efa1a37ffb5a3b9d642ea31",
-        "src/workshop-grammar-repair.js": "524caf754b437c6f2a9a987157f814478a237bce6db8c8312fd0693ab732eaa3",
+        "src/workshop-grammar-repair.js": "12f867344b9369e556e6e6eafd7d0643f968ac64012a42de4b7b57fae0a83d22",
         "tests/workshop-grammar-repair.test.js": "766aeedad8cba538826d315f16cb0ef16376cbbe1bd0c28841a80d8eb6e955fb"
       }
     },
