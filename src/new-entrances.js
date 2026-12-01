@@ -8808,9 +8808,12 @@ export const newEntrances={
    {...scenario("機械語と記号表記が合うか、どう調べますか？",fieldsOnInstructionPlate.check.choices,[fieldsOnInstructionPlate.check.answer],"読む機械の命令セットが決まっている必要があります。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-check"},
   ]},
  'workshop-turn-a-rule-into-orders-for-the-shutter':{region:'workshop',title:"温度で決めた手順を、計算台の命令にする",goal:"条件で分かれる手順を実際の命令に対応づけ、出力が変わる境界を確かめよう。",person:'lira',
+  choiceLabels:{
+   3:{"0":"試すための箱で正しく動けば、どの装置でも同じ番地に書けば動く","2":"番地を指定して装置に読み書きする方法では、どんな装置でも手元の箱は読み取り専用である"},
+  },
   endingAlt:"温室の計算台を前に、職人が温度の針を見て二つの操作を使い分けている。",
   intro:"温室に、温度に合わせて窓を動かす仕組みを追加します。人が書いた条件が、計算台が読む命令のどこに現れるかを探します。温度19と20で窓の指示が変わるか確かめましょう。",
-  lesson:"一つの条件文は、値を読む命令、比較や分岐、出力へ書く命令などに分かれます。装置が使うアドレスを指定して入出力する方式もあります。命令の読み書きがどの値や装置に届くかを、配置や仕様から確認します。",
+  lesson:"一つの条件文は、値を読む命令、比較や分岐、出力へ書く命令などに分かれます。装置が使うアドレスを指定して入出力する方式もあります。命令の読み書きがどの値や装置に届くかを、配置や仕様から確認します。試験用の変数の番地と、実際の入出力装置へつながる番地は別に確かめます。メモリマップドI/Oでは、装置のレジスタを番地で指定します。読み取り専用か書き込み可能かは装置の仕様で確認します。",
   scenarios:[
    {...scenario("「温度が20未満」は、どの命令に対応しますか？",ordersForTheShutter.read.choices,[ordersForTheShutter.read.answer],"19より大きいかを比較すると、反対側の経路を選べます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-read"},
    {...scenario("19と20で、どの設定を読み、何を書きますか？",ordersForTheShutter.cold.choices,[ordersForTheShutter.cold.answer],"飛ぶかどうかを決めてから、経路の設定を見ます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-cold"},
