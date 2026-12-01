@@ -7593,6 +7593,9 @@ export const newEntrances={
    {...scenario("新しい装置Bに替えても、古い道具が同じ方法で点灯を頼むには？",workshopTheSameSystemInDifferentPlacesTrials.devices.choices,[workshopTheSameSystemInDifferentPlacesTrials.devices.answer],"使う人との約束と、装置に合わせる仕事を分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-devices"},
   ]},
  'workshop-choose-a-plan-for-each-machine':{region:'workshop',title:"期限を守る装置、持ち運ぶ道具、受付に合う設計を選ぶ",goal:"守る条件を決めてから、処理の速さや電力との兼ね合いを調べよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"同じ作業台の管理役なら、時刻の制御、電力、複数の人の受付はすべて同じ数で判断します。"},
+  },
   endingAlt:"工房の仲間が、時刻どおりに動く小型装置、携帯用の灯り、何件も受ける受付をそれぞれ試す。",
   intro:"工房は庭の制御、持ち運ぶ灯り、旅人の受付を作ります。庭では決まった時刻に動く必要があり、灯りは電池を使います。受付は正しい依頼を守りながら、忙しい時間に返事を届けます。何を優先して設計するかを決めてください。",
   lesson:"OSを設計するときは、効率、堅牢性、互換性、移植性、電力、安全性などを用途に合わせて比べます。リアルタイムでは締切、持ち運ぶ機器では電力と応答、サーバーでは処理量と遅い返事、保護の条件が効きます。必要な条件を保つ選択肢の中で、費用を比べます。",
