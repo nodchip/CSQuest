@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopCheckThePublicRepairNoticeTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
  assert.deepEqual(trials.visible.run([trials.visible.answer].flat()).plot.rows.map(r=>r[0]),["ソースと変更の記録","提供元の更新のお知らせ","修正コード"]);
- assert.deepEqual(trials.evidence.run([trials.evidence.answer].flat()).plot.rows.map(r=>r[0]),["カーネルの機能に関係する報告","修正が公開された","更新したと担当から返事があった"]);
+ assert.deepEqual(trials.evidence.run([trials.evidence.answer].flat()).plot.rows.map(r=>r[0]),["管理の土台の働きに関する報告","修正が公開された","更新したと担当から返事があった"]);
  assert.deepEqual(trials.response.run([trials.response.answer].flat()).plot.rows.map(r=>r[0]),["公開済みの問題の影響が分かった","以前にない問題だと思われる","修正後に別の仕事へ影響が出た"]);
  assert.deepEqual(trials.balance.run([trials.balance.answer].flat()).plot.rows.map(r=>r[2]),["実際にどれだけ検査され、担当が修正できるか","互換性と必要なテスト、利用中の版と更新の有無","作業の時間と障害の後に戻せる備え"]);
 });
