@@ -9247,9 +9247,13 @@ export const newEntrances={
    {...scenario("12 msを目指した台が、追加の試行では13 msだったらどうしますか？",learnOrdersForDesign.verify.choices,[learnOrdersForDesign.verify.answer],"予測の値と、実際に使う条件の試行を分けます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-verify"},
   ]},
  'workshop-send-only-the-total-from-the-store-room':{region:'workshop',title:"記録庫で合計を作って送る",resultTitle:"記録庫から小さな合計が届きました",goal:"元の記録の近くで合計を作り、運ぶ量を減らせる条件を調べよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"中央の計算台がすべての元の値を読むので、部分和を使っても荷の量は同じ","2":"元の値を先に中央の計算台へ移してから記録庫へ送り直す"},
+   1:{"1":"記憶の近くに置けば、中央の計算台の全ての命令を同じ精度で使える","2":"どの方式も、全部の値を中央の計算台へ移してから足す"},
+  },
   endingAlt:"工房の記録庫で、係が色付きの石を棚から移さず、各棚で数えた小さな合計箱だけを運んでいる。",
   intro:"たくさんの記録を荷車に載せると時間がかかります。工房が合計だけを知りたい日には、元の記録を持つ場所で先に足せるか試しましょう。",
-  lesson:"メモリ内処理は、データが置かれた場所の中や近くで計算して、移動を減らす考え方です。結果が小さくまとまる仕事で効果を得やすくなります。使える演算、データを更新した時の同期、準備と最後の処理、装置間の通信も確認します。",
+  lesson:"メモリ内処理は、データが置かれた場所の中や近くで計算して、移動を減らす考え方です。結果が小さくまとまる仕事で効果を得やすくなります。使える演算、データを更新した時の同期、準備と最後の処理、装置間の通信も確認します。メモリの近くで部分和を作り、その結果だけをCPUに渡すと、元の値をすべて運ぶより転送量を減らせます。",
   scenarios:[
    {...scenario("同じ合計を作るために、記録庫から何を運びますか？",totalFromStoreRoom.payload.choices,[totalFromStoreRoom.payload.answer],"工房が使うのは全ての内訳か、最後の合計だけか見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-payload"},
    {...scenario("記憶の近くで行う計算にはどんな方法がありますか？",totalFromStoreRoom.where.choices,[totalFromStoreRoom.where.answer],"どこに演算器を置き、使える演算がどう変わるかを見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-where"},
