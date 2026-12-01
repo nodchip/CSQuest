@@ -8302,6 +8302,9 @@ export const newEntrances={
    {...scenario("同じ指示書を別の機械や違う決まりの作業場へ移します。そのまま使えるか、何を確かめますか？",workshopRunTheSamePlanWithDifferentToolsTrials.select.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.select.answer],"命令、ファイルと通信、使う窓口を分けて用意します。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-select"},
   ]},
  'workshop-measure-what-the-virtual-workroom-adds':{region:'workshop',title:"別の工房として動かしたときに増える時間を測る",goal:"計算、記憶、装置を分け、同じ仕事で増える費用を比べよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"別の作業場を用意したことで増えた負担を調べるなら、計算台で整数の計算を一度測れば十分です。","2":"中央の計算台での計算、記録棚での読み書き、装置との受け渡しのどの仕事で負担が増えるかを分けて調べます。"},
+  },
   endingAlt:"工房の仲間が作業を終えた品をそろえながら、砂時計で手順ごとにかかる時間を見ている。",
   intro:"別々の工房として一つの機械を使うようになり、注文によって仕上がる時間が変わりました。道具が計算する時間と、建物の管理係に頼んで返事を待つ時間を分けて数えましょう。",
   lesson:"仮想化の費用には、CPUが管理側へ処理を渡す回数、番地の変換、装置の処理や待ち時間があります。同じ結果になる仕事を比べ、どこで追加の費用が発生するかを調べます。依頼をまとめると回数は減りますが、最初の依頼を待たせることがあります。",
