@@ -21,7 +21,7 @@ export const pumpContextCards=[
  'v と y の間が何文字離れても、分け方として使える',
 ];
 export const pumpContrastCards=[
- 'aabb から a だけを取り除く分け方が失敗したので、この言語は文脈自由ではない',
+ 'aabb から a だけを取り除く一通りが失敗したので、入れ子の決まりではこの並びを表せない',
  '隣り合う a と b を一つずつ、同じ回数だけ繰り返せば同数のまま',
  '補題を否定するには、条件に合う分け方を一つ残らず退ける必要がある',
  '前後の a と b が同数かどうかは、文字を伸縮しても必ず同じ',
@@ -35,7 +35,7 @@ export const pumpConverseCards=[
 
 const exact=(choice,expected)=>choice.length===expected.length&&expected.every(i=>choice.includes(i));
 const verdict=accepted=>accepted?'条件に合う':'条件から外れる';
-const print=word=>word||'ε';
+const print=word=>word||'何も書いていない列';
 
 export function regularPumpSplits(p){
  return Array.from({length:p},(_,start)=>Array.from({length:p-start},(_,length)=>regularPump(p,start,length+1,0))).flat();
@@ -58,7 +58,7 @@ export function runPumpOrder(choice){
   'まず補題の p が示され、こちらがその p に合わせて巻物を選びます。',
   '相手が許された分け方を選びます。こちらは、その分け方を壊す回数を最後に選びます。',
   '許された分け方が一つでもすべての回数に耐えれば、その巻物だけで補題を否定することはできません。',
-  '有限状態では同じ状態に戻る道を、文脈自由文法では生成の途中で同じ非終端記号に戻る部分を繰り返せます。',
+  '部屋をたどる門では同じ部屋に戻る道を、入れ子の決まりでは中を広げて同じ書き換えの印に戻る部分を繰り返せます。',
  ]};
 }
 
