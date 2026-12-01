@@ -15915,9 +15915,13 @@ export const newEntrances={
    {...scenario("旅人が人数を選んで送りました。空席を確定する処理はどこで行いますか？",webLanguageRoles.review.choices,[webLanguageRoles.review.answer],"画面と受付"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-review"},
   ]},
  'workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services':{region:'workshop',title:"案内の規模に合う作り方と、どこに置くかを選ぼう",goal:"作る枠組みと、データや実行を置く場所を分けて比べます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"案内を作る共通の仕掛けを借りなければ、読むだけの文書も一枚も閲覧できない"},
+   1:{"0":"遠くに設備を借りれば、記録してよい範囲、案内の制作に使える働き、使う料金まで自動で決まる"},
+  },
   endingAlt:"最初は変わらない時刻表を置きます。次に窓口や便ごとに違う画面を作り、毎日更新する役割も増えます。",
   intro:"最初は変わらない時刻表を置きます。次に窓口や便ごとに違う画面を作り、毎日更新する役割も増えます。",
-  lesson:"Web の枠組みは、共通の部品、経路、データ取得、ページの出力などを助けます。サイトが必要とする働きを先に決め、公開や受付を動かす基盤と、運用する責任を合わせます。",
+  lesson:"Web の枠組みは、共通の部品、経路、データ取得、ページの出力などを助けます。サイトが必要とする働きを先に決め、公開や受付を動かす基盤と、運用する責任を合わせます。静的HTMLなら、フレームワークを使わずにブラウザーで表示できます。クラウドを使う場合も、保管する場所や使える機能、料金を確認します。",
   scenarios:[
    {...scenario("一枚の案内と、役によって毎回違う受付画面では、同じ構成を使う必要がありますか？",webFrameworkHostingChoices.observe.choices,[webFrameworkHostingChoices.observe.answer],"作り方の比較"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-observe"},
    {...scenario("基盤を外に置く場合、何を任せて何を確かめますか？",webFrameworkHostingChoices.review.choices,[webFrameworkHostingChoices.review.answer],"置き場所と担当"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-review"},
