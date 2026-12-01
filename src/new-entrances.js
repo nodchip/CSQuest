@@ -6853,9 +6853,15 @@ export const newEntrances={
    {...scenario("XOR、AND、ORをどこにつないで加算器にしますか？",workshopSumAndCarryGatesTrials.build.choices,[workshopSumAndCarryGatesTrials.build.answer],"PはAとBのどちらか片方だけが1のとき立つ途中の信号です。"),operationTrial:"fpl-workshop-sum-and-carry-gates-build"},
   ]},
  'workshop-layers-of-a-tool':{region:'workshop',title:"工房の在庫を読む道具を四つの層に分ける",goal:"画面から台帳のある装置まで、どこで何を引き受けるか確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"借りた道具へ台帳を渡す。受け取る答えが、在庫の値、記録なし、書き方の間違いのどれかを分けます。"},
+   1:{"0":"機械の部品が帳面の名前を決め、使う人の道具が指示や記録の置き場所を管理します。","1":"作業台の管理役を通さず、使う人の道具の表示が装置の信号を読みます。","2":"指示を読み取る道具が、使う人の道具を動かす。作業台の管理役を通して、装置で計算したり値を受け渡したりする。"},
+   2:{"0":"管理役に、指定した台帳の記録を読むよう頼む"},
+   3:{"0":"渡す値と返す値の意味を保てば、書き方の読み取りや装置の作りが変わっても、在庫の扱いをそろえられます。","1":"帳面の保管先が変わるたびに、使う人の道具に表示する項目も変えます。"},
+  },
   endingAlt:"道具を使う係から在庫台帳の入った機関へ、四段を経て合図が行き来する。",
   intro:"灯油の在庫を出す画面を作ります。在庫が0のときと、台帳を読めないときで、係に伝えることは違います。台帳をどう読むかと、読んだ結果でどう判断するかを分けてください。",
-  lesson:"抽象化は、使う側が必要とする操作と結果を決めて、実装の細部を隠します。ライブラリを使うアプリは在庫の意味に集中できます。その処理を言語処理系が実行し、OSがファイルなどのサービスを提供し、ハードウェアが実際の計算と読み書きを担います。",
+  lesson:"抽象化は、使う側が必要とする操作と結果を決めて、実装の細部を隠します。ライブラリを使うアプリは在庫の意味に集中できます。その処理を言語処理系が実行し、OSがファイルなどのサービスを提供し、ハードウェアが実際の計算と読み書きを担います。操作の引数と戻り値に関する約束を保つと、内部の構文解析や装置を変えても、利用側の扱いをそろえられます。",
   scenarios:[
    {...scenario("台帳から数を取り出す道具と、在庫を知らせる窓口は、それぞれ何を引き受けますか？",workshopLayersOfAToolTrials.library.choices,[workshopLayersOfAToolTrials.library.answer],"記録がないことと、残数0の表示は別です。"),operationTrial:"fpl-workshop-layers-of-a-tool-library"},
    {...scenario("在庫を知らせる道具が指示を受けてから、装置が動くまで、どの係が何を引き受けますか？",workshopLayersOfAToolTrials.layers.choices,[workshopLayersOfAToolTrials.layers.answer],"四つの層で担当する仕事を見ます。"),operationTrial:"fpl-workshop-layers-of-a-tool-layers"},
