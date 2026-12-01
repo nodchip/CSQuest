@@ -47,9 +47,9 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='trace lexical binding, storage duration, and static name resolution';
-   await answer([2]);await mustShow('実行中の呼び出し');await check();
+   await answer([2]);await mustShow('仕事を頼んだ順');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('scope modes reversed');
-   await choice(2).click();await answer([0]);await mustShow('静的スコープ');await check();
+   await choice(2).click();await answer([0]);await mustShow('手順を書いた部屋の周りから探す');await check();
    await answer([1]);await mustShow('static int pin');await check();
    await answer([2]);await mustShow('モジュール全体の値');await check();
    await answer([2,3,0]);await mustShow('先にブロックを区切り');await check();

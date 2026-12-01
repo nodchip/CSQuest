@@ -4,8 +4,8 @@ const visibility={
  caption:'呼び出された関数が探す環境を比べる',
  columns:['方式','内側の関数が探す範囲','lantern の値'],
  rows:[
-  ['定義した場所で探す（静的スコープ）','外側の定義を探す',String(resolve([outer,centre],'lantern'))],
-  ['呼び出した場所で探す（動的スコープ）','呼び出した関数を先に探す',String(resolve([caller,outer,centre],'lantern'))],
+  ['手順を書いた部屋の周りから探す','外側の定義を探す',String(resolve([outer,centre],'lantern'))],
+  ['仕事を頼んだ部屋を順にたどる','呼び出した関数を先に探す',String(resolve([caller,outer,centre],'lantern'))],
  ],
 };
 function runCounters(){
@@ -59,10 +59,10 @@ function update(scope){
  return [scope,String(local.lantern),String(enclosing.lantern),String(global.lantern)];
 }
 const choices={
- caption:'局所・非局所・大域のどこで名前を書き換えるか',
- columns:['設定','自分の局所値','外側の関数の値','巻物全体で共用する値'],
+ caption:'手元の札、外側の机の札、工房全体の札のどこに書くか',
+ columns:['設定','自分の作業台の札','外側の関数の値','巻物全体で共用する値'],
  rows:['local','enclosing','global'].map(update).map(([key,...counts])=>[
-  {local:'局所（自分で宣言）',enclosing:'非局所（Pythonの nonlocal）',global:'大域（Pythonの global）'}[key],...counts,
+  {local:'自分の作業台で置いた札',enclosing:'外側の作業台の札（Python では nonlocal）',global:'巻物全体で使う札（Python では global）'}[key],...counts,
  ]),
 };
 function single(choices,answer,feedback,plot){
@@ -73,13 +73,13 @@ function single(choices,answer,feedback,plot){
 }
 export const workshopBindingPathsTrials={
  visibility:single([
-  '静的スコープでは定義を囲む範囲で10を見つけます。動的スコープで呼び出し元を順に探すと、呼び出した関数の1が見つかります。',
+  '手順を書いた部屋の周りから探せば10が見つかる。今回その仕事を頼んだ部屋をたどれば1が見つかる',
   '定義した場所でも呼び出した場所でも、いつも一番外側の100を使います。',
-  '静的スコープでは呼び出した関数の値、動的スコープでは定義の周りの値を使います。',
+  '手順を書いた部屋から探す場合は頼んだ側の値を使い、頼んだ部屋をたどる場合は手順書の周りの値を使う',
  ],0,[
   'どちらも内側から外へ探しますが、「外側」をどのように決めるかが違います。',
   '名前は、定められた順で最初に見える宣言から使います。',
-  '静的スコープは巻物に書かれた定義の位置を使い、動的スコープは実行中の呼び出しのつながりを使います。',
+  '手順を書いた場所を手掛かりにする方法と、仕事を頼んだ順を手掛かりにする方法があります。',
  ],visibility),
  storage:single([
   'static と書くと工房の外のどの関数からも読めるようになります。',
@@ -88,15 +88,15 @@ export const workshopBindingPathsTrials={
  ],1,[
   'ここでは同じブロック内でだけ pin という名前を使えます。どれくらい値が残るかとは別です。',
   'Cのブロック内では、static が示す値の寿命と、名前が見える範囲を区別します。',
-  '普通の局所変数はその呼び出しで作られ、ここでは毎回0に初期化されます。',
+  '仕事の間だけ置く札は毎回新しく作ります。この見本では、毎回０から数えます。',
  ],storage),
  update:single([
-  '局所、非局所、大域のどれも、同じ名前を工房全体で書き換えます。',
-  'nonlocal は自分の局所値、global は直前に呼び出した関数の値を変えます。',
-  '局所は自分の値、nonlocal は定義を囲む関数の値、global はモジュールの値を変えます。',
+  '自分の台、外側の机、工房全体のどの札に書いても、同じ名前なら工房全体の値が変わる',
+  'nonlocal なら自分の台の札が、global なら直前に仕事を頼んだ場所の札が変わる',
+  '自分の台だけで使う札なら、自分の札を書き換えます。Python の見本では、nonlocal は外側の机の札、global は巻物全体で使う札を選びます。',
  ],2,[
   '同じ綴りでも別々に定義した値です。どの宣言を指すかで更新先が変わります。',
-  'Pythonの nonlocal は囲む関数にある既存の束縛、global はモジュールの束縛です。',
+  'Python の見本では、nonlocal で外側の手順が持つ札、global で巻物全体で共用する札を選べます。',
   '内側の計算から外側の値が変わることがあります。どの宣言が更新されたかを確かめます。',
  ],choices),
  analysis:{

@@ -9893,7 +9893,7 @@ const operationTrials={
  'fpl-workshop-shared-lanterns-repair':{button:'workshop-shared-lanterns-trial',label:'値を渡して受け取る計算に直す',success:'別々の計算も、値を順に引き継ぐ計算も、呼ぶ側で選べるようになりました。',run:workshopSharedLanternsTrials.repair.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-binding-paths-visibility':{button:'workshop-binding-paths-trial',label:'二つのスコープで探す順を比べる',success:'どの範囲を先に探すかで、同じつづりから読む値が変わりました。',run:workshopBindingPathsTrials.visibility.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-binding-paths-storage':{button:'workshop-binding-paths-trial',label:'局所の名前と静的な寿命を比べる',success:'関数内だけで使える名前でも、値が残る場合があると分かりました。',run:workshopBindingPathsTrials.storage.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-binding-paths-storage':{button:'workshop-binding-paths-trial',label:'手元だけで使う札と、次の仕事にも残す札を比べる',success:'関数内だけで使える名前でも、値が残る場合があると分かりました。',run:workshopBindingPathsTrials.storage.run,draw:drawNoticeLogicTable},
  'fpl-workshop-binding-paths-update':{button:'workshop-binding-paths-trial',label:'どの宣言が更新されるか調べる',success:'同じ名前の増加でも、三つの場所を区別できました。',run:workshopBindingPathsTrials.update.run,draw:drawNoticeLogicTable},
  'fpl-workshop-binding-paths-analysis':{button:'workshop-binding-paths-trial',label:'名前を解決する処理を組む',success:'行ごとに有効な宣言を探し、まだ宣言のない名前に診断を出しました。',run:workshopBindingPathsTrials.analysis.run,draw:drawNoticeLogicTable},
 

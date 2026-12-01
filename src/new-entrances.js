@@ -5865,9 +5865,10 @@ export const newEntrances={
    {...scenario('内側で x、x + 1、limit を書き換えたいと言われました。どの式が場所を表し、どの場所に書けますか？',workshopNameBoxesTrials.assignment.choices,[workshopNameBoxesTrials.assignment.answer],'値だけが得られる式と、場所があっても書き換えが許されない式を分けます。'),operationTrial:'fpl-workshop-name-boxes-assignment'},
    {...scenario('内側で順に y = x + 1、x = y + 1 を行います。場所AとBは、それぞれいくつになりますか？',workshopNameBoxesTrials.alias.choices,[workshopNameBoxesTrials.alias.answer],'各行で右側を読んでから左側が指す箱に書きます。内側のxと外側のxは場所が異なります。'),operationTrial:'fpl-workshop-name-boxes-alias'},
   ]},
- 'workshop-binding-paths':{region:'workshop',title:'名前が通じる部屋と値が残る時間を調べる',goal:'宣言の場所、呼び出し元、値の寿命を分けて、巻物の名前を解決しよう。',person:'lira',
+ 'workshop-binding-paths':{region:'workshop',title:'名前が通じる部屋と値が残る時間を調べる',goal:'手順を書いた場所と仕事を頼んだ場所、それぞれの札がいつまで使えるかを確かめる。',person:'lira',
   choiceLabels:{
-   2:{"2":"その場で付けた名前なら手元の値を、nonlocal ならこの手順を囲む手順の値を、global なら巻物全体の値を変えます。"},
+   0:{"0":"手順を書いた部屋の周りから探せば10が見つかる。今回その仕事を頼んだ部屋をたどれば1が見つかる","2":"手順を書いた部屋から探す場合は頼んだ側の値を使い、頼んだ部屋をたどる場合は手順書の周りの値を使う"},
+   2:{"0":"自分の台、外側の机、工房全体のどの札に書いても、同じ名前なら工房全体の値が変わる","1":"nonlocal なら自分の台の札が、global なら直前に仕事を頼んだ場所の札が変わる","2":"その場で付けた名前なら手元の値を、nonlocal ならこの手順を囲む手順の値を、global なら巻物全体の値を変えます。"},
   },
   endingAlt:'職人と小さな精霊がいくつも重なる部屋を通り、作業台の灯りと出入口に残る灯りを見比べている。',
   intro:'工房で同じ名の灯りがいくつも見つかりました。リラは、巻物を別の場所で呼んだときにどの灯りを使うか、作業を二度頼んだあとも点灯の記録が残るかを知りたがっています。名前の札が通じる範囲と、値が残る時間を比べましょう。',
