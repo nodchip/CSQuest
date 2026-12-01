@@ -8550,6 +8550,10 @@ export const newEntrances={
    {...scenario("この四つの資料から、何を展示の説明に書けますか？",machinesThroughTheAges.evidence.choices,[machinesThroughTheAges.evidence.answer],"資料に示された例と、全体の傾向としては確かめていないことを分けます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-evidence"},
   ]},
  'workshop-let-different-machines-share-the-work':{region:'workshop',title:"違う計算台に仕事を分ける",goal:"同時に進められる計算を選び、二つの台の間で結果を渡す時刻を決める",person:'lira',
+  choiceLabels:{
+   2:{"1":"時刻3で並列の計算台のために使っている入力領域を、中央の計算台が別の注文で上書きする","2":"並列の計算台が働く間、別の置き場に次の注文を用意する。最初の集計は結果が戻るまで待つ。"},
+   3:{"0":"並列の計算台が複数の値を処理できれば、転送にかかる時間は省いてよい","1":"小さい注文はこの模型では中央の計算台を選び、大きい注文では転送と待ちも入れて比べ直す","2":"中央の計算台と並列の計算台が別々なら、いつでも全ての処理を同時に進められる"},
+  },
   endingAlt:"工房の人々が直列に動く計算台と並んだ石板の計算台を仕分け、受け渡し用の台を用意している。",
   intro:"工房には、一つずつ指示を出す台と、同じ計算をたくさんの石板に行う台があります。同時に計算できる注文を仕分け、別の台へ移すときに必要な順番を取り決めましょう。",
   briefing:"同時に進められる計算を見つけ、CPUとGPUの間で結果を渡す時刻を決めよう。",
