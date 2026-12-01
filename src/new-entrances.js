@@ -5117,7 +5117,7 @@ export const newEntrances={
   },
   endingAlt:'谷の記録所でユノと二人の係が共通の台帳と薬草の荷を見比べている',
   intro:'二つの窓口で同じ注文や在庫の記録を使います。ユノと、番号が重なった場合、秘密の記録、途中で止まる受け渡しと、二人で同じ数を増やせるかを確かめましょう。',
-  briefing:'複数の窓口で同じ注文を検索・更新する場合に、データベースが支える仕事を確かめます。',
+  briefing:'いくつもの窓口が同じ注文を探して書き換えるとき、共同の台帳がどんな仕事を支えるか確かめます。',
   lesson:'二つの窓口は、番号の重複や許可されない閲覧を防ぎ、荷物を移すときは二つの変更を一緒に確定できるようになりました。二人が数量を増やしても、双方の更新を記録できます。',
   scenarios:[
    {...scenario('窓口が二つに増え、何人かが同じ注文を探したり、数量を書き直したりします。注文の台帳を一緒に使えるようにすると、どんな仕事に役立ちますか？',valleyLedgerBenefitsTrials.purpose.choices,[valleyLedgerBenefitsTrials.purpose.answer],'同じ記録を、利用する人や目的に合わせて使えるか考えます。'),operationTrial:'dm-valley-ledger-benefits-purpose'},
