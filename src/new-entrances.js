@@ -12375,11 +12375,11 @@ export const newEntrances={
   },
   endingAlt:"候補の決め方を話し合い、停止の札と電力の記録を確かめる工房の評議会",
   intro:"評議会は、人を支援する仕掛けをどう監督するかと、運用にどれだけ電気を使うかを調べます。",
-  briefing:"AIを人の判断に使う場合の監督と、モデルを動かす時間に応じた電力量を扱います。",
+  briefing:"判断を助ける道具を人がどう見守るかと、動かしている時間にどれだけ電力を使うかを考えます。",
   lesson:"AI を見守る人が役割を果たすには、出力の意味と限界を知り、必要なときに判断を変えたり停止したりできることが大切です。環境への影響は、電力と時間の両方や、繰り返し使う量を含めて考えます。",
   scenarios:[
    {...scenario("人の判断を支援する形で、誰に何を残しますか？",CouncilOversightAndEnergy.choice.choices,[CouncilOversightAndEnergy.choice.answer],"人に確認を頼む順番が提案された"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-choice"},
-   {...scenario("監督を任せる人にどんな操作が必要ですか？",CouncilOversightAndEnergy.oversight.choices,[CouncilOversightAndEnergy.oversight.answer],"EU の AI 規則で高リスク AI の監督を扱う条文を読む"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-oversight"},
+   {...scenario("監督を任せる人にどんな操作が必要ですか？",CouncilOversightAndEnergy.oversight.choices,[CouncilOversightAndEnergy.oversight.answer],"EU の AI 規則から、危険性の高い仕事を誰が見張るか定めた条文を読む"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-oversight"},
    {...scenario("二通りで使った電力量はいくつですか？",CouncilOversightAndEnergy.energy.choices,[CouncilOversightAndEnergy.energy.answer],"下書きの仕掛けが使う電気を比べる"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-energy"},
   ]},
  'workshop-define-what-the-next-hours-power-forecast-must-answer':{region:'workshop',title:"次の一時間の電力を予測する条件を決める",resultTitle:"一軒の、次の１時間の電力を予測する仕事を決めた",goal:"対象・時点・単位を決め、実際に使える入力と、間違いを測る方法を選んでください。",person:'lira',
