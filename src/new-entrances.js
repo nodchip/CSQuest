@@ -12692,7 +12692,7 @@ export const newEntrances={
  'workshop-choose-parameters-that-make-the-observed-records-most-likely':{region:'workshop',title:"観測した記録に最も合う確率の値を選んだ",goal:"観測を最もよく説明する確率と測定値の散らばりを選び、記録の量の違いも見てください。",person:'lira',
   endingAlt:"成功した印を数えた札と、三つの測定値を見比べる記録係",
   intro:"工房の記録係は、成功した回数と三つの計測値から、記録が生まれた模型の値を求めます。",
-  lesson:"最尤推定では、観測したデータが得られる尤度を最大にするパラメーターを選びます。使う分布で計算は変わり、推定値が同じでも証拠の量や不確かさは異なります。",
+  lesson:"最尤推定では、観測したデータが得られる尤度を最大にするパラメーターを選びます。使う分布で計算は変わり、推定値が同じでも証拠の量や不確かさは異なります。 ベルヌーイ試行を独立に繰り返すモデルでは、成功した回数を全試行回数で割った値が、成功確率の最尤推定値です。",
   scenarios:[
    {...scenario("三つの成功確率の候補のうち、観測に最も合うものはどれですか？",WorkshopMaximumLikelihood.likelihood.choices,[WorkshopMaximumLikelihood.likelihood.answer],"10回のうち６回成功した記録"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-likelihood"},
    {...scenario("三つの測定値で平均と分散はいくつですか？",WorkshopMaximumLikelihood.gaussian.choices,[WorkshopMaximumLikelihood.gaussian.answer],"三つの測定値から正規分布を当てはめる"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-gaussian"},
