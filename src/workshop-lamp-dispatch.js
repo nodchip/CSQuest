@@ -5,7 +5,7 @@ const names={
  fire:'MoonLamp',
 };
 const visits={
- caption:'静的な引数の型と実際の灯り',
+ caption:'渡す札に書かれた種類と、実際の灯り',
  columns:['式','見える型','選ばれる手順','実行時の結果'],
  rows:[
   ...[['Inspect(moon)','fireFire'],['Inspect(lamp)','baseFire']].map(([call,visitor])=>{
@@ -17,7 +17,7 @@ const visits={
  ],
 };
 const numbers={
- caption:'引数に合う候補を比べる',
+ caption:'渡されたものに合う手順を比べる',
  columns:['呼出し','候補の型','結果'],
  rows:[
   ['Quantity(2)','int、long','変換なしの int'],

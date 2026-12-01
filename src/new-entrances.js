@@ -5589,9 +5589,9 @@ export const newEntrances={
   lesson:'多相性には、型変数で手順を共通にする方法、上位型の約束で下位型を扱う方法、同名の複数の候補を選ぶオーバーロード、型変換を使う方法があります。C# ではここで扱う呼出しの候補を静的な型から選び、仮想メソッドの実装は実際の受け手の型から選びます。',
   scenarios:[
    {...scenario('C#で MoonLamp は Lamp を継承します。MoonLamp moon を Lamp lamp に代入すると、lampの型と実際の品はどうなりますか？',workshopLampDispatchTrials.upcast.choices,[workshopLampDispatchTrials.upcast.answer],'どの操作が使えるかを決める宣言と、参照先の品を区別します。'),operationTrial:'fpl-workshop-lamp-dispatch-upcast'},
-   {...scenario('Inspect(Lamp) と Inspect(MoonLamp) が両方あります。同じ品を指す moon と lamp を渡した場合を比べましょう。',workshopLampDispatchTrials.overload.choices,[workshopLampDispatchTrials.overload.answer],'どちらも実際は月の灯りでも、二つの変数の静的な型は違います。'),operationTrial:'fpl-workshop-lamp-dispatch-overload'},
+   {...scenario('Inspect(Lamp) と Inspect(MoonLamp) が両方あります。同じ品を指す moon と lamp を渡した場合を比べましょう。',workshopLampDispatchTrials.overload.choices,[workshopLampDispatchTrials.overload.answer],'どちらも実物は月の灯りですが、二つの札に書かれた灯りの種類は違います。'),operationTrial:'fpl-workshop-lamp-dispatch-overload'},
    {...scenario("Lamp の仕事 Signal は、実物が MoonLamp のときはそちらの手順で動きます。Lamp と書いた引換札から lamp.Signal() を頼むと、何が返りますか？",workshopLampDispatchTrials.virtual.choices,[workshopLampDispatchTrials.virtual.answer],'呼べる操作を決める段階と、実際に動く実装を決める段階を考えます。'),operationTrial:'fpl-workshop-lamp-dispatch-virtual'},
-   {...scenario("整数の２を、Quantity(int) と Quantity(long)、long だけの OnlyWide、二つの候補がある Pick に渡します。頼む先はそれぞれどう決まりますか？",workshopLampDispatchTrials.numbers.choices,[workshopLampDispatchTrials.numbers.answer],'変換なし、幅を広げる変換、引数によって候補の優劣が異なる場合を分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-numbers'},
+   {...scenario("整数の２を、Quantity(int) と Quantity(long)、long だけの OnlyWide、二つの候補がある Pick に渡します。頼む先はそれぞれどう決まりますか？",workshopLampDispatchTrials.numbers.choices,[workshopLampDispatchTrials.numbers.answer],'渡したまま使う場合、広い入れ物へ移す場合、渡すものごとに合う手順が違う場合を見分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-numbers'},
    {...scenario("数と言葉で同じ手順を使う、より広い決まりの札で道具を扱う、名前の同じ手順から選ぶ、数の表し方を変える。この四つを見分けて札を分けましょう。",workshopLampDispatchTrials.compare.choices,[workshopLampDispatchTrials.compare.answer],'同じ定義の再利用と、複数の定義から一つを選ぶ場合を分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-compare'},
   ]},
  'workshop-matching-tools':{region:'workshop',title:'同じ道具として使えるか確かめる',goal:"道具の名前、必要な欄、実際に守る決まりを見比べ、取り替えられる道具を選ぶ",person:'lira',
