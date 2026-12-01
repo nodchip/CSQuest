@@ -8706,7 +8706,7 @@ export const newEntrances={
    {...scenario("普段の更新が終わることは、道具を使えなくなることと同じですか？",workshopMoveBeforeTheOldSupportEndsTrials.lifecycle.choices,[workshopMoveBeforeTheOldSupportEndsTrials.lifecycle.answer],"対象の版と、修正を受け取る条件を調べます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-lifecycle"},
    {...scenario("道具を移すとき、どんな仕事や記録に古い土台が必要ですか？",workshopMoveBeforeTheOldSupportEndsTrials.dependencies.choices,[workshopMoveBeforeTheOldSupportEndsTrials.dependencies.answer],"アプリだけでなく、記録、装置、他の工房とのやり取りも調べます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-dependencies"},
    {...scenario("仕事を止めずに新しい環境へ移すには、どんな順で確かめますか？",workshopMoveBeforeTheOldSupportEndsTrials.move.choices,[workshopMoveBeforeTheOldSupportEndsTrials.move.answer],"写しと、実際の仕事を試した結果を見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-move"},
-   {...scenario("記録を保存するときや、使っている状況を調べる機能はどんな情報を扱いますか？",workshopMoveBeforeTheOldSupportEndsTrials.privacy.choices,[workshopMoveBeforeTheOldSupportEndsTrials.privacy.answer],"診断、広告、クラウドの機能を一つずつ見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-privacy"},
+   {...scenario("記録を保存するときや、使っている状況を調べる機能はどんな情報を扱いますか？",workshopMoveBeforeTheOldSupportEndsTrials.privacy.choices,[workshopMoveBeforeTheOldSupportEndsTrials.privacy.answer],"点検、広告、外の工房に借りている仕事を一つずつ見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-privacy"},
   ]},
  'workshop-build-a-circuit-that-follows-the-inputs':{region:'workshop',title:"今届いた信号から、計算台の灯りをつける",goal:"組合せ回路を選び、八種類の入力で一桁の計算を照合しよう。",person:'lira',
   choiceLabels:{
