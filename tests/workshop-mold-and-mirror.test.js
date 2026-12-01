@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
  assert.deepEqual(trials.generated.run([1]).plot.rows.map(r=>r[2]),['6','15']);
  assert.deepEqual(trials.info.run([0]).plot.rows,[['Lamp','double','1'],['Bright','double','2']]);
- assert.deepEqual(trials.revising.run([2]).plot.rows.map(r=>r[2]),['6','引数の数を確かめる','7']);
+ assert.deepEqual(trials.revising.run([2]).plot.rows.map(r=>r[2]),['6','渡す札の枚数を確かめる','7']);
  assert.equal(trials.phases.run([1]).plot.rows.length,3);
 });
 
