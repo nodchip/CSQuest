@@ -45,7 +45,7 @@ async page=>{
    await p.keyboard.press('Escape');
    await assertFocused(heading);
    const review=await p.locator('main').innerText();
-   if(!review.includes('副作用')||!review.includes('ReferenceError'))throw Error('result explanation missing');
+   if(!review.includes('外に残した札')||!review.includes('ReferenceError'))throw Error('result explanation missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await p.locator('#scopelight-back').click();
    await p.reload();

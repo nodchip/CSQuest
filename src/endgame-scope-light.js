@@ -16,9 +16,9 @@ export const scopeLightProgramQuestions=[
  {line:'A',options:['4','5','2'],answer:'4',
   explanation:'A は内側の light を読みます。adjust が変えたのは外側の light なので、内側は４のままです。'},
  {line:'B',options:['1','4','2'],answer:'2',
-  explanation:'B は外側の light を読みます。adjust は定義場所から名前を探し、外側の light を１から２に変えました。関数の外の値を変えることも副作用の一つです。'},
+  explanation:'B は外側の light を読みます。adjust は定義場所から名前を探し、外側の light を１から２に変えました。読み取りを頼んだ仕事が、外に残した札にも書き込んだことを確かめましょう。'},
  {line:'C',options:['9','undefined','reference-error'],answer:'reference-error',
-  explanation:'C では spare が宣言されたブロックの外にいます。この場所で名前を参照すると ReferenceError が発生します。'}
+  explanation:'C は spare の札を置いた { } の外です。そこから札を読もうとすると、見つからないことを示す ReferenceError が出ます。'}
 ];
 
 export function replayScopeLight(kind,history){

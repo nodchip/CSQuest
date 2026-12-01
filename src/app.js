@@ -5520,11 +5520,11 @@ function scopeLightLab(kind){
   }else if(programQuestion){
     const previous=scopeLightProgramQuestions[p.programStep-1];
     body=`${heading(`JavaScript の行 ${programQuestion.line} で何が起こる？`)}
-      <p>${previous?previous.explanation:'工房の箱と同じように、同じ名前の変数を別の場所で宣言できます。JavaScript でブロック（{ }）の中に let や const で宣言した変数は、そのブロックの中で使えます。console.log は渡された値を表示します。'}</p>
+      <p>${previous?previous.explanation:'工房の箱と同じように、同じ名前の札を別の部屋に置けます。この見本では、{ } で囲んだ中に let や const で置いた札は、その部屋の中から読めます。console.log は渡した数を知らせます。'}</p>
       <pre class="scopelight-program"><code>${scopeLightProgram}</code></pre>
       <div class="actions">${programQuestion.options.map(value=>actionButton(`output:${value}`,label(value))).join('')}</div>`;
   }else{
-    body=`${heading('作業部屋から呼ぶと、作業部屋の箱を読むのはどちら？')}<div class="actions">${actionButton('answer:lexical','静的スコープ')}${actionButton('answer:dynamic','動的スコープ')}</div>`;
+    body=`${heading('作業部屋から呼ぶと、作業部屋の箱を読むのはどちら？')}<div class="actions">${actionButton('answer:lexical','手順を書いた部屋から探す')}${actionButton('answer:dynamic','頼んだ部屋から探す')}</div>`;
   }
   const model=p.programStep===null?`<p>工房には「光＝１」、作業部屋には「光＝２」の箱があります。読み取りの手順は工房に書かれていて、手順の中には「光」の箱がありません。工房か作業部屋から、精霊に読み取りを頼みます。手順を書いた部屋から探す決まりと、実際に頼んだ部屋から探す決まりを試しましょう。作業部屋から頼む場合も、工房の箱は残っています。</p>${summary&&!p.done?`<p>調べた結果：${summary}。</p>`:''}`:'';
   app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','同じ名前の箱が二つあるの。精霊が読む箱を調べてね。')}`,goal:`${kind==='compare'?'名前を探す規則と変数を使える範囲を調べる':'二つの呼び出しで読む箱を選ぶ'}`,body:`${model}${body}<p id="scopelight-status" role="status" tabindex="-1"></p>${warning()}<p><button id="scopelight-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scopelight-success",title:`${title}`,lesson:"静的スコープ（レキシカルスコープ）では、変数名を手順が定義された場所の周囲から探します。動的スコープでは、その仕事を呼び出した順にたどって探します。この JavaScript の例では、関数が外側の変数を書き換える副作用も確かめました。",body:`<p>${kind==='compare'?'変数を使える範囲と、関数がどの変数を変えたかを確かめました。':`${summary}。`}</p>${dialogue('lira','読む箱を確かめてくれてありがとう！')}<button id="scopelight-finish" class="primary">結果を見る</button>`})}`:''}`});
