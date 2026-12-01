@@ -12455,7 +12455,7 @@ export const newEntrances={
   },
   endingAlt:"学習資料の鍵と判断を止める手段を机の上で確認する評議会",
   intro:"試した仕掛けに、誤った順位と不要な個人情報が出ました。担当者がどこで止め、誰と確かめるかを決めます。",
-  briefing:"AIの学習資料と出力の範囲を確認し、問題に気づいた人が停止して見直せるようにします。",
+  briefing:"判断の道具に渡した資料と、道具から出る答えを確かめます。問題に気づいた人が止めて見直せるようにします。",
   lesson:"学習に使った情報は、原本・加工資料・出力に分けて管理します。人の監督を機能させるには、何を見られ、どこで止められ、誰が再開を決めるかを確かめます。",
   scenarios:[
    {...scenario("学習前と後の情報はどこを調べますか？",CouncilReleaseOversight.exposure.choices,[CouncilReleaseOversight.exposure.answer],"学習前と学習後で、どこに情報が残るか"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-exposure"},
