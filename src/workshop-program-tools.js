@@ -22,7 +22,7 @@ function typeOf(node,environment){
 function check(program){
  try{
   const env=new Map([[program.parameter.name,program.parameter.type]]);
-  return typeOf(program.body,env)===program.returns?'Intを返す':'宣言した戻り値の型と違う';
+  return typeOf(program.body,env)===program.returns?'Intを返す':'宣言した返す答えの種類と違う';
  }catch(err){if(!(err instanceof TypeError))throw err;return err.message;}
 }
 function calculate(op,left,right){return op==='+'?left+right:left*right;}
@@ -72,10 +72,10 @@ const tools={
  caption:'同じ手順書を渡したときの、道具ごとの答え',
  columns:['道具','入力','出力'],
  rows:[
-  ['インタプリタ','木と引数 n=4',String(interpret(spell.body,new Map([['n',4]])))],
+  ['インタプリタ','木と渡す値 n=4',String(interpret(spell.body,new Map([['n',4]])))],
   ['コンパイラ','型を確かめた木','命令バイト '+Array.from(bytecode).join(' ')],
-  ['型検査器','木、引数の宣言、戻り値の宣言',check(spell)],
-  ['説明書の生成器','関数名、引数と戻り値の宣言、説明',document(spell)],
+  ['型検査器','木、渡す値の宣言、返す答えの宣言',check(spell)],
+  ['説明書の生成器','関数名、渡す値と返す答えの宣言、説明',document(spell)],
  ],
 };
 const formats={
@@ -84,7 +84,7 @@ const formats={
  rows:[
   ['ソースの文字列',source,'人が読み、空白や記号も含めて編集する'],
   ['仕事のまとまりを残した木',display(spell.body),'演算の子をたどり、型を調べたり一部の枝を書き換えたりする'],
-  ['中間コード（バイトコード）',Array.from(bytecode).join(' '),'小さな仮想機械で実行。2 は引数、1 2 と 1 3 は定数、3 は加算、4 は乗算'],
+  ['中間コード（バイトコード）',Array.from(bytecode).join(' '),'小さな仮想機械で実行。2 は渡す値、1 2 と 1 3 は定数、3 は加算、4 は乗算'],
   ['伝送用データ','ASTと宣言をJSONに直し、UTF-8にして送る','受信側で構造を復元。glow(4) の結果は '+interpret(received.body,new Map([['n',4]]))],
  ],
 };
@@ -127,11 +127,11 @@ export const workshopProgramToolsTrials={
   'バイトコードの意味は、その命令を読める仮想機械の約束で決まります。',
  ],formats),
  types:single([
-  '戻り値を Int と書いたので、式の中身を読まなくても掛け算の型は Int で決まります。',
-  'n と m は一文字なので、引数の宣言と同じ名前として扱えます。',
+  '返す答えを Int と書いたので、式の中身を読まなくても掛け算の型は Int で決まります。',
+  'n と m は一文字なので、渡す値の宣言と同じ名前として扱えます。',
   '宣言を探して名前の型を知り、掛け算の両方の子が Int かを調べます。無い名前や真偽値には診断を出します。',
  ],2,[
-  '戻り値の宣言に合うかどうかを調べるには、式の子の型が必要です。',
+  '返す答えの宣言に合うかどうかを調べるには、式の子の型が必要です。',
   '名前が一致する宣言を探します。m の宣言はありません。',
   '木を内側から調べると、周りの宣言にない名前や、真偽値を掛ける式が見つかります。',
  ],checks),
@@ -140,8 +140,8 @@ export const workshopProgramToolsTrials={
    '左右とも定数なら、この演算だけを計算して一つの定数に置き換える',
    'n の値を5に決めて、木のすべてを一つの定数にする',
    '木の枝を下までたどり、子の式から調べる',
-   '定数にならない式の枝をつなぎ直し、元の木と同じ値が出るか複数の引数で確かめる',
-   '計算に引数が必要な掛け算も消して、最後は常に5を返す',
+   '定数にならない式の枝をつなぎ直し、元の木と同じ値が出るか複数の渡す値で確かめる',
+   '計算に渡す値が必要な掛け算も消して、最後は常に5を返す',
   ],
   answer:[2,0,3],
   run(selected){
