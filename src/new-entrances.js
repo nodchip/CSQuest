@@ -13993,7 +13993,7 @@ export const newEntrances={
   lesson:"質問紙では一問で一つのことをたずね、肯定や否定へ誘導しない言葉と、当てはまらない場合の答えを用意します。誰へ招待したか、誰が実際に答えたかを分け、答えなかった人と違う場合も考えます。質問を配る前に少人数で読み方を確かめる方法もあります。",
   scenarios:[
    {...scenario("便の時刻を見つけたか調べるには、どの言い方が合いますか？",surveyQuestionAndNonresponse.question.choices,[surveyQuestionAndNonresponse.question.answer],"利用した人に知らせを見つけられたか聞く"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-question"},
-   {...scenario("この結果で、時刻を見つけられなかった人の割合をどう伝えますか？",surveyQuestionAndNonresponse.nonresponse.choices,[surveyQuestionAndNonresponse.nonresponse.answer],"昼と夕方に案内を使う人へ質問を配った架空の記録"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-nonresponse"},
+   {...scenario("昼と夕方では、返ってきた回答の数が違います。時刻を見つけられなかった人の割合を、どこまで当てはめて伝えられますか？",surveyQuestionAndNonresponse.nonresponse.choices,[surveyQuestionAndNonresponse.nonresponse.answer],"昼と夕方に案内を使う人へ質問を配った架空の記録"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-nonresponse"},
   ]},
  'workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem':{region:'workshop',title:"道を探してもらい、どこで迷ったかを設計に戻そう",goal:"作業を伝えて観察し、できたかと、本人がどう考えたかを分けて記録します。",person:'lira',
   endingAlt:"案内の試作で便の時刻を探す旅人を、店の担当が静かに観察する",
