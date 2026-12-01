@@ -6256,9 +6256,12 @@ export const newEntrances={
    {...scenario('札の書式の検査、番号順の一覧、色の集計を頼まれました。それぞれにどんな処理を当てますか？',workshopPatternedNoticesTrials.summary.choices,[workshopPatternedNoticesTrials.summary.answer],'選別、順番、数を変える操作を分けて考えます。'),operationTrial:'fpl-workshop-patterned-notices-summary'},
   ]},
  'workshop-checked-scripts':{region:'workshop',title:'二つの仕事を自動にし、失敗しても帳面を守る',goal:'集計と一覧を作り、最後まで確かめた結果にだけ切り替えよう。',person:'lira',
+  choiceLabels:{
+   1:{"0":"帳面がなければ2、行の書き方が違えば3を返して終わる。空の帳面なら空の結果を作り、0で終わる。"},
+  },
   endingAlt:'工房の二つの机に合計の札と届け先の札を整え、旅人が安全な結果をリラと開いて確かめる。',
   intro:'荷物を場所ごとに合計する仕事と、届け先の一覧を作る仕事があります。入力を共有して別々の結果を作ってください。記録が見つからないときや、不正な一行があるときも試します。',
-  lesson:'スクリプトでは、入力の検査を共通にし、目的に応じて結果を作れます。例外処理で見つからない入力と壊れた行を区別し、呼んだ側へ違う終了状態を返します。空の入力で正しく処理できる場合もあります。新しい結果を最後まで確認してから切り替えると、失敗のときも前の結果が残ります。',
+  lesson:'スクリプトでは、入力の検査を共通にし、目的に応じて結果を作れます。例外処理で見つからない入力と壊れた行を区別し、呼んだ側へ違う終了状態を返します。空の入力で正しく処理できる場合もあります。新しい結果を最後まで確認してから切り替えると、失敗のときも前の結果が残ります。この例では、空の入力ファイルと、見つからない入力ファイルに違う終了状態を返しました。',
   scenarios:[
    {...scenario('帳面には橋2、森1、橋4があります。場所別の合計と重複なしの一覧を一つの手順から作るには、どの処理を共通にしますか？',workshopCheckedScriptsTrials.modes.choices,[workshopCheckedScriptsTrials.modes.answer],'同じ入力を調べ、合計と場所は別々に出します。'),operationTrial:'fpl-workshop-checked-scripts-modes'},
    {...scenario('帳面が見つからない、数として読めない、帳面はあるが中身が空、の三つを試します。道具はそれぞれ、どう終わり、何を知らせますか？',workshopCheckedScriptsTrials.failures.choices,[workshopCheckedScriptsTrials.failures.answer],'開けない場合と、内容を読むと行がない場合を分けます。'),operationTrial:'fpl-workshop-checked-scripts-failures'},
