@@ -9127,9 +9127,12 @@ export const newEntrances={
    {...scenario("小数も扱う注文では、何を追加で確かめますか？",wideAndNarrowNumberSlips.accuracy.choices,[wideAndNarrowNumberSlips.accuracy.answer],"刻みの細かさと、記録で表せる範囲を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-accuracy"},
   ]},
  'workshop-follow-the-orders-to-each-bench':{region:'workshop',title:"計算台に届く命令とデータをたどる",resultTitle:"それぞれの計算台に注文が届きました",goal:"命令の送り先と使うデータをたどり、同じ命令で進む仕事と独立に進む仕事を分けよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"同時に働く係の判断が分かれるたびに、すべての係が別々に機械への指示を出す。"},
+  },
   endingAlt:"一つのレバーで四つの部品を同時に押す台と、それぞれ違う仕事をしている職人の作業台を、二人が見比べている。",
   intro:"工房に四つの部品を一度に加工する台と、好きな順で仕事ができる二つの台があります。台の数ではなく、命令をどこで決めているかを見ましょう。",
-  lesson:"SIMDは一つの命令で複数のデータを扱います。MIMDは各処理装置が別々の命令列を進めます。スカラ演算は一つの値を処理し、ベクトル演算は複数の値を並べて処理します。一台の機械に独立したコアとベクトル演算器が共存する場合もあります。",
+  lesson:"SIMDは一つの命令で複数のデータを扱います。MIMDは各処理装置が別々の命令列を進めます。スカラ演算は一つの値を処理し、ベクトル演算は複数の値を並べて処理します。一台の機械に独立したコアとベクトル演算器が共存する場合もあります。GPUでは、複数のスレッドが命令の発行を共有する構成があり、分岐したときに各スレッドが独立に物理命令を出すとは限りません。",
   scenarios:[
    {...scenario("命令が通る図で、SIMDとMIMDはどれですか？",ordersToEachBench.routes.choices,[ordersToEachBench.routes.answer],"矢印を、命令を決める場所から演算する場所へたどります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-routes"},
    {...scenario("０と１の印を32個ずつ使う数が10,003個あります。すべてを足すには、仕事をどのように作業台へ配りますか？",ordersToEachBench.width.choices,[ordersToEachBench.width.answer],"128ビットには32ビットが四つ入り、最後は三つ余ります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-width"},
