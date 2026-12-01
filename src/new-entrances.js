@@ -8204,9 +8204,14 @@ export const newEntrances={
    {...scenario("通信が切れた後に同じ記録を使うには、何を確かめますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.answer],"どんな権限で、どの版へ、どんな変更を行えたか考えます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-partition"},
   ]},
  'workshop-keep-the-spare-ledger-encrypted':{region:'workshop',title:"鍵を使って、工房の台帳と別に置いた写しを守る",goal:"鍵を使って守る範囲を決め、鍵と控えがそろって元に戻せるかを調べる",person:'lira',
+  choiceLabels:{
+   0:{"0":"封をすれば、記録の大きさも時刻も装置に残らず、封をしていない別の写しまで自動で守られます。","2":"鍵を使えるなら、誰でもどの帳面も読めます。"},
+   1:{"1":"鍵が違っても、帳面の名前が同じなら元の中身を読めます。","2":"帳面が開きさえすれば、途中で変わった中身も元の記録として受け取ります。"},
+   2:{"0":"どこで封をしても、名前、記録の形、操作の許しはすべて同じように守られます。","1":"一冊の帳面を試せば、記録棚に封をするすべての仕組みで書き換えを見つけられると分かります。","2":"装置の区画、記録棚、道具が扱う中身に封をする場合を分け、それぞれ何が守られるか約束を確かめます。"},
+  },
   endingAlt:"工房の記録係が鍵で台帳の箱を開け、別の写しも封をして保管している。",
   intro:"工房で預かった台帳を、許可を受けた係だけが読めるようにします。予備の写しを別の館へ置くことになり、写しと開く鍵の扱いも考える必要があります。",
-  lesson:"保存した記録の暗号化は、鍵を持たない側から本文などを守ります。使っている方式によって、残る名前やメタデータ、変更を検出する仕組みは異なります。開いた後の権限と、別に置く写しを守る方法も確かめます。",
+  lesson:"保存した記録の暗号化は、鍵を持たない側から本文などを守ります。使っている方式によって、残る名前やメタデータ、変更を検出する仕組みは異なります。開いた後の権限と、別に置く写しを守る方法も確かめます。ボリューム、ファイルシステム、アプリケーションで行う暗号化では、それぞれ保護の範囲が異なります。",
   scenarios:[
    {...scenario("鍵を持つ係だけが読めるようにした台帳では、どんな記録が守られ、別に何を確かめますか？",workshopKeepTheSpareLedgerEncryptedTrials.scope.choices,[workshopKeepTheSpareLedgerEncryptedTrials.scope.answer],"装置を読む場合、鍵を使う場合、写しを置く場合を比べます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-scope"},
    {...scenario("正しい鍵、別の鍵、内容が変更された台帳では、どれを読めましたか？",workshopKeepTheSpareLedgerEncryptedTrials.actual.choices,[workshopKeepTheSpareLedgerEncryptedTrials.actual.answer],"読み直した本文と、拒否される場合を見ます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-actual"},
