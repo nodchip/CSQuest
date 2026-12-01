@@ -62,7 +62,7 @@ export function mirrorGrammarAccepts(word,{start=startPair,productions=grammar}=
  return table[0][size-1].has(start);
 }
 
-const ruleText=({left,right})=>left+' → '+(right.join(' ')||'ε');
+const ruleText=({left,right})=>left+' → '+(right.join(' ')||'何も置かない');
 const wrongPair={left:startPair,right:['a',startPair,'b']};
 const pairOptions=[...rules.paired.filter(rule=>rule.left===startPair),wrongPair];
 const splitOptions=[
@@ -80,7 +80,7 @@ export const mirrorSplitCards=splitOptions.map(ruleText);
 export const mirrorCompareCards=[
  '外側の規則を作るときは、同じ種類の札を積む動きと取り出す動きを組にする',
  '二つの部分をつなぐには、前半の終わりと後半の始まりを同じ状態にそろえる',
- '初めと終わりの状態が同じなら、入力も山札も動かさない ε の規則を作れる',
+ '始めと終わりが同じ場所なら、印を読まず山札にも触れず、その場にとどまる決まりを作れる',
  'a と b の数が合っていれば、山札から違う種類の札を取り出す規則も使える',
 ];
 
@@ -98,7 +98,7 @@ export function runMirrorPairs(choice){
  const productions=[...rules.empty,...choice.map(i=>pairOptions[i])];
  return {ok:exact(choice,[0,1,2]),lines:[
   ...['#','a#a','b#b','ab#ba','a#b','ab#ab'].map(word=>word+' は選んだ規則で'+verdict(mirrorGrammarAccepts(word,{productions}))+'。'),
-  '区切り # で積んだ Z は、印を読まずにすぐ取り出せます。M/M は ε にできます。',
+  '区切り # で積んだ Z は、印を読まずにすぐ取り出せます。M/M では、印を何も置かずその場にとどまれます。',
  ]};
 }
 
@@ -114,7 +114,7 @@ export function runMirrorSplit(choice){
 
 export function runMirrorCompare(choice){
  const example='ab#ba',trial=traceMirrorPda(example);
- const steps=trial.steps.map(step=>(step.letter||'ε')+' → '+step.state+'（'+(step.stack||'空')+'）');
+ const steps=trial.steps.map(step=>(step.letter||'印を読まず')+' → '+step.state+'（'+(step.stack||'空')+'）');
  return {ok:exact(choice,[0,1,2]),lines:[
   example+' を門で読むと '+steps.join('、')+'。',
   ...[example,'ab#ab','a#ca','#cc','##'].map(word=>word+' は門で'+verdict(traceMirrorPda(word).accepted)+'。文法で'+verdict(mirrorGrammarAccepts(word))+'。'),

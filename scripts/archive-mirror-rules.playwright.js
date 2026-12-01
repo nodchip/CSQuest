@@ -53,7 +53,7 @@ async page=>{
    await check();
    await choose([0,1,2]);await trial.click();
    const tested=await report.innerText();
-   if(!tested.includes('ε → R（XY）')||!tested.includes('ab#ab は門で通らない。文法で通らない。'))throw Error('PDA and grammar evidence missing');
+   if(!tested.includes('印を読まず → R（XY）')||!tested.includes('ab#ab は門で通らない。文法で通らない。'))throw Error('PDA and grammar evidence missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('文脈自由文法'))throw Error('lesson missing');
