@@ -3854,7 +3854,7 @@ function forgeStationQuest(){
   activity=`<p>番地は箱の名前、値はその中身です。<strong>${text[s.step]}</strong></p><div class="actions">${button('read:A','箱Ａを読む',s.done)}${button('write:B','箱Ｂに書く',s.done)}${button('value:7','値７を用意する',s.done)}${button('read:B','箱Ｂを読む',s.done)}</div>`;hint='箱Ｂを読む → 値７を用意 → 箱Ｂに書く → 箱Ｂを読む、の順です。';
  }else if(id==='forge-cache'){
   intro='よく使う部品は手元の小さな棚にも置けるの。注文された部品が棚になければ倉庫から取り、棚を入れ替えよう。';
-  activity=`<p>手元の棚には一種類だけ置けます。今の棚：<strong>${s.cache}</strong> ／ 次の注文：<strong>${['A','B','B'][s.step]??'すべて完了'}</strong>（${s.step} / 3）</p><p>棚に同じ部品があれば棚から、なければ倉庫から取ります。倉庫から取ると棚の中身がその部品に替わります。</p><div class="actions">${button('store','倉庫から取る',s.done)}${button('cache','手元の棚から取る',s.done)}</div>`;hint='手元にあればキャッシュヒット、なければミスです。';
+  activity=`<p>手元の棚には一種類だけ置けます。今の棚：<strong>${s.cache}</strong> ／ 次の注文：<strong>${['A','B','B'][s.step]??'すべて完了'}</strong>（${s.step} / 3）</p><p>棚に同じ部品があれば棚から、なければ倉庫から取ります。倉庫から取ると棚の中身がその部品に替わります。</p><div class="actions">${button('store','倉庫から取る',s.done)}${button('cache','手元の棚から取る',s.done)}</div>`;hint='手元の棚にあれば、すぐ取れます。なければ、倉庫から取り寄せて棚に置きましょう。';
  }else if(id==='station-fcfs'){
   intro='届いた荷物を、到着の早い順に運ぼう。先に来た荷物から送るやり方を到着順処理というよ。';
   activity=`<p>到着時刻：荷物Ａ ９時２０分、荷物Ｂ ９時、荷物Ｃ ９時１０分。</p><p>送った順：${s.order.join(' → ')||'まだありません'}（${s.order.length} / 3）</p><div class="actions">${['A','B','C'].map(p=>button(p,`荷物${p}を送る`,s.order.includes(p))).join('')}</div>`;hint='まだ送っていない荷物の中で、最も早い到着時刻を探します。';
