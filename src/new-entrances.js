@@ -8266,9 +8266,14 @@ export const newEntrances={
    {...scenario("内側にも工房を作ることと、ページを何度も入れ替えることは同じ問題ですか？",workshopMakeAWorkroomInsideAWorkroomTrials.nested.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.nested.answer],"内側が使う機能と、その仕事が使う記憶を区別します。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-nested"},
   ]},
  'workshop-run-the-same-plan-with-different-tools':{region:'workshop',title:"道具が変わっても、同じ仕事を進められるようにする",goal:"命令の読み替えと資源を守る範囲を分けよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"計算台、通信の道、依頼を受ける窓口を、利用者ごとに独立した設備として見せると、利用者ごとに作業台の管理役も必ず分かれます。","2":"利用する人に独立して見せたいものが設備、作業台の管理する範囲、受付、通信の道のどれかで、裏側で行う仕事が変わります。"},
+   2:{"0":"二つの環境で動けば、どんな中央の計算台や作業台の管理役でもすべての機能が自動で使えます。","1":"模型の同じ指示を読んで動かせるなら、この部品を使えます。保管した帳面を開くなど、外の働きが必要なら別に確かめます。","2":"二つで答えが同じなので、どちらも実物の作業台の管理役へは一度も頼みません。"},
+   3:{"1":"結果が一つ合えば、保管したすべての帳面が守られていることも確かめられます。","2":"同じ通信の道につなげば、読む指示が違ったり必要な働きが外になかったりしても、自動で使えるようになります。"},
+  },
   endingAlt:"工房の仲間が異なる道具で同じ模様を仕上げ、それぞれの机で使える部品を確認している。",
   intro:"山の向こうの職人から、見たことのない符で書いた作業の手順が届きました。工房でその手順を使いながら、隣の職人の台帳を誤って開かないようにします。何を読み替え、何を分けるか考えましょう。",
-  lesson:"仮想化は、機械、OSの環境、サービス、通信路などを、利用者に別のものとして見せられます。エミュレーションは別の機械や命令の働きを再現し、隔離は使える資源を制限します。移植できるかは、実行する命令と使える外部の機能に依存します。",
+  lesson:"仮想化は、機械、OSの環境、サービス、通信路などを、利用者に別のものとして見せられます。エミュレーションは別の機械や命令の働きを再現し、隔離は使える資源を制限します。移植できるかは、実行する命令と使える外部の機能に依存します。二つの環境で一部の機能が動いても、任意のCPUやOSへそのまま持っていけるとは限りません。同じネットワークに接続しても、命令セットや提供される外部の機能の違いは自動では吸収されません。",
   scenarios:[
    {...scenario("別の作業場を動かすとき、使う人には、元の道具のどんな働きや環境を見せられますか？",workshopRunTheSamePlanWithDifferentToolsTrials.layers.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.layers.answer],"機械、OSの範囲、サービス、通信路を分けて見ます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-layers"},
    {...scenario("違う符を動かしながら、隣の箱には入れないようにするには何が必要ですか？",workshopRunTheSamePlanWithDifferentToolsTrials.independent.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.independent.answer],"符を読み替える場合と、箱を別に守る場合を比べます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-independent"},
