@@ -5688,9 +5688,13 @@ export const newEntrances={
    {...scenario('二台に空の巻物、a、((a))、閉じ括弧が欠けた (a を通します。組み立てる向きと受理結果を比べましょう。',workshopParserDirectionsTrials.compare.choices,[workshopParserDirectionsTrials.compare.answer],'同じ文法を使うので、順が違っても正しい形の巻物はどちらでも読めます。'),operationTrial:'fpl-workshop-parser-directions-compare'},
   ]},
  'workshop-parser-plates':{region:'workshop',title:'規則の札から読み取り機を組み立てる',goal:"印の区切りと読み方を決め、二つの読み取り機で巻物を試す",person:'lira',
+  choiceLabels:{
+   2:{"0":"値を必ず書く決まりに変えるなら、数字の並びを見分ける決まりを消すだけで、値のない札を拒めます。"},
+   3:{"0":"lamp=@ では最初に名前を見つけるので、式の並びを最後まで調べられます。","1":"値を省いてよい場合も、lamp= は札の並びの決まりを最後までたどれません。lamp=@ は、それより先に文字から札を切り出す段階で止まります。"},
+  },
   endingAlt:'工房の木製の機械に旅人が規則の札を差し込み、リラが出てきた巻物の札を並べている。',
   intro:"工房の読み取り機は、決まりの札を取り替えれば組み直せます。印をどこで分け、どの順で読めばよいかを札で渡し、灯りの指示に数がいる場合と、なくてもよい場合を試してください。",
-  lesson:'宣言的仕様に、札の形や文の並びを記します。その仕様から字句解析用の規則と構文解析用の先読み表を作れます。先読み表の同じ場所に規則が二つ入ったら、一つの先読みでは選べません。共通する先頭を一つにまとめると、その後の札で選べる場合があります。',
+  lesson:'宣言的仕様に、札の形や文の並びを記します。その仕様から字句解析用の規則と構文解析用の先読み表を作れます。先読み表の同じ場所に規則が二つ入ったら、一つの先読みでは選べません。共通する先頭を一つにまとめると、その後の札で選べる場合があります。正規表現で数字を認識する規則と、構文解析で値の省略を許すかの規則は役割が異なります。',
   scenarios:[
    {...scenario("指示書には set と setup が書いてあります。読み取り機は、どちらを特別な意味を持つ札に分けますか？",workshopParserPlatesTrials.scanner.choices,[workshopParserPlatesTrials.scanner.answer],'まず最も長い一致を探します。同じ長さのときは、先に並んだ規則を使います。'),operationTrial:'fpl-workshop-parser-plates-scanner'},
    {...scenario('S → WORD と S → WORD EQ NUM を渡します。次に見えた札が WORD なら、先読み表はどうなりますか？',workshopParserPlatesTrials.conflict.choices,[workshopParserPlatesTrials.conflict.answer],'先頭の WORD を一度読んでから、後ろの違いを調べる規則を考えます。'),operationTrial:'fpl-workshop-parser-plates-conflict'},
