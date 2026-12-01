@@ -10753,7 +10753,7 @@ const operationTrials={
  'msf-wind-simulation-uncertainty':{button:'observatory-wind-simulation-trial',label:'測る数とばらつきを比べる',success:'測定点の数と典型的な誤差を結びつけられました',run:windSimulationTrials.uncertainty.run},
  'msf-lens-balance-convex':{button:'observatory-lens-balance-trial',label:'谷の形と一番低い点を調べる',success:'二つのつまみの誤差が凸になる理由を確かめられました',run:lensBalanceTrials.convex.run},
  'msf-lens-balance-minima':{button:'observatory-lens-balance-trial',label:'近くの谷と一番深い谷を比べる',success:'局所最小点と大域最小点を見分けられました',run:lensBalanceTrials.minima.run},
- 'msf-lens-balance-descent':{button:'observatory-lens-balance-trial',label:'刻み幅を変えて調整する',success:'勾配降下の向きと刻み幅の影響を比べられました',run:lensBalanceTrials.descent.run,draw:drawLensSteps},
+ 'msf-lens-balance-descent':{button:'observatory-lens-balance-trial',label:'刻み幅を変えて調整する',success:'どちらへ動かすかと、一度に動かす幅を変えたときの違いを比べられました。',run:lensBalanceTrials.descent.run,draw:drawLensSteps},
  'msf-lens-balance-feasible':{button:'observatory-lens-balance-trial',label:'許される動きだけを試す',success:'制約に沿う方向と費用の勾配を関係づけられました',run:lensBalanceTrials.feasible.run},
  'msf-lens-balance-lagrange':{button:'observatory-lens-balance-trial',label:'二つの勾配を揃えて費用を比べる',success:'制約の中で費用が最小の点を見つけられました',run:lensBalanceTrials.lagrange.run},
  'msf-lens-balance-boundary':{button:'observatory-lens-balance-trial',label:'短くなった範囲の端を確かめる',success:'新しい制約の境界にある最小点を見つけられました',run:lensBalanceTrials.boundary.run},
