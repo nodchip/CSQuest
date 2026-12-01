@@ -5,7 +5,7 @@ const actions=[
  [0,1,2,3,4,5,6,'missing'],[3,1,2,'missing'],
  [0],[3,1,0],
 ];
-export const archiveAlgorithmChoices=['順番に調べる（線形探索）','先頭の１冊だけ調べる','中央から候補を半分ずつにする（二分探索）'];
+export const archiveAlgorithmChoices=['先頭から一冊ずつ調べる','先頭の１冊だけ調べる','真ん中から候補を半分ずつにする'];
 const outcomes=replaySearch(actions.flat()).counts;
 
 export function runArchiveAlgorithmTrial(selection){
