@@ -55,7 +55,7 @@ async page=>{
    await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('operator grammar choice not saved');
    await trial();await mustShow('<式> ::= <項>');await check();
-   await answer([1]);await mustShow('抽象構文木 (AST)');await check();
+   await answer([1]);await mustShow('計算のまとまりを残した木');await check();
    await answer([2]);await mustShow('ゼロで割るため評価エラー');await mustShow('演算に真偽値を渡せない');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('抽象構文木'))throw Error('lesson missing');
    stage='ending';
