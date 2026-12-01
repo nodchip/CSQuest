@@ -15658,10 +15658,13 @@ export const newEntrances={
    {...scenario("床が暗く、印があるか分かりません。どう動く設計にしますか？",robotSensePlanAct.review.choices,[robotSensePlanAct.review.answer],"この模型の三条件"),operationTrial:"fpl-workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-review"},
   ]},
  'workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation':{region:'workshop',title:"車の短い制御と、机で繰り返す試験に合う道具を選ぼう",goal:"車への指示、道の図での試験、装置からの観測に合う道具を選ぶ",person:'lira',
+  choiceLabels:{
+   0:{"1":"C++を選べば、作業台の管理役や他の処理に関係なくどの締切も必ず守れる"},
+  },
   endingAlt:"工房は、一定の間隔で指示を出す車と、道の図で計算を試す仕事を進めます。異なる装置の観測と指示をつなぐ道具も選べます。",
   intro:"工房は、一定の間隔で指示を出す車と、道の図で計算を試す仕事を進めます。異なる装置の観測と指示をつなぐ道具も選べます。",
   briefing:"期限、装置との接続、試験のしやすさを、言語やライブラリで比べます。",
-  lesson:"ロボットに使う言語やライブラリは、機器、時間の制約、通信、試験する役割を考えて選びます。汎用の計算が正しく動いても、観測の単位や遅れ、実機との接続は別に確認します。",
+  lesson:"ロボットに使う言語やライブラリは、機器、時間の制約、通信、試験する役割を考えて選びます。汎用の計算が正しく動いても、観測の単位や遅れ、実機との接続は別に確認します。締切のある制御では、OSのスケジューリングやほかの処理による待ち時間も確認します。",
   scenarios:[
    {...scenario("短い締切で端末に指示する処理と、道の模型で試す処理はどのように選びますか？",robotLanguageLibraryFit.observe.choices,[robotLanguageLibraryFit.observe.answer],"道具だけで期限は決まらない"),operationTrial:"fpl-workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-observe"},
    {...scenario("道順を求める試験は通りました。実際に動く人形にその道順を任せる前に、ほかに何を確かめますか？",robotLanguageLibraryFit.review.choices,[robotLanguageLibraryFit.review.answer],"現実に働く条件"),operationTrial:"fpl-workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-review"},
