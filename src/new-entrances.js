@@ -14252,6 +14252,9 @@ export const newEntrances={
    {...scenario("説明された便と予約の関係を、どの部品と数で表せますか？",designModelsForFerryReservations.review.choices,[designModelsForFerryReservations.review.answer],"説明からクラスの部品を選ぶ"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-review"},
   ]},
  'workshop-choose-data-structures-and-a-storage-index-for-a-trip-api':{region:'workshop',title:"便を番号で探したり、東門の便を時刻順に並べたりできる記録を設計しよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"早見表があれば、保存した記録を開き直して確かめなくてよい"},
+  },
   endingAlt:"工房は四つの便を保存します。番号で一つ読む場合と、門を指定して出発時刻順に読む場合を調べます。",
   intro:"工房は四つの便を保存します。番号で一つ読む場合と、門を指定して出発時刻順に読む場合を調べます。",
   lesson:"APIが必要とする検索、並べ方、更新を考えてデータ構造と保存方法を決めます。索引は問い合わせの道筋を変えられます。保存後に読み直せること、同じ結果が出ること、更新や性能の費用を分けて調べます。",
