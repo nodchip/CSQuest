@@ -16719,7 +16719,7 @@ export const newEntrances={
   },
   endingAlt:"工房の遊びでは、操作によって道具の状態を判断し、たくさんの点や色を画面へ出します。計算する部品と、記録や表示を渡す道具は別です。",
   intro:"工房の遊びでは、操作によって道具の状態を判断し、たくさんの点や色を画面へ出します。計算する部品と、記録や表示を渡す道具は別です。",
-  briefing:"CPUとGPUの仕事、並列処理とメモリを使う流れを対応づけます。",
+  briefing:"遊びを進める台と、絵の値をまとめて計算する台に仕事を分けます。途中で値をどこに置き、どう受け渡すかも見ます。",
   lesson:"GPU は、たくさんのデータに似た処理を並列に行えます。CPUとの分担と、グループの中の分岐、読み書き、表示へ渡す経路を考えて使います。",
   scenarios:[
    {...scenario("旅人の操作から遊びの状態を決める仕事と、たくさんの画面の色を求める仕事には何を使いますか？",gameCpuGpuArchitecture.observe.choices,[gameCpuGpuArchitecture.observe.answer],"仕事の並びと処理する場所"),operationTrial:"fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-observe"},
