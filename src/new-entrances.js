@@ -10944,7 +10944,7 @@ export const newEntrances={
   },
   endingAlt:"工房の係が一つの計算台で値を順に更新し、別の係は小さい問いの札を重ねて待つ様子を確かめている。",
   intro:"一から四までの数を掛けます。途中の値をその場で更新する場合と、小さい問いの結果を待つ場合を試しましょう。",
-  briefing:"繰り返しと、より小さな問題を呼び出す再帰で同じ積を求めます。",
+  briefing:"同じ台で掛け算を繰り返す方法と、残りの掛け算を同じ手順に頼む方法で、答えが合うか確かめます。",
   lesson:"反復では、次に調べる数と途中の結果を繰り返し更新します。再帰では、小さい同じ形の問いを呼び出し、終わる条件に達してから答えを戻します。同じ値を求めても、呼出しの間に必要な記録や手順の読みやすさが違う場合があります。",
   scenarios:[
    {...scenario("反復で1から4までを掛けます。途中の値をどう使いますか？",iterationAndRecursionTradeoff.iterate.choices,[iterationAndRecursionTradeoff.iterate.answer],"今の結果に次の数を掛けます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-iterate"},
