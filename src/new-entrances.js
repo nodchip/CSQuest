@@ -14570,10 +14570,10 @@ export const newEntrances={
   },
   endingAlt:"一方は営業時間を、もう一方は進む道を変更しました。Gitで二つの方法を試すと、できたファイルは同じでも履歴が違いました。",
   intro:"二人が同じ案内を直してくれたの。一人は開いている時間を、もう一人は通る道を直したのよ。出来上がりが同じでも、直した跡がどう残るか見てみよう。",
-  briefing:"Gitでマージとリベースを試し、最終的なファイルが同じ場合でも、履歴に違いがあることを確かめます。",
+  briefing:"Git の見本で、二つの作業の記録を合流させる方法と、一方の変更を別の基点につなぎ直す方法を試します。出来上がりが同じときも、残る道筋を比べます。",
   lesson:"マージとリベースは変更を合わせる方法ですが、履歴の親とコミットの識別子が異なります。マージで二つの流れを結ぶ方法と、未共有の変更を別の基点へ作り直す方法を、共有と方針に合わせて選びます。結果は試験します。最後のファイルの内容が同じでも、親のコミットが異なればコミット識別子も異なります。",
   scenarios:[
-   {...scenario("二つの方法を試すと、作業中の中身と、これまでの変更の記録はそれぞれどうなりましたか？",compareMergeAndRebaseHistory.observe.choices,[compareMergeAndRebaseHistory.observe.answer],"実Gitで二通りを試した結果"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-observe"},
+   {...scenario("二つの方法を試すと、作業中の中身と、これまでの変更の記録はそれぞれどうなりましたか？",compareMergeAndRebaseHistory.observe.choices,[compareMergeAndRebaseHistory.observe.answer],"Git の作業見本で二通りを試し、残った記録を比べる"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-observe"},
    {...scenario("手元だけの作業と共有済みの作業では、何を確かめて選びますか？",compareMergeAndRebaseHistory.review.choices,[compareMergeAndRebaseHistory.review.answer],"どの履歴を使うか"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-review"},
   ]},
  'workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version':{region:'workshop',title:"試験を通った版に目印を付け、戻る版も分かるようにしよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
