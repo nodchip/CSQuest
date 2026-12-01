@@ -9713,9 +9713,12 @@ export const newEntrances={
    {...scenario("目印のついた最後の札を外します。目印の次と前はどこにしますか？",linkedRecordRepresentations.empty.choices,[linkedRecordRepresentations.empty.answer],"空の場合も、たどれる位置を残します。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-empty"},
   ]},
  'workshop-keep-finding-keys-after-two-records-choose-the-same-slot':{region:'workshop',title:"保管先が重なった後も札を探せるか試す",resultTitle:"同じ場所に当たる札も、削除の後に探せました",goal:"衝突した時の置き方と、削除・拡張の後の探し方を比べよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"名前から置き場所を求める決まりは見直さず、今までの位置を使う"},
+  },
   endingAlt:"同じ色の棚を選んだ札を、係が隣の空きと新しい棚を使って整理している。",
   intro:"五つの棚に札を置きます。同じ場所が選ばれた場合も、どの札も消さずに見つけられる仕組みにしましょう。",
-  lesson:"ハッシュ表では、違うキーが同じ場所を求める衝突が起こります。連鎖で同じ組に保持したり、別の空きを順に探したりします。割当ての偏りや使用率を抑える工夫で、よい条件では素早く探せます。偏りが大きければ多数の位置を調べ、拡張の時にはキーを新しい容量で置き直します。",
+  lesson:"ハッシュ表では、違うキーが同じ場所を求める衝突が起こります。連鎖で同じ組に保持したり、別の空きを順に探したりします。割当ての偏りや使用率を抑える工夫で、よい条件では素早く探せます。偏りが大きければ多数の位置を調べ、拡張の時にはキーを新しい容量で置き直します。ハッシュ表の容量を変更したら、同じキーでも新しい容量で置き場所を計算し直します。",
   scenarios:[
    {...scenario("異なる札1、6、11が、すべて同じ位置を求めました。どう置きますか？",hashCollisionsAndTombstones.collide.choices,[hashCollisionsAndTombstones.collide.answer],"全部を使えるようにします。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-collide"},
    {...scenario("位置2の札を外しました。位置3にある11をどう探しますか？",hashCollisionsAndTombstones.deletion.choices,[hashCollisionsAndTombstones.deletion.answer],"初めから空いた場所と、後で削除した場所は違います。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-deletion"},
