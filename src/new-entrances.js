@@ -10322,9 +10322,13 @@ export const newEntrances={
    {...scenario("二つの方式を測った結果から、何が言えますか？",producerConsumerExactMean.metric.choices,[producerConsumerExactMean.metric.answer],"小さい値と大きい値を別に比較します。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-metric"},
   ]},
  'workshop-compare-the-two-guild-calculators-under-the-same-test':{region:'workshop',title:"同じ仕事で二つの計算機の速さと電力を比べる",resultTitle:"二つの計算方法を、時間と電力量で評価できました",goal:"同じ出力の二方式について、速さ、電力量、測った範囲を確認しよう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"電力が違っても、並列の計算台が働いた時間だけで電力量が必ず等しいと決める","1":"この装置と仕事では、連続した置き場所から集める方が並列の計算台で働く時間は短く、基板の電力から見積もる一回の電力量も小さい。","2":"並列の計算台だけを測れば、工房の機器全体の電力量を正確に測ったことになる"},
+   2:{"1":"再測定の条件は書かず、並列の計算台が働いた時間をすべての作業時間として公開する"},
+  },
   endingAlt:"工房の係二人が同じ加算の結果を照合し、データの並び方と装置の消費を比べている。",
   intro:"別々の順番で記録を読む二つの計算道具があります。答えが同じことを確かめ、どちらを選ぶか記録に基づいて話し合いましょう。",
-  lesson:"同じ処理でもデータの配置や読み方で、速度と電力が変わることがあります。まず出力が合うことを確かめ、計測した区間、実行の回数、電力に含めた機器を示して比較します。速度や電力量を評価する時は、同じ入力で反復し、転送など別の費用も必要に応じて調べます。",
+  lesson:"同じ処理でもデータの配置や読み方で、速度と電力が変わることがあります。まず出力が合うことを確かめ、計測した区間、実行の回数、電力に含めた機器を示して比較します。速度や電力量を評価する時は、同じ入力で反復し、転送など別の費用も必要に応じて調べます。GPUだけの実行時間と基板の電力から、作業全体や施設全体の電力量を直接は求められません。",
   scenarios:[
    {...scenario("二方式のどちらが優れているか比べます。最初にそろえる条件は何ですか？",reviewParallelImplementationsAndEnergy.equivalence.choices,[reviewParallelImplementationsAndEnergy.equivalence.answer],"比較するデータと、返す答えをそろえます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-equivalence"},
    {...scenario("この測定で二つの方式を比べると、何が言えますか？",reviewParallelImplementationsAndEnergy.compare.choices,[reviewParallelImplementationsAndEnergy.compare.answer],"一回の時間と、測定区間から見積もった電力量を見ます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-compare"},
