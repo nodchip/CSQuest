@@ -11018,7 +11018,7 @@ const operationTrials={
  'ar-recovery-reject':{button:'forge-memory-recovery-trial',label:'各組と全体の確認結果を照合する',success:'２ビットの誤りを見つけて利用を止めました',run:forgeRecoveryTrials.reject.run},
  'ar-recovery-patrol':{button:'forge-memory-recovery-trial',label:'途中で点検した場合と比べる',success:'訂正と書戻しで次の誤りが重なる前に直せました',run:forgeRecoveryTrials.patrol.run},
  'ar-recovery-integrity':{button:'forge-memory-recovery-trial',label:'選んだ控えから油の記録を戻す',success:'問題のある枠を離れ、必要な版を取り戻しました',run:forgeRecoveryTrials.integrity.run},
- 'ar-recovery-compress':{button:'forge-memory-recovery-trial',label:'符号の長さと復号を確かめる',success:'短い符号で保存して元の印に戻せました',run:forgeRecoveryTrials.compress.run},
+ 'ar-recovery-compress':{button:'forge-memory-recovery-trial',label:'印の長さと、そこから元に戻せるかを確かめる',success:'短い符号で保存して元の印に戻せました',run:forgeRecoveryTrials.compress.run},
  'ar-recovery-format':{button:'forge-memory-recovery-trial',label:'表を含む合計を比べる',success:'１件と５件で必要な大きさを比べられました',run:forgeRecoveryTrials.format.run},
  'ar-maintenance-twice':{button:'forge-memory-maintenance-trial',label:'行を開いて二つの列を読む',success:'一つの行を開いたまま二つの列を読めました',run:forgeDramTrials.twice.run},
  'ar-maintenance-change':{button:'forge-memory-maintenance-trial',label:'書込みと別の行の読取りを試す',success:'必要な行に切り替えながら読み書きできました',run:forgeDramTrials.change.run},
