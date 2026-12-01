@@ -13,3 +13,9 @@ CS2023 の AR-Logic を扱う。同期回路の値を立上りごとに追い、
 - [MIT 6.004 Sequential Logic](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)
 - [MIT 6.004 Building the Beta](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/)
 - [Yosys Formal verification](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_formal.html)
+
+## 操作版
+
+記憶石に光が移る時点と、四桁で加算や入力の比較をする場合の出力を観察する。初期値を変えて分岐し、棚の値と分岐先を確認する。
+
+`tests/workshop-circuit-experiments.test.js` で模型の出力と進行を確認する。`scripts/workshop-build-a-clocked-calculation-bench.playwright.js` は幅390px・1280pxで操作、保存・再開、達成、結末を検証する。

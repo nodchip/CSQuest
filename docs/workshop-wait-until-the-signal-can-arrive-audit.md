@@ -13,3 +13,9 @@ CS2023 の AR-Logic を扱う。回路の最も遅い経路を探し、配線の
 - [NIST SI Defining Constants](https://www.nist.gov/si-redefinition/meet-constants)
 - [MIT 6.004 Sequential Logic](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)
 - [MIT 6.004 Pipelining the Beta](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s1/)
+
+## 操作版
+
+回路の区切り、伝わる速さ、前の命令の結果の渡し方を変え、周期、往復時間、待ち、最後の値を測る。一件の待ち時間と複数件の完了時間も比べる。
+
+`tests/workshop-circuit-experiments.test.js` で模型の出力と進行を確認する。`scripts/workshop-wait-until-the-signal-can-arrive.playwright.js` は幅390px・1280pxで操作、保存・再開、達成、結末を検証する。

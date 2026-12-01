@@ -13,3 +13,9 @@ CS2023 の AR-Logic を扱う。論理設計を合成し、配置配線後の制
 - [YosysHQ nextpnr](https://github.com/YosysHQ/nextpnr)
 - [YoWASP nextpnr-ice40 0.11.1](https://pypi.org/project/yowasp-nextpnr-ice40/0.11.1.0.post826/)
 - [OpenLane Design Flow](https://openlane2.readthedocs.io/en/dev/getting_started/newcomers/index.html)
+
+## 操作版
+
+各工程が必要とする資料、記録された配線前後の周波数上限との照合、二段の記憶石による警報の読み取り、基板の事前確認を操作する。実際の合成や基板測定は解説と監査の範囲で区別する。
+
+`tests/workshop-circuit-experiments.test.js` で模型の出力と進行を確認する。`scripts/workshop-check-the-circuit-after-wiring.playwright.js` は幅390px・1280pxで操作、保存・再開、達成、結末を検証する。

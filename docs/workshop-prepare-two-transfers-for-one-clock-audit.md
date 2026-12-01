@@ -13,3 +13,9 @@ HDLの自由記述、複数クロック・不定値、実物の遅延、汎用�
 - [MIT 6.004 Sequential Logic](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)
 - [AMD High-Level Synthesis Scheduling and Binding](https://docs.amd.com/r/2023.1-English/ug1399-vitis-hls/Understanding-High-Level-Synthesis-Scheduling-and-Binding)
 - [Yosys Formal verification](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_formal.html)
+
+## 操作版
+
+同じ鐘と順次の書き込みで記憶石の交換結果を比べ、計算を置く刻と台の数に応じて、依存関係と締切の結果を観測する。
+
+`tests/workshop-circuit-experiments.test.js` で模型の出力と進行を確認する。`scripts/workshop-prepare-two-transfers-for-one-clock.playwright.js` は幅390px・1280pxで操作、保存・再開、達成、結末を検証する。

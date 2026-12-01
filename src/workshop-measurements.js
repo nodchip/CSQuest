@@ -2,11 +2,11 @@ const options = entries => Object.fromEntries(entries.map(([value, label]) => [v
 const format = value => String(Number(value.toFixed(4)));
 const numberOf = (row, key) => Number(row[key]);
 
-function measurement(prompt, fields, measure, required) {
+export function measurement(prompt, fields, measure, required) {
   return {prompt, fields, measure, required};
 }
 
-function changingConditions(scenes) {
+export function changingConditions(scenes) {
   return {
     prompts: scenes.map(scene => scene.prompt),
     start(stage) {

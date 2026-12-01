@@ -12,3 +12,9 @@ CS2023 の AR-Logic を扱う。組合せ回路の入出力を決め、各組合
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Yosys SAT Command](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/sat.html)
 - [YoWASP Yosys](https://pypi.org/project/yowasp-yosys/)
+
+## 操作版
+
+入力を変えて、どの灯りが点くか調べる。部品も交換し、八通りの入力で正しい足し算と照合する。
+
+`tests/workshop-circuit-experiments.test.js` で模型の出力と進行を確認する。`scripts/workshop-build-a-circuit-that-follows-the-inputs.playwright.js` は幅390px・1280pxで操作、保存・再開、達成、結末を検証する。

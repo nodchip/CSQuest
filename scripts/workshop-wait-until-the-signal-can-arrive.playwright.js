@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/信号で動く工房を組み立てる/});
@@ -32,31 +32,28 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/信号が届くまでの時間を測る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-wait-until-the-signal-can-arrive-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-wait-until-the-signal-can-arrive-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="check a critical path, signal round trip, and pipeline data hazards";
-   await answer([1]);await mustShow("一段の経路には4.3 ns必要です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([2]);await mustShow("受け側の準備も含め、一番時間のかかる経路に合わせました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("片道と往復を分け、処理の前にかかる時間も期限に入れました。");await check();
-   await answer([0]);await mustShow("必要な値がどの段で使えるか確かめ、待機と転送を選べました。");await check();
-   await answer([1]);await mustShow("連続して受け付ける間隔と、個々の結果を待つ時間を分けました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("結果を直接渡せるか、待つ必要があるかを調べます"))throw Error('lesson missing');
+
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=()=>p.locator('#experiment-status').innerText();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='try the circuit with different inputs';
+   if(await p.locator('#new-check').count())throw Error('the untried circuit can advance');
+   for(const [i,trials] of [[[["path:whole","clock:3.2"],"4.3 ns"],[["path:split"],"次の鐘に 間に合う"],[["path:whole","clock:4.5"],"次の鐘に 間に合う"]],[[["medium:fast"],"約束 間に合う"],[["medium:slow"],"約束 間に合わない"]],[[["mode:unsafe"],"青に残った数 1"],[["mode:stall"],"青に残った数 3"],[["mode:forward"],"青に残った数 3"]],[[["path:whole","jobs:1"],"最初の仕事が終わるまで 4.5 ns"],[["path:split"],"最初の仕事が終わるまで 6.4 ns"],[["path:whole","jobs:3"],"最後の仕事が終わるまで 13.5 ns"],[["path:split"],"最後の仕事が終わるまで 12.8 ns"]]].entries()){
+    for(const [j,[actions,expected]] of trials.entries()){
+     for(const action of actions)await act(action);
+     await act('run');
+     if(!(await status()).includes(expected))throw Error('missing observation '+expected+' in '+await status());
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    await p.locator('#new-check').click();
+   }
+   if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

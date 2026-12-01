@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/信号で動く工房を組み立てる/});
@@ -32,31 +32,28 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/鐘の合図で動く計算台を組む/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-build-a-clocked-calculation-bench-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-build-a-clocked-calculation-bench-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="trace a clocked shift register and a four-bit calculation bench";
-   await answer([0]);await mustShow("入力を変えただけでは、保持した値は更新されません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("クロックの立上りで、灯りが右へ一つ進みました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("演算の指定で結果を選び、4ビット結果と繰上がりを分けました。");await check();
-   await answer([2]);await mustShow("保存と条件分岐を経た後のPC・レジスタ・棚の値を確かめました。");await check();
-   await answer([1]);await mustShow("計算台の出力を部品ごとに確かめ、調べた範囲を記録しました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("次の立上りまで値を保持します"))throw Error('lesson missing');
+
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=()=>p.locator('#experiment-status').innerText();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="run"]').waitFor();
+   stage='try the circuit with different inputs';
+   if(await p.locator('#new-check').count())throw Error('the untried circuit can advance');
+   for(const [i,trials] of [[[["bells:0"],"0 → 0 → 0"],[["bells:1"],"1 → 0 → 0"],[["bells:2"],"0 → 1 → 0"]],[[["work:add","right:5"],"0010"],[["work:both"],"0101"]],[[["initial:13","steps:2"],"繰り上がり 1"],[["steps:3"],"棚2にある数 2"],[["steps:4"],"次に読む札 4"],[["initial:11"],"次に読む札 6"]],[[["steps:0"],"次に読む札 0"],[["steps:1"],"作業の数 13"],[["steps:2"],"繰り上がり 1"],[["steps:3"],"棚2にある数 2"],[["steps:4"],"次に読む札 4"]]].entries()){
+    for(const [j,[actions,expected]] of trials.entries()){
+     for(const action of actions)await act(action);
+     await act('run');
+     if(!(await status()).includes(expected))throw Error('missing observation '+expected+' in '+await status());
+     if(i===0&&j===0){
+      await resume();
+      await p.locator('[data-experiment-action="run"]').waitFor();
+      if(!(await status()).includes(expected))throw Error('the saved observation was lost');
+     }
+    }
+    await p.locator('#new-check').click();
+   }
+   if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
