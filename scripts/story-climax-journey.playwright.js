@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved":[["take:1", "run", "take:2", "run"], ["rule:regular", "run", "rule:changed", "run"], ["scope:one", "run", "scope:start", "run", "scope:whole", "run"], ["order:more", "run", "order:reply", "run"]],
+  "workshop-use-another-practice-game-before-picking-the-festival-move":[["policy:rate", "run", "policy:explore", "run"], ["style:first", "run", "style:best", "run"], ["purpose:practice", "run", "purpose:final", "run"]],
+  "workshop-narrow-the-lantern-towers-colors-before-backtracking":[["stock:limited", "run", "stock:free", "run"], ["first:red", "run", "first:green", "run"], ["passes:0", "run", "passes:1", "run", "passes:2", "run"]],
   "workshop-discover-the-jug-puzzle-by-generating-its-next-states":[["case:full", "run", "case:middle", "run", "case:goal", "run"], ["1-0", "0-1", "1-2", "2-0", "1-2", "0-1", "1-2", "2-0"], ["repeat:repeat", "run", "repeat:once", "run"], ["plan:old", "run", "plan:new", "run"]],
   "workshop-choose-which-unmarked-trail-to-examine-next":[["mode:width", "run", "mode:depth", "run", "mode:cost", "run"], ["depth:2", "method:width", "run", "method:deepen", "run", "depth:6", "method:width", "run", "method:deepen", "run"], ["seen:all", "run", "seen:once", "run"]],
   "workshop-test-a-new-lantern-pattern-from-two-parent-patterns":[["card:A", "run", "card:B", "run", "card:C", "run"], ["edit:combineA", "run", "edit:combineB", "run", "edit:flip3", "run", "edit:flip1", "run"], ["method:all", "start:AB", "run", "method:sample", "run", "start:AC", "run"]],
