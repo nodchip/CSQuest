@@ -5665,6 +5665,9 @@ export const newEntrances={
    {...scenario('括弧の組をいくつも横に並べる巻物と、組の中に任意の深さで括弧を重ねる巻物を比べます。どう書き分けますか？',workshopTokenRulesTrials.grammar.choices,[workshopTokenRulesTrials.grammar.answer],'括弧の間に、同じ規則を再び使える場所を残すと入れ子ができます。'),operationTrial:'fpl-workshop-token-rules-grammar'},
   ]},
  'workshop-grammar-trees':{region:'workshop',title:'呪文の枝を組んで意味を確かめる',goal:"巻物の読み方を比べ、どの順で計算するといくつになるか確かめる",person:'lira',
+  choiceLabels:{
+   4:{"0":"8-、8-true、8/0 は、どれも式の並びを調べた時点で拒まれます。"},
+  },
   endingAlt:'精霊の工房でリラが巻物から二本の木を示し、旅人が一方の枝の順を確かめている。',
   intro:'祭りの灯りの数を伝える巻物から、引く順番を示す括弧が落ちていました。同じ印の列からどんな枝が作れるか確かめ、工房で使う読み方を決めてください。',
   lesson:'構文解析は、札の列を文法で読み、木を作ります。複数の木を許す文法は曖昧です。優先順位と結合規則を定めれば、どの演算を先にまとめるかが決まります。抽象構文木は演算と子の関係を残します。その木を型の規則で確かめ、評価の規則で値を求めます。',
