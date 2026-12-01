@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.oneMove.run([trials.oneMove.answer].flat()).plot.rows.map(r=>r[3]),["読む","読む","終わり"]);
  assert.deepEqual(trials.twoTapes.run([trials.twoTapes.answer].flat()).plot.rows.map(r=>r[1]),["それぞれの読取り位置を一度に参照","仕切りと位置印で二つの帯を表し、一帯を走査して位置と中身を更新","必要な区画を広げ、仕切りや後ろの区画をずらす"]);
- assert.deepEqual(trials.changeTable.run([trials.changeTable.answer].flat()).plot.rows.map(r=>r[1]),["規則を順に引いて10とし、終わりの規則で停止","規則は違うが、同じ読取り機で01として停止","符号化した任意のチューリング機械の規則と入力を受け、構成を一歩ずつ模倣"]);
+ assert.deepEqual(trials.changeTable.run([trials.changeTable.answer].flat()).plot.rows.map(r=>r[1]),["規則を順に引いて10とし、終わりの規則で停止","規則は違うが、同じ読取り機で01として停止","帯を読み書きする道具の決まりと巻物を印に直して受け取り、読み書きの一手ずつをまねる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
