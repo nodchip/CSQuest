@@ -51,7 +51,7 @@ export const projectionTrials={
   const result=removeProjection(scale(first,2),first);
   return [
    '二本目が '+vector(scale(first,2))+' なら、引く量は u の '+result.factor+' 倍で、残りは '+vector(result.remainder)+' です。',
-   index===2?'この入力は独立な新しい方向を加えません。零ベクトルを加えずに続けます。':
+   index===2?'この矢印を足しても、今の組み合わせで作れない向きは増えません。残りが長さ０なので、それを加えずに進みます。':
     '残りが零なら、その矢印を長さ１にはできません。最初の非零の矢印は一方向を作ります。',
   ];
  }),
