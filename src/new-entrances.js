@@ -8835,6 +8835,9 @@ export const newEntrances={
    {...scenario("AとBを一度ずつ受け取ったことは、どう確かめますか？",parcelThroughHatch.confirm.choices,[parcelThroughHatch.confirm.answer],"合図が続いても、受け取っていない刻があります。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-confirm"},
   ]},
  'workshop-read-the-status-before-taking-the-parcel':{region:'workshop',title:"準備の合図を読み、品物を受け取る",goal:"計算台の手順で受付を確かめ、まだ届いていない時の扱いも決めよう。",person:'lira',
+  choiceLabels:{
+   3:{"2":"中央の計算台が最後に結果を読むなら、データを移したのは全て中央の計算台だと判断する"},
+  },
   endingAlt:"弟子が工房の受け取り機で状態を示す小灯りを確かめ、箱に入った札を取り出している。",
   intro:"受付では、荷物が来たことを知らせる旗と、受け取る値を読む箱が分かれています。工房の計算台から旗を確かめ、値を読む順番を決めましょう。",
   lesson:"CPUが装置の状態を調べ、命令で値を読み書きする入出力があります。状態の欄とデータの欄は、それぞれ働きが違います。準備ができない時の待ち方と、わかった結果をどう伝えるかも決めます。",
