@@ -11111,9 +11111,12 @@ export const newEntrances={
    {...scenario("次の動きが一つに決まり、最後に止まる機械が取れる状態の数から、どの問題のまとまりが別のまとまりに含まれると分かりますか？",midpointConfigurationMathCases.containment.choices,[midpointConfigurationMathCases.containment.answer],"同じ入力で、決定性の機械が同じ構成に戻る"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-containment"},
   ]},
  'workshop-teach-the-apprentices-how-to-estimate-work':{region:'workshop',title:"見習いが作業を見積もるための説明を選ぶ",resultTitle:"初めての仲間に仕事の見積もりを説明できました",goal:"六枚の説明から、初めて手伝う人が条件と見積もりを区別できるものを選びましょう。",person:'lira',
+  choiceLabels:{
+   2:{"1":"見つからない番号を一冊ずつ探すと、調べる回数は冊数に比例するので Θ(n)。O(n²) も、余裕のある上限として成り立つ"},
+  },
   endingAlt:"書庫の閲覧室で、案内役と見習いたちが表や計測の道具を見ながら話しています。",
   intro:"新しい書庫で計算の作業を手伝う仲間に、棚の探索と工房の仕事を例にして、手順ごとの見積もりを説明します。",
-  lesson:"計算の見積もりを伝えるときは、何を数えるか、どんな入力を使うか、どれだけの時間や場所が必要かを例に結び付けます。実測した条件と理論上の上限は分けて示します。",
+  lesson:"計算の見積もりを伝えるときは、何を数えるか、どんな入力を使うか、どれだけの時間や場所が必要かを例に結び付けます。実測した条件と理論上の上限は分けて示します。線形探索で見つからない場合は n 件すべてを調べます。比較回数は Θ(n) で、O(n²) は上界ですが増え方を正確には表しません。",
   scenarios:[
    {...scenario("入力規模と基本操作を伝えるとき、何を示しますか？",apprenticeComplexityBriefingCases.size.choices,[apprenticeComplexityBriefingCases.size.answer],"初めて書庫を使う仲間へ、一枚目を作る"),operationTrial:"fpl-workshop-teach-the-apprentices-how-to-estimate-work-size"},
    {...scenario("最良・最悪と平均を一緒に伝えるには、どの条件を示しますか？",apprenticeComplexityBriefingCases.range.choices,[apprenticeComplexityBriefingCases.range.answer],"見つかる位置で手間が変わる二枚目"),operationTrial:"fpl-workshop-teach-the-apprentices-how-to-estimate-work-range"},
