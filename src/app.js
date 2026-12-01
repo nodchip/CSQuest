@@ -10552,7 +10552,7 @@ const operationTrials={
  'spd-platform-devices':{button:'guide-platform-budgets-trial',label:'鈴と車を試す',success:'通信が切れても鈴が鳴り、車は手前で止まりました',run:platformTrials.devices.run},
  'spd-platform-frames':{button:'guide-platform-budgets-trial',label:'５回の処理時間を比べる',success:'５回とも16ミリ秒以内に処理できました',run:platformTrials.frames.run},
  'spd-platform-storage':{button:'guide-platform-budgets-trial',label:'出発前に地図を保存する',success:'３枚の地図と旅の記録を保存できました',run:platformTrials.storage.run},
- 'spd-platform-memory':{button:'guide-platform-budgets-trial',label:'場面を切り替える間に使う作業棚の広さを調べる',success:'メモリに収まるように地図を表示できました',run:platformTrials.memory.run},
+ 'spd-platform-memory':{button:'guide-platform-budgets-trial',label:'場面を切り替える間に使う作業棚の広さを調べる',success:'記憶の置き場に収まるように地図を表示できました',run:platformTrials.memory.run},
  'spd-platform-connection':{button:'guide-platform-budgets-trial',label:'山道を歩き、札を送る',success:'３枚の札が重複せずに届きました',run:platformTrials.connection.run},
  'spd-platform-mobile':{button:'guide-platform-budgets-trial',label:'曲がり角の位置を調べる',success:'電池の範囲で位置を調べ、地図からも選べました',run:platformTrials.mobile.run},
  'spd-io-sensor':{button:'guide-platform-io-trial',label:'日陰と日なたで灯を試す',success:'日陰で灯がともり、日なたでは消えました',run:platformIOTrials.sensor.run},
