@@ -15943,6 +15943,9 @@ export const newEntrances={
    {...scenario("外との通信が止まった間にも、確認済みの記録を開く必要があります。どの案を考えますか？",saasAndLocalSoftware.review.choices,[saasAndLocalSoftware.review.answer],"停止と契約の条件"),operationTrial:"fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-review"},
   ]},
  'workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice':{region:'workshop',title:"形が似た見出しやボタンを、読み上げとキーボードでも使えるようにしよう",goal:"文書の構造と、操作に必要な意味を標準の要素で確かめます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"文字を大きくしておけば、どこが見出しか、各操作に何という名前が付くかは閲覧の道具が自動で決める"},
+  },
   endingAlt:"港の案内には、文書の見出しと、詳しい時刻を開く操作があります。見た目が同じでも、使う人や道具へ伝わる意味は違います。",
   intro:"港の案内には、文書の見出しと、詳しい時刻を開く操作があります。見た目が同じでも、使う人や道具へ伝わる意味は違います。",
   lesson:"Web 標準は、文書の構造、操作の意味、表示の方法をブラウザーや支援技術へ伝えます。標準の要素を使い、実際のフォーカス、名前、役割と状態を確かめます。",
