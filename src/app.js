@@ -10636,7 +10636,7 @@ const operationTrials={
  'sep-guide-travel-model':{button:'guide-travel-data-trial',label:'予測で分かることと使い方を確認する',success:'観測と予測、別の目的の影響を区別できました',run:guideTravelDataTrials.model.run},
  'sep-guide-private-endpoints':{button:'guide-private-reports-trial',label:'本文を開く場所を二つの方法で比べる',success:'中継で本文を開く方法と、端末だけで開く方法を区別できました',run:guidePrivateReportTrials.endpoints.run,draw:drawNoticeLogicTable},
  'sep-guide-private-limits':{button:'guide-private-reports-trial',label:'本文を封じても残る情報を調べる',success:'本文以外の記録や受け手の扱いも確認できました',run:guidePrivateReportTrials.limits.run},
- 'sep-guide-private-goals':{button:'guide-private-reports-trial',label:'伝言と公開する集計で守る対象を比べる',success:'暗号化と集計のプライバシーを使い分けられました',run:guidePrivateReportTrials.goals.run},
+ 'sep-guide-private-goals':{button:'guide-private-reports-trial',label:'伝言と公開する集計で守る対象を比べる',success:'伝言そのものを封じる場合と、集めた結果から個人が分からないようにする場合を使い分けられました',run:guidePrivateReportTrials.goals.run},
  'sep-guide-private-response':{button:'guide-private-reports-trial',label:'四枚の札で出る回答を数える',success:'一回の出力が答えによって変わる大きさを確かめられました',run:guidePrivateReportTrials.response.run,draw:drawNoticeLogicTable},
  'sep-guide-private-estimates':{button:'guide-private-reports-trial',label:'報告の割合から全体を推定する',success:'全体の傾向を推定し、観測の誤差が残ると分かりました',run:guidePrivateReportTrials.estimates.run},
  'sep-guide-context-meanings':{button:'guide-privacy-context-trial',label:'三つのプライバシーの考え方を確かめる',success:'それぞれの考え方が守るものを説明できました',run:guidePrivacyContextTrials.meanings.run},
