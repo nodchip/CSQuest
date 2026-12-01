@@ -12330,6 +12330,10 @@ export const newEntrances={
    {...scenario("試験に入らなかった場合は何を別に調べますか？",WorkshopRecommendationAudit.scope.choices,[WorkshopRecommendationAudit.scope.answer],"履歴がない人や、新しい作品の推薦"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-scope"},
   ]},
  'workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer':{region:'workshop',title:"計算と転送にかかる時間で装置を選ぶ",resultTitle:"小さな仕事とまとめた計算で、装置の選び方を変えた",goal:"同じ計算をたくさんする仕事に合う装置を、準備にかかる時間も含めて選ぶ",person:'lira',
+  choiceLabels:{
+   0:{"1":"データの形や計算内容に関係なく、常に並列の計算台を使えば一番速い"},
+   1:{"0":"並列の計算台は追加時間があるので、どんな数でも中央の計算台が速い","1":"１件なら中央の計算台の0.7 msが短い。20件なら準備や受け渡しも含めて、並列の計算台の2.8 msが短い。","2":"どちらの件数でも、計算だけなら並列の計算台が速い。全体でも必ずこちらが速いと考える。"},
+  },
   endingAlt:"並列に働く歯車台と行列の板を並べ、作業に合う装置を選ぶ工房の職人",
   intro:"学習の計算を速くするため、工房は汎用の装置と、たくさんの同じ計算を進める装置を比べます。資料を運び入れる時間もかかります。",
   briefing:"CPU・GPU・TPUの仕事を分け、計算と準備時間を合わせて選んでください。",
