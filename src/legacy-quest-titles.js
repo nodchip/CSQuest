@@ -47,7 +47,7 @@ export const legacyQuestTitles={
   "workshop-instructions-revise": "変わった手順と説明をそろえる",
   "workshop-scrolltokens-joined": "続いた文字を分ける",
   "workshop-scrolltokens-separate": "空白のある文字を分ける",
-  "workshop-scrolltokens-compare": "二つの巻物を比べる",
+  "workshop-scrolltokens-compare": "空白の有無で文字の分け方を比べる",
   "workshop-boxcollection-chain": "枝分かれした箱を調べる",
   "workshop-boxcollection-cycle": "輪になった箱を調べる",
   "workshop-boxcollection-compare": "参照の数と到達を比べる",
