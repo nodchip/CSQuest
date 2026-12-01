@@ -13195,7 +13195,7 @@ export const newEntrances={
   },
   endingAlt:"工房で灯りの模様と更新時間の記録を並べて調べている",
   intro:"工房の灯りの模様を何枚も描き、展示でなめらかに切り替えます。ミナは描くまでの時間と、色を読み書きする量を別々に調べます。",
-  lesson:"リアルタイム描画では、目標とする更新間隔内に処理を収めます。GPU は多くの画素を並列に処理します。よく使う値をキャッシュに残したり、同時に走る処理で近いデータを読んだりすると、実際の転送量が変わります。分岐のばらつきや同期の影響は、同じシーンと機器で計測します。",
+  lesson:"リアルタイム描画では、目標とする更新間隔内に処理を収めます。GPU は多くの画素を並列に処理します。よく使う値をキャッシュに残したり、同時に走る処理で近いデータを読んだりすると、実際の転送量が変わります。分岐のばらつきや同期の影響は、同じシーンと機器で計測します。 GPU の複数の処理が近いアドレスを読むと、メモリの読み取り要求をまとめられる場合があります。",
   scenarios:[
    {...scenario("この大きさの絵を毎秒60枚描くと、色の記録を読み書きするのに、１秒あたり何バイト分必要ですか？",shaderFrameBudget.traffic.choices,[shaderFrameBudget.traffic.answer],"一つの画素を描くのに転送する色"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-traffic"},
    {...scenario("計算の回数と、次の絵までの持ち時間を求めてください。",shaderFrameBudget.compute.choices,[shaderFrameBudget.compute.answer],"明るさと色を計算する演算数"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-compute"},
