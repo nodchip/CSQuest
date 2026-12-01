@@ -48,7 +48,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('fixed film accepted as a game');
    await choice(0).click();
    await answer(1,'ゲームエンジン','創作');
-   await answer(0,'（CAD）','（CAM）','拡張現実');
+   await answer(0,'設計図を描く','加工の道具','拡張現実');
    await choice(0).click();await trial();await claim('温度計の観測値');await check();
    if(await report.locator('canvas').count())throw Error('a generated image is presented as data');
    if(!(await p.locator('#new-step').innerText()).includes('3 / 8'))throw Error('a generated image accepted as data');
