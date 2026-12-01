@@ -6009,9 +6009,13 @@ export const newEntrances={
    {...scenario('届いた部品は emit で知らせを出します。元の工房にある道具をどれだけ使えるようにしますか？',workshopGuestMachinesTrials.access.choices,[workshopGuestMachinesTrials.access.answer],'部品が実行に必要とする操作と、元の工房だけが使う操作を分けます。'),operationTrial:'fpl-workshop-guest-machines-access'},
   ]},
  'workshop-shared-reductions':{region:'workshop',title:'二つの枝で同じ計算を一度だけ行う',goal:"二つの枝が同じ計算を使えるようにし、必要になったときだけ答えを出す",person:'lira',
+  choiceLabels:{
+   0:{"1":"必要になってから一度だけ計算する方法では、x が二度出ても、計算は一度です。7だけを返す式なら計算しません。","2":"使うたびに計算する方法も、必要になってから一度だけ計算する方法も、頼んだ時点で必ず計算します。"},
+   1:{"4":"どの値を使うか確かめる前に、渡された式をすべて先に計算する"},
+  },
   endingAlt:'工房で旅人とリラが二本のひもを一つの灯りの節へつなぎ、同じ灯りを二つの枝へ届ける。',
   intro:"二つの作業が、同じ数を欲しがっています。片方が計算した答えをもう片方でも使えるようにしてください。見た目が同じでも別の計算である場合と、そもそも答えが使われない場合も試しましょう。",
-  lesson:'グラフ簡約では、同じ式を指す枝を一つの節へつなげます。必要呼びでは、その節が初めて使われるときに式を計算し、節を値へ更新します。後の参照は同じ値を読めます。遅らせた式で使う自由な名前の環境も、値が必要になるまで保ちます。',
+  lesson:'グラフ簡約では、同じ式を指す枝を一つの節へつなげます。必要呼びでは、その節が初めて使われるときに式を計算し、節を値へ更新します。後の参照は同じ値を読めます。遅らせた式で使う自由な名前の環境も、値が必要になるまで保ちます。引数が一度も参照されない場合、必要呼びでは引数を評価しません。',
   scenarios:[
    {...scenario("(λx. x + x) (2 + 3) と (λx. 7) (2 + 3) を試します。必要になったときだけ答えを出し、二度目には同じ答えを使うなら、2 + 3 をそれぞれ何回計算しますか？",workshopSharedReductionsTrials.strategy.choices,[workshopSharedReductionsTrials.strategy.answer],'使われる回数と、評価の結果を置いておける回数を分けます。'),operationTrial:'fpl-workshop-shared-reductions-strategy'},
    {...sequence("二つの x の枝は、同じ渡された計算を指します。最初に必要になったときに一度だけ計算し、二つの枝で使えるよう、札を並べましょう。",workshopSharedReductionsTrials.graph.choices,workshopSharedReductionsTrials.graph.answer,'一つの節を共有し、はじめに値が必要になったときにだけ差し替えます。'),operationTrial:'fpl-workshop-shared-reductions-graph'},
