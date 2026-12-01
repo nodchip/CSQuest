@@ -12238,6 +12238,9 @@ export const newEntrances={
    {...scenario("元の資料を削除した後、別に何を確認しますか？",CouncilTrainingDataPrivacy.timing.choices,[CouncilTrainingDataPrivacy.timing.answer],"記録を外したいという連絡を受けた"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-timing"},
   ]},
  'workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy':{region:'workshop',title:"評議会の道具を人が見直し、使う電気を調べる",resultTitle:"人が見直せる運用と、電気を使う量を確かめた",goal:"仕掛けの判断を人が見直せるようにし、動かす時間から使う電気を比べる",person:'lira',
+  choiceLabels:{
+   1:{"2":"人の代わりに判断する仕組みはすべて、同じ高い危険の区分に当てはまるとして読む"},
+  },
   endingAlt:"候補の決め方を話し合い、停止の札と電力の記録を確かめる工房の評議会",
   intro:"評議会は、人を支援する仕掛けをどう監督するかと、運用にどれだけ電気を使うかを調べます。",
   briefing:"AIを人の判断に使う場合の監督と、モデルを動かす時間に応じた電力量を扱います。",
