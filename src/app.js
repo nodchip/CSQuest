@@ -9985,9 +9985,9 @@ const operationTrials={
  'fpl-workshop-matching-tools-observe':{button:'workshop-matching-tools-trial',label:'預けた後の結果まで確かめる',success:'署名を合わせることと、実際に振る舞いを守ることを区別できました。',run:workshopMatchingToolsTrials.observe.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-lamp-dispatch-upcast':{button:'workshop-lamp-dispatch-trial',label:'上位型として同じ灯りを受け取る',success:'上位型で扱っても、同じ月の灯りが残りました。',run:workshopLampDispatchTrials.upcast.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-overload':{button:'workshop-lamp-dispatch-trial',label:'引数の型で呼出し先を選ぶ',success:'引数の宣言によって違う手順が選ばれました。',run:workshopLampDispatchTrials.overload.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-virtual':{button:'workshop-lamp-dispatch-trial',label:'仮想メソッドで灯りの合図を確かめる',success:'ここでは実際の型に合わせて月の合図が返りました。',run:workshopLampDispatchTrials.virtual.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-numbers':{button:'workshop-lamp-dispatch-trial',label:'数の引数で候補を照合する',success:'暗黙の変換と、呼び出せる候補が曖昧な場合を見分けました。',run:workshopLampDispatchTrials.numbers.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-overload':{button:'workshop-lamp-dispatch-trial',label:'渡した値の種類に合う手順を選ぶ',success:'引数の宣言によって違う手順が選ばれました。',run:workshopLampDispatchTrials.overload.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-virtual':{button:'workshop-lamp-dispatch-trial',label:'実際の灯りの種類に合う合図を確かめる',success:'ここでは実際の型に合わせて月の合図が返りました。',run:workshopLampDispatchTrials.virtual.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-numbers':{button:'workshop-lamp-dispatch-trial',label:'数を渡したとき、どの手順を使えるか確かめる',success:'暗黙の変換と、呼び出せる候補が曖昧な場合を見分けました。',run:workshopLampDispatchTrials.numbers.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lamp-dispatch-compare':{button:'workshop-lamp-dispatch-trial',label:'四つの方法で値の扱いを比べる',success:'型によって使う手順が決まる四つの方式を区別できました。',run:workshopLampDispatchTrials.compare.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-pouch-design':{button:'workshop-shared-pouch-trial',label:'三つの袋で品を試す',success:'一つの袋の設計を二種類の品に使えました。',run:workshopSharedPouchTrials.design.run,draw:drawNoticeLogicTable},
