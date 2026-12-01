@@ -5396,6 +5396,9 @@ export const newEntrances={
    {...scenario('東の村で2束以上届けた人の名前を出します。表に置く条件の札と返す札の組を選びましょう。',valleyExampleLedgerTrials.template.choices,[valleyExampleLedgerTrials.template.answer],'村名は絞り込みに使い、欲しい人の名前は返す欄に指定します。'),operationTrial:'dm-valley-example-ledger-template'},
   ]},
  'valley-paths-and-links':{region:'valley',title:'入れ子の札とつながりから探す',goal:'一冊のどの段をたどるか、別の帳面のどの札を結びつけるかを選ぼう。',person:'yuno',
+  choiceLabels:{
+   2:{"0":"採集の札と産地の札で、草に同じ名前を使う。同じ草の目印ならつないで、産地を返す","2":"採集した人の札と森の札に、同じ名前を使う"},
+  },
   endingAlt:'谷の書庫で旅人が、枝に分けた札と、ひもでつながった別々の書庫の札を照らし合わせる。',
   intro:'配達の帳面では、倉庫の下に村、それぞれの村の下に荷が並んでいます。草の産地を探すときは、採集の帳面と図鑑を使います。どの経路や対応を調べれば答えが見つかるでしょうか。',
   lesson:'XPath では XML の木をたどり、条件を満たす節を選べます。別々の節の値が等しくても、同じ節にはなりません。SPARQL では RDF の関係を表す三つ組のパターンを指定し、共有の変数が同じ識別子を持つ行を結べます。該当がなければ、その記録からは条件に合う組を見つけられなかったと分かります。',
