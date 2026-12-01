@@ -11262,11 +11262,15 @@ export const newEntrances={
    {...scenario("同じ読取り機が複数の手順をまねられる理由は何ですか？",universalTapeRuleCases.changeTable.choices,[universalTapeRuleCases.changeTable.answer],"同じ読取り機で、別の規則表を動かす"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-changeTable"},
   ]},
  'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory':{region:'workshop',title:"記憶の異なる機械で通れる枝を調べる",resultTitle:"枝分かれしても答えにたどり着ける方法が分かりました",goal:"四種類の機械で、道を一つに決める場合と分岐を認める場合の違いを確かめましょう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"一つずつ進み先を決める門でも、候補をまとめて一つの行にできる。通る巻物は変わらない","1":"分かれ道が一つでもあれば、進み先が一つの門では同じ巻物を見分けられない","2":"進み先を一つに決める門と枝分かれする門では、必ず同じ数の行を使う"},
+   1:{"0":"中央の印がない、前と後ろが鏡写しの巻物も、山札を使い、途中で道を分けて確かめられる。道を一つずつ選ぶ山札の門では、入れ子の決まりで作れる巻物をすべて見分けられるわけではない","2":"山札のない門と同じように候補をまとめれば、山札のあるどんな門でも進み先が一つになる"},
+  },
   endingAlt:"果樹園で案内人と見習いが、いくつかに分かれる小道を地図で確かめています。",
   intro:"規則に合う道が一つでもあるときに札を通す機械を考えます。有限の状態、山札、長さを制限した帯、広げられる帯で、道を試せる範囲を比べます。",
   lesson:"枝の選び方が変わっても同じ言語を扱える場合と、受理できる範囲が広がる場合があります。どんな記憶が使えるかと、動作をまねる費用を分けて考えます。 非決定性有限オートマトン（NFA）の状態の集合を一つの状態として追えば、同じ言語を受理する決定性有限オートマトン（DFA）を作れます。",
   scenarios:[
-   {...scenario("NFAで複数の行き先が見つかったとき、対応するDFAは何を記録しますか？",machineNondeterminismCases.finite.choices,[machineNondeterminismCases.finite.answer],"同じ印を見て二つに分かれる門"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-finite"},
+   {...scenario("分かれ道のある門で、行き先がいくつも見つかりました。毎回進み先を一つに決める案内表には、何を書きますか？",machineNondeterminismCases.finite.choices,[machineNondeterminismCases.finite.answer],"同じ印を見て二つに分かれる門"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-finite"},
    {...scenario("区切りのない列とその逆順の連結を判定するとき、山札の枝分かれは何に役立ちますか？",machineNondeterminismCases.stack.choices,[machineNondeterminismCases.stack.answer],"荷物の順と逆順が続く列で、山札の使い方を切り替える"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-stack"},
    {...scenario("線形の領域を使う非決定性機械を二次の領域でまねられるとき、何が言えますか？",machineNondeterminismCases.bounded.choices,[machineNondeterminismCases.bounded.answer],"入力の長さに制限した帯で別の道を試す"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-bounded"},
    {...scenario("最初の枝が止まらず、別の枝で受理する機械をどうまねますか？",machineNondeterminismCases.turing.choices,[machineNondeterminismCases.turing.answer],"広げられる帯で、止まらない道も含めて模倣する"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-turing"},
