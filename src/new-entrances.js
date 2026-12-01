@@ -12945,7 +12945,7 @@ export const newEntrances={
    {...scenario("向きから二刻後の粒をどこに描きますか？",WorkshopVectorFieldViews.stream.choices,[WorkshopVectorFieldViews.stream.answer],"向きに沿って、粒の通り道を近似する"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-stream"},
    {...scenario("五種類の資料と欲しい答えに、どんな図を使いますか？",WorkshopVectorFieldViews.uses.choices,[WorkshopVectorFieldViews.uses.answer],"研究と暮らしの図を選ぶ"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-uses"},
   ]},
- 'workshop-reduce-many-measurements-and-read-them-with-parallel-axes':{region:'workshop',title:"たくさんの特徴をまとめ、残す違いを選んだ",goal:"統計でまとめると何が残るかと、平行座標や小さい図の読み方を確かめてください。",person:'lira',
+ 'workshop-reduce-many-measurements-and-read-them-with-parallel-axes':{region:'workshop',title:"たくさんの特徴をまとめ、残す違いを選んだ",goal:"測った値を一つにまとめると何が読み取れなくなるか、目盛りを並べた図や小さな図を使って確かめてください。",person:'lira',
   endingAlt:"工房の測定を複数の小さな図と四つの軸に分け、重なりを見直す係",
   intro:"工房の観測を四種類の値で記録しました。全部を一つの図で見ると、警告に必要な小さな違いが隠れました。",
   lesson:"高次元のデータは、変化が大きい方向にまとめたり、いくつかの軸や小さな図に分けたりできます。目的によって必要な差が失われないか、尺度や表示する範囲を確認します。",
