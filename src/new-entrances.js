@@ -14274,9 +14274,13 @@ export const newEntrances={
    {...scenario("チームで道具を使うとき、どんな連携の条件を確かめますか？",integrateRequirementsDiagramsAndTools.review.choices,[integrateRequirementsDiagramsAndTools.review.answer],"道具をつなぐ選択"),operationTrial:"fpl-workshop-link-a-requirement-a-design-diagram-and-a-test-result-review"},
   ]},
  'workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor':{region:'workshop',title:"動きを止めて予約の値を見て、直したあとに確かめよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  choiceLabels:{
+   0:{"2":"値に付けた名前を検索できれば、実際に何をどの順で行ったかも必ず分かる"},
+   1:{"2":"調べた箱の値が正しかったから、名前を変えたあとに使う場所を見直し、試して記録する手順は省く"},
+  },
   endingAlt:"工房の道具が予約を断った理由を確認します。実行を止めてその場の値を調べ、見つけた役割から直す範囲を選びます。",
   intro:"工房の道具が予約を断った理由を確認します。実行を止めてその場の値を調べ、見つけた役割から直す範囲を選びます。",
-  lesson:"IDEのデバッガーは実行中の値を調べ、索引や検索は関連するコードや試験を見つけます。リファクタリングやコード支援で変更したときは、意図と影響を確認し、試験の結果と版を記録します。",
+  lesson:"IDEのデバッガーは実行中の値を調べ、索引や検索は関連するコードや試験を見つけます。リファクタリングやコード支援で変更したときは、意図と影響を確認し、試験の結果と版を記録します。変数名の検索と、デバッガーで実行中の変数の値や通った順を観測することは、得られる情報が異なります。",
   scenarios:[
    {...scenario("処理を止めて見た三つの値から、次の動作をどう読みますか？",modernIdeFacilitiesForReservationWork.observe.choices,[modernIdeFacilitiesForReservationWork.observe.answer],"デバッガーで止めた例"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-observe"},
    {...scenario("道具の提案や名前の変更を受けたら、何を検索してどの結果を試しますか？",modernIdeFacilitiesForReservationWork.review.choices,[modernIdeFacilitiesForReservationWork.review.answer],"チームの道具の中で使う機能"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-review"},
