@@ -35,7 +35,7 @@ export const bendTrials={
   const coefficients=combinations[index];
   return {lines:[
    '選んだ式の定数、t、t² の係数は '+vector(coefficients)+'。t=1/2 のとき '+pbEvaluatePower(coefficients,0.5)+' です。',
-   '二次以下の多項式もベクトルとして扱えます。g のすべての係数を２倍し、同じ次数どうしを足すと (3,0,5) です。',
+   '二次までの式は、三つの係数を並べて矢印と同じように扱えます。g の係数をすべて２倍し、同じ次数の数を足すと (3,0,5) です。',
   ]};
  }),
  basis:trial([
