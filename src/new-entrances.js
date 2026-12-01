@@ -7819,6 +7819,9 @@ export const newEntrances={
    {...scenario("機械にコアやIOMMUが加わったら、システムはどんな仕事をしますか？",workshopAClockThatReturnsTheBenchTrials.modern.choices,[workshopAClockThatReturnsTheBenchTrials.modern.answer],"機械が可能にする操作と、使ってよい範囲を決める側を見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-modern"},
   ]},
  'workshop-guard-the-tools-and-their-maps':{region:'workshop',title:"借りた道具に、必要な棚だけを開ける",goal:"作業係と装置が使える範囲を決め、仕事の重ね方を考えよう。",person:'lira',
+  choiceLabels:{
+   1:{"2":"装置に依頼できる利用者を確かめ、装置が読み書きできる作業棚も制限します。"},
+  },
   endingAlt:"工房では、仲間が通信の道具と演算の道具を、それぞれ決められた棚につないで使っている。",
   intro:"工房には遠くの仲間へ知らせを送る道具と、複雑な計算を助ける道具があります。どちらも、仕事に必要な記憶だけを扱えるようにします。その守りを使いながら、台帳を早く仕上げる方法も考えましょう。",
   lesson:"OSはアプリのメモリと装置の制御用アドレスを守ります。装置を使ってよい人の確認と、装置自身がDMAで読み書きできる範囲の制限は別の役割です。作業領域を分け、操作を許可する役を決め、独立した工程を重ねる考え方は、仕分けなどの作業にも使えます。",
