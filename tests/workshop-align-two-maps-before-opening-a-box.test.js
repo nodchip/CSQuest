@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
  assert.deepEqual(trials.address.run([trials.address.answer].flat()).plot.rows.map(r=>r[3]),["1438","1950"]);
  assert.deepEqual(trials.rights.run([trials.rights.answer].flat()).plot.rows.map(r=>r[2]),["ゲストで拒否","実機側で拒否","許可"]);
- assert.deepEqual(trials.devices.run([trials.devices.answer].flat()).plot.rows.map(r=>r[0]),["仮想の記録装置","仮想のネットワーク機器","仮想ファイルシステムの共通窓口"]);
+ assert.deepEqual(trials.devices.run([trials.devices.answer].flat()).plot.rows.map(r=>r[0]),["仮想の記録装置","別々のつながりを作る中継の道具","仮想ファイルシステムの共通窓口"]);
  assert.deepEqual(trials.hardware.run([trials.hardware.answer].flat()).plot.rows.map(r=>r[0]),["CPUのゲスト実行","CPUの二段階の変換、TLB","virtioなどのゲストとホストの共有のキュー"]);
 });
 
