@@ -8848,9 +8848,12 @@ export const newEntrances={
    {...scenario("通知する人と荷物を移す人は、いつも同じですか？",statusBeforeTakingParcel.compare.choices,[statusBeforeTakingParcel.compare.answer],"CPUが読む場合と、別の機構が転送する場合を比べます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-compare"},
   ]},
  'workshop-choose-which-bell-to-answer-first':{region:'workshop',title:"二つの鐘が鳴ったら、応じる順を決める",goal:"通知の入口と優先順位を確認し、対応中の作業を途中から再開しよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"途中で手を止める合図が届いたら、中央の計算台は記録の欄を読み、後で使う待ち列に入れる。","2":"装置の用意ができた印を消せば、読んでいない値も作業棚に自動で入る"},
+  },
   endingAlt:"工房の係が奥で鳴った鐘に先に応じ、弟子が先ほどの作業の続きを戻り札で残している。",
   intro:"工房に、荷物の到着と急ぎの知らせを伝える二つの鐘があります。両方が続けて鳴っても取りこぼさないように、入口と順番、荷物を受け取る流れを決めましょう。",
-  lesson:"割込みコントローラーは、どの通知をCPUへ通すかを調整します。CPUはベクタ表から対応する処理の入口を読みます。受信の知らせを受けたら、装置の決まりに従って状態やデータを読み、途中の仕事は保存した場所から再開します。",
+  lesson:"割込みコントローラーは、どの通知をCPUへ通すかを調整します。CPUはベクタ表から対応する処理の入口を読みます。受信の知らせを受けたら、装置の決まりに従って状態やデータを読み、途中の仕事は保存した場所から再開します。準備フラグの変更と、入力装置のデータを読み取ってRAMに保存する操作は別です。",
   scenarios:[
    {...scenario("割込みの通知と、受信したデータはどんな道を通りますか？",bellToAnswerFirst.circuit.choices,[bellToAnswerFirst.circuit.answer],"通知の線と実際に値を読む場所を見ます。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-circuit"},
    {...scenario("IRQ4に対応する処理の入口を、表のどこから読みますか？",bellToAnswerFirst.vector.choices,[bellToAnswerFirst.vector.answer],"外部IRQの番号に、表の先頭までの16を足します。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-vector"},
