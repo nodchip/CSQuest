@@ -8111,9 +8111,13 @@ export const newEntrances={
    {...scenario("台帳を順番に読む場合と、離れた位置をよく読む場合で、割当てをどう変えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.design.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.design.answer],"読取りと書き足しに必要な費用を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-design"},
   ]},
  'workshop-make-room-for-the-next-ledger':{region:'workshop',title:"次の大きな台帳のために、使える空きを作る",goal:"区画の余りと散らばった空きを分け、空きの記録を選ぼう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"帳面に割り当てた区画の末尾に残る空きと、帳面の外に散らばる空きは、別の理由で使いにくくなります。","1":"どちらの空きも、帳面に割り当てた最後の区画にだけ生じます。","2":"区画を移しても、その帳面の置き場所の控えは書き直さなくてよいです。"},
+   3:{"2":"帳面を消せば、管理役が空きの表を書き直さなくても、空いた場所を使えます。"},
+  },
   endingAlt:"工房の書庫で、仲間が木箱を動かし、次の台帳を置ける続いた空き棚を確かめている。",
   intro:"工房では空きの合計を数えましたが、次の大きな台帳を置ける場所がありません。一つの区画の余りと、散らばった空きを調べ、空きを確かめながら場所を用意しましょう。",
-  lesson:"使っている区画の内側の余りを内部断片化、使っていない空きが散らばる状態を外部断片化と呼びます。空きをビット表やリストで管理し、必要な長さの連続区画を探す方法を選びます。記録を移すと、空きをまとめられることがあります。",
+  lesson:"使っている区画の内側の余りを内部断片化、使っていない空きが散らばる状態を外部断片化と呼びます。空きをビット表やリストで管理し、必要な長さの連続区画を探す方法を選びます。記録を移すと、空きをまとめられることがあります。ファイルを移すときは割り当てを更新し、空いた区画を再び使えるようにします。",
   scenarios:[
    {...scenario("台帳が使う区画の末尾の余りと、棚に散らばった空きの違いは何ですか？",workshopMakeRoomForTheNextLedgerTrials.fragmentation.choices,[workshopMakeRoomForTheNextLedgerTrials.fragmentation.answer],"余りが区画の中か、区画の外にあるかを見ます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-fragmentation"},
    {...scenario("空きが五つあるとき、三つ続く場所が必要なら何を見ますか？",workshopMakeRoomForTheNextLedgerTrials.bitmap.choices,[workshopMakeRoomForTheNextLedgerTrials.bitmap.answer],"空いている区画の番号と、特定の区画を返した後を比べます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-bitmap"},
