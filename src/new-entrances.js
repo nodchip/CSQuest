@@ -11699,7 +11699,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("北の館の種類と番人の記録から、どの分類が従いますか？",guardedArchiveOntologyCases.classification.choices,[guardedArchiveOntologyCases.classification.answer],"見張り付きの書庫を、種類と関係で表す"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-classification"},
    {...scenario("番人の記録がない場合や、番人と鐘の種類が衝突する場合をどう区別しますか？",guardedArchiveOntologyCases.openWorld.choices,[guardedArchiveOntologyCases.openWorld.answer],"西の書庫には、まだ誰が見張るかを記録していない"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-openWorld"},
-   {...scenario("関係のつながりを二つたどるとき、何を確認しますか？",guardedArchiveOntologyCases.link.choices,[guardedArchiveOntologyCases.link.answer],"書庫から町へつながる意味ネットワークをたどる"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-link"},
+   {...scenario("関係のつながりを二つたどるとき、何を確認しますか？",guardedArchiveOntologyCases.link.choices,[guardedArchiveOntologyCases.link.answer],"書庫から町まで、同じ意味を持つ記録どうしのつながりをたどる"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-link"},
    {...scenario("関係の網、オントロジー、既定値の枠や条件規則は、どう使い分けますか？",guardedArchiveOntologyCases.compare.choices,[guardedArchiveOntologyCases.compare.answer],"資料をどの形で保存するか決める"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-compare"},
   ]},
  'workshop-join-two-archives-on-a-shared-place-identifier':{region:'workshop',title:"場所の印を頼りに、二つの文庫の記録をつなぐ",resultTitle:"町の識別子で、別の台帳の記録をつなげられました",goal:"場所の印が同じ記録を合わせ、開く時刻が書かれていない館も残す",person:'lira',
