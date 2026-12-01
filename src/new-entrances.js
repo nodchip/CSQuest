@@ -5544,9 +5544,13 @@ export const newEntrances={
    {...scenario("取り替えた道具は、頼み方の決まりを守っています。実際に使い続けられるかは、さらにどこまで確かめますか？",workshopMatchingToolsTrials.observe.choices,[workshopMatchingToolsTrials.observe.answer],'使う人が頼る条件と、置き換えた道具の動作を順に見ます。'),operationTrial:'fpl-workshop-matching-tools-observe'},
   ]},
  'workshop-types-in-use':{region:'workshop',title:"受け取れる品を決め、作業台で使える道具にする",goal:'許す品を決める方法と動作を説明する方法を比べ、作った道具が実行用に変わる過程を調べよう。',person:'lira',
+  choiceLabels:{
+   2:{"2":"値の種類を確かめたあと、Java では使うときに種類の印を残さない方法と、Rust では具体的な種類ごとに作り分ける方法を比べます"},
+   3:{"0":"どちらの例も、印を入れる袋に薬瓶を置こうとすると、使える形に直す段階で拒みます。出来上がる指示は、共用するか値の種類ごとに作るかで変わります","2":"値の種類ごとに作り分ける方が、どの指示書でも出来上がりは小さくなります"},
+  },
   endingAlt:'工房でリラと旅人が、共通の型紙から作った同じ仕組みの道具と、別々の大きさに仕立てた道具を比べる。',
   intro:"工房には、入れた品をそのまま返す道具があります。リラは、入れられる品を先に決める方法と、元からできることを札に記す方法を比べたいそうです。作業台で動くように組み直すとき、その札がどこに残るかも調べましょう。",
-  lesson:'型には、プログラムの使い方を定める規範的な見方と、既存の動作を表す記述的な見方があります。多相型を実行用にする方法も複数あります。Java の型消去では型引数を取り除いて処理する部分があり、Rust の単相化では使用する具体的な型に合わせて手順を作れます。どちらでもソースの型を調べる段階を区別します。',
+  lesson:'型には、プログラムの使い方を定める規範的な見方と、既存の動作を表す記述的な見方があります。多相型を実行用にする方法も複数あります。Java の型消去では型引数を取り除いて処理する部分があり、Rust の単相化では使用する具体的な型に合わせて手順を作れます。どちらでもソースの型を調べる段階を区別します。コンパイル時の型検査では、指定された型に合わない値を拒否できます。',
   scenarios:[
    {...scenario("もとの道具は数・言葉・灯りを受け、受け取ったのと同じ種類の品を返します。入口に「数と言葉だけ受け取る」と札を付けると、使えるものはどうなりますか？",workshopTypesInUseTrials.permit.choices,[workshopTypesInUseTrials.permit.answer],'もとの道具ができることと、今使ってよい範囲を見ます。'),operationTrial:'fpl-workshop-types-in-use-permit'},
    {...scenario("元の道具に制限を付けず、数・言葉・灯りで試しました。入れたものと返るものの種類について、どんな約束を説明できますか？",workshopTypesInUseTrials.describe.choices,[workshopTypesInUseTrials.describe.answer],'入れた品に対応する、返ってきた品の種類を見ます。'),operationTrial:'fpl-workshop-types-in-use-describe'},
