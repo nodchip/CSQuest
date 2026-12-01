@@ -43,8 +43,8 @@ function evaluate(body,mode,expression=argument,environment={}){
  return {result,calculations,steps,cell:cell.state};
 }
 const evaluations={
- caption:'同じ引数を二度使う式の結果',
- columns:['式','評価のしかた','値','引数を計算した回数'],
+ caption:'渡した式を二度使うときの答え',
+ columns:['式','評価のしかた','値','渡した式を実際に計算した回数'],
  rows:[['(λx. x + x) (2 + 3)',twice],['(λx. 7) (2 + 3)',constant]].flatMap(([expression,body])=>
   [['値呼び','eager'],['名前呼び','name'],['必要呼び','need']].map(([label,mode])=>{
    const r=evaluate(body,mode);
@@ -79,7 +79,7 @@ function separate(){
 }
 const identity={
  caption:'見た目が同じ式と、同じ節を共有する式',
- columns:['式の持ち方','足した後の値','引数を計算する回数'],
+ columns:['式の持ち方','足した後の値','渡した式を計算する回数'],
  rows:[
   ['一つの節を二つのxで共有',String(evaluate(twice,'need').result),String(evaluate(twice,'need').calculations)],
   ['別の節を二つ作る',...separate()],
