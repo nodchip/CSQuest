@@ -15063,6 +15063,9 @@ export const newEntrances={
    {...scenario("小数の計算と不明な値を、どんな基準で検査しますか？",limitsOfSafetyAndNumericValidation.review.choices,[limitsOfSafetyAndNumericValidation.review.answer],"数値を比較する三つの例"),operationTrial:"fpl-workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results-review"},
   ]},
  'workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools':{region:'workshop',title:"動かさず分かること、通った道、失敗を限られた場所で調べる方法を比べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  choiceLabels:{
+   0:{"2":"試した指示の範囲だけで、入れた値の意味や、答えが決まりどおりかまで確かめられると考える"},
+  },
   endingAlt:"工房に短い予約の道具が届きました。コードを調べる道具と実際に動かす道具を組み合わせます。",
   intro:"工房に短い予約の道具が届きました。コードを調べる道具と実際に動かす道具を組み合わせます。",
   lesson:"静的解析は実行しないで性質を調べ、コードカバレッジは通った範囲を数えます。動的解析は実行中の条件と結果を見ます。試験の失敗が広がらない仕組みを用意し、各方法で分かることを分けます。",
