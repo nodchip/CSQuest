@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopIndependentIterationsTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,2,0]);
  assert.deepEqual(trials.reorder.run([2]).plot.rows.map(r=>r.slice(1)),[['4、10、2、6','4、10、2、6'],['1、3、8、9','1、3、5、1']]);
- assert.match(trials.compile.run([0]).plot.rows[1][1],/ベクトル化は見送り/);
+ assert.match(trials.compile.run([0]).plot.rows[1][1],/前の仕事の答えが次で必要なので、この形ではまとめて進めない/);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
