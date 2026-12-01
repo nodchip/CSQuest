@@ -10673,7 +10673,7 @@ export const newEntrances={
   lesson:"配列は、数や名前などを順序に沿って置き、位置を指定して使います。文字列でも、記憶で使う符号単位と、表示で一まとまりにする書記素を区別します。複数の添字を使う表を一列に置く場合は、行や列のどちらを先に並べるか決めておきます。",
   scenarios:[
    {...scenario("数、名前、文字列の記録を扱います。どれをどの単位で探しますか？",arraysMatricesAndText.types.choices,[arraysMatricesAndText.types.answer],"記録に含む値と、その中の文字の位置を分けます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-types"},
-   {...scenario("画面で見える三つのまとまりを、いくつと数えますか？",arraysMatricesAndText.units.choices,[arraysMatricesAndText.units.answer],"JavaScriptの長さと、表示上の文字を比べます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-units"},
+   {...scenario("画面で見える三つのまとまりを、いくつと数えますか？",arraysMatricesAndText.units.choices,[arraysMatricesAndText.units.answer],"JavaScript が数える長さと、目に映る文字の数を比べます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-units"},
    {...scenario("同じ二行三列の表を二種類の順に置きます。二行目の一列目はどう探しますか？",arraysMatricesAndText.flat.choices,[arraysMatricesAndText.flat.answer],"置く順を確かめて添字を求めます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-flat"},
   ]},
  'workshop-unhook-a-card-without-breaking-its-neighbors':{region:'workshop',title:"隣のつながりを保って札を外す",resultTitle:"札を外しても、残る札を前後からたどれました",goal:"片方向と双方向、直線と循環で、外した後の参照を確かめよう。",person:'lira',
