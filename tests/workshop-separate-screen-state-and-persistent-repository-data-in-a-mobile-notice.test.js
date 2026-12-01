@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=mobileOfflinePatterns;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["確認した時刻、読込み中、失敗を状態に応じて表示","選んだ便とどの表示が必要かを持つ","端末の写しと遠隔の台帳を扱い、保存時点や更新の結果も渡す"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["同じ時刻と、古い写しの表示を使えるようにできる","通知、端末の機能、オフライン保管はOSやブラウザー、選んだ実装で変わる","保存した状態と、予約の受付が終わったかを別に確認"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["同じ時刻と、古い写しの表示を使えるようにできる","通知、端末の機能、オフライン保管はOSや閲覧の道具、選んだ実装で変わる","保存した状態と、予約の受付が終わったかを別に確認"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
