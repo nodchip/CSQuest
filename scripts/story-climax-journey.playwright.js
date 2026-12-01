@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-make-clauses-that-keep-the-gate-rules-equivalent":[["gate:north", "run", "gate:west", "run", "gate:south", "run"], ["south:dark", "run", "south:light", "run"], ["shape:weak", "run", "shape:inverse", "run", "shape:split", "run"], ["scope:first", "lock:off", "run", "scope:all", "run", "lock:on", "run"]],
+  "workshop-arrive-at-the-same-gate-from-facts-or-from-a-question":[["kit:both", "run", "kit:lamp", "run"], ["kit:both", "query:pass", "run", "kit:lamp", "run", "kit:both", "query:message", "run"], ["kit:both", "run", "kit:lamp", "run"]],
+  "workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model":[["fault:supply", "run", "fault:joint", "run", "fault:stone", "run"], ["fix:joint", "run", "fix:stone", "run"], ["fault:supply", "run", "fault:joint", "run", "fault:stone", "run"]],
   "workshop-track-what-a-door-action-changes-and-when-a-track-is-shared":[["order:push", "run", "order:ready", "run", "order:unlock", "run"], ["event:off", "run", "event:keep", "run"], ["track:same", "run", "track:other", "run"], ["track:same", "start:2", "run", "track:other", "run", "track:same", "start:3", "run"]],
   "workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan":[["start:a", "depth:direct", "run", "depth:deep", "run", "start:b", "run"], ["plan:east", "run", "plan:west", "run", "plan:both", "run", "plan:none", "run"], ["closed:none", "run", "closed:east", "run", "closed:west", "run"]],
   "workshop-choose-how-to-plan-the-same-delivery-before-moving":[["gate:open", "run", "gate:shut", "run"], ["gate:east", "key:west", "run", "key:east", "run", "gate:west", "run", "key:west", "run"], ["turns:2", "run", "turns:3", "run"]],
