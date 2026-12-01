@@ -12,7 +12,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(trials.order.run([1,3,0]).plot.rows.map(r=>r[1]),['OSとローダー','Cランタイム','アプリケーション','ランタイムとOS']);
  assert.deepEqual(trials.input.run([0]).plot.rows,[
   ['5','quiet','5 quiet','空','0'],['5','設定なし','5 normal','空','0'],
-  ['9','quiet','空','invalid quantity','2'],['引数なし','設定なし','空','invalid quantity','2'],
+  ['9','quiet','空','invalid quantity','2'],['渡す値なし','設定なし','空','invalid quantity','2'],
  ]);
  assert.equal(trials.services.run([2]).plot.rows.length,4);
 });
