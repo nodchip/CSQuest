@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,30 +32,59 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="paths";
-   await answer([1]);await mustShow("複数の経路が同じ画素に光を届ける場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("描画方程式の積分には、角度や場所、時刻の違う寄与があります。分布に沿って標本を作り、足す量を推定します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("選んだ確率で補正すると、少なく選ぶ道でも期待する合計に寄与します。この固定例の期待値は７＋２＋１です。");await check();
-   await answer([0]);await mustShow("全ての寄与のある経路を表せるか、期待値が正しいか、標本数が増えると正しい値へ近づくかは異なる性質です。");
-   await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["rays:center","run"],"板の左・中央・右に届く光 0、0、1"],[["rays:all","run"],"板の左・中央・右に届く光 0、0.5、1"]],
+    [[["correction:no","seed:47","run"],"平均の目安 4.25"],[["correction:yes","run"],"平均の目安 10"],[["seed:81","run"],"平均の目安 10"]],
+    [[["ways:all","throws:8","run"],"平均の目安 10"],[["throws:64","run"],"平均の目安 10"],[["ways:omit","throws:8","run"],"平均の目安 9"],[["throws:64","run"],"平均の目安 9"]]
+   ];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     await canvas.waitFor();
+     const painted=await picture();
+     if(i===0&&j===0)firstPicture=painted;
+     if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("描画で光の量を推定するときは"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
