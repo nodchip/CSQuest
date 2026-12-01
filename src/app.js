@@ -9867,7 +9867,7 @@ const operationTrials={
  'fpl-workshop-lantern-meanings-observation':{button:'workshop-lantern-meanings-trial',label:'受け取る人に見える順を比べる',success:'同じ量の油を残しても異なる順で知らせが届くと分かりました。',run:workshopLanternMeaningsTrials.observation.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-passing-lanterns-pass':{button:'workshop-passing-lanterns-trial',label:'同じ箱を渡す三つの方法を比べる',success:'外の数に差が出た理由を、箱の共有と書き戻す順から特定できました。',run:workshopPassingLanternsTrials.pass.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-passing-lanterns-reference':{button:'workshop-passing-lanterns-trial',label:'参照という値を写して試す',success:'元の箱への変更と、局所の参照の入れ替えを区別できました。',run:workshopPassingLanternsTrials.reference.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-reference':{button:'workshop-passing-lanterns-trial',label:'参照という値を写して試す',success:'元の箱に書き込むことと、手元の指し札を取り替えることを見分けられました。',run:workshopPassingLanternsTrials.reference.run,draw:drawNoticeLogicTable},
  'fpl-workshop-passing-lanterns-delayed':{button:'workshop-passing-lanterns-trial',label:'式を評価する回数を比べる',success:'式を評価する時点と、最初の値の再利用を見分けられました。',run:workshopPassingLanternsTrials.delayed.run,draw:drawNoticeLogicTable},
  'fpl-workshop-passing-lanterns-exits':{button:'workshop-passing-lanterns-trial',label:'正常に戻るときと例外を比べる',success:'例外で戻るときに、すでに行った更新に気付けました。',run:workshopPassingLanternsTrials.exits.run,draw:drawNoticeLogicTable},
  'fpl-workshop-passing-lanterns-interfaces':{button:'workshop-passing-lanterns-trial',label:'工房同士で情報を渡す方法を選ぶ',success:'渡す値と借りる機能を明示し、共有する場合の変更先も整理できました。',run:workshopPassingLanternsTrials.interfaces.run,draw:drawNoticeLogicTable},
