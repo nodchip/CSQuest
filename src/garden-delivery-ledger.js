@@ -24,8 +24,8 @@ export const supplyTrials={
   const left=add(add(u,v),w),right=add(u,add(w,v));
   const proposed=[right,add(left,[0,0,0]),add(u,u)];
   return [
-   '左から順に足した結果は '+format(left)+'。'+['順と括弧を変えた結果は '+format(proposed[index]),'零ベクトルを足しても '+format(proposed[index]),'同じ矢印をもう一度足すと '+format(proposed[index])][index]+' です。',
-   '各成分で実数の足し算をするため交換法則と結合法則が成り立ち、零ベクトルは加法の単位元です。u の逆向きは '+format(scale(-1,u))+' で、u と足すと '+format(add(u,scale(-1,u)))+' です。',
+   '左から順に足した結果は '+format(left)+'。'+['順と括弧を変えた結果は '+format(proposed[index]),'動かない矢印を足しても '+format(proposed[index]),'同じ矢印をもう一度足すと '+format(proposed[index])][index]+' です。',
+   '横と縦は別々に足します。足す順や括弧を替えても同じ場所に着き、動かない矢印を足しても着く場所は変わりません。u の逆向きは '+format(scale(-1,u))+' で、u と足すと '+format(add(u,scale(-1,u)))+' です。',
   ];
  }),
  scalar:trial([
@@ -38,7 +38,7 @@ export const supplyTrials={
   return [
    '括弧に入れた合計の −2 倍は '+format(scale(-2,add(u,v)))+'。選んで展開した右辺は '+format(distributed)+' です。',
    '続けて掛ける倍率は積でまとめます。2(−3u) は '+format(scale(2,scale(-3,u)))+'。選んだまとめ方では '+format(scale(factor,u))+' です。',
-   'ベクトルの和にも、倍率の和にも分配できます。u+u+u=(1+1+1)u=3u です。',
+   '矢印を先に足しても、同じ倍率で伸ばしてから足しても同じです。倍率の方を先に足しても、u+u+u=(1+1+1)u=3u です。',
   ];
  }),
  limits:trial([
@@ -47,7 +47,7 @@ export const supplyTrials={
   '同じ個数の実数成分を持つ矢印の和と実数倍はその空間に入る。０倍は零、１倍は元の矢印',
  ],2,index=>[
   ['対応する成分を足すので、例えば成分２個の矢印と３個の矢印の和には追加の定義が必要です。','u の０倍は '+format(scale(0,u))+'、１倍は '+format(scale(1,u))+' です。','３次元の u の０倍は '+format(scale(0,u))+'、１倍は '+format(scale(1,u))+'。成分の個数は変わりません。'][index],
-  '同じ n 個の成分を持つ実数ベクトルでは、和と実数倍を各成分で計算します。成分ごとに同じ実数の法則が使えるので、次元が増えてもこの性質は成り立ちます。',
+  'n 個の数を持つ矢印では、足すことも伸ばすことも、一つずつ対応する数で計算します。数を表す欄を増やしても、同じ決まりが使えます。',
  ]),
  crops:trial([
   '種の式は 2x+y=10、球根の式は x+3y=15',

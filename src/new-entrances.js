@@ -3824,13 +3824,16 @@ export const newEntrances={
    {...scenario('最初の鏡 A の、向きの線が変わらない矢印を (1,1)、(1,0) の順に入れ替えます。鏡に映したときの倍率を斜めに並べると、どうなりますか？',eigenMirrorTrials.reversed.choices,[eigenMirrorTrials.reversed.answer],'新しい一番目の向きは倍率３、二番目の向きは倍率２です。'),operationTrial:'msf-mirror-reversed'},
   ]},
  'garden-delivery-ledger':{region:'garden',title:'花壇の道具と荷物を確かめる',goal:'道具の移動を確かめ、青い袋と赤い袋の数を報告から求める',person:'nagi',
+  choiceLabels:{
+   0:{"0":"足す順や括弧を変えても、着く場所は同じ。動かない矢印を足しても変わらない","1":"括弧を変えると着く場所が変わる。動かない矢印を足すと出発点に戻る"},
+  },
   endingAlt:'ナギと仲間が庭の仕事台に青い袋と赤い袋を並べ、種と球根を確認する',
   intro:'花壇を増やす前に、道具を運ぶ矢印を確かめよう。届いた種と球根の数も分かったから、袋の数に直して、運ぶ人に伝えてくれる？',
-  lesson:'実数ベクトルの和と実数倍は成分ごとの計算です。足す順序や括弧を変えても和は同じになり、元の向きと逆向きを足すと零ベクトルになります。文章を線形方程式にするときは、未知数が表すものを決め、一つの式では同じ種類の量を数えます。',
+  lesson:'実数ベクトルの和と実数倍は成分ごとの計算です。足す順序や括弧を変えても和は同じになり、元の向きと逆向きを足すと零ベクトルになります。文章を線形方程式にするときは、未知数が表すものを決め、一つの式では同じ種類の量を数えます。ベクトルの加法では、加える順や括弧を替えても結果が同じです。加法の単位元はどの成分も０の零ベクトルです。',
   scenarios:[
    {...scenario('道具を運ぶ移動を横、奥、高さの順で表します。u=(2,1,−1)、v=(−1,3,2)、w=(0,−2,4) を足して、到着点を求めます。矢印の足し算に使える決まりはどれですか？',supplyTrials.add.choices,[supplyTrials.add.answer],'同じ成分どうしを足します。順番や括弧を変えた場合と、成分がすべて０の矢印を足した場合を比べます。'),operationTrial:'msf-supply-add'},
    {...scenario('道具を運ぶ矢印 u と v を組み合わせ、できた移動を反対向きに２倍します。矢印を足す場合と、倍率を続けて掛ける場合の両方で正しい決まりはどれですか？',supplyTrials.scalar.choices,[supplyTrials.scalar.answer],'括弧の中のすべての矢印に倍率を掛けます。続けて掛ける倍率は、足さずに掛け合わせます。'),operationTrial:'msf-supply-scalar'},
-   {...scenario('今回は成分３つの矢印を使いました。同じ個数の実数成分を持つベクトル同士で、和や実数倍についてどんな決まりが成り立ちますか？',supplyTrials.limits.choices,[supplyTrials.limits.answer],'加算や実数倍を成分ごとに行っても成分数は保たれます。０倍と１倍の結果を比べます。'),operationTrial:'msf-supply-limits'},
+   {...scenario('三つの数字で移動を表しました。同じ数だけ数字を持つ矢印どうしを足したり、一つの数で拡大・縮小したりすると、どんな決まりが成り立ちますか？',supplyTrials.limits.choices,[supplyTrials.limits.answer],'加算や実数倍を成分ごとに行っても成分数は保たれます。０倍と１倍の結果を比べます。'),operationTrial:'msf-supply-limits'},
    {...scenario('青い袋１つに種の小袋２つと球根１個、赤い袋１つに種の小袋１つと球根３個が入ります。全部で種の小袋が10、球根が15個です。青を x 袋、赤を y 袋として、二つの式を選びましょう。',supplyTrials.crops.choices,[supplyTrials.crops.answer],'式の左辺は、同じ品物について青い袋の分と赤い袋の分を足します。右辺はその品物の合計です。'),operationTrial:'msf-supply-crops'},
    {...scenario('別の係の報告には、色を合わせると袋が７つ、球根は15個とあります。青を x 袋、赤を y 袋として、この報告に合う二つの式を選びましょう。',supplyTrials.count.choices,[supplyTrials.count.answer],'袋だけを数える式では、中身の個数にかかわらず袋を一つずつ数えます。'),operationTrial:'msf-supply-count'},
    {...scenario('種の小袋は１つに種が２粒ずつ入ります。元の報告は 2x+y=10。別の係が粒を数え、20粒と報告した場合と21粒と報告した場合を比べます。どの説明が正しいですか？',supplyTrials.reconcile.choices,[supplyTrials.reconcile.answer],'報告の単位をそろえ、元の式の両辺を２倍した式と比べます。球根の報告にも合う組を確かめます。'),operationTrial:'msf-supply-reconcile'},
