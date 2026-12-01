@@ -16661,6 +16661,9 @@ export const newEntrances={
    {...scenario("道具のコードを読め、素材も入手できました。配る前に何を調べますか？",gameEngineAndToolChoice.review.choices,[gameEngineAndToolChoice.review.answer],"選定を確かめる"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-review"},
   ]},
  'workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser':{region:'workshop',title:"三手以内に二つの灯りを点ける遊びを、実際に試そう",goal:"仕様どおりに勝つ場合と時間切れ、再開を試し、別の表示や機器へ移す条件を考えます。",person:'lira',
+  choiceLabels:{
+   1:{"0":"文章を訳したあとで決まりどおりに動かなくても、同じ版として配る"},
+  },
   endingAlt:"工房は小さな遊びを作ります。東と西の灯りがあり、選ぶごとに一手使います。三手以内に両方を点ければ達成です。",
   intro:"工房は小さな遊びを作ります。東と西の灯りがあり、選ぶごとに一手使います。三手以内に両方を点ければ達成です。",
   lesson:"ゲームは短い試作で規則と操作を確かめ、結果を観察して変更します。ビルド後は勝ち・負け・再開、対象の画面や入力、移植や翻訳で変わる条件を試します。",
