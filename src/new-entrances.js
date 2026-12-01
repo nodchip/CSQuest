@@ -16677,7 +16677,7 @@ export const newEntrances={
   },
   endingAlt:"灯りの計算機には、読む間だけ使う数と、次の観測の時にも覚えておく数があります。観測する仕事と表示する仕事が同じ場所を使うこともあります。",
   intro:"灯りの計算機には、読む間だけ使う数と、次の観測の時にも覚えておく数があります。観測する仕事と表示する仕事が同じ場所を使うこともあります。",
-  lesson:"変数を置く場所は、どれだけ値を保つか、処理の中でどう使うか、機器やコンパイラーの前提で決まります。共有する場合は完全な値を読むために同期します。",
+  lesson:"変数を置く場所は、どれだけ値を保つか、処理の中でどう使うか、機器やコンパイラーの前提で決まります。共有する場合は完全な値を読むために同期します。 変数名が異なっても、使われる時間が重ならなければ、同じメモリアドレスの領域が再利用される場合があります。",
   scenarios:[
    {...scenario("計算の途中だけ必要な数と、毎回の観測で使う状態はどう扱いますか？",embeddedMemoryLocations.observe.choices,[embeddedMemoryLocations.observe.answer],"値を控える札の役割と、使える期間を調べる"),operationTrial:"fpl-workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory-observe"},
    {...scenario("観測が値を書いている間に表示する仕事が読まないため、何を使いますか？",embeddedMemoryLocations.review.choices,[embeddedMemoryLocations.review.answer],"同じ場所を使う二つの仕事"),operationTrial:"fpl-workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory-review"},
