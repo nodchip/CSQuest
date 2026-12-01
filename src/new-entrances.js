@@ -6236,8 +6236,8 @@ export const newEntrances={
   briefing:'二つを Tool 型で扱い、型から呼べる操作と、実体の Lamp が動かす操作を比べます。灯りごとの明るさと、工房で共通の道具の数も確認します。',
   lesson:'C# では式のコンパイル時の型に基づいて使えるメンバーを調べます。仮想メソッドの上書きは実行時の型から選びます。同じ名前を隠すメソッドの場合は、式の型によって使う定義が変わります。インスタンスフィールドは道具ごと、静的フィールドは型で共有します。変数に宣言された型と、その変数が実際に指すオブジェクトの型は区別します。',
   scenarios:[
-   {...scenario('Tool a = new Lamp(2) としました。Lamp だけが Adjust を持ちます。a で Adjust を呼ぶにはどうしますか？',workshopLabeledLampsTrials.access.choices,[workshopLabeledLampsTrials.access.answer],'変数を宣言した型と、実際に作った型を分けます。'),operationTrial:'fpl-workshop-labeled-lamps-access'},
-   {...scenario('Tool の仮想 Display を Lamp が上書きします。Stamp は仮想を使わず、Lamp が同名の定義を持ちます。a から呼ぶとどの定義を使いますか？',workshopLabeledLampsTrials.calls.choices,[workshopLabeledLampsTrials.calls.answer],'仮想メソッドの上書きと同じ名前を隠すメソッドを比べます。'),operationTrial:'fpl-workshop-labeled-lamps-calls'},
+   {...scenario('Tool a = new Lamp(2) としました。Lamp だけが Adjust を持ちます。a で Adjust を呼ぶにはどうしますか？',workshopLabeledLampsTrials.access.choices,[workshopLabeledLampsTrials.access.answer],'札に書いてある道具の種類と、実際に作った道具の種類を分けます。'),operationTrial:'fpl-workshop-labeled-lamps-access'},
+   {...scenario('Tool の仮想 Display を Lamp が上書きします。Stamp は仮想を使わず、Lamp が同名の定義を持ちます。a から呼ぶとどの定義を使いますか？',workshopLabeledLampsTrials.calls.choices,[workshopLabeledLampsTrials.calls.answer],'土台の仕事を作り替える手順と、たまたま同じ名が付いた別の手順を比べます。'),operationTrial:'fpl-workshop-labeled-lamps-calls'},
    {...scenario("一つ目の灯りは２、二つ目は４です。一つ目だけ明るさを一つ上げ、同じ設計で作った道具の総数も読みます。それぞれどんな値になりますか？",workshopLabeledLampsTrials.storage.choices,[workshopLabeledLampsTrials.storage.answer],'作った台数と、明るさを置く場所は別です。'),operationTrial:'fpl-workshop-labeled-lamps-storage'},
   ]},
  'workshop-swappable-tools':{region:'workshop',title:'灯りの色だけをあとから取り替える',goal:'灯りの色と記録を組み合わせ、付け替えたあとも油の残りと記録を保とう。',person:'lira',

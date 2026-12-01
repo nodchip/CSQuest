@@ -20,12 +20,12 @@ function inspect(){
 }
 const {a,b,count}=inspect();
 const members={
- caption:'基底型 Tool として宣言した変数 a から使える操作',
- columns:['C# の式','コンパイル','実行時の結果'],
+ caption:'Tool と記した札 a から頼める仕事',
+ columns:['C# の式','組み上げる前の点検','実行時の結果'],
  rows:[['a.Display()','成功',a.display()],['a.Adjust()','CS1061','—'],['((Lamp)a).Adjust()','成功',a.adjust()]],
 };
 const dispatch={
- caption:'仮想メソッドと、親にある同名メソッドを隠す場合',
+ caption:'受け継いだ仕事を置き換える場合と、同じ名の別の仕事を置く場合',
  columns:['C# の式','選ばれる定義','結果'],
  rows:[
   ['a.Display()','実際の型 Lamp の override',a.display()],
