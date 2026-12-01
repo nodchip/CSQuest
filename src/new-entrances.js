@@ -7375,10 +7375,16 @@ export const newEntrances={
    {...scenario("道具の窓口に一度頼むと、作業台を預かる係を毎回ちょうど一度呼びますか？",workshopAskTheSystemThroughItsInterfaceTrials.entry.choices,[workshopAskTheSystemThroughItsInterfaceTrials.entry.answer],"ライブラリに任せる処理と、カーネルが扱う処理を見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-entry"},
   ]},
  'workshop-a-clock-that-returns-the-bench':{region:'workshop',title:"古い工房と新しい工房で、機械の仕事を分ける",goal:"台帳を待つ間にも別の仕事を進められるようになった理由を調べる",person:'lira',
+  choiceLabels:{
+   0:{"2":"仕事が何件あっても、台帳の読取り中は中央の計算台が必ず手を止めます。"},
+   1:{"1":"中央の計算台の速度を上げるだけで、別の仕事へ必ず交代できます。","2":"利用者が書き換えられない時計の合図で管理役へ戻し、続きに必要なものを残してから次の仕事を選びます。"},
+   2:{"0":"作業台の管理役は、Model 67 の番地を引き直す働きを使い、順番に時間を分け合う仕事ごとに記憶の置き場を管理します。","2":"一台の設備に別々の作業場を作っても、どの利用者も同じ管理役しか使えません。"},
+   3:{"0":"機械に機能を追加すると、作業台の管理役は資源を管理しなくてもよくなります。","1":"機械の追加機能を利用して、作業台の管理役などが計算係への仕事の割り当てや装置への記憶の貸出しを管理します。","2":"中央の計算台の作業係を増やすと、一つの仕事の手順を考えなくても全部が並列になります。"},
+  },
   endingAlt:"古い作業機と新しい作業機の間で、仲間が時計と複数の作業机を使っている。",
   intro:"工房が小さかったころは、一つの注文が終わるまで次を待たせていたの。今は注文が多くてね。台帳を待つ間にも、別の仕事を進められないかしら？",
   briefing:"昔と今の例で、機械とOSがそれぞれどんな仕事を受け持ち、待ち時間の使い方がどう変わったかを考えます。",
-  lesson:"バッチ処理では仕事をまとめて扱い、多重プログラミングでは待っている間に別の仕事を進めます。時分割を支える保護されたタイマーや動的アドレス変換などをOSが利用します。複数コアや仮想化支援、IOMMUでも、機械が支える操作とシステムが決める配分を分けて考えます。",
+  lesson:"バッチ処理では仕事をまとめて扱い、多重プログラミングでは待っている間に別の仕事を進めます。時分割を支える保護されたタイマーや動的アドレス変換などをOSが利用します。複数コアや仮想化支援、IOMMUでも、機械が支える操作とシステムが決める配分を分けて考えます。CPUの高速化だけで仕事を切り替えられるわけではありません。タイマー割込みを使うと、OSが実行中の仕事から制御を取り戻せます。",
   scenarios:[
    {...scenario("台帳を読む間に次の仕事を進めるには、何を組み合わせますか？",workshopAClockThatReturnsTheBenchTrials.batch.choices,[workshopAClockThatReturnsTheBenchTrials.batch.answer],"一件ずつ預かるか、別の仕事を動かせるかを見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-batch"},
    {...scenario("仕事を進めている係が自分から台を譲らない場合、どうやって作業台を預かる係に番を戻しますか？",workshopAClockThatReturnsTheBenchTrials.clock.choices,[workshopAClockThatReturnsTheBenchTrials.clock.answer],"時間を知らせる機能と、実行順を決める役割を分けます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-clock"},
