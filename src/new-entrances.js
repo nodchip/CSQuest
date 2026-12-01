@@ -10699,9 +10699,12 @@ export const newEntrances={
    {...scenario("その選び方で最適な件数になると言うには、何を確かめますか？",greedyCounterexampleAndExchange.exchange.choices,[greedyCounterexampleAndExchange.exchange.answer],"最適な並びの最初を置き換えた後を考えます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-exchange"},
   ]},
  'workshop-rearrange-the-list-before-looking-for-matches':{region:'workshop',title:"同じ札を見つけやすい順に並べる",resultTitle:"調べる前に並べ替えて、必要な札を見つけられました",goal:"同じ番号を調べやすくし、次に取り出す値を表し方から選ぼう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"順に並べた札の先頭だけを読み、順が決まらない場合もいつも最小値と扱う"},
+  },
   endingAlt:"不揃いな札の束を順に並べた係が、隣り合う同じ色の札と取り出し用の根を調べている。",
   intro:"番号が重なる札や、次に取り出す札を調べます。調べやすくなるように初めに何を変えるか考えましょう。",
-  lesson:"変換統治では、入力や記録を別の形に変え、その形で目的の操作を行いやすくします。整列すれば同じ番号は隣り合うので、隣を調べて重なりを見つけられます。ヒープは親子の順を作り、最小値を根から読めます。変換の準備と後の操作を合わせて比べます。",
+  lesson:"変換統治では、入力や記録を別の形に変え、その形で目的の操作を行いやすくします。整列すれば同じ番号は隣り合うので、隣を調べて重なりを見つけられます。ヒープは親子の順を作り、最小値を根から読めます。変換の準備と後の操作を合わせて比べます。順序の決まっていない配列では、先頭を読むだけで最小値が分かるとは限りません。",
   scenarios:[
    {...scenario("元の順では、二つの3が離れています。同じ番号をどう調べますか？",instanceAndRepresentationTransform.simplify.choices,[instanceAndRepresentationTransform.simplify.answer],"整列した後なら何と何を比べればよいですか？"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-simplify"},
    {...scenario("次に最小値を取り出します。どの形を作ると根から分かりますか？",instanceAndRepresentationTransform.heap.choices,[instanceAndRepresentationTransform.heap.answer],"親とすぐ下の子の順を見ます。"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-heap"},
