@@ -9950,6 +9950,9 @@ export const newEntrances={
    {...scenario("この対策でどこまで守れると説明しますか？",protectedRecordDelivery.scope.choices,[protectedRecordDelivery.scope.answer],"通信、受け手の権限、保管を分けます。"),operationTrial:"fpl-workshop-let-only-the-authorized-guide-read-the-record-scope"},
   ]},
  'workshop-pack-the-record-so-the-receiver-can-check-it':{region:'workshop',title:"受け取り手が検査できる形に記録を包む",resultTitle:"受け取った帳面を安全に開く条件を確かめられました",goal:"数を取り決めた形に並べ、圧縮と受け取り時の検査を行おう。",person:'lira',
+  choiceLabels:{
+   2:{"1":"記録を小さくまとめられたので、鍵で中身を隠せたものと考える"},
+  },
   endingAlt:"二人の係が、小さな荷の記録を箱にまとめ、長さと中身の印を受け渡し口で照合している。",
   intro:"荷の帳面を持ち運ぶ前に、内容を伝言に収めます。送り手と受け手が同じ取り決めで読めるか確かめましょう。",
   lesson:"データを送る形式には、数のバイト順、読み分けるための種類や長さなどを決めます。受け手は実際に届いた内容と長さを検査し、圧縮していれば展開後の上限を考えます。圧縮は量を減らすため、暗号化は内容を保護するために使います。",
