@@ -9193,9 +9193,12 @@ export const newEntrances={
    {...scenario("横に並んだ作業台へ数の計算を頼みました。頼んだ側はいつ、その答えを読めますか？",pairsWithoutExtraSlots.read.choices,[pairsWithoutExtraSlots.read.answer],"計算を頼んだ時刻と、読めるようになった時刻を分けます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-read"},
   ]},
  'workshop-keep-the-ledger-while-just-one-worker-holds-it':{region:'workshop',title:"帳面を一人ずつ使い、加算が消えないようにする",goal:"更新が重なった場合を追い、一人だけが帳面を変更できるようにしよう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"仕事の流れが四つあるので、毎回同じ順に交代したと報告する"},
+  },
   endingAlt:"工房で二人の職人が共通の台帳を囲み、一人だけが使える留め具を確認している。",
   intro:"工房の四人が一冊の帳面を使い、届けた品物を数えています。二人が同じ数を同時に読んでも、加算が消えないように、帳面を借りる仕組みを作りましょう。",
-  lesson:"同じ場所を複数の作業が更新すると、処理の順によって値が失われることがあります。ハードウェアが支える不可分な操作を使って、現在の値を調べながら一人だけがロックを取れるようにできます。長く待つ場面では、取り合いを減らす方法も考えます。",
+  lesson:"同じ場所を複数の作業が更新すると、処理の順によって値が失われることがあります。ハードウェアが支える不可分な操作を使って、現在の値を調べながら一人だけがロックを取れるようにできます。長く待つ場面では、取り合いを減らす方法も考えます。ロックを使っても、複数のスレッドがロックを取得する順が毎回同じとは限りません。",
   scenarios:[
    {...scenario("二人が同じ4を読んで1を足すと、最後に何が残りますか？",ledgerOneWorkerHolds.collision.choices,[ledgerOneWorkerHolds.collision.answer],"読む・足す・書くを別に行う場合と、まとめて行う場合を比べます。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-collision"},
    {...scenario("帳面は空いていると読んだあと、どう一人だけに貸しますか？",ledgerOneWorkerHolds.lock.choices,[ledgerOneWorkerHolds.lock.answer],"空きの確認と、貸出中への変更を一つの操作にします。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-lock"},
