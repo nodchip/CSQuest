@@ -8740,9 +8740,12 @@ export const newEntrances={
    {...scenario("この命令の並びで、構成要素をどう評価しますか？",clockedCalculationBench.verify.choices,[clockedCalculationBench.verify.answer],"同じ最終値でも、途中で違う部品が動くことがあります。"),operationTrial:"fpl-workshop-build-a-clocked-calculation-bench-verify"},
   ]},
  'workshop-check-the-circuit-after-wiring':{region:'workshop',title:"測り台をつないで、配線後の時間を確かめる",goal:"回路の設計に使う道具を選び、配線後に締切を満たすか判断しよう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"部品どうしで使う番地と合図を決め、つないだ後も動きを確かめる"},
+  },
   endingAlt:"職人が工房で小さな回路の配線図を測り台に重ね、仲間と実装条件を確かめている。",
   intro:"港から頼まれた警報用の部品を、計算と記憶もできる一つの機械に入れます。各部品の動きと、それらをつないだときの条件を順に確かめましょう。",
-  lesson:"設計支援ツールを使って、回路の動作を検証し、合成で部品と接続に変換し、配置配線で部品の場所と信号の経路を決めます。CPU、メモリ、入出力などをまとめるSoCでは、部品間で同じ約束を守り、組み合わせた状態で検査します。",
+  lesson:"設計支援ツールを使って、回路の動作を検証し、合成で部品と接続に変換し、配置配線で部品の場所と信号の経路を決めます。CPU、メモリ、入出力などをまとめるSoCでは、部品間で同じ約束を守り、組み合わせた状態で検査します。 部品をまとめて動かす試験では、読み書きするアドレスの割り当てと、完了などを表す制御信号が合うかを確かめます。",
   scenarios:[
    {...scenario("回路の仕様を決めたら、どんな順番で道具を使いますか？",circuitAfterWiring.flow.choices,[circuitAfterWiring.flow.answer],"先の工程が作った結果を、次の工程で受け取ります。"),operationTrial:"fpl-workshop-check-the-circuit-after-wiring-flow"},
    {...scenario("同じ回路を380 MHzで使うには、この報告で十分ですか？",circuitAfterWiring.report.choices,[circuitAfterWiring.report.answer],"配置後と配線後では数字が変わっています。"),operationTrial:"fpl-workshop-check-the-circuit-after-wiring-report"},
