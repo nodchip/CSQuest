@@ -15654,7 +15654,7 @@ export const newEntrances={
   },
   endingAlt:"棚ごとの在庫を読み出す C の道具を、同じ結果を返す Rust の道具へ組み直します。棚が見つからない場合と、在庫が足りない場合も返せます。",
   intro:"棚の在庫を調べる道具を作り直してほしいの。棚が見つからないときや、頼まれた数に足りないときも、今と同じように知らせてね。",
-  briefing:"棚ごとの在庫を読み出す C の処理を、同じ結果を返す Rust の処理へ組み直します。棚が見つからない場合と在庫が足りない場合も扱います。",
+  briefing:"C の見本で棚の在庫を読んだ結果が、Rust の見本でも同じになるよう確かめます。棚が見つからない場合や在庫が足りない場合も試します。",
   lesson:"安全な Rust の型と境界付きの操作は、メモリを安全に扱う助けになります。書換えでは、呼び手が受け取る結果と、在庫を越えないといった業務の規則も保ちます。元の引数が表す意味を保ち、成功時に加えて範囲外と在庫不足の戻り値も比べます。",
   scenarios:[
    {...scenario("C の見本と同じ箇所を確かめるには、Rust のどの道具を組み合わせますか？",safeRustShelfRewrite.observe.choices,[safeRustShelfRewrite.observe.answer],"棚は３つ、棚番号は０から始まる"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-observe"},
