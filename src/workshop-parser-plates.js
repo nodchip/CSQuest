@@ -27,7 +27,7 @@ const required={...factored,Tail:[['EQ','NUM']]};
 const generated={raw:createPredictionTable(raw,'S'),factored:createPredictionTable(factored,'S'),required:createPredictionTable(required,'S')};
 const sourceExamples=['set lamp=12','setup=3','set lamp','lamp','lamp=','lamp=@'];
 const scannerReport={
- caption:'宣言した正規表現から作った字句解析器',
+ caption:'文字の決まりに従って札を切り出す道具',
  columns:['巻物','生成された札','読み取れなかった文字'],
  rows:sourceExamples.map(source=>{
   const {tokens,bad}=scan(source);
@@ -50,7 +50,7 @@ function run(table,source){
  return trace.ok?'受理':trace.rows.at(-1)[2];
 }
 const validatorReport={
- caption:'生成した字句解析器と構文解析器をつないだ結果',
+ caption:'目印を拾う道具と、その並びを読む道具をつないだ結果',
  columns:['巻物','共通化前','後ろは省略可','後ろは必須'],
  rows:sourceExamples.map(source=>[source,...Object.values(generated).map(table=>run(table,source))]),
 };
@@ -68,7 +68,7 @@ export const workshopParserPlatesTrials={
  ],1,[
   '先に書いた定義を使うのは、読み取った長さが同じときです。',
   'MODE は set、WORD は [a-z]+、NUM は [0-9]+ と宣言しました。同じ最長なら宣言の順で選びます。',
-  'WORD の正規表現には小文字だけを含めたので、12 は NUM になります。',
+  'WORD に使えるのは英字の小文字だけなので、12 は NUM の札になります。',
  ],scannerReport),
  conflict:single([
   'S → WORD と S → WORD EQ NUM は、最初に同じ札が見えるので衝突します。S → WORD Tail にまとめ、Tailで後ろを区別します。',
