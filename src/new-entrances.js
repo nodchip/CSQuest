@@ -15782,9 +15782,12 @@ export const newEntrances={
    {...scenario("検索語『FERRY』について、何を記録して返しますか？",readOnlyDiskEvidence.review.choices,[readOnlyDiskEvidence.review.answer],"FAT12 のイメージでの検索結果"),operationTrial:"fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-review"},
   ]},
  'workshop-record-the-length-and-order-of-owned-loopback-ferry-messages':{region:'workshop',title:"工房の二つの道具の間で、どの知らせが届いたか記録しよう",goal:"調べてよい通信だけを記録し、明らかになった範囲を説明します。",person:'lira',
+  choiceLabels:{
+   1:{"1":"届いた知らせは通知・確認・通知。受け取ったのは計42バイト。途中の道でいくつの包みに分けて運んだかは、この記録では分からない","2":"三件の記録から、通信の道でも必ず三つの包みを運び、途中でいくつの中継所を通ったかまで分かる"},
+  },
   endingAlt:"工房で用意した送る道具と受け取る道具を、同じ計算機の中でつなぎます。架空の運航情報だけをやりとりし、着いた順と大きさを数えました。",
   intro:"工房で用意した送る道具と受け取る道具を、同じ計算機の中でつなぎます。架空の運航情報だけをやりとりし、着いた順と大きさを数えました。",
-  lesson:"通信の調査では、許可された接続と記録する範囲を決めます。受信したメッセージの順や長さを調べ、どの層の観測から何が分かるかを分けます。",
+  lesson:"通信の調査では、許可された接続と記録する範囲を決めます。受信したメッセージの順や長さを調べ、どの層の観測から何が分かるかを分けます。アプリケーションが受信したメッセージ数から、ネットワーク上のパケット数は直接分かりません。",
   scenarios:[
    {...scenario("運航の試験のため、どの通信を調べますか？",reviewOwnedLoopbackTraffic.observe.choices,[reviewOwnedLoopbackTraffic.observe.answer],"試験の対象"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-observe"},
    {...scenario("受け取る道具に残った値から、何を確認できますか？",reviewOwnedLoopbackTraffic.review.choices,[reviewOwnedLoopbackTraffic.review.answer],"工房内のTCPで実際に受けた三件"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-review"},
