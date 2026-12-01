@@ -13214,9 +13214,9 @@ export const newEntrances={
   intro:"塔が落とす影を、光源側から見た深さの地図で調べます。同じ面がわずかな丸めのために影になり、比較の余裕を調整します。",
   lesson:"シャドウマッピングでは、光源から先に見える面を記録し、描く点までの深さと比べます。小さな誤差を許しますが、大きすぎると本来の影まで失う場合があります。",
   scenarios:[
-   {...scenario("光源からの深さを、描く点とどう照合しますか？",WorkshopShadowDepthBias.map.choices,[WorkshopShadowDepthBias.map.answer],"光源から最も近い面の深さを記録する"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-map"},
-   {...scenario("深さの差の小さい点と、背後の点をどう分けますか？",WorkshopShadowDepthBias.depth.choices,[WorkshopShadowDepthBias.depth.answer],"同じ位置で記録された深さは0.5000"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-depth"},
-   {...scenario("比較の余裕を大きくすると何を見落としますか？",WorkshopShadowDepthBias.tune.choices,[WorkshopShadowDepthBias.tune.answer],"余裕を大きくしすぎた"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-tune"},
+   {...scenario("光源からの深さを、描く点とどう照合しますか？",WorkshopShadowDepthBias.map.choices,[WorkshopShadowDepthBias.map.answer],"光源から最も近い面の深さを記録する")},
+   {...scenario("深さの差の小さい点と、背後の点をどう分けますか？",WorkshopShadowDepthBias.depth.choices,[WorkshopShadowDepthBias.depth.answer],"同じ位置で記録された深さは0.5000")},
+   {...scenario("比較の余裕を大きくすると何を見落としますか？",WorkshopShadowDepthBias.tune.choices,[WorkshopShadowDepthBias.tune.answer],"余裕を大きくしすぎた")},
   ]},
  'workshop-skip-only-objects-hidden-by-every-depth-in-a-tile':{region:'workshop',title:"奥行きの地図で隠れる荷物を調べよう",goal:"画面を区切った奥行きの記録で、完全に隠れた物体を見分けます。",person:'lira',
   endingAlt:"工房の高い棚が荷物の一部を隠している",
@@ -13256,9 +13256,9 @@ export const newEntrances={
   intro:"灯花の街で使う絵札に球を描きます。印刷所では、少ない色で輪郭と立体感を残したいそうです。",
   lesson:"非写実的描画では、見せたい輪郭や形が伝わるように意図して明暗を変えます。この例では球面法線と光の向きの内積から明るさを求め、二つの境目で三段階に分け、外周の2画素には輪郭色を優先します。画素を列挙して RGBA を書き込み、連続した明暗と同じ光で描き比べます。",
   scenarios:[
-   {...scenario("二つの球は同じ形と光です。絵札のような見た目を作る処理はどれですか？",paintInkBands.illustrate.choices,[paintInkBands.illustrate.answer],"二つの絵に使った光と形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-illustrate"},
-   {...scenario("境目より明るい画素と輪郭上の画素を、どの色で塗りますか？",paintInkBands.fragment.choices,[paintInkBands.fragment.answer],"絵札風に塗る画素の記録"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-fragment"},
-   {...scenario("工程が分からない別の衣装札から、どの描画処理を推測できますか？",paintInkBands.recognize.choices,[paintInkBands.recognize.answer],"別の衣装札に見える造形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-recognize"},
+   {...scenario("二つの球は同じ形と光です。絵札のような見た目を作る処理はどれですか？",paintInkBands.illustrate.choices,[paintInkBands.illustrate.answer],"二つの絵に使った光と形")},
+   {...scenario("境目より明るい画素と輪郭上の画素を、どの色で塗りますか？",paintInkBands.fragment.choices,[paintInkBands.fragment.answer],"絵札風に塗る画素の記録")},
+   {...scenario("工程が分からない別の衣装札から、どの描画処理を推測できますか？",paintInkBands.recognize.choices,[paintInkBands.recognize.answer],"別の衣装札に見える造形")},
   ]},
  'workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader':{region:'workshop',title:"灯りの絵が次の表示に間に合うか調べよう",goal:"一枚を描く計算を見積もり、短い間隔で描画を続けるための測り方を選びます。",person:'lira',
   choiceLabels:{
@@ -13722,8 +13722,8 @@ export const newEntrances={
   briefing:"色相を回した前後のRGB値を比べ、どの値が変わらないかを確かめます。",
   lesson:"HSVでは色相を角度で表し、彩度とVを別に扱います。色相を回すには各画素の色相に同じ角度を足し、一周したら戻します。彩度0の灰色はそのままです。Vが同じことと、目に同じ明るさに見えることは別に確かめます。",
   scenarios:[
-   {...scenario("図の色相を120°進めたとき、四つの見本はどの色になりますか？",rotateGlazedPigments.hue.choices,[rotateGlazedPigments.hue.answer],"四色の見本。色相H、彩度S、明るさの値V"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-hue"},
-   {...scenario("色相を一周する場合と、明るさを同じにしたい場合は何を確かめますか？",rotateGlazedPigments.measure.choices,[rotateGlazedPigments.measure.answer],"色を変えた前後を確認する"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-measure"},
+   {...scenario("図の色相を120°進めたとき、四つの見本はどの色になりますか？",rotateGlazedPigments.hue.choices,[rotateGlazedPigments.hue.answer],"四色の見本。色相H、彩度S、明るさの値V")},
+   {...scenario("色相を一周する場合と、明るさを同じにしたい場合は何を確かめますか？",rotateGlazedPigments.measure.choices,[rotateGlazedPigments.measure.answer],"色を変えた前後を確認する")},
   ]},
  'workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening':{region:'workshop',title:"絵の窓を反転し、ぼかした場合と輪郭を強めた場合を比べよう",goal:"窓の向きと重み、輪郭の差の計算によって、中央の画素がどう変わるか判断します。",person:'lira',
   choiceLabels:{

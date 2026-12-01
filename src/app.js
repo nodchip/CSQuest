@@ -409,7 +409,6 @@ import {repairMosaicBoundary,drawMissingTile} from "./workshop-restore-missing-m
 import {panelWienerDegradation} from "./workshop-restore-a-painted-panel-without-magnifying-its-noise.js";
 import {wovenFrequencyBands,drawClothFrequency} from "./workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency.js";
 import {imageKernelStrategies} from "./workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening.js";
-import {rotateGlazedPigments,drawPigmentHue} from "./workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample.js";
 import {colorHistogramStretch} from "./workshop-read-color-histograms-and-stretch-contrast-without-using-outliers.js";
 import {emblemOperationOrder,drawMorphComparison} from "./workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters.js";
 import {clothRegionMetrics} from "./workshop-label-the-patches-of-a-cloth-and-measure-their-shapes.js";
@@ -462,12 +461,10 @@ import {animationMediumChoices} from "./workshop-choose-how-to-make-a-stage-pict
 import {budMotionPrinciples,drawBudPoses} from "./workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js";
 import {lanternVisualPerception} from "./workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js";
 import {shaderFrameBudget} from "./workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader.js";
-import {paintInkBands,drawInkBands} from "./workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js";
 import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
 import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
 import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
 import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
-import {WorkshopShadowDepthBias} from "./workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow.js";
 import {WorkshopTimeLensSpectrum} from "./workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture.js";
 import {WorkshopMetropolisPathSampling} from "./workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections.js";
 import {WorkshopBidirectionalTransport} from "./workshop-connect-light-and-camera-subpaths-and-weight-shared-routes.js";
@@ -7335,8 +7332,6 @@ const operationTrials={
  "fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-direction":{button:'workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-trial',label:"この判断を試す",success:"相互相関は−10＋30、畳み込みは10−30です。左右対称の窓なら反転しても重みが変わりません。",run:imageKernelStrategies.direction.run,reference:imageKernelStrategies.direction.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-blur":{button:'workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-trial',label:"この判断を試す",success:"真ん中の64に、それぞれの方法が真ん中に付けた重さを掛けます。近い点を強く残す方法は、横の重さと縦の重さを掛け合わせて使えます。",run:imageKernelStrategies.blur.run,reference:imageKernelStrategies.blur.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-sharp":{button:'workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-trial',label:"この判断を試す",success:"4×4−4×8＝−16です。8−(−16)＝24。急な変化を強めるため、輪郭に加え点のノイズも強まります。",run:imageKernelStrategies.sharp.run,reference:imageKernelStrategies.sharp.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-hue":{button:'workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-trial',label:"この判断を試す",success:"元の色相に120°を足します。0→120、180→300、30→150。彩度0の灰色は、色相を回しても同じ画素値です。",run:rotateGlazedPigments.hue.run,reference:rotateGlazedPigments.hue.reference,draw:drawPigmentHue},
- "fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-measure":{button:'workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-trial',label:"この判断を試す",success:"色相は一周する角度です。HSVのVはこの色空間での値で、目に見える明るさの測定とは異なります。",run:rotateGlazedPigments.measure.run,reference:rotateGlazedPigments.measure.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-distribution":{button:'workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-trial',label:"この判断を試す",success:"成分ごとに数えると甲も乙も0と255が１回ずつです。組の回数からは、甲で二つがそろい、乙で逆になることが分かります。",run:colorHistogramStretch.distribution.run,reference:colorHistogramStretch.distribution.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-stretch":{button:'workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-trial',label:"この判断を試す",success:"104は8と200の真ん中です。ごく少数の暗い点や明るい点に幅を決められないよう、分布の端を除いた基準も使えます。",run:colorHistogramStretch.stretch.run,reference:colorHistogramStretch.stretch.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters-order":{button:'workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters-trial',label:"この判断を試す",success:"収縮してから膨張するオープニングは孤立点を消せます。この構造要素では左の中心の十字が残ります。膨張してから収縮するクロージングでは、右の穴が埋まります。",run:emblemOperationOrder.order.run,reference:emblemOperationOrder.order.reference,draw:drawMorphComparison},
@@ -7455,9 +7450,6 @@ const operationTrials={
  "fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-traffic":{button:'workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-trial',label:"この判断を試す",success:"1画素20バイト、1枚6,144,000バイトです。1秒で60枚なので368,640,000バイトになります。",run:shaderFrameBudget.traffic.run,reference:shaderFrameBudget.traffic.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-compute":{button:'workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-trial',label:"この判断を試す",success:"1秒の処理量は307,200×8×60。60 Hzでは1,000 msを60で割ります。他の処理もその時間に入ります。",run:shaderFrameBudget.compute.run,reference:shaderFrameBudget.compute.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-gpu":{button:'workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-trial',label:"この判断を試す",success:"まとまって同じ指図をこなす作業台では、別の道に分かれると一部の持ち場が休みます。近くの場所からはまとめて読み出せることがあります。時間を測るなら、同じ場面と道具を使います。",run:shaderFrameBudget.gpu.run,reference:shaderFrameBudget.gpu.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-illustrate":{button:'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-trial',label:"この判断を試す",success:"同じ光から得た明るさを、決めた二つの境目で三色に割り当てます。輪郭の条件を別にすると、ふちを独立して描けます。",run:paintInkBands.illustrate.run,reference:paintInkBands.illustrate.reference,draw:drawInkBands},
- "fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-fragment":{button:'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-trial',label:"この判断を試す",success:"形の外は背景、ふち2画素は輪郭、その内側は明るさで三色のいずれかを選びます。その順で各画素を塗ります。",run:paintInkBands.fragment.run,reference:paintInkBands.fragment.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-recognize":{button:'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-trial',label:"この判断を試す",success:"境目の配置と線を手がかりにします。画像から制作手順を特定するには、工程の記録など別の証拠も要ります。",run:paintInkBands.recognize.run,reference:paintInkBands.recognize.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-reprojection":{button:'workshop-synthesize-a-view-and-mark-places-absent-from-both-images-trial',label:"この判断を試す",success:"画面上では左へ移ります。動く量は焦点距離と移動量の積を奥行きで割るので、それぞれ1画素と0.5画素です。",run:reprojectExistingViews.reprojection.run,reference:reprojectExistingViews.reprojection.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-holes":{button:'workshop-synthesize-a-view-and-mark-places-absent-from-both-images-trial',label:"この判断を試す",success:"別の視点の画像があれば、抜けた部分を補えます。どこからも見えない領域は推定するか、追加の画像が必要です。",run:reprojectExistingViews.holes.run,reference:reprojectExistingViews.holes.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-wax":{button:'workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-trial',label:"この判断を試す",success:"光は材質の中で方向を変え、別の場所から出られます。内部の散乱と吸収で広がり方や色が変わります。",run:waxAreaLight.wax.run,reference:waxAreaLight.wax.reference,draw:drawNoticeLogicTable},
@@ -7467,9 +7459,6 @@ const operationTrials={
  "fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-rays":{button:'workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-trial',label:"この判断を試す",success:"Snell の法則では透過角の正弦は 1 × 0.75 ÷ 1.5 = 0.5。反射と透過の寄与を合成します。",run:glassRayBranches.rays.run,reference:glassRayBranches.rays.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-occlusion":{button:'workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-trial',label:"この判断を試す",success:"木箱の最前面 0.8 は既存面の最大 0.7 より奥にあります。飾り板は一部が見える可能性があります。",run:depthTileOcclusion.occlusion.run,reference:depthTileOcclusion.occlusion.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-hierarchy":{button:'workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-trial',label:"この判断を試す",success:"親では全領域の最大深度を保持します。範囲が狭ければ、当たる子タイルに下りることで判定できる場合があります。",run:depthTileOcclusion.hierarchy.run,reference:depthTileOcclusion.hierarchy.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-map":{button:'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-trial',label:"この判断を試す",success:"シャドウマップは、光源がどの面を先に見るかを記録します。描く面の場所は光源の座標へ移して同じ尺度で比べます。",run:WorkshopShadowDepthBias.map.run,reference:WorkshopShadowDepthBias.map.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-depth":{button:'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-trial',label:"この判断を試す",success:"記録した深さに余裕を足した0.5010と比べます。小さな丸めの差で同じ面が影になるのを防げます。",run:WorkshopShadowDepthBias.depth.run,reference:WorkshopShadowDepthBias.depth.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-tune":{button:'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-trial',label:"この判断を試す",success:"余裕が大きいと、実際に別の面で遮られた点まで明るいと扱うことがあります。深さの精度と影の形を合わせて試します。",run:WorkshopShadowDepthBias.tune.run,reference:WorkshopShadowDepthBias.tune.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-time":{button:'workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-trial',label:"この判断を試す",success:"モーションブラーは、露光の間に同じ画素へ届いた光の積分で生じます。この固定標本では四つの等しい重みの平均です。",run:WorkshopTimeLensSpectrum.time.run,reference:WorkshopTimeLensSpectrum.time.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-lens":{button:'workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-trial',label:"この判断を試す",success:"この薄いレンズの例は 1/f=1/s+1/s′ です。板と像の位置がずれると点が広がり、開口の大きさでもぼけが変わります。",run:WorkshopTimeLensSpectrum.lens.run,reference:WorkshopTimeLensSpectrum.lens.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-spectrum":{button:'workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-trial',label:"この判断を試す",success:"表面の反射の割合と入る光を波長ごとに掛けます。実際は連続の波長を含み、目や画面でも帯域の反応をまとめます。",run:WorkshopTimeLensSpectrum.spectrum.run,reference:WorkshopTimeLensSpectrum.spectrum.reference,draw:drawNoticeLogicTable},
@@ -11276,10 +11265,11 @@ const operationTrials={
 };
 
 function workshopExperimentMarkup(experiment){
- const {prompt,controls,observations,readings,history,pending,done}=experiment;
+ const {prompt,controls,observations,readings,history,pending,picture,done}=experiment;
  return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
  <div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${history.length>=workshopExperimentLimit?'disabled':''}>${label}</button>`).join('')}</div>
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
+ ${picture?'<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas></figure>':''}
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
  ${observations.length?`<details><summary>作業の記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
  <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
@@ -11327,6 +11317,20 @@ function newQuest(){
   });
  }
  if(experiment){
+  if(experiment.picture){
+   const {width,height,pixels,caption}=experiment.picture;
+   const figure=app.querySelector('#experiment-picture');
+   const canvas=figure.querySelector('canvas');
+   canvas.width=width;
+   canvas.height=height;
+   figure.querySelector('figcaption').textContent=caption;
+   const context=canvas.getContext('2d');
+   if(context){
+    const frame=context.createImageData(width,height);
+    frame.data.set(pixels);
+    context.putImageData(frame,0,0);
+   }else canvas.remove();
+  }
   const nextConditions=app.querySelector('#experiment-next ul');
   for(const condition of experiment.pending){
    const item=document.createElement('li');

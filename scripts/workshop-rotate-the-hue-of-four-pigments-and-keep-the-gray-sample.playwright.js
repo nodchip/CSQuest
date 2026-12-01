@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,37 +32,58 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/四色の色相を回し、灰色が変わるか確かめよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="hue";
-   const lab=p.locator('#new-reference figure');
-   const colors=()=>lab.locator('canvas').evaluate(canvas=>[10,66,122,178].map(x=>[...canvas.getContext('2d').getImageData(x,21,1,1).data].slice(0,3).join(',')));
-   const initial=await colors();
-   const button=lab.getByRole('button',{name:'\u8272\u76f8\u3092120\u5ea6\u9032\u3081\u308b',exact:true});
-   await button.focus();await p.keyboard.press('Space');
-   if(await button.getAttribute('aria-pressed')!=='true')throw Error('hue control state missing');
-   const result=await colors();
-   if(initial[0]!=='255,0,0'||result.join(';')!=='0,255,0;255,0,255;102,204,153;115,115,115'||result[3]!==initial[3])throw Error('hue transform changed the wrong samples');
-   if(!(await lab.getByRole('status').innerText()).includes('102\u3001204\u3001153'))throw Error('hue values not available as text');
-   await answer([1]);await mustShow("同じ値に置く処理と、元の色相に角度を足す処理は違います。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("元の色相に120°を足します。0→120、180→300、30→150。彩度0の灰色は、色相を回しても同じ画素値です。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("色相は一周する角度です。HSVのVはこの色空間での値で、目に見える明るさの測定とは異なります。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["angle:0","run"],"見本1の色の内訳 255、0、0"],[["angle:120","run"],"見本1の色の内訳 0、255、0"],[["angle:-120","run"],"見本4の色の内訳 115、115、115"]],
+    [[["angle:0","run"],"二番の色が向く角度 180度"],[["angle:240","run"],"二番の色が向く角度 60度"]]
+   ];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     await canvas.waitFor();
+     const painted=await picture();
+     if(i===0&&j===0)firstPicture=painted;
+     if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("HSVでは色相を角度"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

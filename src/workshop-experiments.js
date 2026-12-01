@@ -2,6 +2,7 @@ import {workshopWorkOrder} from './workshop-work-order.js';
 import {workshopMeasurements} from './workshop-measurements.js';
 import {workshopCircuitExperiments} from './workshop-circuit-experiments.js';
 import {workshopBlackboardExperiments} from './workshop-blackboard-experiments.js';
+import {workshopGraphicsExperiments} from './workshop-graphics-experiments.js';
 import {workshopControlExperiments} from './workshop-control-experiments.js';
 import {workshopRecordExperiments} from './workshop-record-experiments.js';
 import {workshopLedgerCopyExperiments} from './workshop-ledger-copy-experiments.js';
@@ -136,6 +137,7 @@ const experiments = {
   ...workshopLedgerCopyExperiments,
   ...workshopRecordExperiments,
   ...workshopControlExperiments,
+  ...workshopGraphicsExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
@@ -158,6 +160,7 @@ export function replayWorkshopExperiment(id, stage, actions) {
     observations: traces.map(trace => trace.text),
     readings: experiment.view(state, stage),
     pending: experiment.pending?.(stage, state) ?? [],
+    picture: experiment.picture?.(stage, state),
     done: experiment.complete(stage, state, traces),
   };
 }

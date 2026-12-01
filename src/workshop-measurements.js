@@ -2,8 +2,8 @@ const options = entries => Object.fromEntries(entries.map(([value, label]) => [v
 const format = value => String(Number(value.toFixed(4)));
 const numberOf = (row, key) => Number(row[key]);
 
-export function measurement(prompt, fields, measure, required) {
-  return {prompt, fields, measure, required};
+export function measurement(prompt, fields, measure, required, illustrate) {
+  return {prompt, fields, measure, required, illustrate};
 }
 
 export function changingConditions(scenes) {
@@ -50,6 +50,9 @@ export function changingConditions(scenes) {
         .filter(([name]) => Object.hasOwn(expected, name))
         .map(([name, label, choices]) => label + '：' + choices[expected[name]])
         .join('、'));
+    },
+    picture(stage, state) {
+      return state.readings?.length ? scenes[stage].illustrate?.(state.values) : undefined;
     },
   };
 }

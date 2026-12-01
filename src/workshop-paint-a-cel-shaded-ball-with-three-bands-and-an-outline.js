@@ -12,12 +12,9 @@ export const paintInkBands={
 };
 import {drawNoticeLogicTable} from "./garden-notice-logic.js";
 
-function fillSphere(canvas,banded) {
-  const context=canvas.getContext("2d");
-  if (!context) return false;
-  const radius=48;
-  const size=canvas.width;
-  const frame=context.createImageData(size,size);
+export function spherePixels(size,banded,outline=banded?2:0,side=1) {
+  const radius=size*3/7;
+  const pixels=new Uint8ClampedArray(size*size*4);
   for (let y=0;y<size;y++) {
     for (let x=0;x<size;x++) {
       const dx=x+0.5-size/2;
@@ -26,18 +23,27 @@ function fillSphere(canvas,banded) {
       let color=[249,240,223];
       if (distance<radius) {
         const nz=Math.sqrt(1-(distance/radius)**2);
-        const light=Math.max(0,(-0.36*dx-0.48*dy)/radius+0.8*nz);
-        if (banded && radius-distance<2) color=[48,33,31];
+        const light=Math.max(0,(-0.36*side*dx-0.48*dy)/radius+0.8*nz);
+        if (radius-distance<outline) color=[48,33,31];
         else {
           const level=banded ? (light<0.35 ? 0 : light<0.70 ? 0.5 : 1) : light;
           color=[Math.round(109+122*level),Math.round(54+119*level),Math.round(65+85*level)];
         }
       }
       const offset=(y*size+x)*4;
-      frame.data.set(color,offset);
-      frame.data[offset+3]=255;
+      pixels.set(color,offset);
+      pixels[offset+3]=255;
     }
   }
+  return pixels;
+}
+
+function fillSphere(canvas,banded) {
+  const context=canvas.getContext("2d");
+  if (!context) return false;
+  const size=canvas.width;
+  const frame=context.createImageData(size,size);
+  frame.data.set(spherePixels(size,banded));
   context.putImageData(frame,0,0);
   return true;
 }
