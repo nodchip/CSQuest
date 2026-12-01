@@ -81,7 +81,7 @@ export function runForgeAffinity(choice){
  return {ok:method===1,lines:[
   ...trials.map((trial,index)=>affinityPlaceCards[index]+'。全部が終わるまで '+trial.makespan+' 刻。'),
   '分けたとき、A は控えを使って２刻です。B は炉２で控えを取り直して３刻かかります。その間も A を進められます。',
-  '同じ炉を使い続けるとキャッシュに残る控えを利用できます。炉が空いているなら、控えの取り直しがあっても分担した方が早い場合があります。',
+  '同じ炉を使い続けると手元の控えに残る控えを利用できます。炉が空いているなら、控えの取り直しがあっても分担した方が早い場合があります。',
  ]};
 }
 
