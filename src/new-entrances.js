@@ -7087,10 +7087,15 @@ export const newEntrances={
    {...scenario("書き方の決まりに合う二枚の札を試し、川の村の頼みに合うか確かめます。二枚はどう違いますか？",workshopDesignADeliveryLanguageTrials.trace.choices,[workshopDesignADeliveryLanguageTrials.trace.answer],"札の形と、品が頼まれたものと同じかは別です。"),operationTrial:"fpl-workshop-design-a-delivery-language-trace"},
   ]},
  'workshop-one-binary-two-hosts':{region:'workshop',title:"違う言葉の部品を、別々の場所で動かす",goal:"数を受け渡す約束をそろえ、同じ部品が二つの場所で動くか確かめよう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"借りる部品の名前が合えば、渡す値や返る値の種類を考えずに呼べます。","2":"C でも JavaScript でもまったく同じ指示書を読める形に変えます"},
+   2:{"2":"WebAssembly を動かせる二つの道具に、同じ印の並びを渡し、同じ値を入れた結果を照合します。"},
+   3:{"2":"整数を扱える言葉なら、閲覧用の道具や指示を動かす外の仕組みを確かめずに使えます。"},
+  },
   endingAlt:"同じ部品を二つの工房へ運び、異なる作業台で返る数を比べる。",
   intro:"別の工房が作った部品を、二つの作業場で使いたいの。同じ数を渡したら同じように動くか、受け渡しの約束から確かめてくれる？",
   briefing:"C で作った同じ部品を、二つの環境で JavaScript から呼びます。名前と数の受け渡しの約束をそろえ、同じ入力を渡します。",
-  lesson:"相互運用性は違う言語の部品が名前や型、値の約束をそろえて連携することです。移植性は同じプログラムや変換済みの部品を別の環境で使える性質です。WebAssemblyを動かせる環境でも、必要な外部機能がある場合は別に確かめます。",
+  lesson:"相互運用性は違う言語の部品が名前や型、値の約束をそろえて連携することです。移植性は同じプログラムや変換済みの部品を別の環境で使える性質です。WebAssemblyを動かせる環境でも、必要な外部機能がある場合は別に確かめます。部品を呼び出すときは、名前だけでなく引数と戻り値の型の約束もそろえます。WebAssemblyを使う場合も、実際のブラウザーや外部の実行環境が必要な機能に対応しているかを確かめます。",
   scenarios:[
    {...scenario("この部品が受け取るのは決めた範囲の整数です。どんな値を選ぶと確かめられますか？",workshopOneBinaryTwoHostsTrials.boundary.choices,[workshopOneBinaryTwoHostsTrials.boundary.answer],"型に合わない値は、呼ぶ前に判定します。"),operationTrial:"fpl-workshop-one-binary-two-hosts-boundary"},
    {...scenario("違う言語から呼び出すには、どんな約束を合わせますか？",workshopOneBinaryTwoHostsTrials.interoperability.choices,[workshopOneBinaryTwoHostsTrials.interoperability.answer],"呼ばれる名前と、値を送る形を分けます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-interoperability"},
