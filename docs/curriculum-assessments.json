@@ -772,7 +772,7 @@
         "src/virtual-dispatch.js": "61dff920ab5359e943dc1bf480de518fed34a5c06359f006e220f942210297e4",
         "tests/closure-machine.test.js": "93f310a0be8cd6545ead3f0fff3664fd3e3c947ac8b3e4988619bbb7f51ff7d2",
         "tests/virtual-dispatch.test.js": "3a2a53a381a1e5cbedeb20241adb24c7d90afd388a20bda741140dcb90d93a88",
-        "src/workshop-runtime-holders.js": "35981a2ae9115ba32293ecc8fbf459bd2a443c18e9a9fda23218f41603023be6",
+        "src/workshop-runtime-holders.js": "d53f0570af81b7d6a031726c06bf287449594251f7a002da4c0fa22caa097bcc",
         "tests/workshop-runtime-holders.test.js": "47e566bea5b05d113232b0318158563724df281e3c5752573f6a3c1eb9784c6a"
       }
     },

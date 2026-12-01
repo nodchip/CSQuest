@@ -9831,8 +9831,8 @@ const operationTrials={
  'fpl-workshop-compiler-checks-build':{button:'workshop-compiler-checks-trial',label:'道具と成果物を別々に確かめる',success:'出どころと作る場所をしぼり、成果物の一致と仕様を照合できました。',run:workshopCompilerChecksTrials.build.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-runtime-holders-dispatch':{button:'workshop-runtime-holders-trial',label:'実際の道具が使う表から手順を選ぶ',success:'同じ欄の参照から、二種類の実物に合う処理を選べました。',run:workshopRuntimeHoldersTrials.dispatch.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-runtime-holders-closures':{button:'workshop-runtime-holders-trial',label:'関数と覚えている環境を一緒に渡す',success:'続けて呼んだときも、別々に捕捉した値を使えました。',run:workshopRuntimeHoldersTrials.closures.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-runtime-holders-capture':{button:'workshop-runtime-holders-trial',label:'捕捉した環境を共有するか比べる',success:'共有した環境には更新が届き、写した数には届きませんでした。',run:workshopRuntimeHoldersTrials.capture.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-runtime-holders-closures':{button:'workshop-runtime-holders-trial',label:'関数と覚えている環境を一緒に渡す',success:'続けて使っても、道具ごとに別々に控えた値を使えました。',run:workshopRuntimeHoldersTrials.closures.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-runtime-holders-capture':{button:'workshop-runtime-holders-trial',label:'手元の控えが別々か、同じ箱を使うかを比べる',success:'共有した環境には更新が届き、写した数には届きませんでした。',run:workshopRuntimeHoldersTrials.capture.run,draw:drawNoticeLogicTable},
  'fpl-workshop-runtime-holders-compare':{button:'workshop-runtime-holders-trial',label:'二つの実行時の表現を比べる',success:'処理の参照と、使う状態の組み合わせを区別できました。',run:workshopRuntimeHoldersTrials.compare.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-cross-targets-target':{button:'workshop-cross-targets-trial',label:'成果物の使い先を指定する',success:'Windowsの机で、使い先に合う形式と命令を選べました。',run:workshopCrossTargetsTrials.target.run,draw:drawNoticeLogicTable},

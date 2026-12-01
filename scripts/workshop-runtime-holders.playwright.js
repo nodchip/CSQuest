@@ -54,7 +54,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('closure choice not saved');
    await trial();await mustShow('Bの環境');await check();
    await answer([2]);await mustShow('Aの数を写した機械');await check();
-   await answer([1]);await mustShow('捕捉した環境');await check();
+   await answer([1]);await mustShow('控えた値を添えて手順を使います');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('クロージャ'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
