@@ -3967,6 +3967,9 @@ export const newEntrances={
    {...scenario('観測所は毎日、その日の終わりに風の知らせを出します。今日の知らせに、見たばかりの風をならした値を入れるとき、どの計算なら今日中にできますか？',patternSummaryTrials.live.choices,[patternSummaryTrials.live.answer],'知らせを書く時点までに観測できる範囲だけを使います。'),operationTrial:'msf-pattern-live'},
   ]},
  'observatory-sample-plans':{region:'observatory',title:'尾根と谷から記録を選ぶ',goal:'雨の日の割合をどの記録から推定し、結果をどう説明するか決める',person:'sena',
+  choiceLabels:{
+   4:{"1":"どちらの方法でも、答えは見た記録だけで決まり、観測する前に考えていた見込みには左右されない","2":"何度も観測する方法では、作った幅に本当の割合が入る回を数えます。見込みを直す方法では、最初の見込みと観測から、雨の降る割合そのものが半分を超えそうか見積もります"},
+  },
   endingAlt:'セナと仲間が観測所の階段で尾根と谷の二人の届け手から観測記録を受け取る',
   intro:'山の雨の記録が、尾根と谷から届くよ。片方の記録だけで山全体を説明できるかな。どの日を選ぶかと、調べた結果をどう伝えるかを決めよう。',
   lesson:'標本を選ぶときは、知りたい全体を覆い、地域ごとの割合や観測の重複を確かめます。頻度主義の区間は、標本を取り直したときの手順の性質を表します。ベイズ推定では、事前分布と観測の尤度を合わせ、未知の値の事後分布を求めます。',
@@ -3975,7 +3978,7 @@ export const newEntrances={
    {...scenario('尾根から選んだ４日のうち１日、谷の４日のうち３日が雨でした。全16日のうち尾根が12日、谷が４日です。区域ごとの値を使い、全体の雨の日の割合をどう推定しますか？',samplePlanTrials.weights.choices,[samplePlanTrials.weights.answer],'それぞれの区域で雨の割合を出し、その区域が全体でどれだけの日数を占めるかを掛けます。'),operationTrial:'msf-sample-weights'},
    {...scenario('次の観測では、尾根の記録がまだ少なく、谷の同じ日を何人も報告していることが分かりました。山全体の推定に必要な精度に近づけるには、何を確かめて記録を増やしますか？',samplePlanTrials.adequacy.choices,[samplePlanTrials.adequacy.answer],'同じ日の写しを足す方法と、まだ調べていない別の日を無作為に選ぶ方法では、何が違うか考えます。'),operationTrial:'msf-sample-adequacy'},
    {...scenario('別の季節の模型では、一日ごとに独立に、同じ未知の確率 p で雨が降ると仮定します。p に対して Beta(2,2) という事前分布を置き、雨６日、雨なし２日を観測しました。観測後の分布は？',samplePlanTrials.posterior.choices,[samplePlanTrials.posterior.answer],'雨の回数を最初の形の値に、雨なしの回数を二番目の形の値に加えます。'),operationTrial:'msf-sample-posterior'},
-   {...scenario('未知の雨の確率について、頻度主義の95％信頼区間と、ベイズで観測した後の確率を考えます。どんな問いに答える手順ですか？',samplePlanTrials.interpretation.choices,[samplePlanTrials.interpretation.answer],'前の信頼区間では何を繰り返したか、ベイズの模型では何に確率を付けたかを比べます。'),operationTrial:'msf-sample-interpretation'},
+   {...scenario('雨の降る割合を知りたいです。何度も観測をやり直すと95％の回で本当の割合を含む幅を作る方法と、最初の見込みを見た記録に合わせて直す方法では、何を答えとして求めますか？',samplePlanTrials.interpretation.choices,[samplePlanTrials.interpretation.answer],'一つ目は何を繰り返して確かめるか、二つ目は何がどれくらい起きそうと考えるかを比べます。'),operationTrial:'msf-sample-interpretation'},
   ]},
  'observatory-lamp-test':{region:'observatory',title:'灯りがともる割合の違いを確かめる',goal:'観測の前に検定を計画し、装置の違いをどれだけ確かめられるか比べる',person:'sena',
   endingAlt:'セナと灯りの守り手が観測所の階段を照らす試験済みの水晶灯を見上げる',
