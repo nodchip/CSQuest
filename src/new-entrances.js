@@ -6024,9 +6024,12 @@ export const newEntrances={
    {...scenario('parcel(場所, 種類) の記録に、橋の灯りが二件あります。全件、場所別、重複なしの問いをどこで区別しますか？',workshopParcelListsTrials.solutions.choices,[workshopParcelListsTrials.solutions.answer],'同じ種類を残すか、自由な場所で組を分けるかを見ます。'),operationTrial:'fpl-workshop-parcel-lists-solutions'},
   ]},
  'workshop-pipe-status':{region:'workshop',title:'巻物の行を次の道具へ渡して数える',goal:'行を受け渡しながら、途中で起きた失敗も見つけよう。',person:'lira',
+  choiceLabels:{
+   3:{"0":"同じ bash の指示書を二度動かしても、いつも同じ一件の仕事として動き続けます。","1":"同じ指示書を使っても、動かすたびに別の仕事として見分けられ、それぞれがどのように終わったかを返します。","2":"命じた作業が終わると、その指示書も必ず消えます。"},
+  },
   endingAlt:'工房の三つの受付台で巻物が順に処理され、旅人が別の皿に分けた診断の札をリラに渡す。',
   intro:'二行の巻物を、読み取り、並べ替え、数える三つの道具へ渡します。診断の札も数に混ざる場合を試しましょう。最後の作業が終わったあと、最初の道具まで正常に動いたかも確かめます。',
-  lesson:'シェルのパイプは、処理の標準出力を次の標準入力へつなぎます。診断を別の標準エラーへ出せば、データだけを数えられます。Bash では既定で末尾の終了状態を返し、pipefail で途中の失敗を拾えます。同じプログラムでも、起動すると別々のプロセスになります。',
+  lesson:'シェルのパイプは、処理の標準出力を次の標準入力へつなぎます。診断を別の標準エラーへ出せば、データだけを数えられます。Bash では既定で末尾の終了状態を返し、pipefail で途中の失敗を拾えます。同じプログラムでも、起動すると別々のプロセスになります。プロセスの終了で終了状態が返っても、実行に使ったファイルは通常そのまま残ります。',
   scenarios:[
    {...scenario('巻物を読んだ結果を、並べ替えてから行数を数えたいです。どの出力を何につなぎますか？',workshopPipeStatusTrials.pipeline.choices,[workshopPipeStatusTrials.pipeline.answer],'行を出す道具と、行を受け取る道具を順につなぎます。'),operationTrial:'fpl-workshop-pipe-status-pipeline'},
    {...scenario('読み込みは二行のデータと、一行の診断を出します。標準出力だけをつなぐ場合と、標準エラーもつなぐ場合で何行になりますか？',workshopPipeStatusTrials.streams.choices,[workshopPipeStatusTrials.streams.answer],'データと診断は最初は別の出力先です。'),operationTrial:'fpl-workshop-pipe-status-streams'},
