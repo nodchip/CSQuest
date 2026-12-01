@@ -16031,7 +16031,7 @@ export const newEntrances={
  'workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones':{region:'workshop',title:"時計の書き方が違う記録を、同じ時刻へ揃えて並べよう",goal:"どの記録から何を見られるか選び、時差を揃えた順を確認します。",person:'lira',
   endingAlt:"港の停止を調べる係は、端末と掲示所とデータベースから時刻の記録を受け取りました。同じときも、場所によって違う時刻で書きます。",
   intro:"港の仕事が止まったときの記録が、三つの場所から届いたの。同じときでも時計の書き方が違うから、どんな順に起きたのか並べてくれる？",
-  briefing:"端末、掲示所、データベースの時刻記録を使います。各記録がどの時間帯や書式で書かれたかを確かめ、同じ基準にそろえます。",
+  briefing:"旅人の道具、掲示所、台帳に書いた時刻を使います。どこの時刻をどんな形で記したかを見て、同じ基準にそろえます。",
   lesson:"記録から出来事を再構成するときは、出所、時差、操作の意味、照合できる識別子を確かめます。並んだ時刻は観測された順で、原因の判断は別の証拠も使います。",
   scenarios:[
    {...scenario("どのような資料を組み合わせると、誰がどの情報を見たかの手がかりになりますか？",normalizeHarborForensicTimeline.observe.choices,[normalizeHarborForensicTimeline.observe.answer],"資料が記録する範囲"),operationTrial:"fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-observe"},
