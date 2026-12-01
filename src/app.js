@@ -9657,7 +9657,7 @@ const operationTrials={
 
  'fpl-workshop-cistern-views-roles':{button:'workshop-cistern-views-trial',label:'モデル・ビュー・コントローラーを割り当てる',success:'状態を一つにし、二つの用途で表示できました。',run:workshopCisternViewsTrials.roles.run,reference:workshopCisternViewsTrials.roles.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-cistern-views-stateless':{button:'workshop-cistern-views-trial',label:'無状態の変換と状態の扱いを比べる',success:'水位を持たずにできる部分と、水位を読まないとできない部分を分けられました。',run:workshopCisternViewsTrials.stateless.run,reference:workshopCisternViewsTrials.stateless.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-cistern-views-order':{button:'workshop-cistern-views-trial',label:'イベントの順番で状態遷移を試す',success:'閉じるときの水位により、最後の状態が変わりました。',run:workshopCisternViewsTrials.order.run,reference:workshopCisternViewsTrials.order.reference,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cistern-views-order':{button:'workshop-cistern-views-trial',label:'注ぐ順番と閉じる順番を変えて、水槽の様子を見る',success:'閉じるときの水位により、最後の状態が変わりました。',run:workshopCisternViewsTrials.order.run,reference:workshopCisternViewsTrials.order.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-cistern-views-views':{button:'workshop-cistern-views-trial',label:'モデルの同じ状態から二つの表示を更新する',success:'同じ状態を読んだ二つの表示を一致させられました。',run:workshopCisternViewsTrials.views.run,reference:workshopCisternViewsTrials.views.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,reference:workshopTwoNewsSourcesTrials.roles.reference,draw:drawNoticeLogicTable},
