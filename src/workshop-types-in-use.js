@@ -17,7 +17,7 @@ const lowering={
 };
 const compiled={
  caption:'ジェネリックな定義を実行に近づける例',
- columns:['言語の例','コンパイルする前の型','実行用の違い'],
+ columns:['言語の例','道具を組み上げる前の種類の印','実行用の違い'],
  rows:[
   ['Java','Bag<Rune> と Bag<Bottle>','型消去では型引数を消し、必要な部分に変換を残す'],
   ['Rust','Tをu8またはu64にしたcopy_value','型ごとに特化したu8用・u64用の二つの手順を観察'],
