@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=generatedDocumentationAndProjectStyle;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["何を返すか意味が伝わる","構文上の区切りとは別に、チームで読みやすくする","変更したら引数・戻り値と例外の意味に合うか読む"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["何を返すか意味が伝わる","構文上の区切りとは別に、チームで読みやすくする","変更したら渡す値と返す答えと例外の意味に合うか読む"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["takes_seats(available: int, requested: int = 1) -> int","残席を返し、受付できないときは残席を変えない","生成できたことで仕様を満たすとは判断せず、入力と結果を照合"]);
 });
 
