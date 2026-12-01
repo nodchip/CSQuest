@@ -12780,7 +12780,7 @@ export const newEntrances={
   },
   endingAlt:"並列に働く歯車台と行列の板を並べ、作業に合う装置を選ぶ工房の職人",
   intro:"学習の計算を速くするため、工房は汎用の装置と、たくさんの同じ計算を進める装置を比べます。資料を運び入れる時間もかかります。",
-  briefing:"CPU・GPU・TPUの仕事を分け、計算と準備時間を合わせて選んでください。",
+  briefing:"中央の計算台、似た計算をまとめる台、特定の掛け算を得意とする台を比べます。準備と受け渡しの時間も含めて選びましょう。",
   lesson:"機械学習では、GPUで多くの似た処理を並行に実行し、TPUで行列積に適した回路を使えます。全体の速度は処理の量、データの移動、使える演算などで変わります。",
   scenarios:[
    {...scenario("三つの装置にどんな計算を任せますか？",WorkshopLearningAccelerators.roles.choices,[WorkshopLearningAccelerators.roles.answer],"三つの計算装置の仕事を分ける"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-roles"},
