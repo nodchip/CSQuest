@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them":[["gate:shut", "run", "gate:open", "run"], ["first:open", "second:take", "third:carry", "run", "first:take", "second:open", "run"], ["gate:shut", "run", "gate:open", "run"]],
+  "workshop-protect-the-cleared-path-without-ordering-every-job":[["first:hang", "run", "first:fetch", "run", "first:clear", "run"], ["when:before", "run", "when:middle", "run", "when:after", "run"], ["rule:fixed", "run", "rule:free", "run"]],
+  "workshop-build-the-planning-layers-before-lighting-both-lamps":[["depth:1", "run", "depth:2", "run"], ["depth:1", "run", "depth:3", "run"], ["depth:2", "run", "depth:3", "run"]],
   "workshop-follow-three-weather-states-through-two-ferry-days":[["days:1", "run", "days:2", "run"], ["via:0", "run", "via:1", "run", "via:2", "run"], ["start:sunny", "run", "start:mix", "run"]],
   "workshop-update-the-iris-estimate-after-measuring-a-petal":[["mark:45", "run", "mark:50", "run", "mark:55", "run"], ["first:silver", "run", "first:long", "run"], ["garden:0.5", "run", "garden:0.2", "run"]],
   "workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs":[["store:north", "tower:none", "run", "tower:south", "run"], ["north:store", "south:tower", "run", "north:both", "south:none", "run"], ["gate:1", "river:0", "run", "river:1", "run", "gate:3", "river:3", "run"]],

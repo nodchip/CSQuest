@@ -1,4 +1,4 @@
-# 門の状態に合う計画で、書庫に灯りを運べました
+# 門の支度を確かめて書庫へ灯りを運ぼう
 
 CS2023 の AI-Planning を扱う。状態と行動を区別し、前提が変わる二つの問題の計画を選んだ。
 
@@ -8,6 +8,11 @@ CS2023 の AI-Planning を扱う。状態と行動を区別し、前提が変わ
 
 小さいSTRIPS断片と選択式の代替。PDDLの自由記述、実行環境での計画器の選択と操作、未知の領域での設計は評価しない。
 
+## 操作型での確認
+
+入域、鍵、門、灯りの事実と書庫へ届ける目標を分ける。三つの作業を並べて実行し、前提不足を表示し、追加・削除効果が帳面に反映されることを確かめる。同じ行動定義から、初期の門に応じて幅優先で1手または3手の計画を求める。PDDLの構文入力や任意の領域の探索は扱わない。
+
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Planning 対応表](coverage-ai-planning.md)
 - [Pyperplan の開発元](https://github.com/aibasel/pyperplan)
+- [Fox と Long の PDDL 解説](https://doi.org/10.1613/jair.1129)
