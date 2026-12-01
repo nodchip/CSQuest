@@ -7253,7 +7253,7 @@ export const newEntrances={
   },
   endingAlt:"何人かの見習いが異なる言語の手引きと、名前の分かる札を使う。",
   intro:"工房では、慣れた言葉で手順を読みたい人や、画面の名前を支援技術で読み取りたい人がいます。同じ操作へ進むには何を選べるようにし、操作にどう名前を付けるとよいでしょうか。",
-  briefing:"説明、プログラムの名前、支援技術へ伝える情報を確かめよう。",
+  briefing:"説明書、指示書の名前、操作を助ける道具へ伝える情報を確かめましょう。",
   lesson:"英語を中心としたプログラミング環境では、構文に加えて説明や共同作業の言葉が学びやすさに関わります。翻訳、使える名前、支援技術に伝える名前や役割をそれぞれ確かめます。アクセシビリティには、キー操作や状態の説明も必要です。予約語、コメント、手元で決める変数名は、使用できる文字や言語の決まりがそれぞれ異なる場合があります。手引きを翻訳しても、プログラムの予約語をその言語の構文が認めない語に置き換えることはできません。",
   scenarios:[
    {...scenario("手引き、仕事の名前、特別な意味が決まっている印を見比べます。どの部分を使う人の言葉にできますか？",workshopLanguagesAndReadingToolsTrials.languages.choices,[workshopLanguagesAndReadingToolsTrials.languages.answer],"処理系が受け付ける決まりと、説明を分けます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-languages"},
