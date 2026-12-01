@@ -14965,7 +14965,7 @@ export const newEntrances={
   intro:"工房は人数を受け取って残りを返す道具を作りました。名前と表示を揃え、正式な文書を自動で出します。",
   lesson:"コーディング規約は名前、字下げ、分かりにくい条件の伝え方をそろえます。pydocなどは署名と説明から文書を生成できます。説明の元、生成結果と実際の操作が一致するかを同じ版で確かめます。",
   scenarios:[
-   {...scenario("小さな部品をチームで作る場合、どの規約と文を使いますか？",generatedDocumentationAndProjectStyle.observe.choices,[generatedDocumentationAndProjectStyle.observe.answer],"小さなPythonの部品で揃えること"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-observe"},
+   {...scenario("小さな部品をチームで作る場合、どの規約と文を使いますか？",generatedDocumentationAndProjectStyle.observe.choices,[generatedDocumentationAndProjectStyle.observe.answer],"Python の短い見本で書き方を揃える"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-observe"},
    {...scenario("自動生成された文書から、何を確かめて更新しますか？",generatedDocumentationAndProjectStyle.review.choices,[generatedDocumentationAndProjectStyle.review.answer],"pydocで作った文書"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-review"},
   ]},
  'workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records':{region:'workshop',title:"変更が及ぶ場所を先に調べ、既存の道具を使う人を確かめよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
