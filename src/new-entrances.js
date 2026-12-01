@@ -15723,7 +15723,7 @@ export const newEntrances={
   endingAlt:"環の目盛り、振り方が互いに影響しない二つのさい、二つの数を混ぜる表があります。工房は計算が戻せる条件と、どんな作業が増えるかを考えます。",
   intro:"環の目盛り、振り方が互いに影響しない二つのさい、二つの数を混ぜる表があります。工房は計算が戻せる条件と、どんな作業が増えるかを考えます。",
   briefing:"小さな数で、余り、逆元、有限体、確率、計算量を照合します。",
-  lesson:"暗号に使う計算では、余りで数を扱い、有限体では０以外の値で割ることができます。行列、独立な確率、入力が大きくなったときの計算量は、それぞれ別の判断に使います。",
+  lesson:"暗号に使う計算では、余りで数を扱い、有限体では０以外の値で割ることができます。行列、独立な確率、入力が大きくなったときの計算量は、それぞれ別の判断に使います。ユークリッドの互除法では、余りが０になったときに割るために使った数が最大公約数です。",
   scenarios:[
    {...scenario("法５で３倍した結果を元に戻すには、何を掛けますか？",cryptographyMathTools.observe.choices,[cryptographyMathTools.observe.answer],"法５の積の余り"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-observe"},
    {...scenario("法５で、(3,1) を『一つ目は二つを足す、二つ目はもとの一つ目』で混ぜるとどうなりますか？",cryptographyMathTools.review.choices,[cryptographyMathTools.review.answer],"小さい有限体の行列"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-review"},
