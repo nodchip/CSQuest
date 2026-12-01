@@ -6964,6 +6964,9 @@ export const newEntrances={
    {...scenario("板の数を変えた実測から、どのように速さを比べますか？",workshopCountTheSamePanelsTrials.measured.choices,[workshopCountTheSamePanelsTrials.measured.answer],"同じ仕事の件数で、実行時間の比を見ます。"),operationTrial:"fpl-workshop-count-the-same-panels-measured"},
   ]},
  'workshop-four-orders-at-the-counters':{region:'workshop',title:"四件の注文を、いくつかの受付と係でさばく",goal:"独立した依頼を分ける方法と、違う工程を重ねる方法を比べよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"一つの仕事の流れでも、複数の依頼が同じ時期に返事を待てます。別の受付では、依頼をそれぞれ別の仕事の流れで担当しました。","1":"一つの仕事の流れでも、待っている二件の指示を同じ瞬間に行いました。","2":"一つの受付は返事を待っている間、二件目の依頼を受け取れません。"},
+  },
   endingAlt:"四件の依頼を受けた工房で、複数の窓口と工程が同時に仕事を進める。",
   intro:"四人の旅人から、同じ長さの加工が必要な注文が届きます。一人の係が順に加工する方法と、別の受付や係が引き受ける方法があります。返事を待つ時間と、計算に使う時間も分けて考えてください。",
   lesson:"サービスでは、別々の依頼を複数のサーバーやスレッドへ割り当てられます。一つのスレッドでも、一件目が通信などを待つ間に別の依頼を扱えます。計算を同時に進める場合は別の実行の枠が必要です。受付、加工、返事などを別の担当にして工程を重ねるパイプラインもあります。",
