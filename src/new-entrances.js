@@ -8739,12 +8739,17 @@ export const newEntrances={
    {...scenario("容器と小さな保護区画を使う時、どんな点検を残しますか？",parcelAtGuardedBench.scope.choices,[parcelAtGuardedBench.scope.answer],"どこが守られるかと、そこを通る値を見ます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-scope"},
   ]},
  'workshop-add-the-records-without-opening-their-seals':{region:'workshop',title:"封を開けずに記録の合計を求める",resultTitle:"封を開けずに集めた答えが届きました",goal:"二通の封を開けずに合計を作り、誰が結果を読めるか、どこまで知らせるかを選ぶ",person:'lira',
+  choiceLabels:{
+   0:{"0":"合計係には誰にでも渡せる設定を渡し、封を開ける鍵は答えを読む担当が持つ","1":"計算にも同じ鍵が必要なので、封を開ける鍵を合計係に渡す","2":"合計係は封をする前の記録を受け取って足し、答えだけを封じる"},
+   1:{"0":"同じ記録に二度封をしたとき、外から見える印の並びが違ったので、中に入っている記録も違うと考える","1":"封をしたまま足した答えを開くと13・8・8・9になり、同じ場所にある値を足した答えと合う","2":"封をしたまま計算した答えを受け取れば、封を開ける鍵がなくても合計を読める"},
+   2:{"0":"封をする前と同じ記録の大きさのまま、何回でも掛け算ができる","2":"今回、足し算と掛け算では、答えの大きさと、さらに計算しても正しく開ける余裕が違った。必要な計算、数の範囲、回数を決めて選ぶ"},
+  },
   endingAlt:"工房の三人が封印を開けずに二つの記録箱を集め、合計の箱だけを復号の鍵を持つ係に渡している。",
   intro:"二つの工房では、自分の帳面を見せず、合計だけを知りたいそうです。帳面を閉じたまま計算を頼み、答えを読める係を決めましょう。",
   lesson:"準同型暗号では、暗号文を使って計算し、復号すると元の値を計算した答えを得られます。使える演算と、正しく計算できる値の範囲や回数は方式や設定に左右されます。暗号文の容量や計算費用に加え、答えを誰にどこまで見せるかも考えます。",
   scenarios:[
    {...scenario("記録を開かない合計係に何を渡しますか？",recordsWithoutOpeningSeals.roles.choices,[recordsWithoutOpeningSeals.roles.answer],"暗号化、暗号文の計算、結果の復号を別の役割にします。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-roles"},
-   {...scenario("暗号文を足した結果を復号すると、どんな数になりますか？",recordsWithoutOpeningSeals.actual.choices,[recordsWithoutOpeningSeals.actual.answer],"元の二種類の数字を位置ごとに比べます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-actual"},
+   {...scenario("封をした数を足し、できた答えの封を開けると、どんな数になりますか？",recordsWithoutOpeningSeals.actual.choices,[recordsWithoutOpeningSeals.actual.answer],"元の二種類の数字を位置ごとに比べます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-actual"},
    {...scenario("加算と乗算で、どのような違いを調べますか？",recordsWithoutOpeningSeals.cost.choices,[recordsWithoutOpeningSeals.cost.answer],"一例の大きさと、正しい復号を続けられる余裕を見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-cost"},
    {...scenario("答えを渡す前に、何を確認しますか？",recordsWithoutOpeningSeals.publish.choices,[recordsWithoutOpeningSeals.publish.answer],"誰に何回渡すか、どの値まで必要かを見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-publish"},
   ]},
