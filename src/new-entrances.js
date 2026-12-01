@@ -13187,7 +13187,7 @@ export const newEntrances={
    {...scenario("提案を受け入れなかったとき、何を記録しますか？",WorkshopMetropolisPathSampling.stay.choices,[WorkshopMetropolisPathSampling.stay.answer],"移る提案を受け入れなかった"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-stay"},
    {...scenario("長く続けるときに何を確かめますか？",WorkshopMetropolisPathSampling.limit.choices,[WorkshopMetropolisPathSampling.limit.answer],"三つの光路を長く調べる"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-limit"},
   ]},
- 'workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture':{region:'workshop',title:"露出・焦点・波長が絵に与える違いを比べる",resultTitle:"撮る時間、レンズ、光の波長でどう見えるか調べた",goal:"時間、焦点、波長の三つの条件が、画面の値をどう変えるか順に確かめてください。",person:'lira',
+ 'workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture':{region:'workshop',title:"光の量、ピント、光の波長を変えて、絵がどう変わるか比べる",resultTitle:"撮る時間、レンズ、光の波長でどう見えるか調べた",goal:"時間、焦点、波長の三つの条件が、画面の値をどう変えるか順に確かめてください。",person:'lira',
   endingAlt:"動く灯の観測、レンズで合焦した像、色の違う光を比べる光学の工房",
   intro:"写真のように物を映す仕掛けを調べます。動く灯はぶれ、板の位置で焦点が変わり、同じ布も違う灯の下で違う色に見えます。",
   lesson:"撮る時間が長いと、動く物の光は露光中で平均されます。焦点の位置はレンズと物の距離で決まり、色の手掛かりは波長ごとの照明・反射・受光の違いで変わります。",
