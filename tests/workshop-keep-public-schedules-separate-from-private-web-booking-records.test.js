@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=secureHarborWebPrivacy;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["どの旅人にも同じ。公開用の保管へ置ける","受付で現在の本人と予約の関係を確認する","相手を確認したHTTPSを使い、私的な記録を公開の場所へ再利用しない"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["用途に合うセッションを用い、有効期限・取消とサーバー側の認可を確かめる","必要な処理の番号や時刻だけで調べられるかを考える","旅人に目的を示し、不要になった記録は保管の方針に従う"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["どの旅人にも同じ。公開用の保管へ置ける","受付で現在の本人と予約の関係を確認する","封をして身元を確かめた相手に届け、個別の記録を公開の棚に置かない"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["用途に合うセッションを用い、有効期限・取消と受付側の認可を確かめる","必要な処理の番号や時刻だけで調べられるかを考える","旅人に目的を示し、不要になった記録は保管の方針に従う"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

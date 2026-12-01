@@ -16279,7 +16279,7 @@ export const newEntrances={
   },
   endingAlt:"港の案内所は、誰でも時刻を読めて、本人は自分の予約だけを変更できます。予備の案内を置くことと、名簿を残す範囲も決めます。",
   intro:"港の案内所は、誰でも時刻を読めて、本人は自分の予約だけを変更できます。予備の案内を置くことと、名簿を残す範囲も決めます。",
-  lesson:"Web の案内を作るときは、通信、受付での認可、ブラウザーへ渡す内容と保管を分けます。公開用の情報と本人用の応答を分け、収集と保管は目的に合わせます。",
+  lesson:"Web の案内を作るときは、通信、受付での認可、ブラウザーへ渡す内容と保管を分けます。公開用の情報と本人用の応答を分け、収集と保管は目的に合わせます。 HTTPS は相手の確認と通信内容の保護に使います。サーバー側の認可では、現在の利用者に個々の予約を開く権限があるかを確認します。",
   scenarios:[
    {...scenario("本人が予約を開いたとき、どこで読める範囲を決めますか？",secureHarborWebPrivacy.observe.choices,[secureHarborWebPrivacy.observe.answer],"公開と予約の経路"),operationTrial:"fpl-workshop-keep-public-schedules-separate-from-private-web-booking-records-observe"},
    {...scenario("受付の状態を保ちたい場合、旅人の情報をどこまで扱いますか？",secureHarborWebPrivacy.review.choices,[secureHarborWebPrivacy.review.answer],"使う情報と保管"),operationTrial:"fpl-workshop-keep-public-schedules-separate-from-private-web-booking-records-review"},
