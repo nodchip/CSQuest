@@ -5270,6 +5270,9 @@ export const newEntrances={
    {...scenario('伝令が長く届かないとき、最新の更新と、それぞれの分館での応答をどう考えますか？',valleyPartitionedStorageTrials.law.choices,[valleyPartitionedStorageTrials.law.answer],'その場で返すときと、完了した更新を確かめるときに起きることを思い出します。'),operationTrial:'dm-valley-partitioned-storage-law'},
   ]},
  'valley-graph-supplies':{region:'valley',title:'見本をたどり、冬と夏の棚の係を探す',goal:'採取した人と見本の関係をたどり、どの保存方法が仕事に合うか考えよう。',person:'yuno',
+  choiceLabels:{
+   3:{"1":"名前で記録を保管する棚と表を組み合わせて使う台帳は、どちらも記録を見つける目印があるので、何件の取引を同時に確定できるかは調べない"},
+  },
   endingAlt:'谷の見本棚で、ユノと旅人が選んだ見本を並べ、集めた人を仲間に知らせる。',
   intro:'谷の見本棚の札が増え、同じ人が別の見本を集めることも分かりました。冬と夏で見本をどこから受け取ったか、二つの関係を順にたどって調べます。',
   lesson:'グラフでは頂点の間に向きや種類のある辺を持ち、関係を何段かたどります。一人の採取者から複数の経路が見つかる場合もあります。鍵でファイルを読む、関係をたどる、表の制約や取引を使うなど、必要な仕事に合わせて保存の仕組みを選びます。',
