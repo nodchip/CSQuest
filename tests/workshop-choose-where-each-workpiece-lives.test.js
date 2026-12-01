@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,1]);
  assert.deepEqual(trials.areas.run([trials.areas.answer].flat()).plot.rows.map(r=>r[1]),["コード領域","静的なデータ領域","スタックやレジスタ","仕事の途中で場所を取る置き場"]);
  assert.deepEqual(trials.object.run([trials.object.answer].flat()).plot.rows.map(r=>r[2]),[".text",".rdata",".data",".bss"]);
- assert.deepEqual(trials.lifetime.run([trials.lifetime.answer].flat()).plot.rows.map(r=>r[2]),["局所の変数を使う","静的な寿命を持つようにする","確保できたことを確認し、所有する場所を決める","ファイルなどへ明示的に保存"]);
+ assert.deepEqual(trials.lifetime.run([trials.lifetime.answer].flat()).plot.rows.map(r=>r[2]),["仕事の間だけ使う札を読む","静的な寿命を持つようにする","確保できたことを確認し、所有する場所を決める","ファイルなどへ明示的に保存"]);
  assert.deepEqual(trials.confirm.run([trials.confirm.answer].flat()).plot.rows.map(r=>r[1]),["main、rules、fixed_count、zero_countの配置","静的な値7と定数表20を足し、確保した領域に27","同じコードでもビルドやOSで番地が変わることがある"]);
 });
 
