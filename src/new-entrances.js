@@ -4271,7 +4271,7 @@ export const newEntrances={
   lesson:'オーダー記法は、入力が大きくなるときの増え方を定数倍で比べます。O は上界、Ω は下界、Θ は上下を同じ増え方で挟むことを表します。例を数えたあと、ある大きさ以降の全ての入力で成り立つ理由を確かめます。',
   scenarios:[
    {...scenario('二列それぞれに札が n 枚あります。左右すべての組を各 3 回、左列の札を各 2 回確かめ、準備に 1 回動きます。全部で何回の作業になりますか？',gardenGrowthTrials.exact.choices,[gardenGrowthTrials.exact.answer],'組の数、左列の枚数、準備を別に数えます。'),operationTrial:'msf-garden-growth-exact'},
-   {...scenario('回数は T(n) = 3n² + 2n + 1。n は 1 以上の整数です。n が大きくなったときに使える、定数倍の n² の上界と下界を選んでください。',gardenGrowthTrials.bounds.choices,[gardenGrowthTrials.bounds.answer],'T(n) を n² で割り、n が増えると何が変わるかを考えます。'),operationTrial:'msf-garden-growth-bounds'},
+   {...scenario('回数は T(n) = 3n² + 2n + 1。n は 1 以上の整数です。n が大きくなったときに使える、定数倍の n² の上界と下界を選んでください。',gardenGrowthTrials.bounds.choices,[gardenGrowthTrials.bounds.answer],'T(n) を n² で割った値を見ましょう。n を大きくしても、その値は一定の範囲に収まりますか？'),operationTrial:'msf-garden-growth-bounds'},
    {...scenario('「T(n) = O(n²)」は、T(n) の増え方を n² で上から抑えられるという意味です。いつ、何を決めてから確かめると、この説明になりますか？',gardenGrowthTrials.quantifiers.choices,[gardenGrowthTrials.quantifiers.answer],'札の数 n が変わっても、上界の係数は同じです。'),operationTrial:'msf-garden-growth-quantifiers'},
    {...scenario('全ての n ≥ 1 について 3n² ≤ T(n) ≤ 6n² です。この不等式から、n² や n³ を使ってどのように説明できますか？',gardenGrowthTrials.tight.choices,[gardenGrowthTrials.tight.answer],'上だけを押さえる場合と、上下を同じ次数で押さえる場合を比べます。'),operationTrial:'msf-garden-growth-tight'},
    {...scenario('庭に二つの棚があります。札の枚数 n が 2 のべきのとき、分けて合流する棚は 12n × log₂(n) 回、全組を照合する棚は n² 回です。少ない回数で済む棚は、枚数が増えるとどう変わりますか？',gardenGrowthTrials.crossover.choices,[gardenGrowthTrials.crossover.answer],'n = 2ᵏ として、二つの回数の比を比べます。'),operationTrial:'msf-garden-growth-crossover'},
