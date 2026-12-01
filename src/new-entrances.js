@@ -15949,6 +15949,10 @@ export const newEntrances={
    {...scenario("各表に512件置くように変更したらどうしますか？",embeddedRamBudget.review.choices,[embeddedRamBudget.review.answer],"増えた容量と応答時間"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-review"},
   ]},
  'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy':{region:'workshop',title:"同じ色の計算をまとめて任せる時、移す時間まで比べよう",goal:"色の計算を別の装置へ頼むとき、材料を渡して結果を受け取るまでの時間を比べる",person:'lira',
+  choiceLabels:{
+   0:{"0":"この条件では、数が少なければ中央の計算台、多ければ準備も含めて2.4 msの並列の計算台が速い。","1":"並列の計算台の計算は0.4msなので、どちらの大きさでも残りの時間を数えず選ぶ","2":"色が多い場合に中央の計算台が4 msかかるので、装置が違っても、並列の計算台ではすべて合わせて必ず4 msを超える。"},
+   1:{"1":"並列の計算台があるので、中央の計算台は入力の形や結果の所を決める必要がない","2":"中央の計算台が入出力と依存を指定し、終わった時点で結果を使う"},
+  },
   endingAlt:"工房は小さな画面の色を変えます。たくさんの場所で同じ計算をする仕事をGPUへ渡すと、先にデータを渡し、後で結果を使います。",
   intro:"小さな画面の色を一度に変えたいの。別の道具にまとめて頼めるけれど、材料を渡して結果を受け取る時間も入れると、いつ早くなるかしら？",
   briefing:"多数の独立した色の計算をGPUへまとめて渡す場合を調べます。計算時間に加え、データを渡す時間と結果を受け取る時間を含めて比べます。 CPUとGPUの役割、APIで渡すデータ、処理が終わるまでの時間を比べます。",
