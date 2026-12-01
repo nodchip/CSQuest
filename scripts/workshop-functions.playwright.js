@@ -24,7 +24,7 @@ async page=>{
    await choose([3,0,2]);
    await p.locator('#workshop-function-trial').focus();await p.keyboard.press('Space');
    if(!(await report.innerText()).includes('3件中1件成功'))throw Error('reversed subtraction outcome missing');
-   if(!(await report.innerText()).includes('期待値 4、戻り値 0'))throw Error('returned value missing');
+   if(!(await report.innerText()).includes('期待値 4、返った答え 0'))throw Error('returned value missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial summary not focused');
    await choose([3,0,2,1,0]);
    await resume();

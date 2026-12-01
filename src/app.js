@@ -11470,7 +11470,7 @@ function newQuest(){
   trialsPassed=passed===trials.length;
   const report=app.querySelector('#workshop-function-trial-results');
   report.innerHTML=`<h4 tabindex="-1">${trials.length}件中${passed}件成功</h4><ul>${trials.map(({needed,inStock,expected,result})=>
-   `<li>必要数 ${needed}、在庫数 ${inStock}。期待値 ${expected}、${result===null?'値を返せませんでした':`戻り値 ${result}`}。</li>`).join('')}</ul>`;
+   `<li>必要数 ${needed}、在庫数 ${inStock}。期待値 ${expected}、${result===null?'値を返せませんでした':`返った答え ${result}`}。</li>`).join('')}</ul>`;
   report.querySelector('h4').focus();
  };
  if(operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
