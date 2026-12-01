@@ -10472,6 +10472,9 @@ export const newEntrances={
    {...scenario("既存の計算道具を見直します。利用者に結果を伝えるときは何を書きますか？",reviewParallelImplementationsAndEnergy.critique.choices,[reviewParallelImplementationsAndEnergy.critique.answer],"同じ測定で分かる事実と、追加の測定が必要な点を見ます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-critique"},
   ]},
  'workshop-find-a-record-without-knowing-which-shelf-holds-it':{region:'workshop',title:"保管場所を知らずに札で記録を探す",resultTitle:"札の登録、削除、検索を正しく使えました",goal:"札で値を探す操作を確かめ、保管場所の決め方と区別しよう。",person:'lira',
+  choiceLabels:{
+   2:{"0":"順に並べた札で登録した場合は、同じ札を探しても番号が変わる"},
+  },
   endingAlt:"書庫の係が棚の場所を意識せず、札のキーで必要な荷の記録を探している。",
   intro:"工房では荷物の札で数量を探します。札を入れ替えたり外したりできるよう、どの方法でも同じ約束を決めましょう。",
   lesson:"辞書という抽象データ型は、キーで値を登録・削除・検索する操作を定めます。キーが登録されているかを、値の内容とは別に確認する設計もあります。配列やハッシュ表のように保管のしかたが違っても、同じ操作の約束を実現できます。",
