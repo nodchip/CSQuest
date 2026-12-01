@@ -746,7 +746,7 @@
       "files": {
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
         "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
-        "src/workshop-one-binary-two-hosts.js": "8904420670b5127850e5b5f0c6a7522996e0078624946d2056944a58a37c3530",
+        "src/workshop-one-binary-two-hosts.js": "4957b64e9c5239dc1f39fff2ef646ba350697855650478ea7e33de6c06996fbd",
         "tests/workshop-one-binary-two-hosts.test.js": "f68c0909bd778fa14697c96e3572bea31b4ca1edd70ffae4a20475241b019354"
       }
     },
