@@ -8033,7 +8033,7 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が一つの机で木札を共有し、別の部屋へは筒で木札を送っている。",
   intro:"工房には共同の机と、壁で仕切った小さな部屋があります。共同の机なら台帳を一緒に使えます。別の部屋へは、必要なことだけを伝えられます。道具がどんな記憶を共有し、何を別に持つかを比べましょう。",
-  briefing:"スレッドとプロセスを分け、同じ仕事を進める方法を選ぼう。",
+  briefing:"一つの作業場で仕事を分ける場合と、離れた作業場に知らせを送る場合を比べます。",
   lesson:"スレッドは実行している場所やスタックを持ち、同じプロセス内で資源を共有できます。別プロセスの記憶は分けて管理し、通信や明示した共有を使います。並行処理では仕事を待つ時間も使えますが、共有する値の更新や作業の順序を調整する必要があります。別のプロセスの変数へ結果を反映したいなら、結果を通信で渡すか、共有メモリを明示して使います。",
   scenarios:[
    {...scenario("一つの仕事を二人の係で進めます。共有する帳面とは別に、それぞれ手元に持つものは何ですか？",workshopShareTheBenchOrSendANoteTrials.thread.choices,[workshopShareTheBenchOrSendANoteTrials.thread.answer],"進めている手順と、共通に使える記憶を分けます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-thread"},
