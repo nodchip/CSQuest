@@ -52,7 +52,7 @@ async page=>{
    if(!rows[0].includes('左から2冊目')||!rows.slice(1).every(row=>row.endsWith('不在。')))throw Error('first match or absence validation failed');
    await check();
    await choose([0,1,2,3]);await trial.click();
-   if(!(await report.innerText()).includes('64冊。線形探索 64回、二分探索 7回。'))throw Error('comparison measurements missing');
+   if(!(await report.innerText()).includes('64冊。端から一冊ずつ 64回、真ん中で範囲を絞ると 7回。'))throw Error('comparison measurements missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('最初の一致'))throw Error('lesson missing');

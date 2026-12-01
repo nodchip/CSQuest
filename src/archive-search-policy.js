@@ -87,7 +87,7 @@ export function runShelfComparisonPolicy(selection){
   const numbers=Array.from({length:size},(_,index)=>index+1),target=0;
   const linear=traceLinearShelf(numbers,target).probes.length;
   const binary=traceShelfBoundary(numbers,target).steps.length;
-  return `${size}冊。線形探索 ${linear}回、二分探索 ${binary}回。`;
+  return `${size}冊。端から一冊ずつ ${linear}回、真ん中で範囲を絞ると ${binary}回。`;
  });
  const explanation='次に調べる冊数は、中央を比べるたび多くても半分です。１冊残っていれば最後に１回比べます。この試行では、範囲を決める番号の比較を数え、整列や最後の一致確認は別にしています。';
  return {ok:selection.length===4&&contains(selection,[0,1,2,3]),lines:[...measurements,explanation]};

@@ -56,8 +56,8 @@ test('trial decisions and quest validation agree on every combination of cards',
   }
  }
  assert.deepEqual(runShelfComparisonPolicy([0,1,2,3]).lines.slice(0,4),[
-  '7冊。線形探索 7回、二分探索 3回。','8冊。線形探索 8回、二分探索 4回。',
-  '16冊。線形探索 16回、二分探索 5回。','64冊。線形探索 64回、二分探索 7回。',
+  '7冊。端から一冊ずつ 7回、真ん中で範囲を絞ると 3回。','8冊。端から一冊ずつ 8回、真ん中で範囲を絞ると 4回。',
+  '16冊。端から一冊ずつ 16回、真ん中で範囲を絞ると 5回。','64冊。端から一冊ずつ 64回、真ん中で範囲を絞ると 7回。',
  ]);
  assert.equal(validNewEntranceDrafts({[id]:[[0,1,2]]},{[id]:[0,1,4]}),true);
 });
