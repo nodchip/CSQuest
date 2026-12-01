@@ -10720,7 +10720,7 @@ const operationTrials={
  'msf-tile-proof-ordinary':{button:'garden-tile-proofs-trial',label:'一段ずつ正方形を広げる',success:'普通の帰納法の基底と一段の更新を確かめられました',run:tileProofTrials.ordinary.run},
  'msf-tile-proof-strong':{button:'garden-tile-proofs-trial',label:'基底の四つと、四つ前からの更新を試す',success:'強い帰納法で作れる長さを確かめられました',run:tileProofTrials.strong.run,draw:drawTileLengths},
  'msf-tile-proof-choose':{button:'garden-tile-proofs-trial',label:'問題と証明の組を照らし合わせる',success:'使う仮定に合わせて証明法を選べました',run:tileProofTrials.choose.run},
- 'msf-trellis-structures':{button:'garden-trellis-recurrences-trial',label:'二つの小さな木から大きな木を作る',success:'木の再帰的な作り方に沿って葉と分岐を数えられました',run:trellisRecurrenceTrials.structures.run},
+ 'msf-trellis-structures':{button:'garden-trellis-recurrences-trial',label:'二つの小さな木から大きな木を作る',success:'どの枝にも同じ育ち方を当てはめ、葉と分かれ道を数えられました',run:trellisRecurrenceTrials.structures.run},
  'msf-trellis-structural':{button:'garden-trellis-recurrences-trial',label:'葉の条件を左右の木から確かめる',success:'木の作り方と構造的帰納法の関係を確かめられました',run:trellisRecurrenceTrials.structural.run},
  'msf-trellis-stairs':{button:'garden-trellis-recurrences-trial',label:'最後の一歩で登り方を分ける',success:'小さい問題から登り方を数える漸化式を作れました',run:trellisRecurrenceTrials.stairs.run,draw:drawTrellisNumbers},
  'msf-trellis-solve':{button:'garden-trellis-recurrences-trial',label:'足す項を移して同じ倍率の式にする',success:'漸化式から直接使える式を求められました',run:trellisRecurrenceTrials.solve.run},
