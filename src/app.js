@@ -4280,10 +4280,10 @@ function dnsExpiryLab(kind){
 }
 function routePrefixLesson(exercise){
  const matchNames=exercise.rows.filter(row=>exercise.matches.includes(row.id)).map(row=>row.label).join('、');
- if(exercise.decision==='no-route')return '一致する行がなく、既定経路もありません。パケットを捨てます。';
- if(exercise.decision==='expired')return `${matchNames} に一致します。転送時に TTL を１減らすと０になるため、パケットを捨てます。`;
+ if(exercise.decision==='no-route')return '行き先に合う道がなく、予備の道もありません。この知らせはここで止めます。';
+ if(exercise.decision==='expired')return `${matchNames} に当てはまります。あと渡れる回数を１減らすと０になるので、知らせはここで止めます。`;
  const route=exercise.rows.find(row=>row.id===exercise.decision);
- return `一致する行は ${matchNames}。最も長い ${route.label} を使って${route.next}へ送り、TTL を ${exercise.ttl-1} にします。`;
+ return `一致する行は ${matchNames}。最も長い ${route.label} を使って${route.next}へ送り、あと渡れる回数を ${exercise.ttl-1} にします。`;
 }
 function routePrefixLab(kind){
  const key={specific:'routeprefixSpecificHistory',fallback:'routeprefixFallbackHistory',compare:'routeprefixCompareHistory'}[kind],id=`tower-routeprefix-${kind}`,title={specific:'重なる道しるべを調べる',fallback:'既定の道を選ぶ',compare:'四つの宛先を送り分ける'}[kind],history=state[key]??[],p=replayRoutePrefix(kind,history),cases=routePrefixCases[kind],address=cases[p.scene],name=r=>r.prefix||'既定',summary=p.results.map(r=>`${r.address} → ${r.to}出口`).join('、');
