@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-turn-a-delivery-job-into-smaller-conditional-tasks":[["stock:yes", "run", "stock:no", "run"], ["stock:yes", "bridge:yes", "run", "stock:no", "run", "bridge:no", "run"], ["ferry:no", "wood:2", "run", "ferry:yes", "wood:1", "run", "wood:2", "run"]],
+  "workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses":[["after:C", "run", "after:E", "run"], ["after:W", "run", "after:E", "run"], ["a:C", "b:C", "run", "b:E", "run", "a:S", "b:C", "run", "a:C", "b:W", "run", "a:E", "run"]],
+  "workshop-replan-from-the-ridge-when-the-next-road-closes":[["report:open", "run", "report:closed", "run"], ["plan:old", "run", "plan:new", "run"], ["check:old", "run", "check:open", "run", "check:closed", "run"]],
   "workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them":[["gate:shut", "run", "gate:open", "run"], ["first:open", "second:take", "third:carry", "run", "first:take", "second:open", "run"], ["gate:shut", "run", "gate:open", "run"]],
   "workshop-protect-the-cleared-path-without-ordering-every-job":[["first:hang", "run", "first:fetch", "run", "first:clear", "run"], ["when:before", "run", "when:middle", "run", "when:after", "run"], ["rule:fixed", "run", "rule:free", "run"]],
   "workshop-build-the-planning-layers-before-lighting-both-lamps":[["depth:1", "run", "depth:2", "run"], ["depth:1", "run", "depth:3", "run"], ["depth:2", "run", "depth:3", "run"]],
