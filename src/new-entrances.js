@@ -6635,9 +6635,12 @@ export const newEntrances={
    {...scenario('範囲を使って、値が0以上であることを確かめたいです。解析の更新が止まること、全ての値を含むこと、何を判断できるかをどう比べますか？',workshopBoundedClaimsTrials.proof.choices,[workshopBoundedClaimsTrials.proof.answer],'判定の速さだけで、正しい情報が含まれるとは限りません。'),operationTrial:'fpl-workshop-bounded-claims-proof'},
   ]},
  'workshop-possible-aliases':{region:'workshop',title:'同じ箱を指すかもしれない札を調べる',goal:'札が指し得る箱をそろえ、値を読み直す場面を見つけよう。',person:'lira',
+  choiceLabels:{
+   2:{"0":"値を見つける二つの名前が違えば、たどり着く箱は必ず別です。"},
+  },
   endingAlt:'旅人とリラが違う二つの箱を見比べ、どちらかへつながる同じ札を二人で手に取る。',
   intro:'二つの箱を指す札を、仕事の途中で付け替えます。全部の代入を合わせた候補を作り、決まった順に実行したときの指し先と比べてください。片方への書込みの後で、もう一度読む必要があるか判断します。',
-  lesson:'制御の位置を区別しない解析では、代入の制約を合わせて、指し得る場所や種類の集合を作ります。別名解析は、二つの操作が同じ場所に触れるかを調べます。同じかもしれない場合、片方の書込みで、以前読んだ値が変わる可能性があります。',
+  lesson:'制御の位置を区別しない解析では、代入の制約を合わせて、指し得る場所や種類の集合を作ります。別名解析は、二つの操作が同じ場所に触れるかを調べます。同じかもしれない場合、片方の書込みで、以前読んだ値が変わる可能性があります。別々の変数が同じオブジェクトを参照することもあります。',
   scenarios:[
    {...scenario('pへAを入れ、qへ写し、pへBを入れます。各位置を区別しない解析では、pとqの候補をどう集めますか？',workshopPossibleAliasesTrials.summary.choices,[workshopPossibleAliasesTrials.summary.answer],'代入の制約で届く候補を、前の候補を残して合わせます。'),operationTrial:'fpl-workshop-possible-aliases-summary'},
    {...scenario('今度は決まった順に処理します。qへ番地を写した後にpをBへ変えると、qはどこを指しますか？',workshopPossibleAliasesTrials.program.choices,[workshopPossibleAliasesTrials.program.answer],'どの時点で番地を写したか追います。'),operationTrial:'fpl-workshop-possible-aliases-program'},
