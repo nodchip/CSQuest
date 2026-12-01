@@ -8802,14 +8802,14 @@ export const newEntrances={
    {...scenario("二つの入力表をつなぐと、三つの信号からどんな値を作れますか？",workshopBuildACircuitThatFollowsTheInputsTrials.lut.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.lut.answer],"最初の表の出力を次の表が使います。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-lut"},
    {...scenario("作った加算回路を検査し、合成した後にどんなことが残りますか？",workshopBuildACircuitThatFollowsTheInputsTrials.check.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.check.answer],"すべての入力が合うことと、装置が決められた時間で動くことを分けます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-check"},
   ]},
- 'workshop-build-a-clocked-calculation-bench':{region:'workshop',title:"鐘の合図で動く計算台を組む",goal:"部品を選び、命令が進むごとに何が変わるか確かめよう。",person:'lira',
+ 'workshop-build-a-clocked-calculation-bench':{region:'workshop',title:"鐘の合図で動く計算台を組む",goal:"部品を選び、鐘が鳴るたびに、計算台がどの数を覚え、次にどの指示を読むか確かめよう。",person:'lira',
   choiceLabels:{
    2:{"1":"計算台の手元の箱が0でなくても、次は命令6を読む"},
-   3:{"2":"この結果で、どんな中央の計算台でも命令や配線が正しいと判断する"},
+   3:{"2":"いま試した台が動いたので、別の計算台でも指示や配線は正しいと判断する"},
   },
   endingAlt:"職人と仲間が、工房の計算台で作業レジスタと仕分け棚の灯りを順に確認している。",
   intro:"計算台には、今の数を覚える場所と、保存した数を後から取り出す棚が必要です。工房の合図で一つずつ命令を進め、計算と保存を確かめましょう。",
-  briefing:"クロックの合図に合わせて計算台の状態を更新します。",
+  briefing:"鐘が鳴るたびに、計算台に残る数と、次に読む指示がどう変わるか見ましょう。",
   lesson:"Dフリップフロップはクロックの立上りで入力を取り込み、次の立上りまで値を保持します。いくつか組み合わせたレジスタに値を置き、ALUが計算を行います。CPUはPCが示す命令を読み、命令に応じてレジスタやメモリを更新します。",
   scenarios:[
    {...scenario("いつ値を取り込む部品を使いますか？",clockedCalculationBench.signal.choices,[clockedCalculationBench.signal.answer],"入力だけを変えた行と、合図が来た行を比べます。"),operationTrial:"fpl-workshop-build-a-clocked-calculation-bench-signal"},
