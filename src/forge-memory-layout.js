@@ -102,7 +102,7 @@ export function runForgeLifetime(choice){
  const [local,heap]=forgeLifetimes();
  return {ok:choice[0]===2,lines:[
   '呼出し中だけ有効なスタックの箱。関数から戻った後は '+(local.liveAfterReturn?'使える':'使えない')+'。',
-  'ヒープで確保した箱。戻った後も '+(heap.liveAfterReturn?'使える':'使えない')+'。解放した後は '+(heap.liveAfterFree?'使える':'使えない')+'。',
+  '別に置き場を取った箱。戻った後も '+(heap.liveAfterReturn?'使える':'使えない')+'。解放した後は '+(heap.liveAfterFree?'使える':'使えない')+'。',
   '呼び出しに必要な戻り先や一時的な値はスタックに置きます。呼出しが終わっても必要な箱は、確保する期間を別に決められます。',
  ]};
 }
