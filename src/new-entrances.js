@@ -15182,7 +15182,7 @@ export const newEntrances={
   intro:"工房は決まった範囲の数を疑似乱数で選びます。どの数を出したか、同じ条件で取り直すには何が必要か調べます。",
   lesson:"疑似乱数を使う試験では、種・生成の方法・入力範囲と回数を記録します。再現するために問題が出た具体的な入力を残し、決めて確認する境界試験と組み合わせます。",
   scenarios:[
-   {...scenario("同じ列をもう一度得るには、どんな記録が必要ですか？",repeatPseudoRandomValidationTests.observe.choices,[repeatPseudoRandomValidationTests.observe.answer],"Pythonで実際に得た試験用の列"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-observe"},
+   {...scenario("同じ列をもう一度得るには、どんな記録が必要ですか？",repeatPseudoRandomValidationTests.observe.choices,[repeatPseudoRandomValidationTests.observe.answer],"Python の作業見本で、決めた範囲に収まった試験用の列を調べる"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-observe"},
    {...scenario("疑似乱数の試験と固定の境界は、どのように使い分けますか？",repeatPseudoRandomValidationTests.review.choices,[repeatPseudoRandomValidationTests.review.answer],"試験に組み合わせるもの"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-review"},
   ]},
  'workshop-measure-throughput-and-individual-latency-under-two-queue-orders':{region:'workshop',title:"同じ数を処理しても、待つ時間はどう違うか数えよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
