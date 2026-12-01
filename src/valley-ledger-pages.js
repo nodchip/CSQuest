@@ -132,7 +132,7 @@ export function runHeapPage(choice){
  return {ok:trial.stage===4,lines:[
   '追加と削除のあとの配置　'+trial.pages.map((page,i)=>(i+1)+'頁 ［'+page.join('・')+'］').join(' ／ ')+'。',
   '読んだ頁　'+trial.scanned.map(page=>page+1).join('・')+'。３番は '+(trial.found[0].page+1)+' 頁目で見つかりました。',
-  'ヒープファイルは、番号順に並べる条件がありません。頁ごとの空き情報を使って追加し、索引がなければ条件に合う行を全頁から探せます。',
+  '空きに書き足す台帳では、番号順に並べる決まりがありません。空きがある頁に追加し、目録がなければ条件に合う行を全頁から探します。',
  ]};
 }
 
@@ -160,7 +160,7 @@ export function runStorageChoice(choice){
  if(choice.length!==1)return needOne;
  const exact=compareLedgerAccess('hash',7),range=compareLedgerAccess('tree',5,9),heap=compareLedgerAccess('heap',5,9),hashRange=compareLedgerAccess('hash',5,9),wide=compareLedgerAccess('tree',2,25);
  return {ok:choice[0]===0,lines:[
-  '順不同の記録を加えるとき、ヒープなら空きがある頁に保存できます。名簿の番号順に整える必要がありません。',
+  '番号順に整える必要がない台帳なら、空いている頁から記録を足せます。',
   'この模型で７番に一致する行をハッシュ索引で取ると、索引 '+exact.index+' 頁と本体 '+exact.data+' 頁を読みます。',
   '５〜９の範囲を木の索引で探すと、索引 '+range.index+' 頁・本体 '+range.data+' 頁を読んで '+range.rows.join('・')+' を返します。',
   'ハッシュ索引で範囲は直接引けないため、模型では全走査に戻り、本体 '+hashRange.data+' 頁を読みました。',
