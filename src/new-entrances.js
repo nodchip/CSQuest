@@ -7684,6 +7684,11 @@ export const newEntrances={
    {...scenario("みんなが読む報告を更新する場合、どんな手順を選びますか？",workshopFindTheFileBehindTheSharedPathTrials.design.choices,[workshopFindTheFileBehindTheSharedPathTrials.design.answer],"途中の内容を見せるか、完成するまで別に置くかを考えます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-design"},
   ]},
  'workshop-choose-how-to-place-the-ledger-pages':{region:'workshop',title:"散らばった棚に、台帳のページを置く",goal:"区画の配置と名前の構造を決め、ページをたどろう。",person:'lira',
+  choiceLabels:{
+   1:{"2":"帳面 B の名前を消すと、同じ表に載る帳面 A の区画も空きます。"},
+   2:{"0":"どの方式でも、名前が同じ帳面なら中身も同じです。","1":"人が付けた名前と、帳面そのものを見分ける番号は、いつも同じ役割です。","2":"人が名前でたどる道筋と、帳面そのものを見分ける方法とを分けて決めます。"},
+   3:{"2":"名前を探せるなら、帳面に区画をどう割り当てるかは考えなくてよいです。"},
+  },
   endingAlt:"工房の仲間が散らばった空き棚に木の台帳の板を置き、つなぐ順番を確かめている。",
   intro:"書庫で三枚の台帳を置く場所が必要です。空いている棚はありますが、三つ並んだ空きがありません。離れた棚をたどれるようにして、誰でも名前から台帳を見つけられるようにしましょう。",
   lesson:"区画を連続して置く方法、次の区画をつないで置く方法、索引を持つ方法には異なる費用があります。FATでは連結の情報を割当表に置きます。ファイルの名前から実体を探す仕組みと、実体から保存場所を探す仕組みを分けて考えます。",
