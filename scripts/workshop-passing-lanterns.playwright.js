@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -62,7 +62,11 @@ async page=>{
    await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('lazy parameter choice not saved');
    await trial();await mustShow('使うたびに計算する');await check();
-   await answer([1]);await mustShow('写した板の数は戻さない');await check();
+   if(!(await p.locator('body').innerText()).includes('机の黒板に書いてある数字は、それぞれ何でしょう？'))throw Error('the question should ask what is written on the blackboard');
+   await answer([1]);await mustShow('机の黒板に書いてある数字');
+   const blackboardNumbers=await report.locator('tbody tr td:nth-child(3)').allTextContents();
+   if(blackboardNumbers.join(',')!=='11,10')throw Error('incorrect numbers on the blackboard');
+   await check();
    await answer([2]);await mustShow('別の巻物から、公開された手順を借りる');await check();
    const lesson=await p.locator('#success-dialog').innerText();
    for(const term of ['値渡し','参照渡し','値結果渡し','名前呼び','必要呼び'])if(!lesson.includes(term))throw Error(term+' missing from lesson');
