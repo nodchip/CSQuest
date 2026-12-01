@@ -2,17 +2,19 @@ import {changingConditions, measurement} from './workshop-measurements.js';
 import {hsvRgb} from './image-hue.js';
 import {spherePixels} from './workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js';
 
-function swatches(colors, caption) {
-  const width = colors.length * 24;
-  const height = 26;
+export function colorGrid(colors, columns, caption, cell = 18) {
+  const width = columns * cell;
+  const height = Math.ceil(colors.length / columns) * cell;
   const pixels = new Uint8ClampedArray(width * height * 4);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      pixels.set([...colors[Math.floor(x / 24)],255],(y * width + x) * 4);
+      const color = colors[Math.floor(y / cell) * columns + Math.floor(x / cell)];
+      if (color) pixels.set([...color,255],(y * width + x) * 4);
     }
   }
   return {width,height,pixels,caption};
 }
+const swatches = (colors, caption) => colorGrid(colors,colors.length,caption,24);
 
 const pigments = [[0,1,1],[180,1,1],[30,.5,.8],[0,0,.45]];
 const angle = ['angle','色を巡らせる角度',{'0':'0度','120':'120度','240':'240度','-120':'逆に120度'}];

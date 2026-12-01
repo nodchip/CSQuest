@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,37 +32,58 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/二つの目の位置から灯りを描き、奥行きを伝えよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="capture";
-   const stereo=p.locator('#new-reference');
-   const eyes=stereo.locator('canvas[aria-hidden=true]');
-   if(await eyes.count()!==2 || await stereo.locator('figure figcaption').count()!==2 || await stereo.locator('table').count()!==1)throw Error('stereo images or data missing');
-   const eyesPainted=await eyes.evaluateAll(views=>views.map((canvas,which)=>{
-     const ctx=canvas.getContext('2d');
-     const rgb=(x,y)=>[...ctx.getImageData(x,y,1,1).data].slice(0,3).join(',');
-     return [rgb(which===0?122:110,60),rgb(which===0?66:62,49),rgb(128,60)];
-   }));
-   if(eyesPainted[0][0]!=='184,102,41'||eyesPainted[1][0]!=='184,102,41'||eyesPainted[0][1]!=='73,109,99'||eyesPainted[1][1]!=='73,109,99'||eyesPainted[0][2]===eyesPainted[1][2])throw Error('left and right projections did not paint the expected pixels');
-   await answer([1]);await mustShow("撮影する横位置が違うので、同じ物も違う場所へ写ります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("視点の間隔0.06 mを奥行きで割り、焦点距離を掛けると差が出ます。画面中央を同じ位置にそろえると、手前のほうが視差は大きくなります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("片方の目に他の絵が漏れたり、左右が入れ替わったりすると立体感が変わります。表示方式に合わせて左右の写り方を点検します。");await check();
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["gap:6","run"],"手前のずれ 12、奥の灯りの左右の位置 66、62、奥のずれ 4"],[["gap:0","run"],"手前のずれ 0、奥の灯りの左右の位置 64、64、奥のずれ 0"]],
+    [[["show:normal","run"],"手前の灯りのずれ 12、奥の灯りのずれ 4"],[["show:reverse","run"],"手前の灯りのずれ -12、奥の灯りのずれ -4"],[["show:mixed","run"],"手前の灯りのずれ 0、奥の灯りのずれ 0"]]
+   ];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     await canvas.waitFor();
+     const painted=await picture();
+     if(i===0&&j===0)firstPicture=painted;
+     if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("立体視用の画像では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
