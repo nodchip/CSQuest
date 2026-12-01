@@ -11797,6 +11797,9 @@ export const newEntrances={
    {...scenario("便が遅れて次の判断が必要なとき、どんな知らせや操作を用意しますか？",supplyAgentHandoffCases.handoff.choices,[supplyAgentHandoffCases.handoff.answer],"便が遅れ、次の処理が人の判断を必要とする"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-handoff"},
   ]},
  'workshop-show-who-is-answering-and-keep-the-choice-with-the-person':{region:'workshop',title:"誰が答えているか示し本人が選べるようにする",resultTitle:"案内を任せる範囲と、知らせるべき内容を決められました",goal:"支援の目的と人への影響を整理し、資料が示す開示と、人が選ぶために必要な情報を区別しましょう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"この例では EU の条文に基づき、人の代わりに仕組みが答えていると知らせる。地域や使い道を変えるなら、どこまで条文が当てはまるか見直す"},
+  },
   endingAlt:"公共の案内所で、機械の案内役のそばにいる係が住民と話し、用件を聞いています。",
   intro:"道案内や予定の手伝いをする道具が町に増えたの。旅人が、誰が答えていて何を任せられるか、自分で分かるようにしたいわ。",
   briefing:"AIが応答していることを知らせる条件、情報の扱い、人に代わって道具に何を任せるかを本人が選べるようにする方法を考えます。",
