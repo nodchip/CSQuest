@@ -12030,7 +12030,7 @@ export const newEntrances={
  'workshop-choose-a-world-map-and-plan-for-the-whole-body':{region:'workshop',title:"人形の全体が通れる移動経路を選ぶ",resultTitle:"人形の向きまで地図に入れて道を見つけた",goal:"目的に合う地図を選び、人形の全体が通れる状態だけで最短の移動を計画してください。",person:'lira',
   endingAlt:"障害物のある木の格子上で、長い人形の駒の向きを試す職人",
   intro:"細長い人形が工房の棚の間を通ります。支点だけを見て選んだ道では、前の端が棚に当たりました。",
-  lesson:"世界モデルは目的に必要な外界の情報を残します。構成空間では機体の位置や向きを一つの状態とし、機体の全体が衝突しない状態と移動だけを探索します。",
+  lesson:"世界モデルは目的に必要な外界の情報を残します。構成空間では機体の位置や向きを一つの状態とし、機体の全体が衝突しない状態と移動だけを探索します。この模型では、移動の費用が等しいため、衝突しない状態だけを幅優先探索すると最少歩数の経路が求まります。",
   scenarios:[
    {...scenario("地図を何に使い分けますか？",CartConfigurationAtlas.maps.choices,[CartConfigurationAtlas.maps.answer],"三通りの地図を比べる"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-maps"},
    {...scenario("同じ支点の二つの向きをどう扱いますか？",CartConfigurationAtlas.footprint.choices,[CartConfigurationAtlas.footprint.answer],"人形の胴体は二マスを占める"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-footprint"},
