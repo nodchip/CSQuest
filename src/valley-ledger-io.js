@@ -3,17 +3,17 @@ import {apiReplay} from './api-ledger.js';
 
 const fileCards=[
  ['restart','帳場を終了して起動し直す'],
- ['load','新しい実行でファイルを読み込む'],
+ ['load','開き直した受付で、保存した帳面を読む'],
  ['add','作業中の数を１増やす'],
- ['save','作業中の数をファイルへ書き込む'],
- ['load','最初の実行でファイルを読み込む'],
+ ['save','作業中の数を保存用の帳面に書く'],
+ ['load','最初に開いた受付で、保存した帳面を読む'],
 ];
 const apiCards=[
- ['GET','blue',0,'青の薬草を GET で読む'],
- ['PUT','red',3,'赤の薬草を PUT で３に設定する'],
- ['GET','red',0,'更新後に赤の薬草を GET で読む'],
- ['PUT','blue',3,'青の薬草を PUT で３に設定する'],
- ['GET','red',0,'更新前に赤の薬草を GET で読む'],
+ ['GET','blue',0,'窓口に青い薬草の数を尋ねる'],
+ ['PUT','red',3,'窓口で赤い薬草を３個にする'],
+ ['GET','red',0,'書き直したあと、窓口に赤い薬草の数を尋ねる'],
+ ['PUT','blue',3,'窓口で青い薬草を３個にする'],
+ ['GET','red',0,'書き直す前に、窓口に赤い薬草の数を尋ねる'],
 ];
 
 export const valleyFileChoices=fileCards.map(([,label])=>label);
