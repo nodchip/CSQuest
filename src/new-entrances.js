@@ -5074,6 +5074,9 @@ export const newEntrances={
    {...scenario('一人で整理する控えと、複数の窓口で使う記録のどちらに、どんな道具を使いますか？',valleyLedgerBenefitsTrials.choose.choices,[valleyLedgerBenefitsTrials.choose.answer],'誰が使い、どの作業を守り、誰が維持するかを切り分けます。'),operationTrial:'dm-valley-ledger-benefits-choose'},
   ]},
  'valley-cloud-ledgers':{region:'valley',title:'村の台帳をつなぎ、止まったときに備える',goal:'二つの村の記録を読む方法と、止まった台帳の仕事を引き継ぐ方法を確かめよう。',person:'yuno',
+  choiceLabels:{
+   0:{"0":"遠くの保管所を借りる相談があれば、一台しか台帳がなくても、いくつもの保管所に分けて管理する台帳だと判断する"},
+  },
   endingAlt:'東西の村から届いた配達の控えを受け取り、谷の受付を開けるユノと旅人。',
   intro:'東と西の村で荷の記録を分けて持っています。大雨のあと、東の台帳に頼むことも、遠い保管所を使うことも見直すことになりました。どの記録をどこで持ち、仕事をどう続けるかを一緒に試しましょう。',
   lesson:'分散データベースでは、複数のデータベースをつないで別の場所のデータを扱います。クラウドで台帳を運用するときは、基盤を誰が保ち、利用する側は何を設定するかを確かめます。障害から仕事を再開するための複製と、過去の状態へ戻すための保存には別の役割があります。',
