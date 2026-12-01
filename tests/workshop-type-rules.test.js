@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopTypeRulesTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1,0]);
  assert.deepEqual(trials.nested.run([1]).plot.rows.map(r=>r[1]),['数型','灯り型','数型','型が付かない','数型','型が付かない']);
- assert.deepEqual(trials.functions.run([1]).plot.rows.map(r=>r[2]),['結果は真偽','引数の型が合わない','具体化すると数 → 数','具体化すると真偽 → 真偽']);
+ assert.deepEqual(trials.functions.run([1]).plot.rows.map(r=>r[2]),['結果は真偽','渡すものの種類が合わない','具体化すると数 → 数','具体化すると真偽 → 真偽']);
  assert.equal(trials.recursive.run([0]).plot.rows[3][3],'残りは列である必要がある');
 });
 
