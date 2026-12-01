@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=notebookExecutionAndState;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["３、１、２を用意","１、２、３を別の結果として保持","元の一覧だけを変える。並べ直すセルはまだ実行していない"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["例えばJupyterのPythonカーネル。R、Colab、Observableなどで実行の意味が異なる場合もある","最初に作る値、並べ直す条件と、実行する順を示す","状態を空にして、上から必要な処理を実行する"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["例えば Jupyter で Python の指示を引き受ける仕組み。R、Colab、Observable などでは動かす手順が異なる場合もある","最初に作る値、並べ直す条件と、実行する順を示す","状態を空にして、上から必要な処理を実行する"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
