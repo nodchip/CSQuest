@@ -9567,10 +9567,13 @@ export const newEntrances={
    {...scenario("質量が減ったことを、どう環境影響に結び付けて報告しますか？",weighPartsTakenBack.bound.choices,[weighPartsTakenBack.bound.answer],"部材の質量と、排出の単位を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-bound"},
   ]},
  'workshop-count-all-the-power-used-by-the-computing-hall':{region:'workshop',title:"計算室と施設の電力を数える",resultTitle:"工房の仕事を置く施設を選べました",goal:"同じ一日分の仕事に、道具と建物が使う電気を数え、場所による排出の違いを比べる",person:'lira',
+  choiceLabels:{
+   0:{"0":"並列の計算台が動く間の電力が大きいので、どの案でも一日に使う電力量が必ず大きくなる。","1":"一日の仕事をそろえ、作業中・待機中、保存、通信にかかる電力量を足す。今回は並列の計算台を休ませる案が、計算や通信の機器で使う電力量を最も減らす。"},
+  },
   endingAlt:"大きな工房に並ぶ計算台の手前で職人が電力を測り、別の係が換気と給電の設備を確かめている。",
   intro:"新しい工房の計算機は、複数の施設から場所を選べます。仕事が終わった後の電力、冷却に使う電力、電力の作られ方まで数えましょう。",
   briefing:"IT機器の電力量と施設全体の電力量を区別し、配備場所ごとの運転時の排出を比較します。",
-  lesson:"データセンターの電力には、計算、保存、通信に使う分と、冷却や給電などの分があります。PUEは施設全体の電力量をIT設備の電力量で割った値です。配備を比べるときは同じ仕事、期間、電力を測る範囲を揃え、排出を調べる時は電力の作られ方も確認します。",
+  lesson:"データセンターの電力には、計算、保存、通信に使う分と、冷却や給電などの分があります。PUEは施設全体の電力量をIT設備の電力量で割った値です。配備を比べるときは同じ仕事、期間、電力を測る範囲を揃え、排出を調べる時は電力の作られ方も確認します。GPUが動作中に使う電力だけで、一日の消費電力量や施設全体の比較は決まりません。",
   scenarios:[
    {...scenario("一日の仕事が変わらない時、どこまで電力量を数えますか？",countComputingHallPower.profile.choices,[countComputingHallPower.profile.answer],"動作、待機、保存、通信を足します。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-profile"},
    {...scenario("施設全体では、どの案の電力量が小さくなりますか？",countComputingHallPower.facility.choices,[countComputingHallPower.facility.answer],"PUEとIT設備の電力量を掛けます。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-facility"},
