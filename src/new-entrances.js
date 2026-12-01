@@ -16178,9 +16178,13 @@ export const newEntrances={
    {...scenario("二つの装置へ同じ値を渡して試す時、何を決めますか？",embeddedFpgaAndCrossPlatform.review.choices,[embeddedFpgaAndCrossPlatform.review.answer],"装置の間で確認する約束"),operationTrial:"fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-review"},
   ]},
  'workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output':{region:'workshop',title:"小さな計算機で時刻と状態を記録し、模型の灯りを切り替えよう",goal:"小さな計算機の役割と、処理の流れを組み合わせます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"作業棚だけに指示書をいつまでも残せるとして、動き始めるときの状態を決めない"},
+   1:{"0":"対象の機器向けに動く形を作った結果と、決めた値で試した結果を控える。実物の動きや時間はまだ測っていないと分けておく","1":"対象の装置向けに動く形を作れたので、実物のどの接続口も、調べずに予定どおり動くとする","2":"指示を書いた側の装置で動きを確かめたので、実際に灯りを動かす装置の作業棚の広さは調べない"},
+  },
   endingAlt:"工房では、時刻を覚える時計の模型を作ります。普段は観測を待ち、決めた時に表示を変えます。電源が入ったばかりの振る舞いも決めます。",
   intro:"工房では、時刻を覚える時計の模型を作ります。普段は観測を待ち、決めた時に表示を変えます。電源が入ったばかりの振る舞いも決めます。",
-  lesson:"マイクロコントローラーは計算、記憶、タイマー、入出力などを小さな機器にまとめます。初期化から使う状態と時点を決め、ビルドと実際の動作の検証を分けます。",
+  lesson:"マイクロコントローラーは計算、記憶、タイマー、入出力などを小さな機器にまとめます。初期化から使う状態と時点を決め、ビルドと実際の動作の検証を分けます。開発用の機械で動いても、対象機器で使えるメモリの上限を別に確かめます。",
   scenarios:[
    {...scenario("計算機と時計の模型を動かすために、どの部品を対応させますか？",microcontrollerLanternApplication.observe.choices,[microcontrollerLanternApplication.observe.answer],"機器の中の役割"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-observe"},
    {...scenario("灯りの指示書から、装置で動かせる版ができました。この時点で何が分かり、あと何を確かめる必要がありますか？",microcontrollerLanternApplication.review.choices,[microcontrollerLanternApplication.review.answer],"機器向けビルドと実行の確認"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-review"},
