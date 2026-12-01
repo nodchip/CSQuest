@@ -7315,6 +7315,9 @@ export const newEntrances={
    {...scenario("記録した三つの時点で、先に閉じた側と後から閉じた側はどう違いますか？",workshopMachinesKeepingTheirPlaceTrials.observed.choices,[workshopMachinesKeepingTheirPlaceTrials.observed.answer],"一方が送信を終えた知らせを、相手が受け取った後を見ます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-observed"},
   ]},
  'workshop-count-the-same-panels':{region:'workshop',title:"同じ板の計算を一人と三人で行う",goal:"同じ結果を出す二つの手順を作り、仕事の量を変えて速さを比べよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"一つの仕事で板を一枚ずつ計算し、途中の合計を書き直します。"},
+  },
   endingAlt:"一つの作業台に板が届き、その横で三人が異なる板を処理する。",
   intro:"板に記された値を二倍して1を足し、すべての合計を出します。一人で順に進める方法と、別々に計算して寄せ集める方法を組みます。合計が同じになることを確かめ、たくさんの板があるときの時間も調べてください。",
   lesson:"一つのスレッドの逐次処理では操作を順に進めます。並列処理は互いに依存しない仕事を分担し、結果を取りまとめます。速さを比べるときは同じ入力で結果を確認し、同じ件数の実行時間を割って速度向上を求めます。仕事が少ないと、分けたり集めたりする費用の方が大きい場合があります。",
