@@ -1,7 +1,7 @@
 import {methodHashCases,methodHashCells,methodHashState} from './method-hash-lookup.js';
 
 const occupied={
- caption:'同じハッシュでも、欄を順に見て名前を確かめる',
+ caption:'振り分け印が同じでも、欄を一つずつ見て名前を確かめる',
  columns:['探す名前','最初の欄','名前の比較を行った欄','見つかった動作'],
  rows:Object.keys(methodHashCases).map(name=>{
   const history=[];
@@ -56,7 +56,7 @@ const comparison={
  caption:'名前で表を探す方法と、位置が決まった表を使う方法',
  columns:['方式','入力','役割'],
  rows:[
-  ['ハッシュ表','メソッドの名前','入口の番号を決め、衝突時は名前の一致を調べる。見つからなければ別の型を見る方式もある'],
+  ['照合印で振り分けた棚','メソッドの名前','入口の番号を決め、衝突時は名前の一致を調べる。見つからなければ別の型を見る方式もある'],
   ['固定したメソッド表','コンパイル時に決めた欄と実物の型','その型の表から同じ欄を引き、対応する処理を呼ぶ'],
  ],
 };
