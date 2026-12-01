@@ -36,7 +36,7 @@ let current={...start};
 function view(ok,count){return (ok?'受け取る':'断る')+' ／ '+count;}
 const compared={
  caption:'同じ依頼で三つの作り方を動かす',
- columns:['足したい数','手続き型（帳面を渡す）','関数型（新しい値を返す）','オブジェクト指向（保管箱の操作）'],
+ columns:['足したい数','手続き型（帳面を渡す）','関数型（新しい値を返す）','箱ごとに中身と操作を持たせる書き方'],
  rows:requests.map(amount=>{
   const old=current;
   const {state,ok}=nextState(current,amount);
