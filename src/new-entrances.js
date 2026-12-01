@@ -8982,9 +8982,12 @@ export const newEntrances={
    {...scenario("装置を置いたら、模型で分からなかった何を確かめますか？",outsideArchives.verify.choices,[outsideArchives.verify.answer],"実際の仕事の読み書きと、故障後に必要なことを見ます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-verify"},
   ]},
  'workshop-choose-the-right-road-for-each-device':{region:'workshop',title:"装置をつなぐ道ごとに、受け渡しの決まりを選ぶ",goal:"番地、値、合図を見分け、基板やチップ内で違う道を使い分けよう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"USB、PCIe、記録棚のどれも、同じ働きをする二本の線に同じようにつなぐ"},
+  },
   endingAlt:"工房の弟子が、枝分かれした配線と装置同士を直接つなぐ配線を木の作業台で見比べている。",
   intro:"工房の温度計、カメラ、記録庫を計算台につなぎます。決まった合図を使う道や、枝分かれする道などを比べ、どの装置がどこへつながるかを調べましょう。",
-  lesson:"バスや相互接続には、場所や操作を指定し、データを受け渡す規則があります。装置の間で線を共有する方式、枝分かれや個別のリンクを使う方式、アドレスとデータが別々に進む方式があり、それぞれに合う確認方法を使います。",
+  lesson:"バスや相互接続には、場所や操作を指定し、データを受け渡す規則があります。装置の間で線を共有する方式、枝分かれや個別のリンクを使う方式、アドレスとデータが別々に進む方式があり、それぞれに合う確認方法を使います。USB、PCIe、メモリへの接続では規格や信号のやりとりが異なります。",
   scenarios:[
    {...scenario("場所、操作、値はそれぞれどの信号で渡しますか？",rightRoadForEachDevice.signals.choices,[rightRoadForEachDevice.signals.answer],"例の位置0x20と、返った値0x2Aを区別します。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-signals"},
    {...scenario("AXIで読み書きの要求を出す時、値と応答はどこを通りますか？",rightRoadForEachDevice.axi.choices,[rightRoadForEachDevice.axi.answer],"読み取りと書き込みは違う道に分けられています。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-axi"},
