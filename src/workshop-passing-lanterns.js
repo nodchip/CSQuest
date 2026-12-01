@@ -9,7 +9,7 @@ function parameterCopies(mode,order=['a','b'],exception=false){
  return {localValues,outside:outside.value,result:exception?'例外':'正常'};
 }
 const pass={
- caption:'同じ外側の箱を二つの引数に渡す',
+ caption:'二つの受け口に同じ外の箱を渡す',
  columns:['方式','呼ばれた側のa／b','外側の数','理由'],
  rows:[
   ['値渡し','value',undefined,'aとbは数のコピー。書き換えを戻さない'],
