@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-ask-what-five-guaranteed-crates-are-worth":[["boat:small", "run", "boat:large", "run"], ["aim:quantity", "run", "aim:early", "run"], ["odds:0.5", "scale:plain", "run", "odds:0.75", "run", "scale:wide", "run"]],
+  "workshop-choose-a-mixed-strategy-at-the-two-color-table":[["host:white", "guest:white", "run", "guest:black", "run", "host:black", "run", "guest:white", "run"], ["guest:0.25", "run", "guest:0.5", "run", "guest:0.75", "run"], ["host:0.5", "guest:0.5", "run", "host:0.75", "run", "host:0.5", "guest:0.75", "run"]],
+  "workshop-cover-the-ledgers-when-the-expected-damage-justifies-it":[["weather:fog", "run", "weather:bright", "run"], ["goods:ledger", "run", "goods:box", "run"], ["aim:average", "run", "aim:worst", "run"]],
   "workshop-sum-only-the-hidden-weather-states-that-are-needed":[["bell:any", "run", "bell:heard", "run"], ["length:3", "run", "length:5", "run", "length:8", "run"], ["first:A", "run", "first:B", "run"]],
   "workshop-read-the-second-bell-to-reconsider-the-first-days-fog":[["weather:clear", "run", "weather:fog", "run"], ["bell:shut", "run", "bell:quiet", "run", "bell:ring", "run"], ["bell:shut", "run", "bell:quiet", "run", "bell:ring", "run"]],
   "workshop-share-one-mountain-weather-record-between-the-travelers":[["first:west", "second:west", "run", "second:east", "run", "first:east", "run"], ["first:west", "second:west", "run", "second:east", "run"], ["third:west", "run", "third:east", "run"]],
