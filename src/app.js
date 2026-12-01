@@ -10632,7 +10632,7 @@ const operationTrials={
  'sep-guide-travel-purpose':{button:'guide-travel-data-trial',label:'集める項目を目的と比べる',success:'通過の回数を調べるための記録を絞れました',run:guideTravelDataTrials.purpose.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-sources':{button:'guide-travel-data-trial',label:'四つの仕組みと記録の内容を照合する',success:'記録が生まれる場所と、つながる人や道具を区別できました',run:guideTravelDataTrials.sources.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-link':{button:'guide-travel-data-trial',label:'名前がない記録がどこまでつながるか調べる',success:'札の移動はつながり、本人の特定は別だと確かめました',run:guideTravelDataTrials.link.run,draw:drawNoticeLogicTable},
- 'sep-guide-travel-shared':{button:'guide-travel-data-trial',label:'クラウドで記録を預ける条件を見直す',success:'置き場所、利用の範囲、残る複製を区別できました',run:guideTravelDataTrials.shared.run},
+ 'sep-guide-travel-shared':{button:'guide-travel-data-trial',label:'外の保管庫に記録を預ける条件を見直す',success:'置き場所、利用の範囲、残る複製を区別できました',run:guideTravelDataTrials.shared.run},
  'sep-guide-travel-model':{button:'guide-travel-data-trial',label:'予測で分かることと使い方を確認する',success:'観測と予測、別の目的の影響を区別できました',run:guideTravelDataTrials.model.run},
  'sep-guide-private-endpoints':{button:'guide-private-reports-trial',label:'本文を開く場所を二つの方法で比べる',success:'中継で本文を開く方法と、端末だけで開く方法を区別できました',run:guidePrivateReportTrials.endpoints.run,draw:drawNoticeLogicTable},
  'sep-guide-private-limits':{button:'guide-private-reports-trial',label:'本文を封じても残る情報を調べる',success:'本文以外の記録や受け手の扱いも確認できました',run:guidePrivateReportTrials.limits.run},
