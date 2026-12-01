@@ -11739,7 +11739,7 @@ export const newEntrances={
   intro:"案内帳に到達できる行き先を尋ねる規則と、東西どちらを選ぶかの条件を用意しました。問いから候補を探す場合と、条件を同時に満たす組を探す場合を比べます。",
   lesson:"Prologの問いでは、規則と事実に合う変数を探します。答え集合プログラミングでは、規則と制約から成る問題に対し、選択の組が安定モデルになるかを調べます。",
   scenarios:[
-   {...scenario("a から届く行き先を Y と書いた箱に入れます。その箱には、どんな答えが入りますか？",prologAndAnswerSetCases.unify.choices,[prologAndAnswerSetCases.unify.answer],"道の事実と再帰する規則から、どこへ行けるか調べる"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-unify"},
+   {...scenario("a から届く行き先を Y と書いた箱に入れます。その箱には、どんな答えが入りますか？",prologAndAnswerSetCases.unify.choices,[prologAndAnswerSetCases.unify.answer],"分かっている道を書き出し、同じ決まりを繰り返して、行ける場所を調べる"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-unify"},
    {...scenario("制約を加える前に、東西の規則のどの答え集合が得られますか？",prologAndAnswerSetCases.stable.choices,[prologAndAnswerSetCases.stable.answer],"東か西を、片方ずつ選べるという規則を使う"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-stable"},
    {...scenario("閉じた東を選べないという制約を加えると、どの候補が残りますか？",prologAndAnswerSetCases.constraint.choices,[prologAndAnswerSetCases.constraint.answer],"東が通行止めになり、規則に制約を足す"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-constraint"},
   ]},
