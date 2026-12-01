@@ -10583,9 +10583,12 @@ export const newEntrances={
    {...scenario("AからCへ早く行く方法と、全地点を最小費用で結ぶ方法の結果は何ですか？",algorithmStepReview.graph.choices,[algorithmStepReview.graph.answer],"何のために、どこまでの道を数えるか考えます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-graph"},
   ]},
  'workshop-pick-an-archive-design-the-next-keeper-can-maintain':{region:'workshop',title:"次の係が引き継ぎやすい記録の構造を選ぶ",resultTitle:"使う人と仕事の条件に合う方法を選べました",goal:"必要な操作、入力の傾向、保守や引継ぎを比べよう。",person:'lira',
+  choiceLabels:{
+   0:{"2":"三つの仕事は一つの札の列で扱い、どの順で取り出すかや変更の仕方は気にしない"},
+  },
   endingAlt:"書庫の係が別々の記録方式を試し、期限と今後扱う札の種類を確かめている。",
   intro:"工房の帳面を新しい方法で管理します。早いことと、決めた期限に動き続けることの両方を考え、二つ以上の案を選びましょう。",
-  lesson:"データ構造やアルゴリズムは、必要な操作、実際の入力の特徴、かかる時間に合わせて選びます。使い始める期限、テストのある道具を使えるか、次の担当者が保守できるかも判断に関係します。同じ番号の順など、利用者が必要とする性質も確かめます。",
+  lesson:"データ構造やアルゴリズムは、必要な操作、実際の入力の特徴、かかる時間に合わせて選びます。使い始める期限、テストのある道具を使えるか、次の担当者が保守できるかも判断に関係します。同じ番号の順など、利用者が必要とする性質も確かめます。配列で管理する案でも、取り出す順や更新の仕方が三つの仕事それぞれに合うか確かめます。",
   scenarios:[
    {...scenario("三つの作業に合う記録方法をどう比べますか？",chooseAlgorithmsWithMaintenance.needs.choices,[chooseAlgorithmsWithMaintenance.needs.answer],"値の範囲と、更新の頻度などを見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-needs"},
    {...scenario("明日までに運用を始めます。実装案を比べるとき何を考えますか？",chooseAlgorithmsWithMaintenance.maintain.choices,[chooseAlgorithmsWithMaintenance.maintain.answer],"次に担当する人や、確かめる時間も見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-maintain"},
