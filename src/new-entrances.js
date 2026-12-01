@@ -11218,7 +11218,7 @@ export const newEntrances={
  'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory':{region:'workshop',title:"記憶の異なる機械で通れる枝を調べる",resultTitle:"枝分かれしても答えにたどり着ける方法が分かりました",goal:"四種類の機械で、道を一つに決める場合と分岐を認める場合の違いを確かめましょう。",person:'lira',
   endingAlt:"果樹園で案内人と見習いが、いくつかに分かれる小道を地図で確かめています。",
   intro:"規則に合う道が一つでもあるときに札を通す機械を考えます。有限の状態、山札、長さを制限した帯、広げられる帯で、道を試せる範囲を比べます。",
-  lesson:"枝の選び方が変わっても同じ言語を扱える場合と、受理できる範囲が広がる場合があります。どんな記憶が使えるかと、動作をまねる費用を分けて考えます。",
+  lesson:"枝の選び方が変わっても同じ言語を扱える場合と、受理できる範囲が広がる場合があります。どんな記憶が使えるかと、動作をまねる費用を分けて考えます。 非決定性有限オートマトン（NFA）の状態の集合を一つの状態として追えば、同じ言語を受理する決定性有限オートマトン（DFA）を作れます。",
   scenarios:[
    {...scenario("NFAで複数の行き先が見つかったとき、対応するDFAは何を記録しますか？",machineNondeterminismCases.finite.choices,[machineNondeterminismCases.finite.answer],"同じ印を見て二つに分かれる門"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-finite"},
    {...scenario("区切りのない列とその逆順の連結を判定するとき、山札の枝分かれは何に役立ちますか？",machineNondeterminismCases.stack.choices,[machineNondeterminismCases.stack.answer],"荷物の順と逆順が続く列で、山札の使い方を切り替える"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-stack"},

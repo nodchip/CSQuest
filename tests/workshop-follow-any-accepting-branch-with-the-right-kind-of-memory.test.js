@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=machineNondeterminismCases;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2,1]);
- assert.deepEqual(trials.finite.run([trials.finite.answer].flat()).plot.rows.map(r=>r[2]),["終わりに候補の一つが受理状態","集合の中にNFAの受理状態がある"]);
+ assert.deepEqual(trials.finite.run([trials.finite.answer].flat()).plot.rows.map(r=>r[2]),["終わりに候補の一つが受理状態","集めた枝の行き先に、通す印が一つでもある"]);
  assert.deepEqual(trials.stack.run([trials.stack.answer].flat()).plot.rows.map(r=>r[1]),["中央の # を読む","中央の印がないので非決定的に切り替える場所を選べる"]);
  assert.deepEqual(trials.bounded.run([trials.bounded.answer].flat()).plot.rows.map(r=>r[1]),["各構成から次が高々一つ","各構成から複数の次を許し、受理経路が一つあれば受理","作業領域が線形なら、決定性で二次の領域に収まる"]);
  assert.deepEqual(trials.turing.run([trials.turing.answer].flat()).plot.rows.map(r=>r[1]),["同じ動作を繰り返し、停止しない","3歩で受理","深さ1、深さ2、深さ3と、各深さの枝を順に調べる"]);
