@@ -79,3 +79,19 @@ test('the journal follows story, festival and open adventure milestones', () => 
   assert.equal(plan(openAdventure).action, 'map');
   assert.equal(adventurePlan(openAdventure, 'workshop', travelPlaces, [], 'nono').action, 'board');
 });
+
+test('festival preparation shows the actions available on the first visit', () => {
+  const state = { completed: completedRegions, storyClimaxComplete: true };
+  for (const [region, quest] of Object.entries({
+    garden: 'garden-logic',
+    observatory: 'observatory-classify',
+    tailor: 'tailor-design',
+    guide: 'guide-signs',
+  })) {
+    assert.equal(getQuestDefinition(quest).region, region);
+    const plan = adventurePlan(state, region, travelPlaces, ['another-ready-lesson', quest], 'nono');
+    assert.equal(plan.quest, quest);
+    assert.ok(plan.advice);
+    assert.equal(plan.localProgress, 0);
+  }
+});

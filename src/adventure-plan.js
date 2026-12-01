@@ -44,9 +44,19 @@ const regionalActivities = {
     ['station-fcfs', '着いた順に荷物を送り出そう。'],
     ['station-round', '順番に短い時間ずつ道具を貸し、荷物を送り出そう。'],
   ],
+  garden: [
+    ['garden-logic', '赤と青の灯りを切り替えて、庭の門がいつ開くか試そう。'],
+    ['garden-combinations', '石の色と形を組み合わせて、花壇の飾りを作ろう。'],
+  ],
+  observatory: [['observatory-classify', '観測した雲の札を見て、形が似た雲を同じ帳面に集めよう。']],
+  tailor: [
+    ['tailor-design', '布や留め具を選んで、頼まれた持ち物を作ろう。'],
+    ['tailor-debug', '鞄の留め具を調べ、直せたか試そう。'],
+  ],
+  guide: [['guide-signs', '行き先が伝わる札を選んで、道しるべを作ろう。']],
 };
 
-export function readyRegionalActivity(region, readyQuests, completed) {
+function readyRegionalActivity(region, readyQuests, completed) {
   const match = (regionalActivities[region] ?? []).find(([id]) => readyQuests.includes(id) && !completed.has(id));
   return match && { quest: match[0], advice: match[1] };
 }
@@ -85,7 +95,7 @@ export function adventurePlan(state, region, reachable, readyQuests, companion) 
   }
 
   if (companion === 'nono') {
-    const activity = !afterStory && localProgress < 2 ? readyRegionalActivity(region, readyQuests, done) : undefined;
+    const activity = localProgress < 2 ? readyRegionalActivity(region, readyQuests, done) : undefined;
     if (activity) return { ...plan, ...activity };
     return localQuest
       ? { ...plan, quest: localQuest }
