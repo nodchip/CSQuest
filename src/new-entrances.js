@@ -15864,7 +15864,7 @@ export const newEntrances={
   },
   endingAlt:"工房は手紙の短い目印と、係しか作れない署名を使います。受取人は、係の公開鍵をすでに正規の登録簿で確認しています。",
   intro:"工房では、手紙が変わっていないか確かめる短い印と、係が残す署名を使うの。受け取った人が、それぞれの印で何を確かめられるか見てくれる？",
-  briefing:"受取人は、署名した係の公開鍵を正規の登録簿ですでに確認しています。手紙のハッシュと署名の照合結果を比べます。",
+  briefing:"受け手は、署名した係が公開した鍵を、正しい登録簿で確かめています。手紙から作った照合の印と、署名を確かめた結果を比べます。",
   lesson:"ハッシュで内容を照合するには、比較する値を信頼できることが必要です。デジタル署名は、本文と署名者の確認に使える公開鍵を組にして検証します。",
   scenarios:[
    {...scenario("手紙を受け取る場所で、内容と書き手をどのように確かめますか？",signedDispatchVerification.observe.choices,[signedDispatchVerification.observe.answer],"二つの証拠"),operationTrial:"fpl-workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-observe"},
