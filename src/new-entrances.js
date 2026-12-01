@@ -9109,7 +9109,7 @@ export const newEntrances={
    {...scenario("最初に読む欄はどれですか？",statusBeforeTakingParcel.register.choices,[statusBeforeTakingParcel.register.answer],"準備ができているかと、届いた値は別の欄に入ります。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-register"},
    {...scenario("三回目の確認で準備ができた時、何回データを読みますか？",statusBeforeTakingParcel.observe.choices,[statusBeforeTakingParcel.observe.answer],"旗を見た回数と、箱から受け取った回数を分けます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-observe"},
    {...scenario("四回確認しても準備ができない時、どうしますか？",statusBeforeTakingParcel.timeout.choices,[statusBeforeTakingParcel.timeout.answer],"以前の値と、今回届いたかどうかを分けます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-timeout"},
-   {...scenario("通知する人と荷物を移す人は、いつも同じですか？",statusBeforeTakingParcel.compare.choices,[statusBeforeTakingParcel.compare.answer],"CPUが読む場合と、別の機構が転送する場合を比べます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-compare"},
+   {...scenario("通知する人と荷物を移す人は、いつも同じですか？",statusBeforeTakingParcel.compare.choices,[statusBeforeTakingParcel.compare.answer],"計算役が読み取る場合と、別の運び手が送る場合を比べます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-compare"},
   ]},
  'workshop-choose-which-bell-to-answer-first':{region:'workshop',title:"二つの鐘が鳴ったら、応じる順を決める",goal:"通知の入口と優先順位を確認し、対応中の作業を途中から再開しよう。",person:'lira',
   choiceLabels:{
