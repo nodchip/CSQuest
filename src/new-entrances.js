@@ -8050,6 +8050,11 @@ export const newEntrances={
    {...scenario("小さな注文の計算を、どちらの台に任せますか？",differentMachinesShareWork.decision.choices,[differentMachinesShareWork.decision.answer],"GPUを使うときは、値の受け渡しも時刻表に入っています。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-decision"},
   ]},
  'workshop-read-the-same-tiles-as-number-or-command':{region:'workshop',title:"同じ石板を、数と命令に読み分ける",goal:"同じ印の並びを、数として読むときと、指示として読むときで比べる",person:'lira',
+  choiceLabels:{
+   0:{"0":"記録棚から指示を読めれば、手順を替えるたびに配線し直す必要が減ります"},
+   1:{"0":"作業棚に並ぶ印には、指示か数かを伝える目印が付いていて、読み方は一つに決まる","1":"同じ印の並びを、指示を読み分ける回路で読んだときと、整数として読んだときでは、別の意味になります"},
+   3:{"2":"指示用と値用で手元の控えを分けるなら、指示をバイトの並びでは表せない"},
+  },
   endingAlt:"工房の仲間が記憶棚から同じ形の石板を取り出し、命令を読む台と数を量る台で使い分けている。",
   intro:"古い計算台は、仕事が変わるたびに配線を見直していました。新しい計算台には、数と同じように命令も石板へ入れておけます。石板を読む場所と規則を変え、どんな働きになるかを比べましょう。",
   briefing:"計算台に並ぶ命令をたどり、同じビット列を異なる規則で読もう。",
