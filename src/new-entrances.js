@@ -5213,6 +5213,9 @@ export const newEntrances={
    {...scenario('作業時間と束数の関係を見る場合はどの図を使い、どんな条件を確かめますか？',valleyHarvestExplorationTrials.compare.choices,[valleyHarvestExplorationTrials.compare.answer],'一つの値の広がりと、同じ報告から得た二つの値の組を分けます。'),operationTrial:'dm-valley-harvest-exploration-compare'},
   ]},
  'valley-analysis-methods':{region:'valley',title:'四つの仕事に合う分析を選ぶ',goal:'種類、量、似た組、よく一緒になる品を別々の方法で調べよう。',person:'yuno',
+  choiceLabels:{
+   0:{"1":"種類が決まっているなら当てはまる種類に分ける。答えの見本がなく似たものを集めるなら似方でまとめる。量なら見積もり、一緒に起きることなら組み合わせを探す","2":"似ていれば必ず同じ種類なので、用途や答えの見本の有無を調べず、似たものを集めて決める"},
+  },
   endingAlt:'谷の市場で、ユノと旅人が形や数の違う束と買い物の荷を見比べる。',
   intro:'谷の薬師たちは、品物を見分け、できる量を予測し、似た束をまとめ、一緒に売れる品を知りたいようです。それぞれの用件で必要な情報を見て、四つの方法を試してください。',
   lesson:'分類では既知の種類を手掛かりに種類を予測し、回帰では連続した量を予測します。クラスタリングでは正解の札がない値から似た組を探し、関連規則は一緒に現れる品の割合を調べます。記録の外への予測や、組合せから原因を言うときは別の検証が必要です。',
