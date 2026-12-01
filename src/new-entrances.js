@@ -17300,7 +17300,7 @@ export const newEntrances={
    {...scenario("旅人の相談記録をそのまま入力しようとしています。依頼を作る側と開発する側は何をしますか？",assignAiProfessionalDuties.observe.choices,[assignAiProfessionalDuties.observe.answer],"異なる作業と共通の責任"),operationTrial:"fpl-workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper-observe"},
    {...scenario("少ない資料しかない地区について、補助役が断定調で何度も誤りました。誰がどう対応しますか？",assignAiProfessionalDuties.review.choices,[assignAiProfessionalDuties.review.answer],"問題が出た時"),operationTrial:"fpl-workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper-review"},
   ]},
- 'workshop-show-the-public-what-a-notice-assistant-can-do-and-where-to-challenge-it':{region:'workshop',title:"補助役に任せられる仕事と、人に相談する方法を伝えよう",goal:"誰に何をどう伝え、異なる例で分かってもらえたかを調べます。",person:'lira',
+ 'workshop-show-the-public-what-a-notice-assistant-can-do-and-where-to-challenge-it':{region:'workshop',title:"補助役に任せられる仕事と、人に相談する方法を伝えよう",goal:"案内の仕掛けができることと、間違いを伝える窓口を旅人に知らせます。異なる場面で説明が伝わるか確かめましょう。",person:'lira',
   endingAlt:"学院の公開日に、知らせの補助役を旅人に紹介します。助けになる例も、資料が足りずに誤りやすい例も見せ、困ったときの連絡先を伝えます。",
   intro:"学院の公開日に、知らせの補助役を旅人に紹介します。助けになる例も、資料が足りずに誤りやすい例も見せ、困ったときの連絡先を伝えます。",
   lesson:"AIについての説明には、役立つ範囲、誤りやすい条件、利用者が確認して申し出る方法を入れます。例で理解を確かめ、報告や変更を受けて更新します。",
