@@ -11190,9 +11190,12 @@ export const newEntrances={
    {...scenario("今の道を案内するために、どこまでの位置情報を使いますか？",contextForBridgeReportsCases.minimum.choices,[contextForBridgeReportsCases.minimum.answer],"案内に必要な情報と、集めておかなくてよい情報"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-minimum"},
   ]},
  'workshop-compare-work-and-stake-before-adopting-a-shared-ledger':{region:'workshop',title:"共同台帳を運営する二つの合意方式を比べる",resultTitle:"共同の台帳を支える二つの方式を比べられました",goal:"誰が選ばれやすいか確かめ、運営に使う資源と集まり方の違いを説明する選択をしましょう。",person:'lira',
+  choiceLabels:{
+   2:{"2":"確かめ役の決め方ごとに、誰が資源を持つか、台帳を保つ仕組みと罰則、環境への負担を比べる"},
+  },
   endingAlt:"円卓を囲む記録係が、預ける札と台帳を作る道具を見比べています。",
   intro:"組合が共同で使う台帳では、だれが次の記録を提案するか決めます。繰り返し計算する方式と、預けた資産を基に選ぶ方式を比べます。",
-  lesson:"Proof of Work は計算の繰り返しを、Proof of Stake は預けた資産を用います。提案者の選び方、規則に従う動機、電力と資産の負担は、具体的な方式と参加者によって変わります。",
+  lesson:"Proof of Work は計算の繰り返しを、Proof of Stake は預けた資産を用います。提案者の選び方、規則に従う動機、電力と資産の負担は、具体的な方式と参加者によって変わります。参加者が共有する台帳の扱いや、確かめ役の選び方を定めるプロトコルごとに比較します。",
   scenarios:[
    {...scenario("二つの方式で、どの工房が選ばれやすくなりますか？",resourceWeightedConsensusCases.resources.choices,[resourceWeightedConsensusCases.resources.answer],"三つの工房が、次の記録を提案する仕組みを比べる"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-resources"},
    {...scenario("参加する人は、それぞれ何を使い、どんな負担がありますか？",resourceWeightedConsensusCases.work.choices,[resourceWeightedConsensusCases.work.answer],"二つの方式で求められる作業と負担を比べる"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-work"},
