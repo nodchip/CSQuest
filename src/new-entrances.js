@@ -12572,7 +12572,7 @@ export const newEntrances={
  'workshop-balance-exploration-and-exploitation-and-model-a-gate-state':{region:'workshop',title:"門の状態と報酬から試す行動の割合を決める",resultTitle:"良い選択を使いながら、新しい選択も試した",goal:"まだ知らない道を試す確率を求め、門の先でもらえる報酬をもとに、運び人形の動き方を選ぶ。",person:'lira',
   endingAlt:"三つの箱の報酬を比べ、次に試す箱を決める工房の見習い",
   intro:"運び人形が門へ行きます。いつも良かった動きだけを使うか、まだ知らない動きも試すか決めます。",
-  lesson:"強化学習ではよいと思う行動を使う活用と、新しい情報を得る探索を調整します。状態から行動で何が変わるかを表し、先の報酬を計画する方法と、経験から学ぶ方法を選べます。",
+  lesson:"強化学習ではよいと思う行動を使う活用と、新しい情報を得る探索を調整します。状態から行動で何が変わるかを表し、先の報酬を計画する方法と、経験から学ぶ方法を選べます。 マルコフ決定過程は状態、行動、遷移と報酬を表します。この例では門の開閉を状態に含めると、同じ行動で結果が異なる理由を表せます。",
   scenarios:[
    {...scenario("箱A、B、Cを選ぶ確率はどうなりますか？",WorkshopExplorationModels.bandit.choices,[WorkshopExplorationModels.bandit.answer],"三つの箱から一つを選ぶ"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-bandit"},
    {...scenario("門を渡るための状態に何を含めますか？",WorkshopExplorationModels.state.choices,[WorkshopExplorationModels.state.answer],"行動で、行ける場所が変わる"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-state"},
