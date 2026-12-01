@@ -5820,6 +5820,9 @@ export const newEntrances={
    {...scenario('別の巻物の式も「名前 + 数」の形です。この形だけで同じ意味の診断を出してよいですか？',workshopAttributeTreesTrials.context.choices,[workshopAttributeTreesTrials.context.answer],'同じ形でも、名前の宣言が違う場合を比べます。'),operationTrial:'fpl-workshop-attribute-trees-context'},
   ]},
  'workshop-nullable-lanterns':{region:'workshop',title:'空の灯りを読まないよう約束を添える',goal:"灯りが置いてあると確かめたあとで、別の道具も安全に油を数えられるようにする",person:'lira',
+  choiceLabels:{
+   1:{"1":"手順が「はい」と答えたときは渡された値が null でないと、[NotNullWhen(true)] で伝えられます。"},
+  },
   endingAlt:'工房で旅人とリラが空の台座と油の入った灯りを確かめ、使える灯りだけをともす。',
   intro:"灯りがない台から油の数を読もうとすると作業が止まります。リラは、灯りがあるか調べる役を別の道具に任せたいそうです。どんな約束を添えれば、油の数を安全に読めるか試してください。",
   lesson:'C#の静的解析は、どの条件を通った場所かを使って、値が null かもしれないかを調べます。関数の注釈で、真が返ったときに空でなくなる条件も知らせられます。注釈で表した約束は、実装が守る必要があります。警告の有無に加え、空の入力を渡したときの動きも確かめます。',
