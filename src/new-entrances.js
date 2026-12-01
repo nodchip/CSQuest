@@ -11380,7 +11380,7 @@ export const newEntrances={
  'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port':{region:'workshop',title:"港と山で新しい予報を使う条件を決める",resultTitle:"港と山の両方で予報を使う条件を整理できました",goal:"予報の導入条件、費用と便益、影響の違いと安全な運用を選びましょう。",person:'lira',
   endingAlt:"港の案内所で、予報を受け取った係と住民がそれぞれの作業机で知らせを確認しています。",
   intro:"港と山の係が、新しい予報を使ってみたいんだって。役に立つ仕事と、予報が外れたときに備えておくことを考えてくれる？",
-  briefing:"機械学習による予報を実際に導入した事例を読み、誰のどんな仕事が変わったかと、誤った予報への対応を考えます。",
+  briefing:"記録から予報を出す仕組みを使った事例を読み、誰の仕事が変わったかと、予報を外したときの対応を考えます。",
   lesson:"AIの応用が広がると、計算や確認の費用、知らせを受け取る機会、誤った判断の影響が場所や人によって変わります。情報源の確認と、運用中に対応できる担当を用意します。",
   scenarios:[
    {...scenario("実際に予報を運用した記録から、新しい町で使うために何を考えますか？",forecastSystemImpactCases.growth.choices,[forecastSystemImpactCases.growth.answer],"運用を始めた天気予報の記録から、町で使う場面を考える"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-growth"},
