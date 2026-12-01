@@ -49,7 +49,7 @@ async page=>{
    stage='share an argument graph node and compare lazy and eager evaluation';
    await answer([0]);await mustShow('実際に計算する回数');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('shared evaluation counted every use');
-   await choice(0).click();await answer([1]);await mustShow('必要呼び');await check();
+   await choice(0).click();await answer([1]);await mustShow('初めて使うときの答えを控える');await check();
    await answer([2,3,0]);await mustShow('最初に必要になった');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('graph read value before reducing shared node');
    for(const index of [2,3,0])await choice(index).click();
