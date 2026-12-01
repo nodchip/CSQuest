@@ -7664,6 +7664,9 @@ export const newEntrances={
    {...scenario("装置の回復を試すとき、どんな状況を用意しますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.answer],"応答が遅れる場合、同じ依頼がまた届く場合、再び失敗する場合を見ます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-tests"},
   ]},
  'workshop-read-the-ledger-with-the-right-mode':{region:'workshop',title:"台帳の名前と中身を確かめ、必要な操作で開く",goal:"台帳の中身と名前や日付の記録を見分け、書いてある内容を保ったまま開く方法を選ぶ。",person:'lira',
+  choiceLabels:{
+   2:{"1":"名前が変わっても同じ帳面を使えます。どの開き方を選ぶかによって、内容の変わり方が違いました。","2":"最後に Z を入れた場合でも、古い ABCDE はいつも帳面から読めます。"},
+  },
   endingAlt:"工房の書庫で、二人が台帳の表紙の名前と中身を調べ、読みたい台帳を取り出している。",
   intro:"書庫で台帳の名前を変えたあと、仲間がページに記録を書き足してほしいと頼みました。毎回、新しい台帳に書き直す必要があるでしょうか。名前を変えることと、中身が変わることを比べます。",
   lesson:"ファイルには中身のデータと、サイズや時刻、権限などのメタデータがあります。ディレクトリの名前を使ってファイルを見つけ、目的に合うモードで開きます。読み取り、追記、書き込み、同名を拒否する新規作成では、すでにある内容の扱いが異なります。",
