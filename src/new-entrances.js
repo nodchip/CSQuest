@@ -14367,6 +14367,9 @@ export const newEntrances={
    {...scenario("容量、同時更新、初期状態で、それぞれどの修正を選びますか？",initializeCollectionServiceAndRepairDefensively.review.choices,[initializeCollectionServiceAndRepairDefensively.review.answer],"三つの修正候補を合わせて確認"),operationTrial:"fpl-workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges-review"},
   ]},
  'workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide':{region:'workshop',title:"規約をそろえ、作った文書が道具の実際の約束を表すか確かめよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"名前は記録ごとに違う約束で書き、読む前にどの記録か調べるようにする"},
+  },
   endingAlt:"工房は人数を受け取って残りを返す道具を作りました。名前と表示を揃え、正式な文書を自動で出します。",
   intro:"工房は人数を受け取って残りを返す道具を作りました。名前と表示を揃え、正式な文書を自動で出します。",
   lesson:"コーディング規約は名前、字下げ、分かりにくい条件の伝え方をそろえます。pydocなどは署名と説明から文書を生成できます。説明の元、生成結果と実際の操作が一致するかを同じ版で確かめます。",
