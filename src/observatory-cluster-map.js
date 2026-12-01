@@ -124,7 +124,7 @@ export function runClusterMapStarts(choice){
   ...results.map((result,index)=>names[index]+'。最後の中心 '+result.centers.map(pair).join('・')+
    '。距離の二乗の合計は '+result.error+'。'),
   ...plot.map(({name,groups})=>name+'。'+groups.map(({points},index)=>'組 '+(index+1)+' の点 '+points.map(pair).join('・')).join('。')+'。'),
-  'k-means++ では、すでに置いた中で最も近い中心までの二乗距離を重みにします。左下を先に選んだ例では、４点の重みは '+weights.join('・')+' です。',
+  '次の中心を選ぶときは、いちばん近い中心までの距離の二乗を重みにします。左下を先に選ぶと、４点の重みは '+weights.join('・')+' です。',
  ]};
 }
 
