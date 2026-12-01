@@ -5702,6 +5702,9 @@ export const newEntrances={
    {...scenario('lamp= と lamp=@ を読み取り機に渡します。どの段階で止まるかを比べてください。',workshopParserPlatesTrials.verify.choices,[workshopParserPlatesTrials.verify.answer],'二枚とも等号までは同じです。その先に札が無い場合と、読めない文字がある場合を分けます。'),operationTrial:'fpl-workshop-parser-plates-verify'},
   ]},
  'workshop-grammar-repair':{region:'workshop',title:"途中で止まる読み取り機の決まりを直す",goal:'同じ巻物を受け取りながら、その巻物が表す計算の順も保とう。',person:'lira',
+  choiceLabels:{
+   1:{"2":"最初に同じ規則へ戻る形に直し、次が num でもいつも E → E - num を選びます。"},
+  },
   endingAlt:'机に絡まった木の枝をほどいたリラと旅人が、灯った札を三枚、左から並べる。',
   intro:"古い読み取り機は、巻物の読み方を足しても、最初の数字にたどり着けません。リラと決まりを組み直して、前に使えた巻物も読めるか、計算の答えが変わっていないかを試しましょう。",
   lesson:'左再帰では、規則の左辺と同じ記号が右辺の先頭に現れます。単純なトップダウン解析でその規則を選び続けると、入力を一つも読みません。最初に数を読み、続く部分を別の規則へ移すと、次の札が見えてから分岐できます。文法を変えたあとも、計算用の木を左から組んで引き算の順を保てます。',
