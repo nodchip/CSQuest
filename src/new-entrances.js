@@ -16110,6 +16110,10 @@ export const newEntrances={
    {...scenario("1,000人が各4Mbpsで見ています。配信する拠点から出る合計と、次に確認する点はどれですか？",gameEventStreaming.review.choices,[gameEventStreaming.review.answer],"配信拠点の負荷"),operationTrial:"fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-review"},
   ]},
  'workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path':{region:'workshop',title:"遊びの進み方と、たくさんの絵を描く計算を分担しよう",goal:"遊びの操作を受けてから画面に色を出すまで、二つの装置に何を任せるか決める",person:'lira',
+  choiceLabels:{
+   0:{"0":"遊び全体の動きは中央の計算台で決め、似た計算をたくさん行う部分は、一度に並列の計算台に任せる案を考える。","1":"並列の計算台はどんな処理も同じ速さなので、分岐やデータの大きさは調べなくてよい","2":"中央の計算台から仕事を渡すと、結果を使うタイミングは指示しなくてよい"},
+   1:{"0":"並列の計算台があるので、記憶や表示の部品は処理に関係しないとする"},
+  },
   endingAlt:"工房の遊びでは、操作によって道具の状態を判断し、たくさんの点や色を画面へ出します。計算する部品と、記録や表示を渡す道具は別です。",
   intro:"工房の遊びでは、操作によって道具の状態を判断し、たくさんの点や色を画面へ出します。計算する部品と、記録や表示を渡す道具は別です。",
   briefing:"CPUとGPUの仕事、並列処理とメモリを使う流れを対応づけます。",
