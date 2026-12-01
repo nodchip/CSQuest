@@ -8273,9 +8273,13 @@ export const newEntrances={
    {...scenario("計算用の部品や、順番待ちの札を共有する仕掛けを使うと、作業場を管理する係はどの仕事を減らせますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.answer],"そのまま進める操作と、管理が必要な操作を分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-hardware"},
   ]},
  'workshop-make-a-workroom-inside-a-workroom':{region:'workshop',title:"工房の中にも工房を作り、その仕事に使う記憶を用意する",goal:"ゲストの中にまたゲストを作る条件と、記憶不足の問題を分けよう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"指示書の答えが同じなら、借りた作業場に実物の設備をすべて使わせても条件を満たします。"},
+   3:{"0":"借りた作業場の中にもう一つ作れるかと、必要な頁を手元に置き続けられるかは別に確かめます。","1":"枠を一つ増やせば、内側に作る作業場が必要とする計算台の働きも必ず使えます。"},
+  },
   endingAlt:"大きな工房の中で、仲間が小さな工房の機械と、その仕事に必要な三枚の台帳を用意している。",
   intro:"工房の中に小さな工房を作って、その中でも道具を動かしたいと頼まれました。内側の工房に使える機能を伝えながら、いつも使う台帳を手元に置けるか確かめます。",
-  lesson:"仮想化の古典的な要件では、実機に近い振る舞い、管理側による資源の制御、効率を考えます。ゲストの中でさらに仮想機械を動かすには、仮想化に要る仕組みを内側へ用意します。ページの入替えが多く仕事が進まないスラッシングは、記憶の割当てなどの問題です。",
+  lesson:"仮想化の古典的な要件では、実機に近い振る舞い、管理側による資源の制御、効率を考えます。ゲストの中でさらに仮想機械を動かすには、仮想化に要る仕組みを内側へ用意します。ページの入替えが多く仕事が進まないスラッシングは、記憶の割当てなどの問題です。ゲストの中にさらに仮想機械を作る場合は、必要なCPUの仮想化支援をゲストに提供できるか確かめます。",
   scenarios:[
    {...scenario("二つの工房が三ページずつ使うとき、枠を何個ずつ渡すと使い直せますか？",workshopMakeAWorkroomInsideAWorkroomTrials.pressure.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.pressure.answer],"二枠と三枠で、使いたいページの取寄せが何回起こるか見ます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-pressure"},
    {...scenario("一つの設備に別の作業場を置く仕組みは、使う人から見るとどんな条件を満たす必要がありますか？",workshopMakeAWorkroomInsideAWorkroomTrials.properties.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.properties.answer],"見える振る舞い、管理できる範囲、時間の使い方を分けます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-properties"},
