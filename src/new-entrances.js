@@ -7354,7 +7354,7 @@ export const newEntrances={
   intro:"台帳に在庫0とあるのに、係の画面には9が出ています。台帳が空だったり壊れていたりする場合もあるため、異常を知らせる仕組みは残します。処理を一つずつ止めて、どの段階で値が変わったか調べてください。",
   lesson:"層をまたぐ処理では、失敗を検出した層が理由を伝え、上の層で利用者が取れる行動を案内します。デバッガーで実行を一行ずつ進め、途中の値を調べると、期待した結果から外れた箇所を絞れます。修正後は正常な0と、欠落や破損を区別して試します。開こうとしたファイルがない場合はOSのファイル操作が失敗し、ファイルの書式の壊れ方は内容を解釈するライブラリで検出できます。",
   scenarios:[
-   {...scenario("台帳がない、書式が壊れた、在庫が0の三つは、どこで区別できますか？",workshopTraceTheLedgerFailureTrials.errors.choices,[workshopTraceTheLedgerFailureTrials.errors.answer],"ファイルを開く操作と、そのデータの意味を確認する操作は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-errors"},
+   {...scenario("台帳がない、書式が壊れた、在庫が0の三つは、どこで区別できますか？",workshopTraceTheLedgerFailureTrials.errors.choices,[workshopTraceTheLedgerFailureTrials.errors.answer],"巻物を開く仕事と、そこに書かれた値の意味を確かめる仕事は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-errors"},
    {...scenario("読取りに失敗したことを、どのように係へ知らせますか？",workshopTraceTheLedgerFailureTrials.propagation.choices,[workshopTraceTheLedgerFailureTrials.propagation.answer],"下の層が分かることと、係が次にできることをつなぎます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-propagation"},
    {...scenario("正しい0が9になった最初の場所はどこですか？",workshopTraceTheLedgerFailureTrials.trace.choices,[workshopTraceTheLedgerFailureTrials.trace.answer],"止めた行ごとに、読んだ値と渡す値を比べます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-trace"},
    {...scenario("予備の値を使う条件をどう直してから、何を試しますか？",workshopTraceTheLedgerFailureTrials.repairs.choices,[workshopTraceTheLedgerFailureTrials.repairs.answer],"在庫なしの記録と、記録が見つからない場合は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-repairs"},
