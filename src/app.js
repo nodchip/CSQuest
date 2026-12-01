@@ -10760,7 +10760,7 @@ const operationTrials={
  'msf-beam-gradient-partials':{button:'observatory-beam-gradient-trial',label:'片方ずつつまみを動かす',success:'二つの偏微分を求めて勾配にまとめられました',run:beamGradientTrials.partials.run,draw:drawBeamSlopes},
  'msf-beam-gradient-direction':{button:'observatory-beam-gradient-trial',label:'単位距離あたりの変化を比べる',success:'向きごとの傾きを勾配で求められました',run:beamGradientTrials.direction.run},
  'msf-beam-gradient-level':{button:'observatory-beam-gradient-trial',label:'等しい高さの線に沿う向きを調べる',success:'等高線の接線と、有限の移動との差を確かめられました',run:beamGradientTrials.level.run},
- 'msf-beam-gradient-path':{button:'observatory-beam-gradient-trial',label:'曲線に沿った高さの変化を求める',success:'多変数の連鎖律から時刻１の変化率を求められました',run:beamGradientTrials.path.run},
+ 'msf-beam-gradient-path':{button:'observatory-beam-gradient-trial',label:'曲線に沿った高さの変化を求める',success:'光の向きごとの変わり方を合わせ、時刻１での変化を求められました',run:beamGradientTrials.path.run},
  'msf-beam-gradient-jacobian':{button:'observatory-beam-gradient-trial',label:'二つの出力の変化率を求める',success:'ヤコビ行列を使い二つの読みの変化率を求められました',run:beamGradientTrials.jacobian.run},
  'msf-taylor-lamp-coefficients':{button:'observatory-taylor-lamps-trial',label:'中心で値と導関数を合わせる',success:'次数ごとの係数を求められました',run:taylorLampTrials.coefficients.run},
  'msf-taylor-lamp-exponential':{button:'observatory-taylor-lamps-trial',label:'小さい次数から近似を比べる',success:'指数関数の近似を３次まで作れました',run:taylorLampTrials.exponential.run,draw:drawTaylorComparison},
