@@ -7880,13 +7880,13 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が三つの窓口の札を比べながら、小さな台帳を受け取っている。",
   intro:"別の工房から借りた道具でも台帳を開けるそうなの。何を返してくれるか、うまくいかなかったらどう知らせてくれるか、試してみてくれる？",
-  briefing:"道具の窓口で約束している値や失敗の扱いと、資源を使うためにOSへ頼む操作を区別します。",
+  briefing:"道具の窓口に何を渡し、うまくいかなかったときに何が返るかを調べます。作業台の管理役を通して装置を使う仕事も見分けます。",
   lesson:"APIはアプリやライブラリが使う呼び出しの約束です。システムコールはカーネルに仕事を頼む入口です。一つのAPIの呼び出しがどんなシステムコールを使うかは、OSや実行環境、操作によって変わります。OSへの依頼は、ファイル、プロセス、記憶、通信など、主な目的で分類できます。API は利用する側に公開する約束です。ライブラリの API は、必要に応じて０回、１回、または複数回のシステムコールを行います。",
   scenarios:[
    {...scenario("別々の窓口で同じ台帳を読むとき、何を確かめますか？",workshopAskTheSystemThroughItsInterfaceTrials.layers.choices,[workshopAskTheSystemThroughItsInterfaceTrials.layers.answer],"頼むときに渡すものと、返ってくるものを見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-layers"},
    {...scenario("帳面の一部だけを読めた場合と、帳面が見つからない場合を、頼んだ係へどう伝えますか？",workshopAskTheSystemThroughItsInterfaceTrials.contract.choices,[workshopAskTheSystemThroughItsInterfaceTrials.contract.answer],"実際に読めたデータとエラーを分けます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-contract"},
-   {...scenario("起動・台帳・記憶領域・パイプの依頼は、何を目的にしていますか？",workshopAskTheSystemThroughItsInterfaceTrials.purposes.choices,[workshopAskTheSystemThroughItsInterfaceTrials.purposes.answer],"OSがどんな資源や状態を扱うかを追います。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-purposes"},
-   {...scenario("道具の窓口に一度頼むと、作業台を預かる係を毎回ちょうど一度呼びますか？",workshopAskTheSystemThroughItsInterfaceTrials.entry.choices,[workshopAskTheSystemThroughItsInterfaceTrials.entry.answer],"ライブラリに任せる処理と、カーネルが扱う処理を見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-entry"},
+   {...scenario("起動・台帳・記憶領域・パイプの依頼は、何を目的にしていますか？",workshopAskTheSystemThroughItsInterfaceTrials.purposes.choices,[workshopAskTheSystemThroughItsInterfaceTrials.purposes.answer],"仕事場の管理役が、どんな道具や途中の記録を扱うか追います。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-purposes"},
+   {...scenario("道具の窓口に一度頼むと、作業台を預かる係を毎回ちょうど一度呼びますか？",workshopAskTheSystemThroughItsInterfaceTrials.entry.choices,[workshopAskTheSystemThroughItsInterfaceTrials.entry.answer],"借りた部品だけでできることと、作業台の管理役に頼むことを分けます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-entry"},
   ]},
  'workshop-a-clock-that-returns-the-bench':{region:'workshop',title:"古い工房と新しい工房で、機械の仕事を分ける",goal:"台帳を待つ間にも別の仕事を進められるようになった理由を調べる",person:'lira',
   choiceLabels:{
