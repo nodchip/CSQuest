@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,38 +32,65 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-arrange-the-archive-of-ideas-about-intelligent-machines"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="order historical AI sources and identify what each system or proposal addressed";
-   await answer([1]);await mustShow("論文の年と提案書の年を比べます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("文書ができた年と、文書の中で計画している年を分けて読みます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("どの仕事の知識を、人がどのようにシステムへ伝えたかを見ると、得意な範囲が分かります。");await check();
-   await answer([2]);await mustShow("何を入力し、どんな模型を訓練し、何で評価したかを照らします。");
-   await check();
-   await answer([1]);await mustShow("手法が時代ごとに一つだったと考えず、どの解き方が何の役割を持つか照らします。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("さまざまな考え方を組み合わせる例もあります"))throw Error('lesson missing');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[[[["order:written", "run"], "見本を持ち寄る計画 2年目"], [["order:event", "run"], "見本を持ち寄る計画 3年目"]], [[["order:lamp", "pack:lamp", "run"], "箱に足りない品 なし"], [["order:bell", "run"], "箱に足りない品 鈴とひも"], [["pack:bell", "run"], "箱に足りない品 なし"]], [[["tool:shape", "sample:shape", "run"], "箱からの返事 屋根の絵"], [["tool:word", "run"], "この箱の見本ではない"], [["sample:word", "run"], "同じ意味を伝える港の言い方"]], [[["clue:round", "run"], "両側で等しい長さが確認できた"], [["clue:long", "run"], "両側に結び付く記録がない"]]];
+   const illustrated=[0];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("チューリングは1950年"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-arrange-the-archive-of-ideas-about-intelligent-machines.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("集いを計画した年と実際に開いた年が分かるようになったね。古い決まりも、新しい箱と一緒に試せるよう並べておくよ"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
