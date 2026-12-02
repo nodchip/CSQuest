@@ -1,4 +1,4 @@
-class Lantern {
+export class Lantern {
  #lit;
  constructor(place,lit){
   this.place=place;
@@ -8,9 +8,9 @@ class Lantern {
  extinguish(){this.#lit=false;}
 }
 const lanterns=[new Lantern('橋',true),new Lantern('森',true),new Lantern('門',false)];
-const permits=new Set(['橋','門']),closed=new Set(['門']);
-const litFacts=()=>new Set(lanterns.filter(lantern=>lantern.isLit()).map(lantern=>lantern.place));
-const open=facts=>[...facts].filter(place=>permits.has(place)&&!closed.has(place));
+export const permits=new Set(['橋','門']),closed=new Set(['門']);
+export const litFacts=(lights=lanterns)=>new Set(lights.filter(lantern=>lantern.isLit()).map(lantern=>lantern.place));
+export const open=facts=>[...facts].filter(place=>permits.has(place)&&!closed.has(place));
 const show=results=>[...results].join('、')||'なし';
 const initial=litFacts();
 const first={

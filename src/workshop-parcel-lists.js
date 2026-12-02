@@ -1,10 +1,10 @@
-const parcels=[['橋','灯り'],['橋','灯り'],['森','葦'],['橋','油']];
+export const parcels=[['橋','灯り'],['橋','灯り'],['森','葦'],['橋','油']];
 const join=items=>items.join('、')||'空';
 const kinds=parcels.map(([,item])=>item);
 const bag=place=>parcels.filter(([key])=>key===place).map(([,item])=>item);
 const sortedKinds=[...new Set(kinds)].sort();
 
-const front=['灯り','油'],back=['葦'];
+export const front=['灯り','油'],back=['葦'];
 const frontTail={value:back};
 const difference={
  caption:'開いた末尾 M に、続きの列を与える',
@@ -15,7 +15,7 @@ const difference={
   ['E を空の列に合わせる',join([...front,...frontTail.value]),'末尾を閉じた'],
  ],
 };
-function reverseTrace(items){
+export function reverseTrace(items){
  const rows=[];
  let reversed=[];
  for(const item of items){

@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
-import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
@@ -7747,14 +7745,7 @@ const operationTrials={
  'fpl-workshop-pipe-status-statuses':{button:'workshop-pipe-status-trial',label:'各段階とパイプ全体の終了状態を比べる',success:'末尾が成功しても、前の段階に失敗がある状態を見つけられました。',run:workshopPipeStatusTrials.statuses.run,reference:workshopPipeStatusTrials.statuses.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-pipe-status-processes':{button:'workshop-pipe-status-trial',label:'指示書と、それに従って働く一回ごとの仕事を見分ける',success:'別々のプロセスとして識別し、それぞれの終了を確認できました。',run:workshopPipeStatusTrials.processes.run,reference:workshopPipeStatusTrials.processes.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-parcel-lists-different':{button:'workshop-parcel-lists-trial',label:'差分リストの開いた末尾をつなぐ',success:'最初の要素を並べ直さず、開いた末尾へ後ろの列を渡せました。',run:workshopParcelListsTrials.different.run,reference:workshopParcelListsTrials.different.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-parcel-lists-reverse':{button:'workshop-parcel-lists-trial',label:'残りにも同じ決まりを使い、札を逆順にする',success:'末尾まで読んで、一時の列に逆順を作れました。',run:workshopParcelListsTrials.reverse.run,reference:workshopParcelListsTrials.reverse.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-parcel-lists-examples':{button:'workshop-parcel-lists-trial',label:'通常・空・重複の入力で試す',success:'三種類の入力で逆順の結果を確かめられました。',run:workshopParcelListsTrials.examples.run,reference:workshopParcelListsTrials.examples.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-parcel-lists-solutions':{button:'workshop-parcel-lists-trial',label:'構造化した項から答えを集める',success:'答えがある場合と空の場合、重複を保つ場合と消す場合を比べられました。',run:workshopParcelListsTrials.solutions.run,reference:workshopParcelListsTrials.solutions.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-lantern-facts-role':{button:'workshop-lantern-facts-trial',label:'状態と推論の間で渡す情報を選ぶ',success:'点灯を事実として渡す役割を決められました。',run:workshopLanternFactsTrials.role.run,reference:workshopLanternFactsTrials.role.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-lantern-facts-rule':{button:'workshop-lantern-facts-trial',label:'灯りの事実を通行規則へ渡す',success:'初めに通れるのは橋だと分かりました。',run:workshopLanternFactsTrials.rule.run,reference:workshopLanternFactsTrials.rule.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-lantern-facts-update':{button:'workshop-lantern-facts-trial',label:'点灯の変更を事実に反映する',success:'前の状態の写しを更新すると、通れる道の結果が変わりました。',run:workshopLanternFactsTrials.update.run,reference:workshopLanternFactsTrials.update.reference,draw:drawNoticeLogicTable},
 
 
 

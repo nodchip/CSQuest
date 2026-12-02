@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷物の列をつなぎ、逆順と集め方を決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-parcel-lists-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-parcel-lists-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='join two open lists, assemble list reversal, and collect parcels with or without duplicates';
-   await answer([0]);await mustShow('開いた末尾を使います');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('connecting a closed list was accepted');
-   await choice(0).click();await answer([1]);await mustShow('E が新しい末尾');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('reversal alternative was not restored');
-   await trial();await mustShow('一時の列を結果として返す');await check();
-   await answer([2]);await mustShow('葦、灯り、灯り');await check();
-   await answer([1]);await mustShow('問い合わせが失敗');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('差分リスト'))throw Error('lesson missing');
+   const id="workshop-parcel-lists",lesson="差分リストでは、前のリストの開いた末尾を後ろのリストに単一化して連結します",trials=[[[["close","join","run"],"葦のひもを足せない"],[["reset","join","close","run"],"ひもに通した札 灯り、油、葦"]],[[["tail","next","next","next","run"],"移した先の列 灯り、油、葦"],[["head","next","next","next","run"],"移した先の列 葦、油、灯り"]],[[["test","run"],"並べ直した結果 葦、油、灯り"],[["empty","test","run"],"並べ直した結果 なし"],[["duplicate","test","run"],"並べ直した結果 葦、灯り、灯り"]],[[["all","run"],"集めた結果 灯り、灯り、葦、油"],[["group","run"],"橋 灯り、灯り、油"],[["distinct","run"],"集めた結果 油、灯り、葦"],[["gate","all","run"],"集めた結果 なし"],[["group","run"],"荷物がないので組ができない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-parcel-lists.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("あとから積んだ荷物が手前に来たね。届いた荷物も、場所と種類を分けて調べられるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

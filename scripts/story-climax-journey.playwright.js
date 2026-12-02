@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-lantern-facts":[["inspect","run","bridge","inspect","run"],["lit","run","permit","run","all","run"],["bridge","ask","run","publish","ask","run"]],
+  "workshop-parcel-lists":[["close","join","run","reset","join","close","run"],["tail","next","next","next","run","head","next","next","next","run"],["test","run","empty","test","run","duplicate","test","run"],["all","run","group","run","distinct","run","gate","all","run","group","run"]],
   "workshop-reused-records":[["write","write","write","write","run","reuse","write","write","write","write","run"],["count","count","run","memo","count","run","count","run"],["all","run","prune","run","six","prune","run"],["memo","test","run","plain","prune","test","run","memo","test","run"]],
   "workshop-rules-as-input":[["run","rule:lit","run"],["sum:yes","run","sum:no","order:yes","run","sum:yes","run"],["run","rule:memorized","run","rule:two","run","rule:memorized","cases:new","run","rule:two","run"],["run","permit:lit","stones:three","route:two","run"]],
   "workshop-copper-route":[["copy","run","sum","run","mark","run"],["bridge","carry","run","forest","carry","run"],["next","run","next","run","next","run"],["four","run","five","run","six","run"]],
