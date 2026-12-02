@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-combine-the-two-small-patterns-into-one-spectrum":[["blocks","run","alternate","run"],["plain","run","rotate","run"],["pattern","compare","run","single","compare","run"]],
+  "workshop-check-every-cargo-combination-that-fits-the-cart":[["next","run","rest","run"],["cloth","tools","weigh","run","tools","oil","weigh","run"],["four","count","run","five","count","run","ten","count","run"]],
   "workshop-review-seven-specialized-ways-to-solve-archive-tasks":[["take","run","repair","run"],["ones","run","reverse","run","ones","tens","run"],["inspect","run","bridge","inspect","run"],["a","c","run","b","c","d","run"],["front","run","back","run"],["b","a","check","run","c","check","run"],["short","run","long","run","wrong","run"]],
   "workshop-compare-two-ways-the-council-accepts-a-ledger":[["left","run","right","rejected","select","run"],["east","stale","run","west","run"],["work","measure","run","stake","measure","run"]],
   "workshop-choose-a-structure-and-follow-what-its-operations-change":[["position","run","lookup","run","presence","run"],["stack","take","run","queue","take","run","priority","take","run"],["unlink","run","cut","run","add","run"],["field","run","slot","run","tooMuch","run","reserve","run"]],

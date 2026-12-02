@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fastFourierTransformLayers} from '../src/workshop-combine-the-two-small-patterns-into-one-spectrum.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-combine-the-two-small-patterns-into-one-spectrum";
+ const trials=[[[["blocks","run"],"手前の組 1、0、1、0"],[["alternate","run"],"手前の組 1、1、1、1"]],[[["plain","run"],"一つずつ調べた結果と 合わない"],[["rotate","run"],"一つずつ調べた結果と 八つとも合う"]],[[["pattern","compare","run"],"分けて計算 12回"],[["single","compare","run"],"一つずつ計算 64回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
