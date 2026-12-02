@@ -1,11 +1,11 @@
 const sourceNames={bell:'外の鐘',timer:'予約した処理'};
 const boardNames={blue:'青い板',red:'赤い板'};
-function adapt(raw){
+export function adapt(raw){
  const [source,board,amount]=raw.kind==='ring'
   ?['bell',raw.panel,raw.strokes]:['timer',raw.board,raw.delta];
  return Object.hasOwn(boardNames,board)&&Number.isInteger(amount)&&amount>0?{source,board,amount}:null;
 }
-function relay(rawMessages){
+export function relay(rawMessages){
  const dispatcher=new EventTarget();
  const lifetime=new AbortController();
  const totals={blue:0,red:0};
@@ -23,10 +23,10 @@ function relay(rawMessages){
  lifetime.abort();
  return {trace,totals};
 }
-const bell={kind:'ring',panel:'blue',strokes:1};
-const timer={kind:'timer',board:'blue',delta:2};
-const red={kind:'ring',panel:'red',strokes:1};
-const invalid={kind:'timer',board:'green',delta:10};
+export const bell={kind:'ring',panel:'blue',strokes:1};
+export const timer={kind:'timer',board:'blue',delta:2};
+export const red={kind:'ring',panel:'red',strokes:1};
+export const invalid={kind:'timer',board:'green',delta:10};
 const roles={
  caption:'発生源、変換、配布、受取りと処理',
  columns:['役割','この仕組みで行うこと'],

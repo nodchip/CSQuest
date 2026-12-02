@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/届く知らせを選んで板の合計を更新する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-signal-subscriptions-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-signal-subscriptions-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='build a reactive subscription and compare late start and independent cancellation';
-   await answer([0]);await mustShow('受取りと変換の決まり');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('coupled UI handler interpreted as subscription contract');
-   await choice(0).click();await answer([1]);await mustShow('購読');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('reactive composition choice not saved');
-   await trial();await mustShow('fromEvent');await check();
-   await answer([2]);await mustShow('購読へ届く合計');await check();
-   await answer([1]);await mustShow('1 → 5');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('購読'))throw Error('lesson missing');
+   const id="workshop-signal-subscriptions",lesson="RxJS では fromEvent で通知を受け、map で値を取り出し、filter で対象の値を選び、scan で合計を更新できます",trials=[[[["north","next","next","next","run"],"南の係の控え 届いていない"],[["reset","north","south","next","next","next","run"],"南の係の控え 3"]],[[["before","run"],"北の係に見えた数字 2 → 5"],[["after","run"],"北の係に見えた数字 2 → 3"]],[[["next","run"],"最初の北の係 2"],[["next","next","run"],"最後の知らせ 南の板に 3、最初の北の係 2"],[["next","run"],"最初の北の係 2 → 3"],[["stop","next","run"],"最後の知らせ 北の板に 4、最初の北の係 2 → 3"]],[[["north","south","next","next","late","run"],"途中からの北の係 届いていない"],[["next","run"],"南の係 3"],[["next","stop","next","run"],"最初の北の係 2 → 3、南の係 3、途中からの北の係 1 → 5"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-signal-subscriptions.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("交代した係だけ受け取りを止めれば、ほかの係には知らせが届き続けるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

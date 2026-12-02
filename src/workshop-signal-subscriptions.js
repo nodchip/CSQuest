@@ -1,5 +1,5 @@
-const messages=[['北',2],['北',-1],['南',3],['北',1],['北',4]];
-function observe(bus,board,receive){
+export const messages=[['北',2],['北',-1],['南',3],['北',1],['北',4]];
+export function observe(bus,board,receive){
  let total=0;
  const lifetime=new AbortController();
  bus.addEventListener('delivery',event=>{

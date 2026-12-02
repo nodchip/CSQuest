@@ -575,9 +575,7 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
@@ -7703,15 +7701,8 @@ const operationTrials={
 
 
 
- 'fpl-workshop-signal-subscriptions-contract':{button:'workshop-signal-subscriptions-trial',label:'反応型の仕組みの決まりを選ぶ',success:'同じ決まりを使って別々の板を扱えるようになりました。',run:workshopSignalSubscriptionsTrials.contract.run,reference:workshopSignalSubscriptionsTrials.contract.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-signal-subscriptions-wiring':{button:'workshop-signal-subscriptions-trial',label:'変換・選別・集計をつなぐ',success:'知らせに添えられた値を取り出し、指定したものだけを合計できました。',run:workshopSignalSubscriptionsTrials.wiring.run,reference:workshopSignalSubscriptionsTrials.wiring.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-signal-subscriptions-values':{button:'workshop-signal-subscriptions-trial',label:'通知の列から合計へ届く値を追う',success:'北の合計に2と3が届くことを確かめました。',run:workshopSignalSubscriptionsTrials.values.run,reference:workshopSignalSubscriptionsTrials.values.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-signal-subscriptions-lifecycle':{button:'workshop-signal-subscriptions-trial',label:'購読の開始・解除を比較する',success:'同じ発生源から、選んだ時点以降に購読別の結果を得られました。',run:workshopSignalSubscriptionsTrials.lifecycle.run,reference:workshopSignalSubscriptionsTrials.lifecycle.reference,draw:drawNoticeLogicTable},
 
 
- 'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,reference:workshopTwoNewsSourcesTrials.roles.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'知らせに添えられた宛先と増やす数を読み、間違えず書き換えられました。',run:workshopTwoNewsSourcesTrials.payload.run,reference:workshopTwoNewsSourcesTrials.payload.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外から届いた合図と、指示書の中で出した合図を比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,reference:workshopTwoNewsSourcesTrials.source.reference,draw:drawNoticeLogicTable},
 
 
 
