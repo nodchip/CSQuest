@@ -1,4 +1,4 @@
-# 基準に対する仕事の増え方を比べられました
+# 板を増やして、控える仕事の手間を比べよう
 
 CS2023 の AL-Complexity を扱う。0、発散、正の上下界を見分け、比の極限が存在しない Θ の例を確かめた。
 
@@ -12,3 +12,7 @@ CS2023 の AL-Complexity を扱う。0、発散、正の上下界を見分け、
 - [AL-Complexity 対応表](coverage-al-complexity.md)
 - [CS2023 最終版](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm)
 - [MIT 講義資料の定義](https://ocw.mit.edu/courses/6-438-algorithms-for-inference-fall-2014/fe22c221d3970d565fd98272248f2320_MIT6_438F14_rec1.pdf)
+
+## 操作型での確認
+
+規模を操作して n、n²、n³ と n² の比を求める。閾値の通過や偶奇で異なる仕事量を計算する。有限の観察と漸近的な主張は解説で区別する。

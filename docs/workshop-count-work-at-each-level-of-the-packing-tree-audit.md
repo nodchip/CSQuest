@@ -1,4 +1,4 @@
-# 箱を分ける各段の手間が分かりました
+# 小分けにした箱の仕事を段ごとに数えよう
 
 CS2023 の AL-Complexity を扱う。漸化式の境界と再帰木の各段をつなげて成長を判断した。
 
@@ -10,3 +10,7 @@ CS2023 の AL-Complexity を扱う。漸化式の境界と再帰木の各段を�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
+
+## 操作型での確認
+
+各段の部分問題の規模と個数を計算し、別に必要な仕事も加算する。四通りについて終端の大きさ1を含めて比較する。
