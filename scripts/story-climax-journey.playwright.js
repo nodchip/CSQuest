@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services":[["check","run","counters","check","run","reuse","check","run"],["test","run","work","test","run","store","roles","test","run"]],
+  "workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work":[["ask","run","receive","repeat","dispatch","run","reset","ledger","receive","repeat","dispatch","run"],["start","run","reset","prepare","start","run","reset","prepare","store","start","move","start","run","reset","many","prepare","start","run"]],
   "workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool":[["reserve","read","run","local","read","run","copy","read","run"],["disconnect","read","run","local","read","run","connect","copy","read","run"]],
   "workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation":[["halt","ask","run","independent","ask","run","gate","ask","run"],["read","run","book","run","resume","book","run"]],
   "workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer":[["paint","run","heading","run","switch","west","run"],["first","run","second","run","refresh","run"]],

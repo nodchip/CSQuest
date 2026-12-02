@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webRequestsEventsServerless} from '../src/workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work";
+ const trials=[[[["ask","run"],"時刻の問い 09:10、その場で返した"],[["receive","repeat","dispatch","run"],"届けた知らせ 2通"],[["reset","ledger","receive","repeat","dispatch","run"],"届けた知らせ 1通"]],[[["start","run"],"かかった時間 5拍"],[["reset","prepare","start","run"],"かかった時間 2拍"],[["reset","prepare","store","start","move","start","run"],"引き継いだ結果 記録を読んで配らなかった"],[["reset","many","prepare","start","run"],"処理の返事 長すぎて途中で止まった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
