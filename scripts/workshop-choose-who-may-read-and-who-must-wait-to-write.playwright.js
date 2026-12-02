@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-choose-who-may-read-and-who-must-wait-to-write"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-who-may-read-and-who-must-wait-to-write-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-who-may-read-and-who-must-wait-to-write-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="admit compatible reads and distinguish RCU, retry, reentrancy, ticketing, and blocking";
-   await answer([1]);await mustShow("書込みの最中に読んだり、他の書込みを行ったりしない条件です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("読み手を一緒に受け入れ、書くときは他と重ならないようにできました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じところを守る仕組みでも、読む側と書く側の動きが異なると分かりました。");await check();
-   await answer([2]);await mustShow("順番と待ちの負担を別々に考えられました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("待つ間に調べ続けるか休むか"))throw Error('lesson missing');
+   const id="workshop-choose-who-may-read-and-who-must-wait-to-write",lesson="読み書きロックは複数の読み手を同時に許し、書き手は排他的に使います",trials=[[[["a","b","write","run"],"二人が読んでいるので書き手は待つ"],[["leaveA","leaveB","write","run"],"読み手がいなくなり、書き手が一人で使う"]],[[["sequence","start","change","check","run"],"読む間に数が変わり、読み直す"],[["oldCopy","start","change","check","run"],"読み手は前の控えの7を使える"],[["reenter","start","change","check","run"],"同じ係はもう一度取れたが、別の係は待つ"]],[[["spin","tick","tick","tick","run"],"一番の係が次。確かめに行った回数は3"],[["sleep","tick","tick","tick","run"],"一番の係が次。確かめに行った回数は1"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-who-may-read-and-who-must-wait-to-write.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("「順番を取っておけるなら、待つ間は帳面のそばにいなくていいのね」とリラが呼び札を掲げました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

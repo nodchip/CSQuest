@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-pass-the-instrument-to-one-responsible-workbench":[["move","west","run","east","run"],["keep","fail","run","return","fail","run"],["borrow","east","run","end","east","run","move","east","run"]],
+  "workshop-choose-who-may-read-and-who-must-wait-to-write":[["a","b","write","run","leaveA","leaveB","write","run"],["sequence","start","change","check","run","oldCopy","start","change","check","run","reenter","start","change","check","run"],["spin","tick","tick","tick","run","sleep","tick","tick","tick","run"]],
   "workshop-publish-a-new-record-without-changing-the-copy-being-read":[["overwrite","publish","read","run","copy","publish","read","run"],["copy","other","apply","run","copy","apply","run"],["lock","hold","publish","run","release","publish","retire","run","finish","retire","run"]],
   "workshop-see-who-can-finish-while-the-shared-work-progresses":[["a","run","c","a","run"],["rival","attempt","run","own","attempt","run"],["priority","serve","serve","run","arrival","serve","run"]],
   "workshop-return-the-key-before-asking-for-outside-help":[["manual","take","interrupt","run","scope","take","interrupt","run"],["take","copy","ask","run","release","ask","run"],["copy","release","ask","change","take","apply","run","copy","release","ask","take","apply","run"]],

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resourceOwnershipTransfer} from '../src/workshop-pass-the-instrument-to-one-responsible-workbench.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-pass-the-instrument-to-one-responsible-workbench";
+ const trials=[[[["move","west","run"],"西の手元には量りがない"],[["east","run"],"東で荷を量った"]],[[["keep","fail","run"],"量りが東に残り、次の係は借りられない"],[["return","fail","run"],"仕事は中断したが、量りは棚に戻った"]],[[["borrow","east","run"],"東は一時だけ使い、西が返す"],[["end","east","run"],"借りる約束は終わり、東は使えない"],[["move","east","run"],"東が引き受け、使って返せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

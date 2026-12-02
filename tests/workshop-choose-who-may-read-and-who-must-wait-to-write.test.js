@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readWriteLocksAndAlternatives} from '../src/workshop-choose-who-may-read-and-who-must-wait-to-write.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-who-may-read-and-who-must-wait-to-write";
+ const trials=[[[["a","b","write","run"],"二人が読んでいるので書き手は待つ"],[["leaveA","leaveB","write","run"],"読み手がいなくなり、書き手が一人で使う"]],[[["sequence","start","change","check","run"],"読む間に数が変わり、読み直す"],[["oldCopy","start","change","check","run"],"読み手は前の控えの7を使える"],[["reenter","start","change","check","run"],"同じ係はもう一度取れたが、別の係は待つ"]],[[["spin","tick","tick","tick","run"],"一番の係が次。確かめに行った回数は3"],[["sleep","tick","tick","tick","run"],"一番の係が次。確かめに行った回数は1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
