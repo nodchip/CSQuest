@@ -1,4 +1,4 @@
-# 手当てに必要な荷物を送る道が決まりました
+# 雨のあとも包帯を早く届けよう
 
 CS2023 の AL-SEP を扱う。物資配送に使うデータと探索手順を選び、時間と通行条件を添えて経路を説明した。
 
@@ -11,3 +11,7 @@ CS2023 の AL-SEP を扱う。物資配送に使うデータと探索手順を�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-SEP 対応表](coverage-al-sep.md)
 - [固定経路を進む既存の操作](route-method-journey-audit.md)
+
+## ???????
+
+各道の時間を合計し、先に見つけた順と最短の候補順を比較する。橋を閉じた後に再計算して所要時間を更新する。
