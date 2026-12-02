@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {validateMockLanguageReply} from '../src/workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant";
+ const trials=[[[["note","keep","request","run"],"原本の欄がない"],[["columns","guess","request","run"],"東港／09:50／東の原本"],[["keep","request","run"],"東港／未定／東の原本"]],[[["form","run"],"必要な欄がそろった"],[["sources","publish","run"],"原本と違う時刻があるので掲示を保留した"],[["correct","form","sources","publish","run"],"西港09:35、東港は未定として掲示した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

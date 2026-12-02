@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant":[["note","keep","request","run","columns","guess","request","run","keep","request","run"],["form","run","sources","publish","run","correct","form","sources","publish","run"]],
+  "workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases":[["tickets:plain","run","tickets:repeat","run","tickets:blank","run"],["size:1","tickets:repeat","run","size:20","run","tickets:blank","run"]],
   "workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes":[["each","stroke","run","last","stroke","run","batch","stroke","run"],["move","move","run","place","run","undo","run"]],
   "workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase":[["four","play","run","four","one","three","play","run"],["loud","mix","run","quiet","mix","run"]],
   "workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset":[["mode:count","run","mode:rate","run"],["bars:rate","scale:count","table:count","run","scale:rate","run","table:rate","run"]],
