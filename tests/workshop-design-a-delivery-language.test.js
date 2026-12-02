@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopDesignADeliveryLanguageTrials} from '../src/workshop-design-a-delivery-language.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-design-a-delivery-language";
+ const trials=[[[["run"],"包みの点検 なし"],[["method:steps","run"],"包みの点検 あり"]],[[["run"],"札の点検 品と村の位置が違う"],[["layout:missing","run"],"札の点検 村が書いていない"],[["layout:normal","run"],"札の点検 受け付けた"]],[[["run"],"道具がした仕事 取る → 包む → 移動する → 渡す"],[["method:reverse","run"],"道具がした仕事 この順では動けない"]],[[["run"],"依頼と照らす 品が違う"],[["herb:moon","place:mountain","run"],"依頼と照らす 行き先が違う"],[["place:river","run"],"依頼と照らす 川の村に月草が届いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

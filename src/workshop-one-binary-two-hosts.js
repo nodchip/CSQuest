@@ -1,10 +1,12 @@
 // Clang wasm32 build of: int adjust(int qty) { return qty * 2 + 1; }
 // The fixed host exercise only accepts integers from -100 through 100.
 const bytes=Uint8Array.from(atob('AGFzbQEAAAABBgFgAX8BfwMCAQAFAwEAAQcTAgZtZW1vcnkCAAZhZGp1c3QAAAoMAQoAIABBAXRBAXIL'),char=>char.charCodeAt(0));
-const wasm=new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports;
-function adjust(value){
- return Number.isInteger(value)&&value>=-100&&value<=100?String(wasm.adjust(value)):'受け付けない';
+const compiled=new WebAssembly.Module(bytes);
+export function createAdjust(){
+ const run=new WebAssembly.Instance(compiled).exports.adjust;
+ return value=>Number.isInteger(value)&&value>=-100&&value<=100?String(run(value)):'受け付けない';
 }
+export const adjust=createAdjust();
 const boundary={
  caption:'JavaScript の見本から、C の見本で作った部品へ数を渡す',
  columns:['渡す値','受け取る型と範囲に合うか','結果'],

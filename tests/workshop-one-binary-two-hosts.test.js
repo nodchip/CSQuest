@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopOneBinaryTwoHostsTrials} from '../src/workshop-one-binary-two-hosts.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-one-binary-two-hosts";
+ const trials=[[[["run"],"返った数 -3"],[["card:zero","run"],"返った数 1"],[["card:four","run"],"返った数 9"],[["card:text","run"],"返った数 受け付けない"],[["card:fraction","run"],"返った数 受け付けない"]],[[["run"],"部品からの返事 名前が見つからない"],[["label:known","run"],"部品からの返事 数の札に替えてほしい"],[["card:number","run"],"部品からの返事 9"]],[[["run"],"三枚の答え -3、1、9"],[["place:hill","run"],"三枚の答え -3、1、9"]],[[["run"],"点検 台に取り付けた"],[["place:old","run"],"点検 台の受け入れ口が合わない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

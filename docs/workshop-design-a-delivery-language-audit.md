@@ -1,14 +1,10 @@
-# 配達の仕事に合う言葉と、動く決まりを作る
+# 配達の札を組み、薬草を届けよう
 
-CS2023 の FPL-Design を扱う。配達の要求から、小さな言語の文法と実行規則を選び、適合する文、品違い、構文違いを試す。
+CS2023 の FPL-Design を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 領域の要件 | 品と行き先を短く示し、動き四つを共用 | 既存の配達の模型を再利用 |
-| 構文と意味 | 決めた順序で読み、四つの動きを順に実行 | 小さな構文解析と、固定の実行規則をゲームで実行 |
-| 評価 | 正しい札、順番違い、文法は合うが要求と品が違う札 | 同じ依頼と照合 |
+## 検証の根拠
 
-二種類の品と村、固定の文法と実行規則を扱う。任意の配達条件、実言語の仕様全体、自由な文法や実装は直接評価しない。
+品と行き先で既存の配達模型を動かし、途中で指定できる点検、構文の判定、実行規則、依頼との照合を別々に確かめる。固定の二種類と二つの村に限り、任意の言語の設計は直接評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [IBM Research, external domain-specific language](https://research.ibm.com/publications/software-design-using-uml-for-empowering-end-users-with-an-external-domain-specific-language)

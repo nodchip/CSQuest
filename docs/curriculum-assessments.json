@@ -757,15 +757,16 @@
       }
     },
     "FPL-Design:学習成果:Non-core:1": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-fpl-design-orthogonality.md",
       "row_sha256": "efc034edba27fe031faaaf8323cc9e466820cbbd0ba15bf1b04cb87483c05b58",
       "files": {
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
         "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
-        "src/workshop-one-binary-two-hosts.js": "0b2cce00104df0570a21d9eaa2c68356637a48fb44635f638ca09eff4fa12ca6",
-        "tests/workshop-one-binary-two-hosts.test.js": "f68c0909bd778fa14697c96e3572bea31b4ca1edd70ffae4a20475241b019354"
+        "src/workshop-one-binary-two-hosts.js": "3cb72c2aa9efdc7ea85e19e6e6bdafbf34ae5be4df9078a1f09079644853fd33",
+        "tests/workshop-one-binary-two-hosts.test.js": "a25b10452cae2d4ad52fc511acc441156ed797498018e2ba8f349a56b7d6b3f5",
+        "src/workshop-delivery-and-machines.js": "df5b56da4b9cf972d000ae23191caed86d2fbe968597f441e8a3aabede1897ab"
       }
     },
     "FPL-Systems:トピック:CS Core:6c": {

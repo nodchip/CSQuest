@@ -1,6 +1,6 @@
-const basic={build:20,run:14};
-const tuned={build:40,run:6};
-const cost=(plan,repeats)=>plan.build+plan.run*repeats;
+export const basic={build:20,run:14};
+export const tuned={build:40,run:6};
+export const cost=(plan,repeats)=>plan.build+plan.run*repeats;
 const totals={
  caption:'翻訳を一度行い、同じ処理を1回または10回使った場合',
  columns:['実行回数','軽い翻訳の合計','時間を掛けて翻訳する合計'],
@@ -15,7 +15,7 @@ const efficiency={
   ['測る条件をそろえる','入力、実行回数、電力と時間、含める装置を決める'],
  ],
 };
-const emitted=(energy,gramsPerKwh)=>(energy/3600000*gramsPerKwh).toFixed(4)+' g';
+export const emitted=(energy,gramsPerKwh)=>(energy/3600000*gramsPerKwh).toFixed(4)+' g';
 const carbon={
  caption:'同じ100 Jを使っても、電力の供給の違いで推定する排出量は変わる',
  columns:['電力1 kWh当たりの排出量','使うエネルギー','運転中の推定排出量'],

@@ -2,12 +2,12 @@ import {deliveryLanguageCreate,deliveryLanguageHerbs,deliveryLanguagePlaces,deli
 const names=labels=>new Map(Object.entries(labels).map(([id,label])=>[label,id]));
 const herbs=names(deliveryLanguageHerbs);
 const places=names(deliveryLanguagePlaces);
-function parse(source){
+export function parse(source){
  const [operation,herb,place,...rest]=source.trim().split(/\s+/u);
  if(operation!=='届ける'||!herbs.has(herb)||!places.has(place)||rest.length)return null;
  return {herb:herbs.get(herb),place:places.get(place)};
 }
-function run(source){
+export function run(source){
  const command=parse(source);
  if(!command)return ['受け付けない','実行なし'];
  const state=deliveryLanguageCreate();
