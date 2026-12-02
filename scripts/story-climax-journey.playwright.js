@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action":[["report", "report", "run", "old", "run", "ask", "reply", "run"], ["request", "accept", "move", "run", "cancel", "run", "stop", "run", "request", "accept", "old", "run", "move", "move", "move", "run"]],
+  "workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path":[["verify", "move", "run", "person", "move", "run", "blind", "move", "run", "hand", "run"], ["run", "clear", "move", "run", "verify", "move", "run"]],
   "workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it":[["shoulder:0", "elbow:0", "run", "elbow:90", "run", "shoulder:90", "elbow:-90", "run"], ["target:near", "bend:left", "run", "bend:right", "run", "target:far", "run"]],
   "workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder":[["edge", "3", "try", "run", "middle", "5", "try", "run", "1", "try", "run", "3", "try", "run"], ["grasp", "fast", "run", "lower", "run", "grasp", "slow", "run"]],
   "workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked":[["find", "run", "move", "run", "move", "move", "move", "move", "move", "move", "run"], ["find", "move", "move", "move", "move", "block-east", "move", "run", "find", "move", "move", "move", "move", "move", "run", "reset", "block-east", "block-north", "find", "run"]],
