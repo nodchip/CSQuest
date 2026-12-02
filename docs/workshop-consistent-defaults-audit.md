@@ -1,14 +1,10 @@
-# 操作の組合せと、省略したときの動きを決める
+# 控えの並べ方と書き込みを別々に決めよう
 
-CS2023 の FPL-Pragmatics を扱う。表示順と記録方法を工房の条件に合わせて選ぼう。
+CS2023 の FPL-Pragmatics を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 直交性 | 四つの組合せを列挙 | JavaScriptで実行 |
-| 既定値 | 省略、片方、両方を指定 | JavaScriptの分割代入の既定値 |
-| 評価 | 動く組、省略時の動き、実測が必要な項目を区別 | 固定の同じ条件で両案を照合 |
+## 検証の根拠
 
-二種類の指定と小さな設計の比較。設計全般や実際の利用者・実行時間の測定、自由な議論は直接評価しない。
+確認と書込み、二つの順を選び、保存値と表示を分けて比較する。省略の全四パターンと、組を制限する案の実際の結果を計算する。使いやすさや性能の測定を検証済み範囲に含めない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [ECMAScript binding patterns](https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html#sec-destructuring-binding-patterns)

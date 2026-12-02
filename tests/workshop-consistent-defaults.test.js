@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopConsistentDefaultsTrials} from '../src/workshop-consistent-defaults.js';
@@ -24,4 +25,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-consistent-defaults";
+ const trials=[[[["run"],"帳面を書き換えた いいえ"],[["order:name","run"],"並んだ札 灯り → 道"],[["action:write","run"],"帳面を書き換えた はい"],[["order:arrival","run"],"並んだ札 道 → 灯り"]],[[["run"],"行った仕事 確認だけ、並べ方 受付順"],[["order:name","run"],"行った仕事 確認だけ、並べ方 名前順"],[["action:write","order:skip","run"],"行った仕事 記録する、並べ方 受付順"],[["order:name","run"],"行った仕事 記録する、並べ方 名前順"]],[[["run"],"使える組 3組、省略して書き込む はい"],[["design:separate","run"],"使える組 4組、省略して書き込む いいえ"]],[[["run"],"帳面に残せること 確認した動き"],[["focus:ease","run"],"帳面に残せること 使う人の試験が必要"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,7 +1,7 @@
 const actions=['確認だけ','記録する'];
 const orders=['受付順','名前順'];
 const combinations=actions.flatMap(action=>orders.map(order=>[action,order]));
-function supports(action,order){
+export function supports(action,order){
  return action!=='確認だけ'||order!=='名前順';
 }
 const orthogonal={
@@ -9,7 +9,7 @@ const orthogonal={
  columns:['操作','表示順','組を制限する案','独立して選べる案'],
  rows:combinations.map(([action,order])=>[action,order,supports(action,order)?'使用できる':'使用できない','使用できる']),
 };
-function proposed({action='確認だけ',order='受付順'}={}){
+export function proposed({action='確認だけ',order='受付順'}={}){
  return [action,order];
 }
 const defaultTests={

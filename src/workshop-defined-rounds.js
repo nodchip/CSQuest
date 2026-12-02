@@ -1,9 +1,9 @@
-function prior(limit){
+export function prior(limit){
  let count=0;
  while(count<limit)count++;
  return count;
 }
-function afterwards(limit){
+export function afterwards(limit){
  let count=0;
  do{
   count++;
@@ -15,7 +15,7 @@ const checking={
  columns:['必要な回数','先に条件を確認する','作業後に条件を確認する'],
  rows:[0,1,3].map(limit=>[String(limit),String(prior(limit)),String(afterwards(limit))]),
 };
-const pieces=['通常','読めない','通常','破損','通常'];
+export const pieces=['通常','読めない','通常','破損','通常'];
 function review(){
  const trace=[];
  for(const [i,tag] of pieces.entries()){

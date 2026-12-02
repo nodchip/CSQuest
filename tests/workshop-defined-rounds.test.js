@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopDefinedRoundsTrials} from '../src/workshop-defined-rounds.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-defined-rounds";
+ const trials=[[[["run"],"実際の見回り 0回"],[["when:after","run"],"実際の見回り 1回"],[["limit:three","run"],"実際の見回り 3回"]],[[["run"],"記録した札 1、終えた札 2"],[["unread:skip","run"],"記録した札 1、3、終えた札 4"],[["broken:skip","run"],"記録した札 1、3、5"]],[[["work","run"],"次にすること 初めの回数を決める"],[["begin","test","work","run"],"終えた見回り 1回"],[["count","test","work","count","test","run"],"見回りは終わり はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

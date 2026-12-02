@@ -14,14 +14,14 @@ const associativity={
   ['右から結び付く','4 − (2 − 1)',String(4-(2-1))],
  ],
 };
-function callOrder(){
+export function callOrder(addFirst=false){
  const trace=[];
  const mark=n=>{trace.push(n);return n;};
- const value=mark(2)+mark(3)*mark(4);
+ const value=addFirst?(mark(2)+mark(3))*mark(4):mark(2)+mark(3)*mark(4);
  return {trace,value};
 }
 const calls=callOrder();
-function difference(rightFirst){
+export function difference(rightFirst){
  let stock=4;
  const read=()=>stock;
  const add=()=>++stock;

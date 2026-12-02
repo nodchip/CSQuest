@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-changing-language-needs":[["run","layout:changed","run","find:mark","run"],["ask","run","local","run","arrive","continue","run"],["run","tool:count","run"]],
+  "workshop-consistent-defaults":[["run","order:name","run","action:write","run","order:arrival","run"],["run","order:name","run","action:write","order:skip","run","order:name","run"],["run","design:separate","run"],["run","focus:ease","run"]],
+  "workshop-defined-rounds":[["run","when:after","run","limit:three","run"],["run","unread:skip","run","broken:skip","run"],["work","run","begin","test","work","run","count","test","work","count","test","run"]],
+  "workshop-expression-rules":[["run","group:add","run"],["run","group:right","run"],["run","group:add","run"],["run","order:grow","run"]],
   "workshop-writing-as-pattern-or-rule":[["run","card:map","run","card:short","run","card:extra","run"],["run","card:map","run","card:extra","run"],["run","mode:calculate","run","stock:nine","run"],["run","tool:sort","run","task:increase","tool:add","run"]],
   "workshop-checked-stock-rules":[["run","amount:one","run"],["run","work:negative","run","work:normal","run"],["run","gate:check","run","value:good","run"]],
   "workshop-task-languages":[["run","threshold:four","sort:bright","run"],["run","columns:both","run"],["run","level:edge","run","level:bright","run"],["run","mode:previous","run"],["run","rule:both","run","request:yes","run","ready:no","run","request:no","run"]],

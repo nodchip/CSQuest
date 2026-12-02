@@ -513,10 +513,6 @@ import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
 import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
 import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
-import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
-import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
-import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
-import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7453,20 +7449,6 @@ const operationTrials={
  "fpl-workshop-delayed-decisions-timing":{button:'workshop-delayed-decisions-trial',label:"値を求める時点を比べる",success:"どの側の操作を呼ぶか確認できました。",run:workshopDelayedDecisionsTrials.timing.run,reference:workshopDelayedDecisionsTrials.timing.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-delayed-decisions-unused":{button:'workshop-delayed-decisions-trial',label:"必要な側だけ実行する",success:"使わない処理を呼ばずに点灯できました。",run:workshopDelayedDecisionsTrials.unused.run,reference:workshopDelayedDecisionsTrials.unused.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-delayed-decisions-streams":{button:'workshop-delayed-decisions-trial',label:"必要な個数だけ値を作る",success:"全体を待たずに必要な値を取り出せました。",run:workshopDelayedDecisionsTrials.streams.run,reference:workshopDelayedDecisionsTrials.streams.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-expression-rules-precedence":{button:'workshop-expression-rules-trial',label:"優先した演算と結果を照合する",success:"まとまりと値が変わることを確認できました。",run:workshopExpressionRulesTrials.precedence.run,reference:workshopExpressionRulesTrials.precedence.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-expression-rules-associativity":{button:'workshop-expression-rules-trial',label:"同じ演算のまとまりを変えて試す",success:"向きと結果の関係が分かりました。",run:workshopExpressionRulesTrials.associativity.run,reference:workshopExpressionRulesTrials.associativity.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-expression-rules-evaluation":{button:'workshop-expression-rules-trial',label:"呼出しの順と計算の順を比べる",success:"途中の記録を確認できました。",run:workshopExpressionRulesTrials.evaluation.run,reference:workshopExpressionRulesTrials.evaluation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-expression-rules-cases":{button:'workshop-expression-rules-trial',label:"違いが現れる式を選ぶ",success:"規則に合う比較ができました。",run:workshopExpressionRulesTrials.cases.run,reference:workshopExpressionRulesTrials.cases.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-defined-rounds-checking":{button:'workshop-defined-rounds-trial',label:"条件を調べる時点を選ぶ",success:"最初の条件が偽のときの違いを確かめました。",run:workshopDefinedRoundsTrials.checking.run,reference:workshopDefinedRoundsTrials.checking.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-defined-rounds-control":{button:'workshop-defined-rounds-trial',label:"飛ばす指示と終える指示を選ぶ",success:"その後に調べる札が分かりました。",run:workshopDefinedRoundsTrials.control.run,reference:workshopDefinedRoundsTrials.control.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-defined-rounds-definitions":{button:'workshop-defined-rounds-trial',label:"繰り返しを小さな手順に分ける",success:"回数指定の動きを定義できました。",run:workshopDefinedRoundsTrials.definitions.run,reference:workshopDefinedRoundsTrials.definitions.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-consistent-defaults-orthogonal":{button:'workshop-consistent-defaults-trial',label:"独立した指定を組み合わせる",success:"四つの組を選べました。",run:workshopConsistentDefaultsTrials.orthogonal.run,reference:workshopConsistentDefaultsTrials.orthogonal.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-consistent-defaults-defaultTests":{button:'workshop-consistent-defaults-trial',label:"省略した部分の既定値を選ぶ",success:"指定の影響を確かめられました。",run:workshopConsistentDefaultsTrials.defaultTests.run,reference:workshopConsistentDefaultsTrials.defaultTests.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-consistent-defaults-evidence":{button:'workshop-consistent-defaults-trial',label:"設計を同じ条件で試す",success:"条件と結果から案を選べました。",run:workshopConsistentDefaultsTrials.evidence.run,reference:workshopConsistentDefaultsTrials.evidence.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-consistent-defaults-evaluation":{button:'workshop-consistent-defaults-trial',label:"結果と残る調査を選ぶ",success:"確かめた範囲を記録できました。",run:workshopConsistentDefaultsTrials.evaluation.run,reference:workshopConsistentDefaultsTrials.evaluation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-changing-language-needs-needs":{button:'workshop-changing-language-needs-trial',label:"変わった要求に合う機能を選ぶ",success:"要求と表現を結び付けられました。",run:workshopChangingLanguageNeedsTrials.needs.run,reference:workshopChangingLanguageNeedsTrials.needs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-changing-language-needs-waiting":{button:'workshop-changing-language-needs-trial',label:"待つ間にできる処理を選ぶ",success:"再開までに進められる仕事が分かりました。",run:workshopChangingLanguageNeedsTrials.waiting.run,reference:workshopChangingLanguageNeedsTrials.waiting.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-changing-language-needs-paradigms":{button:'workshop-changing-language-needs-trial',label:"問題に合う考え方を選ぶ",success:"表したいことに合う考え方を選べました。",run:workshopChangingLanguageNeedsTrials.paradigms.run,reference:workshopChangingLanguageNeedsTrials.paradigms.reference,draw:drawNoticeLogicTable},
 
 
 
