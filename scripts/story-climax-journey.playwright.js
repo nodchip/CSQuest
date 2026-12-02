@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move":[["job:lift","tool:arm","run","job:carry","run","tool:cart","run","job:read","tool:reader","run"],["floor:dry","pace:2","run","floor:slick","pace:4","run","pace:2","run"]],
+  "workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation":[["tool:device","load:idle","run","load:busy","run","tool:desk","load:idle","run"],["source:desk","run","source:ready","bridge:raw","run","bridge:convert","run","source:late","run","source:missing","run"]],
   "workshop-center-a-lantern-with-new-images-after-each-move":[["light:left", "run", "light:right", "run", "light:outside", "run"], ["mode:fresh", "count:1", "run", "count:3", "run", "mode:old", "run"], ["mode:old", "run", "mode:stop", "run", "mode:look", "run"]],
   "workshop-share-which-branch-was-seen-before-two-robots-cross":[["records:old", "run", "records:updated", "run", "records:cleared", "run"], ["plan:center", "run", "plan:swap", "run", "plan:clear", "run"], ["west:old", "east:open", "run", "west:current", "east:blocked", "run", "east:open", "run"]],
   "workshop-wire-sensors-motors-and-rules-into-a-courier":[["scene:clear", "link:rule", "run", "scene:box", "run", "link:direct", "run", "scene:fog", "link:rule", "run"], ["lamp:left", "wires:cross", "run", "lamp:right", "run", "wires:straight", "run"], ["rule:wait", "hall:clear", "run", "rule:plan", "run", "rule:both", "run", "hall:blocked", "run"]],

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {robotLanguageLibraryFit} from '../src/workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player uses the simulated results before continuing',()=>{
+ const id="workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation";
+ const trials=[[[["tool:device","load:idle","run"],"車輪に知らせが届いた"],[["load:busy","run"],"知らせが間に合わない"],[["tool:desk","load:idle","run"],"札が箱に収まらない"]],[[["source:desk","run"],"棚までの指示が出た"],[["source:ready","bridge:raw","run"],"棚を越す指示が出た"],[["bridge:convert","run"],"進めると判断した距離 4目盛り"],[["source:late","run"],"その場で止まって知らせを待つ"],[["source:missing","run"],"受け取った距離 知らせなし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
