@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {valleyBoidSteering} from '../src/workshop-guide-a-flock-with-three-local-steering-rules.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-guide-a-flock-with-three-local-steering-rules";
+ const trials=[[[["separate","run"],"進路を変える量 (-1, 0)"],[["align","run"],"進路を変える量 (-0.5, 0.5)"],[["gather","run"],"進路を変える量 (0.5, 1)"]],[[["measure","run"],"変更後の長さ 2.5"],[["limit","measure","run"],"使う矢印 (-1.6, 1.2)"],[["fly","run"],"見ていた鳥の位置 (-0.6, 1.2)"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
