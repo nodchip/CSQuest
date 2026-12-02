@@ -1,6 +1,6 @@
 const workers=['北','南'];
-const stateName=active=>active.length?active.join('、'):'空き';
-function successor(active,allowOverlap){
+export const stateName=active=>active.length?active.join('、'):'空き';
+export function successor(active,allowOverlap){
  const transitions=[];
  for(const who of workers){
   if(!active.includes(who)&&(allowOverlap||active.length===0)){
@@ -10,7 +10,7 @@ function successor(active,allowOverlap){
  }
  return transitions;
 }
-function explore(allowOverlap){
+export function explore(allowOverlap){
  const states=new Map([['空き',[]]]),queue=[[]];
  for(const current of queue){
   for(const {event,state} of successor(current,allowOverlap)){

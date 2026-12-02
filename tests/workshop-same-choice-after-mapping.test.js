@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSameChoiceAfterMappingTrials} from '../src/workshop-same-choice-after-mapping.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-same-choice-after-mapping";
+ const trials=[[[["run"],"返った側 左"],[["size:large","run"],"返った側 左"],[["tool:size","run"],"返った側 右"]],[[["run"],"先に選ぶと 100、先に写すと 100"],[["tool:size","run"],"先に選ぶと 100、先に写すと 200"]],[[["run"],"返った札 灯り"],[["side:right","run"],"返った札 地図"]],[[["run"],"大きい札でも同じ側 はい"],[["tool:size","run"],"大きい札でも同じ側 いいえ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

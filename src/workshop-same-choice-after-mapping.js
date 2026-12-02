@@ -1,7 +1,7 @@
-const pair=[1,2];
-const convert=n=>n*100;
-const chooseLeft=([left])=>left;
-const byWidth=([left,right],bytes)=>bytes===1?left:right;
+export const pair=[1,2];
+export const convert=n=>n*100;
+export const chooseLeft=([left])=>left;
+export const byWidth=([left,right],bytes)=>bytes===1?left:right;
 function paths(run){
  return [convert(run(pair,1)),run(pair.map(convert),8)].map(String);
 }

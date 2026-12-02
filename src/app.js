@@ -498,10 +498,6 @@ import {workshopLanguageTranslationCostsTrials} from "./workshop-language-transl
 import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
-import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
-import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
-import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
-import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7381,23 +7377,6 @@ const operationTrials={
  "fpl-workshop-choose-a-verification-method-evidence":{button:'workshop-choose-a-verification-method-trial',label:"得た根拠と残る確認を区別する",success:"結果を使える範囲が分かりました。",run:workshopChooseAVerificationMethodTrials.evidence.run,reference:workshopChooseAVerificationMethodTrials.evidence.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-verification-method-plan":{button:'workshop-choose-a-verification-method-trial',label:"検証を開発の進め方に組み込む",success:"変更後の再確認まで選べました。",run:workshopChooseAVerificationMethodTrials.plan.run,reference:workshopChooseAVerificationMethodTrials.plan.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-verification-method-effort":{button:'workshop-choose-a-verification-method-trial',label:"確かめたい性質と作業量で優先する",success:"検査を先に行う理由と残る対応を選べました。",run:workshopChooseAVerificationMethodTrials.effort.run,reference:workshopChooseAVerificationMethodTrials.effort.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-witness-in-tests-cases":{button:'workshop-witness-in-tests-trial',label:"同じ入力で修正前後を試す",success:"違反が現れる境目の値を見つけられました。",run:workshopWitnessInTestsTrials.cases.run,reference:workshopWitnessInTestsTrials.cases.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-witness-in-tests-constraint":{button:'workshop-witness-in-tests-trial',label:"制約検査器の入力と結果を調べる",success:"違反する値の有無を条件から調べられました。",run:workshopWitnessInTestsTrials.constraint.run,reference:workshopWitnessInTestsTrials.constraint.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-witness-in-tests-replay":{button:'workshop-witness-in-tests-trial',label:"見つけた反例を回帰試験へ残す",success:"更新後も同じ例を検査できました。",run:workshopWitnessInTestsTrials.replay.run,reference:workshopWitnessInTestsTrials.replay.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-witness-in-tests-integration":{button:'workshop-witness-in-tests-trial',label:"開発時に行う検査の組を選ぶ",success:"三つの確認を変更時に繰り返す手順を選べました。",run:workshopWitnessInTestsTrials.integration.run,reference:workshopWitnessInTestsTrials.integration.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-allocation-with-proof-specification":{button:'workshop-allocation-with-proof-trial',label:"配分の三つの約束を選ぶ",success:"検査する仕様を選べました。",run:workshopAllocationWithProofTrials.specification.run,reference:workshopAllocationWithProofTrials.specification.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-allocation-with-proof-proof":{button:'workshop-allocation-with-proof-trial',label:"仕様を示す場合分けを選ぶ",success:"二つの場合の根拠を説明できました。",run:workshopAllocationWithProofTrials.proof.run,reference:workshopAllocationWithProofTrials.proof.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-allocation-with-proof-results":{button:'workshop-allocation-with-proof-trial',label:"証明した道具を例で試す",success:"結果が仕様に合うことを照合できました。",run:workshopAllocationWithProofTrials.results.run,reference:workshopAllocationWithProofTrials.results.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-allocation-with-proof-quantifiers":{button:'workshop-allocation-with-proof-trial',label:"入力と結果をつなぐ型を選ぶ",success:"結果に根拠を添える型を選べました。",run:workshopAllocationWithProofTrials.quantifiers.run,reference:workshopAllocationWithProofTrials.quantifiers.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-allocation-with-proof-failures":{button:'workshop-allocation-with-proof-trial',label:"反例から必要な条件を確かめる",success:"誤った案が満たさない条件を確認できました。",run:workshopAllocationWithProofTrials.failures.run,reference:workshopAllocationWithProofTrials.failures.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-worker-at-a-time-specification":{button:'workshop-one-worker-at-a-time-trial',label:"状態と守る性質の仕様を選ぶ",success:"初期状態と操作、検査する性質を選べました。",run:workshopOneWorkerAtATimeTrials.specification.run,reference:workshopOneWorkerAtATimeTrials.specification.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-worker-at-a-time-states":{button:'workshop-one-worker-at-a-time-trial',label:"到達できる状態を検査する",success:"二つの案の状態を比べられました。",run:workshopOneWorkerAtATimeTrials.states.run,reference:workshopOneWorkerAtATimeTrials.states.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-worker-at-a-time-counterexample":{button:'workshop-one-worker-at-a-time-trial',label:"性質を破る操作の列を選ぶ",success:"違反する場所までの順を再現できました。",run:workshopOneWorkerAtATimeTrials.counterexample.run,reference:workshopOneWorkerAtATimeTrials.counterexample.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-worker-at-a-time-refinement":{button:'workshop-one-worker-at-a-time-trial',label:"モデルの状態を実装の記録へ対応づける",success:"実装の記録と仕様の関係を説明できました。",run:workshopOneWorkerAtATimeTrials.refinement.run,reference:workshopOneWorkerAtATimeTrials.refinement.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-same-choice-after-mapping-assumptions":{button:'workshop-same-choice-after-mapping-trial',label:"型から推論する前提を選ぶ",success:"型に依らない振る舞いの条件を確認しました。",run:workshopSameChoiceAfterMappingTrials.assumptions.run,reference:workshopSameChoiceAfterMappingTrials.assumptions.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-same-choice-after-mapping-mappings":{button:'workshop-same-choice-after-mapping-trial',label:"値を写す前後の選択を比べる",success:"型の情報を使う場合の反例も確認できました。",run:workshopSameChoiceAfterMappingTrials.mappings.run,reference:workshopSameChoiceAfterMappingTrials.mappings.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-same-choice-after-mapping-theorem":{button:'workshop-same-choice-after-mapping-trial',label:"値の対応を使って結果を導く",success:"手本の結果から、同じ側を返す理由を説明できました。",run:workshopSameChoiceAfterMappingTrials.theorem.run,reference:workshopSameChoiceAfterMappingTrials.theorem.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-same-choice-after-mapping-limits":{button:'workshop-same-choice-after-mapping-trial',label:"型から判断できる範囲を選ぶ",success:"推論を使える前提を確認できました。",run:workshopSameChoiceAfterMappingTrials.limits.run,reference:workshopSameChoiceAfterMappingTrials.limits.reference,draw:drawNoticeLogicTable},
 
 
 

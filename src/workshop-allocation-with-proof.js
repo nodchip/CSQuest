@@ -1,9 +1,10 @@
-function allocate(capacity,wanted){
+export function allocate(capacity,wanted){
  const sent=Math.min(capacity,wanted);
  return [sent,capacity-sent];
 }
-function meets(capacity,wanted,[sent,remaining]){
- return sent+remaining===capacity&&sent<=wanted&&(sent===wanted||remaining===0);
+export function meets(capacity,wanted,[sent,remaining]){
+ return Number.isInteger(sent)&&Number.isInteger(remaining)&&sent>=0&&remaining>=0&&
+  sent+remaining===capacity&&sent<=wanted&&(sent===wanted||remaining===0);
 }
 const results={
  caption:'使える個数と希望した個数から、渡す分と残す分を決める',

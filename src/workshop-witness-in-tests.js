@@ -1,5 +1,5 @@
-const earlier=n=>n>=2?n-3:n+2;
-const fixed=n=>n>=3?n-3:n+2;
+export const earlier=n=>n>=2?n-3:n+2;
+export const fixed=n=>n>=3?n-3:n+2;
 const inputs=[0,1,2,3,8];
 const cases={
  caption:'一つの境目を変える前と後で、同じ入力を試す',

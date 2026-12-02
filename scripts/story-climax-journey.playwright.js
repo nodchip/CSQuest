@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-same-choice-after-mapping":[["run","size:large","run","tool:size","run"],["run","tool:size","run"],["run","side:right","run"],["run","tool:size","run"]],
+  "workshop-one-worker-at-a-time":[["run","start:both","run"],["run","rule:loose","run"],["north","run","south","run"],["north","run","south","run","leave","run","south","run"]],
+  "workshop-allocation-with-proof":[["run","rule:fit","run"],["run","order:surplus","run"],["run","order:empty","run","order:equal","run"],["run","order:surplus","run"],["run","order:surplus","run"]],
+  "workshop-witness-in-tests":[["run","version:new","run","input:three","run"],["run","version:new","run"],["search","run","save","run","repair","retry","run"],["run","version:new","run"]],
   "workshop-functions-with-free-names":[["run","label:fresh","run"],["run","turns:two","run"],["advance","run","advance","advance","run","advance","run"]],
   "workshop-induction-through-trees":[["run","leaf:four","run"],["run","join:both","run"],["run","tree:three","run"],["run","rule:times","run"]],
   "workshop-types-along-a-step":[["run","left:signal","run"],["advance","run","advance","run"],["run","card:jam","run","card:work","run"],["run","card:flag","run"]],
