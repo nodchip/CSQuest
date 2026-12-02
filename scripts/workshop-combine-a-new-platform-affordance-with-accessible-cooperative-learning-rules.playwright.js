@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,51 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/場の特徴を使い、協力して水の行き先を見つける遊びを組み立てよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("遊ぶ人が何を考え、どう結果を確かめるかを設計します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("道具の特徴を、学ぶことと遊ぶ人が行うことに結びつけます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("楽しく遊べることと、学べたことを別の観測で確認します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ゲーム技術は学習や訓練、表現にも使えます"))throw Error('lesson missing');
+   const id="workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules",lesson="学習ゲームでは、位置に重ねる表示やカメラなどの機能を、学習目標とプレイヤーの行動に結びつけます",trials=[[[["overlay","mark","west","pour","run"],"予想どおり西へ流れた"],[["swap","cards","mark","west","pour","run"],"予想どおり西へ流れた"]],[[["race","west","pour","run"],"速さの点 1点、したこと 予想は西だったが、水は東へ流れた"],[["study","east","pour","run"],"予想どおり東へ流れた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(i===0){
+      const diagram=p.locator('#experiment-picture canvas');
+      if(j===0)await diagram.waitFor();
+      else if(await diagram.count())throw Error('the text map still needs a drawing');
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator('#app').innerText()).includes("前の谷と違って、ここは東が低かったね。札の地図でも同じ高さが読めたよ。"))throw Error('quest ending missing');
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

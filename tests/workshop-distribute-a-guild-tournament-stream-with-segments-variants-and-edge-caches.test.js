@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gameEventStreaming} from '../src/workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player operates and compares results before continuing',()=>{
+ const id="workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches";
+ const trials=[[[["path:steady","quality:detail","caption:same","run"],"絵が止まって待った時間 0拍"],[["path:uneven","run"],"絵が止まって待った時間 4拍"],[["quality:adapt","caption:offset","run"],"ゴールを知らせる札 4番目の絵で表示"],[["caption:same","run"],"ゴールを知らせる札 3番目の絵と同時"]],[[["route:direct","demand:same","run"],"会場が送り出す枚数 1000枚"],[["route:villages","run"],"会場が送り出す枚数 4枚"],[["demand:mixed","run"],"会場が送り出す枚数 8枚"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
