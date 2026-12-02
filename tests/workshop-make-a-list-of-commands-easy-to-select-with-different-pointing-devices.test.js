@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {menuChoiceAndPointer} from '../src/workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices";
+ const trials=[[[["open","next","escape","run"],"続ける場所 道具の一覧を開く札"],[["open","next","choose","run"],"起きたこと 灯りをつけた"],[["route","tab","follow","run"],"起きたこと 広場へ進んだ"]],[[["try","run"],"押し間違い 4 / 6"],[["wide","try","run"],"押し間違い 0 / 6"],[["narrow","mouse","try","run"],"押し間違い 2 / 5"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

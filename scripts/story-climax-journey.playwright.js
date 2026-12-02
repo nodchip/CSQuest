@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices":[["open","next","escape","run","open","next","choose","run","route","tab","follow","run"],["try","run","wide","try","run","narrow","mouse","try","run"]],
+  "workshop-make-an-error-and-its-recovery-visible-without-relying-on-color":[["pointer","run","key","run","named","listen","run"],["submit","run","select","explain","submit","run","place","submit","run"]],
   "workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles":[["turn","run","steady","turn","run","still","pause","run"],["start","run","clear","start","run","intrude","run","seat","start","stop","run"]],
   "workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it":[["cancel","run","confirm","run"],["inspect","run","visible","inspect","run","match","quiet","inspect","run"]],
   "workshop-plan-a-motion-recording-that-can-include-each-performer":[["try","run","wide","try","run","wheel","staff","try","run"],["try","run","rest","try","run","separate","try","run"]],
