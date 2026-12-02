@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited":[["advance","run","advance","run","advance","run"],["flow","run","flow","run","reset","open","flow","run"]],
+  "workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells":[["advance","run","advance","run","short","advance","run"],["long","pour","run","short","pour","run","pour","run"]],
   "workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions":[["measure","run","raise","measure","run","outside","measure","run"],["measure","run","lower","measure","run","shorten","measure","run"]],
   "workshop-move-a-rigid-lantern-and-calculate-its-twist":[["push","run","strong","push","run","left","push","run"],["push","run","below","push","run","middle","push","run"]],
   "workshop-improve-the-valley-plan-by-combining-differences":[["forward","run","back","run"],["spacing","compare","run","width","compare","run"],["first","simulate","run","repeat","run","second","simulate","run"]],
