@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {notebookExecutionAndState} from '../src/workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel";
+ const trials=[[[["prepare","sort","run"],"掲示に残る札 1・2・3"],[["append","run"],"机の札 3・1・2・0、掲示に残る札 1・2・3"],[["sort","run"],"掲示に残る札 0・1・2・3"]],[[["clear","run"],"掲示は昨日のまま残っている"],[["sort","run"],"机に札がないので並べ直せない"],[["prepare","append","sort","seal","run"],"零を足して並べる順を手引きに残した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
