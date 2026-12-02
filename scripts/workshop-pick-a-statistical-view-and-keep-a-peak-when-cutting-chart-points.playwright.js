@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,50 +31,70 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/水位の山を見逃さない図を選んだ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const mustShowChart=async()=>{
-    const reference=p.locator('#new-reference');
-    if(await reference.getByRole('table').count()!==1)throw Error('accessible reference table missing');
-    const chart=reference.locator('figure canvas');
-    if(await chart.count()!==1||await chart.getAttribute('aria-hidden')!=='true')throw Error('chart missing');
-    if(!await chart.evaluate(canvas=>{
-     const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-     const background=[pixels[0],pixels[1],pixels[2]];
-     for(let i=4;i<pixels.length;i+=4)if(pixels[i]!==background[0]||pixels[i+1]!==background[1]||pixels[i+2]!==background[2])return true;
-     return false;
-    }))throw Error('chart was not drawn');
-   };
-   const trial=async()=>{
-    if((await p.locator("#new-step").innerText()).includes("3 / "))await mustShowChart();
-    await p.locator('#workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="which";
-   await answer([1]);await mustShow("名前の順は時刻の順と同じ意味ではありません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("時刻、二つの数、値の範囲、名前では、見るべき違いが異なります。関係を見せる軸と形を選びます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("ヒストグラムは、決めた境目に沿って、一つの値を一つの区間に数えます。端の扱いを先に決めます。");await check();
-   await answer([1]);await mustShow("読む点数が減ると表示は軽くできますが、この標本では第４刻の山を見逃します。区間の最小・最大を取るなら全点を調べる代わりに山を保てます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("図の種類は、時系列の変化"))throw Error('lesson missing');
+   const quest=p.locator('[data-board-quest="workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["chart:hours","run"],"最も高かった時刻 4刻目"],[["chart:rain","run"],"図に出した組 0と3、0と3、2と3、5と8"],[["chart:count","run"],"水位の範囲と件数、高さ4以上の点 1件"],[["chart:stations","run"],"知らせが一番多い番所 下流"]],
+    [[["edge:twice","run"],"前の箱 4件、後ろの箱 3件、二つの箱で数えた札 7件"],[["edge:once","run"],"前の箱 3件、後ろの箱 3件、二つの箱で数えた札 6件"]],
+    [[["thin:all","run"],"図で一番高い水位 8"],[["thin:skip","run"],"図で一番高い水位 3"],[["thin:peaks","run"],"図に残した点 3点、残った時刻と水位 1刻に3、4刻に8、5刻に3、図で一番高い水位 8"]]
+   ];
+   const illustrated=[0, 1, 2];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("折れ線図は"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("これなら、見張りが増水した刻を次の当番に伝えられます"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

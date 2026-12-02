@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,51 +32,70 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-show-a-spatial-measurement-and-a-category-count-in-different-views"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const mustShowChart=async()=>{
-    const reference=p.locator('#new-reference');
-    if(await reference.getByRole('table').count()!==1)throw Error('accessible reference table missing');
-    const chart=reference.locator('figure canvas');
-    if(await chart.count()!==1||await chart.getAttribute('aria-hidden')!=='true')throw Error('chart missing');
-    if(!await chart.evaluate(canvas=>{
-     const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-     const background=[pixels[0],pixels[1],pixels[2]];
-     for(let i=4;i<pixels.length;i+=4)if(pixels[i]!==background[0]||pixels[i+1]!==background[1]||pixels[i+2]!==background[2])return true;
-     return false;
-    }))throw Error('chart was not drawn');
-   };
-   const trial=async()=>{
-    await p.locator('#workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   await mustShowChart();
-   stage="maps";
-   await answer([1]);await mustShow("観測を大きさ順にすると、どこが近いかや、地図の形が失われます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("科学データでは、現象の位置関係を保つと近い場所を比較できます。抽象的な集計では、名前ごとの値を見比べる表示が役立ちます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("資料の一行が何を表すかを決め、正しい単位に分けます。次に、表示で必要な場所や集計を作れます。");await check();
-   await answer([2]);await mustShow("値と位置、形、色、長さなどを対応づけます。尺度や単位を明示すると、どの変化が図に現れるか分かります。");
-   await check();
-   await answer([1]);await mustShow("表示の拡大や移動では元の値を変えません。絞り込みと選択では、どの対象を図や表に出すかを変更します。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("可視化は、元の記録を"))throw Error('lesson missing');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["dataset:heat","diagram:map","run"],"北西の東隣は北東"],[["diagram:ranks","run"],"数の順からは東隣を読めない"],[["dataset:cargo","run"],"門 8、橋 5、倉 3"]],
+    [[["clean:raw","run"],"札の数 5枚、０と記した場所 北東、南東"],[["clean:edited","run"],"札の数 4枚、０と記した場所 南東、未測定と記した場所 北東"]],
+    [[["label:blank","run"],"北東の表示 空白、南東の表示 ０"],[["label:written","run"],"北東の表示 未測定、南東の表示 ０"]],
+    [[["month:all","window:west","chosen:none","run"],"元の帳面 8枚、表示している札 4枚"],[["month:early","run"],"元の帳面 8枚、表示している札 2枚"],[["window:east","chosen:south","run"],"元の帳面 8枚、表示している札 2枚、南東の札 9"]]
+   ];
+   const illustrated=[0, 2, 3];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("可視化では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("荷物の数は棒で見ましょう。木陰を作る場所は、地図を広げて相談できますね"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
