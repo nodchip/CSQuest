@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-follow-light-through-the-eye-and-compare-color-luminance":[["lens:fit", "screen:ready", "run", "lens:weak", "run", "lens:fit", "screen:off", "run"], ["board:cream", "size:small", "run", "size:large", "run", "board:night", "run"], ["mark:red", "board:cream", "run", "mark:blue", "run", "mark:red", "board:night", "run", "mark:blue", "run"]],
+  "workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers":[["purpose:worker", "run", "purpose:neighbor", "run", "purpose:festival", "run"], ["start:0", "run", "start:45", "run"], ["order:same", "run", "order:balanced", "run"], ["task:difference", "run", "task:trend", "run"]],
   "workshop-read-vector-fields-and-identify-visualization-applications":[["place:east", "run", "place:north", "run", "place:west", "run"], ["step:1", "run", "step:0.5", "run", "step:0.25", "run"], ["sheet:warm", "run", "sheet:slice", "run", "sheet:hill", "run", "sheet:wind", "run", "sheet:ward", "run"]],
   "workshop-reduce-many-measurements-and-read-them-with-parallel-axes":[["axis:large", "run", "axis:alarm", "run", "axis:all", "run"], ["show:wind", "run", "show:sound", "run", "show:all", "run"], ["range:local", "run", "range:shared", "run"]],
   "workshop-group-a-chart-without-making-color-the-only-way-to-read-it":[["layout:near", "run", "layout:mixed", "run", "layout:frame", "run"], ["keys:color", "tone:color", "run", "tone:gray", "run", "keys:mark", "run"], ["read:large", "run", "read:text", "run"]],
