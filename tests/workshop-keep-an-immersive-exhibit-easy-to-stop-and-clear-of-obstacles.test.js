@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {immersiveComfortAndBoundary} from '../src/workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles";
+ const trials=[[[["turn","run"],"表示が追いつくまで 3拍"],[["steady","turn","run"],"表示が追いつくまで 1拍"],[["still","pause","run"],"景色の進み方 止まったまま"]],[[["start","run"],"見物 足元を確かめてから始める"],[["clear","start","run"],"見物 景色が動いている"],[["intrude","run"],"見物 範囲に物が入り、止まった"],[["seat","start","stop","run"],"見物 見物人が止めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

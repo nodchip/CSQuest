@@ -259,8 +259,6 @@ import {rapidPaperRoutePrototype,drawPaperRouteTrial} from "./workshop-try-two-p
 import {evaluateResearchRecordsAndSharing} from "./workshop-keep-research-records-and-share-only-an-appropriate-summary.js";
 import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recovery-visible-without-relying-on-color.js";
 import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js";
-import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
-import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
 import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
 import {workshopGrowthRules} from "./workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js";
 import {smokePressureLoop,drawSmokeGrid} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
@@ -6557,10 +6555,6 @@ const operationTrials={
  "fpl-workshop-make-an-error-and-its-recovery-visible-without-relying-on-color-repair":{button:'workshop-make-an-error-and-its-recovery-visible-without-relying-on-color-trial',label:"この判断を試す",success:"色に加え文字で直せる場所を示します。入力と説明の関連や結果の通知を用意し、同じ作業をもう一度試せるようにします。",run:accessibleControlFeedback.repair.run,reference:accessibleControlFeedback.repair.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-menu":{button:'workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-trial',label:"この判断を試す",success:"作業用メニューのような複合部品は、開く、移る、選ぶ、閉じる手順を決めます。移動先の一覧なら普通のリンクを使えます。",run:menuChoiceAndPointer.menu.run,reference:menuChoiceAndPointer.menu.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-point":{button:'workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-trial',label:"この判断を試す",success:"指で画面を触ると目印が隠れたり、近くも押したりすることがあります。押せる範囲と間隔を見直し、選ぶ時間や誤りを比べます。",run:menuChoiceAndPointer.point.run,reference:menuChoiceAndPointer.point.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-window":{button:'workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-trial',label:"この判断を試す",success:"確認中は表示、入力、焦点が小窓の作業と合うようにします。閉じた後は開いた場所か、次に作業できる場所へ焦点を戻します。",run:windowAndIconSemantics.window.run,reference:windowAndIconSemantics.window.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-icon":{button:'workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-trial',label:"この判断を試す",success:"同じ絵でも使う人や場面で意味が違って見えます。文字を添え、操作の意味と読み上げ名をそろえます。",run:windowAndIconSemantics.icon.run,reference:windowAndIconSemantics.icon.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-timing":{button:'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-trial',label:"この判断を試す",success:"見える動きと、体の動きの感覚が合わない場面があります。表示が追いつかない時間とばらつきを減らし、使う人が動き方や停止を選べるようにします。",run:immersiveComfortAndBoundary.timing.run,reference:immersiveComfortAndBoundary.timing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-room":{button:'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-trial',label:"この判断を試す",success:"視界を覆うと足元や周りの人が見えません。始める前の確認、体験中に止める方法、座って楽しむ方法を組み合わせます。",run:immersiveComfortAndBoundary.room.run,reference:immersiveComfortAndBoundary.room.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-applications":{button:'workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial',label:"この判断を試す",success:"同じ表示技術でも、求める成果は用途によって異なります。必要な入力、表示、誤りへの対応を用途ごとに設計します。",run:operatingRoomOverlaySpecification.applications.run,reference:operatingRoomOverlaySpecification.applications.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-spec":{button:'workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial',label:"この判断を試す",success:"誤った位置を正しいように示すと判断を妨げます。表示の有効な条件と消す条件、代わりに確認できる表示、模擬評価で測る誤差を仕様に書きます。",run:operatingRoomOverlaySpecification.spec.run,reference:operatingRoomOverlaySpecification.spec.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-verification":{button:'workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial',label:"この判断を試す",success:"正常時と、位置合わせや追跡が失敗した時を分けて試します。必要な許容差と安全性は用途や責任者が決め、模擬評価の範囲を記録します。",run:operatingRoomOverlaySpecification.verification.run,reference:operatingRoomOverlaySpecification.verification.reference,draw:drawNoticeLogicTable},
@@ -9561,13 +9555,17 @@ const operationTrials={
  recovery:{button:'valley-recovery-trial',label:'両方の帳面で試す',success:'成功と失敗の両方で鍵を返せました',run:runValleyRecoveryTrial},
 };
 
-function workshopExperimentMarkup(experiment){
+function workshopExperimentMarkup(experiment,practiceDialog){
  const {prompt,controls,observations,readings,history,pending,picture,disclosure,swipe,done}=experiment;
  const disabled=history.length>=workshopExperimentLimit;
  return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
  ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
- `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
+ `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!practiceDialog||action==="run").map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
+ ${practiceDialog&&!history.includes('confirm')?`<div class="actions"><button type="button" id="experiment-confirm-open" ${disabled?'disabled':''}>保存の確認を開く</button></div>
+ <dialog id="experiment-confirm" aria-labelledby="experiment-confirm-title"><h1 id="experiment-confirm-title">今の内容を保存しますか？</h1>
+ <p>確認を閉じても、書きかけは作業帳に残ります。</p>
+ <form method="dialog" class="actions"><button value="cancel" autofocus>書きかけに戻る</button><button value="confirm">今の内容を保存する</button></form></dialog>`:''}
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
  ${picture?`<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas>${picture.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}</figure>`:''}
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
@@ -9580,6 +9578,7 @@ function newQuest(){
  if(!content)return;
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],selected=state.newSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
  const experiment=!done?replayWorkshopExperiment(id,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
+ const practiceDialog=id==="workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it"&&draft.length===0;
  const canTryRules=id==='tower-datagram-rules'&&(draft.length===1||draft.length===2);
  const canTryFunction=id==='workshop-functions'&&draft.length===1;
  const operationTrial=content.operationTrials[scenario?.operationTrial]??operationTrials[scenario?.operationTrial];
@@ -9597,7 +9596,7 @@ function newQuest(){
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
  let trialsPassed=false;
- app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment,practiceDialog):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  if(!done&&!experiment){
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
@@ -9669,6 +9668,19 @@ function newQuest(){
    if(button.tagName==='SUMMARY')event.preventDefault();
    recordAction(button.dataset.experimentAction);
   });
+  const practice=app.querySelector('#experiment-confirm');
+  if(practice){
+   const open=app.querySelector('#experiment-confirm-open');
+   open.onclick=()=>{
+    practice.returnValue='';
+    practice.showModal();
+   };
+   practice.addEventListener('close',()=>{
+    const saved=practice.returnValue==='confirm';
+    recordAction(saved?'confirm':'cancel',saved?'run':null);
+    if(!saved)app.querySelector('#experiment-confirm-open')?.focus({preventScroll:true});
+   });
+  }
   if(experiment.keys)actionButtons[0]?.parentElement.addEventListener('keydown',event=>{
    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!Object.hasOwn(experiment.keys,event.key))return;
    const focusAction=event.target.dataset.experimentAction;
