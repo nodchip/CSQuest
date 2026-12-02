@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut":[["update","read","run","open","sync","read","run"],["permit","saved","run","verified","run","tour","saved","run"],["request","announce","run","open","take","announce","run"]],
+  "workshop-compare-confirmations-when-replies-may-disagree":[["silent","inspect","run","conflict","inspect","run"],["read","run","verify","run"],["inspect","run","work","inspect","run"]],
   "workshop-place-a-record-in-the-other-workshops-allowed-tray":[["cross","place","run","display","place","run","inside","place","run"],["place","run","bell","read","run"],["write","read","run","copy","read","run"]],
   "workshop-agree-on-the-entry-after-one-council-room-goes-quiet":[["b","seal","run","c","seal","run"],["d","e","inspect","run","c","inspect","run"],["stale","vote","run","current","vote","run","pledge","run"]],
   "workshop-keep-the-scroll-while-someone-is-still-reading-it":[["borrow","remove","read","run","return","run"],["lookup","run","remove","lookup","run"],["count","returnScroll","run","grace","returnScroll","run","returnDesk","run"]],
