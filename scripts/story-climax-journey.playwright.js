@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-watch-two-delivery-slots-with-one-dispatcher":[["east","run","west","run","deliver","east","run"],["other","west","run","deliver","west","run"],["request","read","run","heading","tick","read","run"]],
+  "workshop-find-where-two-blocking-messengers-stop":[["step","run","inspect","run"],["reverse","step","run","step","run"],["step","inspect","run","reverse","step","step","inspect","run"]],
   "workshop-let-only-the-authorized-guide-read-the-record":[["seal","send","run","check","send","run"],["unknown","run","visitor","run","guide","run"],["desk","inspect","run","locker","inspect","run"]],
   "workshop-make-room-for-the-letters-the-clerk-cannot-read-yet":[["noShelf","day","run","shelf","day","run"],["refuse","offer","run","hold","offer","work","offer","run"],["roomy","flow","run","pace","flow","run"]],
   "workshop-send-separate-tag-piles-and-sum-the-replies":[["a","bOverlap","c","count","run","b","count","run"],["group","card","run","one","card","group","rule","run"],["receiveA","run","receiveB","receiveC","run"]],
