@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo":[["touch", "grip", "run", "glove", "run", "force", "brace", "run", "select", "grip", "run"], ["choose", "run", "confirm", "run", "disconnect", "choose", "confirm", "run", "connect", "stop", "choose", "confirm", "run"]],
+  "workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together":[["bridge", "wait650", "ask", "run", "slope", "wait150", "ask", "run"], ["bridge", "ask", "run", "choose", "run", "list", "run"]],
+  "workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes":[["look", "run", "confirm", "run", "lost", "run", "list", "run"], ["align", "run", "glare", "run", "lost", "run", "list", "run"]],
   "workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers":[["read", "read", "read", "read", "run", "read", "read", "run", "read", "read", "run", "button", "run"], ["fast", "run", "slow", "run"]],
   "workshop-compare-the-same-swipe-on-two-handheld-platforms":[["device:cedar", "place:edge", "run", "place:center", "run", "place:tab", "run", "device:birch", "place:edge", "run", "place:center", "run", "place:tab", "run"], ["device:cedar", "distance:60", "run", "device:birch", "run", "distance:90", "run", "device:cedar", "run"]],
   "workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike":[["start", "partial", "run", "final", "run", "confirm:aoi", "run"], ["deny", "run", "start", "noise", "run", "start", "cancel", "start", "late", "run", "list:aoi", "run"]],
