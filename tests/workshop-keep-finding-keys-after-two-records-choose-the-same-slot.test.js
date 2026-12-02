@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {hashCollisionsAndTombstones} from '../src/workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-finding-keys-after-two-records-choose-the-same-slot";
+ const trials=[[[["chain","one","six","eleven","run"],"棚1 1、6、11"],[["linear","one","six","eleven","run"],"棚3 11"]],[[["empty","find","run"],"探した札 11は見つからない"],[["mark","find","run"],"探した札 11を棚3で見つけた"]],[[["copy","find","run"],"探した札 11は見つからない"],[["rehash","find","run"],"探した札 11を棚4で見つけた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

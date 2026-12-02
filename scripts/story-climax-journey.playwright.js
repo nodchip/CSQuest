@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-keep-finding-keys-after-two-records-choose-the-same-slot":[["chain","one","six","eleven","run","linear","one","six","eleven","run"],["empty","find","run","mark","find","run"],["copy","find","run","rehash","find","run"]],
+  "workshop-read-the-same-routes-from-a-list-and-a-grid":[["out","run","back","run"],["list","run","add","grid","run"],["sparse","scan","run","dense","scan","run"]],
   "workshop-read-the-right-value-from-a-row-column-or-string":[["quantities","second","read","run","names","second","read","run"],["units","count","run","points","count","run","clusters","count","run"],["rows","slot4","read","run","columns","slot4","read","run","slot2","read","run"]],
   "workshop-unhook-a-card-without-breaking-its-neighbors":[["next","next","next","run","double","prev","run","loop","next","run"],["tieNext","back","run","tiePrev","detach","forward","back","run"],["removeRed","inspect","run","removeBlue","inspect","run"]],
   "workshop-compare-the-two-guild-calculators-under-the-same-test":[["short","compare","run","equal","compare","run"],["near","measure","run","switch","measure","run"],["bench","measure","measure","run","full","measure","measure","run"]],
