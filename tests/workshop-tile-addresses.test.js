@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTileAddressesTrials} from '../src/workshop-tile-addresses.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-tile-addresses";
+ const trials=[[[["run"],"着いた棚の番号 4、見つけた数 12"],[["location:second","run"],"着いた棚の番号 10、見つけた数 22"],[["way:indirect","run"],"案内札を読み、その札が指す先へ"],[["way:indexed","row:one","column:two","run"],"着いた棚の番号 10、見つけた数 22"]],[[["column:two","run"],"着いた棚の番号 4、見つけた数 12"],[["row:one","column:zero","run"],"着いた棚の番号 6、見つけた数 20"],[["column:two","run"],"着いた棚の番号 10、見つけた数 22"]],[[["part:power","run"],"棚の先頭から 2、欄に入った数 5"],[["box:second","run"],"棚の先頭から 10、欄に入った数 9"],[["box:first","part:next","run"],"棚の先頭から 4、欄に入った数 8"]],[[["run"],"見つけた数 9"],[["kind:list","run"],"見つけた数 8"],[["kind:next","run"],"最初の札の案内をたどる"],[["kind:tool","run"],"見つけた数 7"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

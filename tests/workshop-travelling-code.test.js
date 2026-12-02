@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTravellingCodeTrials} from '../src/workshop-travelling-code.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-travelling-code";
+ const trials=[[[["copy","run"],"元の作業台 A、一枚目の案内札から読める字 A"],[["tag","edit","run"],"元の作業台 A、一枚目の案内札から読める字 B、二枚目の案内札から読める字 B"]],[[["end","run"],"読んだ字と印 A、読んだ目盛り 1つ"],[["length","run"],"A［区切り］é、読んだ目盛り 4つ"]],[[["start","west","run"],"西の台で読んだ数 7"],[["edit","west","run"],"西の台で読んだ数 12"],[["east","run"],"東の台で読んだ数 7"]],[[["low","test","run"],"指示書の答え 札の場所が分からない"],[["connect","test","run"],"指示書が指す棚 10、指示書の答え 8"],[["high","connect","test","run"],"指示書が指す棚 20、指示書の答え 8"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

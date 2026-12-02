@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
-import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
@@ -7606,15 +7604,7 @@ const operationTrials={
  'fpl-workshop-machine-trays-execution':{button:'workshop-machine-trays-trial',label:'成功した命令と四つの領域の変化を追う',success:'増加命令を二回行い、値を2にできました。',run:workshopMachineTraysTrials.execution.run,reference:workshopMachineTraysTrials.execution.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-trays-lifetime':{button:'workshop-machine-trays-trial',label:'仕事の枠と、別に場所を取った箱を片付ける',success:'枠を戻した後も使える箱と、解放後の参照を区別できました。',run:workshopMachineTraysTrials.lifetime.run,reference:workshopMachineTraysTrials.lifetime.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-travelling-code-storage':{button:'workshop-travelling-code-trial',label:'呼び出しごとの控えと自由に使える置き場で、写す場合と別の名前で指す場合を比べる',success:'元の列と別の置き場に写した列を分け、写した置き場だけを変えられました。',run:workshopTravellingCodeTrials.storage.run,reference:workshopTravellingCodeTrials.storage.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-travelling-code-text':{button:'workshop-travelling-code-trial',label:'長さと終端で読む範囲を分ける',success:'同じバイトから、読み方ごとに中身を取り出せました。',run:workshopTravellingCodeTrials.text.run,reference:workshopTravellingCodeTrials.text.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-travelling-code-machine':{button:'workshop-travelling-code-trial',label:'同じ指示を別の場所に置いて動かす',success:'同じコードから始めても、別々の値を持てることを確認しました。',run:workshopTravellingCodeTrials.machine.run,reference:workshopTravellingCodeTrials.machine.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-travelling-code-linkage':{button:'workshop-travelling-code-trial',label:'コードと外部データの参照を結ぶ',success:'参照を解決し、置く位置が違っても同じ計算結果を得られました。',run:workshopTravellingCodeTrials.linkage.run,reference:workshopTravellingCodeTrials.linkage.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-tile-addresses-address':{button:'workshop-tile-addresses-trial',label:'直接・間接・添字の読取りを比べる',success:'違う読取りで同じ数22を得られました。',run:workshopTileAddressesTrials.address.run,reference:workshopTileAddressesTrials.address.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-tile-addresses-grid':{button:'workshop-tile-addresses-trial',label:'縦や横に並んだ札が、先頭から何番目にあるか求める',success:'行ごとに進む長さと列の長さを分けられました。',run:workshopTileAddressesTrials.grid.run,reference:workshopTileAddressesTrials.grid.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-tile-addresses-record':{button:'workshop-tile-addresses-trial',label:'レコードを並べたときの位置を求める',success:'二件目の始まりと、項目内の位置を組み合わせられました。',run:workshopTileAddressesTrials.record.run,reference:workshopTileAddressesTrials.record.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-tile-addresses-structures':{button:'workshop-tile-addresses-trial',label:'実行時データの表し方を比べる',success:'連続した配置と、参照する構造の読み方を区別できました。',run:workshopTileAddressesTrials.structures.run,reference:workshopTileAddressesTrials.structures.reference,draw:drawNoticeLogicTable},
 
 
 

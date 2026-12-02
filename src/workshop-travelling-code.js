@@ -1,4 +1,4 @@
-const frame=new Uint8Array([65,0,0xc3,0xa9,0]);
+export const frame=new Uint8Array([65,0,0xc3,0xa9,0]);
 const heap=frame.slice();
 const alias=heap;
 alias[0]=66;

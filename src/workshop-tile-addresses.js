@@ -1,9 +1,9 @@
 const layout=new DataView(new ArrayBuffer(32));
-const base=0,stepWidth=2,width=3;
+export const base=0,stepWidth=2,width=3;
 const positions=[10,11,12,20,21,22];
 for(const [i,value] of positions.entries())layout.setUint16(base+i*stepWidth,value,true);
 const cell={offset:10};
-const readOffset=offset=>layout.getUint16(offset,true);
+export const readOffset=offset=>layout.getUint16(offset,true);
 const address={
  caption:'三つの指定で、同じ棚から数を読む',
  columns:['指定','どこから番地を求めるか','相対位置','読んだ値'],
@@ -21,8 +21,8 @@ const grid={
   return [String(row),...offsets.map(offset=>String(readOffset(offset))),offsets.join('、')];
  }),
 };
-const recordSize=8;
-const fields=[['tag','1',0],['power','2',2],['next','4',4]];
+export const recordSize=8;
+export const fields=[['tag','1',0],['power','2',2],['next','4',4]];
 const record={
  caption:'整列でできる空きを含む、固定例のレコードの配置',
  columns:['フィールド','バイト数','一件目の相対位置','二件目の相対位置'],
