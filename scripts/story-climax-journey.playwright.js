@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-writing-as-pattern-or-rule":[["run","card:map","run","card:short","run","card:extra","run"],["run","card:map","run","card:extra","run"],["run","mode:calculate","run","stock:nine","run"],["run","tool:sort","run","task:increase","tool:add","run"]],
+  "workshop-checked-stock-rules":[["run","amount:one","run"],["run","work:negative","run","work:normal","run"],["run","gate:check","run","value:good","run"]],
+  "workshop-task-languages":[["run","threshold:four","sort:bright","run"],["run","columns:both","run"],["run","level:edge","run","level:bright","run"],["run","mode:previous","run"],["run","rule:both","run","request:yes","run","ready:no","run","request:no","run"]],
+  "workshop-parallel-workrooms":[["left","run","merge","run","right","merge","run"],["run","place:rooms","run","courier:send","run"],["run","plan:pairs","run"],["run","tables:four","run","load:grow","run"]],
   "workshop-three-rule-actions":[["run","card:map","run","card:torn","run"],["run","operation:calculate","run","operation:confirm","run"],["run","amount:five","run"]],
   "workshop-restarted-routes":[["run","card:torn","run"],["first","run","again","run","more","run"],["run","stock:empty","run"],["run","job:resume","run","job:empty","run"]],
   "workshop-two-character-tools":[["run","order:light","bell:on","run","tool:tower","run"],["run","kind:lamp","run","kind:book","run"],["run","stand:ice","run","item:map","stand:wood","run"],["run","stand:wood","run"]],

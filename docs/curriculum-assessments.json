@@ -718,15 +718,16 @@
       }
     },
     "FPL-Constructs:トピック:Non-core:11": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-constructs-delivery.md",
       "row_sha256": "9f6f0b6a6a9ca5f500b452033cfad3058a93bcd7ed3952b44a273baf11811fbc",
       "files": {
         "src/delivery-language.js": "175fb67c5fbf395f4f704678530f2c4276b3c174afb332637a2fb78f656b4282",
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
-        "src/workshop-task-languages.js": "07103f376a06cea351c4dbbf872246e06642b9837d18f510efb7e9d47002d6de",
-        "tests/workshop-task-languages.test.js": "8b7d2856f3aec3c3a8c666e2569b0b842f43e7900da9c8e0c325906462286aeb"
+        "src/workshop-task-languages.js": "e417e0d8c7bdede7ee6e45dd222b26f5a54b2683b0087e592cc05319e593f439",
+        "tests/workshop-task-languages.test.js": "81b23cb22616083268a9ed07fbbc49c85d9416d9cb4d1432b093721e10687ddf",
+        "src/workshop-labels-and-workrooms.js": "efd4d2a41b8f12cfa637351baffa6bf3e7a30898e21d0fff98d69507bd0ca8b9"
       }
     },
     "FPL-Constructs:学習成果:Non-core:2": {

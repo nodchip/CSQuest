@@ -517,10 +517,6 @@ import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
-import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
-import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
-import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
-import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7471,22 +7467,6 @@ const operationTrials={
  "fpl-workshop-changing-language-needs-needs":{button:'workshop-changing-language-needs-trial',label:"変わった要求に合う機能を選ぶ",success:"要求と表現を結び付けられました。",run:workshopChangingLanguageNeedsTrials.needs.run,reference:workshopChangingLanguageNeedsTrials.needs.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-changing-language-needs-waiting":{button:'workshop-changing-language-needs-trial',label:"待つ間にできる処理を選ぶ",success:"再開までに進められる仕事が分かりました。",run:workshopChangingLanguageNeedsTrials.waiting.run,reference:workshopChangingLanguageNeedsTrials.waiting.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-changing-language-needs-paradigms":{button:'workshop-changing-language-needs-trial',label:"問題に合う考え方を選ぶ",success:"表したいことに合う考え方を選べました。",run:workshopChangingLanguageNeedsTrials.paradigms.run,reference:workshopChangingLanguageNeedsTrials.paradigms.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parallel-workrooms-round":{button:'workshop-parallel-workrooms-trial',label:"部分結果をまとめる",success:"同じ答えを得られました。",run:workshopParallelWorkroomsTrials.round.run,reference:workshopParallelWorkroomsTrials.round.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parallel-workrooms-infrastructure":{button:'workshop-parallel-workrooms-trial',label:"作業中の記録を置く棚の使い方を選ぶ",success:"値の渡し方の違いを理解できました。",run:workshopParallelWorkroomsTrials.infrastructure.run,reference:workshopParallelWorkroomsTrials.infrastructure.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parallel-workrooms-networks":{button:'workshop-parallel-workrooms-trial',label:"集約に必要な段階を比べる",success:"待つ段階数の違いが分かりました。",run:workshopParallelWorkroomsTrials.networks.run,reference:workshopParallelWorkroomsTrials.networks.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parallel-workrooms-scaling":{button:'workshop-parallel-workrooms-trial',label:"規模を変えた比較を選ぶ",success:"比べる仕事量と時間を指定できました。",run:workshopParallelWorkroomsTrials.scaling.run,reference:workshopParallelWorkroomsTrials.scaling.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-task-languages-sql":{button:'workshop-task-languages-trial',label:"条件に合う行を取り出す",success:"必要な札を選べました。",run:workshopTaskLanguagesTrials.sql.run,reference:workshopTaskLanguagesTrials.sql.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-task-languages-formula":{button:'workshop-task-languages-trial',label:"分析で使う列を選ぶ",success:"結果に必要な列が分かりました。",run:workshopTaskLanguagesTrials.formula.run,reference:workshopTaskLanguagesTrials.formula.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-task-languages-embedded":{button:'workshop-task-languages-trial',label:"機器の入力と出力を選ぶ",success:"入力の値に合う出力を選べました。",run:workshopTaskLanguagesTrials.embedded.run,reference:workshopTaskLanguagesTrials.embedded.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-task-languages-synchronous":{button:'workshop-task-languages-trial',label:"初めと前の刻の値を使い分ける",success:"刻が変わったときの結果が分かりました。",run:workshopTaskLanguagesTrials.synchronous.run,reference:workshopTaskLanguagesTrials.synchronous.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-task-languages-circuit":{button:'workshop-task-languages-trial',label:"回路の入力と出力を照合する",success:"四通りの組に対する出力を確かめました。",run:workshopTaskLanguagesTrials.circuit.run,reference:workshopTaskLanguagesTrials.circuit.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-checked-stock-rules-rules":{button:'workshop-checked-stock-rules-trial',label:"条件を検査する時点を選ぶ",success:"入口と出口の条件を区別できました。",run:workshopCheckedStockRulesTrials.rules.run,reference:workshopCheckedStockRulesTrials.rules.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-checked-stock-rules-results":{button:'workshop-checked-stock-rules-trial',label:"条件に合う更新を記録する",success:"正しい結果だけ反映できました。",run:workshopCheckedStockRulesTrials.results.run,reference:workshopCheckedStockRulesTrials.results.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-checked-stock-rules-checks":{button:'workshop-checked-stock-rules-trial',label:"条件の指定場所を選ぶ",success:"どこで何を検査するか分かりました。",run:workshopCheckedStockRulesTrials.checks.run,reference:workshopCheckedStockRulesTrials.checks.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-writing-as-pattern-or-rule-extracting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"一致する札と抜き出す部分を選ぶ",success:"形に合う札を見分けられました。",run:workshopWritingAsPatternOrRuleTrials.extracting.run,reference:workshopWritingAsPatternOrRuleTrials.extracting.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-writing-as-pattern-or-rule-replacing":{button:'workshop-writing-as-pattern-or-rule-trial',label:"取り出した部分を並べ替える",success:"札を決めた順序にできました。",run:workshopWritingAsPatternOrRuleTrials.replacing.run,reference:workshopWritingAsPatternOrRuleTrials.replacing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-writing-as-pattern-or-rule-interpreting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の表示と動的な評価を比べる",success:"現在の在庫が計算に入ると確かめました。",run:workshopWritingAsPatternOrRuleTrials.interpreting.run,reference:workshopWritingAsPatternOrRuleTrials.interpreting.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-writing-as-pattern-or-rule-difference":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の処理と計算を選ぶ",success:"仕事ごとに使う操作が分かりました。",run:workshopWritingAsPatternOrRuleTrials.difference.run,reference:workshopWritingAsPatternOrRuleTrials.difference.reference,draw:drawNoticeLogicTable},
 
 
 

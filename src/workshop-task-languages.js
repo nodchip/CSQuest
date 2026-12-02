@@ -1,4 +1,4 @@
-const lamps=[{id:'L1',power:4},{id:'L2',power:6},{id:'L3',power:3}];
+export const lamps=[{id:'L1',power:4},{id:'L2',power:6},{id:'L3',power:3}];
 const sql={
  caption:'台帳から、明るさ4以上を明るい順に取り出す',
  columns:['札','明るさ'],
@@ -14,7 +14,7 @@ const embedded={
  columns:['明るさの入力','3未満か','次に出す信号'],
  rows:[2,3,5].map(level=>[String(level),level<3?'はい':'いいえ',level<3?'点灯':'消灯']),
 };
-const alerts=[true,false,true];
+export const alerts=[true,false,true];
 const synchronous={
  caption:'一つ前の刻で受けた知らせを使う。最初の刻は「なし」',
  columns:['刻','今の知らせ','前の刻の知らせを使う出力'],

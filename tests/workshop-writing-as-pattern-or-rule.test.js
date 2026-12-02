@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWritingAsPatternOrRuleTrials} from '../src/workshop-writing-as-pattern-or-rule.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-writing-as-pattern-or-rule";
+ const trials=[[[["run"],"品名 灯り、番号 04"],[["card:map","run"],"品名 地図、番号 12"],[["card:short","run"],"札の形 合わない"],[["card:extra","run"],"札の形 合わない"]],[[["run"],"写した札 04・灯り"],[["card:map","run"],"写した札 12・地図"],[["card:extra","run"],"変更した いいえ"]],[[["run"],"帳面に出たもの 棚の数に2を足す"],[["mode:calculate","run"],"帳面に出たもの 6"],[["stock:nine","run"],"帳面に出たもの 11"]],[[["run"],"確かめた結果 この仕事に数の計算は使わない"],[["tool:sort","run"],"確かめた結果 04・灯り"],[["task:increase","tool:add","run"],"確かめた結果 6"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

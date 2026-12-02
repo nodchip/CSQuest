@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopParallelWorkroomsTrials} from '../src/workshop-parallel-workrooms.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-parallel-workrooms";
+ const trials=[[[["left","run"],"左の台 30、右の台 まだ"],[["merge","run"],"全体の合計 まだ"],[["right","merge","run"],"全体の合計 204"]],[[["run"],"合計 204"],[["place:rooms","run"],"合計 札が届くまで待つ"],[["courier:send","run"],"合計 204"]],[[["run"],"かかった段 7、足し算 7回、合計 204"],[["plan:pairs","run"],"かかった段 3、足し算 7回、合計 204"]],[[["run"],"仕事の数 16、分けて進める刻 8"],[["tables:four","run"],"仕事の数 16、分けて進める刻 4"],[["load:grow","run"],"仕事の数 32、分けて進める刻 8"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

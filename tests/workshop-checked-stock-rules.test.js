@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCheckedStockRulesTrials} from '../src/workshop-checked-stock-rules.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-checked-stock-rules";
+ const trials=[[[["run"],"帳面に残った数 4"],[["amount:one","run"],"帳面に残った数 3"]],[[["run"],"計算から受けた数 5、帳面に残った数 4"],[["work:negative","run"],"計算から受けた数 -1、帳面に残った数 4"],[["work:normal","run"],"計算から受けた数 3、帳面に残った数 3"]],[[["run"],"点検 負の数が帳面に残った"],[["gate:check","run"],"点検 元の数を残した"],[["value:good","run"],"帳面に残った数 2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

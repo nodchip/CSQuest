@@ -1,5 +1,5 @@
-const groups=[[1,2,3,4],[5,6,7,8]];
-const squares=items=>items.reduce((sum,n)=>sum+n*n,0);
+export const groups=[[1,2,3,4],[5,6,7,8]];
+export const squares=items=>items.reduce((sum,n)=>sum+n*n,0);
 const total=parts=>parts.reduce((sum,value)=>sum+value,0);
 const round={
  caption:'処理を二つに分け、部分結果を最後に足す',

@@ -1,4 +1,4 @@
-function ship(before,requested,obtain){
+export function ship(before,requested,obtain){
  if(!Number.isInteger(requested)||requested<0||requested>before)return ['事前条件の違反','実行しない',String(before)];
  const after=obtain(before,requested);
  if(after<0)return ['不変条件の違反',String(after),String(before)];
