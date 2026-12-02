@@ -84,6 +84,7 @@ import {workshopWordPredictionsAndSearchExperiments} from './workshop-word-predi
 import {workshopDeliveryAndTranslationExperiments} from './workshop-delivery-and-translation-experiments.js';
 import {workshopNoticeTrainingAndMemoryExperiments} from './workshop-notice-training-and-memory-experiments.js';
 import {workshopHiddenWordsAndPictureCatalogExperiments} from './workshop-hidden-words-and-picture-catalog-experiments.js';
+import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts-and-scouts-experiments.js';
 import {workshopBridgeAndHarborExperiments} from './workshop-bridge-and-harbor-experiments.js';
 import {workshopLanternTimingExperiments} from './workshop-lantern-timing-experiments.js';
 import {workshopLanternControllerExperiments} from './workshop-lantern-controller-experiments.js';
@@ -353,6 +354,7 @@ const experiments = {
   ...workshopLanternControllerExperiments,
   ...workshopLanternTimingExperiments,
   ...workshopBridgeAndHarborExperiments,
+  ...workshopNoticeDraftsAndScoutsExperiments,
   ...workshopHiddenWordsAndPictureCatalogExperiments,
   ...workshopNoticeTrainingAndMemoryExperiments,
   ...workshopDeliveryAndTranslationExperiments,
