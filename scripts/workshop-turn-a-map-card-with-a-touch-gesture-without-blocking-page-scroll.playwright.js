@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [213,390,1200,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:900},hasTouch:width===390});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -31,61 +31,73 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/指で地図の札をめくり、縦にはページを動かそう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
+   const quest=p.locator('[data-board-quest="workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const card=p.locator('#experiment-swipe');
+   const summary=p.locator('#experiment-status');
+   const verify=async expected=>{
+    if(!(await card.innerText()).includes(expected))throw Error('unexpected card: '+await card.innerText());
    };
-   const report=p.locator('#workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
+   const drag=async(dx,dy)=>{
+    await card.scrollIntoViewIfNeeded();
+    const box=await card.boundingBox();
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    await p.mouse.move(x,y);await p.mouse.down();
+    await p.mouse.move(x+dx,y+dy,{steps:7});await p.mouse.up();
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="gesture";
-   const demo=p.locator('#new-reference figure');
-   const card=demo.locator('.garden-output-example');
-   const status=demo.getByRole('status');
-   const before=await status.innerText();
-   const nextCard=demo.getByRole('button',{name:'\u6b21\u306e\u672d\u3092\u8868\u793a'});
-   const previousCard=demo.getByRole('button',{name:'\u524d\u306e\u672d\u3092\u8868\u793a'});
-   await nextCard.focus();await p.keyboard.press('Space');
-   if(!(await status.innerText()).includes('2 / 3'))throw Error('native button did not select a card');
-   await previousCard.click();
-   const touch=await p.context().newCDPSession(p);
-   await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+   const swipe=async(dx,dy)=>{
+    await card.evaluate(element=>element.scrollIntoView({block:'center'}));
+    const box=await card.boundingBox();
+    const before=await p.evaluate(()=>window.scrollY);
+    const cdp=await context.newCDPSession(p);
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    try{
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+     for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',
+      touchPoints:[{x:x+dx*i/6,y:y+dy*i/6}]});
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    }finally{await cdp.detach();}
+    return before;
+   };
+   await resume();await open();await quest.click();
+   stage='card navigation';
+   await verify('海の道');
+   if(width===390)await swipe(-56,5);
+   else await drag(-56,5);
+   await verify('森の道');
+   if(!(await summary.innerText()).includes('次の札を開いた'))throw Error('real drag did not advance');
+   await resume();await verify('森の道');
+   if(width===390){
+    stage='native vertical touch';
+    const before=await swipe(0,-114);
+    await p.waitForFunction(before=>window.scrollY>before,before);await verify('森の道');
+   }
+   await drag(-5,55);await verify('森の道');
+   if(!(await summary.innerText()).includes('縦へ動かした'))throw Error('vertical drag not distinguished');
+   await p.locator('#new-check').click();await verify('森の道');
+   stage='cancel and alternatives';
+   await card.evaluate(element=>element.addEventListener('pointerdown',event=>{
+    element.dataset.testPointer=String(event.pointerId);
+   },{once:true}));
    await card.scrollIntoViewIfNeeded();
-   const rect=await card.boundingBox();
-   const x=rect.x+rect.width/2, y=rect.y+rect.height/2;
-   const send=(type,dx)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints:dx===undefined?[]:[{x:x+dx,y,id:1}]});
-   await send('touchStart',23);await send('touchMove',-23);await send('touchCancel');
-   if(await status.innerText()!==before)throw Error('touch cancel changed the card');
-   await send('touchStart',23);await send('touchMove',-23);await send('touchEnd');
-   if(!(await status.innerText()).includes('2 / 3'))throw Error('real touch sequence did not change the card');
-   await touch.send('Emulation.setTouchEmulationEnabled',{enabled:false});await touch.detach();
-   await nextCard.focus();await p.keyboard.press('Space');
-   if(await nextCard.getAttribute('aria-disabled')!=='true'||!(await nextCard.evaluate(button=>button===document.activeElement)))throw Error('focus was lost at the last card');
-   await p.keyboard.press('Space');
-   if(!(await status.innerText()).includes('3 / 3'))throw Error('end of cards accepted an extra activation');
-   if(await card.evaluate(element=>getComputedStyle(element).touchAction)!=='pan-y pinch-zoom')throw Error('native scroll or zoom was disabled');
-   await answer([1]);await mustShow("乙は縦の移動が大きく、横の移動が閾値に届いていません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("甲は横の移動が32以上で、縦より長いです。縦を主とする操作や指での拡大はブラウザーに任せます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("ポインターIDを使い、一つの操作の始めと終わりをそろえます。ブラウザーに取り消されたら初期状態に戻します。押しボタンでも同じ一覧を使います。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("タッチやマウスは Pointer Events"))throw Error('lesson missing');
+   const box=await card.boundingBox();
+   await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
+   await p.mouse.move(box.x+box.width/2-52,box.y+box.height/2,{steps:5});
+   await card.evaluate(element=>element.dispatchEvent(new PointerEvent('pointercancel',{pointerId:Number(element.dataset.testPointer)})));
+   await p.mouse.up();await verify('森の道');
+   if(!(await summary.innerText()).includes('取り消した'))throw Error('pointer cancellation not handled');
+   const previous=p.locator('[data-experiment-action="previous"]');
+   await previous.focus();await p.keyboard.press('Enter');await verify('海の道');
+   await act('next');await verify('森の道');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+   await p.locator('#new-check').click();
+   if(!(await p.locator('#success-dialog').innerText()).includes('Pointer Eventsは'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
+   if(!(await p.locator('#app').innerText()).includes('札をめくっても、下の案内はそのまま読めますね。前と次のボタンも使ってください'))throw Error('conclusion missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});

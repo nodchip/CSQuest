@@ -329,7 +329,6 @@ import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recove
 import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js";
 import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
 import {lanternVoiceEvents} from "./workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike.js";
-import {pointerCardPressFlow,drawPointerCards} from "./workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll.js";
 import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
 import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
 import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
@@ -6938,8 +6937,6 @@ const operationTrials={
  "fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-icon":{button:'workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-trial',label:"この判断を試す",success:"同じ絵でも使う人や場面で意味が違って見えます。文字を添え、操作の意味と読み上げ名をそろえます。",run:windowAndIconSemantics.icon.run,reference:windowAndIconSemantics.icon.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-sequence":{button:'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-trial',label:"この判断を試す",success:"話し終わるまで途中の候補は変わることがあります。最後も曖昧なら候補を示して確認します。認識器の確信度は、どんな場面でも同じ意味の確率になるとは限りません。",run:lanternVoiceEvents.sequence.run,reference:lanternVoiceEvents.sequence.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-error":{button:'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-trial',label:"この判断を試す",success:"音声認識に対応していないときや、取り消したときも操作を続けられるようにします。結果が今の入力に対応するか確認します。",run:lanternVoiceEvents.error.run,reference:lanternVoiceEvents.error.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-gesture":{button:'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial',label:"この判断を試す",success:"甲は横に32以上動き、縦より横の動きが大きいです。主に縦へ動かすときや指で拡大するときは、閲覧の道具の操作を優先します。",run:pointerCardPressFlow.gesture.run,reference:pointerCardPressFlow.gesture.reference,draw:drawPointerCards},
- "fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-cancel":{button:'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial',label:"この判断を試す",success:"触れた指の番号で、同じ操作の始めと終わりを結びます。閲覧の道具が操作を取り消したら、最初の状態へ戻します。押しボタンからも同じ一覧を使えます。",run:pointerCardPressFlow.cancel.run,reference:pointerCardPressFlow.cancel.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-timing":{button:'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-trial',label:"この判断を試す",success:"見える動きと、体の動きの感覚が合わない場面があります。表示が追いつかない時間とばらつきを減らし、使う人が動き方や停止を選べるようにします。",run:immersiveComfortAndBoundary.timing.run,reference:immersiveComfortAndBoundary.timing.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-room":{button:'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-trial',label:"この判断を試す",success:"視界を覆うと足元や周りの人が見えません。始める前の確認、体験中に止める方法、座って楽しむ方法を組み合わせます。",run:immersiveComfortAndBoundary.room.run,reference:immersiveComfortAndBoundary.room.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-applications":{button:'workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial',label:"この判断を試す",success:"同じ表示技術でも、求める成果は用途によって異なります。必要な入力、表示、誤りへの対応を用途ごとに設計します。",run:operatingRoomOverlaySpecification.applications.run,reference:operatingRoomOverlaySpecification.applications.reference,draw:drawNoticeLogicTable},
@@ -10458,9 +10455,10 @@ const operationTrials={
 };
 
 function workshopExperimentMarkup(experiment){
- const {prompt,controls,observations,readings,history,pending,picture,disclosure,done}=experiment;
+ const {prompt,controls,observations,readings,history,pending,picture,disclosure,swipe,done}=experiment;
  const disabled=history.length>=workshopExperimentLimit;
  return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
+ ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
  `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
@@ -10544,6 +10542,7 @@ function newQuest(){
   const recordAction=(action,focusAction=action)=>{
    if(experiment.history.length>=workshopExperimentLimit)return;
    saveHistory([...experiment.history,action]);
+   if(focusAction===null)return;
    const next=app.querySelector(`[data-experiment-action="${focusAction}"]`);
    (next?.disabled||next?.getAttribute('aria-disabled')==='true'?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
   };
@@ -10560,6 +10559,30 @@ function newQuest(){
    const action=event.repeat?experiment.repeatKeyAction:experiment.keys[event.key];
    if(action&&(!event.repeat||experiment.history.at(-1)!==action))recordAction(action,focusAction);
   });
+  if(experiment.swipe){
+   const card=app.querySelector('#experiment-swipe');
+   card.querySelector('strong').textContent=experiment.swipe.title;
+   card.querySelector('p').textContent=experiment.swipe.description;
+   let pointer=null;
+   card.onpointerdown=event=>{
+    if(pointer||!event.isPrimary||event.button!==0)return;
+    card.setPointerCapture(event.pointerId);
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+   };
+   card.onpointerup=event=>{
+    if(pointer?.id!==event.pointerId)return;
+    const action=experiment.swipe.gesture(event.clientX-pointer.x,event.clientY-pointer.y);
+    pointer=null;
+    if(action)recordAction(action,null);
+   };
+   const cancel=event=>{
+    if(pointer?.id!==event.pointerId)return;
+    pointer=null;
+    if(Object.hasOwn(experiment.controls,'cancel'))recordAction('cancel',null);
+   };
+   card.onpointercancel=cancel;
+   card.onlostpointercapture=cancel;
+  }
   app.querySelector('#experiment-reset').onclick=()=>{saveHistory([]);app.querySelector('[data-experiment-action]')?.focus();};
  }
  app.querySelector('#new-check')?.addEventListener('click',()=>{const answer=experiment?.done?scenario.answer:selected;if(!checkNewEntrance(id,draft.length,answer)){app.querySelector('#new-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#new-status').focus({preventScroll:true});return;}if(trialName&&!trialsPassed){const status=app.querySelector('#new-status');status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;status.focus({preventScroll:true});return;}const next=[...draft,[...answer]];recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);newQuest();if(state.newDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else app.querySelector('#new-step').focus();});

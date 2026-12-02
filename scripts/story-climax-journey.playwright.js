@@ -53,6 +53,7 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll":[["swipeLeft", "vertical"], ["cancel", "previous", "next"]],
   "workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys":[["right", "run", "right", "down", "run"], ["right", "right", "run", "held", "run"]],
   "workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions":[["light30", "run", "light50", "run", "light70", "run", "light50", "run", "single", "light49", "run", "light51", "run"], ["old", "run", "current", "run", "noReply", "run", "refusal", "run", "wrongNote", "run", "good", "run"]],
   "workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close":[["all", "east", "west", "reply-2-ok", "reply-1-ok", "run", "current", "east", "west", "reply-2-ok", "reply-1-ok", "run"], ["reply-1-fail", "run", "reply-2-fail", "run", "west", "close", "reply-3-ok", "run"], ["reverse", "run", "fail", "run", "closed", "run"]],
