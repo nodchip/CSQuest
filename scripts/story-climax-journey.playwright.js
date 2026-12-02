@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-a-world-map-and-plan-for-the-whole-body":[["map:links", "door:narrow", "run", "map:grid", "run", "map:measure", "door:wide", "run"], ["direction:east", "run", "direction:north", "run"], ["mode:pivot", "run", "mode:whole", "run"]],
+  "workshop-move-a-lantern-between-body-and-workshop-coordinate-frames":[["turn:none", "run", "turn:left", "run", "turn:right", "run"], ["turn:none", "run", "turn:left", "run", "turn:right", "run"], ["order:offset", "run", "order:rotation", "run"]],
   "workshop-update-a-map-and-position-together-when-landmarks-are-uncertain":[["known:position", "run", "known:mark", "run", "known:none", "run"], ["move:stay", "run", "move:cross", "run"], ["seen:blue", "run", "seen:none", "run"]],
   "workshop-tell-measurement-noise-from-a-slip-before-moving":[["surface:dry", "run", "surface:damp", "run"], ["check:wheel", "run", "check:copy", "run", "check:pillar", "run"], ["next:none", "run", "next:miss", "run", "next:hit", "run"]],
   "workshop-choose-how-to-generate-a-notice-and-check-what-it-claims":[["prefix:start", "run", "prefix:open", "run", "prefix:close", "run"], ["mode:winner", "roll:70", "run", "mode:normal", "run", "mode:favor", "run", "roll:99", "run"], ["gate:east", "check:draft", "run", "check:ledger", "run", "gate:west", "run"]],
