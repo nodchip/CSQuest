@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline":[["first:stop", "run", "first:heat", "run", "first:ledger", "run"], ["place:bench", "tool:full", "reading:valid", "run", "place:clock", "run", "tool:simple", "run", "reading:missing", "run"]],
+  "workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller":[["samples:64", "boxes:two", "run", "boxes:one", "run", "samples:512", "boxes:two", "run"], ["samples:64", "rate:4", "run", "rate:8", "run", "samples:32", "run", "samples:512", "run"]],
   "workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action":[["report", "report", "run", "old", "run", "ask", "reply", "run"], ["request", "accept", "move", "run", "cancel", "run", "stop", "run", "request", "accept", "old", "run", "move", "move", "move", "run"]],
   "workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path":[["verify", "move", "run", "person", "move", "run", "blind", "move", "run", "hand", "run"], ["run", "clear", "move", "run", "verify", "move", "run"]],
   "workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it":[["shoulder:0", "elbow:0", "run", "elbow:90", "run", "shoulder:90", "elbow:-90", "run"], ["target:near", "bend:left", "run", "bend:right", "run", "target:far", "run"]],
