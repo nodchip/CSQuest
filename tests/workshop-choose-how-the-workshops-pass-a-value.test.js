@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {channelSharedStoreMedia} from '../src/workshop-choose-how-the-workshops-pass-a-value.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-how-the-workshops-pass-a-value";
+ const trials=[[[["send","change","receive","run"],"東は送った時の1を受け取った"],[["receive","run"],"東の受け箱には残っていない"]],[[["read","run"],"西が共用の帳面から1を読んだ"],[["exchange","read","run"],"西が共用の帳面から2を読んだ"]],[[["change","read","run"],"本館は2、別館は1"],[["copy","read","run"],"本館は2、別館も2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

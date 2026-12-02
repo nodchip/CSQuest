@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-how-the-workshops-pass-a-value":[["send","change","receive","run","receive","run"],["read","run","exchange","read","run"],["change","read","run","copy","read","run"]],
+  "workshop-read-the-chute-until-all-its-writers-have-left":[["take","run","send","take","run"],["two","take","run","sixteen","take","run","take","run"],["close","take","run","send","close","take","run","take","run"]],
   "workshop-give-each-tally-keeper-a-mailbox":[["postWest","postEast","east","run","west","run"],["ask","west","run","add","ask","west","west","run"],["east","east","west","west","run","reset","west","west","east","east","run"]],
   "workshop-compare-the-workshops-two-new-computing-models":[["all","run","ordered","run"],["turn","run","turn","run","reset","turn","peek","turn","run"],["extend","run","ray","ray","run"]],
   "workshop-count-many-signals-with-fewer-shared-updates":[["each","record","run","local","record","publish","publish","run"],["notice","inspect","run","publish","inspect","run","publish","inspect","run"],["every","deliver","deliver","deliver","run","unique","deliver","deliver","deliver","run"]],
