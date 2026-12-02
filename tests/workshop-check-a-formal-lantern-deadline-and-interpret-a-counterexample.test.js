@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {embeddedFormalDeadlineVerification} from '../src/workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player operates and compares results before continuing',()=>{
+ const id="workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample";
+ const trials=[[[["read:1","decide:1","light:1","run"],"灯りが点くまで 3拍"],[["read:2","decide:3","light:3","run"],"ちょうど間に合った"],[["read:3","decide:4","run"],"灯りが点くまで 10拍"]],[[["limit:4","wait:0","run"],"遅れた組 4通り"],[["limit:2","run"],"調べた組 18通り、遅れた組 0通り"],[["wait:1","run"],"遅れた例 3＋2＋3＋1で9拍"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {embeddedSafetyAnalysis} from '../src/workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player operates and compares results before continuing',()=>{
+ const id="workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern";
+ const trials=[[[["fault:normal","run"],"灯りを確認できた"],[["fault:clock","run"],"時計が止まったので係を呼ぶ"],[["fault:lamp","run"],"合図を送っても点かないので係を呼ぶ"]],[[["watch:shared","run"],"遅れに気づかない"],[["watch:bell","bell:heard","run"],"時刻が食い違うので操作を保留"],[["bell:silent","run"],"別の手掛かりがないので操作を保留"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
