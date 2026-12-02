@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAdvicePathsTrials} from '../src/workshop-advice-paths.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-advice-paths";
+ const trials=[[[["run"],"控え 残した"],[["scope:write","run"],"控え 残さない"],[["job:write","run"],"控え 残した"]],[[["run"],"成功を記録 → 片付けを記録"],[["event:fail","run"],"失敗の理由を記録 → 片付けを記録"]],[[["run"],"実際に書き始めたか 始めた"],[["event:fail","run"],"失敗の理由を記録"],[["event:hold","run"],"始めてよいか確認 → 書かずに保留、実際に書き始めたか 始めなかった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

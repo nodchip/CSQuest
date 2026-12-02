@@ -1,6 +1,6 @@
-const input=[1,1,2,3];
-const initial=count=>({count,previous:{}});
-function reserve(state,id){
+export const input=[1,1,2,3];
+export const initial=count=>({count,previous:{}});
+export function reserve(state,id){
  if(Object.hasOwn(state.previous,id))return {state,selected:state.previous[id],repeat:true};
  const selected=state.count>0;
  return {state:{count:state.count-Number(selected),previous:{...state.previous,[id]:selected}},selected,repeat:false};

@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
-import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
@@ -7629,14 +7627,7 @@ const operationTrials={
  'fpl-workshop-woven-records-phases':{button:'workshop-woven-records-trial',label:'組み込む時点と設定変更を区別する',success:'三つの時点の扱いを整理できました。',run:workshopWovenRecordsTrials.phases.run,reference:workshopWovenRecordsTrials.phases.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-woven-records-logs':{button:'workshop-woven-records-trial',label:'動かしたときの記録と、設計を保存したものを照合する',success:'二通りで同じ記録が出て、元の巻物も保たれることを確かめました。',run:workshopWovenRecordsTrials.logs.run,reference:workshopWovenRecordsTrials.logs.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-advice-paths-scope':{button:'workshop-advice-paths-trial',label:'アスペクトとジョインポイントを決める',success:'書く操作の節目で共通の記録を使えました。',run:workshopAdvicePathsTrials.scope.run,reference:workshopAdvicePathsTrials.scope.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-advice-paths-paths':{button:'workshop-advice-paths-trial',label:'実行前・正常後・例外後・終了後を比べる',success:'二つの結果で、必要な記録がどれか分かりました。',run:workshopAdvicePathsTrials.paths.run,reference:workshopAdvicePathsTrials.paths.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-advice-paths-around':{button:'workshop-advice-paths-trial',label:'周囲のアドバイスから本体へ進む場合を選ぶ',success:'周囲の処理で保留し、書込みを行わずに結果を返せました。',run:workshopAdvicePathsTrials.around.run,reference:workshopAdvicePathsTrials.around.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-reservation-models-modes':{button:'workshop-reservation-models-trial',label:'手続き・反応・受信箱の制御を比べる',success:'三つの方式で、それぞれの処理の始まり方と同じ結果を確かめました。',run:workshopReservationModelsTrials.modes.run,reference:workshopReservationModelsTrials.modes.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reservation-models-functional':{button:'workshop-reservation-models-trial',label:'同じ状態の計算を複数の方式へ組み込む',success:'同じ仕事を二度変えず、別の処理から状態の更新を使えました。',run:workshopReservationModelsTrials.functional.run,reference:workshopReservationModelsTrials.functional.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reservation-models-independence':{button:'workshop-reservation-models-trial',label:'独立した計算と共有する在庫を区別する',success:'前の同じ値から二件を受理しないための仕組みを確認できました。',run:workshopReservationModelsTrials.independence.run,reference:workshopReservationModelsTrials.independence.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reservation-models-compare':{button:'workshop-reservation-models-trial',label:'二つの仕事を並行して進める組み方を選ぶ',success:'どちらでも在庫と再送の条件を守る構成を選べました。',run:workshopReservationModelsTrials.compare.run,reference:workshopReservationModelsTrials.compare.reference,draw:drawNoticeLogicTable},
 
 
 

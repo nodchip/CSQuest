@@ -1,8 +1,8 @@
-function record(operation,situation){
- if(operation==='読む')return ['読む本体'];
+export function record(operation,situation,includeReading=false){
+ if(operation==='読む'&&!includeReading)return ['読む本体'];
  const report=['周囲'];
  if(situation==='保留')return [...report,'実行せず保留'];
- report.push('実行前','書く本体');
+ report.push('実行前',operation+'本体');
  report.push(situation==='故障'?'例外の後':'正常に戻った後','終了後');
  return report;
 }

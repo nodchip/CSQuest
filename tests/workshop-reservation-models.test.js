@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReservationModelsTrials} from '../src/workshop-reservation-models.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reservation-models";
+ const trials=[[[["batch","run"],"受付の返事 受け付けた → 受け付けた → 受け付けた → 在庫がない"],[["notice","deliver","deliver","deliver","deliver","run"],"在庫 0"],[["box","deliver","run"],"箱で待つ札 1、受付の返事 まだない、在庫 2"],[["deliver","deliver","deliver","take","take","take","take","run"],"受付の返事 受け付けた → 受け付けた → 受け付けた → 在庫がない"]],[[["write","run"],"前の控えの在庫 2、新しい控えの在庫 1"],[["retry","run"],"同じ番号の返事を読み直した"]],[[["same","run"],"受理した予約 2件"],[["order","run"],"受理した予約 1件"]],[[["lock","run"],"新しく受理した予約 1件"],[["box","run"],"三通の返事 受け付けた → 在庫がない → 受け付けた"],[["split","run"],"新しく受理した予約 2件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
