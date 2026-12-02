@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-plan-a-motion-recording-that-can-include-each-performer":[["try","run","wide","try","run","wheel","staff","try","run"],["try","run","rest","try","run","separate","try","run"]],
+  "workshop-choose-which-sensors-track-a-head-body-and-hand":[["walk","run","head","walk","run","body","hand","walk","run"],["dim","watch","run","outer","watch","run","screen","watch","run","backup","watch","run"]],
   "workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish":[["blend","run","align","blend","run","right","blend","run"],["blend","run","all","blend","run","arm","blend","run"]],
   "workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins":[["measure","run","balance","measure","run","right","measure","run"],["slide","run","reset","fix","run","reset","pin","fix","run"]],
   "workshop-keep-a-sleeve-round-while-two-joints-twist":[["apply","run","left","apply","run","half","gentle","apply","run"],["apply","run","turn","apply","run","left","apply","run"]],

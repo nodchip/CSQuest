@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {accessibleMotionSession} from '../src/workshop-plan-a-motion-recording-that-can-include-each-performer.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-plan-a-motion-recording-that-can-include-each-performer";
+ const trials=[[[["try","run"],"トワ 通路で車いすを回せない"],[["wide","try","run"],"トワ 車輪の動きが控えに残らない"],[["wheel","staff","try","run"],"残せた演技 3人"]],[[["try","run"],"稽古できる人 2人"],[["rest","try","run"],"稽古できる人 3人"],[["separate","try","run"],"別の芝居に渡せる写し ミナ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
