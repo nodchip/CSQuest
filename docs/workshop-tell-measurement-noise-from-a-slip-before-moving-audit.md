@@ -1,4 +1,4 @@
-# 測り違いと車輪の滑りを見分けた
+# 車輪が滑ったか、測り直して確かめよう
 
 CS2023 の AI-Robotics を扱う。別種類の不確かさを識別し、数値を更新してから、確かめ直す方法を選ぶ。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Robotics を扱う。別種類の不確かさを識別し、数値
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Robotics 対応表](coverage-ai-robotics.md)
+
+## ???????
+
+乾燥・湿潤条件の測定を平均し、偏りを求める。車輪の記録の複製と独立した柱の観測を比べ、二度目の音の有無で棚の確率を更新する。

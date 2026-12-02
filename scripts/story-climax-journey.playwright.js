@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-update-a-map-and-position-together-when-landmarks-are-uncertain":[["known:position", "run", "known:mark", "run", "known:none", "run"], ["move:stay", "run", "move:cross", "run"], ["seen:blue", "run", "seen:none", "run"]],
+  "workshop-tell-measurement-noise-from-a-slip-before-moving":[["surface:dry", "run", "surface:damp", "run"], ["check:wheel", "run", "check:copy", "run", "check:pillar", "run"], ["next:none", "run", "next:miss", "run", "next:hit", "run"]],
   "workshop-choose-how-to-generate-a-notice-and-check-what-it-claims":[["prefix:start", "run", "prefix:open", "run", "prefix:close", "run"], ["mode:winner", "roll:70", "run", "mode:normal", "run", "mode:favor", "run", "roll:99", "run"], ["gate:east", "check:draft", "run", "check:ledger", "run", "gate:west", "run"]],
   "workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks":[["route:clear", "style:stop", "run", "route:stone", "run", "style:moving", "run"], ["parts:all", "run", "parts:noImage", "run", "parts:noHand", "run"], ["scene:far", "kind:echo", "run", "scene:blink", "run", "kind:flash", "run", "scene:grasp", "kind:touch", "run"]],
   "workshop-use-the-right-earlier-words-with-masked-attention":[["mask:hide", "run", "mask:show", "run"], ["mode:letters", "run", "mode:places", "run"], ["method:same", "keep:discard", "run", "method:separate", "run", "keep:keep", "run"]],
