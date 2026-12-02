@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {transactionConcurrencyControl} from '../src/workshop-choose-how-to-reserve-or-check-a-ledger-update.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-how-to-reserve-or-check-a-ledger-update";
+ const trials=[[[["west","east","run"],"東の控えは古いので書き替えなかった"],[["reread","east","run"],"東が読み直して版2に書き替えた"]],[[["reserveWest","reserveEast","run"],"西が先に予約しているので東は待つ"],[["commit","reserveEast","commit","run"],"東が今の数から書き、帳面は12"]],[[["overlap","version","run"],"東は作業を3刻み分やり直す"],[["reservation","run"],"東は3刻み待つが作業はやり直さない"],[["separate","version","run"],"別々の札なら書き直しは0刻み"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

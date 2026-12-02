@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-how-to-reserve-or-check-a-ledger-update":[["west","east","run","reread","east","run"],["reserveWest","reserveEast","run","commit","reserveEast","commit","run"],["overlap","version","run","reservation","run","separate","version","run"]],
+  "workshop-check-that-a-borrowed-key-still-belongs-to-its-holder":[["tick","inspect","run","loan","inspect","run"],["old","run","new","run"],["cut","new","run","restore","new","run"]],
   "workshop-pass-the-instrument-to-one-responsible-workbench":[["move","west","run","east","run"],["keep","fail","run","return","fail","run"],["borrow","east","run","end","east","run","move","east","run"]],
   "workshop-choose-who-may-read-and-who-must-wait-to-write":[["a","b","write","run","leaveA","leaveB","write","run"],["sequence","start","change","check","run","oldCopy","start","change","check","run","reenter","start","change","check","run"],["spin","tick","tick","tick","run","sleep","tick","tick","tick","run"]],
   "workshop-publish-a-new-record-without-changing-the-copy-being-read":[["overwrite","publish","read","run","copy","publish","read","run"],["copy","other","apply","run","copy","apply","run"],["lock","hold","publish","run","release","publish","retire","run","finish","retire","run"]],
