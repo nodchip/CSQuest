@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {measureSustainableNoticeDelivery} from '../src/workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal";
+ const trials=[[[["method:full","change:100","run"],"運んだ量の合計 200,000目盛り"],[["method:version","run"],"運んだ量の合計 21,800目盛り"],[["change:500","run"],"運んだ量の合計 101,000目盛り"]],[[["method:cached","path:narrow","run"],"新しい版は調べていない"],[["method:version","run"],"新しい絵札を運ぶ時間 4拍"],[["path:offline","run"],"今朝の版は確認できない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
