@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLockEvidenceTrials} from '../src/workshop-lock-evidence.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-lock-evidence";
+ const trials=[[[["run"],"共通の鍵 なし、鍵だけで見た警告 あり"],[["record:locked","run"],"共通の鍵 帳面の鍵、鍵だけで見た警告 なし"],[["record:signal","run"],"共通の鍵 なし、鍵だけで見た警告 あり"],[["record:reads","run"],"共通の鍵 なし、鍵だけで見た警告 なし"]],[[["read","run"],"ビオが見た数 3、合図を受けてから読んだ いいえ"],[["write","signal","run"],"ビオが見た数 3"],[["read","run"],"ビオが見た数 9、合図を受けてから読んだ はい"]],[[["run"],"鍵の決まりを外れたところ 鍵を持たずに書く"],[["plan:borrow","run"],"鍵の決まりを外れたところ なし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

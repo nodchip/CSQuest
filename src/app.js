@@ -576,9 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
-import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
-import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
 import {workshopLessMachineWorkTrials} from './workshop-less-machine-work.js';
@@ -7531,18 +7528,8 @@ const operationTrials={
  'fpl-workshop-two-machine-codes-paths':{button:'workshop-two-machine-codes-trial',label:'命令の条件と結果を照合する',success:'異なる命令で同じ条件と処理を表すことを読み取れました。',run:workshopTwoMachineCodesTrials.paths.run,reference:workshopTwoMachineCodesTrials.paths.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-two-machine-codes-linked':{button:'workshop-two-machine-codes-trial',label:'部品をつないだ結果を確認する',success:'呼出し名と定義を結び、三つの入力で確認できました。',run:workshopTwoMachineCodesTrials.linked.run,reference:workshopTwoMachineCodesTrials.linked.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-lock-evidence-traces':{button:'workshop-lock-evidence-trial',label:'鍵の記録から競合の候補を探す',success:'鍵の検査が警告を出す二つを見つけました。',run:workshopLockEvidenceTrials.traces.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lock-evidence-handoff':{button:'workshop-lock-evidence-trial',label:'合図が作る順序を確かめる',success:'実行記録から、書込みが読取りより先だと確認できました。',run:workshopLockEvidenceTrials.handoff.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lock-evidence-tool':{button:'workshop-lock-evidence-trial',label:'検査の警告から確かめる範囲を選ぶ',success:'警告が出た根拠と、この検査で分かる範囲を確かめられました。',run:workshopLockEvidenceTrials.tool.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-independent-iterations-dependencies':{button:'workshop-independent-iterations-trial',label:'反復の読取りと書込みを調べる',success:'前の反復の書込みを読む箇所を特定できました。',run:workshopIndependentIterationsTrials.dependencies.run,reference:workshopIndependentIterationsTrials.dependencies.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-independent-iterations-reorder':{button:'workshop-independent-iterations-trial',label:'順番を変えた結果を比べる',success:'順番を変えてもよい範囲を選べました。',run:workshopIndependentIterationsTrials.reorder.run,reference:workshopIndependentIterationsTrials.reorder.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-independent-iterations-compile':{button:'workshop-independent-iterations-trial',label:'解析記録から安全な変換を選ぶ',success:'最適化の記録と、反復の依存を結びつけられました。',run:workshopIndependentIterationsTrials.compile.run,reference:workshopIndependentIterationsTrials.compile.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-intervening-calls-changed':{button:'workshop-intervening-calls-trial',label:'途中の書込みと読取りの結果を比較する',success:'読み直すと6になり、前の値だけでは誤る場合を見つけました。',run:workshopInterveningCallsTrials.changed.run,reference:workshopInterveningCallsTrials.changed.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-intervening-calls-knowledge':{button:'workshop-intervening-calls-trial',label:'呼出しの効果から読みを省く条件を選ぶ',success:'書込みの可能性を取り除ける場合を選べました。',run:workshopInterveningCallsTrials.knowledge.run,reference:workshopInterveningCallsTrials.knowledge.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-intervening-calls-ir':{button:'workshop-intervening-calls-trial',label:'解析後の中間表現の命令を比べる',success:'読取りを省いた場合にも、呼出しは残ることを確かめられました。',run:workshopInterveningCallsTrials.ir.run,reference:workshopInterveningCallsTrials.ir.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-intervening-calls-checks':{button:'workshop-intervening-calls-trial',label:'結果を保てる範囲で変換を検証する',success:'実際の出力に影響する値を保つ条件を確かめられました。',run:workshopInterveningCallsTrials.checks.run,reference:workshopInterveningCallsTrials.checks.reference,draw:drawNoticeLogicTable},
 
 
 

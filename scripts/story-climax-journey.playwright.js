@@ -54,6 +54,9 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-intervening-calls":[["run","effect:write","run"],["run","evidence:read","run","evidence:separate","run"],["run","evidence:read","run"],["run","helper:call","run"]],
+  "workshop-independent-iterations":[["run","bench:chain","run"],["run","first:three","second:two","run","bench:chain","run","first:one","run"],["run","bench:chain","run","plan:wait","run"]],
+  "workshop-lock-evidence":[["run","record:locked","run","record:signal","run","record:reads","run"],["read","run","write","signal","run","read","run"],["run","plan:borrow","run"]],
   "workshop-possible-aliases":[["run","order:follow","run"],["oil","run","copy","run","news","run"],["run","pair:oil","run","pair:news","run"],["run","target:news","run"]],
   "workshop-flow-rounds":[["run","round:two","run","stop:body","run"],["run","stop:start","run","stop:test","run"],["round","run","round","run","round","run"],["run","direction:back","run"]],
   "workshop-possible-branches":[["run","permit:yes","run"],["run","order:yes","run","permit:yes","order:no","run","order:yes","run"],["run","rule:short","run","permit:yes","run"],["run","permit:no","run"]],

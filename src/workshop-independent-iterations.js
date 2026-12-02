@@ -1,21 +1,31 @@
 const input=[2,5,1,3];
 const bias=[0,2,5,1];
-const forward=[1,2,3];
+export const iterationOrder=[1,2,3];
 const reverse=[3,2,1];
+export function iterationRead(i,chained){
+ return chained?i-1:null;
+}
+export function simulateIterations(order,chained){
+ const values=[chained?1:input[0]*2,0,0,0];
+ const completed=new Set([0]),premature=[];
+ for(const i of order){
+  const read=iterationRead(i,chained);
+  if(read!==null&&!completed.has(read))premature.push(i);
+  values[i]=read===null?input[i]*2:values[read]+bias[i];
+  completed.add(i);
+ }
+ return {values,premature};
+}
 function independent(order){
- const out=[input[0]*2,0,0,0];
- for(const i of order)out[i]=input[i]*2;
- return out.join('、');
+ return simulateIterations(order,false).values.join('、');
 }
 function dependent(order){
- const work=[1,0,0,0];
- for(const i of order)work[i]=work[i-1]+bias[i];
- return work.join('、');
+ return simulateIterations(order,true).values.join('、');
 }
 const dependency={
  caption:'前の反復が書いた値を、次の反復が読むか',
  columns:['反復','独立した作業台の読取り → 書込み','順番のある作業台の読取り → 書込み'],
- rows:forward.map(i=>[
+ rows:iterationOrder.map(i=>[
   String(i),`入力[${i}] → 出力[${i}]`,`作業[${i-1}] と加算表[${i}] → 作業[${i}]`,
  ]),
 };
@@ -23,8 +33,8 @@ const orders={
  caption:'反復を順番通りに行った場合と、逆に行った場合',
  columns:['作業台','1 → 2 → 3','3 → 2 → 1'],
  rows:[
-  ['独立した作業台',independent(forward),independent(reverse)],
-  ['順番のある作業台',dependent(forward),dependent(reverse)],
+  ['独立した作業台',independent(iterationOrder),independent(reverse)],
+  ['順番のある作業台',dependent(iterationOrder),dependent(reverse)],
  ],
 };
 const reports={

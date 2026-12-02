@@ -1,9 +1,16 @@
-function run(write){
- const state={value:3};
+export function inspectCall(effect,useCopy=false,call=true){
+ const state={value:3,other:5};
  const before=state.value;
- if(write)state.value=9;
- const after=state.value;
- return [String(before),String(after),String(after-before),'0'];
+ if(call&&effect==='write')state.value=9;
+ if(call&&effect==='separate')state.other=9;
+ const difference=state.value-before;
+ const fromCopy=before-before;
+ return {before,after:state.value,difference,fromCopy,otherChanged:state.other!==5,
+  reads:useCopy?1:2,result:useCopy?fromCopy:difference,report:call};
+}
+function run(write){
+ const {before,after,difference,fromCopy}=inspectCall(write?'write':'read');
+ return [before,after,difference,fromCopy].map(String);
 }
 const changed={
  caption:'同じ場所を二度読み、その間の呼出しで何が変わるか',
