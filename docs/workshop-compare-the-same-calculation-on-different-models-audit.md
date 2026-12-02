@@ -1,4 +1,4 @@
-# 違う道具でできる計算の範囲を考えられました
+# 三つの道具で荷の数を確かめよう
 
 CS2023 の AL-Models を扱う。模型の違いと、実行手続きの範囲に関するテーゼの帰結を選び分けた。
 
@@ -11,3 +11,7 @@ CS2023 の AL-Models を扱う。模型の違いと、実行手続きの範囲�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Models 対応表](coverage-al-models.md)
 - [Alan Turing の原論文](https://doi.org/10.1112/plms/s2-42.1.230)
+
+## ???????
+
+三つの表現で荷の数を計算し、別の道具へ写した手順の誤りが作る差を調べる。有限個の札をたどり、停止、確定した反復、手数によっては未判明となる観察を区別する。
