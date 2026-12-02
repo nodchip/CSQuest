@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy":[["few","run","many","run"],["send","run","tray","send","read","run","wait","read","run"]],
+  "workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge":[["line:single","count:4","run","line:stages","count:1","run","count:4","run"],["receipt:current","decode:direct","run","decode:signed","run","receipt:old","run","receipt:missing","run"]],
   "workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move":[["job:lift","tool:arm","run","job:carry","run","tool:cart","run","job:read","tool:reader","run"],["floor:dry","pace:2","run","floor:slick","pace:4","run","pace:2","run"]],
   "workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation":[["tool:device","load:idle","run","load:busy","run","tool:desk","load:idle","run"],["source:desk","run","source:ready","bridge:raw","run","bridge:convert","run","source:late","run","source:missing","run"]],
   "workshop-center-a-lantern-with-new-images-after-each-move":[["light:left", "run", "light:right", "run", "light:outside", "run"], ["mode:fresh", "count:1", "run", "count:3", "run", "mode:old", "run"], ["mode:old", "run", "mode:stop", "run", "mode:look", "run"]],

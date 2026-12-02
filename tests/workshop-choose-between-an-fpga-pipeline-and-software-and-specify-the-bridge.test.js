@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {embeddedFpgaAndCrossPlatform} from '../src/workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player operates and compares results before continuing',()=>{
+ const id="workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge";
+ const trials=[[[["line:single","count:4","run"],"札が戻った時刻 4・8・12・16拍目"],[["line:stages","count:1","run"],"最初の札 4拍目"],[["count:4","run"],"札が戻った時刻 4・5・6・7拍目"]],[[["receipt:current","decode:direct","run"],"受け取った値 253"],[["decode:signed","run"],"受け取った値 -3"],[["receipt:old","run"],"古い札なので今回の値には使わない"],[["receipt:missing","run"],"知らせを待つ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
