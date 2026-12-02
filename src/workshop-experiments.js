@@ -78,6 +78,7 @@ import {workshopMessengerAndMarketExperiments} from './workshop-messenger-and-ma
 import {workshopFairAndCourierExperiments} from './workshop-fair-and-courier-experiments.js';
 import {workshopLittleCartAndForecastExperiments} from './workshop-little-cart-and-forecast-experiments.js';
 import {workshopLetterRoomAndArchiveExperiments} from './workshop-letter-room-and-archive-experiments.js';
+import {workshopWordGroupsAndTelescopeExperiments} from './workshop-word-groups-and-telescope-experiments.js';
 import {workshopBridgeAndHarborExperiments} from './workshop-bridge-and-harbor-experiments.js';
 import {workshopLanternTimingExperiments} from './workshop-lantern-timing-experiments.js';
 import {workshopLanternControllerExperiments} from './workshop-lantern-controller-experiments.js';
@@ -347,6 +348,7 @@ const experiments = {
   ...workshopLanternControllerExperiments,
   ...workshopLanternTimingExperiments,
   ...workshopBridgeAndHarborExperiments,
+  ...workshopWordGroupsAndTelescopeExperiments,
   ...workshopLetterRoomAndArchiveExperiments,
   ...workshopLittleCartAndForecastExperiments,
   ...workshopFairAndCourierExperiments,
