@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {embeddedMemoryLocations} from '../src/workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player operates and compares results before continuing',()=>{
+ const id="workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory";
+ const trials=[[[["first","finish","run"],"机のくぼみ 空き"],[["second","run"],"次の目盛りの補正 2"],[["read","run"],"明かり窓 26"]],[[["early","write","read","run"],"灯り番が確かめたこと 24・13"],[["guard","read","run"],"書き終わるまで待つ"],[["write","read","run"],"灯り番が確かめたこと 24・16"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
