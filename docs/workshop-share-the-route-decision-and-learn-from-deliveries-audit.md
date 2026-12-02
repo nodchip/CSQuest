@@ -1,4 +1,4 @@
-# 案内の分担を決め、配達の結果を次に生かせました
+# 配達人形と道を決め、届いた荷を記録しよう
 
 CS2023 の AI-Introduction を扱う。案内を決める人と手順を分け、行動の結果で変わる値、試す範囲を整理した。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Introduction を扱う。案内を決める人と手順を分け�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Introduction 対応表](coverage-ai-introduction.md)
+
+## ???????
+
+配達の案を誰から出せるか、承認がいつ要るかを試す。結果を足して成功率を更新し、雨のあとに試さなかった道は記録に現れないことを確認する。

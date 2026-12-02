@@ -1,4 +1,4 @@
-# 三つの研究の得意な仕事と評価条件が分かりました
+# 工房の展示の道具を外でも試そう
 
 CS2023 の AI-Introduction を扱う。三つの応用でどんな入力を扱い、どの評価条件で役立つかを照合した。
 
@@ -13,3 +13,11 @@ CS2023 の AI-Introduction を扱う。三つの応用でどんな入力を扱�
 - [GraphCast の原論文](https://doi.org/10.1126/science.adi2336)
 - [Whisper の原論文](https://proceedings.mlr.press/v202/radford23a.html)
 - [AlphaGeometry の原論文](https://doi.org/10.1038/s41586-023-06747-5)
+
+## ???????
+
+三つの架空の道具を、予測誤差、聞き書きの誤り、証明に必要な条件で別々に評価する。使う記録と場所を替え、展示の評価と用途ごとの確認を分ける。
+
+- [GraphCast の論文](https://doi.org/10.1126/science.adi2336)
+- [Whisper の論文](https://proceedings.mlr.press/v202/radford23a.html)
+- [AlphaGeometry の論文](https://doi.org/10.1038/s41586-023-06747-5)
