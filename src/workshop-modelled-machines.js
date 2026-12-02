@@ -7,9 +7,9 @@ const expansion={
   ['条件が真','開ける → 点灯','どちらも1回、指定の順番'],
  ],
 };
-const gate=[['閉じた','点検','準備済み'],['準備済み','回す','開いた'],['開いた','閉じる','閉じた']];
-const bridge=[['上がった','安全確認','準備済み'],['準備済み','下ろす','下りた'],['下りた','上げる','上がった']];
-function assemble(model){
+export const gate=[['閉じた','点検','準備済み'],['準備済み','回す','開いた'],['開いた','閉じる','閉じた']];
+export const bridge=[['上がった','安全確認','準備済み'],['準備済み','下ろす','下りた'],['下りた','上げる','上がった']];
+export function assemble(model){
  const edges=new Map(model.map(([from,action,to])=>[`${from}:${action}`,to]));
  return (start,events)=>events.reduce((state,event)=>edges.get(`${state}:${event}`)??state,start);
 }

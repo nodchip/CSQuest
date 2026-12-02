@@ -730,15 +730,16 @@
       }
     },
     "FPL-Constructs:学習成果:Non-core:2": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-fpl-constructs-delivery.md",
       "row_sha256": "3187b400e2e7a2e094fae3227224bc081da19d749d9b2666230c4300dbc3b908",
       "files": {
         "src/delivery-language.js": "175fb67c5fbf395f4f704678530f2c4276b3c174afb332637a2fb78f656b4282",
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
-        "src/workshop-modelled-machines.js": "66b98c43bcdf3ee3c173b1c304a2ec909110fcb883502090704eb58617cce406",
-        "tests/workshop-modelled-machines.test.js": "2eb594cfcfba8757a94bbc8407264731ee2b32d34815d06d2cf024d8205f3a40"
+        "src/workshop-modelled-machines.js": "0c9f63feb180d41b19940cdf58b24b5e3c3a52d954fc566ecde13205a1dfc8ae",
+        "tests/workshop-modelled-machines.test.js": "3c7b229ef24d3ab37e0b7ba3aeffbd67eb109e1bb04ab0350bc0b54f0d3b1ea6",
+        "src/workshop-signs-and-mechanisms.js": "048f0154fca51cf9a614e4c4c89c7dcbf5fe42b7380f52c932b707547ce5202a"
       }
     },
     "FPL-Design:トピック:Non-core:1e": {

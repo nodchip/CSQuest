@@ -521,10 +521,6 @@ import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js"
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
-import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
-import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
-import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
-import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7491,21 +7487,6 @@ const operationTrials={
  "fpl-workshop-writing-as-pattern-or-rule-replacing":{button:'workshop-writing-as-pattern-or-rule-trial',label:"取り出した部分を並べ替える",success:"札を決めた順序にできました。",run:workshopWritingAsPatternOrRuleTrials.replacing.run,reference:workshopWritingAsPatternOrRuleTrials.replacing.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-writing-as-pattern-or-rule-interpreting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の表示と動的な評価を比べる",success:"現在の在庫が計算に入ると確かめました。",run:workshopWritingAsPatternOrRuleTrials.interpreting.run,reference:workshopWritingAsPatternOrRuleTrials.interpreting.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-writing-as-pattern-or-rule-difference":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の処理と計算を選ぶ",success:"仕事ごとに使う操作が分かりました。",run:workshopWritingAsPatternOrRuleTrials.difference.run,reference:workshopWritingAsPatternOrRuleTrials.difference.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modelled-machines-expansion":{button:'workshop-modelled-machines-trial',label:"マクロの展開を選ぶ",success:"条件と操作に展開できました。",run:workshopModelledMachinesTrials.expansion.run,reference:workshopModelledMachinesTrials.expansion.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modelled-machines-generator":{button:'workshop-modelled-machines-trial',label:"模型から動く道具を組み立てる",success:"共用する部分と規則を分けられました。",run:workshopModelledMachinesTrials.generator.run,reference:workshopModelledMachinesTrials.generator.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modelled-machines-test":{button:'workshop-modelled-machines-trial',label:"模型と実行を照合する",success:"動く条件を試せました。",run:workshopModelledMachinesTrials.test.run,reference:workshopModelledMachinesTrials.test.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modelled-machines-tradeoffs":{button:'workshop-modelled-machines-trial',label:"共用の利点と必要な検査を選ぶ",success:"利点と残る確認が分かりました。",run:workshopModelledMachinesTrials.tradeoffs.run,reference:workshopModelledMachinesTrials.tradeoffs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-two-character-tools-inheritance":{button:'workshop-two-character-tools-trial',label:"多重継承とミックスインを使い分ける",success:"共有と追加の用途を分けられました。",run:workshopTwoCharacterToolsTrials.inheritance.run,reference:workshopTwoCharacterToolsTrials.inheritance.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-two-character-tools-traits":{button:'workshop-two-character-tools-trial',label:"トレイトを指定して操作を選ぶ",success:"選んだトレイトから操作を呼べました。",run:workshopTwoCharacterToolsTrials.traits.run,reference:workshopTwoCharacterToolsTrials.traits.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-two-character-tools-pairs":{button:'workshop-two-character-tools-trial',label:"渡された二つの値から道具を選ぶ",success:"組合せに合う道具を選べました。",run:workshopTwoCharacterToolsTrials.pairs.run,reference:workshopTwoCharacterToolsTrials.pairs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-two-character-tools-comparison":{button:'workshop-two-character-tools-trial',label:"呼出しを決める情報を比べる",success:"仕組みごとに必要な情報が分かりました。",run:workshopTwoCharacterToolsTrials.comparison.run,reference:workshopTwoCharacterToolsTrials.comparison.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-restarted-routes-exception":{button:'workshop-restarted-routes-trial',label:"例外と片付けを調べる",success:"通常・異常の片付けを確認できました。",run:workshopRestartedRoutesTrials.exception.run,reference:workshopRestartedRoutesTrials.exception.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-restarted-routes-continuation":{button:'workshop-restarted-routes-trial',label:"同じ継続を別の値で再開する",success:"保存した残りの処理を再び使えました。",run:workshopRestartedRoutesTrials.continuation.run,reference:workshopRestartedRoutesTrials.continuation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-restarted-routes-option":{button:'workshop-restarted-routes-trial',label:"値がある場合だけ次へ渡す",success:"どこで次の処理を呼ぶか確認できました。",run:workshopRestartedRoutesTrials.option.run,reference:workshopRestartedRoutesTrials.option.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-restarted-routes-compare":{button:'workshop-restarted-routes-trial',label:"制御の変わり方を比べる",success:"仕組みの使い方を整理できました。",run:workshopRestartedRoutesTrials.compare.run,reference:workshopRestartedRoutesTrials.compare.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-three-rule-actions-roles":{button:'workshop-three-rule-actions-trial',label:"三つの仕事に合う操作を選ぶ",success:"操作が返すものの違いが分かりました。",run:workshopThreeRuleActionsTrials.roles.run,reference:workshopThreeRuleActionsTrials.roles.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-three-rule-actions-expression":{button:'workshop-three-rule-actions-trial',label:"式の形と計算結果を比較する",success:"同じ値を表す二つの形を区別できました。",run:workshopThreeRuleActionsTrials.expression.run,reference:workshopThreeRuleActionsTrials.expression.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-three-rule-actions-check":{button:'workshop-three-rule-actions-trial',label:"条件が崩れたときの動きを選ぶ",success:"条件が崩れた地点を確認できました。",run:workshopThreeRuleActionsTrials.check.run,reference:workshopThreeRuleActionsTrials.check.reference,draw:drawNoticeLogicTable},
 
 
 

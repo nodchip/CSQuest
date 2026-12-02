@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-three-rule-actions":[["run","card:map","run","card:torn","run"],["run","operation:calculate","run","operation:confirm","run"],["run","amount:five","run"]],
+  "workshop-restarted-routes":[["run","card:torn","run"],["first","run","again","run","more","run"],["run","stock:empty","run"],["run","job:resume","run","job:empty","run"]],
+  "workshop-two-character-tools":[["run","order:light","bell:on","run","tool:tower","run"],["run","kind:lamp","run","kind:book","run"],["run","stand:ice","run","item:map","stand:wood","run"],["run","stand:wood","run"]],
+  "workshop-modelled-machines":[["run","ready:yes","run"],["run","machine:bridge","run"],["turn","run","inspect","turn","run","safe","wrong","run","lower","run"],["run","rule:full","run"]],
   "workshop-two-machine-codes":[["fold","run","replace","fold","branch","etch","join","run"],["run","machine:turn","run","input:zero","run","machine:straight","run"],["run","part:wrong","run","part:add","run","input:zero","run","input:below","run"]],
   "workshop-agreed-call-slots":[["run","device:wind","run"],["run","route:aligned","run","device:wind","run"],["run","tool:tall","run"],["begin","run","return","run","clear","run"]],
   "workshop-less-machine-work":[["run","order:correct","run","machine:fused","order:fused","run"],["loadA","loadB","add","run","wait","add","other","run","reset","loadA","loadB","other","add","run"],["run","b:r2","c:spill","run"],["run","plan:short","run","job:marks","plan:full","run","plan:short","run"]],

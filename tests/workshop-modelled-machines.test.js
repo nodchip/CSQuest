@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopModelledMachinesTrials} from '../src/workshop-modelled-machines.js';
@@ -24,4 +25,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-modelled-machines";
+ const trials=[[[["run"],"動いた順 何も動かなかった"],[["ready:yes","run"],"動いた順 開ける → 点灯する"]],[[["run"],"次に動かす操作 回す"],[["machine:bridge","run"],"次に動かす操作 下ろす"]],[[["turn","run"],"扉 閉じた、橋 上がった"],[["inspect","turn","run"],"扉 開いた、橋 上がった"],[["safe","wrong","run"],"扉 開いた、橋 準備済み"],[["lower","run"],"扉 開いた、橋 下りた"]],[[["run"],"橋の状態 準備済み"],[["rule:full","run"],"橋の状態 下りた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

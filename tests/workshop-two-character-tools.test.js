@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTwoCharacterToolsTrials} from '../src/workshop-two-character-tools.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-two-character-tools";
+ const trials=[[[["run"],"点検した順 木工 → 灯り"],[["order:light","bell:on","run"],"点検した順 灯り → 木工、鈴 鳴った"],[["tool:tower","run"],"鈴 鳴らない"]],[[["run"],"調べた結果 どちらの控えか決まらない"],[["kind:lamp","run"],"調べた結果 4"],[["kind:book","run"],"調べた結果 9"]],[[["run"],"選んだ道具 留め具"],[["stand:ice","run"],"選んだ道具 温める輪"],[["item:map","stand:wood","run"],"選んだ道具 札どめ"]],[[["run"],"荷を置く前に止めた はい"],[["stand:wood","run"],"荷を置く前に止めた いいえ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

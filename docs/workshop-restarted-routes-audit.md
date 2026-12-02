@@ -1,14 +1,10 @@
-# 途中で止まった仕事の続きを確かめる
+# 止まった受付と、やり直せる仕事を試そう
 
-CS2023 の FPL-Constructs を扱う。異常、再開、値なしの制御の流れを比べよう。
+CS2023 の FPL-Constructs を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 例外 | 通常は記録、異常時は通知。共に片付け | Node.js の try/catch/finally |
-| 継続 | 再開の値4と7から14と17を追加 | BiwaScheme の call/cc |
-| Option | Some(0)は次へ、Noneは次を呼ばない | Rust の and_then。結合の違いも4入力で照合 |
+## 検証の根拠
 
-小さな例の比較。どの言語の継続も複数回使えるとは限らない。モナド則の証明、任意のプログラムの設計や自由な議論は直接評価しない。
+既存の例外経路と Option の具体計算を再利用する。再開時は同じ処理に別の値を渡し、すでに書かれた控えが残る。継続の全仕様や任意の例外処理・プログラムの記述は直接評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [BiwaScheme](https://www.biwascheme.org/doc/functions.html)

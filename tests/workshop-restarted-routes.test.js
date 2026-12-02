@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRestartedRoutesTrials} from '../src/workshop-restarted-routes.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-restarted-routes";
+ const trials=[[[["run"],"記録する → 片付ける"],[["card:torn","run"],"問題を知らせる → 片付ける"]],[[["first","run"],"これまでの記録 11"],[["again","run"],"これまでの記録 11、14"],[["more","run"],"これまでの記録 11、14、17"]],[[["run"],"一つ使った結果 0、次の計算の値 10"],[["stock:empty","run"],"一つ使った結果 値なし、次の計算の値 値なし"]],[[["run"],"片付ける"],[["job:resume","run"],"受付の控え 11、14"],[["job:empty","run"],"次の仕事を頼んだ回数 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

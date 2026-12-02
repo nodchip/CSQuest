@@ -1,4 +1,4 @@
-function withException(broken){
+export function withException(broken){
  const log=['受け取る'];
  try{
   if(broken)throw new RangeError('札が破れている');
@@ -24,7 +24,7 @@ const continuation={
  ]),
 };
 function bind(value,operation){return value===null?null:operation(value);}
-function afterUse(value){
+export function afterUse(value){
  let called=0;
  const remaining=bind(value,n=>n===0?null:n-1);
  const result=bind(remaining,n=>{called++;return n+10;});
