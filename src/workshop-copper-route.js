@@ -1,10 +1,10 @@
-const edges=[
+export const edges=[
  ['mill','bridge',2],['bridge','gate',3],
  ['mill','forest',4],['forest','gate',2],
 ];
-const names={mill:'水車',bridge:'橋',forest:'森',gate:'門'};
+export const names={mill:'水車',bridge:'橋',forest:'森',gate:'門'};
 
-function* routes(from,to){
+export function* routes(from,to){
  for(const [start,next,weight] of edges){
   if(start!==from)continue;
   if(next===to)yield {path:[from,to],weights:[weight],cost:weight};
@@ -15,7 +15,7 @@ function* routes(from,to){
 }
 const weights=[...routes('mill','gate')];
 const marks=new Set();
-const expression={left:2,operator:'+',right:3};
+export const expression={left:2,operator:'+',right:3};
 const quoted=[expression.left,expression.operator,expression.right].join(' ');
 const evaluated=expression.left+expression.right;
 const first=marks.has('bridge');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopStampedRoutesTrials} from '../src/workshop-stamped-routes.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-stamped-routes";
+ const trials=[[[["next","run"],"橋 印なし"],[["next","run"],"印の見つかった道 森"],[["next","run"],"印の見つかった道 森、門"]],[[["pick","stop","look","test","run"],"見つかった道 なし"],[["reset","pick","look","stop","test","run"],"見つかった道 森"]],[[["none","run"],"見つかった道 森、門"],[["late","run"],"調べた道 橋 → 森"],[["early","run"],"見つかった道 なし"]],[[["ledger","run"],"帳面に印がない"],[["field","run"],"現地で通れるかは分からない"],[["bridge","field","run"],"閉鎖の知らせがある"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

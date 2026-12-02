@@ -1,8 +1,8 @@
 const roads=['橋','森','門'];
-const signed=new Set(['森','門']);
-const closed=new Set(['橋']);
+export const signed=new Set(['森','門']);
+export const closed=new Set(['橋']);
 
-function search(cut){
+export function search(cut){
  const rows=[],answers=[];
  for(const road of roads){
   const found=signed.has(road);

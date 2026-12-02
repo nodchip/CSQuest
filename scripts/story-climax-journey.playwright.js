@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-copper-route":[["copy","run","sum","run","mark","run"],["bridge","carry","run","forest","carry","run"],["next","run","next","run","next","run"],["four","run","five","run","six","run"]],
+  "workshop-stamped-routes":[["next","run","next","run","next","run"],["pick","stop","look","test","run","reset","pick","look","stop","test","run"],["none","run","late","run","early","run"],["ledger","run","field","run","bridge","field","run"]],
   "workshop-spirits-and-properties":[["run","scope:all","run"],["run","a:yes","run","a:no","b:yes","run","a:yes","run"],["run","rule:either","run","rule:noBlue","run"],["run","a:B","b:B","run","a:A","run"]],
   "workshop-two-step-clauses":[["second:forest","run","second:bridge","run"],["run","middle:forest","run","to:market","run"],["run","from:tower","run","rule:both","run"],["second:yes","run","first:yes","run","mark:yes","run"]],
   "workshop-labeled-lamps":[["adjust","run","lamp","adjust","run"],["display","run","stamp","run","lamp","stamp","run"],["tag","run","raise","run","ledger","run"]],

@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopCopperRouteTrials} from './workshop-copper-route.js';
-import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
@@ -7770,15 +7768,7 @@ const operationTrials={
  'fpl-workshop-reused-records-pruned':{button:'workshop-reused-records-trial',label:'同じ答えを保つ条件で枝を絞る',success:'三計画を保ったまま、調べる枝を減らせました。',run:workshopReusedRecordsTrials.pruned.run,reference:workshopReusedRecordsTrials.pruned.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-records-compare':{button:'workshop-reused-records-trial',label:'表による再利用と枝刈りを区別する',success:'計算を減らす二つの方法と、それぞれの前提を整理できました。',run:workshopReusedRecordsTrials.compare.run,reference:workshopReusedRecordsTrials.compare.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-stamped-routes-alternatives':{button:'workshop-stamped-routes-trial',label:'失敗から戻り、複数の答えを探す',success:'森と門の二つの答えを、同じ問いから確認できました。',run:workshopStampedRoutesTrials.alternatives.run,reference:workshopStampedRoutesTrials.alternatives.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-stamped-routes-build':{button:'workshop-stamped-routes-trial',label:'二つの副目標とカットの順を組む',success:'条件が成立してから打ち切る順を選べました。',run:workshopStampedRoutesTrials.build.run,reference:workshopStampedRoutesTrials.build.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-stamped-routes-cut':{button:'workshop-stamped-routes-trial',label:'カットの位置ごとの探索と答えを比べる',success:'早く止めすぎて有効な答えを逃す場合を確かめました。',run:workshopStampedRoutesTrials.cut.run,reference:workshopStampedRoutesTrials.cut.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-stamped-routes-worlds':{button:'workshop-stamped-routes-trial',label:'閉世界と開世界で情報の不足を扱う',success:'記録の失敗、確認した閉鎖、不明を区別できました。',run:workshopStampedRoutesTrials.worlds.run,reference:workshopStampedRoutesTrials.worlds.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-copper-route-arithmetic':{button:'workshop-copper-route-trial',label:'単一化・算術評価・事実の追加を比べる',success:'記録だけを増やす手順と、目印に値を結びつける二つの手順を分けられました。',run:workshopCopperRouteTrials.arithmetic.run,reference:workshopCopperRouteTrials.arithmetic.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-copper-route-bindings':{button:'workshop-copper-route-trial',label:'単一化で決めた値を副目標に渡す',success:'最初に橋を選び、橋から門へ行く目標へ渡せました。',run:workshopCopperRouteTrials.bindings.run,reference:workshopCopperRouteTrials.bindings.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-copper-route-solve':{button:'workshop-copper-route-trial',label:'枝ごとに同じ決まりをたどり、数を計算する',success:'橋は5、森は6という別々の答えを得られました。',run:workshopCopperRouteTrials.solve.run,reference:workshopCopperRouteTrials.solve.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-copper-route-constrained':{button:'workshop-copper-route-trial',label:'値を条件にしてもう一度問い合わせる',success:'値を先に渡したときに残る経路を確かめられました。',run:workshopCopperRouteTrials.constrained.run,reference:workshopCopperRouteTrials.constrained.reference,draw:drawNoticeLogicTable},
 
 
 
