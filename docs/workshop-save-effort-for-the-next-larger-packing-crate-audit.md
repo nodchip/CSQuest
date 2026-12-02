@@ -1,4 +1,4 @@
-# 次に箱を入れ替えるための作業札を残せました
+# 箱がいっぱいになったときの仕事に備えよう
 
 CS2023 の AL-Complexity を扱う。拡張の回と連続追加全体を数え、蓄えた費用で拡張分を払う条件を確認した。
 
@@ -10,3 +10,7 @@ CS2023 の AL-Complexity を扱う。拡張の回と連続追加全体を数え�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
+
+## 操作型での確認
+
+箱の容量と移動回数を挿入ごとに更新する。各挿入の費用、合計と、会計法の各時点の残高を比較する。二枚のとき最終残高が正でも途中で不足する例を扱う。

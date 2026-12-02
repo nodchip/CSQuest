@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-save-effort-for-the-next-larger-packing-crate":[["n:4", "run", "n:5", "run", "n:9", "run"], ["n:8", "run", "n:9", "run", "n:16", "run"], ["n:8", "fee:2", "run", "n:9", "run", "fee:3", "run", "n:16", "run"]],
+  "workshop-count-transitions-per-path-before-counting-all-paths":[["band:even", "run", "band:odd", "run", "band:long", "run"], ["route:left", "run", "route:right", "run", "route:all", "run"], ["n:2", "run", "n:3", "run", "n:4", "run"]],
   "workshop-compare-work-that-outgrows-or-falls-below-a-baseline":[["n:2", "run", "n:8", "run", "n:32", "run"], ["n:2", "work:small", "mark:quarter", "run", "n:8", "run", "n:2", "work:large", "mark:four", "run", "n:8", "run", "work:same", "mark:same", "run"], ["n:8", "bounds:narrow", "run", "n:9", "run", "bounds:fit", "run", "n:32", "run", "n:33", "run"]],
   "workshop-count-work-at-each-level-of-the-packing-tree":[["n:8", "plan:look", "run", "plan:join", "run", "plan:four", "run"], ["n:2", "run", "n:4", "run", "n:8", "run"], ["n:16", "plan:look", "run", "plan:join", "run", "plan:four", "run", "plan:lift", "run"]],
   "workshop-verify-a-trail-without-searching-for-one":[["route:walk", "run", "route:repeat", "run", "route:jump", "run"], ["map:open", "procedure:given", "run", "procedure:all", "run", "map:closed", "procedure:given", "run", "procedure:all", "run"], ["scope:examples", "solver:decide", "run", "scope:all", "solver:check", "run", "solver:decide", "run"]],
