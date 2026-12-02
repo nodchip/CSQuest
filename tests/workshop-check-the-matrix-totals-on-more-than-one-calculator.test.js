@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {linearAlgebraPrecisionParallel} from '../src/workshop-check-the-matrix-totals-on-more-than-one-calculator.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-matrix-totals-on-more-than-one-calculator";
+ const trials=[[[["row1","col1","fill","run"],"左上 19"],[["col2","fill","row2","fill","col1","fill","run"],"右下 50"]],[[["large","one","minus","other","sum","run"],"足した結果 1"],[["reset","large","minus","one","other","sum","run"],"足した結果 2"],[["reset","one","large","other","minus","sum","run"],"足した結果 0"]],[[["small","far","measure","run"],"全部で 6刻"],[["small","near","measure","run"],"全部で 4刻"],[["big","far","measure","run"],"検算との差 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
