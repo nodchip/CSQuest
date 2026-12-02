@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workerAddresses} from '../src/workshop-find-which-worker-and-address-to-use.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-which-worker-and-address-to-use";
+ const trials=[[[["send","run"],"古い窓口に届いた"],[["update","send","run"],"西の係が受け取った"]],[[["room","dispatch","run"],"同じ部屋に二人いる"],[["desk","dispatch","run"],"西の係へ渡った"],[["replace","dispatch","run"],"新しい西の係へ渡った"]],[[["bell","run"],"門番の鈴から"],[["scale","run"],"荷台の秤から"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

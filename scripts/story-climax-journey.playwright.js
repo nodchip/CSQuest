@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-find-which-worker-and-address-to-use":[["send","run","update","send","run"],["room","dispatch","run","desk","dispatch","run","replace","dispatch","run"],["bell","run","scale","run"]],
+  "workshop-send-the-count-to-another-workshop":[["name","send","run","value","send","run"],["outbound","send","run","inbound","send","run"],["reissue","run","same","run"]],
+  "workshop-prepare-the-benches-before-calling-more-workers":[["more","more","more","route","try","run","less","try","run"],["assign","run","call","assign","run","tick","assign","run"],["quick","run","steady","run"]],
   "workshop-load-the-cart-before-everyone-has-finished":[["load","run","tick","load","run"],["tick","load","tick","depart","run","tick","tick","depart","run"],["depart","run","repair","tick","tick","depart","run"]],
   "workshop-share-four-jobs-between-two-benches":[["right","run","left","run"],["one","run","two","run"],["alternate","run","parallel","run"]],
   "workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional":[["shared","route","run","separate","offer","decline","route","run"],["timetable","run","start","collect","subscribe","pause","mute","timetable","run","resume","run"]],

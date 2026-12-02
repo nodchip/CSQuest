@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareWorkshopWorkers} from '../src/workshop-prepare-the-benches-before-calling-more-workers.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-prepare-the-benches-before-calling-more-workers";
+ const trials=[[[["more","more","more","route","try","run"],"計算席が2席、机が3台足りない"],[["less","try","run"],"二つの持ち場が仕事を始めた"]],[[["assign","run"],"一人あたり平均7.5件"],[["call","assign","run"],"到着前は一人あたり平均7.5件"],[["tick","assign","run"],"到着後は一人あたり平均5件"]],[[["quick","run"],"配置を2回変える計画"],[["steady","run"],"配置を0回変える計画"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
