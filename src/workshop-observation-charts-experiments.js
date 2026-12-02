@@ -1,7 +1,7 @@
 import {changingConditions, measurement} from './workshop-measurements.js';
 
 const paper = '#fcf4e5', ink = '#244b46', pale = '#efe0c5', gold = '#a35328';
-const plot = (caption, draw) => ({
+export const workshopCanvasPicture = (caption, draw) => ({
   width: 320, height: 176, caption,
   readPixels(document) {
     const canvas = document.createElement('canvas');
@@ -16,7 +16,7 @@ const plot = (caption, draw) => ({
   },
 });
 function bars(rows, max, caption) {
-  return plot(caption, ctx => {
+  return workshopCanvasPicture(caption, ctx => {
     rows.forEach(([label, value], i) => {
       const y = 15 + i * 36;
       ctx.fillStyle = ink;
@@ -27,7 +27,7 @@ function bars(rows, max, caption) {
   });
 }
 function histogram(counts, overlaps = false) {
-  return plot('水位の範囲（横）と件数（縦）', ctx => {
+  return workshopCanvasPicture('水位の範囲（横）と件数（縦）', ctx => {
     const baseline = 144;
     counts.forEach((count, i) => {
       const left = 42 + i * 119, height = 14 * count;
@@ -41,7 +41,7 @@ function histogram(counts, overlaps = false) {
   });
 }
 function points(rows, {xMax, yMax, xTitle, yTitle, connect}) {
-  return plot(xTitle + '（横）と' + yTitle + '（縦）', ctx => {
+  return workshopCanvasPicture(xTitle + '（横）と' + yTitle + '（縦）', ctx => {
     const x = value => 29 + 255 * value / xMax;
     const y = value => 143 - 114 * value / yMax;
     ctx.fillStyle = ctx.strokeStyle = ink;
@@ -77,7 +77,7 @@ const places = [
 ];
 const packages = [['門',8],['倉',3],['橋',5]];
 function heatMap(places, caption) {
-  return plot(caption, ctx => {
+  return workshopCanvasPicture(caption, ctx => {
     for (const {key,x,y,heat} of places) {
       const left = 37 + 127 * x, top = 8 + 82 * y;
       ctx.fillStyle = pale;
@@ -146,7 +146,7 @@ const maps = changingConditions([
           visible.filter(place=>place.key === '南東').map(place=>place.heat).join('、') || '今の範囲にはない'],
         ['見える範囲の観測',visible.map(({key,day,heat})=>key+(day==='early'?'月初':'月末')+' '+heat).join('、')]];
     }, [{month:'all',window:'west',chosen:'none'},{month:'early',window:'west',chosen:'none'},
-      {month:'early',window:'east',chosen:'south'}], ({month,window,chosen}) => plot('表示範囲の観測。選んだ札は枠を太くする', ctx => {
+      {month:'early',window:'east',chosen:'south'}], ({month,window,chosen}) => workshopCanvasPicture('表示範囲の観測。選んだ札は枠を太くする', ctx => {
         const visible = shownReports(month, window);
         const width = window === 'all' ? 137 : 268;
         for (const cell of new Set(visible.map(place=>place.key))) {

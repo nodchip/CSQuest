@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,50 +31,70 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/たくさんの特徴をまとめ、残す違いを選んだ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const mustShowChart=async()=>{
-    const reference=p.locator('#new-reference');
-    if(await reference.getByRole('table').count()!==1)throw Error('accessible reference table missing');
-    const chart=reference.locator('figure canvas');
-    if(await chart.count()!==1||await chart.getAttribute('aria-hidden')!=='true')throw Error('chart missing');
-    if(!await chart.evaluate(canvas=>{
-     const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-     const background=[pixels[0],pixels[1],pixels[2]];
-     for(let i=4;i<pixels.length;i+=4)if(pixels[i]!==background[0]||pixels[i+1]!==background[1]||pixels[i+2]!==background[2])return true;
-     return false;
-    }))throw Error('chart was not drawn');
-   };
-   const trial=async()=>{
-    if((await p.locator("#new-step").innerText()).includes("2 / "))await mustShowChart();
-    await p.locator('#workshop-reduce-many-measurements-and-read-them-with-parallel-axes-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-reduce-many-measurements-and-read-them-with-parallel-axes-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="features";
-   await answer([1]);await mustShow("表示に使わなかった分散30%が残っています。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("この例の主成分は分散が大きい方から選べます。4＋3は全10のうち７です。目的によって変化の小さい特徴も重要です。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("平行座標は、一つの記録の複数の属性を線でつなぎます。交差や並びから、軸ごとに順位がどう変わるか分かります。");await check();
-   await answer([1]);await mustShow("小さな図に分けても、同じ値が同じ場所に来ると比べやすくなります。違う尺度を使う場合は分かるようにします。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("高次元のデータは、変化"))throw Error('lesson missing');
+   const quest=p.locator('[data-board-quest="workshop-reduce-many-measurements-and-read-them-with-parallel-axes"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["axis:large","run"],"残る散らばり 70%、火花の目盛り 省かれる"],[["axis:alarm","run"],"残る散らばり 50%、火花の目盛り 残る"],[["axis:all","run"],"残る散らばり 100%、火花の目盛り 残る"]],
+    [[["show:wind","run"],"門 ぬくもり 2、風 8、泉 ぬくもり 8、風 2"],[["show:sound","run"],"橋 明るさ 4、音 9"],[["show:all","run"],"橋 ぬくもり 5、風 5、明るさ 4、音 9"]],
+    [[["range:local","run"],"朝の山が占める高さ 100%、夕の山が占める高さ 100%"],[["range:shared","run"],"朝の山が占める高さ 50%、夕の山が占める高さ 100%"]]
+   ];
+   const illustrated=[0, 1, 2];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("主成分分析では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-reduce-many-measurements-and-read-them-with-parallel-axes.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("火花の目盛りは外さずに残します。朝と夕方の音も、同じ目盛りなら比べられますね"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
