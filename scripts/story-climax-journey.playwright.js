@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-wire-sensors-motors-and-rules-into-a-courier":[["scene:clear", "link:rule", "run", "scene:box", "run", "link:direct", "run", "scene:fog", "link:rule", "run"], ["lamp:left", "wires:cross", "run", "lamp:right", "run", "wires:straight", "run"], ["rule:wait", "hall:clear", "run", "rule:plan", "run", "rule:both", "run", "hall:blocked", "run"]],
+  "workshop-choose-between-reflex-shortest-route-and-expected-travel-cost":[["rule:react", "run", "rule:short", "run", "rule:mean", "run"], ["route:short", "weather:dry", "run", "weather:wet", "run", "route:long", "run"], ["weather:fog", "run", "weather:dry", "run", "weather:wet", "run"]],
   "workshop-choose-a-world-map-and-plan-for-the-whole-body":[["map:links", "door:narrow", "run", "map:grid", "run", "map:measure", "door:wide", "run"], ["direction:east", "run", "direction:north", "run"], ["mode:pivot", "run", "mode:whole", "run"]],
   "workshop-move-a-lantern-between-body-and-workshop-coordinate-frames":[["turn:none", "run", "turn:left", "run", "turn:right", "run"], ["turn:none", "run", "turn:left", "run", "turn:right", "run"], ["order:offset", "run", "order:rotation", "run"]],
   "workshop-update-a-map-and-position-together-when-landmarks-are-uncertain":[["known:position", "run", "known:mark", "run", "known:none", "run"], ["move:stay", "run", "move:cross", "run"], ["seen:blue", "run", "seen:none", "run"]],

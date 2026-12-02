@@ -1,4 +1,4 @@
-# 観測から動くまでの規則を組んだ
+# 箱に気付いた運び人形を止めよう
 
 CS2023 の AI-Robotics を扱う。センサー・制御部・車輪を結び、反射の出力を追って、計画と即時停止を組み合わせる。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Robotics を扱う。センサー・制御部・車輪を結び、
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Robotics 対応表](coverage-ai-robotics.md)
+
+## ???????
+
+観測から作動への接続を替える。左右の光から車輪の速さと曲がる向きを計算し、障害物の出現後に停止・再計画・再開を試す。

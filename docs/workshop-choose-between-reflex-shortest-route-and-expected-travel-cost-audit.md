@@ -1,4 +1,4 @@
-# 状況に合う道案内を選んだ
+# 濡れた近道と林を回る道を比べよう
 
 CS2023 の AI-Robotics を扱う。同じ道で反応、最短歩数、期待費用を比べ、確かめられる条件が変わるときに更新する。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Robotics を扱う。同じ道で反応、最短歩数、期待費
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Robotics 対応表](coverage-ai-robotics.md)
+
+## ???????
+
+反射で止まる場合と、最短および期待費用による案内を比べる。濡れた近道の期待費用を計算し、未確認時と再観測後の案内を試す。
