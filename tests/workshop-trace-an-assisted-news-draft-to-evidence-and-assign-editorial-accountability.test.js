@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {auditAiAssistedReporting} from '../src/workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability";
+ const trials=[[[["west","run"],"西の見直し 原本と同じ09:35"],[["east","run"],"東の見直し 09:50の裏付けがない"],[["revise","run"],"出す知らせ 西09:35、東は調整中"]],[[["publish","run"],"掲示の返事 根拠と確認の記録がそろうまで保留"],[["source","review","disclose","desk","publish","run"],"掲示の返事 係が確認し、広場に掲示した"],[["correct","run"],"訂正の頼み 港の書記が原本と照合する"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

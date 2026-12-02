@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewRobotDataRetention} from '../src/workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose";
+ const trials=[[[["watch","run"],"普段の絵 停車に使い、その場で消した"],[["count","run"],"点検の帳面 停車した数だけ3回"],[["incident","run"],"事故の控え 係の戸棚に一日だけ"],[["advance","run"],"事故の控え 期限を過ぎて消した"]],[[["request","run"],"返事 新しい目的のため保留した"],[["checks","ask","run"],"返事 渡す相手と期間が決まるまで保留した"],[["recipient","period","ask","run"],"返事 停車の数だけを渡した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

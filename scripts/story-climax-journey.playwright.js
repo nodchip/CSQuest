@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose":[["watch","run","count","run","incident","run","advance","run"],["request","run","checks","ask","run","recipient","period","ask","run"]],
+  "workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability":[["west","run","east","run","revise","run"],["publish","run","source","review","disclose","desk","publish","run","correct","run"]],
   "workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work":[["show","run","share","show","run"],["ring","run","fit","ring","run","update","ring","run"]],
   "workshop-protect-a-mobile-ferry-booking-with-server-side-authorization":[["public","run","private","run","owner","private","run"],["expire","update","run","valid","blank","update","run","filled","update","run","update","run"]],
   "workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once":[["measure","run","allow","measure","run","turn","measure","run","wait","measure","run"],["send","run","reach","send","run","send","run"]],
