@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,50 +31,70 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/答えが順不同で戻っても、今選んだ港の案内だけを出そう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const advance=p.getByRole("button",{name:"\u6b21\u306e\u51fa\u6765\u4e8b\u3078"});
-   const reset=p.getByRole("button",{name:"\u6700\u521d\u304b\u3089\u8a66\u3059"});
-   const stateOutput=p.locator("#new-reference figure").filter({has:advance}).getByRole("status");
-   await advance.focus();
-   for(const values of [["1\u756a\u306e\u4f9d\u983c","\u6771"],["2\u756a\u306e\u4f9d\u983c","\u897f"],["\u897f 09:35"],["\u53e4\u3044\u8fd4\u4e8b\u3092\u7121\u8996\u3057\u307e\u3057\u305f","\u897f 09:35"],["3\u756a\u306e\u4f9d\u983c"],["\u73fe\u5728\u306e\u6642\u523b\u3092\u53d6\u5f97\u3067\u304d\u307e\u305b\u3093"],["\u6848\u5185\u3092\u9589\u3058\u307e\u3057\u305f"],["\u9589\u3058\u305f\u753b\u9762\u3078\u306e\u8fd4\u4e8b\u3092\u7121\u8996\u3057\u307e\u3057\u305f"]]){
-     await advance.press("Space");
-     const stateText=await stateOutput.innerText();
-     if(values.some(value=>!stateText.includes(value))) throw Error("Missing mobile callback state: "+values.join(","));
+   const quest=p.locator('[data-board-quest="workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["all","east","west","reply-2-ok","reply-1-ok","run"],"札に出ている文 東 09:10"],[["current","east","west","reply-2-ok","reply-1-ok","run"],"札に出ている文 西 09:35、知らせの記録 前の依頼の返事を保留した"]],
+    [[["reply-1-fail","run"],"西の時刻を確認中、知らせの記録 前の依頼の返事を保留した"],[["reply-2-fail","run"],"西の時刻を読めない。もう一度頼めます。"],[["west","close","reply-3-ok","run"],"案内を閉じた、知らせの記録 閉じた案内には返事を出さなかった"]],
+    [[["reverse","run"],"通った順 2番 → 1番、札に出ている文 西 09:35"],[["fail","run"],"通った順 2番、札に出ている文 西の時刻を読めない"],[["closed","run"],"通った順 閉じる → 2番、札に出ている文 案内を閉じた"]]
+   ];
+   const illustrated=[0];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
    }
-   if(!await advance.isDisabled()||!await reset.evaluate(el=>el===document.activeElement)) throw Error("The completed simulation did not focus reset");
-   await reset.press("Space");
-   if(!await advance.isEnabled()||!await advance.evaluate(el=>el===document.activeElement)) throw Error("Restart did not restore the next action");
-   if(!(await stateOutput.innerText()).includes("\u307e\u3060\u4f9d\u983c\u3057\u3066\u3044\u307e\u305b\u3093")) throw Error("Restart left a previous notice visible");
-   await answer([1]);await mustShow("最後に届く返事が、最後に出した依頼とは限りません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("今の選択と同じ依頼の返事だけを画面へ反映します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("成功も失敗も、対応する依頼と画面の状態を確かめます。");await check();
-   await answer([0]);await mustShow("任意の長さの待ちでなく、試験が選べる応答と結果を使います。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("非同期では、返事を待つ間も操作でき、返事が順不同で届くことがあります"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes("非同期処理では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("これなら、最後に頼んだ港の時刻が残ります。返事がなければ、札からもう一度頼めますね"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

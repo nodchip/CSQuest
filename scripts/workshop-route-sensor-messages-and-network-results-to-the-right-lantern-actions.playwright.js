@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,41 +31,69 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/光を測った部品と通信の知らせで、表示を変えよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="sensor";
-   const reference=p.locator('#new-reference');
-   for(const [reading,lit] of [[30,true],[50,true],[70,false]]) {
-     await reference.getByRole('button',{name:'\u5149\u306e\u5024 '+reading+' \u3092\u9001\u308b'}).click();
-     const outcome=lit?'\u706f\u308a\u306f\u70b9\u3044\u3066\u3044\u307e\u3059\u3002':'\u706f\u308a\u306f\u6d88\u3048\u3066\u3044\u307e\u3059\u3002';
-     await p.waitForFunction(value=>document.querySelector('#new-reference [role=status]')?.textContent===value, '\u5149\u306e\u5024 '+reading+' \u3092\u53d7\u4fe1\u3002'+outcome);
+   const quest=p.locator('[data-board-quest="workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["light30","run"],"今の灯り 点いている、受け取った光の値 30"],[["light50","run"],"今の灯り 点いている、受け取った光の値 50"],[["light70","run"],"今の灯り 消えている、受け取った光の値 70"],[["light50","run"],"今の灯り 消えている、受け取った光の値 50"],[["single","light49","run"],"今の灯り 点いている、受け取った光の値 49"],[["light51","run"],"今の灯り 消えている、受け取った光の値 51"]],
+    [[["old","run"],"古い光の知らせを使わなかった、最後に使った光の番号 2"],[["current","run"],"新しい光の知らせを受け取った、最後に使った光の番号 3、灯り 消えている"],[["noReply","run"],"途中で途切れ、返事は届かなかった"],[["refusal","run"],"番所から「見つからない」と返事が来た"],[["wrongNote","run"],"返事は来たが橋の知らせが入っていない"],[["good","run"],"橋の掲示 橋が開きました"]]
+   ];
+   const illustrated=[0];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===2&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
    }
-   await answer([1]);await mustShow("消灯するのは60を越えたときです。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("30で点灯します。50は二つの境目の間なので状態を保ち、70で消えます。二つの境目を使うと、値の小さな揺れで切り替わり続けるのを抑えられます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("イベントの種類で処理を選びます。FetchはHTTPの失敗状態でも応答を返すので、通信自体が切れた場合と区別し、状態と本文を検査します。");await check();
    if(!(await p.locator('#success-dialog').innerText()).includes("イベント駆動では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("雲が来ただけでは灯りが消えなくなりました。橋の案内は番所から届いた中身を見て貼りますね"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
