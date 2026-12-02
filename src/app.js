@@ -420,8 +420,6 @@ import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that
 import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
 import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
-import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
-import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
 import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
 import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
@@ -7133,12 +7131,6 @@ const operationTrials={
  "fpl-workshop-choose-how-the-workshops-pass-a-value-channel":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"宛先を定める通信路を使う",success:"東の係が伝言1を受け取れました。",run:channelSharedStoreMedia.channel.run,reference:channelSharedStoreMedia.channel.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-the-workshops-pass-a-value-shared":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"一つの共通の値を更新する",success:"二人が一つの値を参照できました。",run:channelSharedStoreMedia.shared.run,reference:channelSharedStoreMedia.shared.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-the-workshops-pass-a-value-replica":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"名前付きの記録と更新の反映を読み分ける",success:"目的と更新の時刻から受け渡し方を選べました。",run:channelSharedStoreMedia.replica.run,reference:channelSharedStoreMedia.replica.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-the-workshops-two-new-computing-models-routes":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"候補の集合を二つの条件で絞る",success:"条件に合った候補だけを残せました。",run:newComputingModels.routes.run,reference:newComputingModels.routes.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-the-workshops-two-new-computing-models-interference":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"干渉が測定確率をどう変えるか調べる",success:"干渉後の結果を予想できました。",run:newComputingModels.interference.run,reference:newComputingModels.interference.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-the-workshops-two-new-computing-models-limits":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"新しい計算方法と費用を比べる",success:"仕組みと費用を分けて説明できました。",run:newComputingModels.limits.run,reference:newComputingModels.limits.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-give-each-tally-keeper-a-mailbox-actor":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"各係が自分の受け箱と状態を扱う",success:"二人の帳面を安全に分けられました。",run:actorTallyMailboxes.actor.run,reference:actorTallyMailboxes.actor.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-give-each-tally-keeper-a-mailbox-west":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"担当の状態を読み取る",success:"西の照会に12を返せました。",run:actorTallyMailboxes.west.run,reference:actorTallyMailboxes.west.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-give-each-tally-keeper-a-mailbox-across":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"係の中の順序と係同士の順序を区別する",success:"必要な順番の範囲を条件から判断できました。",run:actorTallyMailboxes.across.run,reference:actorTallyMailboxes.across.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-the-machine-in-each-power-mode-defaults":{button:'workshop-verify-the-machine-in-each-power-mode-trial',label:"標準に基づく二つの時刻を点検する",success:"休ませる設定が条件に合うか確かめられました。",run:verifyPowerModes.defaults.run,reference:verifyPowerModes.defaults.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-the-machine-in-each-power-mode-energy":{button:'workshop-verify-the-machine-in-each-power-mode-trial',label:"各状態から電力量を比べる",success:"長く休む時間も含めて比較できました。",run:verifyPowerModes.energy.run,reference:verifyPowerModes.energy.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-the-machine-in-each-power-mode-claim":{button:'workshop-verify-the-machine-in-each-power-mode-trial',label:"改善と認証の証拠を区別する",success:"条件に合った結果を根拠と一緒に伝えられました。",run:verifyPowerModes.claim.run,reference:verifyPowerModes.claim.reference,draw:drawNoticeLogicTable},

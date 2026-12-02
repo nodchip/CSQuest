@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newComputingModels} from '../src/workshop-compare-the-workshops-two-new-computing-models.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-the-workshops-two-new-computing-models";
+ const trials=[[[["all","run"],"甲、乙の2枚"],[["ordered","run"],"甲の1枚"]],[[["turn","run"],"出口1は50%"],[["turn","run"],"出口1は0%"],[["reset","turn","peek","turn","run"],"途中で覗いた試しでは出口1は50%"]],[[["extend","run"],"道順は6通りから24通り"],[["ray","ray","run"],"覗く回数は2回、出口を読めるのは1回に一つ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-give-each-tally-keeper-a-mailbox":[["postWest","postEast","east","run","west","run"],["ask","west","run","add","ask","west","west","run"],["east","east","west","west","run","reset","west","west","east","east","run"]],
+  "workshop-compare-the-workshops-two-new-computing-models":[["all","run","ordered","run"],["turn","run","turn","run","reset","turn","peek","turn","run"],["extend","run","ray","ray","run"]],
   "workshop-count-many-signals-with-fewer-shared-updates":[["each","record","run","local","record","publish","publish","run"],["notice","inspect","run","publish","inspect","run","publish","inspect","run"],["every","deliver","deliver","deliver","run","unique","deliver","deliver","deliver","run"]],
   "workshop-let-many-calculators-filter-and-sum-the-tags":[["raw","next","next","next","next","next","run","double","next","next","next","next","next","run"],["repeat","scan","run","empty","scan","run"],["many","place","run","place","place","run","single","run"]],
   "workshop-start-the-right-work-when-a-request-arrives":[["morning","run","arrival","run"],["fill","run","tick","run"],["order","send","run","marks","send","send","send","run"]],
