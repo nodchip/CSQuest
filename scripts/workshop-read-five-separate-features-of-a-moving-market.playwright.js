@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,42 +32,65 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.locator('[data-board-quest="workshop-read-five-separate-features-of-a-moving-market"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-read-five-separate-features-of-a-moving-market-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-read-five-separate-features-of-a-moving-market-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="identify observation agency transitions dynamics and state granularity across six cases";
-   await answer([1]);await mustShow("知りたい奥の状態は観測から区別できません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("行動に必要な状態を、今の観測で区別できるかを確かめます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("別の主体も行動を選び、その結果に影響します。");await check();
-   await answer([1]);await mustShow("状態と操作が同じ場合に次の状態が一つに決まるかを見ます。");
-   await check();
-   await answer([0]);await mustShow("主体が次の行動を選ぶ間にも、環境が変わるかを見ます。");
-   await check();
-   await answer([2]);await mustShow("表示した記録と、模型が許す状態や行動の値を区別します。");
-   await check();
-   await answer([1]);await mustShow("五つの性質を、それぞれ対応する条件から読み取れました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("値をどう表すかをそれぞれ確かめます"))throw Error('lesson missing');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[[[["rear:open", "view:front", "run"], "手前からは分からない"], [["rear:shut", "run"], "手前からは分からない"], [["view:both", "run"], "奥の扉で止まる"], [["rear:open", "run"], "通り抜けられるか 通れる"]], [[["other:wait", "run"], "細い道を抜けた"], [["other:enter", "run"], "道の中で出会い止まった"]], [[["surface:dry", "run"], "横へ滑る札 0枚"], [["surface:wet", "run"], "横へ滑る札 1枚"]], [[["market:live", "beats:0", "run"], "交差点 空いている"], [["beats:2", "run"], "交差点 向こうの荷車がいる"], [["market:still", "run"], "交差点 空いている"]], [[["model:cells", "tick:half", "run"], "2番の区画"], [["model:scale", "run"], "2.5目盛り"], [["tick:next", "run"], "3目盛り"]], [[["sight:near", "beats:0", "run"], "角の先は分からない"], [["sight:wide", "run"], "相手の荷車 1番の目印"], [["beats:2", "run"], "交差点で待つ"]]];
+   const illustrated=[0];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===2&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("エージェントの環境は"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-read-five-separate-features-of-a-moving-market.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("角の向こうは、見張りが知らせてくれて初めて分かったね。待っている間も向こうは動くから、進む前にもう一度見るよ"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

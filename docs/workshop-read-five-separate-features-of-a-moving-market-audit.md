@@ -1,4 +1,4 @@
-# 市の道を動く荷車が直面する五つの条件を見分けられました
+# 荷車の見張り台から雨の市を調べよう
 
 CS2023 の AI-Introduction を扱う。五つの独立した環境特性を読み、新しい条件の荷車に当てはめた。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Introduction を扱う。五つの独立した環境特性を読�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Introduction 対応表](coverage-ai-introduction.md)
+
+## ???????
+
+奥の扉の表示を替え、他の荷車の行動、道の滑り、待っている間の変化、位置の表し方を個別に動かす。最後に複数の条件が同時に生じる市場の案内を試す。
