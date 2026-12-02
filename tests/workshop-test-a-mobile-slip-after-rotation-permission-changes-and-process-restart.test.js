@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mobileSpecificationsAndTests} from '../src/workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart";
+ const trials=[[[["choose","rotate","run"],"選んだ港 西の港"],[["revoke","run"],"場所を使う許可 なくても港を選べる"],[["ask","cut","restart","run"],"開き直したとき 申し込みは一件、返事待ち"]],[[["observe","run"],"控え 同じ入力から同じ時刻を得た"],[["sim","rotate","observe","run"],"控え 狭い画面と許可なしを再現した"],[["field","weak","observe","run"],"控え 波止場の回線条件は現地で別に測る"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
