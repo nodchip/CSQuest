@@ -1,4 +1,4 @@
-# 二つの棒をつないだ腕で、先端の位置と角度を確かめよう
+# 二本の棒を曲げて、棚の目印に届けよう
 
 CS2023 の SPD-Robot を扱う。小さな腕は同じ場所へ二通りに届き、手前に他の道具があるときは通れる姿勢を選びました。
 
@@ -9,6 +9,10 @@ CS2023 の SPD-Robot を扱う。小さな腕は同じ場所へ二通りに届�
 - Pythonで２リンク平面の先端を計算し、長さ２・１、角度(0,90)度と(53.130,−90)度の両方が(2,1)になることを照合。距離４は長さの合計３を越える。
 
 平面の２リンクの固定例です。Pythonで２つの角度と(2,1)の一致を確認しました。実機、自由な式の記述や一般の逆運動学、安全な動作は評価しません。
+
+## 操作型での確認
+
+長さ2と1の棒の順運動学を、関節角度を切り替えて確認する。同じ目標に対する角度を二通り計算し、それぞれの経路が障害点に接するか調べる。遠い目標に届かないことも計算する。実機の幅や関節の範囲は別途評価する。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Modern Robotics: Inverse Kinematics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/)

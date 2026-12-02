@@ -162,16 +162,18 @@ const angles = [
   ['shoulder', '肩', {'0': '水平', '90': '真上'}],
   ['elbow', 'ひじ', {'0': 'まっすぐ', '90': '左へ直角', '-90': '右へ直角'}],
 ];
-function armPose(row) {
+export function armPose(row, [inner, outer] = [1, 1]) {
   const shoulder = numberOf(row, 'shoulder') * Math.PI / 180;
   const forearm = shoulder + numberOf(row, 'elbow') * Math.PI / 180;
-  const elbow = [Math.cos(shoulder), Math.sin(shoulder)];
-  const hand = [elbow[0] + Math.cos(forearm), elbow[1] + Math.sin(forearm)];
+  const elbow = [inner * Math.cos(shoulder), inner * Math.sin(shoulder)];
+  const hand = [elbow[0] + outer * Math.cos(forearm), elbow[1] + outer * Math.sin(forearm)];
   return {elbow, hand, readings: [['手先の位置', '（' + hand.map(format).join(', ') + '）']]};
 }
-function touchesShelf(a, b) {
+export function touchesShelf(a, b) {
   const vector = [b[0] - a[0], b[1] - a[1]];
-  const along = Math.max(0, Math.min(1, (1 - a[0]) * vector[0] - a[1] * vector[1]));
+  const squaredLength = vector[0] ** 2 + vector[1] ** 2;
+  const projection = ((1 - a[0]) * vector[0] - a[1] * vector[1]) / squaredLength;
+  const along = Math.max(0, Math.min(1, projection));
   return Math.hypot(1 - a[0] - along * vector[0], a[1] + along * vector[1]) < 1e-8;
 }
 const arm = [

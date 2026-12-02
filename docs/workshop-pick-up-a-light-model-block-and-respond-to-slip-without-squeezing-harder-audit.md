@@ -1,4 +1,4 @@
-# 軽い模型をつかみ、滑った時は台に戻そう
+# 柔らかい模型をつぶさず、となりの台へ運ぼう
 
 CS2023 の SPD-Robot を扱う。工房は、滑った軽い模型を台に戻し、安心してつかめる位置へ置き直しました。
 
@@ -8,6 +8,10 @@ CS2023 の SPD-Robot を扱う。工房は、滑った軽い模型を台に戻�
 - 動く間の観測。接触が保てる／決めた高さと範囲だけ動かす、滑る・形が変わる／安全な台へ戻して位置や面を確かめる、人が近づく／模型の作業を止めて確認する。
 
 柔らかな小さい模型の動作を選びます。実機の力、把持の安全限界、重い物の操作は評価しません。
+
+## 操作型での確認
+
+つかむ場所と押す強さを変え、傾き、へこみ、ずれ、安定した持ち方を比較する。素早く動かすと滑る模型を台に戻し、はさみ直してゆっくり動かす。つかむ力と移動の結果は教材用の条件。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Modern Robotics: Grasping and Manipulation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/grasping-and-manipulation/)

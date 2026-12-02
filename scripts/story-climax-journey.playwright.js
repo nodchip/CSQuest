@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it":[["shoulder:0", "elbow:0", "run", "elbow:90", "run", "shoulder:90", "elbow:-90", "run"], ["target:near", "bend:left", "run", "bend:right", "run", "target:far", "run"]],
+  "workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder":[["edge", "3", "try", "run", "middle", "5", "try", "run", "1", "try", "run", "3", "try", "run"], ["grasp", "fast", "run", "lower", "run", "grasp", "slow", "run"]],
   "workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked":[["find", "run", "move", "run", "move", "move", "move", "move", "move", "move", "run"], ["find", "move", "move", "move", "move", "block-east", "move", "run", "find", "move", "move", "move", "move", "move", "run", "reset", "block-east", "block-north", "find", "run"]],
   "workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application":[["look", "run", "decide", "run", "send", "run"], ["look", "decide", "dark", "send", "run", "look", "decide", "send", "run", "mark", "look", "decide", "send", "run"]],
   "workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits":[["width:34", "run", "width:36", "run", "width:40", "run"], ["plan:short", "reply:regular", "charge:full", "run", "plan:wide", "run", "plan:short", "reply:late", "run", "reply:regular", "charge:low", "run"]],
