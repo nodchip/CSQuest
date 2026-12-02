@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-use-the-right-earlier-words-with-masked-attention":[["mask:hide", "run", "mask:show", "run"], ["mode:letters", "run", "mode:places", "run"], ["method:same", "keep:discard", "run", "method:separate", "run", "keep:keep", "run"]],
+  "workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label":[["mode:raw", "run", "mode:angle", "run"], ["pairs:right", "run", "pairs:swapped", "run"], ["shelf:old", "run", "shelf:added", "run"]],
   "workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones":[["source:samples", "run", "source:all", "run"], ["note:river", "run", "note:light", "run"], ["mode:counts", "run", "mode:pairs", "run"]],
   "workshop-carry-a-fading-record-of-earlier-words":[["strip:start", "run", "strip:empty", "run"], ["order:early", "run", "order:late", "run"], ["count:1", "run", "count:2", "run", "count:4", "run"]],
   "workshop-extract-who-carried-what-and-whether-it-arrived":[["note:lamp", "run", "note:oil", "run", "note:wick", "run"], ["note:box", "run", "note:oil", "run", "note:wick", "run"], ["check:first", "run", "check:wait", "run", "check:confirm", "run"]],
