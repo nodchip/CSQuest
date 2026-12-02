@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data":[["spot:near", "light:2", "run", "spot:far", "run", "spot:near", "light:4", "run"], ["spot:near", "quality:none", "run", "quality:sheltered", "run", "quality:wind", "run", "spot:far", "quality:sheltered", "run"], ["traits:2", "run", "traits:6", "run"]],
+  "workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class":[["clues:none", "run", "clues:moon", "run", "clues:both", "run"], ["clues:moon", "run", "clues:star", "run", "clues:both", "run"], ["mix:half", "run", "mix:low", "run"]],
+  "workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points":[["route:east", "steps:1", "run", "steps:2", "run", "route:west", "run"], ["ties:0", "run", "ties:1", "run", "ties:2", "run"], ["rule:rank", "run", "rule:cords", "run"]],
   "workshop-compare-shapley-contributions-with-a-local-model-explanation":[["first:copper", "run", "first:silver", "run"], ["posts:2", "run", "posts:7", "run"], ["base:blank", "run", "base:copper", "run"]],
   "workshop-choose-parameters-that-make-the-observed-records-most-likely":[["chance:4", "run", "chance:8", "run", "chance:6", "run"], ["center:2", "variance:fitted", "run", "center:3", "variance:narrow", "run", "variance:wide", "run", "variance:fitted", "run"], ["trials:10", "run", "trials:100", "run"]],
   "workshop-use-a-wider-margin-and-separate-cards-with-a-kernel":[["divider:right", "run", "divider:center", "run"], ["scale:position", "boundary:half", "run", "boundary:mid", "run", "scale:square", "boundary:mid", "run"], ["cost:light", "run", "cost:high", "run"]],
