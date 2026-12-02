@@ -19,7 +19,7 @@ const readability={
   ['待つ(秒数: 5)','値が5秒であると読み取れる','この名前や単位が使う人に通じるか試す'],
  ],
 };
-function batch(count,skip){
+export function batch(count,skip){
  return Array.from({length:count},(_,i)=>i+1).filter(id=>!skip.includes(id));
 }
 const completeness={

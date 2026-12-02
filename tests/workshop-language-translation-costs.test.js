@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLanguageTranslationCostsTrials} from '../src/workshop-language-translation-costs.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-language-translation-costs";
+ const trials=[[[["run"],"答え 10、仕事の手数 4"],[["plan:prepare","run"],"答え 10、仕事の手数 2"]],[[["run"],"答え 3、仕事の手数 4"],[["plan:prepare","run"],"答え 3、仕事の手数 5"]],[[["run"],"合わせた刻 120"],[["plan:prepare","run"],"合わせた刻 125"],[["count:many","run"],"合わせた刻 170"],[["plan:direct","run"],"合わせた刻 300"]],[[["run"],"作った時点 先に用意した"],[["plan:during","run"],"作った時点 二度目の仕事を始める前に用意した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

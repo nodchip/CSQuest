@@ -1,4 +1,4 @@
-const storage=[4,7];
+export const storage=[4,7];
 const bounds={
  caption:'箱を調べる前に、指定された位置を確かめる',
  columns:['位置','範囲内か','安全な取出しの結果'],

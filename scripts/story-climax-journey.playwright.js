@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-choose-a-verification-method":[["run","method:model","run","job:loads","method:rule","run"],["run","place:hill","run","label:hill","run"],["test","run","fix","test","run"],["run","choose:safety","run"]],
+  "workshop-four-design-questions":[["run","plan:independent","run"],["run","work:tie","run","item:sign","run","work:polish","run"],["run","unit:seconds","run","unit:minutes","run"],["run","plan:batch","run","count:three","run"]],
+  "workshop-checks-at-the-boundary":[["run","slot:second","run","slot:empty","run"],["move","old","run","new","run"],["run","owner:new","slot:empty","run","slot:first","run","permit:yes","run"],["run","slot:second","run"]],
+  "workshop-language-translation-costs":[["run","plan:prepare","run"],["run","plan:prepare","run"],["run","plan:prepare","run","count:many","run","plan:direct","run"],["run","plan:during","run"]],
   "workshop-same-choice-after-mapping":[["run","size:large","run","tool:size","run"],["run","tool:size","run"],["run","side:right","run"],["run","tool:size","run"]],
   "workshop-one-worker-at-a-time":[["run","start:both","run"],["run","rule:loose","run"],["north","run","south","run"],["north","run","south","run","leave","run","south","run"]],
   "workshop-allocation-with-proof":[["run","rule:fit","run"],["run","order:surplus","run"],["run","order:empty","run","order:equal","run"],["run","order:surplus","run"],["run","order:surplus","run"]],

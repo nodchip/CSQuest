@@ -11,3 +11,7 @@
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-one-binary-two-hosts-audit.md)を参照。
 
 画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。
+
+## 2026-12-03 の再評価
+
+FPL-Design Non-core トピック1eは、二つの品と二つの仕上げの全四組を同じ操作で実行する依頼で再確認した。指定を分ける前後で、表せる組を保ちつつ規則の数が異なることを確認した。幅390px・1280pxのローカルブラウザーで、操作、途中保存、再開、達成を確認した。利用者の理解や用途全体の評価は範囲に含めない。[検証記録](workshop-four-design-questions-audit.md)

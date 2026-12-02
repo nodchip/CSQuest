@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopFourDesignQuestionsTrials} from '../src/workshop-four-design-questions.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-four-design-questions";
+ const trials=[[[["run"],"必要な決まり 4個"],[["plan:independent","run"],"必要な決まり 2個"]],[[["run"],"仕上げた品 灯りを磨いた"],[["work:tie","run"],"仕上げた品 灯りを束ねた"],[["item:sign","run"],"仕上げた品 標識を束ねた"],[["work:polish","run"],"仕上げた品 標識を磨いた"]],[[["run"],"待った時間 単位がなく決められない"],[["unit:seconds","run"],"待った時間 5秒"],[["unit:minutes","run"],"待った時間 300秒"]],[[["run"],"仕上げた品 1"],[["plan:batch","run"],"仕上げた品 1、3、4"],[["count:three","run"],"仕上げた品 1、3"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
