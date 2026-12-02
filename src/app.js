@@ -510,9 +510,6 @@ import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-con
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
-import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
-import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
-import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7440,15 +7437,6 @@ const operationTrials={
  "fpl-workshop-rules-and-storage-allocation":{button:'workshop-rules-and-storage-trial',label:"代入の規則を組み立てて実行する",success:"順番を選び、箱の値が変わるまで追えました。",run:workshopRulesAndStorageTrials.allocation.run,reference:workshopRulesAndStorageTrials.allocation.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-rules-and-storage-environments":{button:'workshop-rules-and-storage-trial',label:"環境と記憶を別々に調べる",success:"名前の結び付きから読む値を求められました。",run:workshopRulesAndStorageTrials.environments.run,reference:workshopRulesAndStorageTrials.environments.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-rules-and-storage-loops":{button:'workshop-rules-and-storage-trial',label:"条件と次の処理を追う",success:"条件から次の処理を選べました。",run:workshopRulesAndStorageTrials.loops.run,reference:workshopRulesAndStorageTrials.loops.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-system-library-links-call":{button:'workshop-system-library-links-trial',label:"外部の関数の呼出しを準備する",success:"関数と値を受け渡す方法を確認しました。",run:workshopSystemLibraryLinksTrials.call.run,reference:workshopSystemLibraryLinksTrials.call.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-system-library-links-representation":{button:'workshop-system-library-links-trial',label:"文字の表し方と長さを確認する",success:"外から返る値を正しく読めました。",run:workshopSystemLibraryLinksTrials.representation.run,reference:workshopSystemLibraryLinksTrials.representation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-system-library-links-portability":{button:'workshop-system-library-links-trial',label:"外の機能を使う利点と条件を選ぶ",success:"環境が変わっても確かめるべき点が分かりました。",run:workshopSystemLibraryLinksTrials.portability.run,reference:workshopSystemLibraryLinksTrials.portability.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modular-workbenches-designs":{button:'workshop-modular-workbenches-trial',label:"担当と公開する操作を選ぶ",success:"共通する処理をまとめられました。",run:workshopModularWorkbenchesTrials.designs.run,reference:workshopModularWorkbenchesTrials.designs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modular-workbenches-examples":{button:'workshop-modular-workbenches-trial',label:"二つの担当で同じ結果になるか確かめる",success:"使い方と結果を保つ置換が分かりました。",run:workshopModularWorkbenchesTrials.examples.run,reference:workshopModularWorkbenchesTrials.examples.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-modular-workbenches-boundary":{button:'workshop-modular-workbenches-trial',label:"依存の向きと渡す値を選ぶ",success:"共通の部品を単独で調べられる形にできました。",run:workshopModularWorkbenchesTrials.boundary.run,reference:workshopModularWorkbenchesTrials.boundary.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-delayed-decisions-timing":{button:'workshop-delayed-decisions-trial',label:"値を求める時点を比べる",success:"どの側の操作を呼ぶか確認できました。",run:workshopDelayedDecisionsTrials.timing.run,reference:workshopDelayedDecisionsTrials.timing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-delayed-decisions-unused":{button:'workshop-delayed-decisions-trial',label:"必要な側だけ実行する",success:"使わない処理を呼ばずに点灯できました。",run:workshopDelayedDecisionsTrials.unused.run,reference:workshopDelayedDecisionsTrials.unused.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-delayed-decisions-streams":{button:'workshop-delayed-decisions-trial',label:"必要な個数だけ値を作る",success:"全体を待たずに必要な値を取り出せました。",run:workshopDelayedDecisionsTrials.streams.run,reference:workshopDelayedDecisionsTrials.streams.reference,draw:drawNoticeLogicTable},
 
 
 

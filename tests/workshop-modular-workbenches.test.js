@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopModularWorkbenchesTrials} from '../src/workshop-modular-workbenches.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-modular-workbenches";
+ const trials=[[[["run"],"料金がそろった いいえ"],[["link:common","run"],"料金がそろった はい"]],[[["run"],"台帳の合計 15"],[["policy:wrong","run"],"台帳の合計 12、元の料金と同じ いいえ"],[["policy:alternate","run"],"台帳の合計 15、元の料金と同じ はい"]],[[["run"],"頼む順が一周する はい"],[["link:values","run"],"料金の道具だけで出た答え 5"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

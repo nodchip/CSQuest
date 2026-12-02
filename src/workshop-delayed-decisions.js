@@ -1,6 +1,6 @@
 function pickEager(condition,yes,no){return condition?yes:no;}
 function pickDelayed(condition,yes,no){return (condition?yes:no)();}
-function watch(condition,eager,raise){
+export function watch(condition,eager,raise){
  const trace=[];
  const yes=()=>{trace.push('点灯');return '灯った';};
  const no=()=>{
@@ -30,8 +30,8 @@ const unused={
   ['選ばれるまで手続きを実行しない',...watch(true,false,true)],
  ],
 };
-function* parts(){
- for(let n=1;;n++)yield n*2;
+export function* parts(start=1){
+ for(let n=start;;n++)yield n*2;
 }
 function take(count){
  const generated=parts();

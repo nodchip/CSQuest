@@ -1,6 +1,6 @@
 const encoder=new TextEncoder();
 const inputs=['lamp','灯','A\0B'];
-function externalLength(text){
+export function externalLength(text){
  const bytes=encoder.encode(text);
  const zero=bytes.indexOf(0);
  return [Array.from(text).length,bytes.length,zero===-1?bytes.length:zero].map(String);

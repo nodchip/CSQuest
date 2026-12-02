@@ -7,12 +7,12 @@ const designs={
   ['共通料金','重さから料金を返す規則','配達や台帳の内部には依存しない'],
  ],
 };
-const feePolicies=[
+export const feePolicies=[
  {name:'元の規則',fee:weight=>weight*2+1},
  {name:'内部だけ変更',fee:weight=>weight+weight+1},
  {name:'基本料金を落とした版',fee:weight=>weight*2},
 ];
-const samples=[0,2,4];
+export const samples=[0,2,4];
 const examples={
  caption:'同じ使い方のまま、内部の料金の計算を入れ替える',
  columns:['共通料金の版','配達の各料金','台帳の合計'],

@@ -1,14 +1,10 @@
-# 工房の外にある道具を呼び出す
+# 別の工房の札読みを借りよう
 
-CS2023 の FPL-Pragmatics を扱う。PythonとCの外部呼出しを通して、名前の解決、引数の表現、戻り値、別環境の影響を確かめる。
+CS2023 の FPL-Pragmatics を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 外部の関数 | PythonからCランタイムのstrlenを呼ぶ | ctypes.CDLL、c_char_p、c_size_t を実行 |
-| 表現 | ASCIIは4、灯はUTF-8で3、A・ゼロ・Bは最初のゼロで止まり1 | Windowsの実行結果と、ゲームの固定のバイト模型を照合 |
-| 環境の変更 | 名前や位置、型と呼出し規約を確認する | 決められた関数と環境を読む代替評価 |
+## 検証の根拠
 
-固定のWindows Cランタイムで確認。任意の外部呼出し、別OSでの実行、メモリー所有権を移す呼出しや自由な実装は直接評価しない。
+道具の名前を引き、終端がある札だけを渡す。固定の三入力を実際に UTF-8 に変換して最初のゼロまで数える。別の工房の道具名を調べ直す。Python と C の実際の照合は既存の記録を参照。任意関数の呼出しと別 OS の実行は直接評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Python ctypes](https://docs.python.org/3/library/ctypes.html)

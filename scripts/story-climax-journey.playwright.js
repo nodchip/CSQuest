@@ -54,6 +54,9 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-delayed-decisions":[["run","timing:needed","run","choice:off","run"],["run","timing:needed","run"],["take","take","run","take","run","take","take","run"]],
+  "workshop-modular-workbenches":[["run","link:common","run"],["run","policy:wrong","run","policy:alternate","run"],["run","link:values","run"]],
+  "workshop-system-library-links":[["run","label:measure","run","tail:marked","run"],["run","card:lantern","run","card:inside","run"],["run","place:hill","run","label:hill","run"]],
   "workshop-changing-language-needs":[["run","layout:changed","run","find:mark","run"],["ask","run","local","run","arrive","continue","run"],["run","tool:count","run"]],
   "workshop-consistent-defaults":[["run","order:name","run","action:write","run","order:arrival","run"],["run","order:name","run","action:write","order:skip","run","order:name","run"],["run","design:separate","run"],["run","focus:ease","run"]],
   "workshop-defined-rounds":[["run","when:after","run","limit:three","run"],["run","unread:skip","run","broken:skip","run"],["work","run","begin","test","work","run","count","test","work","count","test","run"]],
