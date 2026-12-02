@@ -54,6 +54,8 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-quiet-relays":[["wait","run","lost","wait","run","delayed","wait","run","wait","run"],["send","inspect","run","deliver","inspect","run","finish","inspect","run"],["inspect","run","give","finish","inspect","run"],["send","run","read","run","tidy","run"]],
+  "workshop-two-tower-accord":[["one","run","two","run"],["ask","run","offer","run","send","run"],["old","run","few","run","enough","run"],["none","run","one","run","two","run"]],
   "workshop-two-news-sources":[["bell","run","normalize","listen","bell","run","timer","run"],["bell","run","timer","run","red","run"],["bell","timer","red","test","run","reset","bell","red","timer","test","run"]],
   "workshop-signal-subscriptions":[["north","next","next","next","run","reset","north","south","next","next","next","run"],["before","run","after","run"],["next","run","next","next","run","next","run","stop","next","run"],["north","south","next","next","late","run","next","run","next","stop","next","run"]],
   "workshop-brief-signals":[["run","light:long","run"],["site:map","run","site:board","run","site:map","signal:unfold","run","site:cart","signal:obstacle","run","site:desk","signal:request","run"],["run","when:late","run","record:on","run"]],

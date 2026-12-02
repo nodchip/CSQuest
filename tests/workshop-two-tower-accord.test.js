@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTwoTowerAccordTrials} from '../src/workshop-two-tower-accord.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-two-tower-accord";
+ const trials=[[[["one","run"],"色の決定 合意を確定できない"],[["two","run"],"色の決定 合意できた"]],[[["ask","run"],"中央の塔の控え 琥珀、東の塔の控え まだ受け取っていない"],[["offer","run"],"送れる色 琥珀"],[["send","run"],"受け取った塔 中央の塔、東の塔"]],[[["old","run"],"古い番号は受け取らない"],[["few","run"],"二つ目の返事を待つ"],[["enough","run"],"琥珀で色が決まった"]],[[["none","run"],"次に送れる色 青"],[["one","run"],"次に送れる色 琥珀"],[["two","run"],"次に送れる色 赤"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

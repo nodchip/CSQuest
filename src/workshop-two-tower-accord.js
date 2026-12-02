@@ -1,9 +1,9 @@
 const towers=['A','B','C'];
 const majority=2;
-function network(){
+export function network(){
  return Object.fromEntries(towers.map(name=>[name,{promise:0,accepted:null}]));
 }
-function prepare(nodes,reachable,ballot){
+export function prepare(nodes,reachable,ballot){
  return reachable.flatMap(name=>{
   const node=nodes[name];
   if(ballot<=node.promise)return [];
@@ -11,13 +11,13 @@ function prepare(nodes,reachable,ballot){
   return [{name,accepted:node.accepted}];
  });
 }
-function choose(replies,newValue){
+export function choose(replies,newValue){
  if(replies.length<majority)return null;
  const latest=replies.reduce((best,{accepted})=>
   accepted&&(!best||accepted.ballot>best.ballot)?accepted:best,null);
  return latest?.value??newValue;
 }
-function accept(nodes,reachable,ballot,value){
+export function accept(nodes,reachable,ballot,value){
  return reachable.filter(name=>{
   const node=nodes[name];
   if(ballot<node.promise)return false;
@@ -26,7 +26,7 @@ function accept(nodes,reachable,ballot,value){
   return true;
  });
 }
-const completed=count=>count>=majority?'合意できた':'合意を確定できない';
+export const completed=count=>count>=majority?'合意できた':'合意を確定できない';
 const nodes=network();
 const first=choose(prepare(nodes,['A','B'],1),'琥珀');
 const signed=accept(nodes,['A','B'],1,first);

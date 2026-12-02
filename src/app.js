@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
-import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
@@ -7689,15 +7687,7 @@ const operationTrials={
  'fpl-workshop-waiting-results-states':{button:'workshop-waiting-results-trial',label:'Promise の三つの状態を調べる',success:'待つ、値で続ける、例外を受け取る場合を分けられました。',run:workshopWaitingResultsTrials.states.run,reference:workshopWaitingResultsTrials.states.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-waiting-results-futures':{button:'workshop-waiting-results-trial',label:'Python の Future の見本から答えと失敗を受け取る',success:'完了前、成功した完了、失敗した完了の違いを確かめられました。',run:workshopWaitingResultsTrials.futures.run,reference:workshopWaitingResultsTrials.futures.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-two-tower-accord-votes':{button:'workshop-two-tower-accord-trial',label:'過半数で値を確定する',success:'二つの塔で一つの値を確定できました。',run:workshopTwoTowerAccordTrials.votes.run,reference:workshopTwoTowerAccordTrials.votes.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-tower-accord-promote':{button:'workshop-two-tower-accord-trial',label:'返事から前に受理した値を採用する',success:'過半数が重なるBから、前の値を引き継げました。',run:workshopTwoTowerAccordTrials.promote.run,reference:workshopTwoTowerAccordTrials.promote.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-tower-accord-retries':{button:'workshop-two-tower-accord-trial',label:'古い提案と少数の返事を検査する',success:'古い提案を拒否し、十分な返事がある場合だけ先へ進めました。',run:workshopTwoTowerAccordTrials.retries.run,reference:workshopTwoTowerAccordTrials.retries.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-tower-accord-highest':{button:'workshop-two-tower-accord-trial',label:'返事の中で最大の番号を見つける',success:'過去の受理を調べ、新しい提案の値を決められました。',run:workshopTwoTowerAccordTrials.highest.run,reference:workshopTwoTowerAccordTrials.highest.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-quiet-relays-fault':{button:'workshop-quiet-relays-trial',label:'停止・損失・遅れを観察から比べる',success:'同じ観察で複数の原因があり得ると分かりました。',run:workshopQuietRelaysTrials.fault.run,reference:workshopQuietRelaysTrials.fault.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-quiet-relays-completion':{button:'workshop-quiet-relays-trial',label:'休んでいる係と移動中の仕事を確かめる',success:'全員の作業と移動中の知らせがなくなる時点を見つけました。',run:workshopQuietRelaysTrials.completion.run,reference:workshopQuietRelaysTrials.completion.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-quiet-relays-waiting':{button:'workshop-quiet-relays-trial',label:'先へ進めない場合と終了を分ける',success:'待ちが循環する場合には仕事が残ると確かめられました。',run:workshopQuietRelaysTrials.waiting.run,reference:workshopQuietRelaysTrials.waiting.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-quiet-relays-cancel':{button:'workshop-quiet-relays-trial',label:'中止から片付けまでの時点を追う',success:'担当の終了を確認してから、全体が終わったと記録できました。',run:workshopQuietRelaysTrials.cancel.run,reference:workshopQuietRelaysTrials.cancel.reference,draw:drawNoticeLogicTable},
 
 
 

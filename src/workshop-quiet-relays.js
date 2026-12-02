@@ -1,4 +1,4 @@
-const reports=[
+export const reports=[
  {name:'担当が停止',working:false,replies:[]},
  {name:'返事だけが失われる',working:true,replies:[]},
  {name:'通信が遅れる',working:true,replies:[4]},
