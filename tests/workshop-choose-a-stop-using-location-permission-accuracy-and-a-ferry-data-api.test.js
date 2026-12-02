@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mobileLocationAndDataApi} from '../src/workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api";
+ const trials=[[[["look","run"],"案内 名前で港を選べる"],[["approx","look","run"],"案内 東の港、西の港を候補にする"],[["precise","look","run"],"案内 東の港を提案する"],[["far","look","run"],"案内 近隣の港から選ぶ"]],[[["east","fetch","run"],"読む時刻 東の港 09:10、今朝の知らせ"],[["west","fetch","run"],"読む時刻 西の港 09:35、今朝の知らせ"],[["cut","fetch","run"],"読む時刻 西の港 08:50、昨日の写し"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

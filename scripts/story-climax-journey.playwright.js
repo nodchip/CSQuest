@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api":[["look","run","approx","look","run","precise","look","run","far","look","run"],["east","fetch","run","west","fetch","run","cut","fetch","run"]],
+  "workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide":[["look","run","turn","look","run","anchor","look","run"],["look","run","dark","look","run","deny","guide","run"]],
   "workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use":[["layout","run","wide","layout","run","half","layout","run"],["pick","tap","run","rotate","key","run","disconnect","key","run"]],
   "workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart":[["choose","rotate","run","revoke","run","ask","cut","restart","run"],["observe","run","sim","rotate","observe","run","field","weak","observe","run"]],
   "workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline":[["try","run","together","try","run","half","try","run"],["send","run","split","send","run","late","send","run"]],
