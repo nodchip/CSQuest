@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lockGuardGranularity} from '../src/workshop-give-independent-shelves-separate-keys.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-give-independent-shelves-separate-keys";
+ const trials=[[[["common","north","run"],"北の係は共通の鍵を待つ"],[["separate","north","run"],"北の係も自分の鍵を取れた"]],[[["common","north","tick","tick","run"],"南は4刻み、北は5刻みで完了"],[["separate","north","tick","tick","run"],"南は4刻み、北は1刻みで完了"]],[[["single","lift","look","run"],"途中で見ると札がどちらにもない"],[["both","lift","look","run"],"二つの鍵を取っているので照合は待つ"],[["place","look","run"],"札は北だけにあり、二つの鍵も戻った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
