@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-merge-sorted-piles-and-check-when-helpers-pay-off":[["left","right","right","run","reset","left","right","left","right","left","right","run"],["small","one","measure","run","two","measure","run","large","one","measure","run","two","measure","run"],["draft","run","combine","publish","search","run"]],
+  "workshop-mark-the-next-trail-frontier-without-counting-a-place-twice":[["entry","run","bridge","forest","run"],["bridge","forest","run","combine","run"],["advance","advance","advance","run","shortcut","compare","run"]],
   "workshop-choose-where-to-run-each-kind-of-guild-work":[["bell","run","arrive","tags","scale","run"],["local","measure","run","towers","measure","run","rental","measure","run"],["out","measure","run","serial","measure","run","many","measure","run"]],
   "workshop-check-the-matrix-totals-on-more-than-one-calculator":[["row1","col1","fill","run","col2","fill","row2","fill","col1","fill","run"],["large","one","minus","other","sum","run","reset","large","minus","one","other","sum","run","reset","one","large","other","minus","sum","run"],["small","far","measure","run","small","near","measure","run","big","far","measure","run"]],
   "workshop-start-a-calculation-when-a-message-reaches-the-workshop":[["wait","run","blue","wait","wait","wait","run"],["advance","oldest","run","reset","advance","stamp","advance","advance","stamp","run"],["piece","run","piece","run"]],

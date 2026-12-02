@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parallelMergeAndLookup} from '../src/workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-merge-sorted-piles-and-check-when-helpers-pay-off";
+ const trials=[[[["left","right","right","run"],"同じ番号の順が入れ替わった"],[["reset","left","right","left","right","left","right","run"],"合わせた札 1左、2右、5左、5右、7左、8右"]],[[["small","one","measure","run"],"全部で 32刻"],[["two","measure","run"],"全部で 44刻"],[["large","one","measure","run"],"全部で 448刻"],[["two","measure","run"],"全部で 280刻"]],[[["draft","run"],"途中の札 2を見つけられない"],[["combine","publish","search","run"],"受付の札 2が見つかった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

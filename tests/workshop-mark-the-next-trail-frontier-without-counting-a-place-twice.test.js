@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parallelGraphFrontiers} from '../src/workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-mark-the-next-trail-frontier-without-counting-a-place-twice";
+ const trials=[[[["entry","run"],"次の見回り先 橋、林"],[["bridge","forest","run"],"見回りから返った係 橋、林"]],[[["bridge","forest","run"],"届いた行き先 井戸、丘、井戸、入口"],[["combine","run"],"次の見回り先 井戸、丘"]],[[["advance","advance","advance","run"],"塔まで通る道 3本"],[["shortcut","compare","run"],"短い道順でかかる時間 9刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
