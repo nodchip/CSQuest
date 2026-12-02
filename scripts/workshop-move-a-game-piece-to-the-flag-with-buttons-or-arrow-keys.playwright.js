@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,46 +31,81 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/ボタンと矢印キーで駒を同じ旗まで運ぼう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="dispatch";
-   const game=p.locator('#new-reference figure');
-   const right=game.getByRole('button',{name:'\u53f3\u3078',exact:true});
-   const down=game.getByRole('button',{name:'\u4e0b\u3078',exact:true});
-   const board=game.locator('canvas');
-   const shown=()=>board.evaluate(canvas=>canvas.toDataURL());
-   const initial=await shown();
-   const target=await right.boundingBox();
-   if(target.width<44||target.height<44)throw Error('pointer target size too small');
-   await right.focus();await p.keyboard.press('ArrowRight');
-   await right.click();await down.focus();await p.keyboard.press('Space');
-   if(!(await game.getByRole('status').innerText()).includes('\u65d7\u306e\u5834\u6240\u306b\u7740\u304d\u307e\u3057\u305f') || await shown()===initial)throw Error('mouse and keyboard did not update the same board');
-   await answer([1]);await mustShow("マウスで押してもキーボードのkeydownは発生しません。キーでボタンを操作する仕組みは別にあります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("出発は１列目の１行目です。右へ２、下へ１で旗の位置になります。入力が違っても、同じ状態を同じ規則で進めます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("盤で使う矢印だけを処理し、外ではページの操作を残します。ボタンや矢印で同じ境界と結果を確認できます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("イベント駆動のゲームは"))throw Error('lesson missing');
+   const quest=p.locator('[data-board-quest="workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["right","run"],"2列目、1行目"],[["right","down","run"],"3列目、2行目。旗に着いた"]],
+    [[["right","right","run"],"4列目、1行目。盤の端なので"],[["held","run"],"4列目、1行目。押し続けの合図では"]]
+   ];
+   const illustrated=[0, 1];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==1)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   await p.locator('#new-back').focus();
+   await p.keyboard.press('ArrowRight');
+   if(await canvas.count())throw Error('arrow key moved the board outside its controls');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else if(action==='down'){
+       await run.focus();
+       await p.keyboard.press('ArrowDown');
+       if(!await run.evaluate(element=>element===document.activeElement))throw Error('keyboard moved focus');
+      }else if(action==='held'){
+       await run.focus();
+       await p.keyboard.down('ArrowRight');
+       await p.keyboard.down('ArrowRight');
+       await p.keyboard.up('ArrowRight');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("イベント駆動では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("札でも矢印でも旗まで行けますね。端では止まるので、次の人にも遊んでもらえます"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

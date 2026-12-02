@@ -55,6 +55,7 @@ import {workshopLearningNoticesExperiments} from './workshop-learning-notices-ex
 import {workshopImageAndMemoryExperiments} from './workshop-image-and-memory-experiments.js';
 import {workshopShapeTrainingExperiments} from './workshop-shape-training-experiments.js';
 import {workshopRewardRouteExperiments} from './workshop-reward-route-experiments.js';
+import {workshopFlagMoves} from './workshop-flag-moves.js';
 import {workshopLanternAndHarborEvents} from './workshop-lantern-and-harbor-events.js';
 import {workshopSharedModelAndAccessExperiments} from './workshop-shared-model-and-access-experiments.js';
 import {workshopExhibitChoicesExperiments} from './workshop-exhibit-choices-experiments.js';
@@ -296,6 +297,7 @@ const experiments = {
   ...workshopExhibitChoicesExperiments,
   ...workshopSharedModelAndAccessExperiments,
   ...workshopLanternAndHarborEvents,
+  ...workshopFlagMoves,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
@@ -315,6 +317,7 @@ export function replayWorkshopExperiment(id, stage, actions) {
   });
   return {
     prompt: experiment.prompts[stage], controls, history,
+    keys: experiment.keys, repeatKeyAction: experiment.repeatKeyAction?.(stage),
     observations: traces.map(trace => trace.text),
     readings: experiment.view(state, stage),
     pending: experiment.pending?.(stage, state) ?? [],

@@ -330,7 +330,6 @@ import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-s
 import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
 import {lanternVoiceEvents} from "./workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike.js";
 import {pointerCardPressFlow,drawPointerCards} from "./workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll.js";
-import {eventDrivenFlagGame,drawFlagGame} from "./workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys.js";
 import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
 import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
 import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
@@ -6941,8 +6940,6 @@ const operationTrials={
  "fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-error":{button:'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-trial',label:"この判断を試す",success:"音声認識に対応していないときや、取り消したときも操作を続けられるようにします。結果が今の入力に対応するか確認します。",run:lanternVoiceEvents.error.run,reference:lanternVoiceEvents.error.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-gesture":{button:'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial',label:"この判断を試す",success:"甲は横に32以上動き、縦より横の動きが大きいです。主に縦へ動かすときや指で拡大するときは、閲覧の道具の操作を優先します。",run:pointerCardPressFlow.gesture.run,reference:pointerCardPressFlow.gesture.reference,draw:drawPointerCards},
  "fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-cancel":{button:'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial',label:"この判断を試す",success:"触れた指の番号で、同じ操作の始めと終わりを結びます。閲覧の道具が操作を取り消したら、最初の状態へ戻します。押しボタンからも同じ一覧を使えます。",run:pointerCardPressFlow.cancel.run,reference:pointerCardPressFlow.cancel.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-dispatch":{button:'workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-trial',label:"この判断を試す",success:"出発は１列目の１行目です。右へ２、下へ１で旗の位置になります。入力が違っても、同じ状態を同じ規則で進めます。",run:eventDrivenFlagGame.dispatch.run,reference:eventDrivenFlagGame.dispatch.reference,draw:drawFlagGame},
- "fpl-workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-repeat":{button:'workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-trial',label:"この判断を試す",success:"盤で使う矢印だけを処理し、外ではページの操作を残します。ボタンや矢印で同じ境界と結果を確認できます。",run:eventDrivenFlagGame.repeat.run,reference:eventDrivenFlagGame.repeat.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-timing":{button:'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-trial',label:"この判断を試す",success:"見える動きと、体の動きの感覚が合わない場面があります。表示が追いつかない時間とばらつきを減らし、使う人が動き方や停止を選べるようにします。",run:immersiveComfortAndBoundary.timing.run,reference:immersiveComfortAndBoundary.timing.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-room":{button:'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-trial',label:"この判断を試す",success:"視界を覆うと足元や周りの人が見えません。始める前の確認、体験中に止める方法、座って楽しむ方法を組み合わせます。",run:immersiveComfortAndBoundary.room.run,reference:immersiveComfortAndBoundary.room.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-applications":{button:'workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial',label:"この判断を試す",success:"同じ表示技術でも、求める成果は用途によって異なります。必要な入力、表示、誤りへの対応を用途ごとに設計します。",run:operatingRoomOverlaySpecification.applications.run,reference:operatingRoomOverlaySpecification.applications.reference,draw:drawNoticeLogicTable},
@@ -10544,13 +10541,24 @@ function newQuest(){
    const next=app.querySelector('#experiment-next');
    if(next&&showConditions)next.open=true;
   };
-  app.querySelectorAll('[data-experiment-action]').forEach(button=>button.onclick=event=>{
-   if(button.tagName==='SUMMARY')event.preventDefault();
+  const recordAction=(action,focusAction=action)=>{
    if(experiment.history.length>=workshopExperimentLimit)return;
-   const action=button.dataset.experimentAction;
    saveHistory([...experiment.history,action]);
-   const next=app.querySelector(`[data-experiment-action="${action}"]`);
+   const next=app.querySelector(`[data-experiment-action="${focusAction}"]`);
    (next?.disabled||next?.getAttribute('aria-disabled')==='true'?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
+  };
+  const actionButtons=app.querySelectorAll('[data-experiment-action]');
+  actionButtons.forEach(button=>button.onclick=event=>{
+   if(button.tagName==='SUMMARY')event.preventDefault();
+   recordAction(button.dataset.experimentAction);
+  });
+  if(experiment.keys)actionButtons[0]?.parentElement.addEventListener('keydown',event=>{
+   if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!Object.hasOwn(experiment.keys,event.key))return;
+   const focusAction=event.target.dataset.experimentAction;
+   if(!focusAction)return;
+   event.preventDefault();
+   const action=event.repeat?experiment.repeatKeyAction:experiment.keys[event.key];
+   if(action&&(!event.repeat||experiment.history.at(-1)!==action))recordAction(action,focusAction);
   });
   app.querySelector('#experiment-reset').onclick=()=>{saveHistory([]);app.querySelector('[data-experiment-action]')?.focus();};
  }
