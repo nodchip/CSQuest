@@ -1,10 +1,10 @@
-function orders(a,b){
+export function orders(a,b){
  if(!a.length)return [b];
  if(!b.length)return [a];
  return [...orders(a.slice(1),b).map(order=>[a[0],...order]),
   ...orders(a,b.slice(1)).map(order=>[b[0],...order])];
 }
-function observe(order){
+export function observe(order){
  const state={x:0,y:0};
  const reads={};
  for(const operation of order){
@@ -37,7 +37,7 @@ const publish={
   ['値を書く → フラグを relaxed で書く','フラグを relaxed で読み、1を受取る','フラグだけでは値を同期する条件にならない'],
  ],
 };
-const target={
+export const target={
  caption:'同じソースの acquire と release を、対象別に出力した一例',
  columns:['操作','Clang の AArch64 出力','Clang の x86-64 出力'],
  rows:[

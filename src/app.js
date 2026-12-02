@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
-import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
@@ -7665,15 +7663,7 @@ const operationTrials={
  'fpl-workshop-joined-batches-unroll':{button:'workshop-joined-batches-trial',label:'繰返しを展開し、余りも計算する',success:'最後の余りを処理して、元の合計を保てました。',run:workshopJoinedBatchesTrials.unroll.run,reference:workshopJoinedBatchesTrials.unroll.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-joined-batches-operator':{button:'workshop-joined-batches-trial',label:'部分結果を結ぶ演算を比較する',success:'足し算と引き算で順の条件が違うことを確かめられました。',run:workshopJoinedBatchesTrials.operator.run,reference:workshopJoinedBatchesTrials.operator.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-ordered-memory-sequential':{button:'workshop-ordered-memory-trial',label:'各作業の順を保ちながら、全体の順番を並べる',success:'六通りの順で、少なくとも一人が1を読むことを確かめました。',run:workshopOrderedMemoryTrials.sequential.run,reference:workshopOrderedMemoryTrials.sequential.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-ordered-memory-conflicts':{button:'workshop-ordered-memory-trial',label:'通常の競合と原子操作の保証を区別する',success:'原子性、逐次一貫性、通常の競合を別々に扱えました。',run:workshopOrderedMemoryTrials.conflicts.run,reference:workshopOrderedMemoryTrials.conflicts.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-ordered-memory-publish':{button:'workshop-ordered-memory-trial',label:'release と acquire で値を受け渡す',success:'合図の順を使って先に書いた値を受け取れました。',run:workshopOrderedMemoryTrials.publish.run,reference:workshopOrderedMemoryTrials.publish.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-ordered-memory-targets':{button:'workshop-ordered-memory-trial',label:'対象別の読み書き命令を比べる',success:'条件を保つための命令が、対象によって異なることを確認しました。',run:workshopOrderedMemoryTrials.targets.run,reference:workshopOrderedMemoryTrials.targets.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-guarded-tray-monitor':{button:'workshop-guarded-tray-trial',label:'モニタで鍵を放して条件を待つ',success:'同じ鍵を守りながら、条件を待てました。',run:workshopGuardedTrayTrials.monitor.run,reference:workshopGuardedTrayTrials.monitor.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-guarded-tray-guard':{button:'workshop-guarded-tray-trial',label:'ガードを再確認してから取り出す',success:'通知と条件の成立を分けられました。',run:workshopGuardedTrayTrials.guard.run,reference:workshopGuardedTrayTrials.guard.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-guarded-tray-lock':{button:'workshop-guarded-tray-trial',label:'通知から鍵の再取得までを追う',success:'先に持っていた側が放してから確かめられました。',run:workshopGuardedTrayTrials.lock.run,reference:workshopGuardedTrayTrials.lock.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-guarded-tray-life':{button:'workshop-guarded-tray-trial',label:'それぞれの作業が、いつ始まり、待ち、終わるか確かめる',success:'条件を待つ場合と終了を待つ場合を使い分けられました。',run:workshopGuardedTrayTrials.life.run,reference:workshopGuardedTrayTrials.life.reference,draw:drawNoticeLogicTable},
 
 
 

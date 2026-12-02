@@ -54,6 +54,8 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-guarded-tray":[["hold","put","run","wait","put","run"],["empty","check","run","put","check","take","run"],["notify","inspect","run","unlock","inspect","run"],["start","confirm","run","add","confirm","run","finish","confirm","run"]],
+  "workshop-ordered-memory":[["Ry","run","Wx","Ry","Wy","Rx","run","reset","Wx","Wy","Ry","Rx","run"],["none","run","together","run","separate","run"],["signal","write","read","run","loose","look","run","signal","read","run"],["test","run","take","test","run","guides","test","run","bare","test","run"]],
   "workshop-waiting-results":[["wait","tags","run","leave","tags","run"],["suspend","tags","run","reply","run","return","resume","run"],["pending","run","success","run","failure","run"],["tags","run","ask","tags","run","success","run","reset","ask","failure","run"]],
   "workshop-confirmed-parcels":[["send","run","take","run"],["first","second","run","take","run","take","run"],["first","run","retry","run","second","run"],["two","run","one","run"]],
   "workshop-quiet-relays":[["wait","run","lost","wait","run","delayed","wait","run","wait","run"],["send","inspect","run","deliver","inspect","run","finish","inspect","run"],["inspect","run","give","finish","inspect","run"],["send","run","read","run","tidy","run"]],

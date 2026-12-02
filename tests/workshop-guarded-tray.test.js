@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopGuardedTrayTrials} from '../src/workshop-guarded-tray.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-guarded-tray";
+ const trials=[[[["hold","put","run"],"鍵が渡らず進まない"],[["wait","put","run"],"部品を置けた"]],[[["empty","check","run"],"空なのでまた待つ"],[["put","check","take","run"],"部品を取った"]],[[["notify","inspect","run"],"合図を聞いたが鍵を待っている"],[["unlock","inspect","run"],"鍵を取って箱を開けた"]],[[["start","confirm","run"],"部品が届くのを待つ"],[["add","confirm","run"],"部品を受け取って作業中"],[["finish","confirm","run"],"受付の確認 終了を確認した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

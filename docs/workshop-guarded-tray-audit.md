@@ -1,14 +1,10 @@
-# 部品が届くまで道具箱の鍵を放す
+# 部品箱の鍵を二人で使おう
 
-CS2023 の FPL-Parallel を扱う。実際の Python スレッドで、モニタの鍵と待機、条件を満たさない通知からの再待機、鍵の再取得、開始・終了制御を確かめる。
+CS2023 の FPL-Parallel を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 実スレッドの制御 | 構築時は未開始、条件待機中は動いているスレッド、join 後は終了 | Python threading.Thread と Condition の実行 |
-| 待機と通知 | wait で鍵を放す。空の notify で再確認し、再待機する。notify の直後は送信側が鍵を持つ | Python Condition を二度 notify して検証 |
-| ガード | 箱が空なら取り出さず、部品があるときだけ消費する | 条件付きの実スレッドと固定のトレースを比較 |
+## 検証の根拠
 
-一つの条件と二つの役の模型。複数の条件変数、スレッドの公平性、任意のモニタの実装や死活性の証明は直接評価しない。
+共有の鍵と箱の状態を模型で進め、通知と鍵の解放を分ける。箱が空の通知と部品が入った通知のあとに、条件を取り直す。既存の Python スレッドの実験に対応し、実環境で起きるすべての組み合わせ、任意の同期コードや公平性の証明は直接評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Python threading Thread objects](https://docs.python.org/3/library/threading.html#thread-objects)
