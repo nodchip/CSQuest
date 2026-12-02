@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewCoreAlgorithmExamples} from '../src/workshop-review-seven-specialized-ways-to-solve-archive-tasks.js';
@@ -30,4 +31,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-seven-specialized-ways-to-solve-archive-tasks";
+ const trials=[[[["take","run"],"札の列 2、6、7、9"],[["repair","run"],"札の列 7、6、2、9"]],[[["ones","run"],"札の列 21青、11白、12赤、12金"],[["reverse","run"],"札の列 11白、12金、12赤、21青"],[["ones","tens","run"],"札の列 11白、12赤、12金、21青"]],[[["inspect","run"],"入口から塔 道順がない"],[["bridge","inspect","run"],"入口から塔 道をたどれる"]],[[["a","c","run"],"橋の札を待っている"],[["b","c","d","run"],"終えた作業 入口、橋、塔、門"]],[[["front","run"],"印の位置 3番目"],[["back","run"],"印の位置 3番目"]],[[["b","a","check","run"],"選んだ順 2枚とも残せる"],[["c","check","run"],"選んだ順 3枚とも残せる"]],[[["short","run"],"合わせた判定 合う"],[["long","run"],"合わせた判定 合う"],[["wrong","run"],"合わせた判定 合わない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
