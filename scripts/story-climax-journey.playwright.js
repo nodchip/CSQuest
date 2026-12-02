@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-pipe-status":[["count","read","sort","test","run","reset","read","sort","count","test","run"],["separate","run","mixed","run"],["test","run","whole","test","run","finish","test","run"],["start","start","run","finish","run","next","run"]],
+  "workshop-archive-streams":[["read","run","empty","read","run"],["replace","run","reset","append","run"],["read","run","existing","protected","run","missing","protected","run"]],
   "workshop-lantern-facts":[["inspect","run","bridge","inspect","run"],["lit","run","permit","run","all","run"],["bridge","ask","run","publish","ask","run"]],
   "workshop-parcel-lists":[["close","join","run","reset","join","close","run"],["tail","next","next","next","run","head","next","next","next","run"],["test","run","empty","test","run","duplicate","test","run"],["all","run","group","run","distinct","run","gate","all","run","group","run"]],
   "workshop-reused-records":[["write","write","write","write","run","reuse","write","write","write","write","run"],["count","count","run","memo","count","run","count","run"],["all","run","prune","run","six","prune","run"],["memo","test","run","plain","prune","test","run","memo","test","run"]],

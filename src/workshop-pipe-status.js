@@ -1,4 +1,4 @@
-function copies({fail,merge,pipefail}){
+export function copies({fail,merge,pipefail}){
  const read=['red','blue'];
  const diagnostic='warning';
  const sorted=(merge?[...read,diagnostic]:read).sort();

@@ -1,5 +1,5 @@
-const starting=['lamp'];
-function operate(lines,operation){
+export const starting=['lamp'];
+export function operate(lines,operation){
  const file=lines?.slice();
  switch(operation){
   case 'read':return file===undefined?{file,status:'失敗',seen:'ファイルが存在しない'}:{file,status:'成功',seen:file.join('、')};

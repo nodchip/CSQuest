@@ -575,9 +575,7 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
-import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
@@ -7732,18 +7730,11 @@ const operationTrials={
  'fpl-workshop-patterned-notices-totals':{button:'workshop-patterned-notices-trial',label:'色と枚数を対応させて数える',success:'色と枚数を対応づけ、同じ札を枚数分数えられました。',run:workshopPatternedNoticesTrials.totals.run,reference:workshopPatternedNoticesTrials.totals.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-patterned-notices-summary':{button:'workshop-patterned-notices-trial',label:'三つのテキスト処理を使い分ける',success:'同じ記録から三つの目的に合う出力を作れました。',run:workshopPatternedNoticesTrials.summary.run,reference:workshopPatternedNoticesTrials.summary.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-archive-streams-read':{button:'workshop-archive-streams-trial',label:'もとの記録を読み込む',success:'もとの行を保ったまま読めました。',run:workshopArchiveStreamsTrials.read.run,reference:workshopArchiveStreamsTrials.read.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-archive-streams-write':{button:'workshop-archive-streams-trial',label:'追記と上書きの内容を確かめる',success:'同じ巻物でも、開き方によって残る行が違うことを確かめられました。',run:workshopArchiveStreamsTrials.write.run,reference:workshopArchiveStreamsTrials.write.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-archive-streams-failure':{button:'workshop-archive-streams-trial',label:'開く段階の失敗と診断を確認する',success:'入力の不足と上書きの拒否の両方を見つけられました。',run:workshopArchiveStreamsTrials.failure.run,reference:workshopArchiveStreamsTrials.failure.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'次に動かす係へ渡す作業用の設定を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,reference:workshopCourierEnvironmentTrials.inheritance.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-courier-environment-override':{button:'workshop-courier-environment-trial',label:'起動ごとに値を変え、親への影響を確かめる',success:'起動ごとに値を分け、親の設定を保てました。',run:workshopCourierEnvironmentTrials.override.run,reference:workshopCourierEnvironmentTrials.override.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-courier-environment-empty':{button:'workshop-courier-environment-trial',label:'空と未設定で代わりの値を選ぶ',success:'空と未設定の違いが処理に反映されました。',run:workshopCourierEnvironmentTrials.empty.run,reference:workshopCourierEnvironmentTrials.empty.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-pipe-status-pipeline':{button:'workshop-pipe-status-trial',label:'外の道具が出した値を、次の道具の入口へ渡す',success:'行の受渡しを、読み込み・並べ替え・件数の順に組めました。',run:workshopPipeStatusTrials.pipeline.run,reference:workshopPipeStatusTrials.pipeline.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-pipe-status-streams':{button:'workshop-pipe-status-trial',label:'標準出力と診断を別々に扱う',success:'診断を集計に入れるかで、行数の違いを確かめられました。',run:workshopPipeStatusTrials.streams.run,reference:workshopPipeStatusTrials.streams.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-pipe-status-statuses':{button:'workshop-pipe-status-trial',label:'各段階とパイプ全体の終了状態を比べる',success:'末尾が成功しても、前の段階に失敗がある状態を見つけられました。',run:workshopPipeStatusTrials.statuses.run,reference:workshopPipeStatusTrials.statuses.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-pipe-status-processes':{button:'workshop-pipe-status-trial',label:'指示書と、それに従って働く一回ごとの仕事を見分ける',success:'別々のプロセスとして識別し、それぞれの終了を確認できました。',run:workshopPipeStatusTrials.processes.run,reference:workshopPipeStatusTrials.processes.reference,draw:drawNoticeLogicTable},
 
 
 
