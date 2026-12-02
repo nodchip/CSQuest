@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {batchingThroughputAndCommunication} from '../src/workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-the-same-jobs-in-smaller-or-larger-bundles";
+ const trials=[[[["bundle:1","run"],"使いが出た回数 256回"],[["bundle:16","run"],"使いが出た回数 16回"]],[[["bundle:4","run"],"最後の返事 448刻"],[["bundle:16","run"],"最初の返事 19刻"],[["bundle:8","run"],"最後の返事 352刻"]],[[["rule:full","run"],"最初の返事 22刻"],[["rule:deadline","run"],"最初の返事 6刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

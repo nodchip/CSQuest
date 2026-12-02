@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-send-the-same-jobs-in-smaller-or-larger-bundles":[["bundle:1","run","bundle:16","run"],["bundle:4","run","bundle:16","run","bundle:8","run"],["rule:full","run","rule:deadline","run"]],
+  "workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order":[["setup","run","work","work","run"],["each","measure","run","reuse","measure","run"],["first","second","run","clear","second","returnTools","run"]],
   "workshop-read-the-checkers-evidence-for-the-guild-gate":[["north","run","south","run"],["unlimited","scan","run","limited","scan","run","fair","scan","run"],["scan","run","jam","scan","run"]],
   "workshop-generate-orders-that-might-overfill-the-waiting-shelf":[["eastCheck","eastPlace","westCheck","westPlace","run","reset","eastCheck","westCheck","eastPlace","westPlace","run"],["separate","scan","run","together","scan","run"],["save","replay","run","together","replay","run"]],
   "workshop-compare-the-time-and-energy-of-many-calculating-benches":[["benches:1","run","benches:3","run"],["bundle:1","run","bundle:40","run","bundle:20","run"],["reply:1","run","reply:4","run"]],
