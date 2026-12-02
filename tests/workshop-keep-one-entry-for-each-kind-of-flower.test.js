@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setOperationsAndRepresentations} from '../src/workshop-keep-one-entry-for-each-kind-of-flower.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-one-entry-for-each-kind-of-flower";
+ const trials=[[[["violet","run"],"異なる種類 1種類"],[["violet","rose","run"],"見つけた花 3本"]],[[["common","run"],"調べた花 すみれ、ききょう"],[["only","run"],"調べた花 ばら"],[["all","run"],"調べた花 ばら、ひなぎく、すみれ、ききょう"]],[[["small","marks","run"],"印を置く場所 5か所"],[["wide","marks","run"],"印を置く場所 100か所"],[["names","run"],"書いた札 3枚"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
