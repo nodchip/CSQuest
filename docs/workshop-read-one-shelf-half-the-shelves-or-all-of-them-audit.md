@@ -1,4 +1,4 @@
-# 棚が広がったときの手間を見積もれました
+# 棚を広げて、札を調べる回数を比べよう
 
 CS2023 の AL-Complexity を扱う。三つの単純な手順を数え、一定・対数・線形の違いを説明する選択をした。
 
@@ -10,3 +10,7 @@ CS2023 の AL-Complexity を扱う。三つの単純な手順を数え、一定�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
+
+## 操作型での確認
+
+枠の規模から半減と全件走査の回数を計算する。枠の位置、番号順、順不同の三条件を切り替え、手掛かりがある場合に使える具体的な操作を試す。

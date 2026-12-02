@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-read-one-shelf-half-the-shelves-or-all-of-them":[["n:16", "run", "n:32", "run", "n:64", "run"], ["n:64", "run", "n:128", "run"], ["shelf:located", "method:direct", "run", "shelf:ordered", "run", "method:half", "run", "shelf:mixed", "run", "method:walk", "run"]],
+  "workshop-count-powers-subsets-and-parade-orders":[["n:4", "run", "n:8", "run"], ["n:16", "run", "n:32", "run", "n:64", "run"], ["n:4", "run", "n:8", "run"]],
   "workshop-save-two-rows-or-keep-the-whole-ribbon-grid":[["pattern:blue", "run", "pattern:reverse", "run", "pattern:red", "run", "pattern:cross", "run"], ["keep:full", "run", "keep:rolling", "run"], ["keep:full", "run", "keep:rolling", "run", "keep:recompute", "run"]],
   "workshop-put-a-ceiling-and-a-floor-on-work":[["n:1", "cap:low", "run", "cap:high", "run", "n:2", "run", "n:8", "run"], ["n:1", "power:3", "run", "n:4", "run", "power:2", "run"], ["n:1", "limit:fixed", "run", "n:4", "run", "limit:scaled", "run"]],
   "workshop-time-the-same-archive-queries-at-two-scales":[["size:4096", "target:first", "run", "target:absent", "run", "size:65536", "run"], ["size:4096", "run", "size:65536", "run"], ["queries:same", "prepare:omit", "run", "queries:different", "run", "queries:same", "prepare:include", "run"]],
