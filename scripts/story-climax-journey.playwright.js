@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish":[["blend","run","align","blend","run","right","blend","run"],["blend","run","all","blend","run","arm","blend","run"]],
+  "workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins":[["measure","run","balance","measure","run","right","measure","run"],["slide","run","reset","fix","run","reset","pin","fix","run"]],
   "workshop-keep-a-sleeve-round-while-two-joints-twist":[["apply","run","left","apply","run","half","gentle","apply","run"],["apply","run","turn","apply","run","left","apply","run"]],
   "workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose":[["smile","apply","run","open","apply","run","relax","apply","run"],["apply","run","follow","apply","run","straight","fixed","apply","run","follow","apply","run","bent","apply","run"]],
   "workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise":[["sample","run","half","sample","run","edge","sample","run"],["reel","run","detail","reel","run","repeat","run"]],

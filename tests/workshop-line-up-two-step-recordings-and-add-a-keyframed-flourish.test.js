@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {layerRecordedSteps} from '../src/workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish";
+ const trials=[[[["blend","run"],"床についた足 位置と向きがずれる"],[["align","blend","run"],"床についた足 左足が着いたまま"],[["right","blend","run"],"床についた足 両足が浮く"]],[[["blend","run"],"腕を上げた角度 30°"],[["all","blend","run"],"足を上げた高さ 0.2"],[["arm","blend","run"],"腕を上げた角度 40°"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

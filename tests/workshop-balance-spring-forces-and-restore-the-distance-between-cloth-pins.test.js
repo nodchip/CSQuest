@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {springNetAndConstraints} from '../src/workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins";
+ const trials=[[[["measure","run"],"合計の力 右へ2"],[["balance","measure","run"],"合計の力 釣り合う"],[["right","measure","run"],"合計の力 左へ2"]],[[["slide","run"],"間隔 2"],[["reset","fix","run"],"留め具の位置 0.5、1.5"],[["reset","pin","fix","run"],"留め具の位置 0、1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
