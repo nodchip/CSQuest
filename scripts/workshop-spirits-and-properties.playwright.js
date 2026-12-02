@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/精霊を選ぶ問いと性質を選ぶ問いを見分ける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-spirits-and-properties-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-spirits-and-properties-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='evaluate universal and existential scope over individuals and predicates';
-   await answer([0]);await mustShow('ビオには青い灯りがありません');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('false universal claim accepted');
-   await choice(0).click();await answer([1]);await mustShow('全員が青い');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('higher order choice not saved');
-   await trial();await mustShow('アオだけに当てはまる');await check();
-   await answer([2]);await mustShow('青い OR 許可証あり');await check();
-   await answer([1]);await mustShow('一人の係が、全ての精霊を案内する');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('一階述語論理'))throw Error('lesson missing');
+   const id="workshop-spirits-and-properties",lesson="一階の量化は、条件を固定して個体を選びます",trials=[[[["run"],"門の判定 通れる"],[["scope:all","run"],"門の判定 通れない"]],[[["run"],"門を通れる精霊 なし"],[["a:yes","run"],"アオだけが通れたか 通れた"],[["a:no","b:yes","run"],"門を通れる精霊 ビオ"],[["a:yes","run"],"門を通れる精霊 アオ、ビオ"]],[[["run"],"門を通れる精霊 アオ"],[["rule:either","run"],"門を通れる精霊 アオ、ビオ"],[["rule:noBlue","run"],"門を通れる精霊 ビオ"]],[[["run"],"案内できた精霊 アオ"],[["a:B","b:B","run"],"案内できた精霊 ビオ"],[["a:A","run"],"案内できた精霊 アオ、ビオ"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-spirits-and-properties.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("二人にそれぞれの係が付いたよ。これなら途中で迷わずに済むね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

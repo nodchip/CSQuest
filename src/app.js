@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
-import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
@@ -7782,15 +7780,7 @@ const operationTrials={
  'fpl-workshop-copper-route-solve':{button:'workshop-copper-route-trial',label:'枝ごとに同じ決まりをたどり、数を計算する',success:'橋は5、森は6という別々の答えを得られました。',run:workshopCopperRouteTrials.solve.run,reference:workshopCopperRouteTrials.solve.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-copper-route-constrained':{button:'workshop-copper-route-trial',label:'値を条件にしてもう一度問い合わせる',success:'値を先に渡したときに残る経路を確かめられました。',run:workshopCopperRouteTrials.constrained.run,reference:workshopCopperRouteTrials.constrained.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-two-step-clauses-rule':{button:'workshop-two-step-clauses-trial',label:'事実・規則・目標を区別する',success:'二つの事実を探す副目標を取り出せました。',run:workshopTwoStepClausesTrials.rule.run,reference:workshopTwoStepClausesTrials.rule.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-step-clauses-proof':{button:'workshop-two-step-clauses-trial',label:'中継点を合わせて道を導く',success:'橋と森を経由する二つの道を確認できました。',run:workshopTwoStepClausesTrials.proof.run,reference:workshopTwoStepClausesTrials.proof.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-step-clauses-alternative':{button:'workshop-two-step-clauses-trial',label:'同じ結論へ至る規則を二つ使う',success:'塔では近道の一つの規則で門へ行けました。',run:workshopTwoStepClausesTrials.alternative.run,reference:workshopTwoStepClausesTrials.alternative.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-step-clauses-truth':{button:'workshop-two-step-clauses-trial',label:'含意と確定 Horn 節の真偽を比べる',success:'規則と節が同じ行で偽になることを確認できました。',run:workshopTwoStepClausesTrials.truth.run,reference:workshopTwoStepClausesTrials.truth.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-spirits-and-properties-individual':{button:'workshop-spirits-and-properties-trial',label:'全称と存在の問いを比べる',success:'全員に当てはまる条件と、一人で確かめられる条件を分けられました。',run:workshopSpiritsAndPropertiesTrials.individual.run,reference:workshopSpiritsAndPropertiesTrials.individual.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-spirits-and-properties-higher':{button:'workshop-spirits-and-properties-trial',label:'個体と性質を量化する問いを比べる',success:'性質自体を選ぶ問いを、四つの範囲から確かめられました。',run:workshopSpiritsAndPropertiesTrials.higher.run,reference:workshopSpiritsAndPropertiesTrials.higher.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-spirits-and-properties-connect':{button:'workshop-spirits-and-properties-trial',label:'論理結合子で作った条件を調べる',success:'同じ性質を組み合わせ、別の条件で使えました。',run:workshopSpiritsAndPropertiesTrials.connect.run,reference:workshopSpiritsAndPropertiesTrials.connect.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-spirits-and-properties-scope':{button:'workshop-spirits-and-properties-trial',label:'全称と存在の順番を入れ替える',success:'量化の順番で、同じ係が必要になるかを見分けられました。',run:workshopSpiritsAndPropertiesTrials.scope.run,reference:workshopSpiritsAndPropertiesTrials.scope.reference,draw:drawNoticeLogicTable},
 
 
 

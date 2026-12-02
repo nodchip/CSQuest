@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-spirits-and-properties":[["run","scope:all","run"],["run","a:yes","run","a:no","b:yes","run","a:yes","run"],["run","rule:either","run","rule:noBlue","run"],["run","a:B","b:B","run","a:A","run"]],
+  "workshop-two-step-clauses":[["second:forest","run","second:bridge","run"],["run","middle:forest","run","to:market","run"],["run","from:tower","run","rule:both","run"],["second:yes","run","first:yes","run","mark:yes","run"]],
   "workshop-labeled-lamps":[["adjust","run","lamp","adjust","run"],["display","run","stamp","run","lamp","stamp","run"],["tag","run","raise","run","ledger","run"]],
   "workshop-swappable-tools":[["test","run","tint","test","run","log","test","run","tint","test","run"],["before","test","run","after","test","run"],["light","red","run","light","light","run"],["pattern","run","parts","run"]],
   "workshop-inherited-tools":[["light","test","run","record","festival","test","run"],["stop","run","pass","run"],["festival","run","mirror","run"],["festival","run","joined","run"]],

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSpiritsAndPropertiesTrials} from '../src/workshop-spirits-and-properties.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-spirits-and-properties";
+ const trials=[[[["run"],"門の判定 通れる"],[["scope:all","run"],"門の判定 通れない"]],[[["run"],"門を通れる精霊 なし"],[["a:yes","run"],"アオだけが通れたか 通れた"],[["a:no","b:yes","run"],"門を通れる精霊 ビオ"],[["a:yes","run"],"門を通れる精霊 アオ、ビオ"]],[[["run"],"門を通れる精霊 アオ"],[["rule:either","run"],"門を通れる精霊 アオ、ビオ"],[["rule:noBlue","run"],"門を通れる精霊 ビオ"]],[[["run"],"案内できた精霊 アオ"],[["a:B","b:B","run"],"案内できた精霊 ビオ"],[["a:A","run"],"案内できた精霊 アオ、ビオ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

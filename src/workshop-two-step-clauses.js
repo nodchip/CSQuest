@@ -1,9 +1,9 @@
 import {hmTruth} from './horn-meaning.js';
 
-const facts=[['mill','bridge'],['bridge','gate'],['mill','forest'],['forest','market'],['tower','gate']];
-const shortcuts=[['tower','gate']];
-const places={mill:'水車',bridge:'橋',gate:'門',forest:'森',market:'広場',tower:'塔'};
-function paths(from){
+export const facts=[['mill','bridge'],['bridge','gate'],['mill','forest'],['forest','market'],['tower','gate']];
+export const shortcuts=[['tower','gate']];
+export const places={mill:'水車',bridge:'橋',gate:'門',forest:'森',market:'広場',tower:'塔'};
+export function paths(from){
  return facts.flatMap(([a,b])=>a===from
   ?facts.filter(([next])=>next===b).map(([,to])=>[b,to]):[]);
 }

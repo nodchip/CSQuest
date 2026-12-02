@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTwoStepClausesTrials} from '../src/workshop-two-step-clauses.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-two-step-clauses";
+ const trials=[[[["second:forest","run"],"継ぎ目が違うのでつながらない"],[["second:bridge","run"],"門に着いた"]],[[["run"],"橋 → 門"],[["middle:forest","run"],"森から門へ一歩では行けない"],[["to:market","run"],"森 → 広場"]],[[["run"],"決まりに合う行き先 門、広場"],[["from:tower","run"],"近道で行ける先 門"],[["rule:both","run"],"決まりに合う行き先 なし"]],[[["second:yes","run"],"決まりを守っている"],[["first:yes","run"],"印が必要なのに出ていない"],[["mark:yes","run"],"決まりを守っている"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
