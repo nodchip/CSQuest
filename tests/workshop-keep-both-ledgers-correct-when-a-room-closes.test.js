@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {committedWarehouseTransfer} from '../src/workshop-keep-both-ledgers-correct-when-a-room-closes.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-both-ledgers-correct-when-a-room-closes";
+ const trials=[[[["direct","debit","read","run"],"表の合計は13"],[["draft","debit","read","run"],"表の合計は16・西9、東7"],[["credit","seal","read","run"],"表の合計は16・西6、東10"]],[[["debit","reopen","run"],"西9、東7に戻った"],[["debit","credit","seal","reopen","run"],"西6、東10が残った"]],[[["copy","advance","advance","run"],"西の残りは7"],[["serial","advance","advance","run"],"西の残りは4"],[["lose","run"],"控えがなければ元の9に戻る"],[["serial","backup","advance","advance","lose","run"],"保管した控えから4に戻った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
