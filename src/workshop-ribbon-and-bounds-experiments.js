@@ -36,7 +36,7 @@ const order=measurement('二本の帯から同じ色を同じ順に取ります�
       }
     }
   }));
-function lengths(a,b,keep){
+export function lengths(a,b,keep){
   let last=Array(b.length+1).fill(0);
   const grid=keep?[last]:null;
   for(const item of a){

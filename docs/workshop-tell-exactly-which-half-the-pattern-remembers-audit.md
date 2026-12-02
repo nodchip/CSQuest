@@ -1,4 +1,4 @@
-# リボンの後半が前半と同じか確かめられました
+# 帯の左右を合わせて織りの見本を作ろう
 
 CS2023 の AL-Models を扱う。言語に依存する追加機能を区別し、正規言語・文脈自由言語との境界を選んだ。
 
@@ -11,3 +11,7 @@ CS2023 の AL-Models を扱う。言語に依存する追加機能を区別し�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Models 対応表](coverage-al-models.md)
 - [ECMAScript の後方参照の定義](https://tc39.es/ecma262/2024/multipage/text-processing.html#sec-backreferencematcher)
+
+## ???????
+
+帯の左右の色を実際に照合し、長さが違う場合、模様が空の場合、逆の順だけが合う場合を観察する。正規表現・後方参照・スタックで表せる言語の違いを達成解説に残す。
