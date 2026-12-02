@@ -54,6 +54,8 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-woven-records":[["name","run","text","run","both","run"],["caller","run","worker","run","both","run"],["read","enable","write","run","reset","compile","read","enable","write","run","reset","load","read","enable","write","run"],["plain","run","compile","run","load","run"]],
+  "workshop-marked-tools":[["run","entry:clerk","run","tool:repair","run","tool:read","run"],["run","mode:mark","run","mode:drafted","run","use:yes","run"],["entry:clerk","run","scope:repair","entry:direct","run","entry:clerk","run"]],
   "workshop-reservation-models":[["batch","run","notice","deliver","deliver","deliver","deliver","run","box","deliver","run","deliver","deliver","deliver","take","take","take","take","run"],["write","run","retry","run"],["same","run","order","run"],["lock","run","box","run","split","run"]],
   "workshop-advice-paths":[["run","scope:write","run","job:write","run"],["run","event:fail","run"],["run","event:fail","run","event:hold","run"]],
   "workshop-packet-load":[["run","size:eight","run"],["run","size:eight","run","size:four","run"],["run","size:two","run","size:four","run","size:eight","run"],["size:eight","run","size:one","run","need:all","size:eight","run","need:both","size:four","run"]],

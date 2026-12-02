@@ -1,9 +1,9 @@
-const operations=[
+export const operations=[
  {name:'write',marked:true},
  {name:'repair',marked:true},
  {name:'read',marked:false},
 ];
-function run(operation,wrapped){
+export function run(operation,wrapped){
  const history=[];
  if(wrapped&&operation.marked)history.push('記録:'+operation.name);
  history.push('本体:'+operation.name);

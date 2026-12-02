@@ -689,27 +689,29 @@
       }
     },
     "FPL-Aspect:トピック:Non-core:4-本体": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-aspect-pointcuts.md",
       "row_sha256": "cc2fd9b9464831be1f315613045cb25a2f74f228576001d0dd383fb868954f8e",
       "files": {
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
-        "src/workshop-woven-records.js": "a4a264e05344554d4364b46bedf01833888640e68dda656397f6a1d08258d6b6",
-        "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
+        "src/workshop-woven-records.js": "d07148ceacd0467d33a735cb35de58eca56a5a45039393b4973724b761f8d4e4",
+        "tests/workshop-woven-records.test.js": "ab349bce05b3a0a9e5190dd58dcf3ac174cdd0fda12dfc292c0a7f6183fb64ff",
+        "src/workshop-marks-and-records.js": "12ca9463f07a6d9eb94ec526041c3e389b632a9466edbb1f55d1a5f352ed6ab9"
       }
     },
     "FPL-Aspect:トピック:Non-core:4a": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-aspect-pointcuts.md",
       "row_sha256": "3fbad0073074c870eb53fac7130df67e50cdb18e9dea814a6433c24d2bf71b3b",
       "files": {
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
-        "src/workshop-woven-records.js": "a4a264e05344554d4364b46bedf01833888640e68dda656397f6a1d08258d6b6",
-        "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
+        "src/workshop-woven-records.js": "d07148ceacd0467d33a735cb35de58eca56a5a45039393b4973724b761f8d4e4",
+        "tests/workshop-woven-records.test.js": "ab349bce05b3a0a9e5190dd58dcf3ac174cdd0fda12dfc292c0a7f6183fb64ff",
+        "src/workshop-marks-and-records.js": "12ca9463f07a6d9eb94ec526041c3e389b632a9466edbb1f55d1a5f352ed6ab9"
       }
     },
     "FPL-Constructs:トピック:Non-core:11": {

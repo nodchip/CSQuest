@@ -1,14 +1,10 @@
-# 記録を付ける仕事を型と名前でしぼる
+# 控えを付ける道具と時点を選ぼう
 
-CS2023 の FPL-Aspect を扱う。AspectJ の実際の指定子で四つのメソッドから一つだけを選び、call と execution を比較する。コンパイル時と読込み時の出力、元ファイルへの影響を確かめる。
+CS2023 の FPL-Aspect を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| パターンと実行 | String を返し String を受ける write で始まる操作だけ。四候補で一つを選ぶ | AspectJ 1.9.24 の execution・within・call をコンパイルして実行 |
-| 節目の順 | call、execution、body:writeNote の順。他の三候補は本体のみ | 同じ Java 実行ログを照合 |
-| 静的と動的 | コンパイル時・読込み時とも同じ記録になり、読込み時に元の class の SHA-256 が変わらない | AspectJ compile-time と Java -javaagent による load-time weave |
+## 検証の根拠
 
-実際の AspectJ でコンパイル・読込み時を検査する。既ロードクラスへの実行中の織り込みは表で概念を区別する。自由な指定子、実行中の再定義の実装、あらゆる実行順は直接評価しない。
+既存の四つのメソッドの属性に別々の選択条件を適用し、対象を表示する。呼び出す時点と対象の処理に入る時点を比較し、織り込みの前後で保存済みの指示書と実行時の記録を分ける。既存の AspectJ による実行例に対応する模型で、一般のポイントカットの記述、実行中のクラスの再定義は直接評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AspectJ Programming Guide](https://eclipse.dev/aspectj/doc/latest/progguide/progguide.html)

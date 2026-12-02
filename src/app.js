@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
-import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
@@ -7618,14 +7616,7 @@ const operationTrials={
  'fpl-workshop-tile-addresses-record':{button:'workshop-tile-addresses-trial',label:'レコードを並べたときの位置を求める',success:'二件目の始まりと、項目内の位置を組み合わせられました。',run:workshopTileAddressesTrials.record.run,reference:workshopTileAddressesTrials.record.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-tile-addresses-structures':{button:'workshop-tile-addresses-trial',label:'実行時データの表し方を比べる',success:'連続した配置と、参照する構造の読み方を区別できました。',run:workshopTileAddressesTrials.structures.run,reference:workshopTileAddressesTrials.structures.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-marked-tools-marks':{button:'workshop-marked-tools-trial',label:'注釈と注釈を使う処理を分ける',success:'目印を読む入口に通ったときだけ、記録が出ることを確かめました。',run:workshopMarkedToolsTrials.marks.run,reference:workshopMarkedToolsTrials.marks.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-marked-tools-alternatives':{button:'workshop-marked-tools-trial',label:'共通の関数とIDEで明示する方法を選ぶ',success:'記録をまとめながら、適用箇所を明示できました。',run:workshopMarkedToolsTrials.alternatives.run,reference:workshopMarkedToolsTrials.alternatives.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-marked-tools-changes':{button:'workshop-marked-tools-trial',label:'記録を追加する対象と入口を確認する',success:'各方式で記録が付く操作と付かない操作を確認できました。',run:workshopMarkedToolsTrials.changes.run,reference:workshopMarkedToolsTrials.changes.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-woven-records-select':{button:'workshop-woven-records-trial',label:'名前と型でポイントカットを組む',success:'決められた条件をすべて満たす手順を選べました。',run:workshopWovenRecordsTrials.select.run,reference:workshopWovenRecordsTrials.select.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-woven-records-points':{button:'workshop-woven-records-trial',label:'call と execution の節目を区別する',success:'別々の節目の記録を確認できました。',run:workshopWovenRecordsTrials.points.run,reference:workshopWovenRecordsTrials.points.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-woven-records-phases':{button:'workshop-woven-records-trial',label:'組み込む時点と設定変更を区別する',success:'三つの時点の扱いを整理できました。',run:workshopWovenRecordsTrials.phases.run,reference:workshopWovenRecordsTrials.phases.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-woven-records-logs':{button:'workshop-woven-records-trial',label:'動かしたときの記録と、設計を保存したものを照合する',success:'二通りで同じ記録が出て、元の巻物も保たれることを確かめました。',run:workshopWovenRecordsTrials.logs.run,reference:workshopWovenRecordsTrials.logs.reference,draw:drawNoticeLogicTable},
 
 
 

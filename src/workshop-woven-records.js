@@ -1,10 +1,10 @@
-const methods=[
+export const methods=[
  {name:'writeNote',arg:'String',result:'String'},
  {name:'writeNumber',arg:'int',result:'String'},
  {name:'writeCount',arg:'String',result:'int'},
  {name:'readNote',arg:'String',result:'String'},
 ];
-const matches=method=>method.name.startsWith('write')&&method.arg==='String'&&method.result==='String';
+export const matches=method=>method.name.startsWith('write')&&method.arg==='String'&&method.result==='String';
 const select={
  caption:'名前と、渡すもの・返すものの種類から、使う手順を選ぶ',
  columns:['操作','渡す値','返された答え','選ぶか'],

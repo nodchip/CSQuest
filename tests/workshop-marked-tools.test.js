@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMarkedToolsTrials} from '../src/workshop-marked-tools.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-marked-tools";
+ const trials=[[[["run"],"仕事の順 帳面に書く"],[["entry:clerk","run"],"仕事の順 仕事の控えを残した → 帳面に書く"],[["tool:repair","run"],"仕事の順 仕事の控えを残した → 道具を直す"],[["tool:read","run"],"仕事の順 帳面を読む"]],[[["run"],"修理をすると 仕事の控えを残した"],[["mode:mark","run"],"修理をすると 仕事の控えを残した"],[["mode:drafted","run"],"修理をすると 道具を直す"],[["use:yes","run"],"修理をすると 仕事の控えを残した"]],[[["entry:clerk","run"],"帳面を読む 仕事の控えを残した"],[["scope:repair","entry:direct","run"],"道具を直す 道具を直す"],[["entry:clerk","run"],"道具を直す 仕事の控えを残した → 道具を直す、帳面を読む 帳面を読む"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
