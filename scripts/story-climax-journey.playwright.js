@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-extract-who-carried-what-and-whether-it-arrived":[["note:lamp", "run", "note:oil", "run", "note:wick", "run"], ["note:box", "run", "note:oil", "run", "note:wick", "run"], ["check:first", "run", "check:wait", "run", "check:confirm", "run"]],
+  "workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high":[["action:shut", "until:dawn", "run", "action:open", "run", "action:shut", "until:lamp", "run"], ["version:faithful", "run", "version:reversed", "run"], ["job:search", "tool:search", "run", "job:translate", "run", "tool:translate", "run", "job:assign", "tool:assign", "run"]],
   "workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags":[["extra:0", "run", "extra:1", "run"], ["book:signal", "run", "book:all", "run"], ["mode:word", "run", "mode:chain", "run"]],
   "workshop-rank-notices-by-rare-words-and-measure-what-was-missed":[["mode:count", "run", "mode:rare", "run"], ["mode:raw", "run", "mode:angle", "run"], ["limit:3", "run", "limit:4", "run", "limit:6", "run"]],
   "workshop-read-who-did-what-and-what-a-messenger-only-intends":[["letter:active", "run", "letter:passive", "run", "letter:reverse", "run"], ["record:split", "run", "record:shared", "run", "record:missing", "run"], ["event:before", "run", "event:during", "run", "event:unclear", "run"], ["message:think", "run", "message:wish", "run", "message:plan", "run", "message:done", "run"]],

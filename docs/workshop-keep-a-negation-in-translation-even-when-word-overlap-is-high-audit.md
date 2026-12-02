@@ -1,4 +1,4 @@
-# 訳文が門番に正しい指示を届けるか確かめた
+# 門番への知らせを別の土地の言い方に直そう
 
 CS2023 の AI-NLP を扱う。日本語から英語への候補を意味と一致率の両方で評価し、検索・翻訳・分類の各手法を選ぶ。
 
@@ -11,3 +11,7 @@ CS2023 の AI-NLP を扱う。日本語から英語への候補を意味と一�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [BLEU 原論文](https://aclanthology.org/P02-1040/)
 - [WMT19 翻訳課題](https://statmt.org/wmt19/translation-task.html)
+
+## ???????
+
+門番に訳を渡して行動と時刻を比較し、参照との単語・隣接二語の一致を計算する。否定を落とした訳の一致率が高くなる例と、仕事によって出力が変わる例を扱う。
