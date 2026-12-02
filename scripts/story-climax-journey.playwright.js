@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-start-a-calculation-when-a-message-reaches-the-workshop":[["wait","run","blue","wait","wait","wait","run"],["advance","oldest","run","reset","advance","stamp","advance","advance","stamp","run"],["piece","run","piece","run"]],
+  "workshop-finish-the-running-total-one-round-at-a-time":[["forward","run","separate","forward","run"],["advance","run","forward","advance","forward","advance","run"],["reverse","advance","run","forward","advance","reverse","advance","run"]],
   "workshop-find-why-the-guild-ledger-stops-answering":[["probe","run","west","write","probe","run"],["west","read","run","write","read","run"],["write","run","west","east","next","run","east","read","run"]],
   "workshop-judge-the-fastest-open-route-before-advising-travelers":[["fewest","run","quickest","run"],["close","all","run","nearest","run"],["shop","all","nearest","run","bank","all","nearest","run"]],
   "workshop-send-the-same-jobs-in-smaller-or-larger-bundles":[["bundle:1","run","bundle:16","run"],["bundle:4","run","bundle:16","run","bundle:8","run"],["rule:full","run","rule:deadline","run"]],

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prefixScanSynchronization} from '../src/workshop-finish-the-running-total-one-round-at-a-time.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-finish-the-running-total-one-round-at-a-time";
+ const trials=[[[["forward","run"],"書いた数 3、4、8、10"],[["separate","forward","run"],"書いた数 3、4、5、6"]],[[["advance","run"],"四枚そろうまで次へ進めない"],[["forward","advance","forward","advance","run"],"前の段の札 3、4、8、10"]],[[["reverse","advance","run"],"前の段の札 2、7、6、4、7、6、8、7"],[["forward","advance","reverse","advance","run"],"前の段の札 2、7、8、11、15、17、23、24"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

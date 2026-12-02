@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eventDrivenChannelWork} from '../src/workshop-start-a-calculation-when-a-message-reaches-the-workshop.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-start-a-calculation-when-a-message-reaches-the-workshop";
+ const trials=[[[["wait","run"],"計算台 手待ち"],[["blue","wait","wait","wait","run"],"青の答え 8"]],[[["advance","oldest","run"],"青の頼み手に赤の答え"],[["reset","advance","stamp","advance","advance","stamp","run"],"届けた返事 赤12、青8"]],[[["piece","run"],"読めた伝言 0通"],[["piece","run"],"読めた伝言 2通"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
