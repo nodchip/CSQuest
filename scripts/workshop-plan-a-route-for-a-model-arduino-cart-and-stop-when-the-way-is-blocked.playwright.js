@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,48 +31,69 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/小さな車の迷路を調べ、道がなければ止まろう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const clear=p.getByRole("button",{name:"\u901a\u5e38\u306e\u901a\u8def\u3092\u8abf\u3079\u308b"});
-   const block=p.getByRole("button",{name:"\u969c\u5bb3\u304c\u3042\u308b\u901a\u8def\u3092\u8abf\u3079\u308b"});
-   const preview=p.locator("#new-reference figure").filter({has:block});
-   const feedback=preview.getByRole("status");
-   if(!(await feedback.innerText()).includes("\u6700\u77ed\u306f7\u6b69")) throw Error("The normal path does not have seven steps");
-   await clear.focus();
-   await clear.press("Tab");
-   if(!await block.evaluate(el=>el===document.activeElement)) throw Error("Maze buttons are not in accessible order");
-   await block.press("Space");
-   if(!(await feedback.innerText()).includes("\u5230\u7740\u307e\u3067\u306e\u9053\u304c\u306a\u3044")) throw Error("The blocked route was not held");
-   if(!(await preview.locator("pre").innerText()).includes("\u00d7")) throw Error("The visual map did not show the block");
-   await clear.click();
-   if(!(await feedback.innerText()).includes("\u6700\u77ed\u306f7\u6b69")) throw Error("The clear path was not restored");
-   await answer([1]);await mustShow("新しい観測で計画が変わることがあります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("計画では通れる場所だけを使います。観測や計画が成り立たない場合は進みません。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("一歩ずつ同じ費用なら、幅優先で最短の歩数を調べられます。到着できない場合もあります。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("迷路では通れるマスと次の移動を決め、経路を探します"))throw Error('lesson missing');
+   const quest=p.locator('[data-board-quest="workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["find","run"],"7歩で着く道を見つけた"],[["move","run"],"進んだ歩数 1"],[["move","move","move","move","move","move","run"],"荷を届ける場所に着いた"]],
+    [[["find","move","move","move","move","block-east","move","run"],"次の一マスがふさがっている"],[["find","move","move","move","move","move","run"],"荷を届ける場所に着いた"],[["reset","block-east","block-north","find","run"],"荷の向こうへ通れる道がない"]]
+   ];
+   const illustrated=[0, 1];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("幅優先探索では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("右の道に荷があっても、上を回れば届くね。どちらも通れないときはここで待てるよ"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

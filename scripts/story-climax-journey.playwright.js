@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked":[["find", "run", "move", "run", "move", "move", "move", "move", "move", "move", "run"], ["find", "move", "move", "move", "move", "block-east", "move", "run", "find", "move", "move", "move", "move", "move", "run", "reset", "block-east", "block-north", "find", "run"]],
+  "workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application":[["look", "run", "decide", "run", "send", "run"], ["look", "decide", "dark", "send", "run", "look", "decide", "send", "run", "mark", "look", "decide", "send", "run"]],
   "workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits":[["width:34", "run", "width:36", "run", "width:40", "run"], ["plan:short", "reply:regular", "charge:full", "run", "plan:wide", "run", "plan:short", "reply:late", "run", "reply:regular", "charge:low", "run"]],
   "workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model":[["source:table", "convert:meters", "run", "source:track", "convert:raw", "run", "convert:meters", "run"], ["route:table", "signal:now", "ground:smooth", "run", "route:track", "signal:late", "run", "signal:now", "ground:rough", "run", "signal:late", "run"]],
   "workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads":[["mass:2", "run", "mass:3", "run"], ["mass:2", "floor:0", "delay:0", "run", "floor:2", "run", "floor:0", "delay:0.5", "run"]],
