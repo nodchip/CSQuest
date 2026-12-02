@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-compare-two-exhibits-and-work-out-what-affects-presence":[["field:narrow", "delay:slow", "run", "field:wide", "delay:fast", "run", "delay:slow", "run"], ["order:same", "run", "order:mixed", "run"]],
+  "workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork":[["path:fall", "prepare:after", "run", "path:mill", "run", "path:fall", "prepare:early", "run"], ["path:fall", "arrival:right", "run", "arrival:both", "run", "path:mill", "arrival:right", "run"]],
+  "workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room":[["angle:90", "frame:1", "run", "frame:2", "run", "angle:180", "run"], ["kind:panorama", "seat:left", "run", "seat:right", "run", "kind:geometry", "seat:left", "run", "seat:right", "run", "kind:depth", "run"]],
   "workshop-synchronize-two-views-and-reconstruct-a-spirit-marker":[["front:2", "side:1", "run", "side:2", "run", "front:3", "side:3", "run"], ["side:2", "ruler:raw", "run", "ruler:matched", "run", "side:3", "run"]],
   "workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum":[["view:label", "seat:front", "run", "seat:behind", "run", "view:table", "seat:front", "run", "seat:behind", "run", "view:dream", "seat:front", "run"], ["opening:wide", "run", "opening:narrow", "run"]],
   "workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost":[["rate:60", "run", "rate:90", "run", "rate:120", "run"], ["detail:full", "moment:0", "run", "detail:reduced", "run", "detail:full", "moment:3", "run", "detail:reduced", "run"]],
