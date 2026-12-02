@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mobileUiAndSecurityLimits} from '../src/workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions";
+ const trials=[[[["inspect","run"],"便の名前 途中で切れる"],[["stack","inspect","run"],"便の名前 最後まで読める"],[["select","close","reopen","run"],"手元に残った選択 昼の便、まだ申し込んでいない"]],[[["manual","run"],"時刻 東の港 09:10"],[["near","deny","run"],"近くの港 場所を使わず手で選べる"],[["near","allow","run"],"近くの港 北の港"],[["revoke","manual","run"],"位置の控え 残っていない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

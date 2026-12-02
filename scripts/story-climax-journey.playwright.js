@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions":[["inspect","run","stack","inspect","run","select","close","reopen","run"],["manual","run","near","deny","run","near","allow","run","revoke","manual","run"]],
+  "workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app":[["try","run","late","try","run","old","early","try","run","fallback","try","run"],["try","run","wrap","try","run","actual","try","run"]],
   "workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements":[["open","run","cut","open","run","empty","open","run"],["present","run","change","run","owner","change","run"]],
   "workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection":[["read","run","next","run","outer","read","run","cut","read","run","restore","east","read","run"],["send","run","restore","check","run","send","run"]],
   "workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services":[["check","run","counters","check","run","reuse","check","run"],["test","run","work","test","run","store","roles","test","run"]],

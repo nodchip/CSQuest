@@ -570,7 +570,7 @@
       }
     },
     "SPD-Mobile:トピック:KA Core:1a": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-mobile-toolchain.md",
       "row_sha256": "a7c6bb011bf26154c760b413914b9da0f71b0deb953974989fbd4621be7c9e1d",
@@ -581,11 +581,12 @@
         "tests/mobile-toolchain.test.js": "14f7ae63939af6f0a579ee9e78b536cadbae6e0516d4f9deaf15b5ca6b84c8b5",
         "tests/mobile-virtual-sensor.test.js": "74efc1309f687434c204eca1f3774c8cf9d626a4ef4a8fdfc9ad6bac9d29f0b1",
         "src/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js": "a616de790f5e8723c46333468760ec076f8fa3091120151a28692f62af333f44",
-        "tests/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.test.js": "717a799f0efe81db14b2146e94537a0632158647eb258901c7ed1caffc5a69da"
+        "tests/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.test.js": "46f87240ac164dd74ecc27bc30a7deb72559d7458bca284f963af3b85c4ffbc7",
+        "src/workshop-mobile-notice-experiments.js": "848e251fe6c6818c18bdf0d5124c7e11e9442743d8527f73e12f509e4317c638"
       }
     },
     "SPD-Mobile:トピック:KA Core:1b": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-mobile-toolchain.md",
       "row_sha256": "0707df20eb5699e0d47184b97844fb05458482d4ade638338f971730eae5fcbd",
@@ -596,11 +597,12 @@
         "tests/mobile-toolchain.test.js": "14f7ae63939af6f0a579ee9e78b536cadbae6e0516d4f9deaf15b5ca6b84c8b5",
         "tests/mobile-virtual-sensor.test.js": "74efc1309f687434c204eca1f3774c8cf9d626a4ef4a8fdfc9ad6bac9d29f0b1",
         "src/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js": "a616de790f5e8723c46333468760ec076f8fa3091120151a28692f62af333f44",
-        "tests/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.test.js": "717a799f0efe81db14b2146e94537a0632158647eb258901c7ed1caffc5a69da"
+        "tests/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.test.js": "46f87240ac164dd74ecc27bc30a7deb72559d7458bca284f963af3b85c4ffbc7",
+        "src/workshop-mobile-notice-experiments.js": "848e251fe6c6818c18bdf0d5124c7e11e9442743d8527f73e12f509e4317c638"
       }
     },
     "SPD-Mobile:学習成果:KA Core:1": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-spd-mobile-comparison.md",
       "row_sha256": "9c27346bc39193d9a92a8c83fc3fefcc6634e91e9d7bea9b013d0db9d4095675",
@@ -611,7 +613,8 @@
         "tests/mobile-general-compare.test.js": "ea087aa68a2b74edd9a8a7ff813409fea2667a7ff51496749c76cee55b293dc6",
         "tests/mobile-session-recovery.test.js": "4417d8e63d278383fe43405eea7cd2c1cb9aa9fdd2817b9ad4488e8c9e2c15ed",
         "src/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js": "a616de790f5e8723c46333468760ec076f8fa3091120151a28692f62af333f44",
-        "tests/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.test.js": "717a799f0efe81db14b2146e94537a0632158647eb258901c7ed1caffc5a69da"
+        "tests/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.test.js": "46f87240ac164dd74ecc27bc30a7deb72559d7458bca284f963af3b85c4ffbc7",
+        "src/workshop-mobile-notice-experiments.js": "848e251fe6c6818c18bdf0d5124c7e11e9442743d8527f73e12f509e4317c638"
       }
     },
     "SPD-Mobile:トピック:KA Core:3a": {

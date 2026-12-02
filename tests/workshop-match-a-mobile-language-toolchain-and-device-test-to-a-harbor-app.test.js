@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mobileLanguagesAndToolchains} from '../src/workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app";
+ const trials=[[[["try","run"],"次の便 09:10"],[["late","try","run"],"次の便 もう便がない"],[["old","early","try","run"],"札の表示 古い札には新しい仕掛けの受け口がない"],[["fallback","try","run"],"札の表示 古い札でも時刻を読めた"]],[[["try","run"],"読める文字 案内の端が切れる"],[["wrap","try","run"],"読める文字 最後まで読める"],[["actual","try","run"],"確かめた条件 持ち歩く札、揺れと電池を調べる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
