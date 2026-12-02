@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluateFairWebOffers} from '../src/workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional";
+ const trials=[[[["shared","route","run"],"店の案内が開いた"],[["separate","offer","decline","route","run"],"店への申し込みなしで港への道を読めた"]],[[["timetable","run"],"星集めをしなくても読める"],[["start","collect","subscribe","pause","mute","timetable","run"],"星集めの知らせ 受け取らない"],[["resume","run"],"拾った星を残したまま再開した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
