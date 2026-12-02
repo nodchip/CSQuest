@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dictionaryOperationsAndRepresentation} from '../src/workshop-find-a-record-without-knowing-which-shelf-holds-it.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-a-record-without-knowing-which-shelf-holds-it";
+ const trials=[[[["change","findA","run"],"赤の札 4個"],[["remove","findB","run"],"青の札 棚にない"]],[[["blank","run"],"白の札 札はある・数は未記入"],[["absent","run"],"緑の札 棚にない"]],[[["sorted","write","find","run"],"探した札 緑 6個"],[["bucket","write","find","run"],"探した札 緑 6個"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

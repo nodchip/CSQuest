@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-compare-the-two-guild-calculators-under-the-same-test":[["short","compare","run","equal","compare","run"],["near","measure","run","switch","measure","run"],["bench","measure","measure","run","full","measure","measure","run"]],
+  "workshop-find-a-record-without-knowing-which-shelf-holds-it":[["change","findA","run","remove","findB","run"],["blank","run","absent","run"],["sorted","write","find","run","bucket","write","find","run"]],
   "workshop-accept-each-warehouse-order-only-once":[["west","run","east","run","changed","run"],["over","confirm","run","fits","confirm","run"],["pay","payAgain","run","cross","run","open","cross","run"]],
   "workshop-average-deliveries-of-small-and-very-large-values":[["deliver","receive","average","run","deliver","receive","deliver","receive","average","run"],["ordinary","measure","run","exact","measure","run"],["small","local","measure","run","split","measure","run","large","local","measure","run","split","measure","run"]],
   "workshop-trace-four-rays-against-the-glass-sphere":[["world","run","relative","run"],["center","run","near","edge","run","outer","run"],["scan","run","slide","scan","run"]],
