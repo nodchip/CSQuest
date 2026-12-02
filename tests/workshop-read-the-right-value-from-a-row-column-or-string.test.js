@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {arraysMatricesAndText} from '../src/workshop-read-the-right-value-from-a-row-column-or-string.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-right-value-from-a-row-column-or-string";
+ const trials=[[[["quantities","second","read","run"],"読んだ札 6"],[["names","second","read","run"],"読んだ札 布袋"]],[[["units","count","run"],"数えた結果 5つ"],[["points","count","run"],"数えた結果 4つ"],[["clusters","count","run"],"数えた結果 3つ"]],[[["rows","slot4","read","run"],"読んだ数 4"],[["columns","slot4","read","run"],"読んだ数 5"],[["slot2","read","run"],"読んだ数 4"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
