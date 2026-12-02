@@ -1,4 +1,4 @@
-import {playEvents} from './workshop-measurements.js';
+import {orderedInterleavings, playEvents} from './workshop-measurements.js';
 
 const ledgerStart=()=>({value:0,copies:{east:null,west:null},entries:[]});
 const labels={east:'東',west:'西'};
@@ -40,12 +40,7 @@ const markings={
   checks:{'二人が写すだけなら該当する組はないことを記す':s=>s.entries.length===2&&s.marked?.length===0,
     '両方の作業が終わった記録に3組あることを記す':s=>s.entries.length===4&&s.marked?.length===3},
 };
-function merges(east,west){
-  if(!east.length||!west.length)return [[...east,...west]];
-  return [...merges(east.slice(1),west).map(rest=>[east[0],...rest]),
-    ...merges(east,west.slice(1)).map(rest=>[west[0],...rest])];
-}
-const orders=merges(['readEast','writeEast'],['readWest','writeWest']);
+const orders=orderedInterleavings(['readEast','writeEast'],['readWest','writeWest']);
 const serialOrder=first=>first==='readEast'?['readEast','writeEast','readWest','writeWest']:['readWest','writeWest','readEast','writeEast'];
 const locking={
   prompt:'鍵を持つ範囲を決め、二人の順番を変えて試そう。書く時だけ鍵を使う約束と、写す前から書き終えるまで鍵を持つ約束を比べてね。',

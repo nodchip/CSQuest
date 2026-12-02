@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-read-the-checkers-evidence-for-the-guild-gate":[["north","run","south","run"],["unlimited","scan","run","limited","scan","run","fair","scan","run"],["scan","run","jam","scan","run"]],
+  "workshop-generate-orders-that-might-overfill-the-waiting-shelf":[["eastCheck","eastPlace","westCheck","westPlace","run","reset","eastCheck","westCheck","eastPlace","westPlace","run"],["separate","scan","run","together","scan","run"],["save","replay","run","together","replay","run"]],
   "workshop-compare-the-time-and-energy-of-many-calculating-benches":[["benches:1","run","benches:3","run"],["bundle:1","run","bundle:40","run","bundle:20","run"],["reply:1","run","reply:4","run"]],
   "workshop-estimate-workbench-space-before-running-the-jobs":[["kind:small","run","kind:large","run"],["large:4","run","large:3","run"],["arrival:spread","run","arrival:together","run"]],
   "workshop-keep-the-original-order-while-work-finishes-out-of-order":[["open","write","close","run","open","close","run"],["red","blue","wait","run","green","wait","wait","run"],["blue","green","red","run","reset","red","blue","green","run"]],

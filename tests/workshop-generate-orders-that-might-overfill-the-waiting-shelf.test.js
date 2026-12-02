@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generatedScheduleChecks} from '../src/workshop-generate-orders-that-might-overfill-the-waiting-shelf.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-generate-orders-that-might-overfill-the-waiting-shelf";
+ const trials=[[[["eastCheck","eastPlace","westCheck","westPlace","run"],"棚にある札 1枚"],[["reset","eastCheck","westCheck","eastPlace","westPlace","run"],"棚にある札 2枚"]],[[["separate","scan","run"],"あふれた並び 4通り"],[["together","scan","run"],"あふれた並び 0通り"]],[[["save","replay","run"],"棚にある札 2枚"],[["together","replay","run"],"棚にある札 1枚"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -57,6 +57,12 @@ export function changingConditions(scenes) {
   };
 }
 
+export function orderedInterleavings(east,west){
+  if(!east.length||!west.length)return [[...east,...west]];
+  return [...orderedInterleavings(east.slice(1),west).map(rest=>[east[0],...rest]),
+    ...orderedInterleavings(east,west.slice(1)).map(rest=>[west[0],...rest])];
+}
+
 export function playEvents(scenes) {
   const remaining = (stage,state) => Object.keys(scenes[stage].checks).filter(label=>!state.done.includes(label));
   return {

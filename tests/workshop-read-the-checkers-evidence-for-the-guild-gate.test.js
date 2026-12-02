@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {inspectFormalModelCounterexamples} from '../src/workshop-read-the-checkers-evidence-for-the-guild-gate.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-checkers-evidence-for-the-guild-gate";
+ const trials=[[[["north","run"],"門の中 北"],[["south","run"],"門の中 北と南"]],[[["unlimited","scan","run"],"人数の約束 違反あり"],[["limited","scan","run"],"北の順番 待ち続ける並びあり"],[["fair","scan","run"],"北の順番 待ち続ける並びなし"]],[[["scan","run"],"調べた門の状態 3通り"],[["jam","scan","run"],"北の順番 待ち続ける並びあり"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
