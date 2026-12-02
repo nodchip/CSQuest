@@ -1,13 +1,14 @@
-# 二つの量子ビットで、測るときの組み合わせを調べよう
+# 二つの灯りを、札の順を替えて測ろう
 
-CS2023 の SPD-Interactive を扱う。学院は00と11だけが現れる試験を残し、何回観測した結果かも記しました。
+CS2023 の SPD-Interactive を扱う。
 
 ## 検証の根拠
 
-- ゲートを通る順番。初期／00、Hを最初に／最初の目盛りで０と１の振幅が等しくなる、制御NOT／最初が１の成分で、二つ目も１になる。
-- 測らずに続ける操作。Hを一度／０と１が各1/2、Hを二度／最後に測ると０が確率１、試行の集計／各試行は一つの結果。有限回の観測数は確率どおりに割り切れないことがある。
+- 4成分の実振幅を札の順で変換し、測定確率を計算する。固定シードの疑似乱数で十二試行の件数を取り、確率と分けて表示する。
+- 途中で測定する場合と、最後だけ測定する場合の確率を比較する。
 
-雑音のない古典シミュレーターと小さな固定回路です。実際の量子装置、誤りの補正、任意の回路の実装は評価しません。
+雑音のない古典シミュレーション。実機や任意の回路は扱わない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [ACM CS2023 Specialized Platform Development](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm)
+- [IBM Quantum Learning: Quantum mechanics basics](https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-mechanics-basics)

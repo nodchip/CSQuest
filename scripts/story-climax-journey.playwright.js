@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation":[["split","sample","run","link","sample","run","clear","link","split","sample","run"],["final","sample","run","middle","sample","run"]],
+  "workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report":[["send","check","read","run","wait","check","run","wait","check","read","run"],["previous","check","run","partial","check","run","correct","check","keep","run"]],
   "workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel":[["round","run","advance","round","run","advance","square","run"],["round","long","run","advance","run","cards","run"]],
   "workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis":[["sound:low","run","sound:high","run","sound:both","run"],["speed:1600","span:short","run","span:long","run","speed:2400","run"]],
   "workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant":[["note","keep","request","run","columns","guess","request","run","keep","request","run"],["form","run","sources","publish","run","correct","form","sources","publish","run"]],

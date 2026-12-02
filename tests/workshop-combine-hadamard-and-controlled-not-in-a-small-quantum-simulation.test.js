@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareQuantumMeasurements} from '../src/workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation";
+ const trials=[[[["split","sample","run"],"10 50％"],[["link","sample","run"],"11 50％"],[["clear","link","split","sample","run"],"10 50％"]],[[["final","sample","run"],"最後に出る印 0が100％、1が0％"],[["middle","sample","run"],"最後に出る印 0が50％、1が50％"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
