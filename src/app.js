@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
-import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
@@ -7805,15 +7803,7 @@ const operationTrials={
  'fpl-workshop-labeled-lamps-calls':{button:'workshop-labeled-lamps-trial',label:'実行時に選ぶ処理と静的に選ぶ処理を比べる',success:'Display と Stamp で、処理を選ぶ条件が違うことを確かめました。',run:workshopLabeledLampsTrials.calls.run,reference:workshopLabeledLampsTrials.calls.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-labeled-lamps-storage':{button:'workshop-labeled-lamps-trial',label:'道具ごとの欄と、同じ設計で共有する欄を確かめる',success:'二つの明るさと、型で共有する台数を区別できました。',run:workshopLabeledLampsTrials.storage.run,reference:workshopLabeledLampsTrials.storage.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-shared-promises-abstract':{button:'workshop-shared-promises-trial',label:'共通の設計がどの道具にも求める操作を確かめる',success:'必要な仕事の手順がそろっている道具を選べました。',run:workshopSharedPromisesTrials.abstract.run,reference:workshopSharedPromisesTrials.abstract.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-promises-mixin':{button:'workshop-shared-promises-trial',label:'ミックスインで共通の操作を加える',success:'灯りの共通の約束を保ちながら、必要な道具だけに鈴を加えられました。',run:workshopSharedPromisesTrials.mixin.run,reference:workshopSharedPromisesTrials.mixin.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-promises-trait':{button:'workshop-shared-promises-trial',label:'自分で用意する手順と、用意されている手順を見分ける',success:'未実装で失敗する場合と既定の処理を使える場合を確かめました。',run:workshopSharedPromisesTrials.trait.run,reference:workshopSharedPromisesTrials.trait.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-promises-names':{button:'workshop-shared-promises-trial',label:'トレイトを指定して同名の操作を呼ぶ',success:'同じ名前でも、トレイトを指定して二つの処理を呼べました。',run:workshopSharedPromisesTrials.names.run,reference:workshopSharedPromisesTrials.names.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-inherited-tools-tree':{button:'workshop-inherited-tools-trial',label:'同じ仕掛けを引き継ぐ設計を組み立てる',success:'一つの共通の点検を、三つの種類で再利用できました。',run:workshopInheritedToolsTrials.tree.run,reference:workshopInheritedToolsTrials.tree.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-inherited-tools-override':{button:'workshop-inherited-tools-trial',label:'同じ名前で書き直した手順の動きを確かめる',success:'最初に見つかる処理と、後から呼ぶ点検を区別できました。',run:workshopInheritedToolsTrials.override.run,reference:workshopInheritedToolsTrials.override.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-inherited-tools-order':{button:'workshop-inherited-tools-trial',label:'元になった設計が複数あるとき、どの順に手順を探すか確かめる',success:'二つの親の処理が順に呼ばれ、共通の点検は一度でした。',run:workshopInheritedToolsTrials.order.run,reference:workshopInheritedToolsTrials.order.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-inherited-tools-clash':{button:'workshop-inherited-tools-trial',label:'親の順序が衝突する場合を判定する',success:'引き継ぐ順に矛盾があり、道具を組めないことを確かめました。',run:workshopInheritedToolsTrials.clash.run,reference:workshopInheritedToolsTrials.clash.reference,draw:drawNoticeLogicTable},
 
  'fpl-workshop-waiting-equations-equations':{button:'workshop-waiting-equations-trial',label:'等式の規則に従って値を求める',success:'種に合う規則から、灯りの数を求められました。',run:workshopWaitingEquationsTrials.equations.run,draw:drawNoticeLogicTable},
  'fpl-workshop-waiting-equations-narrowed':{button:'workshop-waiting-equations-trial',label:'規則を使えるように種を決める',success:'規則に合わせて枝を試し、条件を満たす種を選べました。',run:workshopWaitingEquationsTrials.narrowed.run,draw:drawNoticeLogicTable},

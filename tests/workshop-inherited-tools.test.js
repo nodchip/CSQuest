@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopInheritedToolsTrials} from '../src/workshop-inherited-tools.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-inherited-tools";
+ const trials=[[[["light","test","run"],"仕事なし"],[["record","festival","test","run"],"灯りを調整 → 点灯を記録 → 留め金を点検"]],[[["stop","run"],"灯りを調整"],[["pass","run"],"灯りを調整 → 留め金を点検"]],[[["festival","run"],"灯りを調整 → 点灯を記録"],[["mirror","run"],"点灯を記録 → 灯りを調整"]],[[["festival","run"],"留め金を点検"],[["joined","run"],"支度を始められない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
