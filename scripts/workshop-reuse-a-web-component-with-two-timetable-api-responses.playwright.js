@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,48 +31,60 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ案内の部品で、東と西の時刻を表示しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-reuse-a-web-component-with-two-timetable-api-responses-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-reuse-a-web-component-with-two-timetable-api-responses-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const east=p.getByRole("button",{name:"\u6642\u523b\u3092\u8aad\u3080 \u6771\u306e\u53d7\u4ed8"});
-   const west=p.getByRole("button",{name:"\u6642\u523b\u3092\u8aad\u3080 \u897f\u306e\u53d7\u4ed8"});
-   const cards=p.locator("#new-reference csq-workshop-timetable");
-   if(await cards.count()!==2) throw Error("Expected two native timetable components");
-   await east.focus();
-   await east.press("Space");
-   if(!(await cards.first().getByRole("status").innerText()).includes("09:10")) throw Error("Current timetable was not read");
-   if(!(await cards.last().getByRole("status").innerText()).includes("\u307e\u3060\u78ba\u8a8d\u3057\u3066\u3044\u307e\u305b\u3093")) throw Error("Second component was changed by the first");
-   await east.press("Tab");
-   if(!await west.evaluate(el=>el.getRootNode().activeElement===el)) throw Error("Focus did not move to the second native button");
-   await west.press("Enter");
-   const last=await cards.last().getByRole("status").innerText();
-   if(!last.includes("08:50")||!last.includes("\u5229\u7528\u3067\u304d\u307e\u305b\u3093")) throw Error("Missing stale timetable explanation");
-   await answer([1]);await mustShow("共有するのは部品の構造で、東と西のデータは別です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ部品でも、受け取った窓口・状態によって結果が変わります。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("APIは利用する側と提供側の約束です。部品はそれを使い、状態を理解できる形で表示します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("Web Components は画面の構造と操作を再利用する仕組みです"))throw Error('lesson missing');
+   const id="workshop-reuse-a-web-component-with-two-timetable-api-responses",lesson="Webコンポーネントは共通の構造と操作を使いながら、インスタンスごとに異なる入力と状態を受け取れます",trials=[[[["east","run"],"東の受付 運航予定 09:10"],[["west","run"],"西の受付 利用できません。前回の確認 08:50"]],[[["decode","run"],"古い札 運航予定 09:10"],[["rename","decode","run"],"古い札 時刻を受け取れない"],[["extend","decode","run"],"新しい札 運航予定 09:10、船着き場2"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(i===0&&(action==='east'||action==='west')){
+       const cards=p.locator('csq-workshop-timetable');
+       if(await cards.count()!==2||!await cards.evaluateAll(list=>list.every(card=>card.shadowRoot)))throw Error('the two reading cards are missing');
+       const read=p.locator('[data-timetable-action="'+action+'"]').getByRole('button');
+       await read.focus();
+       await p.keyboard.press(action==='east'?'Space':'Enter');
+       const expected=action==='east'?'09:10':'08:50';
+       await p.locator('[data-timetable-action="'+action+'"]').getByRole('status').filter({hasText:expected}).waitFor();
+       if(action==='east'){
+        if(!(await cards.nth(1).getByRole('status').innerText()).includes('まだ確認していません'))throw Error('the other card changed');
+        await p.keyboard.press('Tab');
+        await p.waitForFunction(()=>document.activeElement.dataset.timetableAction==='west');
+       }
+      }else if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-reuse-a-web-component-with-two-timetable-api-responses.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("前の控えも、そのまま今の時刻だと思わずに読めるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

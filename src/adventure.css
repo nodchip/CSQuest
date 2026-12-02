@@ -433,3 +433,6 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 #experiment-confirm::backdrop{overflow:hidden;overscroll-behavior:contain}
 
 button[data-experiment-action] { min-block-size: 44px; min-inline-size: 44px; }
+
+#experiment-timetable{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-block:.65rem}
+csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-inline-size:100%;font:inherit}

@@ -1,3 +1,4 @@
+import {mountTimetableReaders} from './workshop-reuse-a-web-component-with-two-timetable-api-responses.js';
 import {artworkSize} from './artwork-dimensions.js';
 import {loadAdventureView} from './load-lesson-package.js';
 import {communicateAiLimitsAndSafeguards} from "./workshop-show-the-public-what-a-notice-assistant-can-do-and-where-to-challenge-it.js";
@@ -35,9 +36,7 @@ import {secureHarborWebPrivacy} from "./workshop-keep-public-schedules-separate-
 import {webStandardsNoticeReview,drawNoticeAccessibilityChecks} from "./workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.js";
 import {webStandardsAndDocumentMeaning,drawStandardDisclosure} from "./workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.js";
 import {saasAndLocalSoftware} from "./workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool.js";
-import {componentAndTimetableApi,drawTimetableComponentComparison} from "./workshop-reuse-a-web-component-with-two-timetable-api-responses.js";
 import {webFrameworkHostingChoices} from "./workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services.js";
-import {webLanguageRoles} from "./workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer.js";
 import {harborCloudOutsourcing} from "./workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js";
 import {breachNotificationPolicy} from "./workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices.js";
 import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
@@ -6101,12 +6100,8 @@ const operationTrials={
  "fpl-workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-review":{button:'workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-trial',label:"この判断を試す",success:"標準の操作を使い、対象の環境で動くことを確認します。見えることと操作できることの両方が必要です。",run:webStandardsAndDocumentMeaning.review.run,reference:webStandardsAndDocumentMeaning.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-observe":{button:'workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-trial',label:"この判断を試す",success:"SaaS の提供者が運用する部分と、利用する側が管理する範囲を確認します。",run:saasAndLocalSoftware.observe.run,reference:saasAndLocalSoftware.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-review":{button:'workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-trial',label:"この判断を試す",success:"提供方式の名前だけで決めず、回線がないとき、更新、費用、移行を実際の条件で比べます。",run:saasAndLocalSoftware.review.run,reference:saasAndLocalSoftware.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-reuse-a-web-component-with-two-timetable-api-responses-observe":{button:'workshop-reuse-a-web-component-with-two-timetable-api-responses-trial',label:"この判断を試す",success:"同じ部品でも、受け取った窓口・状態によって結果が変わります。",run:componentAndTimetableApi.observe.run,reference:componentAndTimetableApi.observe.reference,draw:drawTimetableComponentComparison},
- "fpl-workshop-reuse-a-web-component-with-two-timetable-api-responses-review":{button:'workshop-reuse-a-web-component-with-two-timetable-api-responses-trial',label:"この判断を試す",success:"窓口には、頼む側と引き受ける側の約束があります。部品はその約束に従い、今の状況が人に伝わるように表示します。",run:componentAndTimetableApi.review.run,reference:componentAndTimetableApi.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-observe":{button:'workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-trial',label:"この判断を試す",success:"必要な機能と保守の費用を見ます。共通の部品を作る枠組み、経路や出力までまとめる枠組みには違いがあります。",run:webFrameworkHostingChoices.observe.run,reference:webFrameworkHostingChoices.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-review":{button:'workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-trial',label:"この判断を試す",success:"必要な道具によって、仕事を動かせる場所が違います。外に仕事場を借りる場合も、準備と記録を誰が守るか確かめます。",run:webFrameworkHostingChoices.review.run,reference:webFrameworkHostingChoices.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-observe":{button:'workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-trial',label:"この判断を試す",success:"文書の構造、見え方、状態や操作の処理を分けます。ネイティブのボタン自体にも標準の操作が備わっています。",run:webLanguageRoles.observe.run,reference:webLanguageRoles.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-review":{button:'workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-trial',label:"この判断を試す",success:"閲覧する人の手元と受付に仕事を分けると、それぞれが見られる記録と引き受ける責任が変わります。",run:webLanguageRoles.review.run,reference:webLanguageRoles.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-observe":{button:'workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-trial',label:"この判断を試す",success:"提供者と利用者は異なる範囲を守り、サービスと契約により担当が変わります。",run:harborCloudOutsourcing.observe.run,reference:harborCloudOutsourcing.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-review":{button:'workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-trial',label:"この判断を試す",success:"運用を外に任せる利点と、回線、契約、形式や機能の依存を比べます。",run:harborCloudOutsourcing.review.run,reference:harborCloudOutsourcing.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-observe":{button:'workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-trial',label:"この判断を試す",success:"この設定では監督機関と本人に別の義務があります。時点と理由を記録し、判明した情報を伝えます。",run:breachNotificationPolicy.observe.run,reference:breachNotificationPolicy.observe.reference,draw:drawNoticeLogicTable},
@@ -9549,13 +9544,13 @@ const operationTrials={
  recovery:{button:'valley-recovery-trial',label:'両方の帳面で試す',success:'成功と失敗の両方で鍵を返せました',run:runValleyRecoveryTrial},
 };
 
-function workshopExperimentMarkup(experiment,practiceDialog){
+function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
  const {prompt,controls,observations,readings,history,pending,picture,disclosure,swipe,done}=experiment;
  const disabled=history.length>=workshopExperimentLimit;
- return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
+ return `<p>${prompt}</p>${timetableReaders?'<div id="experiment-timetable"></div>':`<dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>`}
  ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
- `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!practiceDialog||action==="run").map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
+ `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!(practiceDialog||timetableReaders)||action==="run").map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
  ${practiceDialog&&!history.includes('confirm')?`<div class="actions"><button type="button" id="experiment-confirm-open" ${disabled?'disabled':''}>保存の確認を開く</button></div>
  <dialog id="experiment-confirm" aria-labelledby="experiment-confirm-title"><h1 id="experiment-confirm-title">今の内容を保存しますか？</h1>
  <p>確認を閉じても、書きかけは作業帳に残ります。</p>
@@ -9573,6 +9568,7 @@ function newQuest(){
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],selected=state.newSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
  const experiment=!done?replayWorkshopExperiment(id,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
  const practiceDialog=id==="workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it"&&draft.length===0;
+ const timetableReaders=id==="workshop-reuse-a-web-component-with-two-timetable-api-responses"&&draft.length===0;
  const canTryRules=id==='tower-datagram-rules'&&(draft.length===1||draft.length===2);
  const canTryFunction=id==='workshop-functions'&&draft.length===1;
  const operationTrial=content.operationTrials[scenario?.operationTrial]??operationTrials[scenario?.operationTrial];
@@ -9590,7 +9586,7 @@ function newQuest(){
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
  let trialsPassed=false;
- app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment,practiceDialog):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  if(!done&&!experiment){
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
@@ -9661,6 +9657,13 @@ function newQuest(){
   actionButtons.forEach(button=>button.onclick=event=>{
    if(button.tagName==='SUMMARY')event.preventDefault();
    recordAction(button.dataset.experimentAction);
+  });
+  const timetable=app.querySelector('#experiment-timetable');
+  if(timetable)mountTimetableReaders(timetable,experiment.readings,experiment.history.length>=workshopExperimentLimit,side=>{
+   recordAction(side,null);
+   const next=app.querySelector(`[data-timetable-action="${side}"]`);
+   if(experiment.history.length+1>=workshopExperimentLimit)app.querySelector('#experiment-reset')?.focus();
+   else next?.focusRead();
   });
   const practice=app.querySelector('#experiment-confirm');
   if(practice){
