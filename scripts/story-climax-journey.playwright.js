@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-start-the-next-job-with-its-own-results-and-order":[["north","dispatch","run","south","dispatch","run"],["north","north","run","south","run"],["west","local","run","receive","run"]],
+  "workshop-agree-on-a-clock-reading-and-check-the-delays":[["send","arrive","run","reply","return","run"],["mean","run","middle","run"],["even","compare","run","uneven","compare","run"]],
   "workshop-choose-how-to-reserve-or-check-a-ledger-update":[["west","east","run","reread","east","run"],["reserveWest","reserveEast","run","commit","reserveEast","commit","run"],["overlap","version","run","reservation","run","separate","version","run"]],
   "workshop-check-that-a-borrowed-key-still-belongs-to-its-holder":[["tick","inspect","run","loan","inspect","run"],["old","run","new","run"],["cut","new","run","restore","new","run"]],
   "workshop-pass-the-instrument-to-one-responsible-workbench":[["move","west","run","east","run"],["keep","fail","run","return","fail","run"],["borrow","east","run","end","east","run","move","east","run"]],
