@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluateInclusiveFerryWeb} from '../src/workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-make-a-daily-web-ferry-task-completable-with-different-inputs";
+ const trials=[[[["west","first","confirm","run"],"確かめた時刻 09:35"],[["back","east","later","confirm","run"],"確かめた時刻 12:15"]],[[["slow","request","beat","run"],"1拍待った。時刻はまだ出ていない"],[["beat","beat","run"],"携帯札に西の朝の便が届いた"],[["broken","request","beat","beat","beat","run"],"返事 受け取れなかった"],[["paper","run"],"出航の時刻 09:35"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

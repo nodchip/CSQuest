@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-make-a-daily-web-ferry-task-completable-with-different-inputs":[["west","first","confirm","run","back","east","later","confirm","run"],["slow","request","beat","run","beat","beat","run","broken","request","beat","beat","beat","run","paper","run"]],
+  "workshop-keep-public-route-notices-readable-without-personal-tracking":[["public","run","register","deliver","run","remove","deliver","public","run"],["tablet","run","noTablet","paper","run","sync","desk","run"]],
   "workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route":[["counts","run","rates","run","dates","run"],["recommend","run","manual","run","report","inspect","revise","recommend","run"]],
   "workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal":[["method:full","change:100","run","method:version","run","change:500","run"],["method:cached","path:narrow","run","method:version","run","path:offline","run"]],
   "workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route":[["policy:all","connection:online","run","policy:urgent","run","policy:silent","run","policy:urgent","connection:offline","run"],["check:delivery","run","check:interview","run","check:notice","run"]],
