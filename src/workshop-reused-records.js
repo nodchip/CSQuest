@@ -5,8 +5,9 @@ const copy={
  columns:['繰返し回数','各回に二つを写して全部残す','処理後に同じ二つの場所を使う'],
  rows:[1,2,4,8].map(iterations=>[String(iterations),String(2*iterations),'2']),
 };
-function finish(mode){
+export function finish(mode, cache={}){
  const state=fibInitial(mode);
+ state.cache={...cache};
  for(let next=fibExpected(state);next;next=fibExpected(state))fibExecute(state,next);
  return state;
 }
@@ -21,18 +22,18 @@ const reuse={
  }),
 };
 const options=[[4,1],[3,1],[2,1]];
-function budget(prune){
+export function budget(prune, limit=5){
  const solutions=[];
  let examined=0,rejected=0;
  function extend(picks,sum){
   if(picks.length===options.length){
-   if(sum<=5)solutions.push(picks);
+   if(sum<=limit)solutions.push(picks);
    return;
   }
   for(const cost of options[picks.length]){
    examined++;
    const next=sum+cost;
-   if(prune&&next>5){rejected++;continue;}
+   if(prune&&next>limit){rejected++;continue;}
    extend([...picks,cost],next);
   }
  }

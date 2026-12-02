@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReusedRecordsTrials} from '../src/workshop-reused-records.js';
@@ -30,4 +31,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reused-records";
+ const trials=[[[["write","write","write","write","run"],"棚にある札 8枚"],[["reuse","write","write","write","write","run"],"棚にある札 2枚"]],[[["count","count","run"],"これまでに数えた回数 30"],[["memo","count","run"],"帳面に残した答え 6件"],[["count","run"],"今回、新しく数えた回数 0"]],[[["all","run"],"調べた候補 14"],[["prune","run"],"途中で止めた候補 4"],[["six","prune","run"],"予算 6枚"]],[[["memo","test","run"],"二度目に数えた回数 0"],[["plain","prune","test","run"],"二度目に数えた回数 15"],[["memo","test","run"],"仕入れで調べた候補 12"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

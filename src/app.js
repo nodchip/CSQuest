@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
-import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
@@ -7758,15 +7756,7 @@ const operationTrials={
  'fpl-workshop-lantern-facts-rule':{button:'workshop-lantern-facts-trial',label:'灯りの事実を通行規則へ渡す',success:'初めに通れるのは橋だと分かりました。',run:workshopLanternFactsTrials.rule.run,reference:workshopLanternFactsTrials.rule.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-facts-update':{button:'workshop-lantern-facts-trial',label:'点灯の変更を事実に反映する',success:'前の状態の写しを更新すると、通れる道の結果が変わりました。',run:workshopLanternFactsTrials.update.run,reference:workshopLanternFactsTrials.update.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-rules-as-input-higher':{button:'workshop-rules-as-input-trial',label:'選別に使う述語を入れ替える',success:'同じ手順に二つの条件を渡して、異なる場所を選べました。',run:workshopRulesAsInputTrials.higher.run,reference:workshopRulesAsInputTrials.higher.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-rules-as-input-constraints':{button:'workshop-rules-as-input-trial',label:'二つの条件で値を絞って解を探す',success:'二つの条件を両方満たす二組を確認できました。',run:workshopRulesAsInputTrials.constraints.run,reference:workshopRulesAsInputTrials.constraints.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-rules-as-input-induction':{button:'workshop-rules-as-input-trial',label:'手本と別の例で二つの候補を比べる',success:'手本だけでは区別できない規則を、新しい例で試せました。',run:workshopRulesAsInputTrials.induction.run,reference:workshopRulesAsInputTrials.induction.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-rules-as-input-compare':{button:'workshop-rules-as-input-trial',label:'事実から答えを探す三つのやり方を比べる',success:'入力と答えが異なる三つの使い方を見分けられました。',run:workshopRulesAsInputTrials.compare.run,reference:workshopRulesAsInputTrials.compare.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-reused-records-copy':{button:'workshop-reused-records-trial',label:'繰り返しのたびに値を写す負担を数える',success:'四組の保持に八つ、一組の再利用に二つ分の場所と比べられました。',run:workshopReusedRecordsTrials.copy.run,reference:workshopReusedRecordsTrials.copy.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-records-reuse':{button:'workshop-reused-records-trial',label:'計算結果の表を使って二度目を試す',success:'計算回数を減らす代わりに結果を持つことを確かめました。',run:workshopReusedRecordsTrials.reuse.run,reference:workshopReusedRecordsTrials.reuse.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-records-pruned':{button:'workshop-reused-records-trial',label:'同じ答えを保つ条件で枝を絞る',success:'三計画を保ったまま、調べる枝を減らせました。',run:workshopReusedRecordsTrials.pruned.run,reference:workshopReusedRecordsTrials.pruned.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-records-compare':{button:'workshop-reused-records-trial',label:'表による再利用と枝刈りを区別する',success:'計算を減らす二つの方法と、それぞれの前提を整理できました。',run:workshopReusedRecordsTrials.compare.run,reference:workshopReusedRecordsTrials.compare.reference,draw:drawNoticeLogicTable},
 
 
 

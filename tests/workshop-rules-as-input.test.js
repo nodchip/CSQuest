@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRulesAsInputTrials} from '../src/workshop-rules-as-input.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-rules-as-input";
+ const trials=[[[["run"],"残った場所 橋、門"],[["rule:lit","run"],"残った場所 橋、森"]],[[["sum:yes","run"],"左の候補 1、2、3、4"],[["sum:no","order:yes","run"],"右の候補 2、3、4"],[["sum:yes","run"],"左1個と右4個、左2個と右3個"]],[[["run"],"手本と一致 1件 / 4件"],[["rule:memorized","run"],"手本と一致 4件 / 4件"],[["rule:two","run"],"手本と一致 4件 / 4件"],[["rule:memorized","cases:new","run"],"届けられないと判断"],[["rule:two","run"],"届けられると判断"]],[[["run"],"開かない"],[["permit:lit","stones:three","route:two","run"],"門 開いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
