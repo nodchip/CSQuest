@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-return-the-key-before-asking-for-outside-help":[["manual","take","interrupt","run","scope","take","interrupt","run"],["take","copy","ask","run","release","ask","run"],["copy","release","ask","change","take","apply","run","copy","release","ask","take","apply","run"]],
+  "workshop-agree-how-to-take-both-keys-before-starting":[["reverse","first","second","run","ordered","first","second","run"],["split","attempt","run","together","attempt","run"],["same","attempt","attempt","run","stagger","attempt","run"]],
   "workshop-raise-the-shared-tally-only-if-the-old-value-matches":[["old","west","east","run","compare","west","east","run"],["east","run","read","east","run"],["mark","look","run","reset","stock","mark","look","run"]],
   "workshop-give-independent-shelves-separate-keys":[["common","north","run","separate","north","run"],["common","north","tick","tick","run","separate","north","tick","tick","run"],["single","lift","look","run","both","lift","look","run","place","look","run"]],
   "workshop-check-the-kiln-without-keeping-the-attendant-busy":[["steady","runDay","run","backoff","runDay","run"],["ring","check","run","clear","check","run"],["ignore","runDay","run","limit","runDay","run"]],

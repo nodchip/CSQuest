@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {multipleSafeLockAcquisition} from '../src/workshop-agree-how-to-take-both-keys-before-starting.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-agree-how-to-take-both-keys-before-starting";
+ const trials=[[[["reverse","first","second","run"],"二人が相手の鍵を待った"],[["ordered","first","second","run"],"甲は二つそろい、乙は最初の鍵を待つ"]],[[["split","attempt","run"],"片方しか取れず、二人とも鍵を返した"],[["together","attempt","run"],"二つをそろえた甲だけが始めた"]],[[["same","attempt","attempt","run"],"同じ取り直しが2回続き、仕事は進まない"],[["stagger","attempt","run"],"甲はそろった。乙は次の機会を待つ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
