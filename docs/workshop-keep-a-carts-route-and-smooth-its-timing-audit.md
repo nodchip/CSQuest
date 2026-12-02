@@ -1,4 +1,4 @@
-# 荷台の道と走る速さを調整した
+# 棚をよけて、荷車の速さを決めよう
 
 CS2023 の AI-Robotics を扱う。経路の衝突条件と、時刻付き軌道の速さ・接線加速度の制約を分けて候補最適化する。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Robotics を扱う。経路の衝突条件と、時刻付き軌道
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Modern Robotics の時間スケーリング](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/)
+
+## 操作型での確認
+
+二つの経路を線で描き、荷車の幅を含む棚との重なりを計算する。軌道では正規化した道程上の最大速度と加速度を所要時間ごとに計算する。旋回時の動きと実機の摩擦は別途評価する。

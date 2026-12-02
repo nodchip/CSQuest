@@ -1,4 +1,4 @@
-# 見通せない角で、荷車と歩く人が安全に待てるようにしよう
+# 市場の角で荷車が待てるようにしよう
 
 CS2023 の SPD-SEP/Robotics を扱う。荷車は角の手前で待ち、歩く人も運行の状態を係から確認できるようになりました。
 
@@ -11,3 +11,7 @@ CS2023 の SPD-SEP/Robotics を扱う。荷車は角の手前で待ち、歩く�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [ACM CS2023 Specialized Platform Development](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm)
+
+## 操作型での確認
+
+模型で設定した見通しと停止距離のうち、停止に必要な空きを確保できるものを判定する。狭い道、観測できない状態、係の手元の停止を試す。
