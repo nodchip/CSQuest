@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,41 +31,58 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/形が似た見出しやボタンを、読み上げとキーボードでも使えるようにしよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const detailsArea=p.getByRole("region",{name:"\u6e2f\u306e\u6642\u523b\u6848\u5185\u306e\u958b\u9589\u4f8b"});
-   const summary=detailsArea.locator("summary");
-   await summary.focus();
-   await summary.press("Space");
-   if(!await detailsArea.locator("details").evaluate(el=>el.open)) throw Error("The native disclosure did not open");
-   if(!(await detailsArea.innerText()).includes("09:35")) throw Error("Missing disclosed route times");
-   await answer([1]);await mustShow("見える大きさから、文書の意味が必ず得られるわけではありません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("DOMの構造は表示や支援する道具が文書の意味を理解する基になります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("標準の操作を使い、対象の環境で動くことを確認します。見えることと操作できることの両方が必要です。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("Web 標準は、文書の構造、操作の意味、表示の方法をブラウザーや支援技術へ伝えます"))throw Error('lesson missing');
+   const id="workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice",lesson="HTMLの見出し要素は文書の構造を表し、支援技術が見出しを列挙する手がかりになります",trials=[[[["scan","run"],"読み取った見出し なし"],[["mark","scan","run"],"読み取った見出し 港の案内、出航の時刻"],[["label","scan","run"],"操作の名前 港の詳しい時刻を開く"]],[[["toggle"],"東の船は09:10"],[["toggle"],"時刻の札を閉じた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='toggle'){
+       const summary=act(action);
+       const details=summary.locator('..');
+       if(j===0){
+        await p.locator('#new-step').focus();
+        await p.keyboard.press('Tab');
+        if(!(await summary.evaluate(node=>node===document.activeElement)))throw Error('Tab did not reach the timetable');
+       }
+       await p.keyboard.press(j===0?'Space':'Enter');
+       if((await details.getAttribute('open')!==null)!==(j===0))throw Error('the disclosure state did not change');
+       if((await details.locator('p').isVisible())!==(j===0))throw Error('timetable visibility did not change');
+      }else if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("文字の大きさを見なくても、どこから時刻を読めるか分かるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

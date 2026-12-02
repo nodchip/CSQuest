@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webStandardsAndDocumentMeaning} from '../src/workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice";
+ const trials=[[[["scan","run"],"読み取った見出し なし"],[["mark","scan","run"],"読み取った見出し 港の案内、出航の時刻"],[["label","scan","run"],"操作の名前 港の詳しい時刻を開く"]],[[["toggle"],"東の船は09:10"],[["toggle"],"時刻の札を閉じた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

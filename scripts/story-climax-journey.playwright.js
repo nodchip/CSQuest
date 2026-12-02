@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice":[["scan","run","mark","scan","run","label","scan","run"],["toggle","toggle"]],
+  "workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names":[["measure","run","dark","measure","run"],["inspect","run","name","inspect","run","tab","activate","run","tab","activate","run"]],
   "workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions":[["inspect","run","stack","inspect","run","select","close","reopen","run"],["manual","run","near","deny","run","near","allow","run","revoke","manual","run"]],
   "workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app":[["try","run","late","try","run","old","early","try","run","fallback","try","run"],["try","run","wrap","try","run","actual","try","run"]],
   "workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements":[["open","run","cut","open","run","empty","open","run"],["present","run","change","run","owner","change","run"]],

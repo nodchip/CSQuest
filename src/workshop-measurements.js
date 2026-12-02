@@ -65,22 +65,25 @@ export function orderedInterleavings(east,west){
 
 export function playEvents(scenes) {
   const remaining = (stage,state) => Object.keys(scenes[stage].checks).filter(label=>!state.done.includes(label));
+  const completed = (stage,state,event) => remaining(stage,state).filter(label=>scenes[stage].checks[label](event));
   return {
     prompts:scenes.map(scene=>scene.prompt),
-    controls:stage=>({...scenes[stage].controls,run:'今の結果を記す'}),
+    controls:stage=>scenes[stage].disclosure?scenes[stage].controls:{...scenes[stage].controls,run:'今の結果を記す'},
     start:stage=>({event:scenes[stage].start(),done:[],show:false}),
     apply(state,action,stage){
       const scene=scenes[stage];
       if(action!=='run'){
         const event=scene.send(state.event,action);
-        return [{...state,event,show:true},event.note];
+        const done=scene.disclosure?[...state.done,...completed(stage,state,event)]:state.done;
+        return [{...state,event,done,show:true},event.note];
       }
-      const done=remaining(stage,state).filter(label=>scene.checks[label](state.event));
+      const done=completed(stage,state,state.event);
       return [{...state,done:[...state.done,...done],show:true},scene.read(state.event).map(([key,value])=>key+' '+value).join('、')];
     },
     complete:(stage,state)=>remaining(stage,state).length===0,
     pending:remaining,
     view:(state,stage)=>scenes[stage].read(state.event),
+    disclosure:(stage,state)=>scenes[stage].disclosure?.(state.event),
     picture:(stage,state)=>state.show?scenes[stage].draw?.(state.event):undefined,
   };
 }

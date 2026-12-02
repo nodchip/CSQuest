@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webStandardsNoticeReview} from '../src/workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names";
+ const trials=[[[["measure","run"],"対比 3.03対1"],[["dark","measure","run"],"対比 12.63対1"]],[[["inspect","run"],"札の名前 両方とも「開く」"],[["name","inspect","run"],"札の名前 時刻を開く、乗り場を開く"],[["tab","activate","run"],"開いたもの 時刻の札"],[["tab","activate","run"],"開いたもの 乗り場の札"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

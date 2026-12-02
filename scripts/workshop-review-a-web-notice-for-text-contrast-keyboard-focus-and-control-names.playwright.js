@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,47 +31,56 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/港の案内の文字、操作の名前、キーボードでの動きを点検しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const light=p.getByRole("button",{name:"\u8584\u3044\u6587\u5b57\u3092\u70b9\u691c\u3059\u308b"});
-   const dark=p.getByRole("button",{name:"\u6fc3\u3044\u6587\u5b57\u3092\u70b9\u691c\u3059\u308b"});
-   const example=p.locator("#new-reference figure").filter({has:dark});
-   const verdict=example.getByRole("status");
-   if(!(await verdict.innerText()).includes("3.03:1")) throw Error("Missing the light sample contrast");
-   await light.focus();
-   await light.press("Tab");
-   if(!await dark.evaluate(el=>document.activeElement===el)) throw Error("Sample chooser did not follow the displayed focus order");
-   await dark.press("Space");
-   if(!(await verdict.innerText()).includes("12.63:1")) throw Error("Missing the dark sample contrast");
-   const rgb=await example.locator('p[aria-hidden=true]').evaluate(el=>getComputedStyle(el).color);
-   if(rgb!=="rgb(51, 51, 51)") throw Error("Unexpected sample text color "+rgb);
-   await answer([1]);await mustShow("この見本で求めるのは4.5:1です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("文字と背景の組ごとに測ります。普通の文字の基準と、大きい文字などの条件を区別します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("測定、キーボード操作、意味の確認は別の検査です。試した環境と対象を残します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("Web 標準に照らした点検では、例えば文字の対比、キーボード、操作の名前や状態を別々に確認します"))throw Error('lesson missing');
+   const id="workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names",lesson="WCAGの通常サイズの文字のコントラスト基準は原則4.5:1以上です",trials=[[[["measure","run"],"対比 3.03対1"],[["dark","measure","run"],"対比 12.63対1"]],[[["inspect","run"],"札の名前 両方とも「開く」"],[["name","inspect","run"],"札の名前 時刻を開く、乗り場を開く"],[["tab","activate","run"],"開いたもの 時刻の札"],[["tab","activate","run"],"開いたもの 乗り場の札"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const gray=j===0?148:51;
+      const canvas=p.locator('#experiment-picture canvas');
+      const found=await canvas.evaluate((element,gray)=>{
+       const data=element.getContext('2d').getImageData(60,70,210,28).data;
+       return data.some((channel,at)=>at%4===0&&channel===gray&&data[at+1]===gray&&data[at+2]===gray);
+      },gray);
+      if(!found)throw Error('the chosen text shade is absent from the sample');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("文字が読めるだけでなく、札の名前を読んでどの道具か選べるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
