@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-check-when-the-other-bench-can-see-the-writing":[["west","west","east","east","run","reset","west","east","west","east","run"],["west","east","west","east","run","publishWest","publishEast","run"],["flag","take","run","stock","raise","flag","take","run"]],
+  "workshop-keep-each-workshops-place-in-a-shared-record":[["west","run","east","run"],["divide","find","run","copy","find","run"],["arrive","run","old","run","review","apply","run"]],
   "workshop-choose-an-interface-for-a-distant-calculation":[["pieces","take","run","lines","take","run","take","run"],["send","run","blue","send","run"],["dispatch","second","fileOrder","run","dispatch","second","fileMark","first","fileMark","run"]],
   "workshop-put-each-kind-of-tag-near-the-work-that-uses-it":[["work","run","ship","work","return","ship","work","run","reset","ship","work","work","run"],["paired","read","run","separate","read","run"],["near","west","east","west","run","far","west","east","west","run"]],
   "workshop-choose-how-the-workshops-pass-a-value":[["send","change","receive","run","receive","run"],["read","run","exchange","read","run"],["change","read","run","copy","read","run"]],

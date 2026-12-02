@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {memoryOrderingAndPublication} from '../src/workshop-check-when-the-other-bench-can-see-the-writing.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-when-the-other-bench-can-see-the-writing";
+ const trials=[[[["west","west","east","east","run"],"西は0、東は1"],[["reset","west","east","west","east","run"],"西は1、東は1"]],[[["west","east","west","east","run"],"西は0、東は0"],[["publishWest","publishEast","run"],"棚は西1、東1。先に読んだ数は西0、東0"]],[[["flag","take","run"],"旗は0。品物の札は読めない"],[["stock","raise","flag","take","run"],"棚の品物札から42を読んだ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

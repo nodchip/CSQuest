@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {keyValuePartitionVersion} from '../src/workshop-keep-each-workshops-place-in-a-shared-record.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-each-workshops-place-in-a-shared-record";
+ const trials=[[[["west","run"],"青札は3、赤札は空欄"],[["east","run"],"青札は3、赤札は5"]],[[["divide","find","run"],"西に松印、東に鳥印"],[["copy","find","run"],"両方の棚に松印と鳥印"]],[[["arrive","run"],"七番をもとにした変更は保留"],[["old","run"],"七番の青札は3"],[["review","apply","run"],"青札を5として九番に載せた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
