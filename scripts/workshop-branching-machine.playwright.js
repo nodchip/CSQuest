@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道の分かれ目を道具の命令にする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-branching-machine-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-branching-machine-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='connect a control-flow graph to branch addresses and verify data changes for five inputs';
-   await answer([0]);await mustShow('n を減らす場所');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('control flow without decrement completed');
-   await choice(0).click();await answer([1]);await mustShow('n <= 0');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('branch address choice not saved');
-   await trial();await mustShow('3へジャンプ');await check();
-   await answer([2]);await mustShow('命令の前の合計');await check();
-   await answer([1]);await mustShow('実行する加算の回数');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('制御フロー'))throw Error('lesson missing');
+   const id="workshop-branching-machine",lesson="制御フローでは条件分岐を使って次の命令を選び、反復の末尾から条件へ戻ります",trials=[[[["test","run"],"石を減らした回数 1、控えの合計 1"],[["back","test","run"],"石を減らした回数 3、控えの合計 4"]],[[["zero","run"],"次の札 6番 帳面を閉じる"],[["some","run"],"次の札 1番 残りが偶数か奇数か見る"],[["join","run"],"次の札 0番 残りを調べる"]],[[["step","run"],"次の札 1番 残りが偶数か奇数か見る"],[["round","run"],"残りの石 2、控えの合計 1"],[["round","run"],"残りの石 1、控えの合計 3"],[["round","round","run"],"控えの合計 4、次の札 すべて終えた"]],[[["negative","run"],"数を足した回数 0、控えの合計 0"],[["zero","run"],"初めの残り 0"],[["one","run"],"数を足した回数 1、控えの合計 1"],[["three","run"],"数を足した回数 3、控えの合計 4"],[["four","run"],"数を足した回数 4、控えの合計 6"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-branching-machine.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("一つ減らすたびに残りを確かめれば、途中で閉じずに最後まで数えられるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

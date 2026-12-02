@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMachineTraysTrials} from '../src/workshop-machine-trays.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-machine-trays";
+ const trials=[[[["box","wall","test","run"],"置き場所を見直すもの"],[["storage","rule","book","task","tray","tag","wall","test","run"],"置き場所を見直すもの なし"]],[[["call","increment","call","increment","call","run"],"重なった作業枠 2 → 1 → 0"],[["return","run"],"重なった作業枠 2 → 1"],[["return","return","run"],"重なった作業枠 なし"]],[[["step","step","step","run"],"数の箱 1"],[["step","step","run"],"数の箱 2"],[["step","step","run"],"重なった作業枠 2 → 1"]],[[["inspect","run"],"棚の案内札 数の箱を指す、数の箱 2"],[["free","run"],"棚の案内札 片付けた箱を指したまま"],[["judge:dangling","clear","run"],"棚の案内札 なし、数の箱 片付け済み"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

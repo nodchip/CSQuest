@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
-import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
@@ -7594,15 +7592,7 @@ const operationTrials={
  'fpl-workshop-reused-call-frames-arguments':{button:'workshop-reused-call-frames-trial',label:'数だけ写す場合と、同じ箱に書く場合を比べる',success:'答えが同じでも、渡したものに変更が残る場合が分かりました。',run:workshopReusedCallFramesTrials.arguments.run,reference:workshopReusedCallFramesTrials.arguments.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-call-frames-call':{button:'workshop-reused-call-frames-trial',label:'渡す値、戻る場所、返す値を対応させる',success:'呼出しと復帰の間で情報がどう伝わるかを確かめられました。',run:workshopReusedCallFramesTrials.call.run,reference:workshopReusedCallFramesTrials.call.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-branching-machine-graph':{button:'workshop-branching-machine-trial',label:'選択と反復の矢印をつなぐ',success:'二つの道が合流してから、次の条件へ戻れました。',run:workshopBranchingMachineTrials.graph.run,reference:workshopBranchingMachineTrials.graph.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-branching-machine-lower':{button:'workshop-branching-machine-trial',label:'低水準の分岐を番地で指定する',success:'図の矢印に、条件と飛び先の番号を割り当てられました。',run:workshopBranchingMachineTrials.lower.run,reference:workshopBranchingMachineTrials.lower.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-branching-machine-trace':{button:'workshop-branching-machine-trial',label:'分岐を一つずつ実行して値を追う',success:'命令の順と、現在の n・合計の変化を追えました。',run:workshopBranchingMachineTrials.trace.run,reference:workshopBranchingMachineTrials.trace.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-branching-machine-outputs':{button:'workshop-branching-machine-trial',label:'異なる入力を同じ命令列で検査する',success:'反復しない例から複数回までの結果を確認できました。',run:workshopBranchingMachineTrials.outputs.run,reference:workshopBranchingMachineTrials.outputs.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-machine-trays-areas':{button:'workshop-machine-trays-trial',label:'指示、全体で使う値、呼び出しごとの控え、必要な間だけ使う箱に分ける',success:'四つの領域を使う理由を確かめられました。',run:workshopMachineTraysTrials.areas.run,reference:workshopMachineTraysTrials.areas.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-trays-call':{button:'workshop-machine-trays-trial',label:'仕事を頼んだ順と、元の場所へ戻る順をたどる',success:'内側から一つずつ枠を戻せました。',run:workshopMachineTraysTrials.call.run,reference:workshopMachineTraysTrials.call.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-trays-execution':{button:'workshop-machine-trays-trial',label:'成功した命令と四つの領域の変化を追う',success:'増加命令を二回行い、値を2にできました。',run:workshopMachineTraysTrials.execution.run,reference:workshopMachineTraysTrials.execution.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-trays-lifetime':{button:'workshop-machine-trays-trial',label:'仕事の枠と、別に場所を取った箱を片付ける',success:'枠を戻した後も使える箱と、解放後の参照を区別できました。',run:workshopMachineTraysTrials.lifetime.run,reference:workshopMachineTraysTrials.lifetime.reference,draw:drawNoticeLogicTable},
 
 
 

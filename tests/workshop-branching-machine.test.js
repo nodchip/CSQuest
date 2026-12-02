@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopBranchingMachineTrials} from '../src/workshop-branching-machine.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-branching-machine";
+ const trials=[[[["test","run"],"石を減らした回数 1、控えの合計 1"],[["back","test","run"],"石を減らした回数 3、控えの合計 4"]],[[["zero","run"],"次の札 6番 帳面を閉じる"],[["some","run"],"次の札 1番 残りが偶数か奇数か見る"],[["join","run"],"次の札 0番 残りを調べる"]],[[["step","run"],"次の札 1番 残りが偶数か奇数か見る"],[["round","run"],"残りの石 2、控えの合計 1"],[["round","run"],"残りの石 1、控えの合計 3"],[["round","round","run"],"控えの合計 4、次の札 すべて終えた"]],[[["negative","run"],"数を足した回数 0、控えの合計 0"],[["zero","run"],"初めの残り 0"],[["one","run"],"数を足した回数 1、控えの合計 1"],[["three","run"],"数を足した回数 3、控えの合計 4"],[["four","run"],"数を足した回数 4、控えの合計 6"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

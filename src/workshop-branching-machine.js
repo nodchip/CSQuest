@@ -1,4 +1,4 @@
-const instructions={
+export const instructions={
  0:{block:'条件',instruction:'n <= 0 なら 6 へ、ほかは 1 へ',act:s=>s.n<=0?6:1},
  1:{block:'選択',instruction:'n が偶数なら 2 へ、ほかは 4 へ',act:s=>s.n%2===0?2:4},
  2:{block:'偶数',instruction:'合計に2を足し、3へ',act:s=>{s.sum+=2;return 3;}},
@@ -7,7 +7,7 @@ const instructions={
  5:{block:'奇数の後',instruction:'3へジャンプ',act:()=>3},
  6:{block:'終了',instruction:'合計を返す',act:()=>null},
 };
-function run(n){
+export function run(n){
  const state={n,sum:0},rows=[];
  for(let pc=0;pc!==null;){
   const here=instructions[pc];
