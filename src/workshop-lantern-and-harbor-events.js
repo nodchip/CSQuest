@@ -1,26 +1,6 @@
+import {playEvents} from './workshop-measurements.js';
 import {workshopCanvasPicture as picture} from './workshop-observation-charts-experiments.js';
 
-function playEvents(scenes) {
-  const remaining = (stage,state) => Object.keys(scenes[stage].checks).filter(label=>!state.done.includes(label));
-  return {
-    prompts:scenes.map(scene=>scene.prompt),
-    controls:stage=>({...scenes[stage].controls,run:'今の結果を記す'}),
-    start:stage=>({event:scenes[stage].start(),done:[],show:false}),
-    apply(state,action,stage){
-      const scene=scenes[stage];
-      if(action!=='run'){
-        const event=scene.send(state.event,action);
-        return [{...state,event,show:true},event.note];
-      }
-      const done=remaining(stage,state).filter(label=>scene.checks[label](state.event));
-      return [{...state,done:[...state.done,...done],show:true},scene.read(state.event).map(([key,value])=>key+' '+value).join('、')];
-    },
-    complete:(stage,state)=>remaining(stage,state).length===0,
-    pending:remaining,
-    view:(state,stage)=>scenes[stage].read(state.event),
-    picture:(stage,state)=>state.show?scenes[stage].draw?.(state.event):undefined,
-  };
-}
 const readingButtons = Object.fromEntries([30,49,50,51,70].map(value=>['light'+value,'光の値 '+value+' を送る']));
 const statusOfLamp = lit => lit?'点いている':'消えている';
 const rangeLamp = (lit,light) => light<40?true:light>60?false:lit;
