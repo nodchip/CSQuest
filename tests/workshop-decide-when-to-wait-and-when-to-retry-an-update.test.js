@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {optimisticConflictAndProgress} from '../src/workshop-decide-when-to-wait-and-when-to-retry-an-update.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-decide-when-to-wait-and-when-to-retry-an-update";
+ const trials=[[[["versions","advance","run"],"四人とも済み、書き直しは0回"],[["lock","advance","run"],"済んだのは一人。鍵待ちは3人"]],[[["versions","advance","advance","advance","advance","run"],"四人とも済み、書き直しは6回"],[["lock","advance","advance","advance","advance","run"],"四人とも済み。鍵を待った延べ回数は6回"]],[[["read","b","apply","run"],"甲の控えは古くなり、書き直す"],[["read","b","apply","read","b","apply","run"],"甲は3回書き直した"],[["read","apply","run"],"甲が札の書き替えを終えた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

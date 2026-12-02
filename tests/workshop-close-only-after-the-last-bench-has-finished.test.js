@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeAfterAllTasks} from '../src/workshop-close-only-after-the-last-bench-has-finished.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-close-only-after-the-last-bench-has-finished";
+ const trials=[[[["tick","close","run"],"まだ二つの台が道具を使っている"],[["tick","tick","close","run"],"6刻みで三つの台を閉めた"]],[[["tick","tick","close","run"],"台車の失敗は記録したが、まだ片づけが残っている"],[["tick","tick","close","run"],"失敗の記録を残し、三つの台を閉めた"]],[[["tick","inspect","run"],"中間の点検はそろったが、まだ仕事が残っている"],[["tick","tick","tick","close","run"],"全部の仕事と片づけを確かめ、戸を閉めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
