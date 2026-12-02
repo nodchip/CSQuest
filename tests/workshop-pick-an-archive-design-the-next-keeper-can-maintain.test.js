@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chooseAlgorithmsWithMaintenance} from '../src/workshop-pick-an-archive-design-the-next-keeper-can-maintain.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-pick-an-archive-design-the-next-keeper-can-maintain";
+ const trials=[[[["range","run"],"範囲に入った札 3、5、7"],[["insert","run"],"動かした札 3枚"],[["key","run"],"品名が合う札 7"]],[[["existing","setup","test","handoff","run"],"引き継ぎまで 5刻"],[["new","setup","test","handoff","run"],"引き継ぎまで 9刻"]],[[["ties","swap","sort","run"],"同じ番号の順 逆になった"],[["ties","insert","sort","run"],"同じ番号の順 元のまま"],[["near","sort","run"],"見比べた回数 5回"],[["reverse","sort","run"],"見比べた回数 10回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

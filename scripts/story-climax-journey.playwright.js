@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-a-structure-and-follow-what-its-operations-change":[["position","run","lookup","run","presence","run"],["stack","take","run","queue","take","run","priority","take","run"],["unlink","run","cut","run","add","run"],["field","run","slot","run","tooMuch","run","reserve","run"]],
+  "workshop-pick-an-archive-design-the-next-keeper-can-maintain":[["range","run","insert","run","key","run"],["existing","setup","test","handoff","run","new","setup","test","handoff","run"],["ties","swap","sort","run","ties","insert","sort","run","near","sort","run","reverse","sort","run"]],
   "workshop-keep-one-entry-for-each-kind-of-flower":[["violet","run","violet","rose","run"],["common","run","only","run","all","run"],["small","marks","run","wide","marks","run","names","run"]],
   "workshop-follow-a-tree-path-or-check-every-branch":[["deep","step","step","step","run","near","step","step","step","step","run"],["deep","finish","run","near","finish","run","guided","finish","run"],["deep","finish","run","near","finish","run"]],
   "workshop-choose-the-branch-and-replace-a-tree-root":[["left","inspect","run","reset","right","left","inspect","run"],["large","run","small","run"],["last","run","middle","run"]],

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewDataStructuresAndOperations} from '../src/workshop-choose-a-structure-and-follow-what-its-operations-change.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-structure-and-follow-what-its-operations-change";
+ const trials=[[[["position","run"],"位置から読んだ札 紐"],[["lookup","run"],"品名から読んだ数 3個"],[["presence","run"],"蝋の印 あり"]],[[["stack","take","run"],"取り出した札 赤"],[["queue","take","run"],"取り出した札 青"],[["priority","take","run"],"取り出した札 金"]],[[["unlink","run"],"ひもの並び 赤 → 金"],[["cut","run"],"木の並び 1、2、3"],[["add","run"],"入口からの道 井戸、塔"]],[[["field","run"],"品名の欄 灯芯"],[["slot","run"],"二番目の欄 3個"],[["tooMuch","run"],"取り置ける数を超えている"],[["reserve","run"],"残った数 1個"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
