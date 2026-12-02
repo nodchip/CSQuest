@@ -1,4 +1,4 @@
-# 札の規則に合う四つの機械が揃いました
+# 印の帯や入れ子箱を調べる道具をそろえよう
 
 CS2023 の AL-Models を扱う。四種類の記憶を使う規則を選び、受理・拒否・繰り返しの例を確認した。
 
@@ -11,3 +11,7 @@ CS2023 の AL-Models を扱う。四種類の記憶を使う規則を選び、�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Models 対応表](coverage-al-models.md)
 - [四種類の機械](archive-models-audit.md)
+
+## ???????
+
+末尾を追う状態、入れ子を確認する山、元の帯の中で三色を照合する印、帯の外へ書き足す機械を試す。道具ごとに条件を満たさない例も動かす。

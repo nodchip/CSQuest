@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-reach-the-far-gate-by-reusing-the-middle-check":[["stop:wood", "run", "stop:pass", "run", "stop:valley", "run"], ["length:4", "desk:reuse", "run", "length:16", "run", "desk:keep", "run"], ["bits:2", "mode:halt", "run", "bits:4", "run", "mode:cycle", "run"]],
+  "workshop-choose-which-reading-device-has-enough-memory":[["band:yes", "run", "band:no", "run", "band:early", "run"], ["order:fits", "run", "order:cross", "run", "order:open", "run"], ["strip:pairs", "run", "strip:missing", "run", "strip:mixed", "run"], ["strip:blue", "run", "strip:red", "run"]],
   "workshop-encode-an-accepting-machine-record-as-conditions":[["input:flower", "rules:all", "run", "input:leaf", "run", "rules:noStart", "run", "rules:noEnd", "run"], ["input:flower", "mark:flower", "run", "mark:leaf", "run", "mark:both", "run"], ["rows:3", "width:2", "run", "rows:5", "run", "rows:9", "width:4", "run"]],
   "workshop-count-work-cells-without-counting-the-read-only-input":[["route:straight", "run", "route:first", "run", "route:second", "run"], ["route:first", "run", "route:second", "run", "route:both", "run"], ["notes:shape", "run", "notes:positions", "run", "notes:full", "run"]],
   "workshop-save-effort-for-the-next-larger-packing-crate":[["n:4", "run", "n:5", "run", "n:9", "run"], ["n:8", "run", "n:9", "run", "n:16", "run"], ["n:8", "fee:2", "run", "n:9", "run", "fee:3", "run", "n:16", "run"]],
