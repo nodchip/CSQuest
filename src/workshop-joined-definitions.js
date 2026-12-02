@@ -18,7 +18,7 @@ const values={
   ['r','最後の加算','φ が選んだ値だけ使う'],
  ],
 };
-function run(flag,base){
+export function runJoinedDefinitions(flag,base){
  const previous=flag?'加算':'倍増';
  const input=flag?base+2:base*2;
  return [flag?'真':'偽',String(base),previous,String(input),String(input+base)];
@@ -26,7 +26,7 @@ function run(flag,base){
 const phi={
  caption:'φ は、直前に通ったブロックに対応する値を選ぶ',
  columns:['flag','base','直前に来た場所','φ が選ぶ値','最後の結果'],
- rows:[[true,3],[false,3],[true,0],[false,0]].map(([flag,base])=>run(flag,base)),
+ rows:[[true,3],[false,3],[true,0],[false,0]].map(([flag,base])=>runJoinedDefinitions(flag,base)),
 };
 const representations={
  caption:'同じコードで、歩ける順序と値の出所を別々に記録する',

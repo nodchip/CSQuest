@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopJoinedDefinitionsTrials} from '../src/workshop-joined-definitions.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-joined-definitions";
+ const trials=[[[["path:east","join:closed","run"],"橋への到着 まだ"],[["join:open","run"],"通った場所 出発所 → 東の小屋 → 橋"],[["path:west","run"],"通った場所 出発所 → 西の小屋 → 橋"]],[[["run"],"受け取った札 届いていない"],[["pickup:arrived","run"],"受け取った札 西の小屋の札"],[["path:east","run"],"受け取った札 東の小屋の札"]],[[["run"],"橋で書いた合計 8"],[["path:west","run"],"橋で書いた合計 9"],[["path:east","cargo:none","run"],"橋で書いた合計 2"],[["path:west","run"],"橋で書いた合計 0"]],[[["run"],"直接つながる いいえ"],[["track:amount","run"],"直接つながる はい"],[["track:road","origin:east","run"],"直接つながる はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

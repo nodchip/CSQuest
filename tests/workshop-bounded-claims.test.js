@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopBoundedClaimsTrials} from '../src/workshop-bounded-claims.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-bounded-claims";
+ const trials=[[[["run"],"合図の札 まだ届かない"],[["budget:four","run"],"合図の札 届いた"],[["task:repeat","run"],"合図の札 まだ届かない"]],[[["run"],"玉4粒は範囲に入る いいえ"],[["claim:widened","run"],"玉4粒は範囲に入る はい"],[["claim:all","run"],"数字−1も範囲に入る はい"]],[[["run"],"次の上限 4"],[["mode:widen","run"],"次も同じ範囲 はい"]],[[["run"],"増やし続けても範囲に入る いいえ"],[["claim:widened","run"],"玉の数が0以上と分かる はい"],[["claim:all","run"],"玉の数が0以上と分かる この範囲からは言えない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

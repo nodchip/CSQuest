@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
-import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
@@ -7570,15 +7568,7 @@ const operationTrials={
  'fpl-workshop-possible-aliases-pairs':{button:'workshop-possible-aliases-trial',label:'候補の重なりから別名を探す',success:'同じ場所を指す可能性のある組を見つけられました。',run:workshopPossibleAliasesTrials.pairs.run,reference:workshopPossibleAliasesTrials.pairs.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-possible-aliases-reads':{button:'workshop-possible-aliases-trial',label:'別名で値が変わり、読み直す場合を確認する',success:'以前の値で置き換えられる条件を確かめられました。',run:workshopPossibleAliasesTrials.reads.run,reference:workshopPossibleAliasesTrials.reads.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-bounded-claims-limit':{button:'workshop-bounded-claims-trial',label:'到達をいつでも判定する場合の限界を調べる',success:'印に届く条件を、Pが止まる条件と結びつけられました。',run:workshopBoundedClaimsTrials.limit.run,reference:workshopBoundedClaimsTrials.limit.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-bounded-claims-precision':{button:'workshop-bounded-claims-trial',label:'起こり得る値を落とさない範囲を選ぶ',success:'上限3の見逃しと、広げすぎた場合の違いを確かめました。',run:workshopBoundedClaimsTrials.precision.run,reference:workshopBoundedClaimsTrials.precision.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-bounded-claims-rounds':{button:'workshop-bounded-claims-trial',label:'拡大を使い、範囲の変化が止まるか確かめる',success:'拡大の後、次の増加を考えても同じ範囲を得られました。',run:workshopBoundedClaimsTrials.rounds.run,reference:workshopBoundedClaimsTrials.rounds.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-bounded-claims-proof':{button:'workshop-bounded-claims-trial',label:'健全性・停止・精度を区別する',success:'解析を終えても使える情報と、判断できなくなる情報を区別できました。',run:workshopBoundedClaimsTrials.proof.run,reference:workshopBoundedClaimsTrials.proof.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-joined-definitions-graph':{button:'workshop-joined-definitions-trial',label:'基本ブロックと実行順をつなぐ',success:'入口、二つの枝、合流の順を作れました。',run:workshopJoinedDefinitionsTrials.graph.run,reference:workshopJoinedDefinitionsTrials.graph.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-joined-definitions-values':{button:'workshop-joined-definitions-trial',label:'値の定義と使う場所をつなぐ',success:'同じ base と、枝ごとに違う値の定義を追えました。',run:workshopJoinedDefinitionsTrials.values.run,reference:workshopJoinedDefinitionsTrials.values.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-joined-definitions-phi':{button:'workshop-joined-definitions-trial',label:'φ で選ぶ値と結果を確かめる',success:'枝が違う場合も、正しい値から結果を作れました。',run:workshopJoinedDefinitionsTrials.phi.run,reference:workshopJoinedDefinitionsTrials.phi.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-joined-definitions-representations':{button:'workshop-joined-definitions-trial',label:'データの矢印と制御の矢印を見分ける',success:'実行の順と値のつながりを、別々に読めました。',run:workshopJoinedDefinitionsTrials.representations.run,reference:workshopJoinedDefinitionsTrials.representations.reference,draw:drawNoticeLogicTable},
 
 
 
