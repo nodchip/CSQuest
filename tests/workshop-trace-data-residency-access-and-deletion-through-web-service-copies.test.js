@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webDataResidencyAndDeletion} from '../src/workshop-trace-data-residency-access-and-deletion-through-web-service-copies.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-data-residency-access-and-deletion-through-web-service-copies";
+ const trials=[[[["local","run"],"置いてある物 港の現用台帳"],[["backup","run"],"置いてある物 山の保管庫の写し"],[["public","run"],"置いてある物 時刻だけの掲示"],[["desk","run"],"閲覧の経路 港の受付係が手元の写しを読む"]],[[["delete","run"],"手元の写し 期限切れが1件残る"],[["clean","run"],"手元の写し 期限切れなし"],[["restore","run"],"復元の返事 期限を照合していないので保留"],[["filter","restore","run"],"復元後の台帳 有効な予約だけ1件"],[["age","run"],"山の写し 保管期限を過ぎて消した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

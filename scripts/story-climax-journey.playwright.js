@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-keep-public-schedules-separate-from-private-web-booking-records":[["public","run","owner","book","run","seal","guest","book","run","owner","book","run"],["check","run","cancel","check","run","reset","minimal","log","run","cancel","next","check","run","reset","next","check","run"]],
+  "workshop-trace-data-residency-access-and-deletion-through-web-service-copies":[["local","run","backup","run","public","run","desk","run"],["delete","run","clean","run","restore","run","filter","restore","run","age","run"]],
   "workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice":[["scan","run","mark","scan","run","label","scan","run"],["toggle","toggle"]],
   "workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names":[["measure","run","dark","measure","run"],["inspect","run","name","inspect","run","tab","activate","run","tab","activate","run"]],
   "workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions":[["inspect","run","stack","inspect","run","select","close","reopen","run"],["manual","run","near","deny","run","near","allow","run","revoke","manual","run"]],

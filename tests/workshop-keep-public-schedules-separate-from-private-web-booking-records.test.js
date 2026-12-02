@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {secureHarborWebPrivacy} from '../src/workshop-keep-public-schedules-separate-from-private-web-booking-records.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-public-schedules-separate-from-private-web-booking-records";
+ const trials=[[[["public","run"],"広場の案内 出航09:10"],[["owner","book","run"],"受付の返事 宛先の確認が済むまで渡せない"],[["seal","guest","book","run"],"受付の返事 持ち主にだけ渡す"],[["owner","book","run"],"受付の返事 本人に控えを渡した"]],[[["check","run"],"受付の印 有効"],[["cancel","check","run"],"受付の印 取り消し済み"],[["reset","minimal","log","run"],"点検の控え 番号と時刻だけ"],[["cancel","next","check","run"],"点検の控え 期限を過ぎて消した"],[["reset","next","check","run"],"受付の印 期限切れ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
