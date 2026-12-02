@@ -1,4 +1,4 @@
-# 新しい画像を見ながら人形を灯に合わせた
+# のぞき窓の真ん中に灯を合わせよう
 
 CS2023 の AI-Robotics を扱う。画像の誤差から進む方向を決め、再観測で中心を確認し、外れた場合の分岐を選ぶ。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Robotics を扱う。画像の誤差から進む方向を決め、
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Chaumette と Hutchinson の視覚サーボ](https://faculty.cc.gatech.edu/~seth/ResPages/pdfs/ChaHut06.pdf)
+
+## ???????
+
+視野に入る場合だけ位置のずれを使う。移動後に観測を更新する経路と古い値を使い続ける経路を比べ、目標を見失った場合は探索範囲を限定して観測を取り戻す。

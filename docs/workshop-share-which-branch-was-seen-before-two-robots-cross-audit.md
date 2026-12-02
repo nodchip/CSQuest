@@ -1,4 +1,4 @@
-# 二台の観測を一つの横断計画にまとめた
+# 二台の人形が同じ通路を渡れるようにしよう
 
 CS2023 の AI-Robotics を扱う。二台の観測を時刻でまとめ、共通の予約と競合判定により行動を調整する。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Robotics を扱う。二台の観測を時刻でまとめ、共通
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Robotics 対応表](coverage-ai-robotics.md)
+
+## ???????
+
+観測した時刻順で同じ場所の記録を更新する。二台が使う頂点と辺を照合し、計画の版と運用時の空き状況を両方確かめる。
