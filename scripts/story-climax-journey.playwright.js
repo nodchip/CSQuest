@@ -54,6 +54,8 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-waiting-results":[["wait","tags","run","leave","tags","run"],["suspend","tags","run","reply","run","return","resume","run"],["pending","run","success","run","failure","run"],["tags","run","ask","tags","run","success","run","reset","ask","failure","run"]],
+  "workshop-confirmed-parcels":[["send","run","take","run"],["first","second","run","take","run","take","run"],["first","run","retry","run","second","run"],["two","run","one","run"]],
   "workshop-quiet-relays":[["wait","run","lost","wait","run","delayed","wait","run","wait","run"],["send","inspect","run","deliver","inspect","run","finish","inspect","run"],["inspect","run","give","finish","inspect","run"],["send","run","read","run","tidy","run"]],
   "workshop-two-tower-accord":[["one","run","two","run"],["ask","run","offer","run","send","run"],["old","run","few","run","enough","run"],["none","run","one","run","two","run"]],
   "workshop-two-news-sources":[["bell","run","normalize","listen","bell","run","timer","run"],["bell","run","timer","run","red","run"],["bell","timer","red","test","run","reset","bell","red","timer","test","run"]],

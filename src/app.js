@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
-import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
@@ -7677,15 +7675,7 @@ const operationTrials={
  'fpl-workshop-guarded-tray-lock':{button:'workshop-guarded-tray-trial',label:'通知から鍵の再取得までを追う',success:'先に持っていた側が放してから確かめられました。',run:workshopGuardedTrayTrials.lock.run,reference:workshopGuardedTrayTrials.lock.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-guarded-tray-life':{button:'workshop-guarded-tray-trial',label:'それぞれの作業が、いつ始まり、待ち、終わるか確かめる',success:'条件を待つ場合と終了を待つ場合を使い分けられました。',run:workshopGuardedTrayTrials.life.run,reference:workshopGuardedTrayTrials.life.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-confirmed-parcels-actor':{button:'workshop-confirmed-parcels-trial',label:'アクターの受信箱と状態を分ける',success:'受付が一通ずつ読み、自分の在庫を管理できました。',run:workshopConfirmedParcelsTrials.actor.run,reference:workshopConfirmedParcelsTrials.actor.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-confirmed-parcels-channel':{button:'workshop-confirmed-parcels-trial',label:'容量1のチャネルで待つ条件を確かめる',success:'一通受け取った後で、次の送信が進みました。',run:workshopConfirmedParcelsTrials.channel.run,reference:workshopConfirmedParcelsTrials.channel.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-confirmed-parcels-retry':{button:'workshop-confirmed-parcels-trial',label:'返信を失った依頼の再送を調べる',success:'同じ番号で在庫を減らさずに、返信を受け取れました。',run:workshopConfirmedParcelsTrials.retry.run,reference:workshopConfirmedParcelsTrials.retry.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-confirmed-parcels-correlation':{button:'workshop-confirmed-parcels-trial',label:'返信の番号と元の依頼を合わせる',success:'確認した依頼を番号から見つけられました。',run:workshopConfirmedParcelsTrials.correlation.run,reference:workshopConfirmedParcelsTrials.correlation.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-waiting-results-timing':{button:'workshop-waiting-results-trial',label:'結果を待つ仕事と先にできる仕事を選ぶ',success:'同期の呼出しと、後から結果を受け取る処理を分けられました。',run:workshopWaitingResultsTrials.timing.run,reference:workshopWaitingResultsTrials.timing.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-waiting-results-await':{button:'workshop-waiting-results-trial',label:'await で止まる部分と再開をたどる',success:'呼んだ側が続き、await の後は値3で再開しました。',run:workshopWaitingResultsTrials.await.run,reference:workshopWaitingResultsTrials.await.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-waiting-results-states':{button:'workshop-waiting-results-trial',label:'Promise の三つの状態を調べる',success:'待つ、値で続ける、例外を受け取る場合を分けられました。',run:workshopWaitingResultsTrials.states.run,reference:workshopWaitingResultsTrials.states.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-waiting-results-futures':{button:'workshop-waiting-results-trial',label:'Python の Future の見本から答えと失敗を受け取る',success:'完了前、成功した完了、失敗した完了の違いを確かめられました。',run:workshopWaitingResultsTrials.futures.run,reference:workshopWaitingResultsTrials.futures.reference,draw:drawNoticeLogicTable},
 
 
 

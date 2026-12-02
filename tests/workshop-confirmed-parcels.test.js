@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopConfirmedParcelsTrials} from '../src/workshop-confirmed-parcels.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-confirmed-parcels";
+ const trials=[[[["send","run"],"受付の在庫 2"],[["take","run"],"受付の在庫 1"]],[[["first","second","run"],"空きを待つ札 42"],[["take","run"],"箱にある札 42"],[["take","run"],"取り出した札 41、42"]],[[["first","run"],"返信が届かない"],[["retry","run"],"在庫 1、受付の仕事 記録を読み直す"],[["second","run"],"在庫 0"]],[[["two","run"],"番号41 まだ確認できない、番号42 返事で確認した"],[["one","run"],"番号41 返事で確認した、番号42 返事で確認した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

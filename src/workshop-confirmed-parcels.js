@@ -1,4 +1,4 @@
-function serve(messages){
+export function serve(messages){
  let stock=2;
  const replies=new Map();
  return messages.map(({id,amount,delivered})=>{

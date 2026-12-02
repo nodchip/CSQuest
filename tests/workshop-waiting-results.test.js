@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWaitingResultsTrials} from '../src/workshop-waiting-results.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-waiting-results";
+ const trials=[[[["wait","tags","run"],"返事を待っているので揃えられない"],[["leave","tags","run"],"荷札 揃えた"]],[[["suspend","tags","run"],"荷物の数を使う仕事 返事を待っている"],[["reply","run"],"返事は来たが、続きは始まっていない"],[["return","resume","run"],"3個として続きを終えた"]],[[["pending","run"],"返事が来るまで待つ"],[["success","run"],"荷物は3個"],[["failure","run"],"倉庫を開けられない"]],[[["tags","run"],"ほかの仕事ができる"],[["ask","tags","run"],"返事を受け取るまで待つ"],[["success","run"],"倉庫の返事 荷物は3個"],[["reset","ask","failure","run"],"倉庫の返事 倉庫を開けられない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
