@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags":[["extra:0", "run", "extra:1", "run"], ["book:signal", "run", "book:all", "run"], ["mode:word", "run", "mode:chain", "run"]],
+  "workshop-rank-notices-by-rare-words-and-measure-what-was-missed":[["mode:count", "run", "mode:rare", "run"], ["mode:raw", "run", "mode:angle", "run"], ["limit:3", "run", "limit:4", "run", "limit:6", "run"]],
   "workshop-read-who-did-what-and-what-a-messenger-only-intends":[["letter:active", "run", "letter:passive", "run", "letter:reverse", "run"], ["record:split", "run", "record:shared", "run", "record:missing", "run"], ["event:before", "run", "event:during", "run", "event:unclear", "run"], ["message:think", "run", "message:wish", "run", "message:plan", "run", "message:done", "run"]],
   "workshop-count-tagged-words-across-language-archives":[["job:grammar", "book:opinion", "run", "book:grammar", "run", "job:mirror", "book:mirror", "run", "job:opinion", "book:opinion", "run"], ["area:port", "kind:motion", "run", "area:hills", "run", "kind:helper", "run"], ["area:port", "mode:labels", "run", "area:hills", "run", "mode:words", "run"]],
   "workshop-build-a-sentence-one-adjacent-span-at-a-time":[["order:usual", "run", "order:swapped", "run", "order:short", "run"], ["order:usual", "run", "order:swapped", "run", "order:short", "run"], ["mode:all", "run", "mode:best", "run"]],
