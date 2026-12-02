@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/通れる道だけを調べて、規則を破る入力を探す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-possible-branches-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-possible-branches-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='discard inconsistent paths, check every input, and recover a counterexample';
-   await answer([0]);await mustShow('いつも同じ入力');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('infeasible path accepted');
-   await choice(0).click();await answer([1]);await mustShow('同時には成立しない');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('verification choice not saved');
-   await trial();await mustShow('計算しない');await check();
-   await answer([2]);await mustShow('規則違反');await check();
-   await answer([1]);await mustShow('n=0で規則違反');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('反例'))throw Error('lesson missing');
+   const id="workshop-possible-branches",lesson="経路に沿って同じ入力値を保持すると、条件が矛盾する経路を除外できます",trials=[[[["run"],"分け場 入口で止まった"],[["permit:yes","run"],"分け場 粉を分けられた"]],[[["run"],"注文札 なし、桶 0個"],[["order:yes","run"],"注文札 あり、桶 0個"],[["permit:yes","order:no","run"],"注文札 なし、桶 1個"],[["order:yes","run"],"分け場 粉を分けられた"]],[[["run"],"分け場 入口で止まった"],[["rule:short","run"],"分け場 桶がなくて分けられない"],[["permit:yes","run"],"分け場 粉を分けられた"]],[[["run"],"記録する手順 なし"],[["permit:no","run"],"許可なし → 桶を受け取れない → 注文ありで進む → 桶がない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-possible-branches.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("条件を一つ外すと、どんな札を持った荷車が困るか分かったね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -576,10 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
-import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
-import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
-import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
 import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
@@ -7548,25 +7544,9 @@ const operationTrials={
  'fpl-workshop-intervening-calls-ir':{button:'workshop-intervening-calls-trial',label:'解析後の中間表現の命令を比べる',success:'読取りを省いた場合にも、呼出しは残ることを確かめられました。',run:workshopInterveningCallsTrials.ir.run,reference:workshopInterveningCallsTrials.ir.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-intervening-calls-checks':{button:'workshop-intervening-calls-trial',label:'結果を保てる範囲で変換を検証する',success:'実際の出力に影響する値を保つ条件を確かめられました。',run:workshopInterveningCallsTrials.checks.run,reference:workshopInterveningCallsTrials.checks.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-two-inspections-setup':{button:'workshop-two-inspections-trial',label:'解析器と入力の段階を選ぶ',success:'目的に合う入力と解析を組にできました。',run:workshopTwoInspectionsTrials.setup.run,reference:workshopTwoInspectionsTrials.setup.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-inspections-sample':{button:'workshop-two-inspections-trial',label:'実行試験で確認できた範囲を確かめる',success:'正常な二入力の結果と、未試験の経路を区別できました。',run:workshopTwoInspectionsTrials.sample.run,reference:workshopTwoInspectionsTrials.sample.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-inspections-warnings':{button:'workshop-two-inspections-trial',label:'原因の経路を直し、解析と試験を繰り返す',success:'0を除く条件を入れ、正常な二つの結果を保てました。',run:workshopTwoInspectionsTrials.warnings.run,reference:workshopTwoInspectionsTrials.warnings.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-inspections-evidence':{button:'workshop-two-inspections-trial',label:'検証済みの性質と評価の限界を選ぶ',success:'この検査で何が分かるかを確認し、別の性質と分けられました。',run:workshopTwoInspectionsTrials.evidence.run,reference:workshopTwoInspectionsTrials.evidence.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-possible-branches-constraints':{button:'workshop-possible-branches-trial',label:'同時に満たせない経路を除く',success:'通れる道の条件だけを保てました。',run:workshopPossibleBranchesTrials.constraints.run,reference:workshopPossibleBranchesTrials.constraints.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-possible-branches-verified':{button:'workshop-possible-branches-trial',label:'有限の全入力で条件を検査する',success:'許可を確認する版で、0のまま計算しないことを確かめました。',run:workshopPossibleBranchesTrials.verified.run,reference:workshopPossibleBranchesTrials.verified.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-possible-branches-broken':{button:'workshop-possible-branches-trial',label:'条件の変化から違反の入力を見つける',success:'要請があり、許可がない入力で条件を破りました。',run:workshopPossibleBranchesTrials.broken.run,reference:workshopPossibleBranchesTrials.broken.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-possible-branches-counter':{button:'workshop-possible-branches-trial',label:'実行できる反例の経路を組む',success:'反例を入力から規則違反まで順に追えました。',run:workshopPossibleBranchesTrials.counter.run,reference:workshopPossibleBranchesTrials.counter.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-flow-rounds-reach':{button:'workshop-flow-rounds-trial',label:'前向きに届く定義を集める',success:'二つの定義が条件へ届くことを確かめられました。',run:workshopFlowRoundsTrials.reach.run,reference:workshopFlowRoundsTrials.reach.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-flow-rounds-life':{button:'workshop-flow-rounds-trial',label:'後向きに使う値を調べる',success:'最後で必要な値をさかのぼり、初期化の前でxが要らないと分かりました。',run:workshopFlowRoundsTrials.life.run,reference:workshopFlowRoundsTrials.life.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-flow-rounds-rounds':{button:'workshop-flow-rounds-trial',label:'変化がなくなるまで繰り返す',success:'戻る道で届く定義が増えた後、更新が安定することを確かめられました。',run:workshopFlowRoundsTrials.rounds.run,reference:workshopFlowRoundsTrials.rounds.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-flow-rounds-direction':{button:'workshop-flow-rounds-trial',label:'前向きと後向きの解析を比べる',success:'何を調べるかでたどる向きが違うと分かりました。',run:workshopFlowRoundsTrials.direction.run,reference:workshopFlowRoundsTrials.direction.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-possible-aliases-summary':{button:'workshop-possible-aliases-trial',label:'指し先と種類の候補集合を作る',success:'二つの記録の種類と、指し得る箱をまとめられました。',run:workshopPossibleAliasesTrials.summary.run,reference:workshopPossibleAliasesTrials.summary.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-possible-aliases-program':{button:'workshop-possible-aliases-trial',label:'近似の集合と決まった順の実行を比べる',success:'候補の集合と、実行中に得た指し先を区別できました。',run:workshopPossibleAliasesTrials.program.run,reference:workshopPossibleAliasesTrials.program.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-possible-aliases-pairs':{button:'workshop-possible-aliases-trial',label:'候補の重なりから別名を探す',success:'同じ場所を指す可能性のある組を見つけられました。',run:workshopPossibleAliasesTrials.pairs.run,reference:workshopPossibleAliasesTrials.pairs.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-possible-aliases-reads':{button:'workshop-possible-aliases-trial',label:'別名で値が変わり、読み直す場合を確認する',success:'以前の値で置き換えられる条件を確かめられました。',run:workshopPossibleAliasesTrials.reads.run,reference:workshopPossibleAliasesTrials.reads.reference,draw:drawNoticeLogicTable},
 
 
 

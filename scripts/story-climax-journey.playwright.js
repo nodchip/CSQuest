@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-possible-aliases":[["run","order:follow","run"],["oil","run","copy","run","news","run"],["run","pair:oil","run","pair:news","run"],["run","target:news","run"]],
+  "workshop-flow-rounds":[["run","round:two","run","stop:body","run"],["run","stop:start","run","stop:test","run"],["round","run","round","run","round","run"],["run","direction:back","run"]],
+  "workshop-possible-branches":[["run","permit:yes","run"],["run","order:yes","run","permit:yes","order:no","run","order:yes","run"],["run","rule:short","run","permit:yes","run"],["run","permit:no","run"]],
+  "workshop-two-inspections":[["run","sheet:boxes","run","focus:writes","sheet:steps","run"],["run","input:cancel","run"],["run","guard:fixed","run"],["run","input:cancel","run","view:plan","run"]],
   "workshop-joined-definitions":[["path:east","join:closed","run","join:open","run","path:west","run"],["run","pickup:arrived","run","path:east","run"],["run","path:west","run","path:east","cargo:none","run","path:west","run"],["run","track:amount","run","track:road","origin:east","run"]],
   "workshop-bounded-claims":[["run","budget:four","run","task:repeat","run"],["run","claim:widened","run","claim:all","run"],["run","mode:widen","run"],["run","claim:widened","run","claim:all","run"]],
   "workshop-reused-call-frames":[["run","method:ordinary","run","method:tail","run"],["ordinary","advance","run","advance","advance","advance","run","tail","advance","run","advance","run"],["copy","work","run","original","work","run"],["send","run","work","run","return","run"]],

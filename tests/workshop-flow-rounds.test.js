@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopFlowRoundsTrials} from '../src/workshop-flow-rounds.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-flow-rounds";
+ const trials=[[[["run"],"場所に入るとき 最初の記録"],[["round:two","run"],"場所に入るとき 最初の記録、積み直しの記録"],[["stop:body","run"],"場所を出るとき 積み直しの記録"]],[[["run"],"場所を出るとき なし"],[["stop:start","run"],"場所に入るとき 残りの回数"],[["stop:test","run"],"場所に入るとき 積み荷の数、残りの回数"]],[[["round","run"],"点検に届いた記録 最初の記録"],[["round","run"],"点検に届いた記録 最初の記録、積み直しの記録"],[["round","run"],"どの場所も帳面が変わらない はい"]],[[["run"],"受け渡す向き 作業の順に進む"],[["direction:back","run"],"受け渡す向き 作業の順を逆にたどる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

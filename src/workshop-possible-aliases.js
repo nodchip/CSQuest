@@ -1,6 +1,6 @@
 const cellTypes={A:'灯油の記録',B:'知らせの記録'};
 const constraints=[['p','A'],['q','p'],['p','B']];
-function collect(){
+export function collect(){
  const sets={A:new Set(['A']),B:new Set(['B']),p:new Set(),q:new Set()};
  let changed=true;
  while(changed){

@@ -6,27 +6,34 @@ const blocks={
 };
 const names={start:'初期化',test:'条件',body:'繰返し',end:'終了'};
 const union=sets=>[...new Set(sets.flat())].sort();
-function solve(backward){
+export function createFlowFacts(){
+ return Object.fromEntries(Object.keys(blocks).map(name=>[name,{in:[],out:[]}]));
+}
+export function sweepFlow(backward,facts){
  const keys=Object.keys(blocks);
  const sequence=backward?keys.toReversed():keys;
- const facts=Object.fromEntries(keys.map(name=>[name,{in:[],out:[]}]));
+ let changed=false;
+ for(const name of sequence){
+  const {next,many,uses,defines}=blocks[name];
+  let incoming,outgoing;
+  if(backward){
+   outgoing=union(next.map(to=>facts[to].in));
+   incoming=union([uses,outgoing.filter(value=>!defines.includes(value))]);
+  }else{
+   incoming=union(many.map(from=>facts[from].out));
+   outgoing=defines.includes('x')?[names[name]+'の定義']:incoming;
+  }
+  changed ||= incoming.join()!==facts[name].in.join()||outgoing.join()!==facts[name].out.join();
+  facts[name]={in:incoming,out:outgoing};
+ }
+ return changed;
+}
+function solve(backward){
+ const facts=createFlowFacts();
  const rounds=[];
  let changed;
  do{
-  changed=false;
-  for(const name of sequence){
-   const {next,many,uses,defines}=blocks[name];
-   let incoming,outgoing;
-   if(backward){
-    outgoing=union(next.map(to=>facts[to].in));
-    incoming=union([uses,outgoing.filter(value=>!defines.includes(value))]);
-   }else{
-    incoming=union(many.map(from=>facts[from].out));
-    outgoing=defines.includes('x')?[names[name]+'の定義']:incoming;
-   }
-   changed ||= incoming.join()!==facts[name].in.join()||outgoing.join()!==facts[name].out.join();
-   facts[name]={in:incoming,out:outgoing};
-  }
+  changed=sweepFlow(backward,facts);
   rounds.push(facts.test.in.join('、')||'空');
  }while(changed);
  return {facts,rounds};

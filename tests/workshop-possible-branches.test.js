@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopPossibleBranchesTrials} from '../src/workshop-possible-branches.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-possible-branches";
+ const trials=[[[["run"],"分け場 入口で止まった"],[["permit:yes","run"],"分け場 粉を分けられた"]],[[["run"],"注文札 なし、桶 0個"],[["order:yes","run"],"注文札 あり、桶 0個"],[["permit:yes","order:no","run"],"注文札 なし、桶 1個"],[["order:yes","run"],"分け場 粉を分けられた"]],[[["run"],"分け場 入口で止まった"],[["rule:short","run"],"分け場 桶がなくて分けられない"],[["permit:yes","run"],"分け場 粉を分けられた"]],[[["run"],"記録する手順 なし"],[["permit:no","run"],"許可なし → 桶を受け取れない → 注文ありで進む → 桶がない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

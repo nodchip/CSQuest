@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopPossibleAliasesTrials} from '../src/workshop-possible-aliases.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-possible-aliases";
+ const trials=[[[["run"],"表札が指す箱の候補 灯油の箱、知らせの箱"],[["order:follow","run"],"控え札が指す箱 灯油の箱"]],[[["oil","run"],"表札 灯油の箱、控え札 まだ書いていない"],[["copy","run"],"控え札 灯油の箱"],[["news","run"],"表札 知らせの箱、控え札 灯油の箱"]],[[["run"],"同じ箱の候補 なし"],[["pair:oil","run"],"同じ箱の候補 灯油の箱"],[["pair:news","run"],"同じ箱の候補 知らせの箱"]],[[["run"],"読み直した数 9、前の数で代用できる いいえ"],[["target:news","run"],"読み直した数 3、前の数で代用できる はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

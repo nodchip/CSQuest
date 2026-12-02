@@ -7,7 +7,7 @@ const setup={
   ['変数の定義を確認','LLVM の中間表現','opt の mem2reg','変換した中間表現を確認'],
  ],
 };
-const guards=[
+export const guards=[
  {name:'最初の版',excluded:n=>n<0},
  {name:'条件を修正',excluded:n=>n<=0},
 ];

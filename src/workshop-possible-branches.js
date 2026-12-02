@@ -1,6 +1,6 @@
 const options=[false,true];
 const yn=value=>value?'あり':'なし';
-function analyze(permit,request,safe){
+export function analyze(permit,request,safe){
  const count=Number(permit);
  const attempt=request&&(!safe||permit);
  return {
