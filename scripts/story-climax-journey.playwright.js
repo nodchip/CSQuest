@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool":[["reserve","read","run","local","read","run","copy","read","run"],["disconnect","read","run","local","read","run","connect","copy","read","run"]],
+  "workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation":[["halt","ask","run","independent","ask","run","gate","ask","run"],["read","run","book","run","resume","book","run"]],
   "workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer":[["paint","run","heading","run","switch","west","run"],["first","run","second","run","refresh","run"]],
   "workshop-reuse-a-web-component-with-two-timetable-api-responses":[["east","run","west","run"],["decode","run","rename","decode","run","extend","decode","run"]],
   "workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices":[["open","next","escape","run","open","next","choose","run","route","tab","follow","run"],["try","run","wide","try","run","narrow","mouse","try","run"]],
