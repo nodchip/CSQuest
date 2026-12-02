@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-find-why-the-guild-ledger-stops-answering":[["probe","run","west","write","probe","run"],["west","read","run","write","read","run"],["write","run","west","east","next","run","east","read","run"]],
+  "workshop-judge-the-fastest-open-route-before-advising-travelers":[["fewest","run","quickest","run"],["close","all","run","nearest","run"],["shop","all","nearest","run","bank","all","nearest","run"]],
   "workshop-send-the-same-jobs-in-smaller-or-larger-bundles":[["bundle:1","run","bundle:16","run"],["bundle:4","run","bundle:16","run","bundle:8","run"],["rule:full","run","rule:deadline","run"]],
   "workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order":[["setup","run","work","work","run"],["each","measure","run","reuse","measure","run"],["first","second","run","clear","second","returnTools","run"]],
   "workshop-read-the-checkers-evidence-for-the-guild-gate":[["north","run","south","run"],["unlimited","scan","run","limited","scan","run","fair","scan","run"],["scan","run","jam","scan","run"]],

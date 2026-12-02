@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluateRealRouteObjectives} from '../src/workshop-judge-the-fastest-open-route-before-advising-travelers.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-judge-the-fastest-open-route-before-advising-travelers";
+ const trials=[[[["fewest","run"],"かかる時間 12刻"],[["quickest","run"],"かかる時間 6刻"]],[[["close","all","run"],"かかる時間 9刻"],[["nearest","run"],"かかる時間 9刻"]],[[["shop","all","nearest","run"],"近い所から調べた道 5本"],[["bank","all","nearest","run"],"両方の案内 4刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

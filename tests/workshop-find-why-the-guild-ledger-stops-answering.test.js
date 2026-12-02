@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {diagnoseStoreAvailability} from '../src/workshop-find-why-the-guild-ledger-stops-answering.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-why-the-guild-ledger-stops-answering";
+ const trials=[[[["probe","run"],"返事が来た記録所 西"],[["west","write","probe","run"],"今の記入 未確定"]],[[["west","read","run"],"受付に伝えた数 7"],[["write","read","run"],"受付に伝えた数 9"]],[[["write","run"],"帳面に載った数 9"],[["west","east","next","run"],"帳面に載った数 9"],[["east","read","run"],"受付に伝えた数 9"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
