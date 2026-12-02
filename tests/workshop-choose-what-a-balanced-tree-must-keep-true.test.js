@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {balancedTreesAndHeapOrder} from '../src/workshop-choose-what-a-balanced-tree-must-keep-true.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-what-a-balanced-tree-must-keep-true";
+ const trials=[[[["inspect","run"],"上の左右の高さ 2段と0段"],[["rotate","inspect","run"],"一番上の札 20"]],[[["inspect","run"],"赤の連続 あり"],[["top","left","inspect","run"],"端までの黒の数 そろわない"],[["left","inspect","run"],"端までの黒の数 そろう"]],[[["take","inspect","run"],"親子の数 決まりが崩れている"],[["swapRight","swapChild","inspect","run"],"親子の数 決まりを守る"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
