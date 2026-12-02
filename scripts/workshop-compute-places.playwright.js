@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/仕事に合わせて、計算する場所と方法を選ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compute-places-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compute-places-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='choose computation styles and compare data locality, communication costs, and qubit phase';
-   await answer([0]);await mustShow('必要な処理や制約');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('one compute style was treated as universal');
-   await choice(0).click();await answer([1]);await mustShow('クラウド');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('elasticity choice not saved');
-   await trial();await mustShow('必要な係');await check();
-   await answer([2]);await mustShow('二人・連携が遅い');await check();
-   await answer([1]);await mustShow('H → Z → H');await check();
-   await answer([0]);await mustShow('共有を待機');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('高性能計算'))throw Error('lesson missing');
+   const id="workshop-compute-places",lesson="クラウドの伸縮は需要に応じて資源を変えます",trials=[[[["job:road","run"],"必要な仕事ができない"],[["job:counter","run"],"仕事を引き受けられるか 引き受けられる"],[["job:compute","station:studios","run"],"仕事を引き受けられるか 引き受けられる"],[["job:phase","station:mirror","run"],"仕事を引き受けられるか 引き受けられる"],[["job:road","station:lantern","run"],"仕事を引き受けられるか 引き受けられる"]],[[["run"],"待っている仕事 1件"],[["staff:two","run"],"待っている仕事 0件"],[["load:seven","staff:three","run"],"待っている仕事 0件"],[["load:two","run"],"戻せる係 2人"],[["staff:one","run"],"戻せる係 0人"]],[[["run"],"全体が終わる時点 12刻目"],[["people:two","run"],"全体が終わる時点 10刻目"],[["place:far","run"],"全体が終わる時点 13刻目"]],[[["run"],"丸の印 50%、角の印 50%"],[["way:again","run"],"丸の印 100%、角の印 0%"],[["way:turn","run"],"丸の印 0%、角の印 100%"]],[[["link:outage","run"],"点灯した回数 1回"],[["rule:nearby","run"],"まだ知らせていない回数 2回"],[["link:restored","run"],"知らせた回数 3回、まだ知らせていない回数 0回"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compute-places.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("どこで何をするか決めたから、離れた受付から返事がない間も道を照らせるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

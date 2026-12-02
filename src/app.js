@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopPacketLoadTrials} from './workshop-packet-load.js';
-import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
@@ -7640,16 +7638,7 @@ const operationTrials={
  'fpl-workshop-reservation-models-independence':{button:'workshop-reservation-models-trial',label:'独立した計算と共有する在庫を区別する',success:'前の同じ値から二件を受理しないための仕組みを確認できました。',run:workshopReservationModelsTrials.independence.run,reference:workshopReservationModelsTrials.independence.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-reservation-models-compare':{button:'workshop-reservation-models-trial',label:'二つの仕事を並行して進める組み方を選ぶ',success:'どちらでも在庫と再送の条件を守る構成を選べました。',run:workshopReservationModelsTrials.compare.run,reference:workshopReservationModelsTrials.compare.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-compute-places-use':{button:'workshop-compute-places-trial',label:'四つの計算の方式を仕事に対応づける',success:'何を調べれば選べるか、仕事ごとに整理できました。',run:workshopComputePlacesTrials.use.run,reference:workshopComputePlacesTrials.use.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-compute-places-elastic':{button:'workshop-compute-places-trial',label:'需要に合わせて受付の資源を増減する',success:'増やす時と、戻してよい時を選べました。',run:workshopComputePlacesTrials.elastic.run,reference:workshopComputePlacesTrials.elastic.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-compute-places-costs':{button:'workshop-compute-places-trial',label:'並行計算の利点と連携の費用を比べる',success:'二人に任せるだけで速くなるとは限らないことを確かめました。',run:workshopComputePlacesTrials.costs.run,reference:workshopComputePlacesTrials.costs.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-compute-places-quantum':{button:'workshop-compute-places-trial',label:'位相と量子回路の観測を比べる',success:'回路の操作に応じて、理想的な測定の確率が変わりました。',run:workshopComputePlacesTrials.quantum.run,reference:workshopComputePlacesTrials.quantum.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-compute-places-local':{button:'workshop-compute-places-trial',label:'身近な装置と離れたサービスの仕事を分ける',success:'近くの灯りを動かしながら、必要な集計を後から送れました。',run:workshopComputePlacesTrials.local.run,reference:workshopComputePlacesTrials.local.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-packet-load-messages':{button:'workshop-packet-load-trial',label:'伝達の固定費用と件数を分ける',success:'同じ内容を送り、固定費用の回数を比べられました。',run:workshopPacketLoadTrials.messages.run,reference:workshopPacketLoadTrials.messages.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-packet-load-first':{button:'workshop-packet-load-trial',label:'最初と全体が終わる時間を比べる',success:'早く一件を得る場合と、早く全件を完了する場合を比べられました。',run:workshopPacketLoadTrials.first.run,reference:workshopPacketLoadTrials.first.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-packet-load-parallel':{button:'workshop-packet-load-trial',label:'作業のまとまりと偏りを見比べる',success:'二人で仕事を分けたときに、一番早く終わる組を選べました。',run:workshopPacketLoadTrials.parallel.run,reference:workshopPacketLoadTrials.parallel.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-packet-load-tradeoff':{button:'workshop-packet-load-trial',label:'目的に合わせて組の大きさを選ぶ',success:'一つの組の大きさでは全ての目的が同じにならないことを確かめられました。',run:workshopPacketLoadTrials.tradeoff.run,reference:workshopPacketLoadTrials.tradeoff.reference,draw:drawNoticeLogicTable},
 
 
 

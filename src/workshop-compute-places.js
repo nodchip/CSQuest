@@ -23,9 +23,9 @@ const clock={
   label,...[a,b,c,a+b+c].map(String),
  ]),
 };
-const h=([a,b])=>[(a+b)*Math.SQRT1_2,(a-b)*Math.SQRT1_2];
-const z=([a,b])=>[a,-b];
-const start=[1,0];
+export const h=([a,b])=>[(a+b)*Math.SQRT1_2,(a-b)*Math.SQRT1_2];
+export const z=([a,b])=>[a,-b];
+export const start=[1,0];
 const quantum={
  caption:'理想的な一量子ビットを測定する確率',
  columns:['操作の順','0を観測する割合','1を観測する割合'],

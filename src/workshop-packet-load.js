@@ -1,6 +1,6 @@
-const parcels=[1,2,3,4,5,6,7,8];
-const sum=items=>items.reduce((a,b)=>a+b,0);
-function divide(items,size){
+export const parcels=[1,2,3,4,5,6,7,8];
+export const sum=items=>items.reduce((a,b)=>a+b,0);
+export function divide(items,size){
  const groups=[];
  for(let i=0;i<items.length;i+=size)groups.push(items.slice(i,i+size));
  return groups;
@@ -15,7 +15,7 @@ const communication={
  }),
 };
 const tasks=[6,6,1,1,1,1,1,1];
-function workers(size){
+export function workers(size){
  const times=[0,0];
  for(const pieces of divide(tasks,size)){
   const next=times[0]<=times[1]?0:1;
