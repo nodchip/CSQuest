@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {interactiveSurveyPlot} from '../src/workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset.js';
@@ -32,4 +33,19 @@ import {harborDelayValues} from '../src/workshop-switch-between-delay-counts-and
 test('both scales are derived from the same three harbor records',()=>{
  assert.deepEqual(harborDelayValues('count').map(x=>x.value),[4,10,2]);
  assert.deepEqual(harborDelayValues('rate').map(x=>x.value),[20,10,5]);
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset";
+ const trials=[[[["mode:count","run"],"一番大きな値 西の10便"],[["mode:rate","run"],"一番大きな値 東の20％"]],[[["bars:rate","scale:count","table:count","run"],"棒と目盛りの単位が違う"],[["scale:rate","run"],"棒と表が別の数え方"],[["table:rate","run"],"棒・目盛り・表がそろった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

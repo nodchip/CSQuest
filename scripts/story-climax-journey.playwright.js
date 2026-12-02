@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset":[["mode:count","run","mode:rate","run"],["bars:rate","scale:count","table:count","run","scale:rate","run","table:rate","run"]],
+  "workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty":[["count","run","rate","run","check","run"],["fewer","review","run","equal","source","review","run","figure","gap","review","run"]],
   "workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel":[["prepare","sort","run","append","run","sort","run"],["clear","run","sort","run","prepare","append","sort","seal","run"]],
   "workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline":[["bank:all","scope:all","run","bank:west","scope:late","run","bank:east","run"],["ledger:next","rule:strict","run","ledger:incomplete","rule:fill","run","rule:strict","run"]],
   "workshop-give-a-lantern-game-visual-auditory-and-input-alternatives":[["mute","left","goRight","run","label","goRight","run","right","goLeft","run"],["slow","repeat","tryPull","run","fast","tryPull","run","slow","once","tryPull","run"]],

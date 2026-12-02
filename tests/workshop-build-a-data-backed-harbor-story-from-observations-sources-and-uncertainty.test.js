@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {interactiveDataStorytelling} from '../src/workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty";
+ const trials=[[[["count","run"],"八月の遅れ 10便"],[["rate","run"],"八月の記録 10/50便で20％"],[["check","run"],"1日分の控えがなく"]],[[["fewer","review","run"],"改善したかはこの控えでは分からない"],[["equal","source","review","run"],"結び、控えの出所、割合の表、記録のない日をそろえよう"],[["figure","gap","review","run"],"不明な日を分けて掲示できた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
