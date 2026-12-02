@@ -1,6 +1,6 @@
 const parent=new Map([['COLOR','amber']]);
 const local=new Map([['LOCAL','hidden']]);
-const child=(environment,override)=>new Map([...environment,...override]);
+export const child=(environment,override)=>new Map([...environment,...override]);
 const show=(environment,name)=>environment.has(name)?environment.get(name)||'空':'未設定';
 const inherited=child(parent,[]);
 const prefixed=child(parent,[['COLOR','blue']]);

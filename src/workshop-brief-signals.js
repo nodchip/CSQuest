@@ -1,18 +1,19 @@
-function compare(levels){
+export function compare(levels,{begin=0,record=false}={}){
  const source=new EventTarget();
  const controller=new AbortController();
- const received=[];
+ const received=[],log=[];
  let level=false;
  const polled=[level];
- source.addEventListener('lamp-level',e=>received.push(e.detail),{signal:controller.signal});
+ if(record)source.addEventListener('lamp-level',e=>log.push(e.detail),{signal:controller.signal});
  for(const [i,next] of levels.entries()){
+  if(i===begin)source.addEventListener('lamp-level',e=>received.push(e.detail),{signal:controller.signal});
   if(level===next)continue;
   level=next;
   source.dispatchEvent(new CustomEvent('lamp-level',{detail:{time:i+1,level}}));
  }
  polled.push(level);
  controller.abort();
- return {received,polled};
+ return {received,polled,log};
 }
 const short=compare([true,false]),held=compare([true,true]);
 const poll={

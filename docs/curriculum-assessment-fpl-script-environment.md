@@ -11,3 +11,7 @@
 工房の依頼で該当する台帳行を再評価した。操作、判定、評価の範囲は[今回の検証記録](workshop-courier-environment-audit.md)を参照。
 
 画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。
+
+## 2026-12-03 の再評価
+
+色の札と工房の覚え書きを渡すか選び、配達便ごとに設定を変える操作を追加した。未設定と空の差を、予備の色を選ぶ決まりで比較する。任意のシェル操作は直接評価しない。 [操作と検証の記録](workshop-courier-environment-audit.md)

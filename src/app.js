@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
-import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
@@ -7715,16 +7713,10 @@ const operationTrials={
  'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'知らせに添えられた宛先と増やす数を読み、間違えず書き換えられました。',run:workshopTwoNewsSourcesTrials.payload.run,reference:workshopTwoNewsSourcesTrials.payload.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外から届いた合図と、指示書の中で出した合図を比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,reference:workshopTwoNewsSourcesTrials.source.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-brief-signals-compare':{button:'workshop-brief-signals-trial',label:'決まった時刻の見回りと通知を比べる',success:'一瞬だけの点灯を、通知があれば確かめられました。',run:workshopBriefSignalsTrials.compare.run,reference:workshopBriefSignalsTrials.compare.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの知らせがどこから届き、受け取った側が何をするか確かめられました。',run:workshopBriefSignalsTrials.use.run,reference:workshopBriefSignalsTrials.use.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-brief-signals-choose':{button:'workshop-brief-signals-trial',label:'外からの出来事に合う方式を選ぶ',success:'必要な情報に合わせて見回り・通知・記録を選べました。',run:workshopBriefSignalsTrials.choose.run,reference:workshopBriefSignalsTrials.choose.reference,draw:drawNoticeLogicTable},
 
 
 
 
- 'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'次に動かす係へ渡す作業用の設定を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,reference:workshopCourierEnvironmentTrials.inheritance.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-courier-environment-override':{button:'workshop-courier-environment-trial',label:'起動ごとに値を変え、親への影響を確かめる',success:'起動ごとに値を分け、親の設定を保てました。',run:workshopCourierEnvironmentTrials.override.run,reference:workshopCourierEnvironmentTrials.override.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-courier-environment-empty':{button:'workshop-courier-environment-trial',label:'空と未設定で代わりの値を選ぶ',success:'空と未設定の違いが処理に反映されました。',run:workshopCourierEnvironmentTrials.empty.run,reference:workshopCourierEnvironmentTrials.empty.reference,draw:drawNoticeLogicTable},
 
 
 

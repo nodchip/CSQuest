@@ -663,27 +663,29 @@
       }
     },
     "FPL-Event-Driven:トピック:CS Core:4": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-event-worlds.md",
       "row_sha256": "d23d807825ff6e7531d3a9f1b109d128d16ae1dd7dbda8904b123242e191e1e1",
       "files": {
         "src/event-worlds.js": "5b2b2fc9d3ff9e62f4b810fedbf0cce906a3f138e08f8afbb1b125bcedf18c2b",
         "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c",
-        "src/workshop-brief-signals.js": "64e895bbf3e1bf7a10bf57d917727862b19da4a0a8dc7b856fd1f7e626efe387",
-        "tests/workshop-brief-signals.test.js": "87c903a870abf8f9649ca101f8655da0fa6ff7022b442668d9bda7b66a8f4a49"
+        "src/workshop-brief-signals.js": "34fa7b476cc82876912503bdffc9d31041239e077e7deb9e36429b3ee93bd261",
+        "tests/workshop-brief-signals.test.js": "c8ee29febc89e24c9a27bff4d1d5026aedcc3ed9fa9b8727500b656a9813aabb",
+        "src/workshop-couriers-and-signals.js": "e9a771d061409b0cc26b63aca8f44605955573af919d65142a9b8bbf769d00cc"
       }
     },
     "FPL-Scripting:トピック:CS Core:4": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-script-environment.md",
       "row_sha256": "39a08e074693777a4eec9dc013826ff54674a42feab009c0531f337a13a739fe",
       "files": {
         "src/environment.js": "256cfa805807a20956820cbd7d53e9de69efa17336c4a8e7c25d2b84804618e7",
         "tests/environment.test.js": "6961c0c19a28a6f6a6d65c84af4fbe008a5fcf64eba9804c6b477e9f64e42789",
-        "src/workshop-courier-environment.js": "f39f21dc6c618e672d0a00ff8716fb8fa8fbad2201b8f3cc86cec41e50f92d5f",
-        "tests/workshop-courier-environment.test.js": "c5b830306223c1b6ad4e52692eeb01eb0904c85b14050dbba46b316adb620bfc"
+        "src/workshop-courier-environment.js": "7b963207d239d9b1f2290f0dc0d463501b5d47a995a05e4084c9e55baab9d6eb",
+        "tests/workshop-courier-environment.test.js": "093ba0527de9908e8c52d303d943c257bc9b0755d7b63c19cadfc39fe000a0d5",
+        "src/workshop-couriers-and-signals.js": "e9a771d061409b0cc26b63aca8f44605955573af919d65142a9b8bbf769d00cc"
       }
     },
     "FPL-Aspect:トピック:Non-core:4-本体": {
