@@ -1,4 +1,4 @@
-# 荷車の見落としを条件別に数え、判断の理由を説明しよう
+# 市場の荷車が人を見落とす場所を調べよう
 
 CS2023 の SPD-SEP/Robotics を扱う。市場は日陰での運行を見直し、どこまで試した荷車かを係が説明できるようにしました。
 
@@ -11,3 +11,7 @@ CS2023 の SPD-SEP/Robotics を扱う。市場は日陰での運行を見直し�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [NIST Artificial Intelligence Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
+
+## 操作型での確認
+
+明るさごとの模擬入力を同じ閾値で判定して見落としを数える。立て札は件数と分母・割合を切り替え、運行の保留と再試験・連絡の担当を含めて確認する。

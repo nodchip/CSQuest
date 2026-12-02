@@ -1,4 +1,4 @@
-# 荷車を改良した後の記録と、公開されたロボットの調査を読もう
+# 荷車の見張りを替え、見落としと止まりすぎを調べよう
 
 CS2023 の SPD-SEP/Robotics を扱う。市場は改良を続けながら日陰での制限を保ち、別の装置の調査も使って点検の観点を増やしました。
 
@@ -12,3 +12,7 @@ CS2023 の SPD-SEP/Robotics を扱う。市場は改良を続けながら日陰�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Hundt et al., Robots Enact Malignant Stereotypes (FAccT 2022), §§3, 4.3](https://facctconference.org/static/pdfs_2022/facct22-3533138.pdf)
 - [NIST Artificial Intelligence Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
+
+## 操作型での確認
+
+同じ模擬入力に二つの閾値を適用して、条件別の見落としと不要な停止を計算する。学院の架空の帳面は公開研究と市場の試験で検証範囲が異なることを体験するための対応例。[Hundt らの原論文](https://facctconference.org/static/pdfs_2022/facct22-3533138.pdf)
