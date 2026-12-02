@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewMobileBookingSafety} from '../src/workshop-protect-a-mobile-ferry-booking-with-server-side-authorization.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-protect-a-mobile-ferry-booking-with-server-side-authorization";
+ const trials=[[[["public","run"],"返事 時刻だけを知らせた"],[["private","run"],"返事 持ち主にだけ控えを渡す"],[["owner","private","run"],"返事 本人に控えを渡した"]],[[["expire","update","run"],"返事 印の期限が切れている"],[["valid","blank","update","run"],"返事 掛け札の番号を確かめてください"],[["filled","update","run"],"帳面の変更 1件"],[["update","run"],"返事 同じ札で済んだ変更を返した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
