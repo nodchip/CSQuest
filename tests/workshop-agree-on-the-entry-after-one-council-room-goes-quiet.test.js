@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {quorumLogsAndElection} from '../src/workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-agree-on-the-entry-after-one-council-room-goes-quiet";
+ const trials=[[[["b","seal","run"],"二か所では決められない"],[["c","seal","run"],"三か所で舟を出すと決まった"]],[[["d","e","inspect","run"],"まだ二か所なので過半数ではない"],[["c","inspect","run"],"前の集まりと重なるのは丙"]],[[["stale","vote","run"],"古い控えだけでは票が二つ"],[["current","vote","run"],"控えがそろった丙に三票以上"],[["pledge","run"],"いちばん新しい受理済みの札は二番、舟を出す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

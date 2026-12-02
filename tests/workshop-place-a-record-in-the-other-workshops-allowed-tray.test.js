@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {remoteRegisteredMemory} from '../src/workshop-place-a-record-in-the-other-workshops-allowed-tray.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-place-a-record-in-the-other-workshops-allowed-tray";
+ const trials=[[[["cross","place","run"],"48と49が受け皿の外"],[["display","place","run"],"見本棚には札を置けない"],[["inside","place","run"],"44から47に四枚を置いた"]],[[["place","run"],"札は着いたが、係はまだ読んでいない"],[["bell","read","run"],"係が四枚の札を読んだと返事した"]],[[["write","read","run"],"手元は2、隣はまだ1"],[["copy","read","run"],"手元と隣で2を読めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
