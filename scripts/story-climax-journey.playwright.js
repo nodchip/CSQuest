@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-check-the-kiln-without-keeping-the-attendant-busy":[["steady","runDay","run","backoff","runDay","run"],["ring","check","run","clear","check","run"],["ignore","runDay","run","limit","runDay","run"]],
+  "workshop-let-checked-tags-start-the-next-work":[["listen","north","run","south","run"],["tick","handoff","run","tick","handoff","run"],["start","close","run","tick","tick","close","run"]],
   "workshop-keep-the-warehouse-map-after-the-leader-stops":[["single","stop","read","run","triple","stop","read","run"],["stop","read","run","write","read","run"],["stopHill","write","run","restore","read","run"]],
   "workshop-keep-the-incoming-work-within-two-open-slots":[["offer","offer","offer","run","take","offer","run"],["take","run","offer","other","take","run","offer","take","run"],["bell","take","run","offer","run","take","run"]],
   "workshop-decide-when-to-wait-and-when-to-retry-an-update":[["versions","advance","run","lock","advance","run"],["versions","advance","advance","advance","advance","run","lock","advance","advance","advance","advance","run"],["read","b","apply","run","read","b","apply","read","b","apply","run","read","apply","run"]],
