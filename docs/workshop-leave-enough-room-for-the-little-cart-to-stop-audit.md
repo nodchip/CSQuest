@@ -1,4 +1,4 @@
-# 荷車の目と車輪が、動きにどう関わるか分かりました
+# 小さな荷車を石の手前で止めよう
 
 CS2023 の AI-Introduction を扱う。物の距離を測る部品と動かす部品を区別し、動きの結果を次の判断へ戻した。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Introduction を扱う。物の距離を測る部品と動かす�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Introduction 対応表](coverage-ai-introduction.md)
+
+## ???????
+
+距離を測る部品と車輪を止める部品の両方がそろうか確かめる。停止距離を反応の時間と減速度から計算し、移動後に距離を読み直した場合と前の値のままの場合を比較する。
