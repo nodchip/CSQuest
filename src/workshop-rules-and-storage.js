@@ -1,11 +1,11 @@
 const syntaxChoices=['lamp = lamp + 1','lamp + 1','lamp = + 1'];
-const form=/^(lamp|reserve) = (lamp|reserve) \+ \d+$/;
+export const form=/^(lamp|reserve) = (lamp|reserve) \+ \d+$/;
 const syntax={
  caption:'決めた文の形に合うかを調べる',
  columns:['札に書いた文字','代入の構文に合うか','調べたこと'],
  rows:syntaxChoices.map(text=>[text,form.test(text)?'合う':'合わない','箱の値はまだ変えない']),
 };
-const environment={lamp:'A',reserve:'B',shared:'A'};
+export const environment={lamp:'A',reserve:'B',shared:'A'};
 const below=['今の値に1を足す','求めた値を箱に記録する','名前から箱を探して今の値を読む'];
 function applyAssignment(selected){
  const memory={A:3,B:8};
@@ -38,7 +38,7 @@ const environments={
   ['内側の環境で lamp を箱 B へ結び付ける','lamp は B、shared は A','lamp は8、shared は4'],
  ],
 };
-function countdown(initial){
+export function countdown(initial){
  const rows=[];
  let counter=initial;
  while(true){

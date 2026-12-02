@@ -1,5 +1,5 @@
-const inputs=[0,1,2,3,4,5,6,7,8];
-const rules={
+export const inputs=[0,1,2,3,4,5,6,7,8];
+export const rules={
  raised:{label:'3以上',guard:n=>n>=3,formula:'n − 3',run:n=>n-3},
  low:{label:'3未満',guard:n=>n<3,formula:'n + 2',run:n=>n+2},
 };
@@ -8,7 +8,7 @@ const symbolic={
  columns:['通る条件','経路に沿った式','使える入力'],
  rows:Object.values(rules).map(rule=>[rule.label,rule.formula,inputs.filter(rule.guard).join('、')]),
 };
-function witnesses(rule,problem){
+export function witnesses(rule,problem){
  return inputs.filter(n=>rule.guard(n)&&problem(rule.run(n)));
 }
 const questions=[

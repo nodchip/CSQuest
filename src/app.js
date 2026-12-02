@@ -506,10 +506,6 @@ import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows
 import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
 import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
-import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
-import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
-import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
-import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7421,22 +7417,6 @@ const operationTrials={
  "fpl-workshop-functions-with-free-names-bindings":{button:'workshop-functions-with-free-names-trial',label:"手順の中で使う名前を変え、値を渡す",success:"自由な名前を保って簡約できました。",run:workshopFunctionsWithFreeNamesTrials.bindings.run,reference:workshopFunctionsWithFreeNamesTrials.bindings.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-functions-with-free-names-construction":{button:'workshop-functions-with-free-names-trial',label:"二度適用する関数の式を組む",success:"受け取るものと適用する順を選べました。",run:workshopFunctionsWithFreeNamesTrials.construction.run,reference:workshopFunctionsWithFreeNamesTrials.construction.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-functions-with-free-names-evaluation":{button:'workshop-functions-with-free-names-trial',label:"式を正規形まで簡約する",success:"簡約を続けて最後の式を確かめられました。",run:workshopFunctionsWithFreeNamesTrials.evaluation.run,reference:workshopFunctionsWithFreeNamesTrials.evaluation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-possible-path-conditions-symbolic":{button:'workshop-possible-path-conditions-trial',label:"経路ごとの条件と式を選ぶ",success:"値を決めずに分岐を記録できました。",run:workshopPossiblePathConditionsTrials.symbolic.run,reference:workshopPossiblePathConditionsTrials.symbolic.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-possible-path-conditions-solve":{button:'workshop-possible-path-conditions-trial',label:"同時に成り立つ条件を検査する",success:"条件を満たす入力と、ない場合を区別できました。",run:workshopPossiblePathConditionsTrials.solve.run,reference:workshopPossiblePathConditionsTrials.solve.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-possible-path-conditions-replay":{button:'workshop-possible-path-conditions-trial',label:"制約を満たす入力を実行する",success:"見つけた入力を試して結果を照合できました。",run:workshopPossiblePathConditionsTrials.replay.run,reference:workshopPossiblePathConditionsTrials.replay.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-possible-path-conditions-review":{button:'workshop-possible-path-conditions-trial',label:"検査結果から次の確認を選ぶ",success:"解の有無を判断できる範囲が分かりました。",run:workshopPossiblePathConditionsTrials.review.run,reference:workshopPossiblePathConditionsTrials.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-preserved-receipts-conditions":{button:'workshop-preserved-receipts-trial',label:"繰り返しの不変条件を選ぶ",success:"途中も保たれる約束を確認できました。",run:workshopPreservedReceiptsTrials.conditions.run,reference:workshopPreservedReceiptsTrials.conditions.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-preserved-receipts-preserving":{button:'workshop-preserved-receipts-trial',label:"一回の作業で約束を保つか調べる",success:"同じ約束が次の周回でも成り立つと分かりました。",run:workshopPreservedReceiptsTrials.preserving.run,reference:workshopPreservedReceiptsTrials.preserving.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-preserved-receipts-executions":{button:'workshop-preserved-receipts-trial',label:"終了条件から最後の結果を求める",success:"作業後の記録を求められました。",run:workshopPreservedReceiptsTrials.executions.run,reference:workshopPreservedReceiptsTrials.executions.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-preserved-receipts-proof":{button:'workshop-preserved-receipts-trial',label:"繰り返しの証明を組み立てる",success:"約束を保つ理由と、停止する理由を分けられました。",run:workshopPreservedReceiptsTrials.proof.run,reference:workshopPreservedReceiptsTrials.proof.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-four-views-of-rules-operational":{button:'workshop-four-views-of-rules-trial',label:"途中の状態を順番に調べる",success:"二つの操作を別々に追えました。",run:workshopFourViewsOfRulesTrials.operational.run,reference:workshopFourViewsOfRulesTrials.operational.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-four-views-of-rules-denotational":{button:'workshop-four-views-of-rules-trial',label:"初めと最後の関数を組み合わせる",success:"二つの処理の合成を確認しました。",run:workshopFourViewsOfRulesTrials.denotational.run,reference:workshopFourViewsOfRulesTrials.denotational.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-four-views-of-rules-axiomatic":{button:'workshop-four-views-of-rules-trial',label:"約束を満たす初めの値を求める",success:"最後が0になる条件を確認しました。",run:workshopFourViewsOfRulesTrials.axiomatic.run,reference:workshopFourViewsOfRulesTrials.axiomatic.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-four-views-of-rules-typing":{button:'workshop-four-views-of-rules-trial',label:"値と使える操作の型を調べる",success:"型だけで確かめられることを判断できました。",run:workshopFourViewsOfRulesTrials.typing.run,reference:workshopFourViewsOfRulesTrials.typing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-rules-and-storage-syntax":{button:'workshop-rules-and-storage-trial',label:"代入の構文に合う札を選ぶ",success:"札の形を確認できました。",run:workshopRulesAndStorageTrials.syntax.run,reference:workshopRulesAndStorageTrials.syntax.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-rules-and-storage-allocation":{button:'workshop-rules-and-storage-trial',label:"代入の規則を組み立てて実行する",success:"順番を選び、箱の値が変わるまで追えました。",run:workshopRulesAndStorageTrials.allocation.run,reference:workshopRulesAndStorageTrials.allocation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-rules-and-storage-environments":{button:'workshop-rules-and-storage-trial',label:"環境と記憶を別々に調べる",success:"名前の結び付きから読む値を求められました。",run:workshopRulesAndStorageTrials.environments.run,reference:workshopRulesAndStorageTrials.environments.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-rules-and-storage-loops":{button:'workshop-rules-and-storage-trial',label:"条件と次の処理を追う",success:"条件から次の処理を選べました。",run:workshopRulesAndStorageTrials.loops.run,reference:workshopRulesAndStorageTrials.loops.reference,draw:drawNoticeLogicTable},
 
 
 

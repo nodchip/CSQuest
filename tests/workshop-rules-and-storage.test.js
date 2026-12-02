@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRulesAndStorageTrials} from '../src/workshop-rules-and-storage.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-rules-and-storage";
+ const trials=[[[["run"],"札の形 書き込む印が足りない"],[["sign:include","run"],"札の形 合う"],[["expression:missing","run"],"札の形 足す前の数が足りない"]],[[["write","run"],"記録の状態 足した数を出してから書く"],[["read","add","run"],"今の控え 4"],[["write","run"],"灯りの箱 4、予備の箱 8"]],[[["run"],"灯りの札で読んだ数 4、共通の札で読んだ数 4"],[["room:inside","run"],"灯りの札で読んだ数 8、共通の札で読んだ数 4"]],[[["run"],"通った数 2 → 1 → 0"],[["start:empty","run"],"減らした回数 0回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
