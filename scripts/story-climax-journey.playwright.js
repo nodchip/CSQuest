@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline":[["try","run","together","try","run","half","try","run"],["send","run","split","send","run","late","send","run"]],
+  "workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice":[["ask","run","fetch","run","choose","send","close","run","reopen","run","confirm","run"],["cut","read","run","second","read","run","first","cache","read","run","connect","read","run"]],
   "workshop-keep-public-schedules-separate-from-private-web-booking-records":[["public","run","owner","book","run","seal","guest","book","run","owner","book","run"],["check","run","cancel","check","run","reset","minimal","log","run","cancel","next","check","run","reset","next","check","run"]],
   "workshop-trace-data-residency-access-and-deletion-through-web-service-copies":[["local","run","backup","run","public","run","desk","run"],["delete","run","clean","run","restore","run","filter","restore","run","age","run"]],
   "workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice":[["scan","run","mark","scan","run","label","scan","run"],["toggle","toggle"]],
