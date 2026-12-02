@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bufferedDispatch} from '../src/workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-make-room-for-the-letters-the-clerk-cannot-read-yet";
+ const trials=[[[["noShelf","day","run"],"受付は0、3、6、9。最後は12刻み"],[["shelf","day","run"],"受付は0、1、2、3。最後は12刻み"]],[[["refuse","offer","run"],"棚が満員で、別便の記録もない"],[["hold","offer","work","offer","run"],"空いた棚に最後の封書が入った"]],[[["roomy","flow","run"],"大きな棚も満員になった"],[["pace","flow","run"],"読む間隔に合わせると待つ使いは0人"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

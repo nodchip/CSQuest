@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-let-only-the-authorized-guide-read-the-record":[["seal","send","run","check","send","run"],["unknown","run","visitor","run","guide","run"],["desk","inspect","run","locker","inspect","run"]],
+  "workshop-make-room-for-the-letters-the-clerk-cannot-read-yet":[["noShelf","day","run","shelf","day","run"],["refuse","offer","run","hold","offer","work","offer","run"],["roomy","flow","run","pace","flow","run"]],
   "workshop-send-separate-tag-piles-and-sum-the-replies":[["a","bOverlap","c","count","run","b","count","run"],["group","card","run","one","card","group","rule","run"],["receiveA","run","receiveB","receiveC","run"]],
   "workshop-collect-two-depots-reports-without-waiting-in-line":[["west","tick","east","heading","tick","run","reset","west","east","heading","tick","tick","run"],["small","trip","run","large","trip","run","fast","trip","run"],["wait","partial","run","retry","take","run","take","run"]],
   "workshop-check-when-the-other-bench-can-see-the-writing":[["west","west","east","east","run","reset","west","east","west","east","run"],["west","east","west","east","run","publishWest","publishEast","run"],["flag","take","run","stock","raise","flag","take","run"]],

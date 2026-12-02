@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {protectedRecordDelivery} from '../src/workshop-let-only-the-authorized-guide-read-the-record.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-let-only-the-authorized-guide-read-the-record";
+ const trials=[[[["seal","send","run"],"送り先を確かめるまでは預けない"],[["check","send","run"],"案内所の印を確かめ、封をしたまま届けた"]],[[["unknown","run"],"誰か分からないので渡さなかった"],[["visitor","run"],"見学者には閲覧の許しがない"],[["guide","run"],"案内係だけが帳面を開けた"]],[[["desk","inspect","run"],"送り届けた後の帳面は開いた机の上"],[["locker","inspect","run"],"保管中は案内係が鍵を持つ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
