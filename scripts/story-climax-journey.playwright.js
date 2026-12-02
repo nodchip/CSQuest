@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones":[["source:samples", "run", "source:all", "run"], ["note:river", "run", "note:light", "run"], ["mode:counts", "run", "mode:pairs", "run"]],
+  "workshop-carry-a-fading-record-of-earlier-words":[["strip:start", "run", "strip:empty", "run"], ["order:early", "run", "order:late", "run"], ["count:1", "run", "count:2", "run", "count:4", "run"]],
   "workshop-extract-who-carried-what-and-whether-it-arrived":[["note:lamp", "run", "note:oil", "run", "note:wick", "run"], ["note:box", "run", "note:oil", "run", "note:wick", "run"], ["check:first", "run", "check:wait", "run", "check:confirm", "run"]],
   "workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high":[["action:shut", "until:dawn", "run", "action:open", "run", "action:shut", "until:lamp", "run"], ["version:faithful", "run", "version:reversed", "run"], ["job:search", "tool:search", "run", "job:translate", "run", "tool:translate", "run", "job:assign", "tool:assign", "run"]],
   "workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags":[["extra:0", "run", "extra:1", "run"], ["book:signal", "run", "book:all", "run"], ["mode:word", "run", "mode:chain", "run"]],
