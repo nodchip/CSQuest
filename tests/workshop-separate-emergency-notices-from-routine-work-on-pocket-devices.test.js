@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {manageNoticeBoundaries} from '../src/workshop-separate-emergency-notices-from-routine-work-on-pocket-devices.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-separate-emergency-notices-from-routine-work-on-pocket-devices";
+ const trials=[[[["all","cancel","send","run"],"夜の当番・休みの係・西行きの旅人・東行きの旅人"],[["target","send","run"],"夜に届く相手 夜の当番・西行きの旅人"],[["shift","send","run"],"朝に届く相手 夜の当番・休みの係"],[["offer","send","run"],"朝に届く相手 東行きの旅人"],[["unsubscribe","send","run"],"朝に届く相手 なし"]],[[["dispatch","run"],"夜の当番への欠航 届いた"],[["ask","run"],"休みの係への返信の頼み 1件"],[["reset","dispatch","queue","morning","read","run"],"休みの係への返信の頼み 0件、朝の当番が受け取った仕事 振り替えの知らせ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

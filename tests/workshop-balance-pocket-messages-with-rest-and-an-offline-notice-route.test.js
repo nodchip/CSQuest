@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewPocketSocialEffects} from '../src/workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route";
+ const trials=[[[["policy:all","connection:online","run"],"明朝の船の支度・祭りの会場のお知らせ"],[["policy:urgent","run"],"夜に携帯札で鳴った知らせ 今夜の西行きの欠航"],[["policy:silent","run"],"夜に携帯札で鳴った知らせ なし"],[["policy:urgent","connection:offline","run"],"港の掲示板と係 今夜の西行きの欠航"]],[[["check:delivery","run"],"夜に鳴った知らせ 3件から1件"],[["check:interview","run"],"携帯札を持ち、協力してくれた旅人"],[["check:notice","run"],"掲示板と同じ知らせを聞けた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

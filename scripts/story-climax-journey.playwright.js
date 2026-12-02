@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route":[["policy:all","connection:online","run","policy:urgent","run","policy:silent","run","policy:urgent","connection:offline","run"],["check:delivery","run","check:interview","run","check:notice","run"]],
+  "workshop-separate-emergency-notices-from-routine-work-on-pocket-devices":[["all","cancel","send","run","target","send","run","shift","send","run","offer","send","run","unsubscribe","send","run"],["dispatch","run","ask","run","reset","dispatch","queue","morning","read","run"]],
   "workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route":[["near","deny","manual","run","near","allow","run","close","run"],["finish","inspect","run","stop","use","run","visitor","run","keeper","finish","inspect","run"]],
   "workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading":[["tight","large","inspect","run","roomy","inspect","run"],["east","inspect","run","back","text","west","inspect","run","voice","inspect","run"]],
   "workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation":[["split","sample","run","link","sample","run","clear","link","split","sample","run"],["final","sample","run","middle","sample","run"]],
