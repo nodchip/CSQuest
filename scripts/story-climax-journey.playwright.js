@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-improve-the-valley-plan-by-combining-differences":[["forward","run","back","run"],["spacing","compare","run","width","compare","run"],["first","simulate","run","repeat","run","second","simulate","run"]],
+  "workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step":[["insert","run","insert","run"],["inspect","right","run","inspect","right","inspect","left","inspect","run"],["linear","run","half","run"]],
   "workshop-combine-the-two-small-patterns-into-one-spectrum":[["blocks","run","alternate","run"],["plain","run","rotate","run"],["pattern","compare","run","single","compare","run"]],
   "workshop-check-every-cargo-combination-that-fits-the-cart":[["next","run","rest","run"],["cloth","tools","weigh","run","tools","oil","weigh","run"],["four","count","run","five","count","run","ten","count","run"]],
   "workshop-review-seven-specialized-ways-to-solve-archive-tasks":[["take","run","repair","run"],["ones","run","reverse","run","ones","tens","run"],["inspect","run","bridge","inspect","run"],["a","c","run","b","c","d","run"],["front","run","back","run"],["b","a","check","run","c","check","run"],["short","run","long","run","wrong","run"]],
