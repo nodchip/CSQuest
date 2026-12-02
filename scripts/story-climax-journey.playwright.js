@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-encode-an-accepting-machine-record-as-conditions":[["input:flower", "rules:all", "run", "input:leaf", "run", "rules:noStart", "run", "rules:noEnd", "run"], ["input:flower", "mark:flower", "run", "mark:leaf", "run", "mark:both", "run"], ["rows:3", "width:2", "run", "rows:5", "run", "rows:9", "width:4", "run"]],
+  "workshop-count-work-cells-without-counting-the-read-only-input":[["route:straight", "run", "route:first", "run", "route:second", "run"], ["route:first", "run", "route:second", "run", "route:both", "run"], ["notes:shape", "run", "notes:positions", "run", "notes:full", "run"]],
   "workshop-save-effort-for-the-next-larger-packing-crate":[["n:4", "run", "n:5", "run", "n:9", "run"], ["n:8", "run", "n:9", "run", "n:16", "run"], ["n:8", "fee:2", "run", "n:9", "run", "fee:3", "run", "n:16", "run"]],
   "workshop-count-transitions-per-path-before-counting-all-paths":[["band:even", "run", "band:odd", "run", "band:long", "run"], ["route:left", "run", "route:right", "run", "route:all", "run"], ["n:2", "run", "n:3", "run", "n:4", "run"]],
   "workshop-compare-work-that-outgrows-or-falls-below-a-baseline":[["n:2", "run", "n:8", "run", "n:32", "run"], ["n:2", "work:small", "mark:quarter", "run", "n:8", "run", "n:2", "work:large", "mark:four", "run", "n:8", "run", "work:same", "mark:same", "run"], ["n:8", "bounds:narrow", "run", "n:9", "run", "bounds:fit", "run", "n:32", "run", "n:33", "run"]],

@@ -1,4 +1,4 @@
-# 入力を読む帯と作業に使う帯を分けられました
+# 印を書き足す帯はどれだけ長く要る？
 
 CS2023 の AL-Complexity を扱う。個別の道筋で作業マスを数え、構成を識別する情報と区別した。
 
@@ -10,3 +10,7 @@ CS2023 の AL-Complexity を扱う。個別の道筋で作業マスを数え、�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
+
+## ???????
+
+三つの道で実際に訪れた作業マスを重複なく数え、受理枝の有無と全枝のうちの最大領域を比べる。控えから記号や内部状態を省いたときは、復元候補が複数残ることを確かめる。

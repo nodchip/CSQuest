@@ -1,4 +1,4 @@
-# 受理までの記録を条件の組にできました
+# 灯りがついた道筋を陶板に残そう
 
 CS2023 の AL-Complexity を扱う。受理を表す条件を選び、SATのNP完全性につながる対応を確認した。
 
@@ -11,3 +11,7 @@ CS2023 の AL-Complexity を扱う。受理を表す条件を選び、SATのNP�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
 - [Stephen Cook の公式解説](https://www.claymath.org/library/monographs/MPPc.pdf)
+
+## ???????
+
+花と葉を読んだ道筋から条件に合うものを選び出す。初期条件や受理条件を省いた場合、二枚目に誤った印や複数の印を刻んだ場合を確認する。行と場所を増やす場面で、局所条件の個数がどう増えるかを数える。
