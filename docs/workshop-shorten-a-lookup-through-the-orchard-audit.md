@@ -1,4 +1,4 @@
-# 果樹園の札を短い枝で探せるようになりました
+# 果樹園の枝に札を掛け、見つけやすくしよう
 
 CS2023 の AL-Complexity を扱う。一つの枝を進む探索と、複数の枝や候補を調べる作業の回数を区別した。
 
@@ -11,3 +11,7 @@ CS2023 の AL-Complexity を扱う。一つの枝を進む探索と、複数の�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
 - [AL-Foundational 対応表](coverage-al-foundational.md)
+
+## 操作型での確認
+
+同じ15個の値を異なる順で挿入して探索木を作り、比較経路を取得する。配列、連結リスト、ハッシュの振り分け、最大ヒープの操作は数える単位を区別する。幅優先と深さ優先は同じ木で訪問順、頂点、辺を数える。

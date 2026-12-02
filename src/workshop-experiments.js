@@ -61,6 +61,7 @@ import {workshopFlowCapacityExperiments} from './workshop-flow-capacity-experime
 import {workshopSearchTrialsExperiments} from './workshop-search-trials-experiments.js';
 import {workshopRibbonAndBoundsExperiments} from './workshop-ribbon-and-bounds-experiments.js';
 import {workshopShelfGrowthExperiments} from './workshop-shelf-growth-experiments.js';
+import {workshopOrchardAndGateExperiments} from './workshop-orchard-and-gate-experiments.js';
 import {workshopBridgeAndHarborExperiments} from './workshop-bridge-and-harbor-experiments.js';
 import {workshopLanternTimingExperiments} from './workshop-lantern-timing-experiments.js';
 import {workshopLanternControllerExperiments} from './workshop-lantern-controller-experiments.js';
@@ -330,6 +331,7 @@ const experiments = {
   ...workshopLanternControllerExperiments,
   ...workshopLanternTimingExperiments,
   ...workshopBridgeAndHarborExperiments,
+  ...workshopOrchardAndGateExperiments,
   ...workshopShelfGrowthExperiments,
   ...workshopRibbonAndBoundsExperiments,
   ...workshopSearchTrialsExperiments,

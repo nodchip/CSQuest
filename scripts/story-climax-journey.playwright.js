@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-shorten-a-lookup-through-the-orchard":[["shape:line", "target:15", "run", "shape:even", "run", "target:16", "run", "shape:line", "run"], ["layout:slot", "mix:normal", "run", "layout:list", "run", "layout:buckets", "run", "mix:busy", "run", "layout:queue", "run"], ["rule:find", "run", "rule:wide", "run", "rule:deep", "run"]],
+  "workshop-plan-an-answer-before-the-gates-open":[["roads:20", "run", "roads:30", "run"], ["procedure:all", "run", "procedure:limited", "run", "procedure:smaller", "run"], ["roads:20", "rate:100000", "run", "roads:30", "run", "rate:1000000", "run"]],
   "workshop-read-one-shelf-half-the-shelves-or-all-of-them":[["n:16", "run", "n:32", "run", "n:64", "run"], ["n:64", "run", "n:128", "run"], ["shelf:located", "method:direct", "run", "shelf:ordered", "run", "method:half", "run", "shelf:mixed", "run", "method:walk", "run"]],
   "workshop-count-powers-subsets-and-parade-orders":[["n:4", "run", "n:8", "run"], ["n:16", "run", "n:32", "run", "n:64", "run"], ["n:4", "run", "n:8", "run"]],
   "workshop-save-two-rows-or-keep-the-whole-ribbon-grid":[["pattern:blue", "run", "pattern:reverse", "run", "pattern:red", "run", "pattern:cross", "run"], ["keep:full", "run", "keep:rolling", "run"], ["keep:full", "run", "keep:rolling", "run", "keep:recompute", "run"]],
