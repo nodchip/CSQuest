@@ -1,4 +1,4 @@
-# 帯の模様を覚える表を選び分けられました
+# 二本の帯に共通する色の並びを残そう
 
 CS2023 の AL-Complexity を扱う。長さと並びの違いから、保持する情報と追加計算を選び分けた。
 
@@ -10,3 +10,7 @@ CS2023 の AL-Complexity を扱う。長さと並びの違いから、保持す�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
+
+## 操作型での確認
+
+帯の並びを照合し、同じ長さになることを全表と二行の計算で確かめる。全表をたどった結果と、接頭部分を必要な都度再計算してたどった結果を比べる。
