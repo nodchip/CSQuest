@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,55 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/上から交差して見える糸は、本当に触れているか確かめよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="triangle";
-   await answer([1]);await mustShow("乙には高さ0.1のすき間があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ平面にあるかを先に調べ、その中で三つの辺が囲む領域に入るかを調べます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("両線分で互いに最も近い位置を比較します。甲は投影では交差しますが、実際は高さが0.2違います。乙は同じ点を共有します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("三次元の辺同士は"))throw Error('lesson missing');
+   const id="workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions",lesson="点と三角形の接触には、点が三角形と同じ平面上にあり、その三つの辺が囲む範囲に入ることが必要です",trials=[[[["measure","run"],"接触 触れた"],[["raise","measure","run"],"すき間 0.1"],[["outside","measure","run"],"輪郭 外側"]],[[["measure","run"],"すき間 0.2"],[["lower","measure","run"],"接触 触れた"],[["shorten","measure","run"],"すき間 0.5"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    const pictures=[];
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i>=1){
+      const figure=p.locator('#experiment-picture');
+      if(!(await figure.locator('figcaption').innerText()).trim())throw Error('picture description missing');
+      const picture=await figure.locator('canvas').evaluate(canvas=>canvas.toDataURL());
+      if(pictures.includes(picture))throw Error('picture did not change with the result');
+      pictures.push(picture);
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("触れている所だけ直せたから、幕もするっと通ったね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rigidLanternImpulse} from '../src/workshop-move-a-rigid-lantern-and-calculate-its-twist.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-move-a-rigid-lantern-and-calculate-its-twist";
+ const trials=[[[["push","run"],"進む速さ 右へ1"],[["strong","push","run"],"進む速さ 右へ2"],[["left","push","run"],"進む速さ 左へ2"]],[[["push","run"],"回る速さ 時計回り 2/3"],[["below","push","run"],"回る速さ 反時計回り 2/3"],[["middle","push","run"],"回る速さ 回らない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

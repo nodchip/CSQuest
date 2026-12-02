@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions":[["measure","run","raise","measure","run","outside","measure","run"],["measure","run","lower","measure","run","shorten","measure","run"]],
+  "workshop-move-a-rigid-lantern-and-calculate-its-twist":[["push","run","strong","push","run","left","push","run"],["push","run","below","push","run","middle","push","run"]],
   "workshop-improve-the-valley-plan-by-combining-differences":[["forward","run","back","run"],["spacing","compare","run","width","compare","run"],["first","simulate","run","repeat","run","second","simulate","run"]],
   "workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step":[["insert","run","insert","run"],["inspect","right","run","inspect","right","inspect","left","inspect","run"],["linear","run","half","run"]],
   "workshop-combine-the-two-small-patterns-into-one-spectrum":[["blocks","run","alternate","run"],["plain","run","rotate","run"],["pattern","compare","run","single","compare","run"]],
