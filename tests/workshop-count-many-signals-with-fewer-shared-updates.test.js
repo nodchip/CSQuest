@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {countFewerSharedUpdates} from '../src/workshop-count-many-signals-with-fewer-shared-updates.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-count-many-signals-with-fewer-shared-updates";
+ const trials=[[[["each","record","run"],"帳面に10,000回書いた"],[["local","record","publish","publish","run"],"帳面に2回書いた"]],[[["notice","inspect","run"],"広場は0件、塔では合わせて2,100件"],[["publish","inspect","run"],"広場は1,200件、塔では合わせて2,100件"],[["publish","inspect","run"],"広場は2,100件、塔では合わせて2,100件"]],[[["every","deliver","deliver","deliver","run"],"広場の合計は15,000件"],[["unique","deliver","deliver","deliver","run"],"広場の合計は10,000件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

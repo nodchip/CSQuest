@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-count-many-signals-with-fewer-shared-updates":[["each","record","run","local","record","publish","publish","run"],["notice","inspect","run","publish","inspect","run","publish","inspect","run"],["every","deliver","deliver","deliver","run","unique","deliver","deliver","deliver","run"]],
+  "workshop-let-many-calculators-filter-and-sum-the-tags":[["raw","next","next","next","next","next","run","double","next","next","next","next","next","run"],["repeat","scan","run","empty","scan","run"],["many","place","run","place","place","run","single","run"]],
   "workshop-start-the-right-work-when-a-request-arrives":[["morning","run","arrival","run"],["fill","run","tick","run"],["order","send","run","marks","send","send","send","run"]],
   "workshop-keep-both-ledgers-correct-when-a-room-closes":[["direct","debit","read","run","draft","debit","read","run","credit","seal","read","run"],["debit","reopen","run","debit","credit","seal","reopen","run"],["copy","advance","advance","run","serial","advance","advance","run","lose","run","serial","backup","advance","advance","lose","run"]],
   "workshop-find-which-worker-and-address-to-use":[["send","run","update","send","run"],["room","dispatch","run","desk","dispatch","run","replace","dispatch","run"],["bell","run","scale","run"]],
