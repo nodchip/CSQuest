@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resourcePlacementAndStealing} from '../src/workshop-move-waiting-jobs-to-the-first-free-workbench.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-move-waiting-jobs-to-the-first-free-workbench";
+ const trials=[[[["finish","run"],"全部終わった時刻 8刻"],[["reset","tick","crate","tick","rush","finish","run"],"全部終わった時刻 6刻"]],[[["tick","crate","tick","rush","tick","run"],"急ぎの札 3刻に完了（遅れた）"],[["reset","tick","rush","tick","run"],"急ぎの札 2刻に完了（間に合った）"]],[[["tick","rush","return","run"],"仕事の途中なので右の台はまだ返せない"],[["tick","tick","return","run"],"右の台 返却済み"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

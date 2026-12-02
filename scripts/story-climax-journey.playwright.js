@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-trace-four-rays-against-the-glass-sphere":[["world","run","relative","run"],["center","run","near","edge","run","outer","run"],["scan","run","slide","scan","run"]],
+  "workshop-move-waiting-jobs-to-the-first-free-workbench":[["finish","run","reset","tick","crate","tick","rush","finish","run"],["tick","crate","tick","rush","tick","run","reset","tick","rush","tick","run"],["tick","rush","return","run","tick","tick","return","run"]],
   "workshop-share-the-edge-temperatures-before-the-next-tick":[["right","run","share","right","run"],["share","left","advance","run","right","advance","run"],["share","left","right","advance","compare","run","share","left","right","advance","compare","run"]],
   "workshop-split-the-guilds-logic-puzzle-into-two-cases":[["red","run","noRed","run"],["red","run","noRed","run","noBlue","red","noRed","run"],["white","test","run","plain","test","run"]],
   "workshop-merge-sorted-piles-and-check-when-helpers-pay-off":[["left","right","right","run","reset","left","right","left","right","left","right","run"],["small","one","measure","run","two","measure","run","large","one","measure","run","two","measure","run"],["draft","run","combine","publish","search","run"]],

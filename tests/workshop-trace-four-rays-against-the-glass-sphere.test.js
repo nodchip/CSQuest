@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parallelRaySphereGeometry} from '../src/workshop-trace-four-rays-against-the-glass-sphere.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-four-rays-against-the-glass-sphere";
+ const trials=[[[["world","run"],"光の通る位置 2、2.75、3、3.25"],[["relative","run"],"光の通る位置 0、0.75、1、1.25"]],[[["center","run"],"中央の光 2目盛り"],[["near","edge","run"],"縁の光 3目盛り、一点で触れる"],[["outer","run"],"外側の光 球に届かない"]],[[["scan","run"],"外側の光 球に届かない"],[["slide","scan","run"],"外側の光 3目盛り、一点で触れる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
