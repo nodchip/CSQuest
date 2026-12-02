@@ -1,4 +1,4 @@
-# 門を巡る順を探す仕事と確かめる仕事を分けられました
+# 地図の門を一度ずつ回れるか確かめよう
 
 CS2023 の AL-Complexity を扱う。候補の検証、解の有無を判定する仕事、別の問題からの帰着の条件を区別した。
 
@@ -12,3 +12,7 @@ CS2023 の AL-Complexity を扱う。候補の検証、解の有無を判定す�
 - [AL-Complexity 対応表](coverage-al-complexity.md)
 - [Clay Mathematics Institute の P vs NP](https://www.claymath.org/millennium/p-vs-np/)
 - [Stephen Cook の公式解説](https://www.claymath.org/library/monographs/MPPc.pdf)
+
+## 操作型での確認
+
+候補の重複と地図の辺を検証する。24順の列挙と1順の検証を比較し、道を閉じたときに結論がどう変わるか確かめる。多項式時間帰着と判定法の両方を仮定した場合を後半で扱う。[Clay Mathematics InstituteのP対NP解説](https://www.claymath.org/millennium/p-vs-np/)

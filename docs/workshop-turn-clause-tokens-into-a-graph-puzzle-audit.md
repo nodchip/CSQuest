@@ -1,4 +1,4 @@
-# 条件札を線の問題に写せました
+# 同時に取れない二枚の札をひもで結ぼう
 
 CS2023 の AL-Complexity を扱う。同値の両方向、帰着の向き、変換時間、候補の検証をそろえた。
 
@@ -11,3 +11,7 @@ CS2023 の AL-Complexity を扱う。同値の両方向、帰着の向き、変�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-Complexity 対応表](coverage-al-complexity.md)
 - [Stephen Cook の公式解説](https://www.claymath.org/library/monographs/MPPc.pdf)
+
+## 操作型での確認
+
+変数と否定の衝突をひもで表し、実際に二枚ずつ照合する。元の割当てと独立集合を小例で探索し、反対の印を結び忘れた場合に否定例の答えが変わることを示す。一般の同値は達成解説で扱う。

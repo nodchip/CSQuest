@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-verify-a-trail-without-searching-for-one":[["route:walk", "run", "route:repeat", "run", "route:jump", "run"], ["map:open", "procedure:given", "run", "procedure:all", "run", "map:closed", "procedure:given", "run", "procedure:all", "run"], ["scope:examples", "solver:decide", "run", "scope:all", "solver:check", "run", "solver:decide", "run"]],
+  "workshop-turn-clause-tokens-into-a-graph-puzzle":[["rule:group", "run", "rule:strict", "run"], ["0:火", "1:!火", "2:土", "run", "1:風", "run", "0:風", "1:土", "2:!風", "run"], ["case:possible", "rule:strict", "run", "case:blocked", "run", "rule:group", "run"]],
   "workshop-shorten-a-lookup-through-the-orchard":[["shape:line", "target:15", "run", "shape:even", "run", "target:16", "run", "shape:line", "run"], ["layout:slot", "mix:normal", "run", "layout:list", "run", "layout:buckets", "run", "mix:busy", "run", "layout:queue", "run"], ["rule:find", "run", "rule:wide", "run", "rule:deep", "run"]],
   "workshop-plan-an-answer-before-the-gates-open":[["roads:20", "run", "roads:30", "run"], ["procedure:all", "run", "procedure:limited", "run", "procedure:smaller", "run"], ["roads:20", "rate:100000", "run", "roads:30", "run", "rate:1000000", "run"]],
   "workshop-read-one-shelf-half-the-shelves-or-all-of-them":[["n:16", "run", "n:32", "run", "n:64", "run"], ["n:64", "run", "n:128", "run"], ["shelf:located", "method:direct", "run", "shelf:ordered", "run", "method:half", "run", "shelf:mixed", "run", "method:walk", "run"]],
