@@ -1,4 +1,4 @@
-# 同じ力でも、荷物で車の動きがどう変わるか確かめよう
+# 荷の重さを変えて、荷車を綱で引いてみよう
 
 CS2023 の SPD-Robot を扱う。工房は載せる荷で車の加速が変わることを確かめました。
 
@@ -9,6 +9,10 @@ CS2023 の SPD-Robot を扱う。工房は載せる荷で車の加速が変わ�
 - 固定入力をPythonでも照合。正味の力６Nを２kg・３kgに加えた場合の加速度は3m/s²・2m/s²。
 
 正味の力と全質量が固定された１次元の模型です。実機の動作、摩擦の推定や安全性は評価しません。
+
+## 操作型での確認
+
+質量、一定の引く力、逆向きの抵抗、引き始めるまでの時間から、静止していた車の速度と位置を計算する。実物では力や摩擦が一定かどうかも確認する。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [ACM CS2023 Specialized Platform Development](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm)
