@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {portableAlarmApplicationDesign} from '../src/workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('the player operates and compares results before continuing',()=>{
+ const id="workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests";
+ const trials=[[[["six","run"],"合図の時刻 6時"],[["tick","run"],"目覚まし 鳴っている"],[["stop","run"],"鳴っていた合図を止めた"]],[[["remove","replace","run"],"時計 今の時刻を合わせてください"],[["tick","run"],"今の時刻を合わせるまで合図を待つ"],[["clock","tick","run"],"目覚まし 鳴っている"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

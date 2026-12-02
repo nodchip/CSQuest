@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests":[["six","run","tick","run","stop","run"],["remove","replace","run","tick","run","clock","tick","run"]],
+  "workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces":[["hall","left","right","run","pocket","left","right","run","mirror","left","right","run","wait","wait","run"],["full","solo","run","plain","cut","shared","run","solo","run"]],
   "workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern":[["fault:normal","run","fault:clock","run","fault:lamp","run"],["watch:shared","run","watch:bell","bell:heard","run","bell:silent","run"]],
   "workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample":[["read:1","decide:1","light:1","run","read:2","decide:3","light:3","run","read:3","decide:4","run"],["limit:4","wait:0","run","limit:2","run","wait:1","run"]],
   "workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory":[["first","finish","run","second","run","read","run"],["early","write","read","run","guard","read","run","write","read","run"]],
