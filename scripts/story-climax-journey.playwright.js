@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-labeled-lamps":[["adjust","run","lamp","adjust","run"],["display","run","stamp","run","lamp","stamp","run"],["tag","run","raise","run","ledger","run"]],
+  "workshop-swappable-tools":[["test","run","tint","test","run","log","test","run","tint","test","run"],["before","test","run","after","test","run"],["light","red","run","light","light","run"],["pattern","run","parts","run"]],
   "workshop-inherited-tools":[["light","test","run","record","festival","test","run"],["stop","run","pass","run"],["festival","run","mirror","run"],["festival","run","joined","run"]],
   "workshop-shared-promises":[["unfinished","run","lamp","run","tower","run"],["tower","run","mount","lamp","run"],["lamp","run","unfinished","run","tower","run"],["bare","run","light","run","archive","run"]],
   "workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose":[["watch","run","count","run","incident","run","advance","run"],["request","run","checks","ask","run","recipient","period","ask","run"]],

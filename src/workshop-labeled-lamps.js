@@ -1,4 +1,4 @@
-class Tool {
+export class Tool {
  static count=0;
  constructor(level){
   this.level=level;
@@ -7,7 +7,7 @@ class Tool {
  display(){return 'Tool';}
  stamp(){return 'Tool stamp';}
 }
-class Lamp extends Tool {
+export class Lamp extends Tool {
  display(){return 'Lamp';}
  stamp(){return 'Lamp stamp';}
  adjust(){return 'Adjust';}

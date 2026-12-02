@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSwappableToolsTrials} from '../src/workshop-swappable-tools.js';
@@ -30,4 +31,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-swappable-tools";
+ const trials=[[[["test","run"],"灯火 → 灯火 → 油切れ"],[["tint","test","run"],"青い灯火 → 青い灯火 → 油切れ"],[["log","test","run"],"帳面に残った灯り 青い灯火、青い灯火"],[["tint","test","run"],"帳面に残った灯り 灯火、灯火"]],[[["before","test","run"],"帳面に残った灯り 灯火"],[["after","test","run"],"帳面に残った灯り 青い灯火"]],[[["light","red","run"],"ともした結果 青い灯火"],[["light","light","run"],"ともした結果 青い灯火 → 赤い灯火 → 油切れ"]],[[["pattern","run"],"追加する数 2"],[["parts","run"],"追加する数 1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

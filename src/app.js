@@ -575,8 +575,6 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
-import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
-import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
@@ -7794,14 +7792,7 @@ const operationTrials={
  'fpl-workshop-spirits-and-properties-connect':{button:'workshop-spirits-and-properties-trial',label:'論理結合子で作った条件を調べる',success:'同じ性質を組み合わせ、別の条件で使えました。',run:workshopSpiritsAndPropertiesTrials.connect.run,reference:workshopSpiritsAndPropertiesTrials.connect.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-spirits-and-properties-scope':{button:'workshop-spirits-and-properties-trial',label:'全称と存在の順番を入れ替える',success:'量化の順番で、同じ係が必要になるかを見分けられました。',run:workshopSpiritsAndPropertiesTrials.scope.run,reference:workshopSpiritsAndPropertiesTrials.scope.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-swappable-tools-base':{button:'workshop-swappable-tools-trial',label:'継承と合成で同じ機能を実行する',success:'四つの組合せで、どちらの方式も同じ点灯と記録を行えました。',run:workshopSwappableToolsTrials.base.run,reference:workshopSwappableToolsTrials.base.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-swappable-tools-order':{button:'workshop-swappable-tools-trial',label:'高階関数を重ねる順番を選ぶ',success:'色の確定後に記録し、油切れは記録しませんでした。',run:workshopSwappableToolsTrials.order.run,reference:workshopSwappableToolsTrials.order.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-swappable-tools-swap':{button:'workshop-swappable-tools-trial',label:'状態を保って部品を交換する',success:'灯りの油と同じ記録を保ち、次の色だけを変えられました。',run:workshopSwappableToolsTrials.swap.run,reference:workshopSwappableToolsTrials.swap.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-swappable-tools-tradeoff':{button:'workshop-swappable-tools-trial',label:'設計変更の利点と費用を比較する',success:'色の追加と組合せの費用、接続順を決める必要を比べられました。',run:workshopSwappableToolsTrials.tradeoff.run,reference:workshopSwappableToolsTrials.tradeoff.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-labeled-lamps-access':{button:'workshop-labeled-lamps-trial',label:'宣言型から呼べる操作を調べる',success:'宣言型から使えるメンバーと、実行時の道具を区別できました。',run:workshopLabeledLampsTrials.access.run,reference:workshopLabeledLampsTrials.access.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-labeled-lamps-calls':{button:'workshop-labeled-lamps-trial',label:'実行時に選ぶ処理と静的に選ぶ処理を比べる',success:'Display と Stamp で、処理を選ぶ条件が違うことを確かめました。',run:workshopLabeledLampsTrials.calls.run,reference:workshopLabeledLampsTrials.calls.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-labeled-lamps-storage':{button:'workshop-labeled-lamps-trial',label:'道具ごとの欄と、同じ設計で共有する欄を確かめる',success:'二つの明るさと、型で共有する台数を区別できました。',run:workshopLabeledLampsTrials.storage.run,reference:workshopLabeledLampsTrials.storage.reference,draw:drawNoticeLogicTable},
 
 
 

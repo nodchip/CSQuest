@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLabeledLampsTrials} from '../src/workshop-labeled-lamps.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-labeled-lamps";
+ const trials=[[[["adjust","run"],"この札では明るさの調整を頼めない"],[["lamp","adjust","run"],"明るさを調整できた"]],[[["display","run"],"灯りの名乗り"],[["stamp","run"],"道具の印"],[["lamp","stamp","run"],"灯りの印"]],[[["tag","run"],"札に台数の欄はない"],[["raise","run"],"西の明るさ 3、東の明るさ 4"],[["ledger","run"],"作った台数 2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

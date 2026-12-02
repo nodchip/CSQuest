@@ -28,7 +28,7 @@ const record=log=>next=>()=>{
 };
 const identity=next=>next;
 
-function composed(color,recording){
+export function composed(color,recording){
  const lamp=new Lantern(),log=[];
  const shade=color?tint(color):identity;
  const receipt=recording?record(log):identity;
@@ -39,11 +39,11 @@ function composed(color,recording){
   changeShade(nextColor){take=receipt(tint(nextColor)(()=>lamp.take()));},
  };
 }
-const attempts=lamp=>{
+export const attempts=lamp=>{
  const results=[lamp.take(),lamp.take(),lamp.take()];
  return [results.map(light=>light??'油切れ').join(' → '),(lamp.log??[]).join('、')||'記録なし'];
 };
-const options=[
+export const options=[
  ['なし','なし','Lantern',Lantern,undefined,false],
  ['青','なし','BlueLantern',BlueLantern,'青い',false],
  ['なし','あり','RecordedLantern',RecordedLantern,undefined,true],
@@ -57,15 +57,16 @@ const pairs={
   return [shade,logging,name,inherited[0],assembled[0],inherited[1],assembled[1]];
  }),
 };
-const wiring={
- caption:'どの段階で灯りを記録するか',
- columns:['実行順','最後に受け取る灯り','記録に残る灯り'],
- rows:[['点灯 → 色 → 記録',true],['点灯 → 記録 → 色',false]].map(([label,colorFirst])=>{
+export function wireLantern(colorFirst){
   const lamp=new Lantern(), log=[], take=()=>lamp.take();
   const shade=tint('青い'), receipt=record(log);
   const run=colorFirst?receipt(shade(take)):shade(receipt(take));
-  return [label,run(),log[0]];
- }),
+  return [run(),log[0]];
+}
+const wiring={
+ caption:'どの段階で灯りを記録するか',
+ columns:['実行順','最後に受け取る灯り','記録に残る灯り'],
+ rows:[['点灯 → 色 → 記録',true],['点灯 → 記録 → 色',false]].map(([label,colorFirst])=>[label,...wireLantern(colorFirst)]),
 };
 const changedShade=composed('青い',true);
 const before=changedShade.take();
