@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal":[["wide", "still", "read", "run", "flicker", "read", "run", "narrow", "read", "run"], ["clear", "run", "confirm", "run", "dim", "run", "list", "copy", "run"]],
+  "workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result":[["search", "run", "river", "lend", "run", "borrow", "lake", "tomorrow", "lend", "run"], ["read", "read", "read", "read", "read", "run", "book", "run", "purpose", "run"]],
   "workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo":[["touch", "grip", "run", "glove", "run", "force", "brace", "run", "select", "grip", "run"], ["choose", "run", "confirm", "run", "disconnect", "choose", "confirm", "run", "connect", "stop", "choose", "confirm", "run"]],
   "workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together":[["bridge", "wait650", "ask", "run", "slope", "wait150", "ask", "run"], ["bridge", "ask", "run", "choose", "run", "list", "run"]],
   "workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes":[["look", "run", "confirm", "run", "lost", "run", "list", "run"], ["align", "run", "glare", "run", "lost", "run", "list", "run"]],
