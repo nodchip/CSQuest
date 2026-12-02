@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
-import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
@@ -7653,15 +7651,7 @@ const operationTrials={
  'fpl-workshop-packet-load-parallel':{button:'workshop-packet-load-trial',label:'作業のまとまりと偏りを見比べる',success:'二人で仕事を分けたときに、一番早く終わる組を選べました。',run:workshopPacketLoadTrials.parallel.run,reference:workshopPacketLoadTrials.parallel.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-packet-load-tradeoff':{button:'workshop-packet-load-trial',label:'目的に合わせて組の大きさを選ぶ',success:'一つの組の大きさでは全ての目的が同じにならないことを確かめられました。',run:workshopPacketLoadTrials.tradeoff.run,reference:workshopPacketLoadTrials.tradeoff.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-archive-api-resource':{button:'workshop-archive-api-trial',label:'倉庫の一覧を読み、台帳への書き込みを試す',success:'読む先と書き込む先をそれぞれ指定できました。',run:workshopArchiveApiTrials.resource.run,reference:workshopArchiveApiTrials.resource.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-archive-api-retry':{button:'workshop-archive-api-trial',label:'同じ更新の再送を検証する',success:'再送しても、同じ資源に一件だけ残りました。',run:workshopArchiveApiTrials.retry.run,reference:workshopArchiveApiTrials.retry.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-archive-api-verification':{button:'workshop-archive-api-trial',label:'状態と記録を二つの番号で照合する',success:'保存済みの L1 と未保存の L2 を区別できました。',run:workshopArchiveApiTrials.verification.run,reference:workshopArchiveApiTrials.verification.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-archive-api-automate':{button:'workshop-archive-api-trial',label:'二つの仕組みをつなぐ操作を組む',success:'必要な情報を受け渡して、書いた結果まで確かめられました。',run:workshopArchiveApiTrials.automate.run,reference:workshopArchiveApiTrials.automate.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-joined-batches-fork':{button:'workshop-joined-batches-trial',label:'二つの仕事を始め、終わるまで合流で待つ',success:'二つの部分がそろった時点を見つけられました。',run:workshopJoinedBatchesTrials.fork.run,reference:workshopJoinedBatchesTrials.fork.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-joined-batches-parallel':{button:'workshop-joined-batches-trial',label:'同じ操作を別々の範囲に適用する',success:'重なりのない範囲から二つの部分結果を得られました。',run:workshopJoinedBatchesTrials.parallel.run,reference:workshopJoinedBatchesTrials.parallel.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-joined-batches-unroll':{button:'workshop-joined-batches-trial',label:'繰返しを展開し、余りも計算する',success:'最後の余りを処理して、元の合計を保てました。',run:workshopJoinedBatchesTrials.unroll.run,reference:workshopJoinedBatchesTrials.unroll.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-joined-batches-operator':{button:'workshop-joined-batches-trial',label:'部分結果を結ぶ演算を比較する',success:'足し算と引き算で順の条件が違うことを確かめられました。',run:workshopJoinedBatchesTrials.operator.run,reference:workshopJoinedBatchesTrials.operator.reference,draw:drawNoticeLogicTable},
 
 
 

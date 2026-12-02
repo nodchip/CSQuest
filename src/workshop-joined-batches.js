@@ -1,6 +1,6 @@
-const input=[1,2,3,4,5,6,7,8];
-const square=value=>value*value;
-const sum=values=>values.reduce((total,value)=>total+value,0);
+export const input=[1,2,3,4,5,6,7,8];
+export const square=value=>value*value;
+export const sum=values=>values.reduce((total,value)=>total+value,0);
 const parts=[input.slice(0,4),input.slice(4)].map(group=>{
  const squares=group.map(square);
  return {group,squares,total:sum(squares)};
@@ -20,7 +20,7 @@ const parallel={
  columns:['部分','入力','各要素を二乗','部分の合計'],
  rows:parts.map(({group,squares,total},index)=>[String(index+1),group.join('、'),squares.join('、'),String(total)]),
 };
-function doubled(values){
+export function doubled(values){
  let total=0,i=0;
  for(;i+1<values.length;i+=2)total+=square(values[i])+square(values[i+1]);
  if(i<values.length)total+=square(values[i]);

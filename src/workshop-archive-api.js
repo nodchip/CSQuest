@@ -1,12 +1,12 @@
-const parcels=[{id:'L1',route:'橋'},{id:'L2',route:'森'}];
+export const parcels=[{id:'L1',route:'橋'},{id:'L2',route:'森'}];
 const records=new Map();
-function put(record){
- const code=records.has(record.id)?200:201;
- records.set(record.id,{...record});
+export function put(record,book=records){
+ const code=book.has(record.id)?200:201;
+ book.set(record.id,{...record});
  return code;
 }
-function read(id){
- const record=records.get(id);
+export function read(id,book=records){
+ const record=book.get(id);
  return record?[200,record.route]:[404,'記録なし'];
 }
 const resource={

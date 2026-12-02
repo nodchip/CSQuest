@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopArchiveApiTrials} from '../src/workshop-archive-api.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-archive-api";
+ const trials=[[[["verify","run"],"橋便の控え 記録なし"],[["source","run"],"橋便は橋へ、森便は森へ"],[["copy","verify","run"],"橋便の控え 橋"]],[[["copy","run"],"受け付けの返事 新しく控えを作った"],[["copy","run"],"台帳の記録 1件、橋便の届け先 橋、受け付けの返事 同じ欄へ書き直した"]],[[["bridge","run"],"橋便の届け先 橋"],[["forest","run"],"森便の届け先 記録なし"],[["copy","forest","run"],"森便の届け先 森"]],[[["find","source","copy","check","test","run"],"写した内容の照合 まだ照合できない"],[["reset","source","find","copy","check","closed","test","run"],"台帳に残った便 橋便"],[["open","test","run"],"写した内容の照合 届け先は森"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

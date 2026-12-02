@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopJoinedBatchesTrials} from '../src/workshop-joined-batches.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-joined-batches";
+ const trials=[[[["start","left","join","run"],"全体の広さ 控えが足りない"],[["right","join","run"],"全体の広さ 204"]],[[["measure","run"],"二人の控えの合計 60"],[["split","measure","run"],"二人の控えの合計 204"]],[[["test","run"],"求めた広さ 204"],[["odd","drop","test","run"],"求めた広さ 91"],[["keep","test","run"],"求めた広さ 140"],[["empty","test","run"],"求めた広さ 0"]],[[["add","run"],"計算した数 204"],[["right","add","run"],"計算した数 204"],[["subtract","run"],"計算した数 144"],[["left","subtract","run"],"計算した数 -144"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
