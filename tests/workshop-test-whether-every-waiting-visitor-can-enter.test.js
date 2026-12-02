@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safetyAndLivenessAtGate} from '../src/workshop-test-whether-every-waiting-visitor-can-enter.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-test-whether-every-waiting-visitor-can-enter";
+ const trials=[[[["north","south","run"],"門の中 2人"],[["reset","limit","north","south","run"],"先の旅人が出るまで待つ"]],[[["south","exit","south","exit","run"],"北 0人、南 2人"],[["north","exit","run"],"北 1人、南 2人"]],[[["next","exit","next","exit","run"],"北を呼べる機会 2回"],[["turn","next","exit","run"],"北が通り、待ちが解消した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

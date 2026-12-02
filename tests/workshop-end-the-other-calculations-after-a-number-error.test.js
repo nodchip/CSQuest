@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {coordinatedNumericalFailure} from '../src/workshop-end-the-other-calculations-after-a-number-error.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-end-the-other-calculations-after-a-number-error";
+ const trials=[[[["boxes","divide","run"],"1箱あたり 4束"],[["reset","divide","stop","run"],"西と東 止める合図を受けた"]],[[["west","report","run"],"東の量りがまだ戻っていない"],[["east","report","run"],"二つの量りを返し終えた"]],[[["wait","wait","run"],"締め切りまで返事なし"],[["wait","run"],"締め切り後に到着"],[["reset","reject","wait","run"],"箱を用意できなかったと連絡"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-end-the-other-calculations-after-a-number-error":[["boxes","divide","run","reset","divide","stop","run"],["west","report","run","east","report","run"],["wait","wait","run","wait","run","reset","reject","wait","run"]],
+  "workshop-test-whether-every-waiting-visitor-can-enter":[["north","south","run","reset","limit","north","south","run"],["south","exit","south","exit","run","north","exit","run"],["next","exit","next","exit","run","turn","next","exit","run"]],
   "workshop-stop-the-other-searches-after-finding-the-right-part":[["east","run","west","select","north","run"],["north","east","report","run","step","report","run"],["early","cancel","run","reset","hold","cancel","publish","run"]],
   "workshop-move-four-lanterns-through-three-workbenches":[["step","step","run","step","run"],["single","finish","run","overlap","finish","run"],["parent","parent","helper","run","reset","parent","helper","run"]],
   "workshop-start-the-next-job-with-its-own-results-and-order":[["north","dispatch","run","south","dispatch","run"],["north","north","run","south","run"],["west","local","run","receive","run"]],
