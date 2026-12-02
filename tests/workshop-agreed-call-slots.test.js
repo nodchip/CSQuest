@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAgreedCallSlotsTrials} from '../src/workshop-agreed-call-slots.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-agreed-call-slots";
+ const trials=[[[["run"],"答えが出る口 星"],[["device:wind","run"],"答えが出る口 羽"]],[[["run"],"答え 74"],[["route:aligned","run"],"答え 47"],[["device:wind","run"],"答え 47"]],[[["run"],"返った数 15"],[["tool:tall","run"],"返った数 25"]],[[["begin","run"],"仕事の控え 4、借りた箱 あり"],[["return","run"],"仕事の控え なし、借りた箱 あり"],[["clear","run"],"仕事の控え なし、借りた箱 なし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -8,17 +8,17 @@ function trimmedNames(names){
 function sortedNames(names){
  return [...new Set(names.map(name=>name.trim()).filter(Boolean))].toSorted();
 }
-const suggestions=[
+export const suggestions=[
  {name:'案A',rules:'書き方はそのままで、重なった項目と何も書いていない項目を除く',apply:rawNames},
  {name:'案B',rules:'両端の空白を除き、空欄と重複を除いて元の順番で返す',apply:trimmedNames},
  {name:'案C',rules:'両端の空白、空欄、重複を除いてから名前順に並べる',apply:sortedNames},
 ];
-const fixtures=[
+export const fixtures=[
  {name:'両端の空白と空欄',input:[' lamp',' ','lamp ','path'],expected:['lamp','path']},
  {name:'受付順を保つ',input:['path','lamp','path'],expected:['path','lamp']},
  {name:'空欄だけ',input:[' ',''],expected:[]},
 ];
-function fits(actual,expected){
+export function fits(actual,expected){
  return actual.length===expected.length&&actual.every((name,i)=>name===expected[i]);
 }
 const format=names=>names.length?names.map(name=>`「${name.replaceAll(' ','␠')}」`).join('、'):'なし';

@@ -473,7 +473,7 @@
       }
     },
     "FPL-Code:トピック:Non-core:6": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
       "row_sha256": "decbf7324d7f75ab45a6223ced5db831ad90eee744b95173e20bffde2598ae0d",
@@ -482,11 +482,12 @@
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
-        "tests/workshop-less-machine-work.test.js": "95bc844b0c59fb7d7bec733cf2304219bbafc5d9c939b2745d8d244ba7d01e08"
+        "tests/workshop-less-machine-work.test.js": "54b86a22730cf52a57ac83fcd984f583f49a10d3782fb8bee49d7f8150320363",
+        "src/workshop-machines-and-fair.js": "fd16295ee8b31d7523161890e0fd32819d6cb1843370a249b7aec0aa65b95780"
       }
     },
     "FPL-Code:トピック:Non-core:7": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
       "row_sha256": "97d60fe8e8df0bdc1e3befb6c87e25958dc9f9395e7d61fce68f7b25dd8da11c",
@@ -495,11 +496,12 @@
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
-        "tests/workshop-less-machine-work.test.js": "95bc844b0c59fb7d7bec733cf2304219bbafc5d9c939b2745d8d244ba7d01e08"
+        "tests/workshop-less-machine-work.test.js": "54b86a22730cf52a57ac83fcd984f583f49a10d3782fb8bee49d7f8150320363",
+        "src/workshop-machines-and-fair.js": "fd16295ee8b31d7523161890e0fd32819d6cb1843370a249b7aec0aa65b95780"
       }
     },
     "FPL-Code:トピック:Non-core:10": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
       "row_sha256": "3ffc221adadf94351c05ddb08e22531696f5238f95b7f0a4747a9f3997c6a8e9",
@@ -507,8 +509,9 @@
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
-        "src/workshop-reviewed-suggestions.js": "61aea776c3de22610d55bfa9d642a6972eef8ace230af1e31c6248c57620e2c7",
-        "tests/workshop-reviewed-suggestions.test.js": "db518cbd8cc069689241e08ff6ad84dcafdcd0680eaf561cd9463e14425c517e"
+        "src/workshop-reviewed-suggestions.js": "451aad3c1d0f4329337eb2b852a1e5e19d35aba9a58ea79fea55df8c08cf8122",
+        "tests/workshop-reviewed-suggestions.test.js": "dfa85b3f848ad35dccc7fa65c2657a4bd84220c4bc6490cb922c6c8726b182bc",
+        "src/workshop-machines-and-fair.js": "fd16295ee8b31d7523161890e0fd32819d6cb1843370a249b7aec0aa65b95780"
       }
     },
     "SPD-Game:トピック:KA Core:4a": {

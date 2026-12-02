@@ -576,10 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
-import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
-import {workshopLessMachineWorkTrials} from './workshop-less-machine-work.js';
-import {workshopReviewedSuggestionsTrials} from './workshop-reviewed-suggestions.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -7510,23 +7506,9 @@ const operationTrials={
  "fpl-workshop-three-rule-actions-roles":{button:'workshop-three-rule-actions-trial',label:"三つの仕事に合う操作を選ぶ",success:"操作が返すものの違いが分かりました。",run:workshopThreeRuleActionsTrials.roles.run,reference:workshopThreeRuleActionsTrials.roles.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-three-rule-actions-expression":{button:'workshop-three-rule-actions-trial',label:"式の形と計算結果を比較する",success:"同じ値を表す二つの形を区別できました。",run:workshopThreeRuleActionsTrials.expression.run,reference:workshopThreeRuleActionsTrials.expression.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-three-rule-actions-check":{button:'workshop-three-rule-actions-trial',label:"条件が崩れたときの動きを選ぶ",success:"条件が崩れた地点を確認できました。",run:workshopThreeRuleActionsTrials.check.run,reference:workshopThreeRuleActionsTrials.check.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reviewed-suggestions-request':{button:'workshop-reviewed-suggestions-trial',label:'提案してもらう処理の条件を選ぶ',success:'受付で必要な条件をまとめて伝えられました。',run:workshopReviewedSuggestionsTrials.request.run,reference:workshopReviewedSuggestionsTrials.request.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reviewed-suggestions-compare':{button:'workshop-reviewed-suggestions-trial',label:'提案を実際に試して選ぶ',success:'必要な処理を行い、受付順も保つ提案を選べました。',run:workshopReviewedSuggestionsTrials.compare.run,reference:workshopReviewedSuggestionsTrials.compare.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reviewed-suggestions-review':{button:'workshop-reviewed-suggestions-trial',label:'採用の根拠と追加調査を選ぶ',success:'分かった範囲を、受付の人が分かる形で残せました。',run:workshopReviewedSuggestionsTrials.review.run,reference:workshopReviewedSuggestionsTrials.review.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-less-machine-work-choosing':{button:'workshop-less-machine-work-trial',label:'機械が使える命令を選ぶ',success:'二つの機関で同じ計算に必要な札を選べました。',run:workshopLessMachineWorkTrials.choosing.run,reference:workshopLessMachineWorkTrials.choosing.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-less-machine-work-scheduling':{button:'workshop-less-machine-work-trial',label:'値が使える時刻を調べて発行順を決める',success:'結果を待つ刻を、別の札の発行に使えました。',run:workshopLessMachineWorkTrials.scheduling.run,reference:workshopLessMachineWorkTrials.scheduling.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-less-machine-work-assignment':{button:'workshop-less-machine-work-trial',label:'重なる値に小箱と退避先を割り当てる',success:'二つの小箱に収まらない値だけを棚に置けました。',run:workshopLessMachineWorkTrials.assignment.run,reference:workshopLessMachineWorkTrials.assignment.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-less-machine-work-optimization':{button:'workshop-less-machine-work-trial',label:'変換の根拠と例を選ぶ',success:'元の結果に必要な性質を保つ変換を選べました。',run:workshopLessMachineWorkTrials.optimization.run,reference:workshopLessMachineWorkTrials.optimization.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-agreed-call-slots-abi':{button:'workshop-agreed-call-slots-trial',label:'約束どおりの置き場で数を受け渡す',success:'渡した数と返された答えを、それぞれ決められた場所に置けました。',run:workshopAgreedCallSlotsTrials.abi.run,reference:workshopAgreedCallSlotsTrials.abi.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-agreed-call-slots-agreement':{button:'workshop-agreed-call-slots-trial',label:'規約が一致する場合と食い違う場合を比べる',success:'呼出しの名前と、値を受け渡す場所を分けて調べられました。',run:workshopAgreedCallSlotsTrials.agreement.run,reference:workshopAgreedCallSlotsTrials.agreement.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-agreed-call-slots-dispatch':{button:'workshop-agreed-call-slots-trial',label:'実物の種類を見て頼む手順を選ぶ',success:'同じ式でも実物の種類に応じて入口が変わることを確認できました。',run:workshopAgreedCallSlotsTrials.dispatch.run,reference:workshopAgreedCallSlotsTrials.dispatch.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-agreed-call-slots-memory':{button:'workshop-agreed-call-slots-trial',label:'置き場所ごとの命令と片付け方を選ぶ',success:'三つの置き場所に対する機械の命令を見つけられました。',run:workshopAgreedCallSlotsTrials.memory.run,reference:workshopAgreedCallSlotsTrials.memory.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-two-machine-codes-stages':{button:'workshop-two-machine-codes-trial',label:'翻訳の段階を選ぶ',success:'各段階で必要な情報と、その出力をたどれました。',run:workshopTwoMachineCodesTrials.stages.run,reference:workshopTwoMachineCodesTrials.stages.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-machine-codes-paths':{button:'workshop-two-machine-codes-trial',label:'命令の条件と結果を照合する',success:'異なる命令で同じ条件と処理を表すことを読み取れました。',run:workshopTwoMachineCodesTrials.paths.run,reference:workshopTwoMachineCodesTrials.paths.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-two-machine-codes-linked':{button:'workshop-two-machine-codes-trial',label:'部品をつないだ結果を確認する',success:'呼出し名と定義を結び、三つの入力で確認できました。',run:workshopTwoMachineCodesTrials.linked.run,reference:workshopTwoMachineCodesTrials.linked.reference,draw:drawNoticeLogicTable},
 
 
 
