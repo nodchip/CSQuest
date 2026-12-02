@@ -1,4 +1,4 @@
-# 繰り返し計測した差から、どれくらいの不確かさがあるか読もう
+# 同じ棚で測った二つの時間を、組ごとに比べよう
 
 CS2023 の SE-Validation を扱う。工房は検査で見つかったことと、まだ判断できないことをまとめました。
 
@@ -11,3 +11,7 @@ CS2023 の SE-Validation を扱う。工房は検査で見つかったことと�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [SciPy: ttest_rel and confidence_interval](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html)
+
+## 操作型での確認
+
+8組の模擬標本から平均差、標本標準偏差と自由度7の95％ t 区間を求める。片方の順を反転して対応を崩した効果も計算する。測定順と途中結果に基づく終了条件を変えて推定値を比べる。実機の測定は別途必要。
