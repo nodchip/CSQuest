@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ仕事に使う電気と時間を比べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-energy-balance-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-energy-balance-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare equal computations under different power, time, and electricity intensity';
-   await answer([0]);await mustShow('平均電力が異なります');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('duration was used as energy');
-   await choice(0).click();await answer([1]);await mustShow('720');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('carbon intensity choice not saved');
-   await trial();await mustShow('0.040');await check();
-   await answer([2]);await mustShow('46275回の比較');await check();
-   await answer([1]);await mustShow('同じ入力で同じ結果');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('エネルギー'))throw Error('lesson missing');
+   const id="workshop-energy-balance",lesson="平均電力に稼働時間をかけると消費エネルギーになります",trials=[[[["run"],"使った水 600"],[["wheel:quick","run"],"使った水 480"],[["wheel:strong","run"],"使った水 720"]],[[["run"],"川に戻る濁り 6"],[["wheel:quick","intake:muddy","run"],"川に戻る濁り 14.4"],[["intake:clear","run"],"川に戻る濁り 4.8"]],[[["run"],"袋を見比べた回数 901"],[["method:book","run"],"帳面に書いた件数 1000、帳面で探した回数 1"],[["method:scan","count:many","run"],"袋を見比べた回数 46275"],[["method:book","run"],"帳面に書いた件数 1000、帳面で探した回数 50"]],[[["run"],"ひけた袋 1袋"],[["scope:run","batch:full","run"],"同じ仕事として比べられる はい"],[["scope:build","run"],"道具を作るときの記録 別の調べが必要"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-energy-balance.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じ仕事を終えたか確かめてから比べると、どこで水や手間を使ったか分かるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

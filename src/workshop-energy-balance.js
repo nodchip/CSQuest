@@ -1,9 +1,9 @@
-const workloads=[
+export const workloads=[
  {name:'一定の仕事A',watts:50,seconds:12,grid:100},
  {name:'速い仕事B',watts:80,seconds:6,grid:300},
  {name:'速い仕事C',watts:120,seconds:6,grid:100},
 ];
-const energy=entry=>entry.watts*entry.seconds;
+export const energy=entry=>entry.watts*entry.seconds;
 const power={
  caption:'同じ結果を作る三方式の電力、時間、エネルギー',
  columns:['方式','平均電力 (W)','時間 (秒)','エネルギー (J)'],

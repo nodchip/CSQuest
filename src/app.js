@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
-import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
-import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
@@ -7582,15 +7580,7 @@ const operationTrials={
  'fpl-workshop-joined-definitions-phi':{button:'workshop-joined-definitions-trial',label:'φ で選ぶ値と結果を確かめる',success:'枝が違う場合も、正しい値から結果を作れました。',run:workshopJoinedDefinitionsTrials.phi.run,reference:workshopJoinedDefinitionsTrials.phi.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-joined-definitions-representations':{button:'workshop-joined-definitions-trial',label:'データの矢印と制御の矢印を見分ける',success:'実行の順と値のつながりを、別々に読めました。',run:workshopJoinedDefinitionsTrials.representations.run,reference:workshopJoinedDefinitionsTrials.representations.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-energy-balance-power':{button:'workshop-energy-balance-trial',label:'時間と電力から消費を比べる',success:'速いことと、電気を少なく使うことを区別できました。',run:workshopEnergyBalanceTrials.power.run,reference:workshopEnergyBalanceTrials.power.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-energy-balance-carbon':{button:'workshop-energy-balance-trial',label:'電力量と運転時の排出を比べる',success:'エネルギーが小さい場合と、排出が小さい場合を分けられました。',run:workshopEnergyBalanceTrials.carbon.run,reference:workshopEnergyBalanceTrials.carbon.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-energy-balance-work':{button:'workshop-energy-balance-trial',label:'同じ結果を保つ効率の比較をする',success:'結果を保ったまま、処理の種類と回数を比べられました。',run:workshopEnergyBalanceTrials.work.run,reference:workshopEnergyBalanceTrials.work.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-energy-balance-choose':{button:'workshop-energy-balance-trial',label:'必要な仕事と測定範囲を決める',success:'違う種類の情報を一緒に扱わず、比較する条件を選べました。',run:workshopEnergyBalanceTrials.choose.run,reference:workshopEnergyBalanceTrials.choose.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-reused-call-frames-compare':{button:'workshop-reused-call-frames-trial',label:'三つの処理で結果と枠を比べる',success:'同じ合計が出て、仕事を頼むたび戻り先を残す方法では枠が増えることを確かめました。',run:workshopReusedCallFramesTrials.compare.run,reference:workshopReusedCallFramesTrials.compare.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-call-frames-tail':{button:'workshop-reused-call-frames-trial',label:'call と末尾のジャンプを区別する',success:'この翻訳例で、枠を戻して次の処理へ移れました。',run:workshopReusedCallFramesTrials.tail.run,reference:workshopReusedCallFramesTrials.tail.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-call-frames-arguments':{button:'workshop-reused-call-frames-trial',label:'数だけ写す場合と、同じ箱に書く場合を比べる',success:'答えが同じでも、渡したものに変更が残る場合が分かりました。',run:workshopReusedCallFramesTrials.arguments.run,reference:workshopReusedCallFramesTrials.arguments.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-reused-call-frames-call':{button:'workshop-reused-call-frames-trial',label:'渡す値、戻る場所、返す値を対応させる',success:'呼出しと復帰の間で情報がどう伝わるかを確かめられました。',run:workshopReusedCallFramesTrials.call.run,reference:workshopReusedCallFramesTrials.call.reference,draw:drawNoticeLogicTable},
 
 
 

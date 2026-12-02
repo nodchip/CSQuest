@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopEnergyBalanceTrials} from '../src/workshop-energy-balance.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-energy-balance";
+ const trials=[[[["run"],"使った水 600"],[["wheel:quick","run"],"使った水 480"],[["wheel:strong","run"],"使った水 720"]],[[["run"],"川に戻る濁り 6"],[["wheel:quick","intake:muddy","run"],"川に戻る濁り 14.4"],[["intake:clear","run"],"川に戻る濁り 4.8"]],[[["run"],"袋を見比べた回数 901"],[["method:book","run"],"帳面に書いた件数 1000、帳面で探した回数 1"],[["method:scan","count:many","run"],"袋を見比べた回数 46275"],[["method:book","run"],"帳面に書いた件数 1000、帳面で探した回数 50"]],[[["run"],"ひけた袋 1袋"],[["scope:run","batch:full","run"],"同じ仕事として比べられる はい"],[["scope:build","run"],"道具を作るときの記録 別の調べが必要"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
