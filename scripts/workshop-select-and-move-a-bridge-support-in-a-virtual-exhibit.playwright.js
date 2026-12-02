@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,53 +31,70 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/橋の部品を選び、仮想の展示台で動かそう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="transform";
-   const model=p.locator('#new-reference figure');
-   const projection=model.locator('canvas[aria-hidden=true]');
-   const frame=()=>projection.evaluate(canvas=>canvas.toDataURL());
-   const depth=model.getByRole('button',{name:'\u5965\u3078\u52d5\u304b\u3059'});
-   const grip=model.getByRole('button',{name:'\u6a21\u578b\u3092\u3064\u304b\u3080'});
-   if(!(await depth.isDisabled())||await grip.getAttribute('aria-pressed')!=='false')throw Error('grip initializes in the wrong state');
-   const start=await frame();
-   await grip.focus();
+   const quest=p.locator('[data-board-quest="workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["hold","back","run"],"右 0、上 0、奥 0.5、向き 0度"],[["reset","hold","up","run"],"右 0、上 0.5、奥 0"],[["reset","hold","right","run"],"右 0.5、上 0、奥 0"],[["reset","hold","back","turn","run"],"奥 0.5、向き 45度"]],
+    [[["tool:hand","run"],"つかんだ部品 届かなかった"],[["tool:ray","run"],"手前の支え、部品まで 2歩"],[["tool:list","run"],"奥の梁、部品まで 4歩"]],
+    [[["back","run"],"奥 0、向き 0度、手の状態 手を放している、直前の動き 支えをつかんでいないため動かなかった"],[["hold","back","release","turn","run"],"奥 0.5、向き 0度、手の状態 手を放している、直前の動き 支えをつかんでいないため動かなかった"],[["hold","turn","reset","run"],"奥 0、向き 0度、手の状態 手を放している、直前の動き 支えが元に戻った"]]
+   ];
+   const illustrated=[0, 2];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
    await p.keyboard.press('Space');
-   if(await grip.getAttribute('aria-pressed')!=='true'||await depth.isDisabled())throw Error('keyboard grip did not enable the controls');
-   await depth.click();
-   await model.getByRole('button',{name:'\u53f3\u3078\u56de\u3059' }).click();
-   const pose=await model.getByRole('status').innerText();
-   if(!pose.includes('\u5965 0.5\u3001\u5411\u304d 45\u5ea6')||await frame()===start)throw Error('model pose did not change in three dimensions');
-   await model.getByRole('button',{name:'\u5143\u306e\u4f4d\u7f6e\u306b\u623b\u3059' }).click();
-   if(await frame()!==start||!(await depth.isDisabled()))throw Error('reset did not restore model and grip');
-   await answer([1]);await mustShow("横、上、奥、回転を別々の量として扱います。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("奥行きと向きの入力は別に適用します。模型の中心を軸に回すと中心の位置は変わりません。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("光線で指す操作は離れた物を選べます。手が触れる範囲と区別し、遮られた物や選んだ物が分かるようにします。");await check();
-   await answer([1]);await mustShow("VRやARの操作の設計では、処理の前提と、操作した結果が分かる表示を用意します。この模型では座標と状態を確認してから機器でのテストへ進めます。");
-   await check();
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("三次元の操作では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("どの部品を持っているかが分かりますね。次の人のために、元の位置へ戻しておきます"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
