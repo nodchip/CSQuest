@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {immutableSnapshotsAndAtomicUpdates} from '../src/workshop-publish-a-new-record-without-changing-the-copy-being-read.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-publish-a-new-record-without-changing-the-copy-being-read";
+ const trials=[[[["overwrite","publish","read","run"],"読みかけも、新しく開いた人も九番"],[["copy","publish","read","run"],"読みかけの人は七番、新しい人は九番"]],[[["copy","other","apply","run"],"控えと今の数が違うので見送った"],[["copy","apply","run"],"今の数を確かめて11にした"]],[[["lock","hold","publish","run"],"鍵が戻るまで新版は載らない"],[["release","publish","retire","run"],"新版は載ったが、七番は読み手が使っている"],[["finish","retire","run"],"読み手が閉じたので七番を片づけた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

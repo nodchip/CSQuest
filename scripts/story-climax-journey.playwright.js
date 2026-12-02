@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-publish-a-new-record-without-changing-the-copy-being-read":[["overwrite","publish","read","run","copy","publish","read","run"],["copy","other","apply","run","copy","apply","run"],["lock","hold","publish","run","release","publish","retire","run","finish","retire","run"]],
+  "workshop-see-who-can-finish-while-the-shared-work-progresses":[["a","run","c","a","run"],["rival","attempt","run","own","attempt","run"],["priority","serve","serve","run","arrival","serve","run"]],
   "workshop-return-the-key-before-asking-for-outside-help":[["manual","take","interrupt","run","scope","take","interrupt","run"],["take","copy","ask","run","release","ask","run"],["copy","release","ask","change","take","apply","run","copy","release","ask","take","apply","run"]],
   "workshop-agree-how-to-take-both-keys-before-starting":[["reverse","first","second","run","ordered","first","second","run"],["split","attempt","run","together","attempt","run"],["same","attempt","attempt","run","stagger","attempt","run"]],
   "workshop-raise-the-shared-tally-only-if-the-old-value-matches":[["old","west","east","run","compare","west","east","run"],["east","run","read","east","run"],["mark","look","run","reset","stock","mark","look","run"]],
