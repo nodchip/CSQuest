@@ -428,9 +428,7 @@ import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-w
 import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
 import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
 import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
-import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
-import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
 import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
 import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
@@ -7166,15 +7164,9 @@ const operationTrials={
  "fpl-workshop-send-the-count-to-another-workshop-message":{button:'workshop-send-the-count-to-another-workshop-trial',label:"通信する情報と形式を選ぶ",success:"受け手が集計を始められました。",run:remoteTally.message.run,reference:remoteTally.message.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-count-to-another-workshop-lost":{button:'workshop-send-the-count-to-another-workshop-trial',label:"通信の不確かな結果を区別する",success:"処理の状態を問い合わせられました。",run:remoteTally.lost.run,reference:remoteTally.lost.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-count-to-another-workshop-retry":{button:'workshop-send-the-count-to-another-workshop-trial',label:"再送と重複実行を区別する",success:"荷を一度だけ数えて返信できました。",run:remoteTally.retry.run,reference:remoteTally.retry.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-share-four-jobs-between-two-benches-assign":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"空いた台へ順に割り当てる",success:"二つの台が作業を始めました。",run:twoBenchJobs.assign.run,reference:twoBenchJobs.assign.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-share-four-jobs-between-two-benches-finish":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"条件ごとの完了時刻を求める",success:"最後に終わる台を確認できました。",run:twoBenchJobs.finish.run,reference:twoBenchJobs.finish.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-share-four-jobs-between-two-benches-time":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"並行動作と物理的な同時実行を区別する",success:"進行中と同時に実行中の違いを説明できました。",run:twoBenchJobs.time.run,reference:twoBenchJobs.time.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-which-worker-and-address-to-use-role":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"担当と届け先の対応を設定する",success:"移動した係にも届けられました。",run:workerAddresses.role.run,reference:workerAddresses.role.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-which-worker-and-address-to-use-worker":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"一つのプロセスにある活動を識別する",success:"二つの活動を識別できました。",run:workerAddresses.worker.run,reference:workerAddresses.worker.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-which-worker-and-address-to-use-boundary":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"外から頼む相手と、指示書の中で働く係を分ける",success:"発信元の種類と受け手を整理できました。",run:workerAddresses.boundary.run,reference:workerAddresses.boundary.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-load-the-cart-before-everyone-has-finished-waiting":{button:'workshop-load-the-cart-before-everyone-has-finished-trial',label:"必要な前提だけに合わせて始める",success:"積み込みを早く始められました。",run:cartWorkOrder.waiting.run,reference:cartWorkOrder.waiting.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-load-the-cart-before-everyone-has-finished-release":{button:'workshop-load-the-cart-before-everyone-has-finished-trial',label:"二つの仕事の合流を確かめる",success:"必要な二つの仕事の完了を待てました。",run:cartWorkOrder.release.run,reference:cartWorkOrder.release.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-load-the-cart-before-everyone-has-finished-failure":{button:'workshop-load-the-cart-before-everyone-has-finished-trial',label:"失敗した前提に依存する仕事を保留する",success:"点検が済むまで安全に待てました。",run:cartWorkOrder.failure.run,reference:cartWorkOrder.failure.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-the-machine-in-each-power-mode-defaults":{button:'workshop-verify-the-machine-in-each-power-mode-trial',label:"標準に基づく二つの時刻を点検する",success:"休ませる設定が条件に合うか確かめられました。",run:verifyPowerModes.defaults.run,reference:verifyPowerModes.defaults.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-the-machine-in-each-power-mode-energy":{button:'workshop-verify-the-machine-in-each-power-mode-trial',label:"各状態から電力量を比べる",success:"長く休む時間も含めて比較できました。",run:verifyPowerModes.energy.run,reference:verifyPowerModes.energy.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-the-machine-in-each-power-mode-claim":{button:'workshop-verify-the-machine-in-each-power-mode-trial',label:"改善と認証の証拠を区別する",success:"条件に合った結果を根拠と一緒に伝えられました。",run:verifyPowerModes.claim.run,reference:verifyPowerModes.claim.reference,draw:drawNoticeLogicTable},

@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-load-the-cart-before-everyone-has-finished":[["load","run","tick","load","run"],["tick","load","tick","depart","run","tick","tick","depart","run"],["depart","run","repair","tick","tick","depart","run"]],
+  "workshop-share-four-jobs-between-two-benches":[["right","run","left","run"],["one","run","two","run"],["alternate","run","parallel","run"]],
   "workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional":[["shared","route","run","separate","offer","decline","route","run"],["timetable","run","start","collect","subscribe","pause","mute","timetable","run","resume","run"]],
   "workshop-review-character-agency-and-community-exclusion-in-a-new-game-story":[["assigned","guide","run","distinct","guide","follow","run","carpenter","follow","run"],["tryGate","run","report","run","resolve","tryGate","run"],["count","run","choices","run","listen","run"]],
   "workshop-make-a-daily-web-ferry-task-completable-with-different-inputs":[["west","first","confirm","run","back","east","later","confirm","run"],["slow","request","beat","run","beat","beat","run","broken","request","beat","beat","beat","run","paper","run"]],
