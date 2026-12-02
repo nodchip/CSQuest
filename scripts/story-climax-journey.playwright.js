@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-send-separate-tag-piles-and-sum-the-replies":[["a","bOverlap","c","count","run","b","count","run"],["group","card","run","one","card","group","rule","run"],["receiveA","run","receiveB","receiveC","run"]],
+  "workshop-collect-two-depots-reports-without-waiting-in-line":[["west","tick","east","heading","tick","run","reset","west","east","heading","tick","tick","run"],["small","trip","run","large","trip","run","fast","trip","run"],["wait","partial","run","retry","take","run","take","run"]],
   "workshop-check-when-the-other-bench-can-see-the-writing":[["west","west","east","east","run","reset","west","east","west","east","run"],["west","east","west","east","run","publishWest","publishEast","run"],["flag","take","run","stock","raise","flag","take","run"]],
   "workshop-keep-each-workshops-place-in-a-shared-record":[["west","run","east","run"],["divide","find","run","copy","find","run"],["arrive","run","old","run","review","apply","run"]],
   "workshop-choose-an-interface-for-a-distant-calculation":[["pieces","take","run","lines","take","run","take","run"],["send","run","blue","send","run"],["dispatch","second","fileOrder","run","dispatch","second","fileMark","first","fileMark","run"]],

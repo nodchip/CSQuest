@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {crossSiteParallelReduction} from '../src/workshop-collect-two-depots-reports-without-waiting-in-line.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-collect-two-depots-reports-without-waiting-in-line";
+ const trials=[[[["west","tick","east","heading","tick","run"],"帳面が7刻みでそろった"],[["reset","west","east","heading","tick","tick","run"],"帳面が5刻みでそろった"]],[[["small","trip","run"],"かかった時間は0.2刻み"],[["large","trip","run"],"かかった時間は2.1刻み"],[["fast","trip","run"],"かかった時間は1.1刻み"]],[[["wait","partial","run"],"確認済みは西7。東は未着"],[["retry","take","run"],"東11が届き、合計は18"],[["take","run"],"同じ印の返事は足さず、合計は18"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

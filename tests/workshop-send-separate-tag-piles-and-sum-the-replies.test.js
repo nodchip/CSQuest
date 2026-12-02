@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workerSegmentsAndRouting} from '../src/workshop-send-separate-tag-piles-and-sum-the-replies.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-separate-tag-piles-and-sum-the-replies";
+ const trials=[[[["a","bOverlap","c","count","run"],"札3を二度数えて合計37"],[["b","count","run"],"七枚を一度ずつ数えて合計30"]],[[["group","card","run"],"甲の荷札が三人に届いた"],[["one","card","group","rule","run"],"数え方の知らせが三人に届いた"]],[[["receiveA","run"],"甲だけの小計12"],[["receiveB","receiveC","run"],"三人の小計を足すと30"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
