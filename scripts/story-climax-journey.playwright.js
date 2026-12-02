@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-patterned-notices":[["prefix:on","run","digits:on","color:on","run"],["run","way:one","run","way:ordered","run"],["run","view:colors","run"],["run","kind:order","run","kind:colors","run","set:removed","run"]],
+  "workshop-checked-scripts":[["counts","run","roster","run"],["missing","run","invalid","run","empty","run","normal","run"],["early","run","reset","review","post","run","normal","review","post","run"]],
   "workshop-pipe-status":[["count","read","sort","test","run","reset","read","sort","count","test","run"],["separate","run","mixed","run"],["test","run","whole","test","run","finish","test","run"],["start","start","run","finish","run","next","run"]],
   "workshop-archive-streams":[["read","run","empty","read","run"],["replace","run","reset","append","run"],["read","run","existing","protected","run","missing","protected","run"]],
   "workshop-lantern-facts":[["inspect","run","bridge","inspect","run"],["lit","run","permit","run","all","run"],["bridge","ask","run","publish","ask","run"]],

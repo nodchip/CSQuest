@@ -576,8 +576,6 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
-import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
-import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
@@ -7721,14 +7719,7 @@ const operationTrials={
  'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの知らせがどこから届き、受け取った側が何をするか確かめられました。',run:workshopBriefSignalsTrials.use.run,reference:workshopBriefSignalsTrials.use.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-brief-signals-choose':{button:'workshop-brief-signals-trial',label:'外からの出来事に合う方式を選ぶ',success:'必要な情報に合わせて見回り・通知・記録を選べました。',run:workshopBriefSignalsTrials.choose.run,reference:workshopBriefSignalsTrials.choose.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-checked-scripts-modes':{button:'workshop-checked-scripts-trial',label:'二つの仕事に共通するスクリプトを選ぶ',success:'読み取りと形式の検査を使い回せました。',run:workshopCheckedScriptsTrials.modes.run,reference:workshopCheckedScriptsTrials.modes.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-checked-scripts-failures':{button:'workshop-checked-scripts-trial',label:'例外を種類で分け、空の成功と比べる',success:'二種類の失敗と、空で成功する場合を区別できました。',run:workshopCheckedScriptsTrials.failures.run,reference:workshopCheckedScriptsTrials.failures.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-checked-scripts-publish':{button:'workshop-checked-scripts-trial',label:'検査を終えた結果にだけ切り替える',success:'途中の失敗では古い結果が残る手順を組めました。',run:workshopCheckedScriptsTrials.publish.run,reference:workshopCheckedScriptsTrials.publish.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-patterned-notices-match':{button:'workshop-patterned-notices-trial',label:'決まりに合う行から番号と色を取り出す',success:'見つかった行から番号と色を抜き出せました。',run:workshopPatternedNoticesTrials.match.run,reference:workshopPatternedNoticesTrials.match.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-patterned-notices-order':{button:'workshop-patterned-notices-trial',label:'札を一枚ずつ残し、番号順に並べる',success:'番号で並べたあとも、全部の札が残りました。',run:workshopPatternedNoticesTrials.order.run,reference:workshopPatternedNoticesTrials.order.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-patterned-notices-totals':{button:'workshop-patterned-notices-trial',label:'色と枚数を対応させて数える',success:'色と枚数を対応づけ、同じ札を枚数分数えられました。',run:workshopPatternedNoticesTrials.totals.run,reference:workshopPatternedNoticesTrials.totals.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-patterned-notices-summary':{button:'workshop-patterned-notices-trial',label:'三つのテキスト処理を使い分ける',success:'同じ記録から三つの目的に合う出力を作れました。',run:workshopPatternedNoticesTrials.summary.run,reference:workshopPatternedNoticesTrials.summary.reference,draw:drawNoticeLogicTable},
 
 
  'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'次に動かす係へ渡す作業用の設定を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,reference:workshopCourierEnvironmentTrials.inheritance.reference,draw:drawNoticeLogicTable},

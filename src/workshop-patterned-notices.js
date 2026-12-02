@@ -1,6 +1,6 @@
-const rows=['lamp-A12:blue','lamp-B05:amber','lamp-A02:blue','lamp-A02:blue',
+export const rows=['lamp-A12:blue','lamp-B05:amber','lamp-A02:blue','lamp-A02:blue',
  'burn-A07:blue','lamp-A123:blue','lamp-X88:green'];
-const pattern=/^lamp-([A-Z][0-9]{2}):(blue|amber)$/u;
+export const pattern=/^lamp-([A-Z][0-9]{2}):(blue|amber)$/u;
 const classified=rows.map(line=>[line,pattern.exec(line)]);
 const matched=classified.flatMap(([,match])=>match?[{id:match[1],color:match[2]}]:[]);
 const list=matched.map(({id,color})=>id+':'+color);

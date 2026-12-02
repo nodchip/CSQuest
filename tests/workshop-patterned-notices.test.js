@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopPatternedNoticesTrials} from '../src/workshop-patterned-notices.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-patterned-notices";
+ const trials=[[[["prefix:on","run"],"受け取った札 6枚"],[["digits:on","color:on","run"],"受け取った札 4枚"]],[[["run"],"番号と色 A12（青）、B05（琥珀）、A02（青）、A02（青）"],[["way:one","run"],"札の枚数 3枚"],[["way:ordered","run"],"番号と色 A02（青）、A02（青）、A12（青）、B05（琥珀）"]],[[["run"],"A02 2枚"],[["view:colors","run"],"青 3枚、琥珀 1枚"]],[[["run"],"外した札 3枚"],[["kind:order","run"],"配る順 A02（青）、A02（青）"],[["kind:colors","run"],"青 3枚"],[["set:removed","run"],"青 2枚"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

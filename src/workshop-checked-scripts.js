@@ -1,8 +1,8 @@
-const normal=['bridge,2','forest,1','bridge,4'];
-const invalid=['bridge,2','forest,oops'];
-const prior='以前の確定結果';
+export const normal=['bridge,2','forest,1','bridge,4'];
+export const invalid=['bridge,2','forest,oops'];
+export const prior='以前の確定結果';
 const missing=2,invalidRow=3;
-function task(kind,rows){
+export function task(kind,rows){
  try{
   if(rows===null)throw new Error('ファイルが見つからない',{cause:missing});
   const counts=new Map();
