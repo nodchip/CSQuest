@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parallelCostsAndEnergy} from '../src/workshop-compare-the-time-and-energy-of-many-calculating-benches.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-the-time-and-energy-of-many-calculating-benches";
+ const trials=[[[["benches:1","run"],"使った油 56目盛り"],[["benches:3","run"],"使った油 60目盛り"]],[[["bundle:1","run"],"束を渡す回数 80回"],[["bundle:40","run"],"空いた台 2台"],[["bundle:20","run"],"束を渡す回数 4回"]],[[["reply:1","run"],"記録を確定できる時刻 4刻"],[["reply:4","run"],"記録を確定できる時刻 7刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
