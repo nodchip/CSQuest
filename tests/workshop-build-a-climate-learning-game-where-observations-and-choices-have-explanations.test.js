@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {designClimateSciencePlay} from '../src/workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations.js';
@@ -32,4 +33,19 @@ import {valleyEnergyBalance} from '../src/workshop-build-a-climate-learning-game
 test('same-temperature valley model compares two outward flux values without changing incoming energy',()=>{
  assert.deepEqual(valleyEnergyBalance(false),{incoming:240,outgoing:240,difference:0});
  assert.deepEqual(valleyEnergyBalance(true),{incoming:240,outgoing:234,difference:6});
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations";
+ const trials=[[[["short","run"],"寒かった年 9度"],[["long","run"],"最近八年の平均 12.0度"],[["ridge","run"],"最近八年の平均 10.0度"]],[[["equal","base","run"],"引いた差 0目盛り"],[["retained","changed","run"],"引いた差 6目盛り"],[["oneYear","run"],"峠の二つの平均の違いを説明できない"],[["both","run"],"途中に寒い年もあることを同じ札に記した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

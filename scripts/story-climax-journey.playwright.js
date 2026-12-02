@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-give-a-lantern-game-visual-auditory-and-input-alternatives":[["mute","left","goRight","run","label","goRight","run","right","goLeft","run"],["slow","repeat","tryPull","run","fast","tryPull","run","slow","once","tryPull","run"]],
+  "workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations":[["short","run","long","run","ridge","run"],["equal","base","run","retained","changed","run","oneYear","run","both","run"]],
   "workshop-classify-game-genres-by-their-dominant-actions-and-player-goals":[["explore","search","run","role","promise","run","plan","west","west","run","gather","west","east","run"],["rush","wait","west","run","sign","practice","run","begin","west","east","run"]],
   "workshop-find-and-retest-usability-problems-in-an-original-lantern-game":[["light","run","leave","run"],["exit","rebuild","status","light","leave","run","exit","leave","run","resume","light","run"]],
   "workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches":[["path:steady","quality:detail","caption:same","run","path:uneven","run","quality:adapt","caption:offset","run","caption:same","run"],["route:direct","demand:same","run","route:villages","run","demand:mixed","run"]],

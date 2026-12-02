@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,44 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/谷の気温の記録から、長い変化を考える遊びを作ろう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-
-   const valley=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u6e29\u5ba4\u52b9\u679c\u30ac\u30b9\u304c\u5897\u3048\u305f\u5927\u6c17\u3067\u6bd4\u3079\u308b'})});
-   const balance=valley.getByRole('status');
-   if(!(await balance.innerText()).includes('\u5165\u308b 240\u3001\u51fa\u308b 240\u3001\u5dee 0')) throw new Error('Unexpected initial energy balance');
-   const more=valley.getByRole('button',{name:'\u6e29\u5ba4\u52b9\u679c\u30ac\u30b9\u304c\u5897\u3048\u305f\u5927\u6c17\u3067\u6bd4\u3079\u308b'});
-   await more.press('Space');
-   if(!(await balance.innerText()).includes('\u5165\u308b 240\u3001\u51fa\u308b 234\u3001\u5dee \uff0b6')||(await more.getAttribute('aria-pressed'))!=='true') throw new Error('The constant-temperature radiative balance did not change');
-   await valley.getByRole('button',{name:'\u3082\u3068\u306e\u5927\u6c17\u3067\u6bd4\u3079\u308b'}).press('Space');
-   if(!(await balance.innerText()).includes('\u5165\u308b 240\u3001\u51fa\u308b 240\u3001\u5dee 0')) throw new Error('Could not reset the energy balance');
-   await answer([1]);await mustShow("一つの年の値だけで長い変化を決められません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("長い変化の上に短い変動が重なります。どの期間と条件を比べたかを示します。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("点を得たことだけでなく、別の記録でも科学的な理由を選べるか確かめます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("気候を学ぶ遊びでは、天気の揺れと長い傾向を分け、入るエネルギーと出るエネルギーの釣り合いを模型で動かします"))throw Error('lesson missing');
+   const id="workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations",lesson="一年ごとの気温には短期の変動が重なるため、長期傾向の判断には、場所や測定方法が比較できる数十年の記録を使います",trials=[[[["short","run"],"寒かった年 9度"],[["long","run"],"最近八年の平均 12.0度"],[["ridge","run"],"最近八年の平均 10.0度"]],[[["equal","base","run"],"引いた差 0目盛り"],[["retained","changed","run"],"引いた差 6目盛り"],[["oneYear","run"],"峠の二つの平均の違いを説明できない"],[["both","run"],"途中に寒い年もあることを同じ札に記した"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("寒かった年の札も残そう。八年分を束ねた札と並べれば、どちらも見て考えられるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
