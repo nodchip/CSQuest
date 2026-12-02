@@ -1,4 +1,4 @@
-# 橋の最新の知らせに合わせて案内できました
+# 川橋の知らせを見比べて旅人を案内しよう
 
 CS2023 の AL-SEP を扱う。観測の新しさ、位置の精度、報告の矛盾に応じて案内を変えた。
 
@@ -11,3 +11,7 @@ CS2023 の AL-SEP を扱う。観測の新しさ、位置の精度、報告の�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-SEP 対応表](coverage-al-sep.md)
 - [Dartmouth の状況認識モバイル計算の調査](https://digitalcommons.dartmouth.edu/cs_tr/177/)
+
+## ???????
+
+観測時刻と到着時刻の順が逆になる報告を操作し、どちらが今の案内に使えるか確かめる。同時刻の報告が食い違う場合と、現在地を聞けない場合を比べ、案内に必要な記録を調べる。

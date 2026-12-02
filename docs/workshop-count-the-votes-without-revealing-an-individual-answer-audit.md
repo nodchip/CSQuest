@@ -1,4 +1,4 @@
-# 個人の回答と町全体の傾向を分けられました
+# 元の答えを伏せて配達の希望を集めよう
 
 CS2023 の AL-SEP を扱う。一人の答えを推測できる範囲、集計と、繰り返し公開の費用を分けた。
 
@@ -11,3 +11,7 @@ CS2023 の AL-SEP を扱う。一人の答えを推測できる範囲、集計�
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AL-SEP 対応表](coverage-al-sep.md)
 - [Dwork と Roth の差分プライバシーの資料](https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf)
+
+## ???????
+
+四つの石をすべて試して、元の答えが違っても同じ票が届く例を示す。集計値に無作為化応答の補正を適用し、反復時には独立な引き方を列挙して尤度比を数える。

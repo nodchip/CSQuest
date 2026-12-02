@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-check-when-and-where-the-bridge-report-was-made":[["order:arrived", "run", "order:observed", "run"], ["bridge:open", "place:guess", "run", "bridge:check", "run", "place:ask", "run"], ["notes:enough", "run", "notes:history", "run", "notes:noReport", "run"]],
+  "workshop-count-the-votes-without-revealing-an-individual-answer":[["answer:yes", "run", "answer:no", "run"], ["votes:50", "run", "votes:60", "run", "votes:65", "run"], ["times:1", "run", "times:2", "run", "times:3", "run"]],
   "workshop-dispatch-a-supply-cart-using-times-and-open-roads":[["route:direct", "run", "route:bridge", "run", "route:ridge", "run"], ["mode:queue", "run", "mode:time", "run"], ["report:earlier", "run", "report:check", "run"]],
   "workshop-check-who-can-receive-supplies-and-challenge-a-decision":[["rule:arrival", "run", "rule:share", "run"], ["view:notice", "desk:yes", "run", "view:owner", "desk:no", "run", "desk:yes", "run"], ["rule:arrival", "count:known", "run", "rule:share", "run", "count:reach", "run"]],
   "workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels":[["method:shelves", "run", "method:index", "run"], ["method:shelves", "repeat:3000", "run", "method:index", "run", "repeat:1000", "run"], ["method:shelves", "upkeep:short", "run", "method:index", "run", "upkeep:long", "run"]],
