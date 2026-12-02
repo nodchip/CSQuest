@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {busyCounterServiceMetrics} from '../src/workshop-measure-waiting-and-throughput-at-a-busy-counter.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-waiting-and-throughput-at-a-busy-counter";
+ const trials=[[[["arrive","tick","run"],"終わった受付 0件"],[["tick","run"],"終わった受付 1件"]],[[["arrive","finish","run"],"最後の受付 12刻"],[["two","arrive","finish","run"],"最後の受付 6刻"]],[[["arrive","arrive","finish","run"],"断った荷 4件"],[["reset","arrive","finish","arrive","finish","run"],"断った荷 0件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

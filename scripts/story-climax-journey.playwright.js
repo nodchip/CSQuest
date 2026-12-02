@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-test-the-counter-when-two-workers-write-together":[["readEast","readWest","writeEast","writeWest","run","reset","readEast","writeEast","readWest","writeWest","run"],["readEast","readWest","mark","run","writeEast","writeWest","mark","run"],["writeOnly","scan","run","whole","scan","run"]],
+  "workshop-measure-waiting-and-throughput-at-a-busy-counter":[["arrive","tick","run","tick","run"],["arrive","finish","run","two","arrive","finish","run"],["arrive","arrive","finish","run","reset","arrive","finish","arrive","finish","run"]],
   "workshop-end-the-other-calculations-after-a-number-error":[["boxes","divide","run","reset","divide","stop","run"],["west","report","run","east","report","run"],["wait","wait","run","wait","run","reset","reject","wait","run"]],
   "workshop-test-whether-every-waiting-visitor-can-enter":[["north","south","run","reset","limit","north","south","run"],["south","exit","south","exit","run","north","exit","run"],["next","exit","next","exit","run","turn","next","exit","run"]],
   "workshop-stop-the-other-searches-after-finding-the-right-part":[["east","run","west","select","north","run"],["north","east","report","run","step","report","run"],["early","cancel","run","reset","hold","cancel","publish","run"]],
