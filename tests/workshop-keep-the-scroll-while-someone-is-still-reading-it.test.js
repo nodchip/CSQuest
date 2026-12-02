@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sharedRecordLifetime} from '../src/workshop-keep-the-scroll-while-someone-is-still-reading-it.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-scroll-while-someone-is-still-reading-it";
+ const trials=[[[["borrow","remove","read","run"],"読み手の手元では42を読める"],[["return","run"],"最後の読み手が返したので片づけた"]],[[["lookup","run"],"まだ巻物があり、手元で42を読んだ"],[["remove","lookup","run"],"目印だけがあり、借りられる巻物はない"]],[[["count","returnScroll","run"],"巻物を片づけた"],[["grace","returnScroll","run"],"別の調べ物が終わるまで片づけを待つ"],[["returnDesk","run"],"全員が読み終えたので片づけた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

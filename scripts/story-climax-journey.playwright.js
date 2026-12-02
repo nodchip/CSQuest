@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-keep-the-scroll-while-someone-is-still-reading-it":[["borrow","remove","read","run","return","run"],["lookup","run","remove","lookup","run"],["count","returnScroll","run","grace","returnScroll","run","returnDesk","run"]],
+  "workshop-read-the-latest-entries-and-keep-their-causes":[["update","read","run","deliver","read","run"],["independent","reply","run","origin","run"],["read","run","toEast","toWest","read","run"]],
   "workshop-estimate-how-many-letters-a-small-counter-can-keep":[["two","slow","measure","run","fast","measure","run"],["two","measure","run","unlimited","measure","run"],["two","fast","measure","run","unlimited","measure","run"]],
   "workshop-take-both-drawer-keys-in-the-same-order":[["a","b","a","run","b","run"],["align","a","b","run","a","a","b","b","b","run"],["align","a","b","a","a","run","align","b","a","b","b","run"]],
   "workshop-watch-two-delivery-slots-with-one-dispatcher":[["east","run","west","run","deliver","east","run"],["other","west","run","deliver","west","run"],["request","read","run","heading","tick","read","run"]],

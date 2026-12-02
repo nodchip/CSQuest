@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {storeConsistencyOrders} from '../src/workshop-read-the-latest-entries-and-keep-their-causes.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-latest-entries-and-keep-their-causes";
+ const trials=[[[["update","read","run"],"書き替えは済んだが、別館では1が読めた"],[["deliver","read","run"],"別館でも新しい2が読めた"]],[[["independent","reply","run"],"返事は届いたが、橋の知らせを待つ"],[["origin","run"],"橋の知らせが先に読めるようになった"]],[[["read","run"],"本館は5、別館は8"],[["toEast","toWest","read","run"],"両方の書庫で8を読めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
