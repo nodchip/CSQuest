@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-classify-game-genres-by-their-dominant-actions-and-player-goals":[["explore","search","run","role","promise","run","plan","west","west","run","gather","west","east","run"],["rush","wait","west","run","sign","practice","run","begin","west","east","run"]],
+  "workshop-find-and-retest-usability-problems-in-an-original-lantern-game":[["light","run","leave","run"],["exit","rebuild","status","light","leave","run","exit","leave","run","resume","light","run"]],
   "workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches":[["path:steady","quality:detail","caption:same","run","path:uneven","run","quality:adapt","caption:offset","run","caption:same","run"],["route:direct","demand:same","run","route:villages","run","demand:mixed","run"]],
   "workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules":[["overlay","mark","west","pour","run","swap","cards","mark","west","pour","run"],["race","west","pour","run","study","east","pour","run"]],
   "workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests":[["six","run","tick","run","stop","run"],["remove","replace","run","tick","run","clock","tick","run"]],
