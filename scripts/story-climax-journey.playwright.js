@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-keep-the-original-order-while-work-finishes-out-of-order":[["open","write","close","run","open","close","run"],["red","blue","wait","run","green","wait","wait","run"],["blue","green","red","run","reset","red","blue","green","run"]],
+  "workshop-check-what-must-stay-true-before-publishing-the-total":[["redWest","redEast","check","run","redEast","blueEast","greenWest","check","run"],["one","east","join","run","add","join","run"],["west","publish","run","east","decide","publish","run"]],
   "workshop-test-the-counter-when-two-workers-write-together":[["readEast","readWest","writeEast","writeWest","run","reset","readEast","writeEast","readWest","writeWest","run"],["readEast","readWest","mark","run","writeEast","writeWest","mark","run"],["writeOnly","scan","run","whole","scan","run"]],
   "workshop-measure-waiting-and-throughput-at-a-busy-counter":[["arrive","tick","run","tick","run"],["arrive","finish","run","two","arrive","finish","run"],["arrive","arrive","finish","run","reset","arrive","finish","arrive","finish","run"]],
   "workshop-end-the-other-calculations-after-a-number-error":[["boxes","divide","run","reset","divide","stop","run"],["west","report","run","east","report","run"],["wait","wait","run","wait","run","reset","reject","wait","run"]],

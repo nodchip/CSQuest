@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parallelSpecAndRealTime} from '../src/workshop-keep-the-original-order-while-work-finishes-out-of-order.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-original-order-while-work-finishes-out-of-order";
+ const trials=[[[["open","write","close","run"],"写した数 1"],[["open","close","run"],"写した数 2"]],[[["red","blue","wait","run"],"清書できた札 青"],[["green","wait","wait","run"],"清書できた札 青、緑、赤"]],[[["blue","green","red","run"],"掲示順 青、緑、赤"],[["reset","red","blue","green","run"],"掲示順 赤、青、緑"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

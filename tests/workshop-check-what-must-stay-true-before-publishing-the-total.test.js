@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bulkStageInvariants} from '../src/workshop-check-what-must-stay-true-before-publishing-the-total.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-what-must-stay-true-before-publishing-the-total";
+ const trials=[[[["redWest","redEast","check","run"],"重なった札 赤"],[["redEast","blueEast","greenWest","check","run"],"照合 三枚とも一度ずつ"]],[[["one","east","join","run"],"数えていない札 緑"],[["add","join","run"],"合計 15"]],[[["west","publish","run"],"東の返事を待つ"],[["east","decide","publish","run"],"掲示した合計 15"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
