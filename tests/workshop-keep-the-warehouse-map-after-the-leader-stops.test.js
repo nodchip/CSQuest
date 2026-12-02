@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replicatedStoreAfterFailure} from '../src/workshop-keep-the-warehouse-map-after-the-leader-stops.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-warehouse-map-after-the-leader-stops";
+ const trials=[[[["single","stop","read","run"],"帳面を開ける記録所がない"],[["triple","stop","read","run"],"二か所で確かめ、7を読んだ"]],[[["stop","read","run"],"二か所で確かめ、7を読んだ"],[["write","read","run"],"残った二か所とも9を読めた"]],[[["stopHill","write","run"],"11に変わったかは期限内に確かめられない"],[["restore","read","run"],"復旧後に照合すると、帳面の数は9"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

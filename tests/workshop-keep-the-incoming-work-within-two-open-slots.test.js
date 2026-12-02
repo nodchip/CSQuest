@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buffersPermitsPredicates} from '../src/workshop-keep-the-incoming-work-within-two-open-slots.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-incoming-work-within-two-open-slots";
+ const trials=[[[["offer","offer","offer","run"],"三枚目はまだ受け付けられない"],[["take","offer","run"],"空いた枠に三枚目を置いた"]],[[["take","run"],"棚が空なので、次の札を待つ"],[["offer","other","take","run"],"鈴は鳴ったが、先に別の係が取った"],[["offer","take","run"],"棚を確かめて二枚目を取った"]],[[["bell","take","run"],"鈴が鳴っても空きは2、札は0枚"],[["offer","run"],"空きは1、札は1枚"],[["take","run"],"空きは2、札は0枚に戻った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
