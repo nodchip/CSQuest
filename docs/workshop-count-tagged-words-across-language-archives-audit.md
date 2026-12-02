@@ -1,4 +1,4 @@
-# 言語資料の注釈を比べた
+# 港と山の帳面で言葉の印を数えよう
 
 CS2023 の AI-NLP を扱う。標準コーパスを三目的に割り当て、実際の試験分の集計を比較し、注釈欄の欠測を読む。
 
@@ -13,3 +13,11 @@ CS2023 の AI-NLP を扱う。標準コーパスを三目的に割り当て、�
 - [UD Japanese GSD 2.18 試験分](https://github.com/UniversalDependencies/UD_Japanese-GSD/blob/r2.18/ja_gsd-ud-test.conllu)
 - [WMT19 翻訳課題](https://statmt.org/wmt19/translation-task.html)
 - [Stanford IMDb](https://ai.stanford.edu/~amaas/data/sentiment/index.html)
+
+## ???????
+
+帳面と評価目的を照合し、小数の補助行を除いて印の割合を計算する。空欄のある帳面で形を読み直す例を試す。
+
+- [Universal Dependencies](https://universaldependencies.org/)
+- [WMT19 の翻訳課題](https://www.statmt.org/wmt19/translation-task.html)
+- [Stanford のレビュー分類用資料](https://ai.stanford.edu/~amaas/data/sentiment/)
