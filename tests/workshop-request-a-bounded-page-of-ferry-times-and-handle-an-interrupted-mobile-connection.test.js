@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mobileApiNetworkConstraints} from '../src/workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection";
+ const trials=[[[["read","run"],"届いた便 2件"],[["next","run"],"届いた便 1件"],[["outer","read","run"],"返事 今回の便はない"],[["cut","read","run"],"返事 連絡が途中で途切れた"],[["restore","east","read","run"],"返事 時刻と更新時点が届いた"]],[[["send","run"],"予約の返事 途中で途切れ、結果は分からない"],[["restore","check","run"],"予約の返事 同じ番号の予約が見つかった"],[["send","run"],"台帳に残った予約 1件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

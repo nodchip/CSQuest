@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborWebRequirements} from '../src/workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements";
+ const trials=[[[["open","run"],"案内 今朝の時刻 09:10"],[["cut","open","run"],"案内 昨日の写し 08:50、今の時刻は未確認"],[["empty","open","run"],"案内 控えがなく、今の時刻は未確認"]],[[["present","run"],"予約の案内 この旅人には見せられない"],[["change","run"],"台帳 朝の便のまま"],[["owner","change","run"],"台帳 昼の便に変更した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

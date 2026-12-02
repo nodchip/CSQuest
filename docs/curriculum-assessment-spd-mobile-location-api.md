@@ -13,3 +13,7 @@
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-audit.md)を参照。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-audit.md)を参照。
+
+## 2026-12-03 の操作型教材による再評価
+
+SPD-Mobile の 3a・3c は、東の港の三便を二件と一件に分けて取得し、続きの位置と更新時点を確認した。便が正常に0件だった場合と連絡の途絶を表示で区別し、連絡を戻して再取得できた。予約の返事だけが途絶えた状況では、同じ札の番号で照会し、再送後も台帳に一件だけ残ることを確認した。幅390pxと1280pxのローカルブラウザーで操作・途中再開・結末を確認した。評価対象に操作型の実装と判定テストを加えた。実機の通信や外部サービスの保証は評価対象外とする。
