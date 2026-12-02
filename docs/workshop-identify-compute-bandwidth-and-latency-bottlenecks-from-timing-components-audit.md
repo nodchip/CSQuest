@@ -1,4 +1,4 @@
-# 計算、データを運ぶ時間、返事を待つ時間のどれが大きいか調べよう
+# 三つの工房で、仕事が早く終わる工夫を探そう
 
 CS2023 の SE-Validation を扱う。工房は検査で見つかったことと、まだ判断できないことをまとめました。
 
@@ -11,3 +11,7 @@ CS2023 の SE-Validation を扱う。工房は検査で見つかったことと�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [NERSC: Roofline Performance Model](https://docs.nersc.gov/tools/performance/roofline/)
+
+## 操作型での確認
+
+工房ごとに処理の内訳を変え、一工程を半分にした場合の総時間を計算する。次に札の数と独立した作業の重なりを変え、転送量・応答を待つ時間・計算時間を区別する。実機の処理速度は別途測定する。

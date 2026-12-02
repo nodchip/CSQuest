@@ -1,4 +1,4 @@
-# 旅人が増える時間に、受付の数と費用を見積もろう
+# 祭りの港で、待つ用事を減らそう
 
 CS2023 の SPD-Web を扱う。港は混む前に案内を分け、受付と門の能力、使った時間の費用を記録しました。
 
@@ -11,3 +11,7 @@ CS2023 の SPD-Web を扱う。港は混む前に案内を分け、受付と門�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [ACM CS2023 Specialized Platform Development](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm)
+
+## 操作型での確認
+
+固定の到着数と門・受付の上限を使い、4分間に用事が何件残るか計算する。追加受付の時間、保管、別配信の費用は教材の単価で集計する。
