@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parallelDiffusionBoundary} from '../src/workshop-share-the-edge-temperatures-before-the-next-tick.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-share-the-edge-temperatures-before-the-next-tick";
+ const trials=[[[["right","run"],"右の箱の次の温度 0、0、0"],[["share","right","run"],"右の箱の次の温度 2、0、0"]],[[["share","left","advance","run"],"左右の札がそろうまで待つ"],[["right","advance","run"],"0、2、4、2、0、0"]],[[["share","left","right","advance","compare","run"],"検算 1刻目まで一致"],[["share","left","right","advance","compare","run"],"検算 2刻目まで一致"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
