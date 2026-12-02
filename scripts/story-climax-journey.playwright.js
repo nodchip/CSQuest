@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-keep-a-sleeve-round-while-two-joints-twist":[["apply","run","left","apply","run","half","gentle","apply","run"],["apply","run","turn","apply","run","left","apply","run"]],
+  "workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose":[["smile","apply","run","open","apply","run","relax","apply","run"],["apply","run","follow","apply","run","straight","fixed","apply","run","follow","apply","run","bent","apply","run"]],
   "workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise":[["sample","run","half","sample","run","edge","sample","run"],["reel","run","detail","reel","run","repeat","run"]],
   "workshop-guide-a-flock-with-three-local-steering-rules":[["separate","run","align","run","gather","run"],["measure","run","limit","measure","run","fly","run"]],
   "workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited":[["advance","run","advance","run","advance","run"],["flow","run","flow","run","reset","open","flow","run"]],

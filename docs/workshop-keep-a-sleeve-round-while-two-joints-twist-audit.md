@@ -1,12 +1,11 @@
-# 袖をひねっても筒の丸みが残る方法を選ぼう
+# 袖の丸みを残して腕をひねろう
 
-CS2023 の GIT-Animation を扱う。工房は腕のひねりで丸みを残せる例を確かめ、別に布の変形を試せるようにしました。
+CS2023 の GIT-Animation を扱う。
 
 ## 検証の根拠
 
-- cos60°=.5、sin60°≈.866。２点平均の半径0.5。単位クォータニオンの回転側は平均・正規化すると恒等。移動成分は0。
-
-同軸・並進なしの固定断面です。複数関節の連続面、一般の重み付け、体積の保証、拡大縮小は評価しません。
+- 単位円を±60°または±30°回し、変換した位置の重み付き平均を求める。半々で±60°なら半径0.5、片側だけなら1、半々で±30°なら約0.866。
+- 同軸・並進なしの変換について、単位クォータニオンの二成分を混ぜて正規化し点に適用する。±60°を半々にすると角度0°、片側のみなら+60°で、半径はともに1。布の物理や一般の拡大縮小は扱わない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Kavan et al.: Geometric Skinning with Approximate Dual Quaternion Blending](https://dcgi.fel.cvut.cz/wp-content/wpallimport-dist/publications/pdf/publications-2008-kavan-tog-adqb-paper.pdf)

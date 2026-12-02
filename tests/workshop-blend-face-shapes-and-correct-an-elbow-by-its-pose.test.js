@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {correctiveShapes} from '../src/workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose";
+ const trials=[[[["smile","apply","run"],"頬の印 1.2"],[["open","apply","run"],"頬の印 1.25"],[["relax","apply","run"],"頬の印 1.05"]],[[["apply","run"],"へこみ 0.2"],[["follow","apply","run"],"へこみ 0"],[["straight","fixed","apply","run"],"出っ張り 0.4"],[["follow","apply","run"],"へこみも出っ張りもない"],[["bent","apply","run"],"押し戻した量 0.4"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
