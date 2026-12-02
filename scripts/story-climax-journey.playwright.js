@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-accept-each-warehouse-order-only-once":[["west","run","east","run","changed","run"],["over","confirm","run","fits","confirm","run"],["pay","payAgain","run","cross","run","open","cross","run"]],
+  "workshop-average-deliveries-of-small-and-very-large-values":[["deliver","receive","average","run","deliver","receive","deliver","receive","average","run"],["ordinary","measure","run","exact","measure","run"],["small","local","measure","run","split","measure","run","large","local","measure","run","split","measure","run"]],
   "workshop-trace-four-rays-against-the-glass-sphere":[["world","run","relative","run"],["center","run","near","edge","run","outer","run"],["scan","run","slide","scan","run"]],
   "workshop-move-waiting-jobs-to-the-first-free-workbench":[["finish","run","reset","tick","crate","tick","rush","finish","run"],["tick","crate","tick","rush","tick","run","reset","tick","rush","tick","run"],["tick","rush","return","run","tick","tick","return","run"]],
   "workshop-share-the-edge-temperatures-before-the-next-tick":[["right","run","share","right","run"],["share","left","advance","run","right","advance","run"],["share","left","right","advance","compare","run","share","left","right","advance","compare","run"]],

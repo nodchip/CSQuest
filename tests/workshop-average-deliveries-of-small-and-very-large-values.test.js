@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {producerConsumerExactMean} from '../src/workshop-average-deliveries-of-small-and-very-large-values.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-average-deliveries-of-small-and-very-large-values";
+ const trials=[[[["deliver","receive","average","run"],"三枚そろうまで平均を出さない"],[["deliver","receive","deliver","receive","average","run"],"確定した平均 6"]],[[["ordinary","measure","run"],"基準からの増え方 0"],[["exact","measure","run"],"基準からの増え方 6"]],[[["small","local","measure","run"],"全部で 6刻"],[["split","measure","run"],"全部で 11刻"],[["large","local","measure","run"],"全部で 21刻"],[["split","measure","run"],"全部で 22刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
