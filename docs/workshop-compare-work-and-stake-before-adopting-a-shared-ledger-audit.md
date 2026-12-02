@@ -1,4 +1,4 @@
-# 共同の台帳を支える二つの方式を比べられました
+# 三つの工房で台帳を預かる係を決めよう
 
 CS2023 の AL-SEP を扱う。二つの方式で主に使う資源と参加者の負担を比較し、方式ごとに確かめる条件を選んだ。
 
@@ -12,3 +12,7 @@ CS2023 の AL-SEP を扱う。二つの方式で主に使う資源と参加者�
 - [AL-SEP 対応表](coverage-al-sep.md)
 - [Ethereum の Proof of Work の説明](https://ethereum.org/developers/docs/consensus-mechanisms/pow/)
 - [Ethereum の合意の技術資料](https://ethereum.org/developers/docs/consensus-mechanisms/)
+
+## ???????
+
+計算や預けた札を重みにして提案者のくじを作り、試行と検証、預け札の負担を模型で区別する。記録の不一致がある場合に、取り消しや預け札の減少が次の選出比率をどう変えるか確かめる。

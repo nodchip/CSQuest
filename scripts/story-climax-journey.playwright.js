@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-compare-work-and-stake-before-adopting-a-shared-ledger":[["method:work", "run", "method:pledge", "run"], ["method:work", "run", "method:pledge", "run"], ["rule:return", "run", "rule:loss", "run"]],
+  "workshop-choose-the-gatekeepers-next-action-and-explain-its-goal":[["tool:lamp", "person:near", "run", "person:far", "run", "tool:guide", "person:near", "run", "tool:board", "run"], ["rule:signal", "gate:closed", "run", "rule:reach", "gate:open", "run", "rule:time", "run", "gate:closed", "run"], ["goal:fast", "run", "goal:usual", "run", "goal:deadline", "run"], ["mode:none", "run", "mode:early", "run", "mode:late", "run"]],
   "workshop-check-when-and-where-the-bridge-report-was-made":[["order:arrived", "run", "order:observed", "run"], ["bridge:open", "place:guess", "run", "bridge:check", "run", "place:ask", "run"], ["notes:enough", "run", "notes:history", "run", "notes:noReport", "run"]],
   "workshop-count-the-votes-without-revealing-an-individual-answer":[["answer:yes", "run", "answer:no", "run"], ["votes:50", "run", "votes:60", "run", "votes:65", "run"], ["times:1", "run", "times:2", "run", "times:3", "run"]],
   "workshop-dispatch-a-supply-cart-using-times-and-open-roads":[["route:direct", "run", "route:bridge", "run", "route:ridge", "run"], ["mode:queue", "run", "mode:time", "run"], ["report:earlier", "run", "report:check", "run"]],

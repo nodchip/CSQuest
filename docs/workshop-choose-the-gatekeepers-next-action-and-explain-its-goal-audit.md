@@ -1,4 +1,4 @@
-# 門番が何を見て動き、何を優先するか分かりました
+# 門の案内人形に旅人の道を任せよう
 
 CS2023 の AI-Introduction を扱う。観測と行動を区別し、目的と使える情報から異なる方針を選んだ。
 
@@ -10,3 +10,7 @@ CS2023 の AI-Introduction を扱う。観測と行動を区別し、目的と�
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Introduction 対応表](coverage-ai-introduction.md)
+
+## ???????
+
+環境への反応を持つ道具と案内板を動かす。基準を替えて行動を選び、平均時間、以前の選択、締切を比べる。追加確認に要した時間を含めて所要時間を求める。
