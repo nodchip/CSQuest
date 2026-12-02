@@ -55,6 +55,7 @@ import {workshopLearningNoticesExperiments} from './workshop-learning-notices-ex
 import {workshopImageAndMemoryExperiments} from './workshop-image-and-memory-experiments.js';
 import {workshopShapeTrainingExperiments} from './workshop-shape-training-experiments.js';
 import {workshopRewardRouteExperiments} from './workshop-reward-route-experiments.js';
+import {workshopLanternControllerExperiments} from './workshop-lantern-controller-experiments.js';
 import {workshopClockResourcesExperiments} from './workshop-clock-resources-experiments.js';
 import {workshopCartSignalsExperiments} from './workshop-cart-signals-experiments.js';
 import {workshopArmReachExperiments} from './workshop-arm-reach-experiments.js';
@@ -318,6 +319,7 @@ const experiments = {
   ...workshopArmReachExperiments,
   ...workshopCartSignalsExperiments,
   ...workshopClockResourcesExperiments,
+  ...workshopLanternControllerExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
