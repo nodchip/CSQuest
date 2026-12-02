@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route":[["near","deny","manual","run","near","allow","run","close","run"],["finish","inspect","run","stop","use","run","visitor","run","keeper","finish","inspect","run"]],
+  "workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading":[["tight","large","inspect","run","roomy","inspect","run"],["east","inspect","run","back","text","west","inspect","run","voice","inspect","run"]],
   "workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation":[["split","sample","run","link","sample","run","clear","link","split","sample","run"],["final","sample","run","middle","sample","run"]],
   "workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report":[["send","check","read","run","wait","check","run","wait","check","read","run"],["previous","check","run","partial","check","run","correct","check","keep","run"]],
   "workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel":[["round","run","advance","round","run","advance","square","run"],["round","long","run","advance","run","cards","run"]],
