@@ -31,8 +31,6 @@ import {compareQuantumMeasurements} from "./workshop-combine-hadamard-and-contro
 import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
 import {compareGeneratedPrograms} from "./workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases.js";
 import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
-import {designAccompaniment,drawBellAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
-import {designToolLatency} from "./workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js";
 import {mobileSpecificationsAndTests} from "./workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js";
 import {mobileAugmentedRealityGuidance} from "./workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide.js";
 import {mobileCallAndMessageFlows} from "./workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device.js";
@@ -6223,10 +6221,6 @@ const operationTrials={
  "fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-review":{button:'workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-trial',label:"この判断を試す",success:"今回の比較は、試した実装と入力に対する結果です。",run:compareGeneratedPrograms.review.run,reference:compareGeneratedPrograms.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-observe":{button:'workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-trial',label:"この判断を試す",success:"目的と参照範囲、結果の形式を決めると、次の検査を組み立てられます。",run:validateMockLanguageReply.observe.run,reference:validateMockLanguageReply.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-review":{button:'workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-trial',label:"この判断を試す",success:"欄が読めるかと、書かれた内容に根拠があるかを別に検査します。",run:validateMockLanguageReply.review.run,reference:validateMockLanguageReply.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-observe":{button:'workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-trial',label:"この判断を試す",success:"１分に120拍なら１拍は0.5秒です。拍の位置とそれぞれの休みを保ちます。",run:designAccompaniment.observe.run,reference:designAccompaniment.observe.reference,draw:drawBellAccompaniment},
- "fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-review":{button:'workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-trial',label:"この判断を試す",success:"拍の合わせ方と重ねる音の強さを別に確かめます。",run:designAccompaniment.review.run,reference:designAccompaniment.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-observe":{button:'workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-trial',label:"この判断を試す",success:"応答の速さと、線を再現するのに必要な情報を分けます。より細かな描画も必要な時点を決めます。",run:designToolLatency.observe.run,reference:designToolLatency.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-review":{button:'workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-trial',label:"この判断を試す",success:"応答の時間、決定後の表示、操作を戻す単位はそれぞれ試します。",run:designToolLatency.review.run,reference:designToolLatency.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-observe":{button:'workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-trial',label:"この判断を試す",success:"初めの条件、操作、表示される内容と保存の状態を結びつけます。",run:mobileSpecificationsAndTests.observe.run,reference:mobileSpecificationsAndTests.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-review":{button:'workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-trial',label:"この判断を試す",success:"実行する場所ごとに、起こせる条件と観測の範囲が違います。",run:mobileSpecificationsAndTests.review.run,reference:mobileSpecificationsAndTests.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-observe":{button:'workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-trial',label:"この判断を試す",success:"画面の座標と現地の座標は異なります。端末の動きと追跡の状態を確認します。",run:mobileAugmentedRealityGuidance.observe.run,reference:mobileAugmentedRealityGuidance.observe.reference,draw:drawNoticeLogicTable},
@@ -10045,7 +10039,7 @@ function workshopExperimentMarkup(experiment){
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
  `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
- ${picture?'<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas></figure>':''}
+ ${picture?`<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas>${picture.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}</figure>`:''}
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
  ${observations.length?`<details><summary>作業の記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
  <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
@@ -10094,7 +10088,7 @@ function newQuest(){
  }
  if(experiment){
   if(experiment.picture){
-   const {width,height,pixels,caption,readPixels}=experiment.picture;
+   const {width,height,pixels,caption,readPixels,listen}=experiment.picture;
    const figure=app.querySelector('#experiment-picture');
    const canvas=figure.querySelector('canvas');
    canvas.width=width;
@@ -10106,6 +10100,17 @@ function newQuest(){
     frame.data.set(readPixels?.(canvas.ownerDocument)??pixels);
     context.putImageData(frame,0,0);
    }else canvas.remove();
+   if(listen){
+    const button=figure.querySelector('#experiment-listen');
+    const status=figure.querySelector('#experiment-listen-status');
+    button.onclick=async()=>{
+     button.disabled=true;
+     status.textContent='試聴中です。';
+     try{await listen();status.textContent='試聴が終わりました。';}
+     catch{status.textContent='音を再生できません。拍と強さは表でも確かめられます。';}
+     finally{button.disabled=false;}
+    };
+   }
   }
   const nextConditions=app.querySelector('#experiment-next ul');
   for(const condition of experiment.pending){

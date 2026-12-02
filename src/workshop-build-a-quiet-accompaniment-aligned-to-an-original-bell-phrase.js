@@ -15,7 +15,7 @@ const beatLength=0.5;
 const melody=[660,550,740,0];
 const accompaniment=[330,0,220,0];
 
-function scheduleBellParts(audio,origin,withAccompaniment){
+function scheduleBellParts(audio,origin,withAccompaniment,notes=accompaniment,volume=0.05,scale=1){
  function addNotes(notes,volume){
   notes.forEach((frequency,index)=>{
    if(!frequency)return;
@@ -24,7 +24,7 @@ function scheduleBellParts(audio,origin,withAccompaniment){
    tone.frequency.value=frequency;
    const envelope=audio.createGain();
    envelope.gain.setValueAtTime(0,start);
-   envelope.gain.linearRampToValueAtTime(volume,start+0.02);
+   envelope.gain.linearRampToValueAtTime(volume*scale,start+0.02);
    envelope.gain.linearRampToValueAtTime(0,start+0.26);
    tone.connect(envelope).connect(audio.destination);
    tone.start(start);
@@ -32,7 +32,24 @@ function scheduleBellParts(audio,origin,withAccompaniment){
   });
  }
  addNotes(melody,0.09);
- if(withAccompaniment)addNotes(accompaniment,0.05);
+ if(withAccompaniment)addNotes(notes,volume);
+}
+
+let activeBellPreview;
+export async function playBellPhrase(beats,volume){
+ const previous=activeBellPreview;
+ const audio=new AudioContext();
+ activeBellPreview=audio;
+ try{
+  if(previous&&previous.state!=='closed')previous.close().catch(()=>{});
+  await audio.resume();
+  const notes=melody.map((_,index)=>beats.includes(index+1)?(index<2?330:220):0);
+  scheduleBellParts(audio,audio.currentTime+0.03,true,notes,volume,Math.min(1,0.20/(0.09+volume)));
+  await new Promise(resolve=>setTimeout(resolve,2030));
+ }finally{
+  if(activeBellPreview===audio)activeBellPreview=undefined;
+  if(audio.state!=='closed')await audio.close();
+ }
 }
 
 export async function measureBellAccompaniment(){
@@ -78,17 +95,12 @@ export function drawBellAccompaniment(container,plot){
  listen.type='button';
  listen.textContent='鐘と伴奏を聞く';
  listen.addEventListener('click',async()=>{
-  let audio;
   listen.disabled=true;
   try{
-   audio=new AudioContext();
-   await audio.resume();
-   scheduleBellParts(audio,audio.currentTime+0.03,true);
-   await new Promise(resolve=>setTimeout(resolve,2030));
+   await playBellPhrase([1,3],0.05);
   }catch{
    status.textContent='この環境では音を聞けません。上の表で拍を確かめられます。';
   }finally{
-   if(audio&&audio.state!=='closed')await audio.close();
    listen.disabled=false;
   }
  });

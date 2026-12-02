@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {designToolLatency} from '../src/workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes";
+ const trials=[[[["each","stroke","run"],"描き終わるまで 3拍"],[["last","stroke","run"],"描くときに残った点 1点"],[["batch","stroke","run"],"描くときに残った点 5点、描き直し 1回、描き終わるまで 1拍"]],[[["move","move","run"],"見本の位置 2、仕上げた絵の位置 0"],[["place","run"],"残した置き直し 1回"],[["undo","run"],"見本の位置 0、仕上げた絵の位置 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
