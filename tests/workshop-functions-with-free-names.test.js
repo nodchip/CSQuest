@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopFunctionsWithFreeNamesTrials} from '../src/workshop-functions-with-free-names.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-functions-with-free-names";
+ const trials=[[[["run"],"旅人の月印 工房の印と取り違えた"],[["label:fresh","run"],"旅人の月印 外から来た印のまま"]],[[["run"],"道具を通った回数 1回"],[["turns:two","run"],"道具を通った回数 2回"]],[[["advance","run"],"進めた手順 1回"],[["advance","advance","run"],"進めた手順 3回"],[["advance","run"],"残った札 旅人の札"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

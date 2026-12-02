@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTypesAlongAStepTrials} from '../src/workshop-types-along-a-step.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-types-along-a-step";
+ const trials=[[[["run"],"札の種類 数字"],[["left:signal","run"],"札の種類 台に合わない"]],[[["advance","run"],"今の仕事 2と3を足す、札の種類 数字"],[["advance","run"],"今の仕事 5、札の種類 数字"]],[[["run"],"次に進めるか 答えが出た"],[["card:jam","run"],"次に進めるか 台が札を受け付けない"],[["card:work","run"],"次に進めるか 一手進める"]],[[["run"],"手を進めた後も同じ種類 はい"],[["card:flag","run"],"進んだ後の種類 合図、手を進めた後も同じ種類 はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

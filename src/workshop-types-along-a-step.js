@@ -1,15 +1,15 @@
-const number=value=>({kind:'number',value});
-const flag=value=>({kind:'flag',value});
-const add=(left,right)=>({kind:'add',left,right});
-const choose=(test,yes,no)=>({kind:'choose',test,yes,no});
-function type(term){
+export const number=value=>({kind:'number',value});
+export const flag=value=>({kind:'flag',value});
+export const add=(left,right)=>({kind:'add',left,right});
+export const choose=(test,yes,no)=>({kind:'choose',test,yes,no});
+export function type(term){
  if(term.kind==='number')return '数';
  if(term.kind==='flag')return '真偽';
  if(term.kind==='add')return type(term.left)==='数'&&type(term.right)==='数'?'数':null;
  const yes=type(term.yes);
  return type(term.test)==='真偽'&&yes===type(term.no)?yes:null;
 }
-function next(term){
+export function next(term){
  if(term.kind==='number'||term.kind==='flag')return null;
  if(term.kind==='choose'){
   if(term.test.kind==='flag')return term.test.value?term.yes:term.no;
@@ -33,8 +33,8 @@ function show(term){
  if(term.kind==='add')return `(${show(term.left)} + ${show(term.right)})`;
  return `もし ${show(term.test)} なら ${show(term.yes)}、それ以外なら ${show(term.no)}`;
 }
-const working=choose(flag(true),add(number(2),number(3)),number(0));
-const stuck=add(flag(true),number(1));
+export const working=choose(flag(true),add(number(2),number(3)),number(0));
+export const stuck=add(flag(true),number(1));
 const traces=[];
 for(let term=working;term;term=next(term))traces.push([show(term),type(term)]);
 const typing={

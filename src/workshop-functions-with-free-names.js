@@ -1,14 +1,14 @@
-const v=name=>({kind:'name',name});
+export const v=name=>({kind:'name',name});
 const app=(fn,arg)=>({kind:'app',fn,arg});
-const lam=(parameter,body)=>({kind:'lambda',parameter,body});
-function names(term,includeBound=false){
+export const lam=(parameter,body)=>({kind:'lambda',parameter,body});
+export function names(term,includeBound=false){
  if(term.kind==='name')return new Set([term.name]);
  if(term.kind==='app')return new Set([...names(term.fn,includeBound),...names(term.arg,includeBound)]);
  const found=names(term.body,includeBound);
  if(includeBound)found.add(term.parameter);else found.delete(term.parameter);
  return found;
 }
-function substitute(term,name,replacement){
+export function substitute(term,name,replacement){
  if(term.kind==='name')return term.name===name?replacement:term;
  if(term.kind==='app')return app(substitute(term.fn,name,replacement),substitute(term.arg,name,replacement));
  if(term.parameter===name)return term;
@@ -22,7 +22,7 @@ function substitute(term,name,replacement){
  }
  return lam(parameter,substitute(body,name,replacement));
 }
-function reduce(term){
+export function reduce(term){
  if(term.kind==='name')return null;
  if(term.kind==='lambda'){
   const body=reduce(term.body);
@@ -49,9 +49,9 @@ function reductionRows(term){
  }
  throw new Error('用意した式の簡約が終わりません。');
 }
-const capture=app(lam('x',lam('y',v('x'))),v('y'));
+export const capture=app(lam('x',lam('y',v('x'))),v('y'));
 const applyTwice=lam('f',lam('x',app(v('f'),app(v('f'),v('x')))));
-const twice=app(app(applyTwice,lam('z',v('z'))),v('a'));
+export const twice=app(app(applyTwice,lam('z',v('z'))),v('a'));
 const bindings={
  caption:'渡すものの中にある自由な名前が、別の目印に結び付かないようにする',
  columns:['段階','式'],

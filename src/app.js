@@ -502,10 +502,6 @@ import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
-import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
-import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
-import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
-import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7402,21 +7398,6 @@ const operationTrials={
  "fpl-workshop-same-choice-after-mapping-mappings":{button:'workshop-same-choice-after-mapping-trial',label:"値を写す前後の選択を比べる",success:"型の情報を使う場合の反例も確認できました。",run:workshopSameChoiceAfterMappingTrials.mappings.run,reference:workshopSameChoiceAfterMappingTrials.mappings.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-same-choice-after-mapping-theorem":{button:'workshop-same-choice-after-mapping-trial',label:"値の対応を使って結果を導く",success:"手本の結果から、同じ側を返す理由を説明できました。",run:workshopSameChoiceAfterMappingTrials.theorem.run,reference:workshopSameChoiceAfterMappingTrials.theorem.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-same-choice-after-mapping-limits":{button:'workshop-same-choice-after-mapping-trial',label:"型から判断できる範囲を選ぶ",success:"推論を使える前提を確認できました。",run:workshopSameChoiceAfterMappingTrials.limits.run,reference:workshopSameChoiceAfterMappingTrials.limits.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-proofs-and-sized-rows-correspondence":{button:'workshop-proofs-and-sized-rows-trial',label:"命題に対応する型を選ぶ",success:"命題に合う値の形が分かりました。",run:workshopProofsAndSizedRowsTrials.correspondence.run,reference:workshopProofsAndSizedRowsTrials.correspondence.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-proofs-and-sized-rows-proof":{button:'workshop-proofs-and-sized-rows-trial',label:"証拠の組を取り出して作り直す",success:"二つの証拠を使って新しい組にできました。",run:workshopProofsAndSizedRowsTrials.proof.run,reference:workshopProofsAndSizedRowsTrials.proof.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-proofs-and-sized-rows-lengths":{button:'workshop-proofs-and-sized-rows-trial',label:"列の型と受け取った数を照合する",success:"数に依存する型を選べました。",run:workshopProofsAndSizedRowsTrials.lengths.run,reference:workshopProofsAndSizedRowsTrials.lengths.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-proofs-and-sized-rows-packageRows":{button:'workshop-proofs-and-sized-rows-trial',label:"数と列を対応する組にする",success:"開いたときに、数と列を一緒に受け取れるようになりました。",run:workshopProofsAndSizedRowsTrials.packageRows.run,reference:workshopProofsAndSizedRowsTrials.packageRows.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-types-along-a-step-typing":{button:'workshop-types-along-a-step-trial',label:"部分から式全体の型を確かめる",success:"型の判断の規則が分かりました。",run:workshopTypesAlongAStepTrials.typing.run,reference:workshopTypesAlongAStepTrials.typing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-types-along-a-step-trace":{button:'workshop-types-along-a-step-trial',label:"一段ずつ進み、各段階の型を比べる",success:"型を保ったまま値が得られました。",run:workshopTypesAlongAStepTrials.trace.run,reference:workshopTypesAlongAStepTrials.trace.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-types-along-a-step-progress":{button:'workshop-types-along-a-step-trial',label:"型が合う式の進行を示す",success:"どの形でも値になるか次へ進むと分かりました。",run:workshopTypesAlongAStepTrials.progress.run,reference:workshopTypesAlongAStepTrials.progress.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-types-along-a-step-preservation":{button:'workshop-types-along-a-step-trial',label:"各実行規則で型を保つ理由を選ぶ",success:"進行と保存をそれぞれ説明できました。",run:workshopTypesAlongAStepTrials.preservation.run,reference:workshopTypesAlongAStepTrials.preservation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-induction-through-trees-base":{button:'workshop-induction-through-trees-trial',label:"一つの葉で証明を始める",success:"一番小さな形で性質を示せました。",run:workshopInductionThroughTreesTrials.base.run,reference:workshopInductionThroughTreesTrials.base.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-induction-through-trees-combine":{button:'workshop-induction-through-trees-trial',label:"小さい式の性質を組み合わせる",success:"二つから全体へ性質をつなげました。",run:workshopInductionThroughTreesTrials.combine.run,reference:workshopInductionThroughTreesTrials.combine.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-induction-through-trees-examples":{button:'workshop-induction-through-trees-trial',label:"組み立てた性質を実行例で確かめる",success:"固定の実行も性質と一致しました。",run:workshopInductionThroughTreesTrials.examples.run,reference:workshopInductionThroughTreesTrials.examples.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-induction-through-trees-scope":{button:'workshop-induction-through-trees-trial',label:"任意の式に通用する範囲を決める",success:"証明が使える構文の範囲を確認できました。",run:workshopInductionThroughTreesTrials.scope.run,reference:workshopInductionThroughTreesTrials.scope.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-functions-with-free-names-bindings":{button:'workshop-functions-with-free-names-trial',label:"手順の中で使う名前を変え、値を渡す",success:"自由な名前を保って簡約できました。",run:workshopFunctionsWithFreeNamesTrials.bindings.run,reference:workshopFunctionsWithFreeNamesTrials.bindings.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-functions-with-free-names-construction":{button:'workshop-functions-with-free-names-trial',label:"二度適用する関数の式を組む",success:"受け取るものと適用する順を選べました。",run:workshopFunctionsWithFreeNamesTrials.construction.run,reference:workshopFunctionsWithFreeNamesTrials.construction.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-functions-with-free-names-evaluation":{button:'workshop-functions-with-free-names-trial',label:"式を正規形まで簡約する",success:"簡約を続けて最後の式を確かめられました。",run:workshopFunctionsWithFreeNamesTrials.evaluation.run,reference:workshopFunctionsWithFreeNamesTrials.evaluation.reference,draw:drawNoticeLogicTable},
 
 
 

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopProofsAndSizedRowsTrials} from '../src/workshop-proofs-and-sized-rows.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-proofs-and-sized-rows";
+ const trials=[[[["run"],"関所の受け取り もう一枚の印が必要"],[["seal:both","run"],"関所の受け取り 印がそろった"],[["rule:either","seal:water","run"],"関所の受け取り 水の印を受け取った"]],[[["first","run"],"控えの並び 灯り"],[["second","run"],"控えの並び 灯り → 水"]],[[["run"],"並べた灯り 2個"],[["count:three","run"],"並べた灯り 3個"],[["count:empty","run"],"並べた灯り 0個"]],[[["run"],"包んだ結果 数が合わず包めない"],[["count:two","run"],"包んだ結果 荷札2と灯り2個を受け取った"],[["count:empty","size:empty","run"],"包んだ結果 荷札0と灯り0個を受け取った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

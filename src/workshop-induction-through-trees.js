@@ -1,10 +1,10 @@
-function value(expr){
+export function value(expr){
  return typeof expr==='number'?expr:value(expr[0])+value(expr[1]);
 }
-function leaves(expr){
+export function leaves(expr){
  return typeof expr==='number'?1:leaves(expr[0])+leaves(expr[1]);
 }
-function boost(expr){
+export function boost(expr){
  return typeof expr==='number'?expr+1:expr.map(boost);
 }
 const examples={

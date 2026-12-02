@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-functions-with-free-names":[["run","label:fresh","run"],["run","turns:two","run"],["advance","run","advance","advance","run","advance","run"]],
+  "workshop-induction-through-trees":[["run","leaf:four","run"],["run","join:both","run"],["run","tree:three","run"],["run","rule:times","run"]],
+  "workshop-types-along-a-step":[["run","left:signal","run"],["advance","run","advance","run"],["run","card:jam","run","card:work","run"],["run","card:flag","run"]],
+  "workshop-proofs-and-sized-rows":[["run","seal:both","run","rule:either","seal:water","run"],["first","run","second","run"],["run","count:three","run","count:empty","run"],["run","count:two","run","count:empty","size:empty","run"]],
   "workshop-rules-and-storage":[["run","sign:include","run","expression:missing","run"],["write","run","read","add","run","write","run"],["run","room:inside","run"],["run","start:empty","run"]],
   "workshop-four-views-of-rules":[["advance","run","advance","run"],["run","start:one","run","start:two","run","start:three","run"],["run","goal:two","run"],["run","card:note","run"]],
   "workshop-preserved-receipts":[["run","moment:middle","run"],["run","update:good","run"],["empty","run","full","move","run","move","move","run"],["run","update:move","run"]],
