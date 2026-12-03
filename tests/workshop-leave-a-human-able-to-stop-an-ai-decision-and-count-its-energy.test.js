@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CouncilOversightAndEnergy} from '../src/workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy";
+ const trials=[[[["run"],"まだ確かめていない"],[["handoff:worker","run"],"係が照合した"],[["handoff:home","run"],"受け取れる時刻を選べた"]],[[["run"],"そのまま便が出た"],[["policy:edit","run"],"係が送り先を訂正した"],[["problem:unknown","run"],"止める手段がなく便が出た"],[["policy:stop","run"],"確認できるまで便を止めた"]],[[["run"],"全部で使った量 6"],[["crew:short","run"],"全部で使った量 3"],[["crew:other","run"],"全部で使った量 7"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

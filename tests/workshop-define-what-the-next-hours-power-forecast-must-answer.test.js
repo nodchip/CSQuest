@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PowerForecastProblem} from '../src/workshop-define-what-the-next-hours-power-forecast-must-answer.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-define-what-the-next-hours-power-forecast-must-answer";
+ const trials=[[[["run"],"後から同じ家の実測と比べられる"],[["field:town","run"],"町のほかの家を測った記録がない"],[["field:peak","run"],"この帳面の平均からは決められない"]],[[["run"],"昨日の使い方を今日の目安にする"],[["record:week","run"],"先週の使い方を今日の目安にする"],[["record:later","run"],"一刻を終えた後に届く"]],[[["run"],"見込んだ量と実際の量の差の平均 0"],[["focus:busy","run"],"ずれの大きさの平均 1"],[["method:week","run"],"ずれの大きさの平均 2"],[["focus:all","run"],"少なすぎた刻 1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

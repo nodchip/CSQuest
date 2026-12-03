@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SharedFoundationModels} from '../src/workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone";
+ const trials=[[[["run"],"注文に合った札 0／2"],[["guide:task","run"],"注文に合った札 2／2"],[["job:sort","run"],"道の棚、荷の棚"],[["guide:none","run"],"保留の棚"]],[[["run"],"時刻は不明"],[["job:sort","run"],"保留の棚"],[["guide:more","run"],"道の棚"],[["job:note","run"],"朝の鐘に橋が開く"]],[[["run"],"台の数 2"],[["plan:same","run"],"台の数 1"],[["plan:check","run"],"両方の仕事で試した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

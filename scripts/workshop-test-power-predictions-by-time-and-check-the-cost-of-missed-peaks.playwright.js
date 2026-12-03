@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,60 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="month";
-   await answer([1]);await mustShow("６月だけからは７月の優劣を決められません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("時刻の使われ方が変わると誤差の順も変わります。選ぶために使った期間と後の試験を分けます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("新たな高負荷に過去の値が追いつかず、この例ではどちらも15時間中14時間が過小でした。");await check();
-   await answer([2]);await mustShow("予測の誤りと運用の結果は、別の記録や他世帯でも確かめます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("予測が平均で合っていても"))throw Error('lesson missing');
+   const id="workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks",lesson="UCIの一世帯で、前日の同時刻と1週前の同時刻を使う予測を比較します",trials=[[[["run"],"ずれの大きさの平均 0.5092"],[["method:week","run"],"ずれの大きさの平均 0.4838"],[["period:test","run"],"ずれの大きさの平均 0.5020"],[["method:day","run"],"ずれの大きさの平均 0.4287"]],[[["run"],"見込みから実際を引いた平均 0.0176"],[["scope:peak","run"],"見込みから実際を引いた平均 -1.4153"],[["method:week","run"],"見込みから実際を引いた平均 -1.4501"],[["scope:all","run"],"見込みから実際を引いた平均 0.0683"]],[[["run"],"備えが足りなかった時間 14／15"],[["reserve:one","run"],"備えが足りなかった時間 12／15"],[["reserve:two","run"],"備えが足りなかった時間 4／15"],[["method:week","reserve:one","run"],"備えが足りなかった時間 10／15"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===1&&j===0){
+      const canvas=p.locator('#experiment-picture canvas');
+      const rendered=await canvas.evaluate(element=>{
+       const pixels=element.getContext('2d').getImageData(0,0,element.width,element.height).data;
+       const colors=new Set();
+       for(let x=0;x<pixels.length;x+=4){
+        if(pixels[x+3])colors.add(pixels.slice(x,x+3).join(','));
+        if(colors.size>2)return true;
+       }
+       return colors.size>=2;
+      });
+      if(!rendered)throw Error('experiment canvas is blank');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("普段のずれは小さくても、灯りを多く使った時間には足りなかったね。予備を足したあとも、足りない時間が四回残る例を帳面に書こう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

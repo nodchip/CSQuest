@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ImageDraftLimits} from '../src/workshop-use-an-image-generator-for-a-draft-and-check-relationships.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-use-an-image-generator-for-a-draft-and-check-relationships";
+ const trials=[[[["run"],"数は注文どおりか 合わない"],[["draft:wide","run"],"左右は注文どおりか 合わない"],[["request:gate","run"],"左／右 2／1"]],[[["run"],"飾りの雰囲気を相談できる"],[["use:repair","run"],"灯りをつける前に注文と照合する"],[["draft:checked","run"],"注文に合わせて灯りをつけられる"],[["request:gate","run"],"左／右 1／2"]],[[["run"],"数と左右が注文に合った絵 1／2"],[["plan:individual","run"],"数と左右が注文に合った絵 2／2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,12 +1,10 @@
-# 描いている場所から、文の必要な語を参照した
+# 言葉を見ながら下絵の灯りを描こう
 
-CS2023 の AI-SEP を扱う。潜在表現から画像への流れを読み、文の条件付けを attention で計算し、結果を照合する。
+CS2023 の AI-SEP を扱う。
 
 ## 検証の根拠
 
-- Stable Diffusion v1-4 のモデルカードで、テキストエンコーダ出力を潜在拡散の U-Net にクロスアテンションで渡す流れを確認。教材計算は softmax(ln2,0)=(2/3,1/3)、値6。
-
-少数の値の固定模型。モデルの実行、重みの解釈の十分性、実用の精度や計算量は評価しない。
+Rombachらの潜在拡散とStable Diffusion v1-4の資料を参照。2値softmaxと加重混合を実行し、位置と明るさを描画する。実際の生成、ことばと色が一致する度合いの評価は扱わない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Stable Diffusion v1-4 モデルカード](https://huggingface.co/CompVis/stable-diffusion-v1-4)

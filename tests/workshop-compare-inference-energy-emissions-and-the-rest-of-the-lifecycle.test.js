@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CouncilInferenceEnergy} from '../src/workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle";
+ const trials=[[[["run"],"頼まれた仕事に使う灯り 0.002"],[["task:image","run"],"頼まれた仕事に使う灯り 2.907"],[["count:large","run"],"この灯りを作るときの煙の見込み 11.6280"],[["location:far","run"],"この灯りを作るときの煙の見込み 2.9070"]],[[["run"],"二つの仕事に使う灯り 2.927"],[["request:large","run"],"今日の備えで足りるか 足りない"]],[[["run"],"今回頼まれた仕事についてはなし"],[["scope:train","run"],"台を調整する間の灯り"],[["scope:full","run"],"台を調整する灯り、材料、設備、冷やす水"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

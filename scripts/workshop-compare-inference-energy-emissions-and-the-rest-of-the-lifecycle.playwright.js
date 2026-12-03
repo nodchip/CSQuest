@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="inference";
-   await answer([1]);await mustShow("条件やモデルを変えると値も変わり得ます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("これは論文で比較したモデルと環境の平均です。働きが違う作業は、必要な出力も合わせて比べます。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("１万回は1,000回の10組なので29.07 kWhです。仮定した排出原単位0.4を掛けて11.628 kg CO₂eです。");await check();
-   await answer([2]);await mustShow("モデルの環境影響を比べるには、何を含むかを整理し、同じ仕事に使う総量を調べます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("AI の環境影響を分析するときは"))throw Error('lesson missing');
+   const id="workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle",lesson="Luccioni らが測った1,000件当たりの平均は、テキスト分類0.002 kWh、画像生成2.907 kWhでした",trials=[[[["run"],"頼まれた仕事に使う灯り 0.002"],[["task:image","run"],"頼まれた仕事に使う灯り 2.907"],[["count:large","run"],"この灯りを作るときの煙の見込み 11.6280"],[["location:far","run"],"この灯りを作るときの煙の見込み 2.9070"]],[[["run"],"二つの仕事に使う灯り 2.927"],[["request:large","run"],"今日の備えで足りるか 足りない"]],[[["run"],"今回頼まれた仕事についてはなし"],[["scope:train","run"],"台を調整する間の灯り"],[["scope:full","run"],"台を調整する灯り、材料、設備、冷やす水"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("頼む回数と灯りの出どころで煙の量が変わったね。台を調整するときの灯りや、冷やす水の記録も別に探そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

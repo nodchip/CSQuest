@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="study";
-   await answer([1]);await mustShow("この数は一つの区分で３製品のうち最大だった値です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("研究は、組み合わせた区分ごとの誤りを明らかにしました。最大値と製品ごとの値、実測結果と原因の推定を分けます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("公平な精度だけで用途が正当化されるとは限りません。必要性と人の選択、分類の範囲を調べます。");await check();
-   await answer([1]);await mustShow("利用者が理解できるか、説明が実際の予測に沿っているか、集団別の成績も別々に調べます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("AI の社会的影響を分析するときは"))throw Error('lesson missing');
+   const id="workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it",lesson="交差する属性別の集計は、全体集計に隠れる誤りを見つけるために使います",trials=[[[["run"],"間違った案内 8／100"],[["span:hill","run"],"間違った案内 6／22"],[["kind:walk","run"],"間違った案内 4／10"],[["span:river","run"],"間違った案内 1／18"]],[[["run"],"入口を間違えたので聞き直しが必要"],[["visitor:returning","run"],"希望の門に案内できた"],[["visitor:new","notice:ask","run"],"案内板が指した入口 東の門"],[["visitor:returning","run"],"案内板が指した入口 西の門"]],[[["run"],"間違いが多い通り方"],[["check:reason","run"],"門を決めた際に使った札"],[["check:arrival","run"],"本人の希望と実際に着いた門が合うか"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("全部の割合だけでは、丘を歩く人がよく迷っているとは気づけなかったね。門を決める札も本人の希望を読み取れるようにしよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

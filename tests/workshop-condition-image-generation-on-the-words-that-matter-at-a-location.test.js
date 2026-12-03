@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LatentImageCrossAttention} from '../src/workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-condition-image-generation-on-the-words-that-matter-at-a-location";
+ const trials=[[[["run"],"場所だけが決まった下絵"],[["size:color","run"],"混ぜた後の明るさ 6"],[["size:paint","run"],"広げた絵の上の灯りの明るさ 6"],[["words:blue","run"],"広げた絵の上の灯りの明るさ 4"]],[[["run"],"一つ目の言葉から取る割合 0.667"],[["place:bottom","run"],"混ざった絵の明るさ 4"],[["place:top","words:blue","run"],"混ざった絵の明るさ 4"],[["place:even","run"],"混ざった絵の明るさ 5"]],[[["run"],"注文と合うか 合う"],[["words:blue","run"],"注文と合うか 合わない"],[["want:lower","run"],"上／下の明るさ 4／6"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

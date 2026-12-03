@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ReviewableSupportScore} from '../src/workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-a-candidate-score-and-know-what-its-explanation-proves";
+ const trials=[[[["run"],"合計の点 4"],[["record:fix","run"],"合計の点 5"],[["record:rule","run"],"合計の点 3"]],[[["run"],"その家の暖炉 様子は分からない"],[["evidence:visit","run"],"焚けなかった日があると確認"],[["evidence:outcomes","run"],"実際の結果と比べる材料ができた"]],[[["run"],"届かなかった便 分からない"],[["samples:inspect","run"],"届かなかった便 1"],[["samples:cold","run"],"届かなかった家で暖炉を使えなかった日 8"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

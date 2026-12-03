@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CouncilReleaseOversight} from '../src/workshop-audit-data-access-and-make-human-supervision-able-to-intervene.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-audit-data-access-and-make-human-supervision-able-to-intervene";
+ const trials=[[[["run"],"案内を開ける人 係"],[["actor:public","run"],"相談の内容が控えに残るか 含まれる場合がある"],[["ledger:routes","run"],"相談の帳面は使っていない"]],[[["run"],"誤案内が広間に出たか 一度出た"],[["response:modify","run"],"止めた理由と原簿の時刻"],[["timing:before","response:see","run"],"誤案内が広間に出たか 一度出た"],[["response:modify","run"],"誤案内が広間に出たか 出なかった"]],[[["run"],"案内の文だけを確認した"],[["record:decision","run"],"止めた理由を確認した"],[["record:source","run"],"同じ版を開き、道が閉じた時刻を確認した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

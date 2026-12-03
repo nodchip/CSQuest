@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PowerSeriesCleaned} from '../src/workshop-keep-power-outages-missing-and-build-an-hourly-record.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-power-outages-missing-and-build-an-hourly-record";
+ const trials=[[[["run"],"一時間の平均の強さ 3.3290"],[["sample:one","run"],"残った測定の数 59／60"],[["missing:zero","run"],"一時間の平均の強さ 0.8651"],[["sample:many","run"],"残った測定の数 2／60"],[["missing:keep","run"],"一時間の平均の強さ 分からない"]],[[["run"],"測れなかった分 25979"],[["window:july","run"],"測れなかった分 1"],[["window:august","run"],"測れなかった分 7226"]],[[["run"],"測定が残る時間は比べられる"],[["question:elsewhere","run"],"ほかの家の測定が必要"],[["question:missing","run"],"未記録の値は帳面から確定できない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

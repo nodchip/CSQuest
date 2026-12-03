@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LongContextLanguageModel} from '../src/workshop-follow-local-and-global-attention-while-generating-a-long-notice.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-follow-local-and-global-attention-while-generating-a-long-notice";
+ const trials=[[[["run"],"北の門へ届ける"],[["position:late","run"],"どの門か、書き手に確かめる"],[["scope:global","run"],"北の門へ届ける"],[["scroll:south","run"],"南の門へ届ける"]],[[["run"],"書き足す行き先 北の門"],[["access:future","run"],"後から届く札を使っている"],[["time:later","access:prior","run"],"書き足す行き先 南の門"]],[[["run"],"行き先に合っていた知らせ 2／2"],[["scope:global","run"],"行き先に合っていた知らせ 2／2"],[["position:late","run"],"行き先に合っていた知らせ 2／2"],[["scope:local","run"],"行き先に合っていた知らせ 0／2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
