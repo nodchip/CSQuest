@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLayersOfAToolTrials} from '../src/workshop-layers-of-a-tool.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-layers-of-a-tool";
+ const trials=[[[["run"],"在庫3"],[["sheet:spaces","run"],"在庫3"],[["sheet:zero","run"],"在庫0"],[["sheet:missing","run"],"記録なし"],[["sheet:broken","run"],"形式が不正"]],[[["at:window","run"],"残りや失敗を係に伝える"],[["at:reader","run"],"読み取りを保管係に頼む"],[["at:keeper","run"],"必要なら棚から帳面を取り出すよう頼む"],[["at:shelf","run"],"帳面のしるしを渡す"]],[[["shelf","run"],"まだ帳面の場所が届いていない"],[["window","reader","keeper","shelf","return","run"],"在庫0"]],[[["run"],"在庫0"],[["part:storage","run"],"在庫0"],[["part:bad","run"],"記録なし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

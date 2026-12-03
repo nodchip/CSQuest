@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRequestsAcrossABridgeTrials} from '../src/workshop-requests-across-a-bridge.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-requests-across-a-bridge";
+ const trials=[[[["run"],"幅4"],[["bridge:south","run"],"幅2"],[["bridge:west","run"],"橋の記録がない"],[["ask:weight","run"],"頼まれた仕事を知らない"]],[[["lookup","run"],"橋番にはまだ橋の名が届いていない"],[["choose","send","lookup","deliver","run"],"幅4"]],[[["south","run"],"南の橋の札8をよけた"],[["timeout","run"],"幅は未確認"],[["reset","error","run"],"橋の指定を確認してね"],[["reset","north","run"],"北の橋の幅4"]],[[["run"],"幅4を知らせる"],[["bridge:west","run"],"橋の名を確かめる"],[["reply:lost","run"],"出発は保留"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

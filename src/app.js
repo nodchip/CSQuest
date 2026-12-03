@@ -483,8 +483,6 @@ import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
-import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
-import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7304,14 +7302,6 @@ const operationTrials={
  "fpl-workshop-trace-the-ledger-failure-propagation":{button:'workshop-trace-the-ledger-failure-trial',label:"失敗を層の間で伝える",success:"エラーを隠さず役立つ知らせを出せます。",run:workshopTraceTheLedgerFailureTrials.propagation.run,reference:workshopTraceTheLedgerFailureTrials.propagation.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-the-ledger-failure-trace":{button:'workshop-trace-the-ledger-failure-trial',label:"途中で実行を止め、値をたどる",success:"取り違えた箇所を見つけました。",run:workshopTraceTheLedgerFailureTrials.trace.run,reference:workshopTraceTheLedgerFailureTrials.trace.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-the-ledger-failure-repairs":{button:'workshop-trace-the-ledger-failure-trial',label:"条件を直して正常と失敗の両方を試す",success:"読めた値を保ち、失敗時の案内も確かめました。",run:workshopTraceTheLedgerFailureTrials.repairs.run,reference:workshopTraceTheLedgerFailureTrials.repairs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-requests-across-a-bridge-calls":{button:'workshop-requests-across-a-bridge-trial',label:"橋名を渡して台帳の調査を頼む",success:"要求した手続きを相手が実行しました。",run:workshopRequestsAcrossABridgeTrials.calls.run,reference:workshopRequestsAcrossABridgeTrials.calls.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-requests-across-a-bridge-steps":{button:'workshop-requests-across-a-bridge-trial',label:"要求を送って返事を読む処理をつなぐ",success:"呼び出しの流れを組み立てました。",run:workshopRequestsAcrossABridgeTrials.steps.run,reference:workshopRequestsAcrossABridgeTrials.steps.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-requests-across-a-bridge-handling":{button:'workshop-requests-across-a-bridge-trial',label:"要求IDと結果を照合する",success:"返事を北の橋の判断に使えるか分かりました。",run:workshopRequestsAcrossABridgeTrials.handling.run,reference:workshopRequestsAcrossABridgeTrials.handling.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-requests-across-a-bridge-ending":{button:'workshop-requests-across-a-bridge-trial',label:"正常と失敗を試す計画を選ぶ",success:"橋の幅を確かめてから旅人を案内できます。",run:workshopRequestsAcrossABridgeTrials.ending.run,reference:workshopRequestsAcrossABridgeTrials.ending.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-layers-of-a-tool-library":{button:'workshop-layers-of-a-tool-trial',label:"借りた道具へ台帳を渡す",success:"読み取りと表示の境界を決めました。",run:workshopLayersOfAToolTrials.library.run,reference:workshopLayersOfAToolTrials.library.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-layers-of-a-tool-layers":{button:'workshop-layers-of-a-tool-trial',label:"四つの層の仕事を合わせる",success:"各層の役割を確かめました。",run:workshopLayersOfAToolTrials.layers.run,reference:workshopLayersOfAToolTrials.layers.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-layers-of-a-tool-path":{button:'workshop-layers-of-a-tool-trial',label:"台帳を読む依頼を順にたどる",success:"依頼と結果が層の間を通りました。",run:workshopLayersOfAToolTrials.path.run,reference:workshopLayersOfAToolTrials.path.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-layers-of-a-tool-replacements":{button:'workshop-layers-of-a-tool-trial',label:"内部を変えても同じ結果になる例を選ぶ",success:"上の層が頼る約束を守れました。",run:workshopLayersOfAToolTrials.replacements.run,reference:workshopLayersOfAToolTrials.replacements.reference,draw:drawNoticeLogicTable},
 
 
 
