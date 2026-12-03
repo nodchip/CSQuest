@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {challengeZeroKnowledgeCommitment} from '../src/workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret";
+ const trials=[[[["run"],"前に使った返事が通った"],[["gate:new","run"],"前に使った返事が通った"],[["rule:bound","run"],"いまの問いの返事が来るまで閉じている"],[["reply:new","run"],"扉の動き 通れた"]],[[["run"],"選んだ色が見えた"],[["record:fixed","run"],"封の中の色までは分からない"],[["open:gold","run"],"先に預けた印と色が合わない"],[["mark:gold","run"],"先に預けた印と同じ色だった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

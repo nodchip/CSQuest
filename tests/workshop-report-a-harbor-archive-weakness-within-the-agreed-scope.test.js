@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {authorizedDisclosure} from '../src/workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-report-a-harbor-archive-weakness-within-the-agreed-scope";
+ const trials=[[[["run"],"取り決めの範囲に収まる"],[["desk:actual","run"],"認められた場所の範囲を越える"],[["action:pause","run"],"名簿を書き写さず"]],[[["run"],"今回の確認の許しはまだ分からない"],[["permission:current","report:all","run"],"別の人の記録まで知られる"],[["report:handler","run"],"担当へ何が起きたかだけ伝える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

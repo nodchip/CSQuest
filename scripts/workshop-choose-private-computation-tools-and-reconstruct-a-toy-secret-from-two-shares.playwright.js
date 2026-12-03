@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/役割に合う秘密の道具を選び、二人の札で封印を開こう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("参加者が少ないと、既知の値と合計から個別の値が分かることがあります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("出力する値を選ぶこと、複数の人の合計を求めることは別の課題です。結果による開示にも注意します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("位置１の値７から傾き３を引くと元の数４です。法11で三枚目も確かめられます。");await check();
-   await answer([0]);await mustShow("ハッシュの照合、集まる数で行う秘密分散、配布後の管理は違う役割です。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("暗号プロトコルは、選択を明かさず受け取ることや、入力を渡さず計算することなどをそれぞれ扱います"))throw Error('lesson missing');
+   const id="workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares",lesson="秘匿転送と秘密計算は、受取側が選んだ値を得る課題と、複数主体の値から許された結果を得る課題です",trials=[[[["run"],"他の人の控えも見えている"],[["share:result","run"],"渡した係に選んだ品を知らせない"],[["job:sum","run"],"受け取るもの 12個"],[["share:known","run"],"合計12と自分の5から、相手の7が分かる"]],[[["run"],"位置0としてあり得る数の個数 11"],[["read:pair","run"],"位置0の数と、一つ進むごとの数 4と3"],[["read:other","run"],"位置0の数と、一つ進むごとの数 4と3"]],[[["run"],"元の数を戻す札はない"],[["tool:single","run"],"位置0にあり得る数は 11個"],[["tool:pair","run"],"位置0の数 4を読み戻せた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("合計だけでも、自分の数を引くと相手の数が分かる場合があったよ。元の数を戻す札は一人の係に全部預けず、別々に置こう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

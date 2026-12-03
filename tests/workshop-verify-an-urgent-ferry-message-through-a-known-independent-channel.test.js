@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ferryAlertAuthenticity} from '../src/workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel";
+ const trials=[[[["run"],"同じ便に書かれた返事先の話だけ"],[["source:ledger","run"],"名簿を頼んでいないと確かめた"],[["state:waiting","run"],"以前の窓口の返事はまだ待っている"]],[[["run"],"時刻と便の要点だけ"],[["action:attach","run"],"確認に要らない名簿の写しが増えた"],[["action:public","run"],"港にいる人へ名簿の写しが広がる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

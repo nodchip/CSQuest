@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {localLanternAndIotRecords} from '../src/workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data";
+ const trials=[[[["run"],"夜の道を照らした"],[["when:no","run"],"返事がなく灯らなかった"],[["work:local","run"],"夜の道を照らした"],[["keep:detail","run"],"時刻と人を結ぶ控えも溜まっていた"]],[[["run"],"次の灯りがまだなく暗い"],[["plan:swap","run"],"遠くの倉や予備の写しはまだ調べていない"],[["plan:audit","run"],"復旧に使う写しまで確認した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

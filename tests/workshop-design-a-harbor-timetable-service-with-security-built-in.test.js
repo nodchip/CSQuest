@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborSecurityByDesign} from '../src/workshop-design-a-harbor-timetable-service-with-security-built-in.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-design-a-harbor-timetable-service-with-security-built-in";
+ const trials=[[[["work:change","run"],"旅人に出る時刻 朝の鐘"],[["gate:check","run"],"変更できない"],[["work:read","run"],"受け付けた"],[["person:old","work:change","run"],"変更できない"],[["person:keeper","run"],"変更した時刻と係を控える"]],[[["run"],"係がいま確認した値"],[["link:missing","run"],"古い札か分からない"],[["back:date","run"],"今日の時刻は不明"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

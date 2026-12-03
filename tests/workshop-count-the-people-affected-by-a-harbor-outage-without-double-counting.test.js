@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborOutageImpact} from '../src/workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting";
+ const trials=[[[["run"],"この数え方で影響が出た人数 45"],[["tally:one","run"],"この数え方で影響が出た人数 39"],[["tally:both","run"],"この数え方で影響が出た人数 33"]],[[["run"],"再開で解決できたか未確認 39"],[["desk:paper","run"],"再開で解決できたか未確認 25"],[["report:open","run"],"人数と遅れを把握できない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
