@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRepairTheAlteredMarkTrials} from '../src/workshop-repair-the-altered-mark.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-repair-the-altered-mark";
+ const trials=[[[["run"],"不一致の組 2、4"],[["flip:2","run"],"まだ不一致"],[["reset","flip:6","run"],"元の並びに戻った"]],[[["run"],"変わった位置を直せる"],[["damage:double","run"],"変化は見つかった。送り直しを頼む"],[["damage:last","run"],"全体の印だけ直せる"]],[[["run"],"送り直しを頼む"],[["mark:clean","run"],"この点検を通った"]],[[["run"],"復元候補 10"],[["loss:both","run"],"復元候補 01、10"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

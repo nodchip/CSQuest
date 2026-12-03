@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopChooseWhichCheckToPayForTrials} from '../src/workshop-choose-which-check-to-pay-for.js';
@@ -30,4 +31,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-which-check-to-pay-for";
+ const trials=[[[["run"],"増えた印 1個"],[["scheme:crc","run"],"増えた印 3個"],[["scheme:extended","run"],"増えた印 4個"]],[[["run"],"変わった印を知らせる"],[["damage:pair","run"],"検査では分からない"],[["scheme:extended","run"],"変わった印を知らせる"],[["damage:single","run"],"一つをその場で直せる"]],[[["run"],"送り直し 8拍"],[["scheme:extended","run"],"送り直し 0拍"]],[[["run"],"札に書ける"],[["job:remote","run"],"その場では直せない"],[["scheme:extended","run"],"札に書け、その場で直せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
