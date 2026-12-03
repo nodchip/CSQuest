@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateTestsFromReservationModel} from '../src/workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries";
+ const trials=[[[["run"],"残った席 1席"],[["state:sold","run"],"窓口の返事 席が足りない"],[["state:saved","run"],"窓口の返事 前の印を返した"]],[[["run"],"残席 1席"],[["count:edge","run"],"残席 0席"],[["count:zero","run"],"返事 人数を確かめてほしい"],[["count:over","run"],"返事 席が足りない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

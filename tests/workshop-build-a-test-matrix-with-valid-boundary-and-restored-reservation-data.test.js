@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reservationTestMatrixAndDataGeneration} from '../src/workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data";
+ const trials=[[[["run"],"返事と残席を同時に読めるか"],[["screen:narrow","run"],"全部の札が見えるか"],[["input:key","run"],"決める鍵で開く"],[["screen:wide","run"],"返事と残席を同時に読めるか"]],[[["run"],"残席 0席"],[["card:saved","run"],"前の印を返した"],[["card:sold","run"],"次の便を案内する"],[["card:invalid","run"],"人数を確かめてほしい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

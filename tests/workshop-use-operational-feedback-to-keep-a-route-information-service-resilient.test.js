@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {operationsFeedbackAndResilientRouteService} from '../src/workshop-use-operational-feedback-to-keep-a-route-information-service-resilient.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-use-operational-feedback-to-keep-a-route-information-service-resilient";
+ const trials=[[[["run"],"今は西門が閉じている"],[["gate:unknown","run"],"元の帳面を維持した"],[["gate:west","notice:old","run"],"今の状態は未確認"],[["notice:none","run"],"係のいる広場を案内する"]],[[["run"],"11時、14時"],[["view:delayed","run"],"12時、13時"],[["view:next","run"],"現在は未確認と伝える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

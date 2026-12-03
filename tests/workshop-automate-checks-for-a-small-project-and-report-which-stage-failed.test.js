@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {automateSmallProjectVerification} from '../src/workshop-automate-checks-for-a-small-project-and-report-which-stage-failed.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-automate-checks-for-a-small-project-and-report-which-stage-failed";
+ const trials=[[[["run"],"窓口の試しを完了"],[["attempt:writing","run"],"組み立てた机と窓口の動き"],[["attempt:mismatch","run"],"窓口の返事が期待と違った"]],[[["run"],"どの机かは分からない"],[["note:trace","version:different","run"],"結果は前の机のもの"],[["version:same","run"],"試した控えはこの机のものと分かった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

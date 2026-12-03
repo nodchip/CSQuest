@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,64 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/時刻の表示と経過時間を分け、短すぎる操作の時間を測ろう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("時刻表示と経過時間のための時計は目的が違います。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("経過時間の計測には、途中で戻らない基準を使います。測る動作と、計測の分解能、負荷を記録します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("何を測ったかと集計の単位、順を記録します。動作ごとの遅延と一組を分けた平均も区別します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("経過時間を測るには用途に合う単調な時計を使い、分解能に対して短い作業はまとめて測る方法があります"))throw Error('lesson missing');
+   const id="workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations",lesson="経過時間は、壁時計の補正の影響を受けない単調時計の差で測ります",trials=[[[["run"],"前後の差 6刻"],[["adjust:moved","run"],"前後の差 -4刻"],[["clock:duration","run"],"前後の差 6刻"]],[[["run"],"一回に探す札 1枚"],[["method:batch","run"],"一回に探す札 2048枚"],[["phase:separate","run"],"棚を用意した後に、札を探し終わるまで"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===1){
+      const figure=p.locator('#experiment-picture');
+      const measured=figure.getByRole('status');
+      if(await measured.innerText()!=='')throw Error('measured values appeared before starting');
+      await figure.getByRole('button',{name:'この端末で、札を探す時間を測る'}).click();
+      const expectedMatches=j===0?'1枚を5回。各回 1枚':'2048枚を5回。各回 1024枚';
+      const observed=await measured.innerText();
+      if(!observed.includes(expectedMatches)||!observed.includes('一枚あたり')||
+       !observed.includes(j===2?'棚をそろえてから測った':'棚をそろえる時間も測った'))throw Error('unexpected measurement '+observed);
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["W3CによるHigh Resolution Time仕様","https://www.w3.org/TR/hr-time/"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("札を見つける前に棚を揃えた時と、揃える時間から測った時は、別々の控えにしよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

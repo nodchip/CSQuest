@@ -88,6 +88,12 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {seWorkshopChecks} from './workshop-se-workshop-checks.js';
+import {seValidationTools} from './workshop-se-validation-tools.js';
+import {seValidationModels} from './workshop-se-validation-models.js';
+import {seGateChecks} from './workshop-se-gate-checks.js';
+import {seGateHandoffs} from './workshop-se-gate-handoffs.js';
+import {measuredShelfTime} from './workshop-measured-shelf-time.js';
 import {seWorkTime} from './workshop-se-work-time.js';
 import {ferryStatePractice} from './workshop-ferry-state-practice.js';
 import {ferryIntegrationFlow} from './workshop-ferry-integration-flow.js';
@@ -953,6 +959,12 @@ const experiments = {
   ...ferryIntegrationFlow,
   ...ferryStatePractice,
   ...seWorkTime,
+  ...measuredShelfTime,
+  ...seGateHandoffs,
+  ...seGateChecks,
+  ...seValidationModels,
+  ...seValidationTools,
+  ...seWorkshopChecks,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

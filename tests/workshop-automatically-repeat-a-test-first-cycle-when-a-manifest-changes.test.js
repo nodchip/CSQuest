@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tddAndAutomatedRepeatTests} from '../src/workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes";
+ const trials=[[[["run"],"合った試しの数 1 / 2件"],[["version:fixed","run"],"合った試しの数 2 / 2件"],[["version:tidy","run"],"空の帳面 0 / 0"]],[[["run"],"合った試しの数 2 / 2件"],[["set:extra","run"],"上限の10石の帳面 10 / 10"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

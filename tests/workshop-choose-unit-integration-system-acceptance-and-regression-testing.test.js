@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chooseTestingLevelsForFerryReservations} from '../src/workshop-choose-unit-integration-system-acceptance-and-regression-testing.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-unit-integration-system-acceptance-and-regression-testing";
+ const trials=[[[["run"],"残席を記す部品の返事"],[["level:desk","run"],"窓口の返事と帳面の残りの数"],[["level:all","run"],"前の印を返した"]],[[["run"],"三人中二人が案内の道を選んだ"],[["purpose:regression","run"],"残席を二度減らさなかった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {monotonicTimingForBenchmarks} from '../src/workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations";
+ const trials=[[[["run"],"前後の差 6刻"],[["adjust:moved","run"],"前後の差 -4刻"],[["clock:duration","run"],"前後の差 6刻"]],[[["run"],"一回に探す札 1枚"],[["method:batch","run"],"一回に探す札 2048枚"],[["phase:separate","run"],"棚を用意した後に、札を探し終わるまで"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

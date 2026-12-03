@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareChecksBeforeAndAfterCommit} from '../src/workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests";
+ const trials=[[[["run"],"残席を減らす短い試し"],[["where:shared","run"],"帳面との受け渡し"]],[[["run"],"工房での動きは未確認"],[["result:fail","run"],"合わせた版と帳面を確かめ"],[["result:fixed","run"],"短い試しと組み合わせた試しを確認した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

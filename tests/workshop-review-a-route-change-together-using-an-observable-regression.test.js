@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewAChangeWithReproductionEvidence} from '../src/workshop-review-a-route-change-together-using-an-observable-regression.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-a-route-change-together-using-an-observable-regression";
+ const trials=[[[["run"],"11時の便を知らせる"],[["card:old","run"],"案内を出せなかった"],[["version:optional","run"],"記録していない時刻は確認中"],[["card:sold","run"],"満員。次の便を知らせる"]],[[["run"],"確認中の札を出す"],[["task:verify","run"],"時刻あり、時刻なし、満員の三枚"],[["task:style","run"],"札の動きと分けて控える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

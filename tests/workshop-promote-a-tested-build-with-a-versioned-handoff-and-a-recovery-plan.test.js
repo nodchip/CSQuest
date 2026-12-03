@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {releaseManagementForConstructedSoftware} from '../src/workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan";
+ const trials=[[[["run"],"前の記録で使える"],[["release:candidate","run"],"旧い記録を移した結果がまだない"],[["release:checked","run"],"この机の印と一致"]],[[["run"],"案内をまた出せる"],[["stored:b","run"],"机を戻しても帳面が開かない"],[["option:both","run"],"最初の控え以降に受けた用件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -43,7 +43,7 @@ async page=>{
    await choose([0]);await p.locator('#guide-platform-budgets-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('札に書かれた行き先を開けば','山の記録は手元の道具に残し');await check();
-   await choose([1]);await trial();await claim('１回の操作で地図が切り替わります');await check();
+   await choose([1]);await trial();await claim('つまみを一度回すたびに切り替わります');await check();
    await choose([2]);await trial();await claim('呼び鈴を現地で鳴らせます','目印と障害物を調べ');await check();
    await choose([1]);await trial();await claim('16・17・20・13・17','3 回');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('late frames accepted');
@@ -58,6 +58,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('durable queue selection not restored');
    await trial();await claim('甲・乙・丙（3 件）','返事が途中で消えました','新たに 0 枚を受理');await check();
    await choose([1]);await trial();await claim('4 / 6','許可なしで地図を使う方法 あり');
+   if(/メモリ|アプリ|ゲームエンジン|圏外/u.test(await p.locator('#app').innerText()))throw Error('technical terms appeared in the adventure');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('作業メモリ'))throw Error('lesson missing');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -45,9 +45,9 @@ async page=>{
    await claim('合計は 20 分');await check();
    await choose([0]);await trial();await claim('案内なしと表示');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 8'))throw Error('collapsed errors accepted');
-   await choose([0,1]);await trial();await claim('南の地区。案内を取得','圏外で送れない','503');await check();
-   await choose([0]);await trial();await claim('Kotlin と Android Studio','Swift と Xcode');await check();
-   await choose([2]);await trial();await claim('名簿は入力が変わるたびに集計し直せます','Lua は別のプログラム');await check();
+   await choose([0,1]);await trial();await claim('南の地区。案内を取得','伝言の道が途切れて送れない','窓口が不調で返事を出せない');await check();
+   await choose([0]);await trial();await claim('葦の札と水辺の机','木の札と山の机');await check();
+   await choose([2]);await trial();await claim('名簿は入力が変わるたびに集計し直せます','遊びの途中で案内を替える仕事');await check();
    await choose([0,2]);await trial();await claim('次の作業は「動作例を変更せずに実行する」');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 8'))throw Error('early change accepted');
    await choose([2,1,2,3,4]);await resume();
@@ -60,7 +60,12 @@ async page=>{
    await choose([2]);await trial();await claim('通常の巻物。3 件','空の巻物。0 件','読めない巻物。読込み失敗');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('スクリプト'))throw Error('lesson missing');
+   const dialog=p.locator('#success-dialog');
+   const lesson=await dialog.innerText();
+   if(!lesson.includes('KotlinとAndroid Studio')||!lesson.includes('SwiftとXcode')||!lesson.includes('HTTPの503'))throw Error('lesson missing');
+   const sources=dialog.locator('details').filter({hasText:'出典'});
+   await sources.locator('summary').click();
+   if(await sources.getByRole('link').count()!==3)throw Error('lesson sources missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

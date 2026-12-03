@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {opaqueAndTransparentReservationTests} from '../src/workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check";
+ const trials=[[[["run"],"窓口の外からは見えない"],[["test:over","run"],"席が足りない"],[["test:zero","run"],"人数を確かめてほしい"],[["test:equal","view:inside","run"],"道具の中で通った仕事 申込の確定"],[["test:busy","run"],"道具の中で通った仕事 残席の検査"],[["test:zero","run"],"道具の中で通った仕事 人数の検査"]],[[["run"],"通った仕事の種類 1種類"],[["set:boundary","run"],"通った仕事の種類 3種類"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
