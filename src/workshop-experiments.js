@@ -88,6 +88,10 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {guideReadingControlsPlay} from './guide-reading-controls-play.js';
+import {guideComputingContributorsPlay} from './guide-computing-contributors-play.js';
+import {guideMarketServicesPlay} from './guide-market-services-play.js';
+import {guideNoticeExposurePlay} from './guide-notice-exposure-play.js';
 import {valleyLedgerBenefitsPlay} from './valley-ledger-benefits-play.js';
 import {guidePrivateReportPlay} from './guide-private-report-play.js';
 import {workshopCollectionPlay} from './workshop-collection-play.js';
@@ -1021,6 +1025,10 @@ const experiments = {
   ...workshopCollectionPlay,
   ...guidePrivateReportPlay,
   ...valleyLedgerBenefitsPlay,
+  ...guideNoticeExposurePlay,
+  ...guideMarketServicesPlay,
+  ...guideComputingContributorsPlay,
+  ...guideReadingControlsPlay,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

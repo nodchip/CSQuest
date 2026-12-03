@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guideComputingContributorsTrials} from '../src/guide-computing-contributors.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="guide-computing-contributors";
+ const trials=[[[["run"],"仲間と数字を確かめる"],[["record:change","run"],"元の手順と答えが同じか"],[["record:teach","run"],"試した手順を仲間に残す"]],[[["run"],"札の並び A X Y B C"],[["mode:new","run"],"札の並び A X B Y C"]],[[["run"],"元の位置を後ろへずらす"],[["event:remove","run"],"Cがなくなった"],[["event:same","run"],"新しい札の並びの決まり"]],[[["run"],"輪になるか 輪がある"],[["path:full","run"],"輪になるか 輪はない"],[["path:short","run"],"Aから届く塔 A、B"]],[[["run"],"班をまとめた係"],[["work:boards","run"],"届く順を確かめた係"],[["work:towers","run"],"輪を残さない道を調べた係"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

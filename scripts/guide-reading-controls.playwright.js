@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,42 +28,54 @@ async page=>{
     }
     throw Error('guide-reading-controls group missing');
    };
-   const quest=p.getByRole('button',{name:/本を守る方法と読める条件を比べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-reading-controls-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-reading-controls overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-reading-controls-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='read the terms';
-   await answer([2,0,3,1]);await mustShow('暗号化'); await check();
-   await answer([1]);await mustShow('コピーを止める');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('incorrect claim accepted');
-   await choice(1).click();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('実際に誰が'); await check();
-   await answer([1]);await mustShow('読み上げ');
-   if(await report.getByRole('table',{name:'同じ本について人によって違う条件'}).getByRole('rowheader').count()!==3)throw Error('evidence rows missing');
-await check();
-   stage='apply evidence and check alternatives';
-   await answer([2]);await mustShow('営業秘密'); await check();
-   await answer([0]);await mustShow('技術・サービス'); await check();
-   await answer([1]);await mustShow('マラケシュ条約'); await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('正規に読める'))throw Error('lesson missing');
+   const id="guide-reading-controls",lesson="デジタル著作権管理で使われる暗号化と認証、透かし、複製制御、地域制限は目的が異なります",trials=[[[["run"],"正しく買った人も開けない"],[["rule:mark","run"],"誰が本を配ったかまでは分からない"],[["rule:copy","run"],"保存用の写しも使えない"],[["rule:town","run"],"旅に出ると"]],[[["run"],"写しを渡したかの手がかり"],[["record:handoff","run"],"誰が写したかはまだ分からない"],[["record:disputed","run"],"確認できる窓口"]],[[["run"],"勝手に渡された時"],[["wish:reader","run"],"別の板でも読み続けられる"],[["wish:library","run"],"貸出や保存に許された控え"]],[[["run"],"閉めた後に誰が直すか"],[["promise:caretaker","run"],"困った時の窓口がある"],[["promise:open","run"],"本を直す人は決まらない"]],[[["run"],"別の板で開けるか"],[["permit:format","run"],"対象と期間を確かめる"],[["permit:other","run"],"その町の決まり"]],[[["run"],"旅先で読める版と条件"],[["case:large","run"],"受け取れる人"],[["case:outage","run"],"続けて読める版"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["米国著作権法と1201条","https://www.copyright.gov/title17/92chap12.html"],["WIPOのマラケシュ条約","https://www.wipo.int/en/web/treaties/ip/marrakesh/index"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-reading-controls.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("本に印があっても、誰が写したかまでは分からないね。持っている本が読めない人には、相談できる係を伝えておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,42 +28,54 @@ async page=>{
     }
     throw Error('guide-notice-exposure group missing');
    };
-   const quest=p.getByRole('button',{name:/町の掲示でどんな知らせが届くか調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-notice-exposure-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-notice-exposure overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-notice-exposure-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='social participation and representation';
-   await answer([1]);await mustShow('誰といつつながれる');await check();
-   await answer([0]);await mustShow('地域の言葉');await check();
-   await answer([2]);await mustShow('出典と訂正');await check();
-   stage='actual experiment and risks';
-   await answer([2]);await mustShow('正確に同じだと示したものではありません');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 7'))throw Error('absence of evidence treated as equivalence');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('experiment choice not saved');
-   await trial();await mustShow('0.11標準偏差');
-   if(await report.getByRole('table',{name:'X の研究で比べた二つの群'}).getByRole('rowheader').count()!==2)throw Error('comparison groups missing');
-   await check();
-   await answer([1]);await mustShow('目的に合う指標');await check();
-   await answer([2]);await mustShow('身体、気持ち、経済面');await check();
-   await answer([0]);await mustShow('目的に合う評価');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('地域ごとの経験'))throw Error('lesson missing');
+   const id="guide-notice-exposure",lesson="フィードの並びを決めるランキングアルゴリズムや自動要約では、何が見えるかが変わります",trials=[[[["run"],"受け取った人だけが読める"],[["way:meeting","run"],"夜の当番は来られない"],[["way:board","run"],"後から来た人も読める"]],[[["run"],"会の誘い、東の渡し場の休み"],[["order:replies","run"],"先頭に出た地区 中央"],[["order:urgent","run"],"東の渡し場の休み、西門の通行止め"]],[[["run"],"落ちた話 南の道は細い荷車なら通れる"],[["summary:trace","run"],"落ちた話 なし"],[["summary:copied","run"],"落ちた話 北の道は雪が深い"]],[[["run"],"この控えで見えた差 5件"],[["groups:fromPopular","run"],"この控えで見えた差 0件"],[["groups:mixed","run"],"最初の順が違い"]],[[["run"],"西 6人"],[["result:found","run"],"西 2人"],[["result:understood","run"],"西 1人"]],[[["run"],"当日の通行止めの控え"],[["case:insults","run"],"事情を相談できる人"],[["case:wrongPay","run"],"報告して訂正"]],[[["run"],"急ぎの二枚のうち出ている数 0枚"],[["order:urgent","run"],"急ぎの二枚のうち出ている数 2枚"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["GauthierらのXのフィード研究","https://www.nature.com/articles/s41586-026-10098-2"],["W3Cの利用者を含む評価","https://www.w3.org/WAI/test-evaluate/involving-users/"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-notice-exposure.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("返事の多い二枚だけを上に出すと、どちらの通行止めも見えなかったね。急ぎの札を並べたあとも、誰に届いたか調べよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

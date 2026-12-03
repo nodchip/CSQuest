@@ -112,13 +112,10 @@ import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
-import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
-import {guideReadingControlsTrials} from './guide-reading-controls.js';
-import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
@@ -128,7 +125,6 @@ import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
-import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {guideServiceContinuityTrials} from './guide-service-continuity.js';
@@ -5896,11 +5892,6 @@ const operationTrials={
  'sep-guide-festival-cultures-voices':{button:'guide-festival-cultures-trial',label:'見え方の違いを調べて案内を直す',success:'経験の違う人と調べ、改善する内容を一緒に考えられました。',run:guideFestivalCulturesTrials.voices.run,reference:guideFestivalCulturesTrials.voices.reference,draw:drawNoticeLogicTable},
  'sep-guide-festival-cultures-decision':{button:'guide-festival-cultures-trial',label:'次の祭りでも使える案内を決める',success:'違う地域や道具から案内を使い、変更の相談にも参加できる方法ができました。',run:guideFestivalCulturesTrials.decision.run,reference:guideFestivalCulturesTrials.decision.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-computing-contributors-transition':{button:'guide-computing-contributors-trial',label:'電子計算に移る時の仕事を調べる',success:'新しい道具を動かす知識と、それを学び合う人の仕事を見つけました。',run:guideComputingContributorsTrials.transition.run,reference:guideComputingContributorsTrials.transition.reference,draw:drawNoticeLogicTable},
- 'sep-guide-computing-contributors-edit':{button:'guide-computing-contributors-trial',label:'同時に考えた編集の結果を試す',success:'二人が意図した位置を確かめながら、両方の札を残せました。',run:guideComputingContributorsTrials.edit.run,reference:guideComputingContributorsTrials.edit.reference,draw:drawNoticeLogicTable},
- 'sep-guide-computing-contributors-collaboration':{button:'guide-computing-contributors-trial',label:'同時編集の仕事と模型を比べる',success:'複数の人の編集を合わせる問題と、模型で確かめられた範囲が分かりました。',run:guideComputingContributorsTrials.collaboration.run,reference:guideComputingContributorsTrials.collaboration.reference,draw:drawNoticeLogicTable},
- 'sep-guide-computing-contributors-bridge':{button:'guide-computing-contributors-trial',label:'中継塔をつなぐ道を確かめる',success:'全ての塔がつながり、輪ができない経路を確認しました。',run:guideComputingContributorsTrials.bridge.run,reference:guideComputingContributorsTrials.bridge.reference,draw:drawNoticeLogicTable},
- 'sep-guide-computing-contributors-exhibit':{button:'guide-computing-contributors-trial',label:'仕事と貢献を展示の説明にする',success:'技術とそれを使う人、共同の仕事をあわせて紹介できました。',run:guideComputingContributorsTrials.exhibit.run,reference:guideComputingContributorsTrials.exhibit.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-structural-routes-history':{button:'guide-structural-routes-trial',label:'歴史の記録と制度を調べる',success:'技能と仕事の条件への影響を分けて読み取れました。',run:guideStructuralRoutesTrials.history.run},
  'sep-guide-structural-routes-power':{button:'guide-structural-routes-trial',label:'参加条件を誰が決めるか調べる',success:'使う人も意見を伝え、参加の条件を決める話し合いに関われる案を考えられました。',run:guideStructuralRoutesTrials.power.run,reference:guideStructuralRoutesTrials.power.reference,draw:drawNoticeLogicTable},
@@ -5960,19 +5951,7 @@ const operationTrials={
  'sep-guide-message-market-knowledge':{button:'guide-message-market-trial',label:'案内と広告の利益を比べる',success:'地図の手入れと広告が、違う理由で続けられることを確かめました。',run:guideMessageMarketTrials.knowledge.run,reference:guideMessageMarketTrials.knowledge.reference,draw:drawNoticeLogicTable},
  'sep-guide-message-market-council':{button:'guide-message-market-trial',label:'町へ配達の提案を出す',success:'町の人が配達の条件を確認しながら、複数の網を使えるようになりました。',run:guideMessageMarketTrials.council.run,reference:guideMessageMarketTrials.council.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-market-services-compare':{button:'guide-market-services-trial',label:'期間ごとの料金を確かめる',success:'案内を使う期間によって、料金が最も低い方法が変わりました。',run:guideMarketServicesTrials.compare.run,reference:guideMarketServicesTrials.compare.reference,draw:drawNoticeLogicTable},
- 'sep-guide-market-services-access':{button:'guide-market-services-trial',label:'使える範囲を確かめる',success:'二人が使う機能の違いが整理できました。',run:guideMarketServicesTrials.access.run,reference:guideMarketServicesTrials.access.reference,draw:drawNoticeLogicTable},
- 'sep-guide-market-services-rights':{button:'guide-market-services-trial',label:'料金と権利の違いを確かめる',success:'料金表と許諾に分けて書く説明ができました。',run:guideMarketServicesTrials.rights.run,reference:guideMarketServicesTrials.rights.reference,draw:drawNoticeLogicTable},
- 'sep-guide-market-services-incentives':{button:'guide-market-services-trial',label:'提供を支える仕組みを確かめる',success:'誰が費用を負担し、どんな条件で使えるかを見比べられました。',run:guideMarketServicesTrials.incentives.run,reference:guideMarketServicesTrials.incentives.reference,draw:drawNoticeLogicTable},
- 'sep-guide-market-services-lifetime':{button:'guide-market-services-trial',label:'利用できる期間を調べる',success:'修理や更新の条件が、長く使う場合の説明に加わりました。',run:guideMarketServicesTrials.lifetime.run},
- 'sep-guide-market-services-decide':{button:'guide-market-services-trial',label:'市場で案内の出し方を決める',success:'選ぶ人がそれぞれの使い方に合わせて比べられる案内ができました。',run:guideMarketServicesTrials.decide.run,reference:guideMarketServicesTrials.decide.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-reading-controls-controls':{button:'guide-reading-controls-trial',label:'四つの働きを対応づける',success:'利用に関わる技術の違いを区別できました',run:guideReadingControlsTrials.controls.run,reference:guideReadingControlsTrials.controls.reference,draw:drawNoticeLogicTable},
- 'sep-guide-reading-controls-evaluation':{button:'guide-reading-controls-trial',label:'透かしから分かることと記録を扱う条件を調べる',success:'印だけでは分からないことと個人情報を確認できました',run:guideReadingControlsTrials.evaluation.run,reference:guideReadingControlsTrials.evaluation.reference,draw:drawNoticeLogicTable},
- 'sep-guide-reading-controls-interests':{button:'guide-reading-controls-trial',label:'作者、読者、保管する図書室それぞれの条件を比べる',success:'保護する目的と利用できる条件の両方を確認できました',run:guideReadingControlsTrials.interests.run,reference:guideReadingControlsTrials.interests.reference,draw:drawNoticeLogicTable},
- 'sep-guide-reading-controls-secrecy':{button:'guide-reading-controls-trial',label:'仕組みを非公開にすることと保守を比べる',success:'秘密を保つ条件と記録や修正の条件を分けられました',run:guideReadingControlsTrials.secrecy.run},
- 'sep-guide-reading-controls-law':{button:'guide-reading-controls-trial',label:'作品の権利と技術に関する規定を区別する',success:'作品の利用と技術の条件をそれぞれ確認できました',run:guideReadingControlsTrials.law.run,reference:guideReadingControlsTrials.law.reference,draw:drawNoticeLogicTable},
- 'sep-guide-reading-controls-response':{button:'guide-reading-controls-trial',label:'読みやすい版と継続できる提供方法を探す',success:'困ったときに相談して読める方法を選べました',run:guideReadingControlsTrials.response.run,reference:guideReadingControlsTrials.response.reference,draw:drawNoticeLogicTable},
 
 
 
@@ -6031,13 +6010,6 @@ const operationTrials={
  'sep-guide-civic-review-compare':{button:'guide-civic-review-trial',label:'支援と投票の手続を比べ、監督を決める',success:'使える条件と、問題が起きた時の別の手段を選べました',run:guideCivicReviewTrials.compare.run,reference:guideCivicReviewTrials.compare.reference,draw:drawNoticeLogicTable},
 
 
- 'sep-guide-notice-exposure-exchange':{button:'guide-notice-exposure-trial',label:'個別の伝言と集まりの知らせを比べる',success:'一人の連絡と集まりの相談を分けて使えました',run:guideNoticeExposureTrials.exchange.run,reference:guideNoticeExposureTrials.exchange.reference,draw:drawNoticeLogicTable},
- 'sep-guide-notice-exposure-culture':{button:'guide-notice-exposure-trial',label:'表示順と、人や地区で違う条件を確かめる',success:'地域の習慣や言葉で届き方が変わることを考えられました',run:guideNoticeExposureTrials.culture.run},
- 'sep-guide-notice-exposure-summary':{button:'guide-notice-exposure-trial',label:'元の意見と要約を照合できるようにする',success:'要点を追いながら、元の情報を確認できるようにしました',run:guideNoticeExposureTrials.summary.run,reference:guideNoticeExposureTrials.summary.reference,draw:drawNoticeLogicTable},
- 'sep-guide-notice-exposure-experiment':{button:'guide-notice-exposure-trial',label:'実験前の表示が同じ人を比べる',success:'比較の条件と結果が分かる範囲を区別できました',run:guideNoticeExposureTrials.experiment.run,reference:guideNoticeExposureTrials.experiment.reference,draw:drawNoticeLogicTable},
- 'sep-guide-notice-exposure-evaluate':{button:'guide-notice-exposure-trial',label:'利用の多さと知らせの分かりやすさを比べる',success:'目的を測る資料や試し方を選べました',run:guideNoticeExposureTrials.evaluate.run,reference:guideNoticeExposureTrials.evaluate.reference,draw:drawNoticeLogicTable},
- 'sep-guide-notice-exposure-wellbeing':{button:'guide-notice-exposure-trial',label:'案内が暮らしに与える影響を分けて調べる',success:'事情に合う訂正や相談を考えられました',run:guideNoticeExposureTrials.wellbeing.run,reference:guideNoticeExposureTrials.wellbeing.reference,draw:drawNoticeLogicTable},
- 'sep-guide-notice-exposure-decision':{button:'guide-notice-exposure-trial',label:'表示の順番と、困った時にできることを決める',success:'いくつかの方法で知らせを受け取れる計画を選べました',run:guideNoticeExposureTrials.decision.run,reference:guideNoticeExposureTrials.decision.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-context-directions-signals':{button:'guide-context-directions-trial',label:'案内に使う情報の種類を確かめる',success:'何を知る手がかりか、どう分かったかを区別できました',run:guideContextDirectionsTrials.signals.run,reference:guideContextDirectionsTrials.signals.reference,draw:drawNoticeLogicTable},
  'sep-guide-context-directions-timely':{button:'guide-context-directions-trial',label:'運航の記録の時刻に合わせて案内を変える',success:'記録の時刻や使える範囲で案内を変えられました',run:guideContextDirectionsTrials.timely.run,reference:guideContextDirectionsTrials.timely.reference,draw:drawNoticeLogicTable},

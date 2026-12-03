@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,38 +28,54 @@ async page=>{
     }
     throw Error('guide-computing-contributors group missing');
    };
-   const quest=p.getByRole('button',{name:/計算技術を支えた三つの仕事を展示する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-computing-contributors-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-computing-contributors overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-computing-contributors-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='interpret contributions in context';
-   await answer([1]);await mustShow('Scout');await check();
-   await answer([1]);await mustShow('C の位置が変わります');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('old index incorrectly accepted');
-   await choice(1).click();await answer([0]);await mustShow('A X B Y C');
-   if(await report.getByRole('table',{name:'同時に選んだ編集を合わせた試験'}).getByRole('rowheader').count()!==2)throw Error('edit rows missing');await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('別の競合');await check();
-   await answer([1]);await mustShow('分散して作る');await check();
-   await answer([0]);await mustShow('共同で進めた人');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('試せる展示が開きました'))throw Error('lesson missing');
+   const id="guide-computing-contributors",lesson="NASAの記録では、ドロシー・ヴォーンがラングレーの西地区の計算部門を率い、電子計算の時代にFORTRANを習得してScout計画などに貢献したことが分かります",trials=[[[["run"],"仲間と数字を確かめる"],[["record:change","run"],"元の手順と答えが同じか"],[["record:teach","run"],"試した手順を仲間に残す"]],[[["run"],"札の並び A X Y B C"],[["mode:new","run"],"札の並び A X B Y C"]],[[["run"],"元の位置を後ろへずらす"],[["event:remove","run"],"Cがなくなった"],[["event:same","run"],"新しい札の並びの決まり"]],[[["run"],"輪になるか 輪がある"],[["path:full","run"],"輪になるか 輪はない"],[["path:short","run"],"Aから届く塔 A、B"]],[[["run"],"班をまとめた係"],[["work:boards","run"],"届く順を確かめた係"],[["work:towers","run"],"輪を残さない道を調べた係"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["NASAのドロシー・ヴォーンの記録","https://www.nasa.gov/people/dorothy-vaughan/"],["エリスとギブズの同時編集の原論文","https://doi.org/10.1145/67544.66963"],["パールマンの分散計算の原論文","https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-computing-contributors.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("台が新しくなっても、計算を確かめたり、人に教えたりする仕事があったんだね。展覧の札にそれも書いておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

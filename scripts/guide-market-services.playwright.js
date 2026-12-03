@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,41 +28,54 @@ async page=>{
     }
     throw Error('guide-market-services group missing');
    };
-   const quest=p.getByRole('button',{name:/町で案内を使う料金と条件を比べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-market-services-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-market-services overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-market-services-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare costs and terms';
-   await answer([0]); await mustShow('後で必要');
-   await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect cost accepted');
-   await choice(0).click();await answer([1]);await mustShow('12・18・20枚');
-   if(await report.getByRole('table',{name:'書き出しを毎月使う場合の料金の比較'}).getByRole('rowheader').count()!==3)throw Error('cost rows missing');
-   await check();
-   await answer([0]);await mustShow('基本と追加機能');await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('改変や再配布');await check();
-   await answer([1]);await mustShow('共同負担');await check();
-   await answer([0]);await mustShow('故障だけで意図は決まらず');await check();
-   await answer([2]);await mustShow('誰が費用を負担');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('利用の権利'))throw Error('lesson missing');
+   const id="guide-market-services",lesson="定額、フリーミアム、買い切りは、料金を取る時期と対象の機能が異なります",trials=[[[["run"],"一番少ない額 12枚"],[["period:long","run"],"一番少ない額 20枚"]],[[["run"],"支払いの合計 0枚"],[["use:some","run"],"支払いの合計 12枚"],[["use:always","run"],"支払いの合計 48枚"]],[[["run"],"写しの差し替えと配布は許されていない"],[["terms:keep","run"],"直して配るには別の許し"],[["terms:free","run"],"希望の版に直して配れるとは限らない"]],[[["run"],"広告を出す店が払う"],[["income:dues","run"],"借りる工房が払う"],[["income:partners","run"],"誰がいつ修理するか"]],[[["run"],"部品の入手先"],[["report:updates","run"],"続けられない理由"],[["report:purchase","run"],"古い控えを持ち出せるか"]],[[["run"],"控えを出す月だけ払う 0枚"],[["work:write","run"],"月だけ払う 48枚"],[["work:collaborate","run"],"共同で書き換える条件が載っていない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["GNUの自由ソフトウェアと価格の説明","https://www.gnu.org/philosophy/selling.html"],["FTCの画面の誘導と契約に関する調査","https://www.ftc.gov/reports/bringing-dark-patterns-light"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-market-services.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("読むだけの月と、控えを出す月で金額が変わったね。前の控えを持ち出せるか、借りる前に見ておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

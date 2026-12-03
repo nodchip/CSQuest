@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guideMarketServicesTrials} from '../src/guide-market-services.js';
@@ -31,4 +32,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="guide-market-services";
+ const trials=[[[["run"],"一番少ない額 12枚"],[["period:long","run"],"一番少ない額 20枚"]],[[["run"],"支払いの合計 0枚"],[["use:some","run"],"支払いの合計 12枚"],[["use:always","run"],"支払いの合計 48枚"]],[[["run"],"写しの差し替えと配布は許されていない"],[["terms:keep","run"],"直して配るには別の許し"],[["terms:free","run"],"希望の版に直して配れるとは限らない"]],[[["run"],"広告を出す店が払う"],[["income:dues","run"],"借りる工房が払う"],[["income:partners","run"],"誰がいつ修理するか"]],[[["run"],"部品の入手先"],[["report:updates","run"],"続けられない理由"],[["report:purchase","run"],"古い控えを持ち出せるか"]],[[["run"],"控えを出す月だけ払う 0枚"],[["work:write","run"],"月だけ払う 48枚"],[["work:collaborate","run"],"共同で書き換える条件が載っていない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
