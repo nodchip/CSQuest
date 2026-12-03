@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReferToASharedResourceTrials} from '../src/workshop-refer-to-a-shared-resource.js';
@@ -27,4 +28,23 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-refer-to-a-shared-resource";
+ const returnedAfterReading=replayWorkshopExperiment(id,2,[
+  'first','copy','shared','open','separate','first','shared','close','run',
+ ]);
+ assert.equal(returnedAfterReading.done,false);
+ const trials=[[[["run"],"係が預かるもの 道具ごとの作業の続き"],[["resource:address","run"],"道具ごとの記録の位置"],[["resource:book","run"],"しおりと帳面"],[["resource:mail","run"],"便りの行き先"]],[[["read","wait","work","run"],"集計係の進み 1手"],[["arrive","read","run"],"帳面係の進み 2手"]],[[["first","run"],"元の札で読んだ行 A"],[["copy","shared","run"],"写した札で読んだ行 B"],[["open","separate","run"],"別の札で読んだ行 A"],[["first","run"],"元の札で読んだ行 C"],[["close","shared","run"],"写した札で読んだ行 D"]],[[["run"],"仕事の結果 合計6"],[["task:book","run"],"窓口から帳面を受け取った"],[["task:start","run"],"窓口が別の道具を用意した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
