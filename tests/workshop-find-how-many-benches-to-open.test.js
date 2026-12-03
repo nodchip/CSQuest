@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {howManyBenches} from '../src/workshop-find-how-many-benches-to-open.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-how-many-benches-to-open";
+ const trials=[[[["run"],"全部の長さ 100刻"],[["count:2","run"],"全部の長さ 55刻"],[["count:4","run"],"全部の長さ 34刻"],[["count:8","run"],"全部の長さ 26.5刻"],[["count:16","run"],"全部の長さ 28.75刻"]],[[["work:grow","run"],"全部の長さ 100刻"],[["count:8","run"],"一台あたりの仕事 92刻、全部の長さ 107刻"],[["work:same","run"],"全部の長さ 26.5刻"]],[[["run"],"全部の長さとして書いた数 26.5刻"],[["traffic:none","run"],"全部の長さとして書いた数 19.5刻"],[["count:16","run"],"全部の長さとして書いた数 13.75刻"],[["traffic:full","run"],"全部の長さとして書いた数 28.75刻"]],[[["run"],"終えた束 一束"],[["count:8","run"],"全部の長さ 26.5刻"],[["work:grow","run"],"終えた束 8束"],[["count:1","run"],"全部の長さ 100刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

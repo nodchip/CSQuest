@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-compare-wide-and-narrow-number-slips"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compare-wide-and-narrow-number-slips-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compare-wide-and-narrow-number-slips-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare repeatable GPU board-energy estimates with output accuracy";
-   await answer([1]);await mustShow("出力が減ると、比べる仕事自体が変わります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("仕事の数と結果が同じことを確かめてから、測定を比べました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("GPUの時間とボード全体の電力を分け、同じ条件で繰り返した結果を比べました。");await check();
-   await answer([2]);await mustShow("同じ仕事に対する今回の削減を、見積もりで比べられました。");
-   await check();
-   await answer([0]);await mustShow("エネルギーの推定値と、必要な答えの精度を合わせて調べられました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("測定区間全体の電力と時間、完了した回数から見積もります"))throw Error('lesson missing');
+   const id="workshop-compare-wide-and-narrow-number-slips",lesson="32ビット浮動小数点と符号付き8ビットの二組を展開して同じ加算を比較します",trials=[[[["run"],"箱に入れた印の数 32"],[["format:narrow","run"],"箱に入れた印の数 8"]],[[["run"],"力の平均 106.14"],[["format:narrow","run"],"力の平均 64.19"],[["test:two","run"],"力の平均 62.18"],[["format:wide","run"],"力の平均 105.49"]],[[["run"],"細い札、一仕事分の見積もり 13.264"],[["test:two","run"],"細い札、一仕事分の見積もり 12.886"]],[[["run"],"札を読み直した数 0.12"],[["value:2.7","run"],"札を読み直した数 1.27"],[["scale:0.025","run"],"札を読み直した数 2.7"],[["value:0.12","run"],"札を読み直した数 0.125"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-wide-and-narrow-number-slips.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("細い札にも思ったよりたくさんの数が書けるね。目盛りの端まで来ると、同じ数に読み直せないことも伝えておくよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

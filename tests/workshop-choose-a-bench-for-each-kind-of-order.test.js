@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {benchForKindOfOrder} from '../src/workshop-choose-a-bench-for-each-kind-of-order.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-bench-for-each-kind-of-order";
+ const trials=[[[["run"],"最後の小計 14"],[["job:chain","run"],"最後の小計 16"],[["method:early","run"],"B の値が揃わない"]],[[["run"],"第1刻 A・B"],[["wait:delayed","run"],"第1刻 待つ"],[["method:ready","run"],"第1刻 B"]],[[["run"],"全部の時間 3"],[["bench:special","run"],"全部の時間 4.5"],[["size:80","run"],"全部の時間 12"],[["bench:usual","run"],"全部の時間 40"]],[[["run"],"期限 過ぎた"],[["large:special","run"],"期限 間に合った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

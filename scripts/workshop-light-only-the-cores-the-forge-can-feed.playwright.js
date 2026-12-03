@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-light-only-the-cores-the-forge-can-feed"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-light-only-the-cores-the-forge-can-feed-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-light-only-the-cores-the-forge-can-feed-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose active core count and frequency under two power budgets";
-   await answer([0]);await mustShow("通常の速さで全て動くと、電力は上限16.5 Wを超えます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("電力の上限を守って、一刻に5.0の仕事を進められました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("電力の枠が変わり、低速で核を多く使う方が仕事が進む場面を見つけました。");await check();
-   await answer([2]);await mustShow("取り付けられた核の数と、その時に使う核の数を区別できました。");
-   await check();
-   await answer([1]);await mustShow("電力の枠と実際の処理を両方見て、工房に合う設定を選べました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("チップに載った回路の一部を同時には十分に動かせない状況"))throw Error('lesson missing');
+   const id="workshop-light-only-the-cores-the-forge-can-feed",lesson="電力上限とダークシリコンの例です",trials=[[[["run"],"力の合計 4"],[["count:8","run"],"炉の上限 超えた"],[["count:5","run"],"進んだ仕事 5"],[["mode:slow","count:8","run"],"進んだ仕事 4.8"]],[[["run"],"炉の上限 収まった"],[["count:3","run"],"進んだ仕事 3"],[["count:4","run"],"炉の上限 超えた"],[["mode:slow","count:6","run"],"進んだ仕事 3.6"],[["count:7","run"],"炉の上限 超えた"]],[[["run"],"仕事ができた台 0"],[["count:5","run"],"仕事ができた台 5"],[["orders:linked","run"],"灯したまま手が空いた台 2"],[["count:3","run"],"灯したまま手が空いた台 0"]],[[["run"],"炉の上限 収まった"],[["count:5","run"],"進んだ仕事 5"],[["time:long","run"],"炉の上限 超えた"],[["mode:slow","count:6","run"],"炉の上限 収まった"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-light-only-the-cores-the-forge-can-feed.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("休ませる台はそのままにしておけるんだね。別々に仕事ができるときは、力を抑えて多めに灯すよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/四人が揃ってから、一緒に次の作業へ進む/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-wait-for-everyone-before-opening-the-gate-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-wait-for-everyone-before-opening-the-gate-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="coordinate all worker arrivals and prevent stale phase data";
-   await answer([0]);await mustShow("A以外の記録がまだ準備できていません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("前半が終わる時が違っても、四人の値が揃ってから先に進めました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("前の回の値に次の回が混じらないようにできました。");await check();
-   await answer([1]);await mustShow("待ち合わせの人数と、どの回を解放できるかを区別できました。");
-   await check();
-   await answer([2]);await mustShow("工房の四人が、全員の結果を使う作業へ一緒に進めました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("何回目かも区別します"))throw Error('lesson missing');
+   const id="workshop-wait-for-everyone-before-opening-the-gate",lesson="バリアは参加者全員の到着を待ち、到着した世代を一緒に先へ進めます",trials=[[[["A","open","run"],"そろった人数 1"],[["B","C","D","open","run"],"門の向こうで数えた荷 10"]],[[["first:A","replace","run"],"一回目を読んだ人数 1、今の回 一回目"],[["first:B","first:C","first:D","replace","second:A","second:B","second:C","second:D","count","run"],"二回目の合計 20"]],[[["run"],"送り手と受け手"],[["arrived:4","run"],"そろったと分かるか この合図だけでは分からない"],[["mode:lock","run"],"置き場を借りた一人"],[["arrived:2","run"],"置き場を借りた一人"],[["mode:group","run"],"まだ全員を待っている"],[["arrived:4","run"],"合図を受けて進める人 四人とも"]],[[["run"],"門 開いた"],[["record:twice","run"],"届いた合図の数 4、今の回に着いた人数 3"],[["record:late","run"],"門 あと一人を待つ"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-wait-for-everyone-before-opening-the-gate.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("一人だけ先に着いたときも、同じ人が二度知らせたときも、全員そろうまでは門を開けずに済んだね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

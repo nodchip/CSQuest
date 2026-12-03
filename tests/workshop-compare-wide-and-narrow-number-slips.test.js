@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {wideAndNarrowNumberSlips} from '../src/workshop-compare-wide-and-narrow-number-slips.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-wide-and-narrow-number-slips";
+ const trials=[[[["run"],"箱に入れた印の数 32"],[["format:narrow","run"],"箱に入れた印の数 8"]],[[["run"],"力の平均 106.14"],[["format:narrow","run"],"力の平均 64.19"],[["test:two","run"],"力の平均 62.18"],[["format:wide","run"],"力の平均 105.49"]],[[["run"],"細い札、一仕事分の見積もり 13.264"],[["test:two","run"],"細い札、一仕事分の見積もり 12.886"]],[[["run"],"札を読み直した数 0.12"],[["value:2.7","run"],"札を読み直した数 1.27"],[["scale:0.025","run"],"札を読み直した数 2.7"],[["value:0.12","run"],"札を読み直した数 0.125"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

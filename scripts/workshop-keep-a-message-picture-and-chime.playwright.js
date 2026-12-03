@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/知らせと絵と音を、同じ箱で運ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-a-message-picture-and-chime-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-a-message-picture-and-chime-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="match text, raster and audio payloads to their decoding rules";
-   await answer([0]);await mustShow("灯をUTF-8にするとE7 81 AFの3バイトです。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("文字の並びを、UTF-8で必要なバイト数に変えられました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("左上から行ごとに三つの色成分を置き、4画素を12バイトにまとめました。");await check();
-   await answer([1]);await mustShow("標本の大きさ、標本数、再生時の間隔を分けて記録できました。");await check();
-   await answer([2]);await mustShow("三種類の贈り物を、それぞれの形式で読み直せました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("形式ごとの決まりに従って初めて意味が分かります"))throw Error('lesson missing');
+   const id="workshop-keep-a-message-picture-and-chime",lesson="UTF-8では文字によって使うバイト数が異なり、A灯は2コードポイントで4バイトです",trials=[[[["run"],"使った小さな印 1"],[["letter:lamp","run"],"使った小さな印 3"],[["letter:both","run"],"使った小さな印 4"]],[[["run"],"四つの場所で読んだ色 赤、緑、青、白"],[["method:flip","run"],"四つの場所で読んだ色 青、緑、赤、白"]],[[["run"],"枠に入りきらず大きさが変わった"],[["width:wide","run"],"箱に入れた印 00 00 00 04 00 FC 00 00"],[["tempo:fast","run"],"四回分を再生する長さ 0.25目盛り"]],[[["run"],"A灯と読めた"],[["rule:marked","run"],"A灯と読めた"],[["box:art","run"],"赤、緑、青、白の四つを読めた"],[["rule:all","run"],"箱の中の印が知らせの決まりで読めなかった"],[["box:bell","run"],"箱の中の印が知らせの決まりで読めなかった"],[["rule:marked","run"],"4個の大きさと再生の速さを読めた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-a-message-picture-and-chime.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("絵を開く道具で赤と青の順を替えたら、同じ印なのに色が入れ替わったね。箱の札に読む順や速さを書いてよかったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

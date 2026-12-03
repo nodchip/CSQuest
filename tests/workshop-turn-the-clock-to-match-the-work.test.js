@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {clockForTheWork} from '../src/workshop-turn-the-clock-to-match-the-work.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-turn-the-clock-to-match-the-work";
+ const trials=[[[["run"],"動かすのに使う力 1"],[["point:mid","run"],"動かすのに使う力 2.88"],[["point:high","run"],"動かすのに使う力 5.88"]],[[["run"],"四秒の期限 過ぎた"],[["calc:mid","run"],"使った力の合計 7.56"],[["wait:mid","run"],"使った力の合計 7.936"]],[[["run"],"四秒の期限 過ぎた"],[["calc:mid","run"],"使った力の合計 8.16"],[["wait:mid","run"],"使った力の合計 7.936"]],[[["run"],"工房の記録 期限と使った力をもう一度比べよう"],[["calc:mid","run"],"工房の記録 期限内で力がいちばん少ない"],[["change:costly","wait:mid","run"],"使った力の合計 7.936"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

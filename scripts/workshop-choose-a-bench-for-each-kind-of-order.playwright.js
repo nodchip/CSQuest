@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,51 +31,48 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-choose-a-bench-for-each-kind-of-order"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-a-bench-for-each-kind-of-order-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-a-bench-for-each-kind-of-order-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   const title='注文に合う計算台を選ぶ';
-   await resume();
-   await p.getByRole('button',{name:'学びの掲示板',exact:true}).click();
-   const board=p.getByRole('dialog',{name:'学びの掲示板'});
-   await board.getByLabel('名前や地域').fill(title);
-   await board.getByRole('button',{name:'依頼を探す'}).click();
-   await board.getByText(title,{exact:true}).waitFor();
-   await board.getByRole('button',{name:'掲示板を閉じる'}).click();
-   await open();
-   if(await quest.locator('strong').innerText()!==title)throw Error('regional quest title differs');
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   if(await p.locator('h1').innerText()!==title)throw Error('activity title differs');
-   stage="choose static instruction bundles and suitable accelerators";
-   await answer([0]);await mustShow("XORが読む値は、前の加算で作られます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("最初の二つの加算を同じ束にまとめ、結果が必要な命令を次に置きました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("何を先に決め、何を実行中に判断するかを比べられました。");await check();
-   await answer([0]);await mustShow("計算だけでなく荷の準備と転送も含めて、仕事に合う道具を選べました。");
-   await check();
-   await answer([1]);await mustShow("どんな仕事にどんな計算台を選んだか、理由を示せました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("データの転送にかかる時間も含めて比べます"))throw Error('lesson missing');
-   if(await p.locator('#new-success .success-detail').innerText()!==title)throw Error('completion identifies a different quest');
+   const id="workshop-choose-a-bench-for-each-kind-of-order",lesson="VLIWは依存と演算資源を踏まえてコンパイラが命令の束を作ります",trials=[[[["run"],"最後の小計 14"],[["job:chain","run"],"最後の小計 16"],[["method:early","run"],"B の値が揃わない"]],[[["run"],"第1刻 A・B"],[["wait:delayed","run"],"第1刻 待つ"],[["method:ready","run"],"第1刻 B"]],[[["run"],"全部の時間 3"],[["bench:special","run"],"全部の時間 4.5"],[["size:80","run"],"全部の時間 12"],[["bench:usual","run"],"全部の時間 40"]],[[["run"],"期限 過ぎた"],[["large:special","run"],"期限 間に合った"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
-   if(await p.locator('h1').innerText()!=='注文の種類に合う台が揃いました')throw Error('ending does not describe the outcome');
+   if(await p.locator('h1').innerText()!=='両方の注文を15刻で仕上げた')throw Error('ending does not describe the outcome');
    const art=p.locator('img[src$="result-workshop-choose-a-bench-for-each-kind-of-order.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("小さな包みは、その場で数えた方が早かったね。大きい方は少し歩いてでも専用の台へ持っていってよかったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

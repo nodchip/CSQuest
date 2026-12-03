@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/値を置いてから合図を出し、受け取ったら返事をする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-show-the-flag-after-the-parcel-is-ready-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-show-the-flag-after-the-parcel-is-ready-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="verify a publication, matched observation and acknowledgment before storage is reused";
-   await answer([1]);await mustShow("その順では、通知を見た受け手がまだ古い値を見る場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("二人の間で、値が使える時と、次に書き換える時を決めました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("この例で、送り手と受け手の間に必要な順序を確認しました。");await check();
-   await answer([2]);await mustShow("一万回の引渡しを検査し、別の命令セットでの支援も調べられました。");
-   await check();
-   await answer([0]);await mustShow("新しい値と受け取りの順を保ち、同じ棚を順番に使えました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("公開した値を読む順序が成立します"))throw Error('lesson missing');
+   const id="workshop-show-the-flag-after-the-parcel-is-ready",lesson="Release/Acquireの同期では、送り手がデータを書いてからreleaseで通知し、受け手が対応する通知をacquireで観測した後にデータを読みます",trials=[[[["write","signal","poll","read","run"],"受け手が読んだ数 0"],[["strong","write","signal","poll","read","run"],"受け手が読んだ数 1"]],[[["run"],"今の荷はまだ読めない"],[["ticket:current","run"],"二番目の荷を読めるか 読める"]],[[["next","run"],"窓口にある荷の番号 1"],[["read","reply","next","run"],"窓口にある荷の番号 2、読み終えたという返事 届いた"]],[[["run"],"読取りと置き替えの順を守れた"],[["mode:quick","run"],"読まないうちに次の荷に替わった"],[["sent:new","mode:safe","run"],"いまの荷を読み終えたか 読み終えた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-show-the-flag-after-the-parcel-is-ready.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("旗だけ先に立つと、受け手には荷が見えなかったんだね。今の番号と、読み終わった番号を照らすこともできたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/八つの作業台を開く/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-find-how-many-benches-to-open-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-find-how-many-benches-to-open-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare fixed-work and fixed-work-per-worker scaling";
-   await answer([0]);await mustShow("作業を分けると早くなりますが、16人では受け渡しに15秒かかります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("今回の一件は8人の26.5秒で最も早く終わります。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("分けられない部分が、人数を増やしたときにも残ります。");await check();
-   await answer([2]);await mustShow("一人分の量を揃えたまま、全体で扱う量を増やして比較しました。");
-   await check();
-   await answer([1]);await mustShow("規模の伸ばし方を分け、負担がどこで増えるか比べられました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("人数が増えても分けられない部分は残ります"))throw Error('lesson missing');
+   const id="workshop-find-how-many-benches-to-open",lesson="強スケーリングは問題全体のサイズを固定し、並列度を変えて時間を比べます",trials=[[[["run"],"全部の長さ 100刻"],[["count:2","run"],"全部の長さ 55刻"],[["count:4","run"],"全部の長さ 34刻"],[["count:8","run"],"全部の長さ 26.5刻"],[["count:16","run"],"全部の長さ 28.75刻"]],[[["work:grow","run"],"全部の長さ 100刻"],[["count:8","run"],"一台あたりの仕事 92刻、全部の長さ 107刻"],[["work:same","run"],"全部の長さ 26.5刻"]],[[["run"],"全部の長さとして書いた数 26.5刻"],[["traffic:none","run"],"全部の長さとして書いた数 19.5刻"],[["count:16","run"],"全部の長さとして書いた数 13.75刻"],[["traffic:full","run"],"全部の長さとして書いた数 28.75刻"]],[[["run"],"終えた束 一束"],[["count:8","run"],"全部の長さ 26.5刻"],[["work:grow","run"],"終えた束 8束"],[["count:1","run"],"全部の長さ 100刻"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-find-how-many-benches-to-open.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("人数を増やす日でも、同じ束を早くしたい日と、束を増やしたい日では測るものが違うんだね。連絡の刻も控えに入れておけたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {coresTheForgeCanFeed} from '../src/workshop-light-only-the-cores-the-forge-can-feed.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-light-only-the-cores-the-forge-can-feed";
+ const trials=[[[["run"],"力の合計 4"],[["count:8","run"],"炉の上限 超えた"],[["count:5","run"],"進んだ仕事 5"],[["mode:slow","count:8","run"],"進んだ仕事 4.8"]],[[["run"],"炉の上限 収まった"],[["count:3","run"],"進んだ仕事 3"],[["count:4","run"],"炉の上限 超えた"],[["mode:slow","count:6","run"],"進んだ仕事 3.6"],[["count:7","run"],"炉の上限 超えた"]],[[["run"],"仕事ができた台 0"],[["count:5","run"],"仕事ができた台 5"],[["orders:linked","run"],"灯したまま手が空いた台 2"],[["count:3","run"],"灯したまま手が空いた台 0"]],[[["run"],"炉の上限 収まった"],[["count:5","run"],"進んだ仕事 5"],[["time:long","run"],"炉の上限 超えた"],[["mode:slow","count:6","run"],"炉の上限 収まった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
