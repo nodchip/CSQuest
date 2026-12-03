@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from '../src/workshop-restore-the-archive-from-a-checked-copy.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-restore-the-archive-from-a-checked-copy";
+ const trials=[[[["run"],"返事 もう片方の写しを開けた"],[["fault:change","method:check","run"],"返事 印が合わない。正しい写しが必要"],[["fault:mistake","method:mirror","run"],"返事 間違いも写しに移っていた"],[["method:older","run"],"返事 前の版の台帳を開けた"]],[[["compare","run"],"印の照合 合わない"],[["restore","verify","run"],"戻した本文 銅4、墨2、印の照合 合った"]],[[["run"],"戻せない更新の範囲 80分、仕事を止めた時間 35分"],[["copy:late","run"],"戻せない更新の範囲 20分、仕事を止めた時間 35分"],[["crew:early","run"],"戻せない更新の範囲 20分、仕事を止めた時間 15分"]],[[["fail","near","run"],"返事 同じ蔵の控えは使えない"],[["far","verify","reopen","run"],"返事 注文を受けられるようになった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

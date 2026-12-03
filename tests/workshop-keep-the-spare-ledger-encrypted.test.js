@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepTheSpareLedgerEncryptedTrials} from '../src/workshop-keep-the-spare-ledger-encrypted.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-spare-ledger-encrypted";
+ const trials=[[[["run"],"見えること 大きさだけ"],[["look:staff","run"],"見えること 荷が四つ"],[["place:copy","look:carry","run"],"見えること 荷が四つ"]],[[["run"],"開いた控え 荷が四つ"],[["seal:changed","run"],"返事 封を確かめられず開けない"],[["seal:intact","key:other","run"],"返事 封を確かめられず開けない"]],[[["run"],"封が付く場所 蔵の一角"],[["layer:records","run"],"封が付く場所 選んだ台帳と名札"],[["layer:export","run"],"封が付く場所 持ち出す写し"]],[[["run"],"戻せた記録 開けない"],[["key:spare","run"],"戻せた記録 荷が四つ"],[["who:former","run"],"戻せた記録 開けない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
