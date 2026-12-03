@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {valleyCollectionEffectsTrials} from '../src/valley-collection-effects.js';
@@ -31,4 +32,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-collection-effects";
+ const trials=[[[["run"],"集まった荷の数 7"],[["scope:both","run"],"集まった荷の数 13"],[["record:total","run"],"名前の札は持ち寄らない"]],[[["run"],"名前の札がないため呼ばれない"],[["method:open","run"],"話を持って来られる"],[["record:topic","run"],"相談した人を示す名前は残らない"]],[[["share:check","run"],"配達に必要な住所を係が読む"],[["task:ads","share:give","run"],"別の案内にそのまま使われた"],[["share:check","run"],"知らせに使える理由と本人への案内を確かめる"]],[[["run"],"本人に結びつく札が残っていた"],[["record:friends","run"],"知り合いの控えから名前が渡っていた"],[["record:use","run"],"誰に呼びかけるかを決めた"],[["record:result","run"],"票を変えたか、控えからは分からない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

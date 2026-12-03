@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {atomicFerrySeat} from '../src/workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-confirm-the-last-ferry-seat-with-one-atomic-decision";
+ const trials=[[[["run"],"席の帳面 -1席"],[["policy:fresh","run"],"西の窓口の返事 満席と伝えた"],[["first:west","run"],"東の窓口の返事 満席と伝えた"]],[[["run"],"席を取れたと言われた人数 2"],[["report:commit","run"],"席を取れたと言われた人数 1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

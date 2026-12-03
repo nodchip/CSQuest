@@ -46,10 +46,12 @@ async page=>{
    };
    const travel=async region=>{
     await dismiss();
-    if(!await p.locator('#travel-depart').isVisible()){
-     const map=p.locator('#travel');
-     await click(await map.count()?'#travel':'#back');
+    const map=p.locator('#travel-window');
+    await p.locator('#travel-window:visible, #travel:visible, #back:visible').first().waitFor({timeout:15000});
+    if(!await map.isVisible()){
+     await click(await p.locator('#travel').isVisible()?'#travel':'#back');
     }
+    if(await p.locator('#travel-close').isVisible())await click('#travel-close');
     await click('[data-travel-place="'+region+'"]');
     await click('#travel-depart');
    };

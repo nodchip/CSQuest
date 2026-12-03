@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safeInputPolicy} from '../src/workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field";
+ const trials=[[[["run"],"名簿に今回足した人数 1"],[["request:eight","run"],"名簿に今回足した人数 8"],[["request:zero","run"],"範囲から外れた"],[["request:nine","run"],"範囲から外れた"],[["request:decimal","run"],"整数として受け取れない"],[["request:text","run"],"整数として受け取れない"]],[[["run"],"前後の空白も連絡先として扱われる"],[["rule:trim","run"],"空白を除いてから確かめた"],[["field:name","rule:keep","run"],"名前の中に書いた印は残った"],[["field:sealed","rule:trim","run"],"届いた時の控えと内容が一致しない"],[["rule:keep","run"],"一字ずつ照合できた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

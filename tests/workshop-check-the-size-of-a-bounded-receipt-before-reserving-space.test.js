@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkedReceiptSize} from '../src/workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-size-of-a-bounded-receipt-before-reserving-space";
+ const trials=[[[["run"],"書くのに要る広さ 52字"],[["count:seven","run"],"書くのに要る広さ 60字"],[["count:eight","run"],"書くのに要る広さ 68字"],[["count:large","run"],"字数を正確に数えられる範囲を越えた"]],[[["run"],"最後の伝票を書いた後に要る広さ 60字"],[["index:fiftySix","run"],"最後の伝票を書いた後に要る広さ 64字"],[["index:sixty","run"],"枠から出るので書き始めない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

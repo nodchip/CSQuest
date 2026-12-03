@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guideCrossBorderSafeguardsTrials} from '../src/guide-cross-border-safeguards.js';
@@ -32,4 +33,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="guide-cross-border-safeguards";
+ const trials=[[[["run"],"保管する場所が外でも確かめる"],[["work:offer","run"],"案内の相手が町にいるので確かめる"],[["work:visit","run"],"足取りを調べる場所が町の中"],[["work:heritage","run"],"町の出身だというだけでは"]],[[["run"],"掲示を読めるだけでは相手が決まらない"],[["place:target","run"],"町の人を申し込みの相手にしている"],[["fee:pay","run"],"帳面の決まりを確かめる"]],[[["run"],"別の組合には渡さない"],[["owner:other","run"],"渡してよい条件、保管の約束を別に確かめる"]],[[["request:send","run"],"正式な窓口と頼んだ人の権限が分からない"],[["sender:office","request:hold","run"],"外へは渡さない"],[["request:send","run"],"渡せる範囲と別の手続き"]],[[["run"],"まだ相談先を知らない"],[["plan:separate","run"],"必要な相談先を先に聞けた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

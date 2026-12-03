@@ -88,6 +88,13 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {guideResearchPromises} from './guide-research-promises.js';
+import {guideRegionalAgreement} from './guide-regional-agreement.js';
+import {valleySharedRecords} from './valley-shared-records.js';
+import {workshopHarborNotification} from './workshop-harbor-notification.js';
+import {workshopBoundedWork} from './workshop-bounded-work.js';
+import {workshopHarborChecks} from './workshop-harbor-checks.js';
+import {workshopSafeReview} from './workshop-safe-review.js';
 import {workshopFerryInstructions} from './workshop-ferry-instructions.js';
 import {workshopVersionTrails} from './workshop-version-trails.js';
 import {workshopHandoffExperiments} from './workshop-handoff-experiments.js';
@@ -875,6 +882,13 @@ const experiments = {
   ...workshopHandoffExperiments,
   ...workshopVersionTrails,
   ...workshopFerryInstructions,
+  ...workshopSafeReview,
+  ...workshopHarborChecks,
+  ...workshopBoundedWork,
+  ...workshopHarborNotification,
+  ...valleySharedRecords,
+  ...guideRegionalAgreement,
+  ...guideResearchPromises,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

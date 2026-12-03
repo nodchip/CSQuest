@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderHarborNoticeSafely} from '../src/workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead";
+ const trials=[[[["letters:strip","run"],"波と目盛り2の関係が消えた"],[["letters:exact","run"],"波 < 目盛り2"],[["stage:stored","run"],"前の知らせの帳面"],[["stage:layout","run"],"港の掲示板"]],[[["place:other","run"],"係が確かめていない案内へ進む"],[["accept:confirm","run"],"行き先を開く札を出さない"],[["place:official","run"],"港の案内所を開く"],[["place:none","run"],"行き先を開く札を出さない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

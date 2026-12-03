@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parse } from 'acorn';
 import { gatheringQuest, questDefinitions } from '../src/quest-registry.js';
 import { newEntrances } from '../src/new-entrances.js';
-import { workshopExperimentIds } from '../src/workshop-experiments.js';
+import { replayWorkshopExperiment, workshopExperimentIds } from '../src/workshop-experiments.js';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -87,22 +87,23 @@ for (const line of read('docs/adventure-curriculum-assessment.csv').split(/\r?\n
   areasByQuest.get(ids[2]).add(ids[1]);
 }
 
-const modern = /CC\s*(?:BY|0)\b(?:[-‐–][A-Z]+)*|Hundt|医療ロボット|有給インターン|JavaScript|TypeScript|Python|GitHub|PostgreSQL|MongoDB|Snowflake|\b(?:SQL|HTTPS?|URL|TCP|UDP|IPv[46]|JSON|HTML|CSS|IEEE|NIST|ISO|WCAG)\b|(?:らの研究|らの論文|年の論文)/gu;
+const modern = /CC\s*(?:BY|0)\b(?:[-‐–][A-Z]+)*|Hundt|医療ロボット|有給インターン|JavaScript|TypeScript|Python|GitHub|PostgreSQL|MongoDB|Snowflake|Cambridge Analytica|ブダペスト条約|欧州連合|米国司法省|ベルモント・レポート|\b(?:SQL|HTTPS?|URL|TCP|UDP|IPv[46]|JSON|HTML|CSS|IEEE|NIST|ISO|WCAG|GDPR|EU|FTC|HIPAA|Git|OpenGL|Facebook|Netflix|Docker|Kubernetes|React|Node\.js|Linux)\b|(?:らの研究|らの論文|年の論文)/gu;
 const absolute = /必ず|すべて|全て|どんな場合でも|常に|一切|だけで十分|確認しなくてよい|無視する|調べなくてよい|必要はない/u;
 const length = text => [...text.replace(/\s/gu, '')].length;
 const modernTerms = values => [...new Set(values.filter(text => typeof text === 'string')
   .flatMap(text => [...text.matchAll(modern)].map(match => match[0])))];
 const records = [];
+const experimentQuests = new Set(workshopExperimentIds);
 for (const definition of [...questDefinitions.values(), gatheringQuest]) {
   const { id, region, activity, title } = definition;
   const quest = newEntrances[id];
   const scenes = quest?.scenarios ?? [];
-  const operationExperiment = workshopExperimentIds.includes(id);
+  const experiments = experimentQuests.has(id) ? scenes.map((_, stage) => replayWorkshopExperiment(id, stage, [])) : [];
   const staticScenes = [];
   const longestAnswer = [];
   const absoluteDistractors = [];
   for (const [index, scene] of scenes.entries()) {
-    if (operationExperiment) continue;
+    if (experiments[index]) continue;
     if (scene.mode === 'sequence' || scene.choices.length !== 3 || scene.answer.length !== 1) continue;
     const binding = trialBindings.get(scene.operationTrial);
     if (binding && fixedBindings.get(binding.file)?.has(binding.name + '.' + binding.scene)) {
@@ -123,14 +124,17 @@ for (const definition of [...questDefinitions.values(), gatheringQuest]) {
   const experimentTopics = staticScenes.length ? areas.filter(area => techAreas[area]).map(area => techAreas[area]) : [];
   const speech = modernTerms([quest?.intro, quest?.dialogue]);
   const adventureTerms = modernTerms([
-    title, quest?.goal, quest?.briefing, quest?.endingAlt,
-    ...(operationExperiment ? [] : scenes).flatMap((scene, i) => [
-      quest.scenarioPrompts?.[i] ?? scene.prompt,
-      scene.hint,
-      ...scene.choices.map((choice, j) => quest.choiceLabels?.[i]?.[j] ?? choice),
-      trialBindings.get(scene.operationTrial)?.label,
-      trialBindings.get(scene.operationTrial)?.success,
-    ]),
+    title, quest?.goal, quest?.briefing, quest?.endingAlt, quest?.resultTitle, quest?.resultThanks,
+    ...scenes.flatMap((scene, i) => {
+      const experiment = experiments[i];
+      return experiment ? [experiment.prompt, ...Object.values(experiment.controls)] : [
+        quest.scenarioPrompts?.[i] ?? scene.prompt,
+        scene.hint,
+        ...scene.choices.map((choice, j) => quest.choiceLabels?.[i]?.[j] ?? choice),
+        trialBindings.get(scene.operationTrial)?.label,
+        trialBindings.get(scene.operationTrial)?.success,
+      ];
+    }),
   ]);
   records.push({
     id, region, activity, title, person: quest?.person ?? '',

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,45 +28,54 @@ async page=>{
     }
     throw Error('research privacy group missing');
    };
-   const quest=p.getByRole('button',{name:/調査に使う記録と参加の条件を確かめる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-research-privacy-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('research privacy overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-research-privacy-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="guide-research-privacy",lesson="現実の資料では、GDPRが目的の限定、必要な範囲と本人のアクセス・訂正・消去などを扱います",trials=[[[["run"],"必要な住所と新しい用途の確認"],[["visit:care","rule:care","run"],"診療所と預かり手の役割"],[["visit:work","rule:work","run"],"働く場か、医療や安全のためか"]],[[["actor:check","run"],"配達の係が必要な住所を読めた"],[["purpose:shop","actor:pass","run"],"商人にも渡った"],[["actor:check","run"],"店の知らせ用の提供は確認を待つ"]],[[["run"],"本人の住所の控えを見せる"],[["wish:fix","run"],"正しい住所に直す"],[["wish:erase","run"],"この仕事で要らない控えを消す"],[["hold:yes","run"],"残す理由を伝え"]],[[["run"],"診察する係"],[["record:keeper","run"],"診療所の代わりに控えを預かる係"],[["record:own","run"],"手帳を誰に見せるかを考える"]],[[["run"],"使う案は止める"],[["use:care","run"],"役に立つ証拠と許可はあるか"],[["use:festival","run"],"説明と使う情報を確かめる"]],[[["run"],"毎回同じ集落に頼む"],[["invite:choose","run"],"説明を聞いて旅人が選べる"],[["risk:brief","run"],"名前を残さず、短い時間で試せる"],[["load:shared","run"],"三つの集落に声をかける"]],[[["run"],"店の案内に使うことは聞いていない"],[["plan:explain","run"],"店の案内への利用も自分で選べる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='law scope and rights';
-   await answer([2,1,0]);await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('wrong jurisdiction order accepted');
-   for(const index of [2,1,0])await choice(index).click();
-   await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
-   if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('jurisdiction order not saved');
-   await answer([1]);await mustShow('複数の規則');
-   const laws=report.getByRole('table',{name:'例に使う三つの制度'});
-   if((await laws.getByRole('rowheader').allTextContents()).join(',')!=='EU GDPR,米国 HIPAA プライバシー規則,EU AI Act')throw Error('law comparison missing');
-   await check();
-   await answer([2]);await mustShow('仮名化された個人データ');await check();
-   await choice(2).click();await answer([1]);await check();
-   await answer([1]);await mustShow('例外があります');await check();
-   await choice(1).click();await answer([2]);await check();
-   await answer([0]);await mustShow('一定の業務委託先');await check();
-   await answer([0]);await mustShow('医療・安全');await check();
-   await choice(0).click();await answer([1]);await mustShow('仕事の速さ');await check();
-   stage='research principles and review';
-   await answer([1,0,2]);await mustShow('人格の尊重、善行、正義');await check();
-   await answer([2]);await mustShow('必要な許可や審査');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('危険と利益'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["GDPRの原文（EUR-Lex）","https://eur-lex.europa.eu/eli/reg/2016/679"],["HIPAAプライバシー規則（米国保健福祉省）","https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html"],["EU AI Actの原文","https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf"],["ベルモント・レポート（米国保健福祉省）","https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"],["世界人権宣言（国際連合）","https://www.un.org/en/about-us/universal-declaration-of-human-rights"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-research-privacy.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("案内の使い方を変えたら、旅人にもう一度聞くことにしましたね。預かった控えは、何のためかを確かめながら使いましょう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

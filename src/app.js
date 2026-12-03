@@ -2,7 +2,6 @@ import {mountTimetableReaders} from './workshop-reuse-a-web-component-with-two-t
 import {artworkSize} from './artwork-dimensions.js';
 import {loadAdventureView} from './load-lesson-package.js';
 import {harborCloudOutsourcing} from "./workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js";
-import {breachNotificationPolicy} from "./workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices.js";
 import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
 import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
 import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
@@ -49,14 +48,6 @@ import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-compo
 import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
 import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
-import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
-import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
-import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
-import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
-import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
-import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
-import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
-import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
 import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
 import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
 import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
@@ -258,7 +249,6 @@ import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
-import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
@@ -299,7 +289,6 @@ import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideAccessLawTrials} from './guide-access-law.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
-import {guideCrossBorderSafeguardsTrials} from './guide-cross-border-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -341,7 +330,6 @@ import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
-import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
@@ -5576,8 +5564,6 @@ function newActivity(id,scenario,selected,index){
 const operationTrials={
  "fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-observe":{button:'workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-trial',label:"この判断を試す",success:"提供者と利用者は異なる範囲を守り、サービスと契約により担当が変わります。",run:harborCloudOutsourcing.observe.run,reference:harborCloudOutsourcing.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-review":{button:'workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-trial',label:"この判断を試す",success:"運用を外に任せる利点と、回線、契約、形式や機能の依存を比べます。",run:harborCloudOutsourcing.review.run,reference:harborCloudOutsourcing.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-observe":{button:'workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-trial',label:"この判断を試す",success:"この設定では監督機関と本人に別の義務があります。時点と理由を記録し、判明した情報を伝えます。",run:breachNotificationPolicy.observe.run,reference:breachNotificationPolicy.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-review":{button:'workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-trial',label:"この判断を試す",success:"必要な情報を分かる形で伝え、届け方による新たな開示を防ぎます。",run:breachNotificationPolicy.review.run,reference:breachNotificationPolicy.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-observe":{button:'workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-trial',label:"この判断を試す",success:"記録をどの時点まで戻せるかと、どれだけ早く受付を再開できるかを分けます。",run:restoreBackupPolicy.observe.run,reference:restoreBackupPolicy.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-review":{button:'workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-trial',label:"この判断を試す",success:"写した時点と元の台帳の現在を比べます。保管が目的を外れて広がらない仕組みも要ります。",run:restoreBackupPolicy.review.run,reference:restoreBackupPolicy.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-observe":{button:'workshop-reduce-data-exposure-in-program-logs-and-database-exports-trial',label:"この判断を試す",success:"別の境界に置かれた記録は、それぞれ出さない・限る・検査する場所を決めます。",run:infrastructureDataExposure.observe.run,reference:infrastructureDataExposure.observe.reference,draw:drawNoticeLogicTable},
@@ -5673,22 +5659,6 @@ const operationTrials={
  "fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-review":{button:'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-trial',label:"この判断を試す",success:"しきい値、実際の頻度と環境、警報後の確認が効き方に影響します。",run:defensiveAlertThresholds.review.run,reference:defensiveAlertThresholds.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-observe":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"検証の範囲と停止条件を最初に確かめます。実際の利用者への影響を避け、所見を防御に使います。",run:safeAssessmentScope.observe.run,reference:safeAssessmentScope.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-review":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"予想される拒否と許可の両方を確かめます。",run:safeAssessmentScope.review.run,reference:safeAssessmentScope.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-observe":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"公開文だけでなく観測できる時刻も比較します。違うなら、模型の公開観測は秘密の影響を受けています。",run:ferryNoninterference.observe.run,reference:ferryNoninterference.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-review":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"可能な観測が同じでも、何回起きるかの確率までは決まりません。",run:ferryNoninterference.review.run,reference:ferryNoninterference.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-observe":{button:'workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-trial',label:"この判断を試す",success:"表示と更新の間に状態は変わります。受理の瞬間に空きの検査と更新を一つの操作で行います。",run:atomicFerrySeat.observe.run,reference:atomicFerrySeat.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-review":{button:'workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-trial',label:"この判断を試す",success:"台帳の更新が受理の根拠です。順を入れ替えても、受理は一件です。",run:atomicFerrySeat.review.run,reference:atomicFerrySeat.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-observe":{button:'workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-trial',label:"この判断を試す",success:"余分の４字を含めて上限を決めます。演算結果が表せることを確認してから使います。",run:checkedReceiptSize.observe.run,reference:checkedReceiptSize.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-review":{button:'workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-trial',label:"この判断を試す",success:"演算に収まること、確保した長さ、書込み先の境界を別々に守ります。",run:checkedReceiptSize.review.run,reference:checkedReceiptSize.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-observe":{button:'workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-trial',label:"この判断を試す",success:"型の変換、境界付きの取得、業務上の条件をそろえると、以前の処理の結果を保てます。",run:safeRustShelfRewrite.observe.run,reference:safeRustShelfRewrite.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-review":{button:'workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-trial',label:"この判断を試す",success:"値の種類と持ち方に約束があると、ほかの記録を傷つけずに済みます。必要な規則は何か、守れないときに何を返すかも確かめます。",run:safeRustShelfRewrite.review.run,reference:safeRustShelfRewrite.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-observe":{button:'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-trial',label:"この判断を試す",success:"表示側は利用者への手がかりです。受信する側で型と範囲を確認し、失敗時に状態を変えません。",run:safeInputPolicy.observe.run,reference:safeInputPolicy.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-review":{button:'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-trial',label:"この判断を試す",success:"正規化してよい表現を定義し、判断と保存で同じ値を使います。表示の処理とは別です。",run:safeInputPolicy.review.run,reference:safeInputPolicy.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-observe":{button:'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-trial',label:"この判断を試す",success:"XSS の防止は、どこから届いた文でも文字と解釈される構造を区別します。",run:renderHarborNoticeSafely.observe.run,reference:renderHarborNoticeSafely.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-review":{button:'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-trial',label:"この判断を試す",success:"本文は文字のまま見せます。行き先は札を読み解き、どの道を通ってどの受付に届くかを確かめます。",run:renderHarborNoticeSafely.review.run,reference:renderHarborNoticeSafely.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-observe":{button:'workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-trial',label:"この判断を試す",success:"値を別に渡して命令の構造を固定します。入力の長さは別の検査です。",run:parameterizedDockLookup.observe.run,reference:parameterizedDockLookup.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-review":{button:'workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-trial',label:"この判断を試す",success:"値のパラメーターと文の構造は別です。構造を変える場合は許可された選択肢へ対応づけます。",run:parameterizedDockLookup.review.run,reference:parameterizedDockLookup.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-observe":{button:'workshop-classify-three-code-review-findings-by-their-defensive-fix-trial',label:"この判断を試す",success:"変更を受ける側が最新の権限を確認します。表示や計算の修正とは作用する境界が違います。",run:defensiveReviewFindings.observe.run,reference:defensiveReviewFindings.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-review":{button:'workshop-classify-three-code-review-findings-by-their-defensive-fix-trial',label:"この判断を試す",success:"弱点を直す場所ごとに、許可・拒否の結果と状態を確認します。",run:defensiveReviewFindings.review.run,reference:defensiveReviewFindings.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-observe":{button:'workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-trial',label:"この判断を試す",success:"処理を速めること、越えられる境界、間接に見えるものは別です。",run:hardwareBoundariesAndTrust.observe.run,reference:hardwareBoundariesAndTrust.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-review":{button:'workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-trial',label:"この判断を試す",success:"修理の知らせが出ても、持っている道具が直ったとは限りません。部品、作業を取り仕切る道具、仕事を置く場所の境を確かめます。",run:hardwareBoundariesAndTrust.review.run,reference:hardwareBoundariesAndTrust.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-observe":{button:'workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-trial',label:"この判断を試す",success:"知識源、標本の偏り、判定の偏り、利用権は別に確かめます。",run:reviewAiDataAndImpersonation.observe.run,reference:reviewAiDataAndImpersonation.observe.reference,draw:drawNoticeLogicTable},
@@ -6292,10 +6262,6 @@ const operationTrials={
  'dm-valley-harvest-reports-quality':{button:'valley-harvest-reports-trial',label:'記録の信頼性を確かめる',success:'来歴を使い、測定や入力を照合する必要が分かりました。',run:valleyHarvestReportsTrials.quality.run,draw:drawNoticeLogicTable},
  'dm-valley-harvest-reports-controls':{button:'valley-harvest-reports-trial',label:'守れることと残る懸念を比べる',success:'役割や照合と、追加で守る情報の範囲を確認できました。',run:valleyHarvestReportsTrials.controls.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-collection-effects-scale':{button:'valley-collection-effects-trial',label:'集める範囲の効果を確かめる',success:'調べられることと、影響が広がる条件を整理できました。',run:valleyCollectionEffectsTrials.scale.run},
- 'dm-valley-collection-effects-social':{button:'valley-collection-effects-trial',label:'選んだ社会上の課題を確認する',success:'収集の規模が人の行動や受ける支援にどう影響するかを整理できました。',run:valleyCollectionEffectsTrials.social.run,draw:drawNoticeLogicTable},
- 'dm-valley-collection-effects-legal':{button:'valley-collection-effects-trial',label:'選んだ法律の論点を確認する',success:'説明、目的、必要な情報の範囲を確認できました。',run:valleyCollectionEffectsTrials.legal.run,draw:drawNoticeLogicTable},
- 'dm-valley-collection-effects-caseStudy':{button:'valley-collection-effects-trial',label:'資料が根拠になる三つの結果を整理する',success:'識別、友人への広がり、選挙向け利用を確認できました。',run:valleyCollectionEffectsTrials.caseStudy.run,draw:drawNoticeLogicTable},
 
  'dm-valley-custody-agreement-parties':{button:'valley-custody-agreement-trial',label:'台帳に関わる人の希望を整理する',success:'預かる責任と人ごとの目的を整理できました。',run:valleyCustodyAgreementTrials.parties.run,draw:drawNoticeLogicTable},
  'dm-valley-custody-agreement-sharing':{button:'valley-custody-agreement-trial',label:'選んだ三つの対応を試す',success:'受取、集計、宣伝に使う情報を分けられました。',run:valleyCustodyAgreementTrials.sharing.run,draw:drawNoticeLogicTable},
@@ -6360,11 +6326,6 @@ const operationTrials={
  'dm-valley-record-lifecycle-late':{button:'valley-record-lifecycle-trial',label:'台帳を検索して報告を訂正する',success:'追加の1束を含む新しい報告を出せました。',run:valleyRecordLifecycleTrials.late.run,reference:valleyRecordLifecycleTrials.late.reference,draw:drawNoticeLogicTable},
  'dm-valley-record-lifecycle-disposition':{button:'valley-record-lifecycle-trial',label:'保管する記録と廃棄する記録を分ける',success:'必要な記録は残し、使い終わった控えの処理を確認できました。',run:valleyRecordLifecycleTrials.disposition.run,reference:valleyRecordLifecycleTrials.disposition.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-cross-border-safeguards-territory':{button:'guide-cross-border-safeguards-trial',label:'地域と活動の関係を調べる',success:'拠点の活動に伴う場合と、対象となる人や行動の場所で調べる場合を区別できました。',run:guideCrossBorderSafeguardsTrials.territory.run,reference:guideCrossBorderSafeguardsTrials.territory.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-safeguards-examples':{button:'guide-cross-border-safeguards-trial',label:'案内を提供・観察する条件を比べる',success:'サービスを届ける場所と、行動を調べる場所を区別できました。',run:guideCrossBorderSafeguardsTrials.examples.run,reference:guideCrossBorderSafeguardsTrials.examples.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-safeguards-transfers':{button:'guide-cross-border-safeguards-trial',label:'処理と移転の条件を比べる',success:'組織の役割と所在を確かめ、記録の保護を別に調べられました。',run:guideCrossBorderSafeguardsTrials.transfers.run,reference:guideCrossBorderSafeguardsTrials.transfers.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-safeguards-cooperation':{button:'guide-cross-border-safeguards-trial',label:'協力する窓口と権限を調べる',success:'記録の範囲と、正式な協力の経路を見分けられました。',run:guideCrossBorderSafeguardsTrials.cooperation.run,reference:guideCrossBorderSafeguardsTrials.cooperation.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-safeguards-action':{button:'guide-cross-border-safeguards-trial',label:'地域をまたぐ対応をまとめる',success:'影響を受けた人への案内と、必要な記録を守って協力する手順が決まりました。',run:guideCrossBorderSafeguardsTrials.action.run,reference:guideCrossBorderSafeguardsTrials.action.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-release-safeguards-lifecycle':{button:'guide-release-safeguards-trial',label:'道具を守る仕事を順に確かめる',success:'計画の時から使い終わる時まで、守る仕事を考えられました。',run:guideReleaseSafeguardsTrials.lifecycle.run},
  'sep-guide-release-safeguards-tradeoff':{button:'guide-release-safeguards-trial',label:'更新の危険と続ける仕事を比べる',success:'安全と案内を受け取る手段を確かめながら更新する方法が決まりました。',run:guideReleaseSafeguardsTrials.tradeoff.run,reference:guideReleaseSafeguardsTrials.tradeoff.reference,draw:drawNoticeLogicTable},
@@ -6784,12 +6745,6 @@ const operationTrials={
  'sep-guide-context-cultures':{button:'guide-privacy-context-trial',label:'地区の経験と個々の希望を照合する',success:'慣習と本人の希望がどう違うかを確かめられました',run:guidePrivacyContextTrials.cultures.run,draw:drawNoticeLogicTable},
  'sep-guide-context-charter':{button:'guide-privacy-context-trial',label:'私生活の尊重と個人データの保護を比べる',success:'二つの権利と制度を確かめる範囲を区別できました',run:guidePrivacyContextTrials.charter.run,draw:drawNoticeLogicTable},
  'sep-guide-context-assembly':{button:'guide-privacy-context-trial',label:'広場の人数と参加する人の自由を考える',success:'安全の目的と、記録が参加に与える影響を比べられました',run:guidePrivacyContextTrials.assembly.run,draw:drawNoticeLogicTable},
- 'sep-guide-research-privacy-jurisdictions':{button:'guide-research-privacy-trial',label:'三つの事例と制度の目的を照合する',success:'地域や組織、用途のどの条件から調べるか区別できました',run:guideResearchPrivacyTrials.jurisdictions.run,draw:drawNoticeLogicTable},
- 'sep-guide-research-privacy-purposes':{button:'guide-research-privacy-trial',label:'二つの目的で集める情報と根拠を比べる',success:'必要な情報と別用途の確認を区別できました',run:guideResearchPrivacyTrials.purposes.run},
- 'sep-guide-research-privacy-rights':{button:'guide-research-privacy-trial',label:'知る・訂正する・消去を求める条件を分ける',success:'申出に応じて調べる条件と返事を整理できました',run:guideResearchPrivacyTrials.rights.run},
- 'sep-guide-research-privacy-health':{button:'guide-research-privacy-trial',label:'診療所と委託、個人用アプリの範囲を比べる',success:'条件がどの組織や委託先に関わるか確かめられました',run:guideResearchPrivacyTrials.health.run,draw:drawNoticeLogicTable},
- 'sep-guide-research-privacy-ai':{button:'guide-research-privacy-trial',label:'装置の使い道を、見本の規則が対象とする条件と照らし合わせる',success:'禁止が問題になる場面と対象を区別できました',run:guideResearchPrivacyTrials.ai.run,draw:drawNoticeLogicTable},
- 'sep-guide-research-privacy-belmont':{button:'guide-research-privacy-trial',label:'人を対象とする研究の三つの原則を比べる',success:'調査の説明、危険を減らすこと、負担の分かれ方を確かめられました',run:guideResearchPrivacyTrials.belmont.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-opinion':{button:'guide-public-notices-trial',label:'意見を伝えられる条件を確かめる',success:'ルールと意見の賛否を分けて考えられました',run:guideModerationTrials.opinion.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-narrow':{button:'guide-public-notices-trial',label:'必要な範囲だけ見直す案を比べる',success:'他の人の記録を広めず、苦情を出せるようにできました',run:guideModerationTrials.narrow.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-context':{button:'guide-public-notices-trial',label:'知らない言い方を前後の話と照合する',success:'機械の印と、内容についての判断を区別できました',run:guideModerationTrials.context.run,draw:drawNoticeLogicTable},
@@ -6822,7 +6777,6 @@ const operationTrials={
  'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},
  'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-observe':{button:'guide-public-notices-trial',label:'判断の記録と、意見を出せたかを確かめる',success:'数と事例から、次に調べる条件を決められました',run:guideModerationTrials.observe.run},
- 'sep-guide-research-privacy-beyond':{button:'guide-research-privacy-trial',label:'法の条件と調査の倫理をそれぞれ確認する',success:'人の権利を守るため調査で調べるべきことを整理できました',run:guideResearchPrivacyTrials.beyond.run,draw:drawNoticeLogicTable},
  'sep-guide-context-support':{button:'guide-privacy-context-trial',label:'参加と手当ての連絡を別々に用意する',success:'情報を必要とする役と期間を決め、参加の選択を保てました',run:guidePrivacyContextTrials.support.run},
  'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},
@@ -7528,9 +7482,9 @@ const operationTrials={
 };
 
 function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
- const {prompt,controls,observations,readings,history,pending,picture,disclosure,swipe,done}=experiment;
+ const {prompt,controls,observations,history,pending,picture,disclosure,swipe,done}=experiment;
  const disabled=history.length>=workshopExperimentLimit;
- return `<p>${prompt}</p>${timetableReaders?'<div id="experiment-timetable"></div>':`<dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>`}
+ return `<p>${prompt}</p>${timetableReaders?'<div id="experiment-timetable"></div>':'<dl id="experiment-readings"></dl>'}
  ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
  `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!(practiceDialog||timetableReaders)||action==="run").map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
@@ -7538,10 +7492,10 @@ function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
  <dialog id="experiment-confirm" aria-labelledby="experiment-confirm-title"><h1 id="experiment-confirm-title">今の内容を保存しますか？</h1>
  <p>確認を閉じても、書きかけは作業帳に残ります。</p>
  <form method="dialog" class="actions"><button value="cancel" autofocus>書きかけに戻る</button><button value="confirm">今の内容を保存する</button></form></dialog>`:''}
- <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
+ <p id="experiment-status" role="status"></p>
  ${picture?`<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas>${picture.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}</figure>`:''}
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
- ${observations.length?`<details><summary>作業の記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
+ ${observations.length?'<details><summary>作業の記録</summary><ol id="experiment-observations"></ol></details>':''}
  <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
 }
 
@@ -7570,6 +7524,22 @@ function newQuest(){
  }
  let trialsPassed=false;
  app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ if(done&&q.lessonSources?.length){
+  const sources=document.createElement('details');
+  const summary=document.createElement('summary');
+  const list=document.createElement('ul');
+  summary.textContent='出典';
+  for(const [label,href] of q.lessonSources){
+   const item=document.createElement('li');
+   const link=document.createElement('a');
+   link.textContent=label;
+   link.href=href;
+   item.append(link);
+   list.append(item);
+  }
+  sources.append(summary,list);
+  app.querySelector('#success-dialog section').append(sources);
+ }
  if(!done&&!experiment){
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
@@ -7616,6 +7586,25 @@ function newQuest(){
      finally{button.disabled=false;}
     };
    }
+  }
+  const readings=app.querySelector('#experiment-readings');
+  if(readings){
+   for(const [label,value] of experiment.readings){
+    const term=document.createElement('dt');
+    const detail=document.createElement('dd');
+    term.textContent=label;
+    detail.textContent=value;
+    readings.append(term,detail);
+   }
+  }
+  const status=app.querySelector('#experiment-status');
+  const message=experiment.observations.at(-1)??'まだ試していません。';
+  status.textContent=message+(experiment.history.length>=workshopExperimentLimit&&!experiment.done?' 初めから試すと、もう一度操作できます。':'');
+  const observations=app.querySelector('#experiment-observations');
+  for(const text of experiment.observations){
+   const item=document.createElement('li');
+   item.textContent=text;
+   observations.append(item);
   }
   const nextConditions=app.querySelector('#experiment-next ul');
   for(const condition of experiment.pending){

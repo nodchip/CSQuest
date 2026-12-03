@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,38 +28,54 @@ async page=>{
     }
     throw Error('guide-cross-border-safeguards group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた地域とも記録を守って対応する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-cross-border-safeguards-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-cross-border-safeguards overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-cross-border-safeguards-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='consider territory and cooperation';
-   await answer([0]);await mustShow('国籍だけで');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('nationality was treated as jurisdiction');
-   await choice(0).click();await answer([1]);await mustShow('第3条2項');
-   if(await report.getByRole('table',{name:'個人データを扱う四つの案内所（架空）'}).getByRole('rowheader').count()!==4)throw Error('territory examples missing');await check();
-   await answer([0]);await mustShow('提供と行動の監視');await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('十分性認定');await check();
-   await answer([1]);await mustShow('ブダペスト条約');await check();
-   await answer([0]);await mustShow('通知、保全、移転、捜査');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('正規の機関を通して協力'))throw Error('lesson missing');
+   const id="guide-cross-border-safeguards",lesson="GDPR第3条はEU内の拠点の活動に伴う処理、EU内にいる人を対象にした提供や域内での行動の監視などを扱います",trials=[[[["run"],"保管する場所が外でも確かめる"],[["work:offer","run"],"案内の相手が町にいるので確かめる"],[["work:visit","run"],"足取りを調べる場所が町の中"],[["work:heritage","run"],"町の出身だというだけでは"]],[[["run"],"掲示を読めるだけでは相手が決まらない"],[["place:target","run"],"町の人を申し込みの相手にしている"],[["fee:pay","run"],"帳面の決まりを確かめる"]],[[["run"],"別の組合には渡さない"],[["owner:other","run"],"渡してよい条件、保管の約束を別に確かめる"]],[[["request:send","run"],"正式な窓口と頼んだ人の権限が分からない"],[["sender:office","request:hold","run"],"外へは渡さない"],[["request:send","run"],"渡せる範囲と別の手続き"]],[[["run"],"まだ相談先を知らない"],[["plan:separate","run"],"必要な相談先を先に聞けた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["GDPR第3条と第5章（EUR-Lex）","https://eur-lex.europa.eu/eli/reg/2016/679"],["ブダペスト条約（欧州評議会）","https://www.coe.int/en/web/cybercrime/convention-on-cybercrime"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-cross-border-safeguards.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("帳面を守って置くことと、誰かに渡すことには、別の約束がありましたね。旅人の相談先も伝えられました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parameterizedDockLookup} from '../src/workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed";
+ const trials=[[[["run"],"名札と同じ名前が見つからない"],[["method:separate","run"],"見つかった波止場 アシ'ミサキ"],[["name:north","run"],"台帳に残る波止場 2"]],[[["run"],"先に確かめる波止場 石橋の波止場"],[["sort:name","run"],"先に確かめる波止場 アシ'ミサキ"],[["name:stone","run"],"同じ名前の件数 1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
