@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -47,7 +47,7 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='choose transaction outcomes and read replicas';
-   await answer([0]);await mustShow('確定と取消を混ぜ');await check();
+   await answer([0]);await mustShow('同じ配達を一方だけ済んだこと');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('inconsistent decision accepted');
    await choice(0).click();await answer([1]);await mustShow('係が止まって待つ');
    if(await report.getByRole('table',{name:'調整役が停止してから決定が届くまで'}).getByRole('rowheader').count()!==5)throw Error('commit trace missing');await check();

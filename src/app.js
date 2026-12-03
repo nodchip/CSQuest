@@ -167,7 +167,6 @@ import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
-import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
@@ -185,7 +184,6 @@ import {runBufferMove,runBufferPolicy,runHeapPage,runPageParts,runPageRoom,runSt
 import {runMapCombine,runMapFit,runMapIncrement,runMapScale,runMapSecondPass,runMapStages} from './valley-map-reduce.js';
 import {runDataKinds,runDocumentCrud,runDocumentFit,runDocumentStore,runKeyedStorage,runNestedSchema} from './valley-document-model.js';
 import {drawErDiagram,runConceptualParts,runDiagramChoice,runModelParts,runRelationalModel} from './valley-er-model.js';
-import {runParcelAnomalies,runParcelAtomic,runParcelLayout,runParcelNormal,runShelfLayout,runShelfNormal,runSingleKeyNormal} from './valley-ledger-normalization.js';
 import {runParcelClosure,runParcelCounterexample,runParcelCover,runParcelKeys,runParcelReference} from './valley-ledger-keys.js';
 import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOrder,runWriteLock} from './valley-lock-orders.js';
 import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
@@ -5670,10 +5668,6 @@ const operationTrials={
  'dm-valley-equivalent-ledgers-valid':{button:'valley-equivalent-ledgers-trial',label:'三つの表を結び、もう一度分ける',success:'戻らない場面と、元の約束に合わない場面を見分けられました。',run:valleyEquivalentLedgersTrials.valid.run,draw:drawNoticeLogicTable},
  'dm-valley-equivalent-ledgers-meaning':{button:'valley-equivalent-ledgers-trial',label:'保存できる情報の条件を選ぶ',success:'両方の記録から元の意味をたどれる条件を選べました。',run:valleyEquivalentLedgersTrials.meaning.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-further-normal-forms-independent':{button:'valley-further-normal-forms-trial',label:'二つの元の約束を比べる',success:'組が独立する場合と、余分な組が出る場合を区別できました。',run:valleyFurtherNormalFormsTrials.independent.run,draw:drawNoticeLogicTable},
- 'dm-valley-further-normal-forms-fourth':{button:'valley-further-normal-forms-trial',label:'二種類の関係に分ける理由を選ぶ',success:'薬師が一行を決めない場合の多値従属性を確かめました。',run:valleyFurtherNormalFormsTrials.fourth.run,draw:drawNoticeLogicTable},
- 'dm-valley-further-normal-forms-fifth':{button:'valley-further-normal-forms-trial',label:'関係の組合せを四通り試す',success:'三つの関係を残す場合だけ元の行に戻る例を確かめました。',run:valleyFurtherNormalFormsTrials.fifth.run,draw:drawNoticeLogicTable},
- 'dm-valley-further-normal-forms-evidence':{button:'valley-further-normal-forms-trial',label:'七組から元にない組が増えるか試す',success:'行の一意性だけでは保てない規則を区別できました。',run:valleyFurtherNormalFormsTrials.evidence.run,draw:drawNoticeLogicTable},
 
  'dm-valley-spatial-shelves-format':{button:'valley-spatial-shelves-trial',label:'座標と距離の単位を比べる',success:'地図の形の種類と、距離の基準を確認できました。',run:valleySpatialShelvesTrials.format.run,draw:drawNoticeLogicTable},
  'dm-valley-spatial-shelves-nearby':{button:'valley-spatial-shelves-trial',label:'四つの棚の候補と距離を比べる',success:'候補の四角から本当の距離を調べ、以内の二つを選べました。',run:valleySpatialShelvesTrials.nearby.run,draw:drawNoticeLogicTable},
@@ -6589,13 +6583,6 @@ const operationTrials={
  'dm-er-village':{button:'valley-er-model-trial',label:'所属する冒険者を登録する',success:'複数の冒険者を同じ村に登録できました',run:choice=>runRelationalModel(choice,'village')},
  'dm-er-badge':{button:'valley-er-model-trial',label:'紋章の貸出を登録する',success:'一人に一つの紋章を貸し出せました',run:choice=>runRelationalModel(choice,'badge')},
  'dm-er-quest':{button:'valley-er-model-trial',label:'依頼への参加を登録する',success:'冒険者と依頼の組を登録できました',run:choice=>runRelationalModel(choice,'quest')},
- 'dm-normal-anomalies':{button:'valley-ledger-normalization-trial',label:'追加・変更・削除を試す',success:'一枚の台帳で起きる３つの困りごとが分かりました',run:runParcelAnomalies},
- 'dm-normal-atomic':{button:'valley-ledger-normalization-trial',label:'薬草と束数がどう並ぶか見る',success:'各欄に値を一つずつ記録できました',run:runParcelAtomic},
- 'dm-normal-first':{button:'valley-ledger-normalization-trial',label:'候補キーと村名の関係を調べる',success:'候補キーの一部で決まる村名を見つけました',run:runParcelNormal},
- 'dm-normal-second':{button:'valley-ledger-normalization-trial',label:'札番号から村名までをたどる',success:'村番号を通って決まる村名を見つけました',run:runSingleKeyNormal},
- 'dm-normal-decompose':{button:'valley-ledger-normalization-trial',label:'分けてから行を結び直す',success:'元の行と規則を保てました',run:runParcelLayout},
- 'dm-normal-third':{button:'valley-ledger-normalization-trial',label:'棚と薬草の関係を調べる',success:'第３正規形を満たす理由が分かりました',run:runShelfNormal},
- 'dm-normal-bcnf':{button:'valley-ledger-normalization-trial',label:'分けた表の共通の列を調べる',success:'元の行を保ったまま BCNF に分けられました',run:runShelfLayout},
  'dm-fd-counterexample':{button:'valley-ledger-keys-trial',label:'２枚の札を比べる',success:'村名の規則に違反する札を見つけました',run:runParcelCounterexample},
  'dm-fd-closure':{button:'valley-ledger-keys-trial',label:'規則から決まる列を確かめる',success:'村番号から決まる列を見つけました',run:runParcelClosure},
  'dm-fd-keys':{button:'valley-ledger-keys-trial',label:'すべての列が決まるか試す',success:'省ける列がない二つのキーを見つけました',run:runParcelKeys},
@@ -6838,6 +6825,7 @@ function newQuest(){
  const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':operationTrial?.button;
  const trialResults=trialButton+'-results';
  const choiceLabels=scenario?.choices.map((choice,index)=>q.choiceLabels?.[draft.length]?.[index]??choice)??[];
+ const choiceFeedback=selected.length===1?q.choiceFeedback?.[draft.length]?.[selected[0]]:undefined;
  const choiceOrder=choiceLabels.map((_,index)=>index);
  // Vary the presentation of independent answers while keeping their saved indices stable.
  if(scenario?.operationTrial?.startsWith('fpl-workshop-') &&
@@ -7016,7 +7004,25 @@ function newQuest(){
   }
   app.querySelector('#experiment-reset').onclick=()=>{saveHistory([]);app.querySelector('[data-experiment-action]')?.focus();};
  }
- app.querySelector('#new-check')?.addEventListener('click',()=>{const answer=experiment?.done?scenario.answer:selected;if(!checkNewEntrance(id,draft.length,answer)){app.querySelector('#new-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#new-status').focus({preventScroll:true});return;}if(trialName&&!trialsPassed){const status=app.querySelector('#new-status');status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;status.focus({preventScroll:true});return;}const next=[...draft,[...answer]];recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);newQuest();if(state.newDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else app.querySelector('#new-step').focus();});
+ app.querySelector('#new-check')?.addEventListener('click',()=>{
+  const answer=experiment?.done?scenario.answer:selected;
+  const status=app.querySelector('#new-status');
+  if(!checkNewEntrance(id,draft.length,answer)){
+   status.textContent=choiceFeedback??`もう一度考えてみよう。${scenario.hint}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  if(trialName&&!trialsPassed){
+   status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const next=[...draft,[...answer]];
+  recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);
+  newQuest();
+  if(state.newDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();
+  else app.querySelector('#new-step').focus();
+ });
  if(canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
   const choosingSender=draft.length===1;
   const trials=runStopWaitTrials(choosingSender?selected:draft[1],choosingSender?q.scenarios[2].answer:selected);
@@ -7036,7 +7042,8 @@ function newQuest(){
   report.querySelector('h4').focus();
  };
  if(operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
-  const {ok,lines,plot}=operationTrial.run(selected);
+  const {ok,lines:trialLines,plot}=operationTrial.run(selected);
+  const lines=!ok&&choiceFeedback?[choiceFeedback,...trialLines.slice(1)]:trialLines;
   trialsPassed=ok;
   const report=app.querySelector(reference?'#new-trial-feedback':'#'+trialResults);
   report.classList.add('quest-trial-results');

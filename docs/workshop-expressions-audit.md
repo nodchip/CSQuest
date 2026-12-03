@@ -1,20 +1,22 @@
-# 灯りの在庫を式で確かめる
+# 灯りに使う油の本数を確かめる
 
-[CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf#page=230) 印字230〜231頁の SDF-Fundamentals、CS Core トピック1と学習成果14に対応する。工房の初期の依頼一覧から入り、文字や式を書き込まずに選択肢で答える。
+工房の早い段階で、数、文字、真偽が書かれた札を実際に選び、読み取った値で数え、先にまとめる計算と後に足す計算の違いを操作する。点検の両条件を独立に替えて返事を見る。読み取るだけの計算と、数を帳面に残す操作を分ける。新しい試行は既存の場面数と完了情報を保つ。JavaScript の規則と記号は達成後の解説に収める。
 
-| 場面 | 操作と正答 |
+[CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf#page=230) 印字230〜231頁の SDF-Fundamentals、CS Core トピック1と学習成果14に対応する。工房の初期の依頼一覧から入り、棚の札、箱の並べ方、油を渡す条件を選んで試す。
+
+| 場面 | 操作と観察 |
 | --- | --- |
-| 油の在庫 | `oil + 3` の識別子、演算子、２つのオペランドを選ぶ。定数として書いた数と識別子を区別する。 |
-| 帳面の３項目 | 本数は数値、棚の名前は文字列、点検済みかどうかは真偽値と見分ける。 |
-| 在庫の計算と箱の準備 | `oil * 2 + 3` は13、`(oil + 3) * 2` は16を選ぶ。評価だけでは `oil` に記録した5は変わらない。 |
-| 棚の番号 | `5 + 3` の数値8と `"5" + 3` の文字列「53」を区別する。 |
-| 点検と記号 | `!ready` で演算する対象は `ready` の１つ。２項の引き算と１項の符号反転を見分ける。 |
+| 油の在庫 | 棚の札にある数と、加える本数を独立に替える。足し算した後も棚の札は変わらない。 |
+| 帳面の３項目 | 本数、棚の名前、点検の有無の札を開き、数値、文字列、真偽値を見比べる。 |
+| 在庫の計算と箱の準備 | ３本を箱の外に置くと13本、箱ごとに３本を足すと16本になる。最初が２本入りの箱でも試す。 |
+| 棚の番号 | 数値の５に３を加えると8本、文字列「5」に３を加えると棚の印「53」になる。 |
+| 点検と記号 | 点検の札を開き、返事を反対にする。２本を渡して残る分と、５本を出すことを表す数を比べる。 |
 | 配布の判断 | `oil >= 3` と `ready` の条件を合わせる。油が３本でも点検前なら結果は偽。 |
-| 入荷後 | `oil = oil + 3` で5から8へ更新し、続く `oil + 1` では変数を更新せず9を得る。 |
+| 入荷後 | ３本足した結果を読むだけなら、翌日の見込みは6本。５から８に書き換えてから読むと9本になる。 |
 
 式の意味は [ECMAScript のデータ型](https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types) と[式の評価規則](https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html)に照合した。演習は数値・文字列・真偽値と固定した式を扱う。他の型、桁あふれ、任意の構文の読解、他言語の型変換や式の自由記述は直接評価しない。
 
-`tests/new-entrances.test.js` は全９場面の正答・誤答と途中保存を、`tests/workshop-journey.test.js` と `tests/workshop-quest-groups.test.js` は初期の開放と進行への反映を検証する。ローカル Edge で `scripts/workshop-expressions.playwright.js` を幅213・390・1200 pxで実行し、初回の導入からの到達、誤答、キーボード操作、フォーカス、保存・再開、結末絵と達成表示を確認する。`scripts/story-climax-journey.playwright.js` は新規開始からこの依頼を経て物語の結末を確認する。
+`tests/workshop-expressions.test.js` では９場面の操作結果と進行を、`tests/workshop-journey.test.js` と `tests/workshop-quest-groups.test.js` では初期の開放を確認する。ローカル Edge で `scripts/workshop-expressions.playwright.js` を幅213・390・1200・1280pxで実行し、初回の導入、キーボード操作、保存・再開、結末絵と達成の表示を検査する。`scripts/story-climax-journey.playwright.js` でも物語の進行に沿ってこの依頼を試す。
 
 結末絵は既存のリラとノノの絵を画風と人物の参照に使って生成した。
 

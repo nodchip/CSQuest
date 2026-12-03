@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
@@ -57,5 +58,20 @@ test('７段階の試行と達成判定が正答を受理し、未選択は受�
   assert.equal(trials[index](step.answer).ok,true);
   assert.equal(checkNewEntrance(id,index,[]),false);
   assert.equal(trials[index]([]).ok,false);
+ }
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-ledger-normalization";
+ const trials=[[[["run"],"同じ講座に二つの名前が残った"],[["mode:split","run"],"帳面を直せた"],[["change:insert","run"],"M 月"],[["mode:combined","run"],"登録者がいないので書けない"],[["change:delete","run"],"講座の記録も消えた"],[["mode:split","run"],"T 太陽"]],[[["run"],"セージの束数 一欄では読めない"],[["rows:single","run"],"セージの束数 2束"]],[[["run"],"配達が一つに決まるか 決まる"],[["find:1","run"],"決まる欄 村番号・村名"],[["find:2","run"],"決まる欄 札番号・村番号・薬草・村名・束数"]],[[["run"],"札の控えを引いて分かる欄 札番号・村番号、村の一覧も引いて分かる欄 札番号・村番号・村名"],[["lookup:village","run"],"村の一覧も引いて分かる欄 村番号・村名"],[["lookup:name","run"],"村の一覧も引いて分かる欄 村名"]],[[["run"],"帳面を合わせた行 5行"],[["layout:1","run"],"帳面を合わせた行 3行、元にはない配達 なし、二冊を別々に読めば全ての約束を確かめられるか 全て確かめられる"],[["layout:2","run"],"確かめられない約束がある"]],[[["run"],"帳面で分かる欄 薬草・棚"],[["lookup:villageHerb","run"],"帳面で分かる欄 村・薬草・棚"],[["lookup:villageShelf","run"],"帳面で分かる欄 村・薬草・棚"]],[[["run"],"元の行だけに戻せるか 余分な組が入りうる"],[["layout:2","run"],"二冊に共通する欄 薬草、元の行だけに戻せるか 余分な組が入りうる"],[["layout:1","run"],"元の行だけに戻せるか 戻せる、別々に調べられない約束 村・薬草から棚が決まる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

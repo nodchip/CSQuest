@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {valleyFurtherNormalFormsTrials} from '../src/valley-further-normal-forms.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-further-normal-forms";
+ const trials=[[[["run"],"元の台帳 4組、二冊以上を合わせた台帳 4組、元にない組 0組"],[["rule:paired","run"],"元の台帳 2組、二冊以上を合わせた台帳 4組、元にない組 2組"]],[[["run"],"控えの行数 4行"],[["layout:two","run"],"控えの行数 草 2行、村 2行、「どの村に行くか」を書く回数 2回"]],[[["run"],"元にない組 1組"],[["plan:abbc","run"],"元にない組 1組"],[["plan:acbc","run"],"元にない組 1組"],[["plan:all","run"],"元にない組 0組"]],[[["run"],"元にない組 0組"],[["rule:omission","run"],"元の台帳 7組、二冊以上を合わせた台帳 8組、元にない組 1組"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

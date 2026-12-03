@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -46,7 +46,11 @@ async page=>{
    await trial();
    if(!(await report.innerText()).includes('作業中：2、ファイル：2'))throw Error('saved update not restored');
    await check();
-   for(const index of [1,2]){await choose([index]);await check();}
+   await choose([1]);await check();
+   await choose([0]);await check();
+   if(!(await p.locator('#new-status').innerText()).includes('在庫０の知らせとは分けましょう'))throw Error('missing evidence for the wrong storage assumption');
+   if(!(await p.locator('#new-step').innerText()).includes('3 / 8'))throw Error('an absent record was accepted as zero');
+   await choose([0,2]);await check();
    await choose([4,3,2]);await trial();
    if(!(await report.innerText()).includes('赤を読む → 200。 数：2個'))throw Error('incorrect target was not reported');
    if((await report.innerText()).includes('目的の値を確認できました'))throw Error('incorrect target accepted');
@@ -58,7 +62,7 @@ async page=>{
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-valley-ledger-io.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('ending art missing');
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

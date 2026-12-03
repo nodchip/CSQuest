@@ -176,6 +176,7 @@ for (const definition of [...questDefinitions.values(), gatheringQuest]) {
         quest.scenarioPrompts?.[i] ?? scene.prompt,
         scene.hint,
         ...scene.choices.map((choice, j) => quest.choiceLabels?.[i]?.[j] ?? choice),
+        ...Object.values(quest.choiceFeedback?.[i] ?? {}),
         trialBindings.get(scene.operationTrial)?.label,
         trialBindings.get(scene.operationTrial)?.success,
         ...(operationReferences.get(scene.operationTrial) ?? []),

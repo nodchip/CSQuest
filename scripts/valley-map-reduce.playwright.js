@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -51,7 +51,9 @@ async page=>{
    await choose([1]);await trial();await claim('西・薄荷 12束・2件','西 21束・3件');await check();
    await choose([0]);await trial();await claim('薄荷 30束・6件');
    await choose([0,2]);await trial();await claim('処理した札　P8','薄荷 27束・5件');await check();
-   await choose([0]);await trial();await claim('１係で 14 刻、２係で 8 刻','12 刻');await check();
+   await choose([1]);await trial();await claim('半分には届かなくても、掛かった時間は短くなりました');await check();
+   if(!(await p.locator('#new-step').innerText()).includes('5 / 6'))throw Error('ideal scaling was required for valid speedup');
+   await choose([1,0]);await trial();await claim('１係で 14 刻、２係で 8 刻','12 刻');await check();
    await choose([0]);await trial();await claim('この模型で読む控えは 1 件','全体集計は 7 件');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
