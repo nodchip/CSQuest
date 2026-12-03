@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/帳面が読めなくなっても、別に守った写しから港の受付を戻そう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-restore-a-harbor-service-from-separately-protected-clean-copies-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-restore-a-harbor-service-from-separately-protected-clean-copies-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("写しを影響が続いている環境へつなぐと、戻す根拠を失いかねません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("広がりを抑え、調査の記録を守りながら必要な案内を続けます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("予防と復旧の両方を用意します。写しを戻せるか、結果が使えるかを試します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ランサムウェアへの備えは、更新、最小権限と範囲の分離、別に保護したバックアップ、復元の点検を組み合わせます"))throw Error('lesson missing');
+   const id="workshop-restore-a-harbor-service-from-separately-protected-clean-copies",lesson="インシデントからの復旧では影響を受けるシステムを分け、別の権限で保護したバックアップを使います",trials=[[[["run"],"隣の写しも読み直せない"],[["source:sealed","run"],"別の台へ戻して通常の仕事を試せる"],[["source:paper","run"],"今日の時刻だけは知らせられる"]],[[["run"],"まだ席を確定できない"],[["policy:verify","run"],"古い便の控えと新しい申し込みを確かめた"],[["permission:separate","run"],"受付の係と離れの写しの権限が分かれている"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-restore-a-harbor-service-from-separately-protected-clean-copies.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("紙で時刻を知らせることは続けられたよ。席を確定する前に、離れの控えと普段の申し込みを確かめられたね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

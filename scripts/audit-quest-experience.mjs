@@ -87,11 +87,24 @@ for (const line of read('docs/adventure-curriculum-assessment.csv').split(/\r?\n
   areasByQuest.get(ids[2]).add(ids[1]);
 }
 
-const modern = /CC\s*(?:BY|0)\b(?:[-‐–][A-Z]+)*|Hundt|医療ロボット|有給インターン|JavaScript|TypeScript|Python|GitHub|PostgreSQL|MongoDB|Snowflake|Cambridge Analytica|ブダペスト条約|欧州連合|米国司法省|ベルモント・レポート|\b(?:SQL|HTTPS?|URL|TCP|UDP|IPv[46]|JSON|HTML|CSS|IEEE|NIST|ISO|WCAG|GDPR|EU|FTC|HIPAA|Git|OpenGL|Facebook|Netflix|Docker|Kubernetes|React|Node\.js|Linux)\b|(?:らの研究|らの論文|年の論文)/gu;
+const modern = /CC\s*(?:BY|0)\b(?:[-‐–][A-Z]+)*|Hundt|ロボット|有給インターン|JavaScript|TypeScript|Python|GitHub|PostgreSQL|MongoDB|Snowflake|Cambridge Analytica|ブダペスト条約|欧州連合|米国司法省|米国最高裁|米国著作権局|ベルモント・レポート|ベルヌ条約|スマートフォン|iモード|コンピューター|プリム法|参照渡し|値渡し|シミュレーション|\b(?:SQL|HTTPS?|URL|TCP|UDP|IPv[46]|JSON|HTML|CSS|IEEE|NIST|ISO|WCAG|GDPR|EU|FTC|HIPAA|Git|OpenGL|Facebook|Netflix|Docker|Kubernetes|React|Node\.js|Linux|CERN|NCSA|ARPANET|Mosaic|Amazon|Google|Microsoft|Oracle|Apple|Web|FUTEX_WAIT|FUTEX_WAKE|EAGAIN|POSIX|REST|CFAA|TRIPS|WIPO|ReDigi|UsedSoft|ASCII|Unicode)\b|(?:らの研究|らの論文|年の論文)/gu;
 const absolute = /必ず|すべて|全て|どんな場合でも|常に|一切|だけで十分|確認しなくてよい|無視する|調べなくてよい|必要はない/u;
 const length = text => [...text.replace(/\s/gu, '')].length;
 const modernTerms = values => [...new Set(values.filter(text => typeof text === 'string')
   .flatMap(text => [...text.matchAll(modern)].map(match => match[0])))];
+function referenceTexts(value) {
+  if (typeof value === 'string') return [value];
+  if (!value || typeof value !== 'object') return [];
+  return Object.values(value).flatMap(referenceTexts);
+}
+
+const operationReferences = new Map();
+const importedTrials = new Map();
+for (const [id, { file, name, scene }] of trialBindings) {
+  if (!importedTrials.has(file)) importedTrials.set(file, await import(new URL('src/' + file, root)));
+  operationReferences.set(id, referenceTexts(importedTrials.get(file)[name]?.[scene]?.reference));
+}
+
 const records = [];
 const experimentQuests = new Set(workshopExperimentIds);
 for (const definition of [...questDefinitions.values(), gatheringQuest]) {
@@ -133,6 +146,7 @@ for (const definition of [...questDefinitions.values(), gatheringQuest]) {
         ...scene.choices.map((choice, j) => quest.choiceLabels?.[i]?.[j] ?? choice),
         trialBindings.get(scene.operationTrial)?.label,
         trialBindings.get(scene.operationTrial)?.success,
+        ...(operationReferences.get(scene.operationTrial) ?? []),
       ];
     }),
   ]);
@@ -173,4 +187,8 @@ if (process.argv.includes('--csv')) {
   const csv = [keys.join(','), ...records.map(row => keys.map(k => cell(row[k])).join(','))].join('\n') + '\n';
   writeFileSync(new URL('docs/quest-experience-baseline.csv', root), csv);
 }
-console.log(JSON.stringify(report, null, 2));
+if (process.argv.includes('--jsonl')) {
+  for (const record of records) console.log(JSON.stringify(record));
+} else {
+  console.log(JSON.stringify(report, null, 2));
+}

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -42,9 +42,9 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([0]);await p.locator('#guide-platform-budgets-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('案内は URL','持ち歩く端末');await check();
+   await claim('札に書かれた行き先を開けば','山の記録は手元の道具に残し');await check();
    await choose([1]);await trial();await claim('１回の操作で地図が切り替わります');await check();
-   await choose([2]);await trial();await claim('呼び鈴を現地で鳴らせます','センサーを読み');await check();
+   await choose([2]);await trial();await claim('呼び鈴を現地で鳴らせます','目印と障害物を調べ');await check();
    await choose([1]);await trial();await claim('16・17・20・13・17','3 回');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('late frames accepted');
    await choose([1,0]);await trial();await claim('11・13・16・11・14','0 回');await check();

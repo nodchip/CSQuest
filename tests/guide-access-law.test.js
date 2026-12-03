@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guideAccessLawTrials} from '../src/guide-access-law.js';
@@ -32,4 +33,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="guide-access-law";
+ const trials=[[[["run"],"荷を渡すための依頼"],[["reason:private","run"],"私用で使ってよい約束はない"],[["ledger:outside","reason:work","run"],"担当ではないので窓口は渡さない"]],[[["run"],"仕事の外に渡ったか、まだ調べていない"],[["plan:review","run"],"仕事と違う用途だったと分かった"]],[[["run"],"この町の約束で必要な事情の一部が分かった"],[["rule:intent","run"],"この町で確かめる条件が足りない"],[["report:intent","run"],"この町の約束で必要な事情の一部が分かった"]],[[["run"],"許された見本の確認だけを行う"],[["scope:private","run"],"工房からの許可を確かめる"],[["scope:trial","signal:courts","run"],"工房からの許可を確かめる"]],[[["run"],"誰のどの仕事まで許されるかが決まらない"],[["rule:scope","run"],"当番が仕事を続けられる"],[["person:other","run"],"頼まれていない帳面は渡さない"]],[[["run"],"今の約束と案のどちらか分からない"],[["record:separate","run"],"今守ることと、意見を伝えられる案を読める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

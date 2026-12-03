@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,42 +28,54 @@ async page=>{
     }
     throw Error('guide-training-sources group missing');
    };
-   const quest=p.getByRole('button',{name:/案内図を作る仕組みが学ぶ資料を選ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-training-sources-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-training-sources overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-training-sources-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='read the terms';
-   await answer([0]);await mustShow('見られる');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect claim accepted');
-   await choice(0).click();
-   await answer([1]);await mustShow('来歴と条件'); await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('今回の目的');
-   if(await report.getByRole('table',{name:'学習用に届いた資料の条件（架空）'}).getByRole('rowheader').count()!==4)throw Error('evidence rows missing');
-await check();
-   await answer([2]);await mustShow('どの段階'); await check();
-   stage='apply evidence and check alternatives';
-   await answer([1]);await mustShow('作者や利用者'); await check();
-   await answer([0]);await mustShow('EU の規則'); await check();
-   await answer([2]);await mustShow('費用や不足'); await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('許された用途'))throw Error('lesson missing');
+   const id="guide-training-sources",lesson="AIの訓練では、資料を収集・保存する段階、学習する段階、生成結果を利用する段階で条件が異なります",trials=[[[["run"],"飾ってあるだけでは見本に使えるか決まらない"],[["image:lesson","run"],"絵師の署名と見本用の約束がある"],[["image:diary","run"],"旅人の名前と出歩いた道"],[["image:release","run"],"絵師の署名と公開用の約束がある"]],[[["run"],"この仕事に使ってよいか作者に確かめる"],[["image:lesson","run"],"預かった約束の範囲に入る"],[["task:share","run"],"この仕事に使ってよいか作者に確かめる"],[["image:release","run"],"預かった約束の範囲に入る"]],[[["run"],"どこから受け取り"],[["step:practice","run"],"作者との約束で見本にできるか"],[["step:publish","run"],"配ってよいか"]],[[["run"],"橋の絵を配ってよいか調べていない"],[["plan:examine","run"],"使う条件を絵師に尋ねた"],[["plan:replace","run"],"作り直した橋と元の絵を比べられる"]],[[["run"],"今の仕事で町が知りたいことを読める"],[["town:tools","run"],"もう一方の条件も別に確かめる"],[["record:tools","run"],"今の仕事で町が知りたいことを読める"]],[[["run"],"理由や自分の絵の扱いを話す相手が分からない"],[["explain:with","run"],"自分の絵の扱いと相談先が分かる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["AIと著作権に関する資料（米国著作権局）","https://www.copyright.gov/ai/"],["EU AI Act第53条（EUR-Lex）","https://eur-lex.europa.eu/eli/reg/2024/1689"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-training-sources.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("預かった絵と、見本からできた橋の図は別に確認できましたね。すぐ出せないところも、作者と旅人に知らせておきました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,43 +28,54 @@ async page=>{
     }
     throw Error('guide-reading-permissions group missing');
    };
-   const quest=p.getByRole('button',{name:/案内の批評と本の譲り方を考える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-reading-permissions-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-reading-permissions overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-reading-permissions-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='copyright evidence and US decisions';
-   await answer([0,2]);await mustShow('四つの観点');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('bad factor order accepted');
-   await choice(0).click();await choice(2).click();
-   await choice(2).focus();await p.keyboard.press('Space');await choice(3).click();await resume();
-   if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(3).innerText()).startsWith('2番'))throw Error('fair use factors not saved');
-   await answer([0,1]);await mustShow('市場や価値');
-   if(await report.getByRole('table',{name:'フェアユースを検討する米国の四つの観点'}).getByRole('rowheader').count()!==4)throw Error('factors missing');
-   await check();
-   await answer([1]);await mustShow('代わりに読める');await check();
-   await answer([0]);await mustShow('結論を出さず');await check();
-   stage='copy ownership and jurisdiction';
-   await answer([2]);await mustShow('109条');await check();
-   await answer([1]);await mustShow('新しい複製');await check();
-   await answer([0]);await mustShow('UsedSoft');await check();
-   await answer([2]);await mustShow('作者の認知');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('その一冊を譲る'))throw Error('lesson missing');
+   const id="guide-reading-permissions",lesson="米国著作権法のフェアユースでは目的、著作物の性質、量と重要性、市場への影響を考えます",trials=[[[["run"],"古い道の説明を検討する批評のため"],[["book:original","run"],"作者が書いた旅の物語"],[["book:passage","run"],"本の中心になる地図は別"],[["book:readers","run"],"新しい本で用が済む人"]],[[["run"],"批評で見た文を確かめられた"],[["guest:travel","run"],"一節からは全体の道順が分からない"],[["plan:large","run"],"もとの本の道順をほとんど読める"]],[[["reading:general","run"],"どの指示も自由に写せるとは書かれていない"],[["reading:case","run"],"この使い方を調べたと読める"]],[[["run"],"渡し終えた後にある本 1冊"],[["method:copy","run"],"写しが一冊増えた"]],[[["run"],"新しい写しは作らなかった"],[["method:copy","run"],"相手の石に写しを作った"]],[[["run"],"別の石にできた歌の写し"],[["record:tools","run"],"道具を使い続ける約束"]],[[["run"],"出典だけでは使う条件を満たしたか分からない"],[["record:bound","run"],"許しや利用の条件をどう確認したかを読める"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["米国著作権局のフェアユース資料","https://www.copyright.gov/fair-use/"],["Google対Oracle（米国最高裁）","https://www.supremecourt.gov/opinions/20pdf/18-956diff_n6p1.pdf"],["Capitol Records対ReDigi（米国連邦控訴裁判所）","https://www.govinfo.gov/content/pkg/USCOURTS-ca2-16-02321/pdf/USCOURTS-ca2-16-02321-0.pdf"],["UsedSoft対Oracle（EU司法裁判所資料）","https://curia.europa.eu/site/upload/docs/application/pdf/2012-07/cp120094en.pdf"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-reading-permissions.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じ一冊を譲る時と、別の紙や石に写す時では、確かめることが違いましたね。冊子には借りた箇所と、その理由を残せました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

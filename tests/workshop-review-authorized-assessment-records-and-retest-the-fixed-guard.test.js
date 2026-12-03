@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safeAssessmentScope} from '../src/workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-authorized-assessment-records-and-retest-the-fixed-guard";
+ const trials=[[[["run"],"頼まれた見本の中だけで確かめられる"],[["source:live","run"],"頼まれた範囲に入らない"],[["source:mixed","run"],"依頼した係に伝える"]],[[["run"],"昔の係の印で更新された所見と一致"],[["guard:repair","run"],"時刻は前の値のまま"],[["person:duty","run"],"担当便の修正を受け付けた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

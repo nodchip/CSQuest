@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {clangStaticDynamicComparison} from '../src/workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-a-clang-static-finding-and-three-dynamic-observations";
+ const trials=[[[["run"],"まだ人数の札は入れていない"],[["mode:run","run"],"12字を使う"],[["people:eight","run"],"68字を使う"],[["people:nine","run"],"人数が範囲を越えたので伝票を書かない"]],[[["run"],"動かした結果はまだ調べていない"],[["plan:run","run"],"12・68・0字"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

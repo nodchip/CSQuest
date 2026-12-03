@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safeCompilationReview} from '../src/workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract";
+ const trials=[[[["run"],"前の返事 4個残る、0個残る"],[["set:positions","run"],"新しい返事 断る、断る"],[["set:counts","run"],"すべて前と同じ"]],[[["run"],"速さや他の札まで確かめた根拠がない"],[["record:tested","run"],"六枚の返事が一致したと確認できる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {finiteInputAssurance} from '../src/workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee";
+ const trials=[[[["run"],"台帳に足した申し込み 2件"],[["set:integer","run"],"台帳に足した申し込み 8件"],[["set:other","run"],"台帳を変えずに返した申し込み 7件"],[["set:all","run"],"台帳を変えずに返した申し込み 11件"]],[[["run"],"同じ十九枚で確かめ直せる"],[["plan:sweeping","run"],"どの札をどんな条件で試したか分からない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

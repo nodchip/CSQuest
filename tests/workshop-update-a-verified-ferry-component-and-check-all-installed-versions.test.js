@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ferryDependencyLifecycle} from '../src/workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-update-a-verified-ferry-component-and-check-all-installed-versions";
+ const trials=[[[["run"],"土台の版しか分からない"],[["record:inner","run"],"時刻を読む部品の前の版が見つかった"],[["record:source","run"],"送り手が直した版とを照合できた"]],[[["run"],"棚の札だけでは窓口の版は分からない"],[["step:trial","check:live","run"],"確かめられた窓口 1か所"],[["step:all","run"],"確かめられた窓口 3か所"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
