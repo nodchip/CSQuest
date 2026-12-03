@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from '../src/workshop-who-guards-each-room-of-the-machine.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-who-guards-each-room-of-the-machine";
+ const trials=[[[["direct","run"],"窓口の返事 奥の戸棚は開けられない"],[["window","verify","copy","run"],"荷札の写し 1枚"]],[[["run"],"依頼の結果 東の部屋の札を整理した"],[["target:west","run"],"依頼の結果 管理を頼まれた部屋の外"],[["target:rent","run"],"依頼の結果 部屋を貸す係の仕事"],[["actor:host","run"],"依頼の結果 部屋の貸し先を変更した"]],[[["window","run"],"開店前の状態 点検待ち"],[["mechanic","inspect","run"],"開店前の状態 点検済み"],[["council","run"],"来た頼み 部屋を貸す係が受け取った"]],[[["run"],"写しの受け渡し 1枚"],[["part:unknown","run"],"開店 出所を確かめられず休止"],[["part:sealed","room:west","run"],"部屋の確認 割り当て外"],[["room:east","book:closed","run"],"荷札の確認 読む許しがない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

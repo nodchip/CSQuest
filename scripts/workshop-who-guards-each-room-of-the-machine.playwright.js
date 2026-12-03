@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房の中の入口を重ね、どこで何を守るか調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-who-guards-each-room-of-the-machine-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-who-guards-each-room-of-the-machine-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="connect each protected execution domain to its privileges";
-   await answer([0]);await mustShow("OSへ依頼する入口を設け、アプリとカーネルの権限を分けます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("多段階の保護で、共有する機械の機能を守る例を比べられました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("ゲスト内のOSの役割と、ゲストを管理する役割を分けられました。");await check();
-   await answer([2]);await mustShow("非公式な呼び方と、仕様で分ける仕組みを区別できました。");await check();
-   await answer([1]);await mustShow("各保護が守るものと、頼っている仕組みを確認できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("仮想化を管理するCPUの区分"))throw Error('lesson missing');
+   const id="workshop-who-guards-each-room-of-the-machine",lesson="Multicsは0〜7の保護リングを用い、指定された入口を通して権限を切り替えます",trials=[[[["direct","run"],"窓口の返事 奥の戸棚は開けられない"],[["window","verify","copy","run"],"荷札の写し 1枚"]],[[["run"],"依頼の結果 東の部屋の札を整理した"],[["target:west","run"],"依頼の結果 管理を頼まれた部屋の外"],[["target:rent","run"],"依頼の結果 部屋を貸す係の仕事"],[["actor:host","run"],"依頼の結果 部屋の貸し先を変更した"]],[[["window","run"],"開店前の状態 点検待ち"],[["mechanic","inspect","run"],"開店前の状態 点検済み"],[["council","run"],"来た頼み 部屋を貸す係が受け取った"]],[[["run"],"写しの受け渡し 1枚"],[["part:unknown","run"],"開店 出所を確かめられず休止"],[["part:sealed","room:west","run"],"部屋の確認 割り当て外"],[["room:east","book:closed","run"],"荷札の確認 読む許しがない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-who-guards-each-room-of-the-machine.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("写しは窓口で受け取れるね。部屋と開店前の決まりは、それぞれの係に頼めるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
