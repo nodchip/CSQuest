@@ -24,6 +24,7 @@ export const workshopGroupPlacements = {
   'curriculum-spd-web': {region:'harbor',person:'ren',title:'港の知らせを遠くの旅人へ届ける'},
   'curriculum-spd-embedded': {region:'windmill',person:'toma',title:'風車のそばの灯りと合図を動かす'},
   'curriculum-spd-sep-game': {region:'city',person:'mina',title:'祭りで遊ぶ人と作る人の支度をする'},
+  'curriculum-spd-game': {region:'city',person:'mina',title:'灯花祭にからくり遊びを出す'},
   'curriculum-spd-sep-interactive': {region:'guide',person:'marta',title:'案内を作る係と、知らせを確かめる窓口を決める'},
   'build-the-circuits-that-run-the-workshop': {region:'forge',person:'akari',title:'鍛冶街の道具へ合図を送る'},
   'see-how-the-workshop-runs-its-instructions': {region:'forge',person:'akari',title:'鍛冶街の計算台を一手ずつ動かす'},
@@ -43,7 +44,7 @@ export const workshopQuestPlacements = new Map(
 );
 
 export const regionalWorkshopChains = {
-  city: [['curriculum-ai-social-effects', 'curriculum-sec-governance'], ['curriculum-spd-sep-game']],
+  city: [['curriculum-ai-social-effects', 'curriculum-sec-governance'], ['curriculum-spd-game','curriculum-spd-sep-game']],
   harbor: [['curriculum-sec-foundations', 'curriculum-sec-engineering'], ['curriculum-spd-web']],
   observatory: [['curriculum-ai-vision', 'curriculum-ai-machine-learning'], ['curriculum-git-immersion']],
   garden: [['curriculum-git-rendering', 'curriculum-git-shading'], ['curriculum-git-image']],

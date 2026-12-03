@@ -14,6 +14,8 @@ async page=>{
    actions:['tick','load','run'],result:'灯りの点検中に積み始めた'},
   {id:'workshop-build-a-sentence-one-adjacent-span-at-a-time',title:'隣り合う札をつないで伝言を読もう',region:'森の文庫',requester:'アオイ',open:'#archive-open-quests',
    actions:['order:swapped','run'],result:'2枚目「地図」 相手・物、3枚目「読む」 動き'},
+  {id:'workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser',title:'東と西の灯りを三手で点けよう',region:'灯花の街',requester:'ミナ',open:'#city-open-quests',
+   actions:['east','west'],result:'両方の灯りが点いた'},
  ];
  for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});

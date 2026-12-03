@@ -76,20 +76,20 @@ function release({art,trial}) {
   return [['絵札を配る許し',permission],['旅の板で「選ぶ」と「戻る」を試した',tested],['渡せる見本',permission&&tested]];
 }
 const engine = changingConditions([
-  measurement('リラは旅の板で道を選ぶ物語と、広間で立体を動かす遊びを作っています。それぞれに仕掛けを取り付け、必要な操作が目的の道具で通るか、見本を試しましょう。',
+  measurement('ミナは旅の板と祭りの広間に、二つの遊びを出します。それぞれに仕掛けを取り付け、道を選ぶ物語と立体を動かす遊びが、どの台なら動くか試そう。',
     [['work','作る遊び',{story:'分かれ道の物語',model:'立体の模型'}],['kit','使う仕掛け',kit]],
     settings => prototype(settings).map(([label,result]) => [label,match(result)]),
     [{work:'story',kit:'book'},{work:'story',kit:'model'},{work:'model',kit:'flat'},{work:'model',kit:'model'}],
     settings => strip(prototype(settings).map(([,result]) => result?gold:red),'必要な三つの操作と、届け先へ出せるかの確認。')),
-  measurement('物語の見本を旅の板へ渡します。工房でうまく動いた絵札でも、ほかの人へ配れるとは限りません。届け先で選ぶ・戻るも試し、渡せる見本を確かめましょう。',
-    [['art','使う絵札',{borrowed:'工房の中だけで使える絵札',cleared:'配る許しを得た絵札'}],
+  measurement('物語の見本を旅の板へ渡します。広間で使う許しを得た絵札も、旅の板を配る時に使えるか確かめよう。届け先で、選ぶ操作と戻る操作も試します。',
+    [['art','使う絵札',{borrowed:'広間の中だけで使える絵札',cleared:'配る許しを得た絵札'}],
      ['trial','操作を試すところ',{bench:'作った台だけ',target:'届け先の旅の板'}]],settings => release(settings).map(([label,result]) => [label,result?'確かめた':'まだ']),
     [{art:'borrowed',trial:'target'},{art:'cleared',trial:'bench'},{art:'cleared',trial:'target'}],
     settings => strip(release(settings).map(([,result]) => result?gold:red),'左から、絵札の許し、届け先での操作試験、渡せる見本。')),
 ]);
 
 const visitors = {
-  wide:['工房の見習い','色だけでは札を見分けづらい旅人','鍵盤で選ぶ旅人','ゆっくり文字を読む旅人'],
+  wide:['祭りの手伝い','色だけでは札を見分けづらい旅人','鍵盤で選ぶ旅人','ゆっくり文字を読む旅人'],
   next:['日差しの下で読む旅人','選んだあとで戻りたい旅人'],
 };
 const revised = {
@@ -114,7 +114,7 @@ function visitorPicture(results) {
     '試してもらった順。赤い印は遊びが止まった人。');
 }
 const iteration = changingConditions([
-  measurement('色札を選ぶ遊びを、工房の見習いと三人の旅人に試してもらいます。色だけで選ぶ見本に印を足し、さらに鍵盤と時間を調整した見本を試し、誰がどこで止まったかたどりましょう。',
+  measurement('色札を選ぶ遊びを、祭りの手伝いと三人の旅人に試してもらいます。見分ける印、鍵盤で選ぶ方法、読む時間を足すと、誰が一人で進められるか確かめよう。',
     [['design','試す見本',{first:'色だけで選ぶ',labels:'色に印を足す',full:'印と鍵盤を使え、読む時間も延ばす'}]],
     ({design}) => playtest('wide',design),[{design:'first'},{design:'labels'},{design:'full'}],
     ({design}) => visitorPicture(playtest('wide',design))),

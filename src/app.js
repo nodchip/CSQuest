@@ -98,8 +98,6 @@ import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
-import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
-import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
@@ -123,7 +121,6 @@ import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {patternTrials} from './garden-compress-patterns.js';
-import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
 import {drawHarborScaling,harborScalingTrials} from './harbor-scaling-tides.js';
@@ -5960,21 +5957,7 @@ const operationTrials={
  'sep-guide-river-observations-maintenance':{button:'guide-river-observations-trial',label:'次の季節も知らせを続ける条件を決める',success:'人と制度が変わることを計画に含められました',run:guideRiverObservationsTrials.maintenance.run,reference:guideRiverObservationsTrials.maintenance.reference,draw:drawNoticeLogicTable},
  'sep-guide-river-observations-transfer':{button:'guide-river-observations-trial',label:'観測とフィードバックを別の活動で試す',success:'暮らしの別の場面にも観測と見直しを結び付けられました',run:guideRiverObservationsTrials.transfer.run,reference:guideRiverObservationsTrials.transfer.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-system-footprint-algorithms':{button:'guide-system-footprint-trial',label:'同じ千件について方式の内訳を比べる',success:'負担が減る部分と増える部分を合わせて考えられました',run:guideSystemFootprintTrials.algorithms.run,reference:guideSystemFootprintTrials.algorithms.reference,draw:drawNoticeLogicTable},
- 'sep-guide-system-footprint-waiting':{button:'guide-system-footprint-trial',label:'通常の更新と緊急の知らせの送り方を考える',success:'電力量と知らせの速さを一緒に確かめられました',run:guideSystemFootprintTrials.waiting.run,reference:guideSystemFootprintTrials.waiting.reference,draw:drawNoticeLogicTable},
- 'sep-guide-system-footprint-scale':{button:'guide-system-footprint-trial',label:'件数が変わったときの合計を比べる',success:'利用の回数と仮定を考えて合計を確認できました',run:guideSystemFootprintTrials.scale.run,reference:guideSystemFootprintTrials.scale.reference,draw:drawNoticeLogicTable},
- 'sep-guide-system-footprint-modern':{button:'guide-system-footprint-trial',label:'在宅勤務と配送で変わる活動を比べる',success:'減る活動と増える活動を区別できました',run:guideSystemFootprintTrials.modern.run,reference:guideSystemFootprintTrials.modern.reference,draw:drawNoticeLogicTable},
- 'sep-guide-system-footprint-protocols':{button:'guide-system-footprint-trial',label:'台帳を確認する仕組みと電力量を調べる',success:'合意の仕組みや使う設備が違うことを確かめられました',run:guideSystemFootprintTrials.protocols.run},
- 'sep-guide-system-footprint-aiCenter':{button:'guide-system-footprint-trial',label:'学習、利用、データセンターの条件を比べる',success:'利用する側から見えない設備の負担も調べられました',run:guideSystemFootprintTrials.aiCenter.run},
- 'sep-guide-system-footprint-shifted':{button:'guide-system-footprint-trial',label:'地域ごとの変化と利用の仮定を調べる',success:'町の中と外の環境や仕事の変化を考えられました',run:guideSystemFootprintTrials.shifted.run,reference:guideSystemFootprintTrials.shifted.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-lantern-lifecycle-sameService':{button:'guide-lantern-lifecycle-trial',label:'比べる働きと範囲を決める',success:'同じ案内を同じ期間続ける条件をそろえられました',run:guideLanternLifecycleTrials.sameService.run,reference:guideLanternLifecycleTrials.sameService.reference,draw:drawNoticeLogicTable},
- 'sep-guide-lantern-lifecycle-totals':{button:'guide-lantern-lifecycle-trial',label:'電力を換算し三つの段階を比べる',success:'段階ごとの値をそろえて全体を比べられました',run:guideLanternLifecycleTrials.totals.run,reference:guideLanternLifecycleTrials.totals.reference,draw:drawNoticeLogicTable},
- 'sep-guide-lantern-lifecycle-sensitivity':{button:'guide-lantern-lifecycle-trial',label:'電源の違いで結果が変わるか試す',success:'条件を変えて、どちらを選ぶか確かめられました',run:guideLanternLifecycleTrials.sensitivity.run,reference:guideLanternLifecycleTrials.sensitivity.reference,draw:drawNoticeLogicTable},
- 'sep-guide-lantern-lifecycle-network':{button:'guide-lantern-lifecycle-trial',label:'案内の裏で動く設備を調べる',success:'共用の設備も二重に数えずに比べられました',run:guideLanternLifecycleTrials.network.run,reference:guideLanternLifecycleTrials.network.reference,draw:drawNoticeLogicTable},
- 'sep-guide-lantern-lifecycle-broader':{button:'guide-lantern-lifecycle-trial',label:'温室効果ガスとは別の影響も調べる',success:'使う地域の外で生じる負担にも目を向けられました',run:guideLanternLifecycleTrials.broader.run},
- 'sep-guide-lantern-lifecycle-guidelines':{button:'guide-lantern-lifecycle-trial',label:'環境評価の指針に沿って範囲を共有する',success:'調べた段階と調べられなかった段階を伝えられました',run:guideLanternLifecycleTrials.guidelines.run},
- 'sep-guide-lantern-lifecycle-practice':{button:'guide-lantern-lifecycle-trial',label:'修理・交換と使い続ける条件を決める',success:'実際の結果から見直せる計画になりました',run:guideLanternLifecycleTrials.practice.run},
 
  'sep-guide-ewaste-policy-estimate':{button:'guide-ewaste-policy-trial',label:'世界推計の二つの数を読み分ける',success:'記録された割合と、分からない行き先を区別できました',run:guideEwastePolicyTrials.estimate.run,reference:guideEwastePolicyTrials.estimate.reference,draw:drawNoticeLogicTable},
  'sep-guide-ewaste-policy-plans':{button:'guide-ewaste-policy-trial',label:'村の三つの計画を比べる',success:'回収した六台を、その後の行き先で数えられました',run:guideEwastePolicyTrials.plans.run,reference:guideEwastePolicyTrials.plans.reference,draw:drawNoticeLogicTable},
@@ -6296,12 +6279,6 @@ const operationTrials={
  'msf-compress-center':{button:'garden-compress-patterns-trial',label:'平均を引く前後を比べる',success:'平均を引いて変化の方向を見つけられました',run:patternTrials.center.run},
  'msf-compress-residual':{button:'garden-compress-patterns-trial',label:'直線に写した誤差を調べる',success:'一つの数で記録できる方向を選べました',run:patternTrials.residual.run},
  'msf-compress-tiles':{button:'garden-compress-patterns-trial',label:'係数を使って８枚を復元する',success:'二つの係数で決めた誤差に収められました',run:patternTrials.tiles.run},
- 'msf-project-orthogonalize':{button:'garden-projected-light-trial',label:'重なりを引いて内積を見る',success:'同じ平面に直交する方向を作れました',run:projectionTrials.orthogonalize.run},
- 'msf-project-dependent':{button:'garden-projected-light-trial',label:'二本目が同じ方向の場合を試す',success:'重なっている矢印は基底に加えないと分かりました',run:projectionTrials.dependent.run},
- 'msf-project-point':{button:'garden-projected-light-trial',label:'二方向の成分から点を作る',success:'直交する二方向から射影の点を作れました',run:projectionTrials.project.run},
- 'msf-project-residual':{button:'garden-projected-light-trial',label:'残差と平面の関係を確かめる',success:'目標との差が平面に直交しています',run:projectionTrials.residual.run},
- 'msf-project-normal':{button:'garden-projected-light-trial',label:'残差の内積を計算する',success:'もとの二方向で同じ射影の点を作れました',run:projectionTrials.normal.run},
- 'msf-project-least-squares':{button:'garden-projected-light-trial',label:'差の二乗和を比べる',success:'誤差を最も小さくできました',run:projectionTrials.leastSquares.run},
  'msf-null-homogeneous':{button:'garden-nullspace-lights-trial',label:'二つの門の式を作る',success:'表から同次の連立方程式を作れました',run:gateLightTrials.homogeneous.run},
  'msf-null-sample':{button:'garden-nullspace-lights-trial',label:'選んだ灯りで信号を出す',success:'二つの信号が零になる組を選べました',run:gateLightTrials.sample.run},
  'msf-null-line':{button:'garden-nullspace-lights-trial',label:'表した解を式に当てはめる',success:'一つの値を使ってすべての解を表せました',run:gateLightTrials.line.run},

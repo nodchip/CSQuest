@@ -90,6 +90,8 @@ import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
 import {towerWiredPlay} from './tower-wired-play.js';
 import {towerRelayPlay} from './tower-relay-play.js';
+import {guideEcoPlay} from './guide-eco-play.js';
+import {gardenProjectionPlay} from './garden-projection-play.js';
 import {guideStudyPlanPlay} from './guide-study-plan-play.js';
 import {workshopOpeningOilPlay} from './workshop-opening-oil-play.js';
 import {valleyLedgerLayoutPlay} from './valley-ledger-layout-play.js';
@@ -1065,6 +1067,8 @@ const experiments = {
   ...valleyLedgerLayoutPlay,
   ...workshopOpeningOilPlay,
   ...guideStudyPlanPlay,
+  ...gardenProjectionPlay,
+  ...guideEcoPlay,
   'tower-wired-wireless':towerWiredPlay,
   'tower-programmable-relay':towerRelayPlay,
   ...workshopCourierControlsAndRouteCostsExperiments,

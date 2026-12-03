@@ -28,38 +28,75 @@ async page=>{
     }
     throw Error('guide-lantern-lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/案内の灯りを修理するか比べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-lantern-lifecycle-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-lantern-lifecycle overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-lantern-lifecycle-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='boundaries and electricity';
-   await answer([0]);await mustShow('期間と提供する案内');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('unmatched times accepted');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('comparison choice not saved');
-   await trial();await mustShow('機能単位');await check();
-   await answer([2]);await mustShow('15＋60＋2');
-   const totals=report.getByRole('table',{name:'電力の条件を変えたときの合計（kg CO₂e）'});
-   if((await totals.getByRole('row').last().getByRole('cell').allInnerTexts()).join(',')!=='96,132')throw Error('emissions comparison differs');
-   await check();
-   await answer([0]);await mustShow('感度分析');await check();
-   await answer([1]);await mustShow('二重計上');await check();
-   stage='regional effects and guidelines';
-   await answer([2]);await mustShow('買い替え頻度');await check();
-   await answer([0]);await mustShow('共用の設備をどう数えたか');await check();
-   await answer([1]);await mustShow('同じ働き');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('ITU-T L.1410'))throw Error('lesson missing');
+   const id="guide-lantern-lifecycle",lesson="ITU-T L.1410",trials=[
+    [
+     [["run"],"比べられる"],
+     [["plan:short","run"],"働きか期間が違う"],
+     [["plan:dim","run"],"弱い明るさ"],
+    ],
+    [
+     [["run"],"今の灯りを修理 60、新しい灯りへ交換 24"],
+     [["scope:full","run"],"今の灯りを修理 77、新しい灯りへ交換 96"],
+    ],
+    [
+     [["run"],"今の灯りを修理 77、新しい灯りへ交換 96"],
+     [["town:high","run"],"今の灯りを修理 167、新しい灯りへ交換 132"],
+    ],
+    [
+     [["run"],"板 5、中継所 0、工房 0、合計 5"],
+     [["scope:all","run"],"板 5、中継所 9、工房 12、合計 26"],
+     [["scope:share","run"],"板 5、中継所 3、工房 4、合計 12"],
+    ],
+    [
+     [["run"],"修理して使う 300、交換して使う 120"],
+     [["record:water","run"],"交換用の材料 5、今の灯りの材料を残す 1"],
+     [["record:workers","run"],"当番が変わってからの様子 まだ聞いていない"],
+     [["record:returns","run"],"引き取った 4、直せた 2、行き先を調べている 2"],
+    ],
+    [
+     [["run"],"どの数を足したか分からない"],
+     [["notes:trace","run"],"三年間に0.2で換え、作る・使う・片づけの三つを数えた"],
+    ],
+    [
+     [["run"],"同じ明るさのまま続く"],
+     [["spare:missing","run"],"予備の灯りを先に手配する"],
+     [["method:replace","run"],"使う間の負担と道具の行き先を控える"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

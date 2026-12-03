@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,38 +28,69 @@ async page=>{
     }
     throw Error('projection group missing');
    };
-   const quest=p.getByRole('button',{name:/二本の光で目標の色に近づける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=()=>p.locator('#garden-projected-light-trial').click();
-   const report=p.locator('#garden-projected-light-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="garden-projected-light",lesson="グラム・シュミット",trials=[
+    [
+     [["run"],"最初の灯と同じ向きの残り -1"],
+     [["pull:half","run"],"最初の灯と同じ向きの残り 0、二つの灯で別々に調整できるか できる"],
+     [["pull:none","run"],"最初の灯と同じ向きの残り 1"],
+    ],
+    [
+     [["run"],"引いた最初の灯 2本分、調整した灯 赤0・緑0・青0、新しい向き 残らなかった"],
+     [["sample:different","run"],"新しい向き 残った"],
+    ],
+    [
+     [["run"],"見本との差 赤1.5・緑-1.5・青0、差をそれぞれ二乗して足した値 4.5"],
+     [["second:calm","run"],"できた色 赤3・緑2・青1、見本との差 赤1・緑-1・青-1"],
+     [["first:bright","second:bright","run"],"差をそれぞれ二乗して足した値 53"],
+    ],
+    [
+     [["run"],"どちらの向きにも残らない"],
+     [["levels:under","run"],"まだそれぞれの向きに残る"],
+    ],
+    [
+     [["run"],"残った差 -2と-2.5、二本の調整でまだ近づけるか 戻して調整できる"],
+     [["levels:joint","run"],"残った差 0と0、二本の調整でまだ近づけるか これ以上は近づかない"],
+    ],
+    [
+     [["run"],"差を二乗して足した値 3"],
+     [["levels:less","run"],"差を足した値 0、差を二乗して足した値 3.5"],
+     [["levels:separate","run"],"差を二乗して足した値 6.5"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='orthogonal basis';
-   await answer(0);await mustShow('u との内積は -1');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('nonorthogonal direction accepted');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('u との内積は 0');await check();
-   await answer(0);await mustShow('零なら、その矢印を長さ１にはできません');
-   await choice(0).click();await answer(2);
-   stage='projection';
-   await choice(0).click();await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('coefficients not restored');
-   await trial();await mustShow('点は (3, 2, 1)');await check();await answer(1);
-   stage='normal equations and least squares';
-   await answer(0);await mustShow('(-2, -2.5)');
-   await choice(0).click();await choice(2).focus();await p.keyboard.press('Enter');await trial();
-   await mustShow('(0, 0)');await check();
-   await answer(1);await mustShow('二乗和は 3.5');
-   if(!(await p.locator('#new-step').innerText()).includes('6 / 6'))throw Error('zero residual sum accepted');
-   await choice(1).click();await choice(0).click();await trial();
-   await mustShow('二乗和は 3 です');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('直交射影'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

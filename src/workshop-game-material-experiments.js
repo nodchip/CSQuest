@@ -43,7 +43,7 @@ function shade(settings) {
     document => readFragmentPixels(document,settings)};
 }
 const shaders = changingConditions([
-  measurement('工房の看板は形をそのままにして、色だけ塗り替えます。少しずつ色を変える塗り方と、境目で二色に分ける塗り方を試し、左と右の緑の濃さを読んでみましょう。',
+  measurement('祭りの看板は形をそのままにし、色だけ塗り替えます。少しずつ色を変える場合と、境目で二色に分ける場合で、左と右の緑の濃さを比べよう。',
     [palette],({palette}) => {
       const settings={palette,edge:.5};
       return [['左の緑',fragmentColor(24,settings)[1]],['右の緑',fragmentColor(72,settings)[1]],['看板の横幅',96]];
@@ -68,14 +68,14 @@ const measureMemory = ({points,extras}) => {
   return {vertices,total:vertices + 65536 + (extras==='preloaded' ? 32768 : 0)};
 };
 const profiler = changingConditions([
-  measurement('工房の遊びが止まる理由を探します。札に刻みを入れ、何刻かおきにそのときの仕事をのぞきます。一刻しか続かない「灯をともす」を見つけられるように、のぞく間隔や最初の刻を変えてみましょう。',
+  measurement('祭りの遊び台の舟がときどき止まります。何刻かおきに台の仕事をのぞき、一刻だけの「灯をともす」を見つけられるか試そう。のぞく間隔と、最初に見る刻を変えられます。',
     [['interval','のぞく間隔',{'4':'四刻ごと','1':'一刻ごと'}],['start','最初にのぞく刻',{'0':'はじめから','3':'三刻待ってから'}]],settings => {
       const sampled=profile(settings);
       return [['のぞいた回数',sampled.length],['灯をともす仕事を見た回数',sampled.filter(job=>job===1).length],
         ['見た仕事',work.filter((_,i)=>sampled.includes(i)).map(([name])=>name).join('、')]];
     }, [{interval:4,start:0},{interval:4,start:3},{interval:1,start:0}],
     settings => colorGrid(profile(settings).map(index=>workColors[index]),10,'左から順に、のぞいたときにしていた仕事。',18)),
-  measurement('舟の絵を記す点を増やすと、点を置く棚が広く要ります。別の絵札を先に用意しておく場合も試し、点の棚と、工房で使う棚の合計を比べましょう。',
+  measurement('舟の絵を記す点を増やすと、点を置く棚が広く要ります。別の絵札を先に用意する場合も試し、点の棚と、遊び台で使う棚の合計を比べよう。',
     [['points','舟を描く点',{'2048':'少ない点で描く','4096':'点を二倍にする'}],
      ['extras','別の絵札',{none:'まだ置かない',preloaded:'先に棚に置く'}]],settings => {
       const {vertices,total}=measureMemory(settings);
