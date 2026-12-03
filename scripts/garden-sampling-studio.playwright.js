@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -55,7 +55,7 @@ async page=>{
    if(await report.locator('.garden-output-swatches span').count()!==100)throw Error('higher resolution missing');
    await check();
    await choose([1]);await trial();await claim('１ Hz の灯は 5・10・5・0','５ Hz の灯は 5・10・5・0','元の速さを一つに決められません');await check();
-   await choose([0]);await trial();await claim('エイリアシング');await check();
+   await choose([0]);await trial();await claim('どちらも 5・10・5・0 と記録');await check();
    if(!(await p.locator('#new-step').innerText()).includes('6 / 9'))throw Error('under-sampling accepted');
    await choose([0,2]);await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('sampling rate not restored');

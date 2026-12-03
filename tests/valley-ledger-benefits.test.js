@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {valleyLedgerBenefitsTrials} from '../src/valley-ledger-benefits.js';
@@ -33,4 +34,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-ledger-benefits";
+ const trials=[[[["run"],"一人の控えでも"],[["work:crossroads","run"],"同じ注文番号と在庫"],[["work:permission","run"],"必要な係にだけ連絡先"]],[[["run"],"守れた条件 0 / 4"],[["unique:on","access:on","atomic:on","concurrent:on","run"],"守れた条件 4 / 4"]],[[["run"],"二つ合わせた数 9束"],[["event:interrupted","run"],"西の帳面 10束"],[["event:done","run"],"東の帳面 5束"]],[[["run"],"最後に書いてある数 1"],[["turn:one","run"],"最後に書いてある数 2"],[["turn:two","run"],"2番の係が0を読む"]],[[["run"],"複雑な道具を増やさず"],[["record:reusable","run"],"書ける係を決める"],[["record:winter","run"],"写しを残して戻す練習"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,54 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ灯りを二種類の機械でともす/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-machine-runes-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-machine-runes-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare WebAssembly opcodes, native registers, and 32-bit results';
-   await answer([0]);await mustShow('目標の命令セット');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('encoded instructions treated as target independent');
-   await choice(0).click();await answer([1]);await mustShow('20 00 41 05 6c 0b');await mustShow('01101100');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('stack trace choice not saved');
-   await trial();await mustShow('3 ／ 5');await check();
-   await answer([2]);await mustShow('lea eax, [rcx+4*rcx]');await check();
-   await answer([1]);await mustShow('4294967291');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('仮想機械'))throw Error('lesson missing');
+   const id="workshop-machine-runes",lesson="WebAssemblyの仮想機械とWindows x86-64のネイティブ命令は、同じ関数を異なる命令列とバイト列で表します",trials=[[[["run"],"20 00 41 05 6c 0b"],[["model:shelf","run"],"8d 04 89 c3"]],[[["run"],"積み重ねた札 3"],[["stage:forFive","run"],"3 ／ 5"],[["stage:multiply","run"],"積み重ねた札 15"],[["number:larger","run"],"積み重ねた札 35"]],[[["run"],"まだ入っていない"],[["step:action","run"],"答えを返す小棚 15"],[["step:result","run"],"受け取った人の手 15"]],[[["run"],"積み札の台の答え 15"],[["value:larger","run"],"小棚の台の答え 35"],[["value:brim","run"],"4294967291"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["WebAssemblyの命令仕様","https://webassembly.github.io/spec/core/exec/instructions.html"],["Windows x64の呼出規約","https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention"],["Intelの命令マニュアル","https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-machine-runes.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("台によって読める印が違ったね。どちらも五倍を計算して、同じ数を返してくれたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

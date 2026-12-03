@@ -51,7 +51,7 @@ test('映像の画素量は軸、更新頻度、色ビット数で決まり、�
  assert.deepEqual(commonDisplayModes([fhd,uhd,fast],10,[fhd,uhd]),[fhd]);
  assert.deepEqual(commonDisplayModes([uhd],10,[uhd]),[]);
  assert.deepEqual(commonDisplayModes([uhd],25,[{...uhd,bits:30}]),[]);
- assert.match(gardenDisplayTrials.rate.run([2]).lines[0],/23.89 Gbit/);
+ assert.match(gardenDisplayTrials.rate.run([2]).lines[0],/23.89 目盛り/);
  assert.match(gardenDisplayTrials.edid.run([2]).lines[1],/共通の候補は 1920 × 1080・60 Hz/);
 });
 

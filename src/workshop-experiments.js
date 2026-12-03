@@ -88,6 +88,13 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {valleyLedgerBenefitsPlay} from './valley-ledger-benefits-play.js';
+import {guidePrivateReportPlay} from './guide-private-report-play.js';
+import {workshopCollectionPlay} from './workshop-collection-play.js';
+import {workshopMachineRunesPlay} from './workshop-machine-runes-play.js';
+import {guideOpenRepairPlay} from './guide-open-repair-play.js';
+import {archiveAiHistoryPlay} from './archive-ai-history-play.js';
+import {gamePlatformPlay} from './workshop-game-platform-play.js';
 import {secHarborIncidentResolution} from './workshop-sec-harbor-incident-resolution.js';
 import {secHarborScope} from './workshop-sec-harbor-scope.js';
 import {secHarborProtectedRecords} from './workshop-sec-harbor-protected-records.js';
@@ -1007,6 +1014,13 @@ const experiments = {
   ...secHarborProtectedRecords,
   ...secHarborScope,
   ...secHarborIncidentResolution,
+  ...gamePlatformPlay,
+  ...archiveAiHistoryPlay,
+  ...guideOpenRepairPlay,
+  ...workshopMachineRunesPlay,
+  ...workshopCollectionPlay,
+  ...guidePrivateReportPlay,
+  ...valleyLedgerBenefitsPlay,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

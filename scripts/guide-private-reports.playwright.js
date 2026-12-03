@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,45 +28,47 @@ async page=>{
     }
     throw Error('private reports group missing');
    };
-   const quest=p.getByRole('button',{name:/伝言を隠して、希望の傾向を知らせる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-private-reports-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('private reports overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-private-reports-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="guide-private-reports",lesson="エンドツーエンド暗号化は本文を中継に読ませない仕組みで、相手の鍵の確認を要します",trials=[[[["run"],"預かり係 開けて読める"],[["seal:recipient","run"],"預かり係 封を開けずに渡す"]],[[["run"],"外の宛先"],[["record:hall","run"],"人に見えない場所"],[["record:stored","run"],"帳面を読む許し"]],[[["run"],"本人の用件は封じて渡す"],[["purpose:group","run"],"集めた札から割合"],[["purpose:raw","run"],"人ごとの願いが見える"]],[[["run"],"届く答えが「はい」 3 / 4"],[["truth:no","run"],"届く答えが「はい」 1 / 4"]],[[["run"],"50％"],[["seen:high","run"],"80％"],[["seen:low","run"],"20％"]],[[["run"],"出やすさの比 3倍"],[["schedule:twice","run"],"出やすさの比 9倍"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='encryption and metadata';
-   await answer([0]);await mustShow('中継には本文が見えます');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('segment encryption accepted');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('encryption selection not saved');
-   await trial();await mustShow('鍵の確認');
-   const transit=report.getByRole('table',{name:'伝言を受け渡す二つの方法'});
-   if((await transit.getByRole('rowheader').allTextContents()).join(',')!=='区間ごとの暗号化,端から端まで暗号化')throw Error('encryption comparison missing');
-   await check();
-   await answer([2]);await mustShow('バックアップ');await check();
-   await answer([0]);await mustShow('守る対象が違います');await check();
-   stage='privacy probabilities and reuse';
-   await answer([2]);await mustShow('元がいいえでも');await check();
-   await choice(2).click();await answer([1]);await mustShow('ln 3');await check();
-   await answer([2]);await mustShow('0.8');await check();
-   await answer([1]);await mustShow('対数');await check();
-   await choice(1).click();await answer([0]);await mustShow('最大 3 × 3 = 9');
-   const repeats=report.getByRole('table',{name:'独立に二回引いたとき'});
-   if(await repeats.getByRole('cell',{name:'9 / 16',exact:true}).count()!==2)throw Error('probability table incomplete');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('出力確率の変化'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-private-reports.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("西の係は願いを読めるけれど、町の掲示には一人ずつの願いは出さない。二つの仕事を分けておけたね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

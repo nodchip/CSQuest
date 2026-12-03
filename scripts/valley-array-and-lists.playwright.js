@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -52,7 +52,7 @@ async page=>{
    await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('array crop choice not saved');
    await trial();await mustShow('欠測・5');await check();
-   await answer([1]);await mustShow('範囲の切出し');await check();
+   await answer([1]);await mustShow('欲しい四角にかかる区画');await check();
    await answer([2]);await mustShow('欠測（null）');
    if(await report.getByRole('table',{name:'境界と有効性からリストを復元する'}).getByRole('rowheader').count()!==3)throw Error('list layouts missing');
    await check();await answer([0]);await mustShow('9バイト');await check();

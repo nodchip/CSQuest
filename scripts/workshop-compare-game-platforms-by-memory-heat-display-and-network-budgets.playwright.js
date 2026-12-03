@@ -33,65 +33,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets"]');
-   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const id="workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets",lesson="描画メモリにはテクスチャなどの素材のほか、画面に出す前の結果を置くバッファが必要です",trials=[[[["run"],"100目盛り"],[["art:small","run"],"78目盛り"],[["art:medium","buffer:compact","run"],"余った場所 0目盛り"]],[[["run"],"5刻"],[["scheme:remote","run"],"4刻"],[["channel:slow","run"],"10刻"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
-   await resume();await open();await quest.click();
-   const run=p.locator('[data-experiment-action="run"]');
-   await p.locator('[data-experiment-action]').first().waitFor();
-   stage='operate and paint and compare experiment pictures';
-   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
-   const trials=[
-    [[["device:small","art:rich","run"],"記録棚 56 / 32目盛り（不足）、逃がす熱 8 / 5目盛り（不足）"],[["art:simple","run"],"記録棚 24 / 32目盛り（足りる）、逃がす熱 4 / 5目盛り（足りる）"],[["device:hall","art:rich","run"],"記録棚 56 / 120目盛り（足りる）"]],
-    [[["place:hall","signal:near","run"],"操作から絵が変わるまで 52 ms、遊びに間に合うか 間に合う"],[["signal:crowded","run"],"操作から絵が変わるまで 124 ms、遊びに間に合うか 間に合わない"],[["place:local","run"],"操作から絵が変わるまで 38 ms、遊びに間に合うか 間に合う"]]
-   ];
    const next=p.locator('#experiment-next');
-   const summary=next.locator('summary');
-   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
-   await summary.focus();
-   await p.keyboard.press('Space');
-   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
-   const canvas=p.locator('#experiment-picture canvas');
-   if(await canvas.count())throw Error('a result was shown before an experiment');
-   const picture=()=>canvas.evaluate(c=>{
-    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
-    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
-   });
-   let firstPicture;
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
       if(action==='run'){
-       await run.focus();
+       await act(action).focus();
        await p.keyboard.press('Space');
-      }else await act(action);
+      }else await act(action).click();
      }
-     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
-     await canvas.waitFor();
-     const painted=await picture();
-     if(i===0&&j===0)firstPicture=painted;
-     if(i===0&&j===1&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
-     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
      if(i===0&&j===0){
-      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
-      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
-      await resume();
-      await p.locator('[data-experiment-action]').first().waitFor();
-      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
-      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
-      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
      }
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
-    if(await next.count())throw Error('the hint still lists conditions after completion');
-    await p.locator('#new-check').click();
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
    }
-   if(!(await p.locator('#success-dialog').innerText()).includes("ゲームを届ける場所は"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("広間から送ると早い日もあったけれど、山道では手元の板で描いた方が間に合ったね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

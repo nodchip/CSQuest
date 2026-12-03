@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,40 +28,54 @@ async page=>{
     }
     throw Error('guide-open-repair group missing');
    };
-   const quest=p.getByRole('button',{name:/町の道具を協力して直せるようにする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-open-repair-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-open-repair overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-open-repair-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='read the freedoms and concrete variants';
-   await answer([0]);await mustShow('ソースを読めること');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('source visibility treated as permission');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('freedoms choice not saved');
-   await trial();await mustShow('自由ソフトウェア');await check();
-   await answer([0]);await mustShow('OSI');await check();
-   await answer([2]);await mustShow('LGPL v3');
-   if(await report.getByRole('table',{name:'配るもの、借りる部分、遠くから使う場合'}).getByRole('rowheader').count()!==3)throw Error('license variants missing');
-   await check();
-   await answer([0]);await mustShow('13節');await check();
-   await answer([1]);await mustShow('貢献を支える');await check();
-   await answer([2]);await mustShow('修理する権利');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('修理には説明'))throw Error('lesson missing');
+   const id="guide-open-repair",lesson="自由ソフトウェアの四つの自由は、利用、調査と改変、原版の再配布、改変版の再配布です",trials=[[[["run"],"直したものを作る 許しがない"],[["rule:borrow","run"],"直したものを作る できる"],[["rule:share","run"],"写しを人に渡す できる"]],[[["run"],"代金を受ける職人 使える"],[["condition:town","run"],"隣町の係 使えない"],[["condition:sale","run"],"代金を受ける職人 使えない"]],[[["run"],"針を取り替えられない"],[["rule:replace","run"],"別の工房でも札を読める"],[["rule:copy","run"],"札が渡っていない"]],[[["run"],"返事だけ。仕組みは読めない"],[["arrival:record","run"],"使っている版の直した仕組み"],[["arrival:original","run"],"使っている版の変更は読めない"]],[[["run"],"誰が読むか分からない"],[["process:review","run"],"試した結果、採る理由が分かる"],[["process:inspect","run"],"提案した人は結果を知らない"]],[[["run"],"部品がない"],[["kit:parts","run"],"針を替えられる"],[["kit:workbench","run"],"試しの机で確かめられる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["GNUの自由ソフトウェアの定義","https://www.gnu.org/philosophy/free-sw.html"],["OSIのオープンソースの定義","https://opensource.org/osd"],["GNU Lesser General Public License v3","https://opensource.org/license/lgpl-3-0"],["GNU Affero General Public License v3","https://opensource.org/license/agpl-3.0"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-open-repair.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("針が届いても、作り方や試す道具がなければ困るところだったね。直した巻物を他の町へ届ける道もできたわ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

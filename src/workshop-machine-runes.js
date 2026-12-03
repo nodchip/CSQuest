@@ -18,7 +18,7 @@ const code={
   ([label,program])=>[label,program.map(line=>line.name).join(' ／ '),encode(program).map(hex).join(' '),encode(program).map(bits).join(' ')],
  ),
 };
-function virtualTrace(n){
+export function virtualTrace(n){
  const stack=[],trace=[];
  stack.push(n);
  trace.push([wasm[0].name,wasm[0].effect,stack.join(' ／ ')]);
@@ -29,7 +29,7 @@ function virtualTrace(n){
  trace.push([wasm[3].name,wasm[3].effect,stack.join(' ／ ')]);
  return {result:stack[0],trace};
 }
-function registers(n){
+export function registers(n){
  const rcx=n;
  const eax=(rcx+4*rcx)>>>0;
  return [String(rcx),String(eax)];

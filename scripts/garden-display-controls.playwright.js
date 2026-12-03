@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -82,12 +82,12 @@ async page=>{
    if(!(await choice(0).innerText()).startsWith('3番'))throw Error('operation order not restored');
    await trial();await claim('記録 3 番目、図 3 番目、文字 3 番目');await check();
    await answer(1,'小道の上に灯');
-   await answer(2,'デジタル映像をアナログ信号');
-   await answer(0,'DisplayPort Alt Mode','端末の仕様');
-   await choice(2).click();await trial();await claim('23.89 Gbit');await check();
+   await answer(2,'古い板で読める合図に直した');
+   await answer(0,'絵を送れる箱と、絵を運べる線','説明書で照らし合わせ');
+   await choice(2).click();await trial();await claim('23.89 目盛り');await check();
    if(!(await p.locator('#new-step').innerText()).includes('6 / 7'))throw Error('unsupported data rate accepted');
-   await choice(2).click();await answer(1,'11.94 Gbit');
-   await answer(2,'EDID','共通の候補は 1920 × 1080・60 Hz');
+   await choice(2).click();await answer(1,'11.94 目盛り');
+   await answer(2,'板の札','共通の候補は 1920 × 1080・60 Hz');
    if(!(await p.locator('#success-dialog').innerText()).includes('描画ライブラリ'))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

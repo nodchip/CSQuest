@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {archiveAiHistoryTrials} from '../src/archive-ai-history.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="archive-ai-history";
+ const trials=[[[["run"],"まだ調べていない"],[["book:picking","run"],"選んだ部品と、その理由"],[["book:portraits","run"],"正しく分けられたか"],[["book:language","run"],"新しく案内を書かせる時"]],[[["run"],"小さな棚へ置く"],[["piece:wide","run"],"大きな棚へ置く"],[["piece:unsure","run"],"選ばずに係へ戻す"]],[[["run"],"先頭に来た巻物 冬の食料"],[["scope:trail","run"],"先頭に来た巻物 川の案内"]],[[["run"],"別の棚に置いた絵 0枚"],[["deck:novel","run"],"別の棚に置いた絵 1枚"],[["deck:dusk","run"],"別の棚に置いた絵 2枚"]],[[["run"],"時刻 控えと合う"],[["draft:pretty","run"],"夕べの鐘と書いてあり、控えと違う"],[["draft:wrong","run"],"西門と書いてあり、控えと違う"]],[[["run"],"筆を取った係が"],[["plan:help","run"],"違ったら直す"],[["plan:rush","run"],"そのまま掲示に出る"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

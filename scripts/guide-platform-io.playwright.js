@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -24,7 +24,7 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=()=>click('#guide-platform-io-trial');
    const report=p.locator('#guide-platform-io-trial-results');
-   const quest=p.getByRole('button',{name:/案内道具の反応を確かめる/});
+   const quest=p.getByRole('button',{name:/道案内の灯と荷運び車を試そう/});
    const open=async()=>{
     await click('#guide-open-quests');
     const group=p.getByRole('button',{name:/案内を届ける道具を選ぶ/});
@@ -46,7 +46,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('bad calibration accepted');
    await choose([2,1]);await trial();await claim('日陰で灯がともったのは 3 / 3','日なたでは 0 / 3');await check();
    await choose([2]);await trial();await claim('そのまま」「進む」「そのまま」「戻る」「そのまま');await check();
-   await choose([0]);await trial();await claim('モーターへの指示は「進む」「進む」「停止」','表示灯の状態');await check();
+   await choose([0]);await trial();await claim('車輪への指示は「進む」「進む」「停止」','表示灯の状態');await check();
    await choose([0]);await trial();await claim('保存失敗、振動機能 あり。表示は「保存できませんでした」、振動 あり');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 7'))throw Error('false tactile confirmation accepted');
    await choose([0,1]);await trial();await claim('保存失敗、振動機能 あり。表示は「保存できませんでした」、振動 なし');await check();
@@ -54,8 +54,8 @@ async page=>{
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('cached map selection not restored');
    await trial();await claim('時刻０の地図・通行状況は未確認','更新 保留');await check();
-   await choose([2]);await trial();await claim('時刻２から通信断','走行 → 走行 → 走行 → 走行 → 走行 → 走行');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('7 / 7'))throw Error('remote-only stopping accepted');
+   await choose([2]);await trial();await claim('時刻２から知らせが途切れる。時刻０から５の動きは 走行 → 走行 → 走行 → 走行 → 走行 → 走行');await check();
+   if(!(await p.locator('#new-step').innerText()).includes('7 / 7'))throw Error('distance-only stopping accepted');
    await choose([2,1]);await trial();await claim('時刻３から測定不能','走行 → 走行 → 走行 → 停止 → 停止 → 停止');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();

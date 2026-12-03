@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,7 +28,7 @@ async page=>{
     }
     throw Error('archive-calculation-instruments group missing');
    };
-   const quest=p.getByRole('button',{name:/電子計算機より前の道具を展示する/});
+   const quest=p.getByRole('button',{name:/古い道具が何を測ったか展示しよう/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
@@ -53,10 +53,10 @@ async page=>{
    stage='trace a procedure and compare abstractions';
    await choice(2).focus();await p.keyboard.press('Space');await choice(1).click();await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('Euclid sequence not saved');
-   await answer([0]);await mustShow('両方を割り切る長さ');await check();
-   await answer([0]);await mustShow('ベルヌーイ数');await check();
-   await answer([1]);await mustShow('1930年代');await check();
-   await answer([2]);await mustShow('電磁リレー');await check();
+   await answer([0]);await mustShow('両方をぴったり測れる長さ');await check();
+   await answer([0]);await mustShow('求めたい数にたどり着く手順');await check();
+   await answer([1]);await mustShow('証明の巻物');await check();
+   await answer([2]);await mustShow('電気で部品が動いて触れる場所');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('残った破片'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

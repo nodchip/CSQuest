@@ -29,11 +29,9 @@ import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
-import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
-import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
@@ -105,7 +103,6 @@ import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
-import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
@@ -119,7 +116,6 @@ import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
-import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
@@ -141,7 +137,6 @@ import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
-import {archiveAiHistoryTrials} from './archive-ai-history.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -166,7 +161,6 @@ import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwne
 import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForgeStarvation,runForgeTimer,runLateDeadline,runShortWork} from './forge-scheduler-policies.js';
 import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
-import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
@@ -5530,10 +5524,6 @@ const operationTrials={
  'fpl-workshop-memory-rooms-forwarding':{button:'workshop-memory-rooms-trial',label:'動かした箱への参照を直す',success:'箱の新しい位置へ参照がつながるようにできました。',run:workshopMemoryRoomsTrials.forwarding.run,draw:drawNoticeLogicTable},
  'fpl-workshop-memory-rooms-areas':{button:'workshop-memory-rooms-trial',label:'同じ時点で使い終わる領域を返す',success:'同じ寿命の箱をまとめ、別の寿命や輪を分けられました。',run:workshopMemoryRoomsTrials.areas.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-collection-tradeoffs-trace':{button:'workshop-collection-tradeoffs-trial',label:'根から届く箱に印を付ける',success:'まだ参照されている箱と、根から届かない箱を区別できました。',run:workshopCollectionTradeoffsTrials.trace.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-collection-tradeoffs-strategies':{button:'workshop-collection-tradeoffs-trial',label:'参照の数と根からの到達を比べる',success:'数が正でも、根から届かない輪を見分けられました。',run:workshopCollectionTradeoffsTrials.strategies.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-collection-tradeoffs-costs':{button:'workshop-collection-tradeoffs-trial',label:'回収の作業と停止を比べる',success:'全部の作業量と、一度に止める量を別々に確かめられました。',run:workshopCollectionTradeoffsTrials.costs.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-collection-tradeoffs-limits':{button:'workshop-collection-tradeoffs-trial',label:'必要な片付けの時点を決める',success:'参照の扱いと、作業終了を明示する仕事を使い分けられました。',run:workshopCollectionTradeoffsTrials.limits.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-compiler-checks-validate':{button:'workshop-compiler-checks-trial',label:'指示を読み、書く前に確かめる',success:'不正な指示のときは受け付けず、元の数を残せました。',run:workshopCompilerChecksTrials.validate.run,draw:drawNoticeLogicTable},
  'fpl-workshop-compiler-checks-preserve':{button:'workshop-compiler-checks-trial',label:'仕様と翻訳した命令を照合する',success:'境界での受理と、失敗時に古い値を残す動作を両方確認できました。',run:workshopCompilerChecksTrials.preserve.run,draw:drawNoticeLogicTable},
@@ -5550,10 +5540,6 @@ const operationTrials={
  'fpl-workshop-execution-plans-needs':{button:'workshop-execution-plans-trial',label:'使い方に合わせて方式を選ぶ',success:'方式ごとの利点と、同じ条件では得られない場合を見分けました。',run:workshopExecutionPlansTrials.needs.run,draw:drawNoticeLogicTable},
  'fpl-workshop-execution-plans-jit':{button:'workshop-execution-plans-trial',label:'実行時に使った前提と戻り方を確かめる',success:'最適化の前提が変わっても、決まった計算の値を保てました。',run:workshopExecutionPlansTrials.jit.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-machine-runes-code':{button:'workshop-machine-runes-trial',label:'命令の名前と二進の表現を比べる',success:'二台に対応する命令とバイトを区別できました。',run:workshopMachineRunesTrials.code.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-runes-stack':{button:'workshop-machine-runes-trial',label:'模型の道具が札を積んだり取り出したりする順を追う',success:'二つの値から積を求め、結果の15が残りました。',run:workshopMachineRunesTrials.stack.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-runes-native':{button:'workshop-machine-runes-trial',label:'計算台の手元の箱の中身を追う',success:'札を渡す決まりに沿って、受け取った3から答えの15を所定の小棚に置けました。',run:workshopMachineRunesTrials.native.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-runes-execution':{button:'workshop-machine-runes-trial',label:'動く環境と計算結果を比べる',success:'二つの表現で、下位32ビットの計算結果がそろいました。',run:workshopMachineRunesTrials.execution.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-nullable-lanterns-flow':{button:'workshop-nullable-lanterns-trial',label:'分岐で空の可能性を絞る',success:'通った条件によって、同じ名前でも空の可能性が変わると分かりました。',run:workshopNullableLanternsTrials.flow.run,draw:drawNoticeLogicTable},
  'fpl-workshop-nullable-lanterns-contract':{button:'workshop-nullable-lanterns-trial',label:'呼ぶ側へ条件の約束を伝える',success:'真の結果を使う枝に、灯りを読める条件を伝えられました。',run:workshopNullableLanternsTrials.contract.run,draw:drawNoticeLogicTable},
@@ -5859,11 +5845,6 @@ const operationTrials={
  'dm-valley-cloud-ledgers-restore':{button:'valley-cloud-ledgers-trial',label:'取り戻せる状態を調べる',success:'切り替えと過去の記録からの復元を区別できました。',run:valleyCloudLedgersTrials.restore.run,reference:valleyCloudLedgersTrials.restore.reference,draw:drawNoticeLogicTable},
  'dm-valley-cloud-ledgers-choose':{button:'valley-cloud-ledgers-trial',label:'台帳を運用する条件を決める',success:'東と西の村で、読む方法と障害に備える分担が決まりました。',run:valleyCloudLedgersTrials.choose.run,reference:valleyCloudLedgersTrials.choose.reference,draw:drawNoticeLogicTable},
 
- 'dm-valley-ledger-benefits-purpose':{button:'valley-ledger-benefits-trial',label:'台帳を共有する目的を調べる',success:'条件を決めて探し、複数の窓口で安全に共有する理由が分かりました。',run:valleyLedgerBenefitsTrials.purpose.run,reference:valleyLedgerBenefitsTrials.purpose.reference,draw:drawNoticeLogicTable},
- 'dm-valley-ledger-benefits-protections':{button:'valley-ledger-benefits-trial',label:'四つの条件を試す',success:'四つの仕事に必要な別々の仕組みがそろいました。',run:valleyLedgerBenefitsTrials.protections.run,reference:valleyLedgerBenefitsTrials.protections.reference,draw:drawNoticeLogicTable},
- 'dm-valley-ledger-benefits-atomic':{button:'valley-ledger-benefits-trial',label:'取引の途中で止まったときの結果を比べる',success:'両方の更新が確定するか、両方とも取り消すことができました。',run:valleyLedgerBenefitsTrials.atomic.run},
- 'dm-valley-ledger-benefits-concurrent':{button:'valley-ledger-benefits-trial',label:'二人の更新の順番を調べる',success:'二人の更新結果を残すため、同時の読み書きを調整する理由が分かりました。',run:valleyLedgerBenefitsTrials.concurrent.run},
- 'dm-valley-ledger-benefits-choose':{button:'valley-ledger-benefits-trial',label:'必要な仕組みと運用を選ぶ',success:'使う条件に合う記録の仕組みを選べました。',run:valleyLedgerBenefitsTrials.choose.run,reference:valleyLedgerBenefitsTrials.choose.reference,draw:drawNoticeLogicTable},
 
  'dm-valley-record-lifecycle-stages':{button:'valley-record-lifecycle-trial',label:'五つの段階を確認する',success:'記録を作ってから、使い終えるところまでの仕事を区別できました。',run:valleyRecordLifecycleTrials.stages.run,reference:valleyRecordLifecycleTrials.stages.reference,draw:drawNoticeLogicTable},
  'dm-valley-record-lifecycle-creation':{button:'valley-record-lifecycle-trial',label:'配達の記録を作る条件を確かめる',success:'別の控えが届いても、どの配達のことかを確かめられるようになりました。',run:valleyRecordLifecycleTrials.creation.run,reference:valleyRecordLifecycleTrials.creation.reference,draw:drawNoticeLogicTable},
@@ -6003,12 +5984,6 @@ const operationTrials={
  'sep-guide-source-review-assure':{button:'guide-source-review-trial',label:'出典と貢献を表示して検査を見直す',success:'使う範囲と、作った人の記録を残せました',run:guideSourceReviewTrials.assure.run,reference:guideSourceReviewTrials.assure.reference,draw:drawNoticeLogicTable},
 
 
- 'sep-guide-open-repair-freedoms':{button:'guide-open-repair-trial',label:'利用・改変・再配布の自由を比べる',success:'読むことと協力して使うための条件を区別できました',run:guideOpenRepairTrials.freedoms.run,reference:guideOpenRepairTrials.freedoms.reference,draw:drawNoticeLogicTable},
- 'sep-guide-open-repair-definition':{button:'guide-open-repair-trial',label:'公開したコードの条件を定義から読む',success:'公開の有無と自由に利用できる範囲を確認できました',run:guideOpenRepairTrials.definition.run},
- 'sep-guide-open-repair-library':{button:'guide-open-repair-trial',label:'借りものの部品を使う条件と、一緒に配る案内を分ける',success:'利用する人が部品を変更する条件を調べられました',run:guideOpenRepairTrials.library.run,reference:guideOpenRepairTrials.library.reference,draw:drawNoticeLogicTable},
- 'sep-guide-open-repair-network':{button:'guide-open-repair-trial',label:'遠くから変更版を使う人への条件を確かめる',success:'遠くの人が通信で道具を使う場合の条件に気づけました',run:guideOpenRepairTrials.network.run,reference:guideOpenRepairTrials.network.reference,draw:drawNoticeLogicTable},
- 'sep-guide-open-repair-governance':{button:'guide-open-repair-trial',label:'直し方を共有し、変更を確かめる手順を選ぶ',success:'他の工房も参加しながら改善できるようになりました',run:guideOpenRepairTrials.governance.run,reference:guideOpenRepairTrials.governance.reference,draw:drawNoticeLogicTable},
- 'sep-guide-open-repair-repair':{button:'guide-open-repair-trial',label:'修理に必要な資料、部品と試し方を考える',success:'道具を長く使うために共有することを選べました',run:guideOpenRepairTrials.repair.run,reference:guideOpenRepairTrials.repair.reference,draw:drawNoticeLogicTable},
 
 
 
@@ -6020,12 +5995,6 @@ const operationTrials={
  'sep-guide-rights-exhibit-exhibit':{button:'guide-rights-exhibit-trial',label:'展示する資料と配る資料の範囲を決める',success:'工房と来場者の両方が扱い方を確かめられる展示になりました',run:guideRightsExhibitTrials.exhibit.run,reference:guideRightsExhibitTrials.exhibit.reference,draw:drawNoticeLogicTable},
 
 
- 'archive-ai-history-tracks':{button:'archive-ai-history-trial',label:'時代ごとに、研究の目的と方法を比べる',success:'一つの方法だけが使われ続けたわけではないと分かりました',run:archiveAiHistoryTrials.tracks.run,reference:archiveAiHistoryTrials.tracks.reference,draw:drawNoticeLogicTable},
- 'archive-ai-history-rules':{button:'archive-ai-history-trial',label:'規則を使った判断の範囲を確かめる',success:'何を規則で確かめるかを説明できました',run:archiveAiHistoryTrials.rules.run,reference:archiveAiHistoryTrials.rules.reference,draw:drawNoticeLogicTable},
- 'archive-ai-history-recommend':{button:'archive-ai-history-trial',label:'同じ人がよく借りた巻物を比べる',success:'一緒に借りた数と全体の人気を区別できました',run:archiveAiHistoryTrials.recommend.run,reference:archiveAiHistoryTrials.recommend.reference,draw:drawNoticeLogicTable},
- 'archive-ai-history-learns':{button:'archive-ai-history-trial',label:'学習と、別の資料での確認を考える',success:'学習後にどんな画像で確かめるかを選べました',run:archiveAiHistoryTrials.learns.run,reference:archiveAiHistoryTrials.learns.reference,draw:drawNoticeLogicTable},
- 'archive-ai-history-generates':{button:'archive-ai-history-trial',label:'研究で試したことと生成物を照合する',success:'研究の範囲と使う時の確認を区別できました',run:archiveAiHistoryTrials.generates.run,reference:archiveAiHistoryTrials.generates.reference,draw:drawNoticeLogicTable},
- 'archive-ai-history-humanWork':{button:'archive-ai-history-trial',label:'道具に任せることと人が確かめることを選ぶ',success:'仕事によって役割が変わる条件に気づけました',run:archiveAiHistoryTrials.humanWork.run},
 
 
 
@@ -6225,11 +6194,6 @@ const operationTrials={
  'sep-guide-travel-link':{button:'guide-travel-data-trial',label:'名前がない記録がどこまでつながるか調べる',success:'札の移動はつながり、本人の特定は別だと確かめました',run:guideTravelDataTrials.link.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-shared':{button:'guide-travel-data-trial',label:'外の保管庫に記録を預ける条件を見直す',success:'置き場所、利用の範囲、残る複製を区別できました',run:guideTravelDataTrials.shared.run},
  'sep-guide-travel-model':{button:'guide-travel-data-trial',label:'予測で分かることと使い方を確認する',success:'観測と予測、別の目的の影響を区別できました',run:guideTravelDataTrials.model.run},
- 'sep-guide-private-endpoints':{button:'guide-private-reports-trial',label:'本文を開く場所を二つの方法で比べる',success:'中継で本文を開く方法と、端末だけで開く方法を区別できました',run:guidePrivateReportTrials.endpoints.run,draw:drawNoticeLogicTable},
- 'sep-guide-private-limits':{button:'guide-private-reports-trial',label:'本文を封じても残る情報を調べる',success:'本文以外の記録や受け手の扱いも確認できました',run:guidePrivateReportTrials.limits.run},
- 'sep-guide-private-goals':{button:'guide-private-reports-trial',label:'伝言と公開する集計で守る対象を比べる',success:'伝言そのものを封じる場合と、集めた結果から個人が分からないようにする場合を使い分けられました',run:guidePrivateReportTrials.goals.run},
- 'sep-guide-private-response':{button:'guide-private-reports-trial',label:'四枚の札で出る回答を数える',success:'一回の出力が答えによって変わる大きさを確かめられました',run:guidePrivateReportTrials.response.run,draw:drawNoticeLogicTable},
- 'sep-guide-private-estimates':{button:'guide-private-reports-trial',label:'報告の割合から全体を推定する',success:'全体の傾向を推定し、観測の誤差が残ると分かりました',run:guidePrivateReportTrials.estimates.run},
  'sep-guide-release-quality-need':{button:'guide-release-quality-trial',label:'新しい道具が必要かを確かめる',success:'技術でできることと、旅人が必要とすることを区別できました',run:guideReleaseQualityTrials.need.run},
  'sep-guide-release-quality-evidence':{button:'guide-release-quality-trial',label:'誤る条件と試験結果の範囲を調べる',success:'試したこととまだ保証できない条件が分かりました',run:guideReleaseQualityTrials.evidence.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-duties':{button:'guide-release-quality-trial',label:'三つの根拠と仕事の責任を対応させる',success:'公衆への配慮、法の要件、組織の手順を区別できました',run:guideReleaseQualityTrials.duties.run},
@@ -6249,7 +6213,6 @@ const operationTrials={
  'sep-guide-mentor-maintain':{button:'guide-mentored-work-trial',label:'次の係が確認し続けられる記録を選ぶ',success:'変化があったときに学び直せる記録を残せました',run:guideMentoringTrials.maintain.run},
  'sep-guide-work-rhythm':{button:'guide-work-conditions-trial',label:'仕事の間に姿勢を変える方法を選ぶ',success:'台の調整と姿勢を変える時間を組み合わせられました',run:guideWorkConditionsTrials.rhythm.run},
  'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},
- 'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-trace':{button:'guide-technical-manual-trial',label:'資料と試行の記録を結び付ける',success:'実際の操作と資料をあとから照合できます',run:guideManualTrials.trace.run},
  'sep-guide-team-handoff':{button:'guide-relay-team-trial',label:'話し合いから引き継ぎに必要な点を選ぶ',success:'参加できなかった人が判断と次の作業を確認できます',run:guideRelayTeamTrials.handoff.run},

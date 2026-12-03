@@ -29,7 +29,7 @@ export function confirmationFeedback(method,{saved,vibration}){
 }
 
 export function changeWaymark({role,session,method}){
- const granted=session&&(method==='display'||role==='係');
+ const granted=method==='role'?role==='係':session&&(method==='display'||role==='係');
  return {granted,route:granted?'北口へ':'東口へ'};
 }
 
@@ -64,23 +64,23 @@ export const platformIOTrials={
   const result=lampCalibration([20,50,80][index]);
   return [
    '日陰で灯がともったのは '+result.shaded.filter(Boolean).length+' / 3 回。日なたでは '+result.bright.filter(Boolean).length+' / 3 回です。',
-   '光センサーは周囲の明るさによって信号を変えます。アナログの信号は変換器で数値にします。設置場所で実際に測った値を比べて、境目を選びます。',
+   '灯を置く場所の明るさを測ると、日陰と日なたで針の振れ方が違いました。その間に境目を置くと、日陰だけで灯せます。',
   ];
  }),
- control:trial(['ダイヤルは押されたかだけを読み、すべて同じ向きに進める','数値が少しでも０から動いたら、符号の向きに地図を動かす','中心付近の小さなゆれは読み飛ばし、それを超えたら符号の向きに地図を切り替える'],2,index=>{
+ control:trial(['片側への傾きだけを読み、地図を一方へ送る','わずかな傾きも読み、その向きへ地図を送る','小さな揺れは待ち、はっきり傾いた方へ送る'],2,index=>{
   const labels={'-1':'戻る',0:'そのまま',1:'進む'};
   const motions=dialSteps(['digital','raw','deadzone'][index]);
   return [
    '５回の入力で地図は「'+motions.map(value=>labels[value]).join('」「')+'」でした。',
-   'ボタンからは押されたかを読めます。左右に動かせる操作器からは、方向と動きの大きさを読みます。中立付近を無視する範囲をデッドゾーンと呼びます。',
+   '手を真ん中に置くだけで地図が動くなら、少し傾いた程度では動かないようにします。大きく傾いた時は、その向きへ地図を送ります。',
   ];
  }),
- actuator:trial(['近づいたら走行用モーターへ停止を指示し、表示灯にも停止を知らせる','近づいたら表示灯だけ変え、モーターの指示はそのままにする','障害物を測るセンサーをいったん止め、モーターの指示はそのままにする'],0,index=>{
+ actuator:trial(['近づいたら車輪を止め、合図の灯も変える','近づいたら合図の灯を変え、車輪は回す','近づいたら距離を測るのを止め、車輪は回す'],0,index=>{
   const result=cartSignal(['linked','lampOnly','blind'][index]);
   return [
-   '距離５・３・１でのモーターへの指示は「'+result.map(item=>item.motor).join('」「')+'」です。',
+   '距離５・３・１での車輪への指示は「'+result.map(item=>item.motor).join('」「')+'」です。',
    '表示灯の状態は「'+result.map(item=>item.indicator).join('」「')+'」です。',
-   '表示灯を変えても車輪は止まりません。測定値を入力として受け取り、車輪を動かすアクチュエーターへの出力を変えます。',
+   '合図の灯は係に知らせるためのものです。荷運び車を止めるには、車輪を回す道具にも止まれと知らせます。',
   ];
  }),
  haptic:trial(['保存ボタンを押すたびに振動し、結果は文字で知らせる','保存できたときだけ短く振動し、成功か失敗かは文字でも知らせる','保存できたときに振動するだけにする'],1,index=>{
@@ -94,9 +94,9 @@ export const platformIOTrials={
    '操作の入力を受ける部品と、指に振動を返す部品は別の役割を持ちます。確認の振動は、保存が済んだときだけ出します。振動を切った人も文字で結果が分かります。',
   ];
  }),
- access:trial(['利用者の画面から編集ボタンを隠すだけにする','ログイン中なら係か旅人かを確認せず、だれでも編集できるようにする','読む操作は開放し、書き換える処理が毎回、有効なログインと係の権限を確かめる'],2,index=>{
+ access:trial(['書き換えを頼む人が、今日の札を持つか確かめる','書き換えを頼む人が、係の札を持つか確かめる','係の札を持ち、札の期限内かを両方確かめる'],2,index=>{
   const sessions=[{role:'係',session:true},{role:'旅人',session:true},{role:'係',session:false}];
-  const responses=sessions.map(details=>changeWaymark({...details,method:['display','display','verified'][index]}));
+  const responses=sessions.map(details=>changeWaymark({...details,method:['display','role','verified'][index]}));
   return [
    '有効な係・旅人・期限切れの係から同じ変更を求めたときの結果は '+responses.map(x=>x.granted?'許可':'拒否').join('・')+' です。',
    '利用者に案内を読んでもらいながら、書き換えは権限を持つ係に限ります。画面にボタンを出すかと、変更を受け付けるかは別の判断です。',
@@ -107,17 +107,19 @@ export const platformIOTrials={
   return [
    ...trace.filter(({event},tick)=>tick!==2).map(({event,route,status,writes})=>
     event+'。案内「'+route+'」、表示「'+status+'」、更新 '+(writes?'可':'保留')+'。'),
-   '可用性は必要なときに機能を使えることです。手元の写しで地図の閲覧を続けても、最新の通行状況は未確認と伝えます。',
+   '手元の写しでも道順は読めます。今日の通行止めは写しでは分からないので、案内を届ける窓口が開くのを待ちます。',
   ];
  }),
- tolerance:trial(['再接続するまで、最後に受けた指示で進む','車が新しい指示を受け取れないか、距離を測れないときは、車自身で走行を止める','案内所から停止の指示が届くまで、最後の指示で進む'],1,index=>{
+ tolerance:trial(['次の知らせが届かなければ、車が止まる','知らせか距離の測りが途切れたら、車が止まる','車が距離を測れなくなったら、車が止まる'],1,index=>{
   const samples=[
    ['通常',{sensorLost:false,linkLost:false}],
-   ['時刻２から通信断',{sensorLost:false,linkLost:true}],
+   ['時刻２から知らせが途切れる',{sensorLost:false,linkLost:true}],
    ['時刻３から測定不能',{sensorLost:true,linkLost:false}],
   ];
   return [
-   ...samples.map(([label,conditions])=>label+'。時刻０から５の動きは '+cartDuringFault(index===1,conditions).join(' → ')+'。'),
+   ...samples.map(([label,conditions])=>label+'。時刻０から５の動きは '+cartDuringFault(true,{
+    sensorLost:conditions.sensorLost&&index!==0,linkLost:conditions.linkLost&&index!==2,
+   }).join(' → ')+'。'),
    '今回の車は指示が２刻前のものになるか、測定が途切れたら現地で止まります。障害が起きても許された動きだけに限る設計です。',
   ];
  }),

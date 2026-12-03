@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,38 +28,54 @@ async page=>{
     }
     throw Error('archive-ai-history group missing');
    };
-   const quest=p.getByRole('button',{name:/ものを選び、勧め、書く道具を展示する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#archive-ai-history-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('archive-ai-history overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#archive-ai-history-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="archive-ai-history",lesson="人工知能の研究には、1955年のDartmouth提案と1956年の研究会、規則に基づく構成選択を扱った1980年のR1、2012年の画像分類、2017年に機械翻訳で評価されたTransformerなどがあります",trials=[[[["run"],"まだ調べていない"],[["book:picking","run"],"選んだ部品と、その理由"],[["book:portraits","run"],"正しく分けられたか"],[["book:language","run"],"新しく案内を書かせる時"]],[[["run"],"小さな棚へ置く"],[["piece:wide","run"],"大きな棚へ置く"],[["piece:unsure","run"],"選ばずに係へ戻す"]],[[["run"],"先頭に来た巻物 冬の食料"],[["scope:trail","run"],"先頭に来た巻物 川の案内"]],[[["run"],"別の棚に置いた絵 0枚"],[["deck:novel","run"],"別の棚に置いた絵 1枚"],[["deck:dusk","run"],"別の棚に置いた絵 2枚"]],[[["run"],"時刻 控えと合う"],[["draft:pretty","run"],"夕べの鐘と書いてあり、控えと違う"],[["draft:wrong","run"],"西門と書いてあり、控えと違う"]],[[["run"],"筆を取った係が"],[["plan:help","run"],"違ったら直す"],[["plan:rush","run"],"そのまま掲示に出る"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='compare historical research tracks';
-   await answer([1]);await mustShow('研究計画が出た年');await check();
-   await answer([0]);await mustShow('R1');await check();
-   await answer([0]);await mustShow('山の地図を借りた人');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('3 / 6'))throw Error('total loans counted as co-loans');
-   await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('recommendation not saved');
-   await trial();await mustShow('単純な同時利用');
-   if(await report.getByRole('table',{name:/山の地図を借りた六人/}).getByRole('rowheader').count()!==3)throw Error('co-loan data missing');
-   await check();
-   await answer([0]);await mustShow('2012年');await check();
-   await answer([1]);await mustShow('元の資料と合う');await check();
-   await answer([2]);await mustShow('運用と制度');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('規則を人が作る'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["Dartmouthの研究提案","https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],["R1の報告","https://www.aaaipress.org/Library/AAAI/1980/aaai80-076.php"],["画像分類の研究","https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"],["Transformerの研究","https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-archive-ai-history.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じように読みやすくても、違う門を案内する下書きがあったね。元の控えを読む仕事は展示にも書いておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -31,9 +31,12 @@ test('Pruning keeps the nearest hit, but stale bounds can hide a moved object', 
 });
 
 test('A smaller art set fits the portable board and local drawing bypasses the congested route', () => {
-  assert.match(read(game,0,'device:small','art:rich')['記録棚'],/不足/);
-  assert.match(read(game,0,'device:small','art:simple')['記録棚'],/足りる/);
-  assert.equal(read(game,1,'place:hall','signal:near')['遊びに間に合うか'],'間に合う');
-  assert.equal(read(game,1,'place:hall','signal:crowded')['遊びに間に合うか'],'間に合わない');
-  assert.equal(read(game,1,'place:local','signal:crowded')['遊びに間に合うか'],'間に合う');
+  assert.equal(read(game,0,'art:full','buffer:wide')['余った場所'],'足りない 20目盛り');
+  assert.equal(read(game,0,'art:small','buffer:wide')['余った場所'],'2目盛り');
+  assert.equal(read(game,1,'scheme:remote','channel:clear')['5刻以内に見えるか'],'間に合った');
+  assert.equal(read(game,1,'scheme:remote','channel:slow')['5刻以内に見えるか'],'間に合わなかった');
+  assert.equal(read(game,1,'scheme:local','channel:slow')['5刻以内に見えるか'],'間に合った');
+  const prior = replayWorkshopExperiment(game,0,['device:small','art:rich','run']);
+  assert.deepEqual(prior.history,[]);
+  assert.equal(prior.done,false);
 });

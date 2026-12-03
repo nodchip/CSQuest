@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gamePlatformConstraints} from '../src/workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets";
+ const trials=[[[["run"],"100目盛り"],[["art:small","run"],"78目盛り"],[["art:medium","buffer:compact","run"],"余った場所 0目盛り"]],[[["run"],"5刻"],[["scheme:remote","run"],"4刻"],[["channel:slow","run"],"10刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
