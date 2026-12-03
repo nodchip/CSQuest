@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAnOperatingSystemBetweenToolsTrials} from '../src/workshop-an-operating-system-between-tools.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-an-operating-system-between-tools";
+ const trials=[[[["oil","run"],"帳面の道具 1拍"],[["order","run"],"注文の道具 1拍"]],[[["write","run"],"先に注文札を窓口へ届けよう"],[["hand","write","run"],"返事の札 受け取りました"]],[[["start","stop","read","run"],"注文の道具が読んだ数 記録なし"],[["start","save","stop","read","run"],"注文の道具が読んだ数 4"]],[[["run"],"帳面にある数 4"],[["shelf:second","run"],"帳面にある数 4"],[["permit:deny","run"],"帳面を開けない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

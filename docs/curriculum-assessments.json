@@ -235,7 +235,7 @@
       }
     },
     "OS-Purpose:トピック:CS Core:1": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-os-purpose-services.md",
       "row_sha256": "d3b75ee9a0747ac62bca04bcd19bd5957374be0dc6d5a8ca50a0d9d9aa9c4ddc",
@@ -247,11 +247,12 @@
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
         "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
         "src/workshop-an-operating-system-between-tools.js": "c4c0ed9494d712ae4d21ea59ec1f087714bef8ecbb98764ad44536e8ebaaef66",
-        "tests/workshop-an-operating-system-between-tools.test.js": "2225a50db7437071eae11aba045cc2fa01d69dd82643db439ad0b1adf1c0ef39"
+        "tests/workshop-an-operating-system-between-tools.test.js": "01d3153f351400c4df18c3f8d400af79e354ec4bf6baf125833f84b41782d2e8",
+        "src/workshop-shared-machine.js": "5cd89e1860440b08772df1c623cfd4e88bba0d0d1ceaceb6f689c6ecd3ce014c"
       }
     },
     "OS-Purpose:学習成果:CS Core:1": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-os-purpose-services.md",
       "row_sha256": "dd279268409b160614b2dc96d6f5fb80bb90a1ed5870c25363b5516c232746b6",
@@ -263,7 +264,8 @@
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
         "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
         "src/workshop-an-operating-system-between-tools.js": "c4c0ed9494d712ae4d21ea59ec1f087714bef8ecbb98764ad44536e8ebaaef66",
-        "tests/workshop-an-operating-system-between-tools.test.js": "2225a50db7437071eae11aba045cc2fa01d69dd82643db439ad0b1adf1c0ef39"
+        "tests/workshop-an-operating-system-between-tools.test.js": "01d3153f351400c4df18c3f8d400af79e354ec4bf6baf125833f84b41782d2e8",
+        "src/workshop-shared-machine.js": "5cd89e1860440b08772df1c623cfd4e88bba0d0d1ceaceb6f689c6ecd3ce014c"
       }
     },
     "OS-Memory:トピック:KA Core:1": {
