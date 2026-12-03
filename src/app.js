@@ -463,8 +463,6 @@ import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-ch
 import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
 import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
-import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
-import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
@@ -7206,14 +7204,6 @@ const operationTrials={
  "fpl-workshop-send-the-same-request-once-more-recovered":{button:'workshop-send-the-same-request-once-more-trial',label:"同じ番号で送って受け側の記録を見る",success:"届いた回数と実際に渡した回数を分けました。",run:workshopSendTheSameRequestOnceMoreTrials.recovered.run,reference:workshopSendTheSameRequestOnceMoreTrials.recovered.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-request-once-more-effects":{button:'workshop-send-the-same-request-once-more-trial',label:"同じ依頼を送り直して結果を比べる",success:"繰り返しても結果を保つ方法を選びました。",run:workshopSendTheSameRequestOnceMoreTrials.effects.run,reference:workshopSendTheSameRequestOnceMoreTrials.effects.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-request-once-more-steps":{button:'workshop-send-the-same-request-once-more-trial',label:"検出、処理、復旧に必要な判断を選ぶ",success:"再試行後の結果と調べる時点を決めました。",run:workshopSendTheSameRequestOnceMoreTrials.steps.run,reference:workshopSendTheSameRequestOnceMoreTrials.steps.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-light-stays-on-records":{button:'workshop-which-light-stays-on-trial',label:"使えた割合と中断のない航海を数える",success:"同じ割合でも航海の結果が違うことを確認しました。",run:workshopWhichLightStaysOnTrials.records.run,reference:workshopWhichLightStaysOnTrials.records.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-light-stays-on-journey":{button:'workshop-which-light-stays-on-trial',label:"出発してからの四刻をたどる",success:"出発前に使えるかと、途中の灯りを見分けました。",run:workshopWhichLightStaysOnTrials.journey.run,reference:workshopWhichLightStaysOnTrials.journey.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-light-stays-on-repairs":{button:'workshop-which-light-stays-on-trial',label:"修理の長さを変えて比べる",success:"早く戻ると、使える時刻が増えました。",run:workshopWhichLightStaysOnTrials.repairs.run,reference:workshopWhichLightStaysOnTrials.repairs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-which-light-stays-on-probability":{button:'workshop-which-light-stays-on-trial',label:"連続で使える確率と条件を選ぶ",success:"計算を使える条件を確認できました。",run:workshopWhichLightStaysOnTrials.probability.run,reference:workshopWhichLightStaysOnTrials.probability.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-where-the-failure-begins-concepts":{button:'workshop-where-the-failure-begins-trial',label:"原因、内部、外から見える動きを区別する",success:"起きた順に三つを見られました。",run:workshopWhereTheFailureBeginsTrials.concepts.run,reference:workshopWhereTheFailureBeginsTrials.concepts.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-where-the-failure-begins-chain":{button:'workshop-where-the-failure-begins-trial',label:"同じ原因がある場合の結果を比べる",success:"障害につながった条件を見つけました。",run:workshopWhereTheFailureBeginsTrials.chain.run,reference:workshopWhereTheFailureBeginsTrials.chain.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-where-the-failure-begins-cases":{button:'workshop-where-the-failure-begins-trial',label:"整数の割り算と例外の後を試す",success:"処理が止まった場合の案内を確認できました。",run:workshopWhereTheFailureBeginsTrials.cases.run,reference:workshopWhereTheFailureBeginsTrials.cases.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-where-the-failure-begins-kinds":{button:'workshop-where-the-failure-begins-trial',label:"原因の候補に合う調べ方を選ぶ",success:"問題に合う場所から調査できます。",run:workshopWhereTheFailureBeginsTrials.kinds.run,reference:workshopWhereTheFailureBeginsTrials.kinds.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-measure":{button:'workshop-listen-for-the-busy-step-trial',label:"手元の閲覧画面で二つの区間を測る",success:"記録した時間と結果を比べられました。",run:workshopListenForTheBusyStepTrials.measure.run,reference:workshopListenForTheBusyStepTrials.measure.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-measure":{button:'workshop-benchmarks-from-guild-orders-trial',label:"この端末で二つの探索を測る",success:"実測値と照合した結果を受け取りました。",run:workshopBenchmarksFromGuildOrdersTrials.measure.run,reference:workshopBenchmarksFromGuildOrdersTrials.measure.reference,draw:drawNoticeLogicTable},
 

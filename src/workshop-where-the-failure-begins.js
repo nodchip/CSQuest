@@ -30,7 +30,7 @@ const chain={
   return [label,words(result.internal),words(result.expected),words(result.actual),result.failure?'あり':'なし'];
  }),
 };
-function divide(divisor,handle){
+export function divide(divisor,handle){
  try{return ['例外なし',String(10n/divisor)];}
  catch(error){
   if(!(error instanceof RangeError))throw error;

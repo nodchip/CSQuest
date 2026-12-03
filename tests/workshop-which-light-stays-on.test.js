@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWhichLightStaysOnTrials} from '../src/workshop-which-light-stays-on.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-which-light-stays-on";
+ const trials=[[[["run"],"四刻続けて渡れた出発 0回"],[["light:long","run"],"四刻続けて渡れた出発 6回"]],[[["sail","sail","sail","sail","run"],"航海の結果 途中で灯りが消えた"],[["four","sail","run"],"航海の結果 出発できない"],[["long","six","sail","sail","sail","sail","run"],"航海の結果 灯りが続いて着いた"]],[[["run"],"使えた割合 90.0%"],[["repair:quick","run"],"使えた割合 98.9%"]],[[["run"],"四刻続けて灯る見込み 96.06%"],[["chance:lower","run"],"四刻続けて灯る見込み 81.45%"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
