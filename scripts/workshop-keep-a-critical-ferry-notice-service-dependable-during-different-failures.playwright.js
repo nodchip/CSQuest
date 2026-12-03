@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -32,35 +32,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/事故や誤りで受付が止まっても、出航の知らせを届けよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("古い内容を最新として表示すると旅人の判断を誤らせます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("障害時に続ける仕事と、その内容を信用できる根拠を決めます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("条件を満たしてから通常に戻します。復旧とは、役割と情報の信用も戻せることです。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("セキュリティ工学では、事故、誤り、権限のない行動があっても守る性質を決めます"))throw Error('lesson missing');
+   const id="workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures",lesson="可用性を維持するには、故障に備えた独立した経路、点検済みのバックアップ、復旧手順を設計します",trials=[[[["run"],"水にぬれたため時刻は読めない"],[["source:copy","run"],"今の出航は確認中"],[["source:local","run"],"出航の可否を別の便で確認できた"]],[[["run"],"最後に確認した10時を残した"],[["source:other","run"],"変更を断った"],[["source:current","run"],"確認済みの11時を掲示した"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("ぬれた帳面から読めない時は、桟橋の返事を聞けたね。今日の係の札が届いたことを確かめてから時刻を直そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

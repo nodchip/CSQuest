@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {estimateRemainingBugCountsFromTwoModels} from '../src/workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors";
+ const trials=[[[["run"],"まだ見つけていない分 12件"],[["method:seeded","run"],"元からあった誤りの見積り 20件"],[["method:none","run"],"発見した割合が0なので計算できない"]],[[["run"],"別の種類の誤りも点検"],[["report:easy","run"],"同じ割合で見つかるかは分からない"],[["report:untested","run"],"重要な返事を試し"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

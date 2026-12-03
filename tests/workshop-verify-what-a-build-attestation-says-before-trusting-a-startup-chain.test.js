@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildAttestationAndTrustedBoot} from '../src/workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain";
+ const trials=[[[["run"],"同じ部品を試した控えを読める"],[["part:mismatch","run"],"手紙にある印と、届いた部品の印が違う"],[["part:unknown","run"],"頼んだ工房の控えではない"],[["part:untested","run"],"試した証拠を追加で確かめる"],[["part:earlier","run"],"注文とは違う前の作り方"]],[[["run"],"確認した次の台へ進む"],[["check:wrong","run"],"確認した予備の台に切り替える"],[["room:away","run"],"元の台を他の仕事と共用しない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

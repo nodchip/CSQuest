@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,43 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/不具合がどんな条件で起きるかを記録し、直ったことを確かめよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-record-a-repeatable-reservation-defect-and-verify-its-fix-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-record-a-repeatable-reservation-defect-and-verify-its-fix-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const tracker=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u5831\u544a\u3092\u767b\u9332'})});
-   await tracker.getByRole('button',{name:'\u518d\u8a66\u9a13\u3057\u3066\u78ba\u8a8d'}).click();
-   if(!(await tracker.getByRole('status').textContent()).includes('\u524d\u306b'))throw Error('tracker closed before a report');
-   for(const [label,state] of [["\u5831\u544a\u3092\u767b\u9332","\u5831\u544a\u6e08\u307f"],["\u65e7\u8a18\u9332\u3067\u518d\u73fe","\u518d\u73fe\u6e08\u307f"],["\u4fee\u6b63\u3057\u305f\u7248\u3092\u8a18\u9332","\u4fee\u6b63\u6e08\u307f"],["\u518d\u8a66\u9a13\u3057\u3066\u78ba\u8a8d","\u691c\u8a3c\u6e08\u307f"]]){
-    await tracker.getByRole('button',{name:label}).focus();
-    await p.keyboard.press('Space');
-    if(!(await tracker.getByRole('status').textContent()).startsWith(state))throw Error('defect tracker advanced to the wrong state');
+   const id="workshop-record-a-repeatable-reservation-defect-and-verify-its-fix",lesson="欠陥報告では対象版、入力、再現手順、期待と実際の結果、影響を記録します",trials=[[[["run"],"受け付けた印を表示した"],[["card:old","run"],"札を読めず、印が出なかった"],[["desk:new","run"],"札に記録がない"],[["card:full","run"],"満員の印を出した"]],[[["run"],"どの机にどの札を渡すと印が出ないか"],[["phase:fixed","run"],"別の係の試しはこれから"],[["phase:verified","run"],"三枚を確認し、控えを渡せる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
    }
-   await answer([1]);await mustShow("同じ状況で再試験できる情報を残します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("欠陥は再現に必要な条件と、使う人への影響で整理します。症状と原因、起きる頻度と重大さも区別します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("追跡では報告、再現、変更、確認の状態を分けます。元の条件と周囲の動作を確認して、どの版で閉じたかを残します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("欠陥追跡では、対象、初期条件、操作、期待と観察した結果、影響を記録します"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-record-a-repeatable-reservation-defect-and-verify-its-fix.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("机を直した段階と、別の係が同じ札を試した段階は、帳面に分けて残せたね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fogModelAssurance} from '../src/workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm";
+ const trials=[[[["run"],"今の道具で別の係が確かめた札 2件"],[["weather:rain","run"],"今の道具で別の係が確かめた札 0件"],[["place:lower","run"],"今の道具で別の係が確かめた札 1件"],[["edition:r3","run"],"今の道具で別の係が確かめた札 0件"]],[[["run"],"現地の見張りに観測を頼む"],[["event:closure","run"],"物資や通学への影響"],[["event:upgrades","run"],"別の控えでまた試す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

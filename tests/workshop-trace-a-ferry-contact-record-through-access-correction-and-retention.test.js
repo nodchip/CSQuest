@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engineeredContactPrivacy} from '../src/workshop-trace-a-ferry-contact-record-through-access-correction-and-retention.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-a-ferry-contact-record-through-access-correction-and-retention";
+ const trials=[[[["run"],"確認できた送り先 花屋"],[["viewer:traveler","run"],"本人の控えと届けた訂正"],[["request:correct","run"],"確認できた送り先 灯りの宿"],[["viewer:public","run"],"出航の札には載せない"]],[[["run"],"今の窓口で使える控え 乙、丙"],[["shelf:copy","run"],"使える方に戻ってしまった"],[["rule:check","run"],"今の台帳では使えない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

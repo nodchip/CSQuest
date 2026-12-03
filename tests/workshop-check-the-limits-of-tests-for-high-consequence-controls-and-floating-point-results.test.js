@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {limitsOfSafetyAndNumericValidation} from '../src/workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results";
+ const trials=[[[["run"],"係の合図を読んで動く"],[["signal:none","run"],"現地の確認が要る"],[["signal:unknown","run"],"係が返事を読めるか"]],[[["run"],"この決まりの返事 違うと扱う"],[["rule:close","run"],"この決まりの返事 同じと扱える"],[["value:large","run"],"100000と100000.05"],[["value:missing","run"],"数が届いていないので、比べられない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

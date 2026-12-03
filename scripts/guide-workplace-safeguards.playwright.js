@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -56,7 +56,11 @@ async page=>{
    if(await report.getByRole('table',{name:'調査に使う記録と期限'}).getByRole('rowheader').count()!==4)throw Error('log inspection missing');await check();
    await answer([0]);await mustShow('小さく試して');await check();
    await answer([2]);await mustShow('守りやすい環境');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('限られた記録で状況を調べる'))throw Error('lesson missing');
+   const dialog=p.locator('#success-dialog');
+   if(!(await dialog.innerText()).includes('NIST SP 800-63B-4は最低15文字'))throw Error('lesson missing');
+   const sources=dialog.locator('details').filter({hasText:'出典'});
+   await sources.locator('summary').click();
+   if(await sources.getByRole('link').count()!==1)throw Error('lesson source missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

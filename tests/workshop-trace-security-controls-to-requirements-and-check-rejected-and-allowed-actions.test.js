@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {testHarborControlEffectiveness} from '../src/workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions";
+ const trials=[[[["run"],"当番を確かめる窓口がない"],[["public","run"],"旅人が時刻だけを読めるか できる"],[["guard","run"],"当番の更新を確かめられるか できる"],[["log","run"],"いつ直したかを調べられるか できる"]],[[["guest","run"],"名簿を渡さず時刻を知らせた"],[["old","run"],"今の時刻を保った"],[["now","run"],"今日の当番が変更した時刻と結果"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

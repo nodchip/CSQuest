@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dependableFerryNotice} from '../src/workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures";
+ const trials=[[[["run"],"水にぬれたため時刻は読めない"],[["source:copy","run"],"今の出航は確認中"],[["source:local","run"],"出航の可否を別の便で確認できた"]],[[["run"],"最後に確認した10時を残した"],[["source:other","run"],"変更を断った"],[["source:current","run"],"確認済みの11時を掲示した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

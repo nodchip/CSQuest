@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSharedPouchTrials} from '../src/workshop-shared-pouch.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-shared-pouch";
+ const trials=[[[["run"],"袋に入った品 数の石"],[["item:light","run"],"袋へ入らなかったか 入らなかった"],[["design:generic","run"],"袋に入った品 灯りの珠"]],[[["run"],"一番手前で見えるもの 2"],[["bag:lights","run"],"一番手前で見えるもの 点灯"],[["bag:empty","run"],"一番手前で見えるもの 何もない"]],[[["run"],"届けられる"],[["item:light","run"],"袋に入った品の数 0個"],[["type:light","run"],"袋に入った品の数 2個"]],[[["run"],"手前は2の石"],[["type:light","run"],"手前は点灯の珠"],[["task:small","run"],"まだ決まりがない"],[["type:number","run"],"2の石を返す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

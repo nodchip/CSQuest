@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {domainSpecificLatencyAndEventOrderTests} from '../src/workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains";
+ const trials=[[[["setup:ready","run"],"三人それぞれの待ち時間 2、2、2刻"],[["load:busy","run"],"三人それぞれの待ち時間 2、4、6刻"],[["setup:first","run"],"三人それぞれの待ち時間 4、6、8刻"]],[[["run"],"確認中 → 受付済み"],[["order:record","run"],"受付済み → 受付済み"],[["order:missing","run"],"帳面を読める係へ確認を頼む"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

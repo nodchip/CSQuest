@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewAiDataAndImpersonation} from '../src/workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages";
+ const trials=[[[["run"],"同じ危険でも保留になった知らせ 1件 / 6件"],[["source:lower","run"],"2件 / 24件"],[["source:art","run"],"絵の許しを確認できた数 3件 / 5件"]],[[["run"],"出航の返事はまだない"],[["evidence:time","run"],"手紙の時刻と違う"],[["evidence:clerk","run"],"違った案内を直せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

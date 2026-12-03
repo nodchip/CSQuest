@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborThreatModel} from '../src/workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations";
+ const trials=[[[["run"],"誰でも入れる広場"],[["path:clerk","run"],"担当を確かめて開く棚"],[["path:copy","run"],"出航の時刻だけ"]],[[["run"],"出航は11時、旅人の名前"],[["shelf:public","run"],"控えに残っているもの 出航は11時"],[["shelf:history","run"],"前の控えの期限"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

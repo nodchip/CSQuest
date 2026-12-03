@@ -88,6 +88,13 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {sePouchWorkshop} from './workshop-se-pouch-workshop.js';
+import {seDiagnosticMethods} from './workshop-se-diagnostic-methods.js';
+import {seDiagnostics} from './workshop-se-diagnostics.js';
+import {seBoundaryEvidence} from './workshop-se-boundary-evidence.js';
+import {seHarborBoundaries} from './workshop-se-harbor-boundaries.js';
+import {seTrustAndRecords} from './workshop-se-trust-and-records.js';
+import {seIndependentCare} from './workshop-se-independent-care.js';
 import {seWorkshopChecks} from './workshop-se-workshop-checks.js';
 import {seValidationTools} from './workshop-se-validation-tools.js';
 import {seValidationModels} from './workshop-se-validation-models.js';
@@ -965,6 +972,13 @@ const experiments = {
   ...seValidationModels,
   ...seValidationTools,
   ...seWorkshopChecks,
+  ...seIndependentCare,
+  ...seTrustAndRecords,
+  ...seHarborBoundaries,
+  ...seBoundaryEvidence,
+  ...seDiagnostics,
+  ...seDiagnosticMethods,
+  ...sePouchWorkshop,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

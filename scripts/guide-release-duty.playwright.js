@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -52,7 +52,12 @@ async page=>{
    await choose([3]);await trial();
    if(!(await report.innerText()).includes('二つの窓口とも旧版から修正版に差し替わりました'))throw Error('neither distribution confirmation nor two locations');
    await check();await choose([1]);await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('ACM の倫理規範'))throw Error('lesson missing');
+   const dialog=p.locator('#success-dialog');
+   const lesson=await dialog.innerText();
+   if(!lesson.includes('ACM の倫理規範')||!lesson.includes('MITライセンス'))throw Error('lesson missing');
+   const sources=dialog.locator('details').filter({hasText:'出典'});
+   await sources.locator('summary').click();
+   if(await sources.getByRole('link').count()!==2)throw Error('lesson sources missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();
