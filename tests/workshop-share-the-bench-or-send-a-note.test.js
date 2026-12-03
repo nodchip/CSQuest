@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopShareTheBenchOrSendANoteTrials} from '../src/workshop-share-the-bench-or-send-a-note.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-share-the-bench-or-send-a-note";
+ const trials=[[[["east","east","run"],"東の職人 2手"],[["west","run"],"西の職人 1手"]],[[["add","run"],"机の札 6"],[["copy","mark","run"],"手元の結果 9"],[["pipe","send","add","run"],"返事 まだ届いていない"],[["reply","run"],"返事 6"]],[[["run"],"二件が終わるまで 6刻"],[["plan:switch","run"],"二件が終わるまで 5刻"],[["plan:two","run"],"二件が終わるまで 4刻"]],[[["when:wait","run"],"仕分け先で見える控え 2件"],[["plan:pipe","when:early","run"],"仕分け先で見える控え 0件"],[["when:wait","run"],"受け取った合計 5"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
