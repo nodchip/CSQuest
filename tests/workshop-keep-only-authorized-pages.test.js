@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepOnlyAuthorizedPagesTrials} from '../src/workshop-keep-only-authorized-pages.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-only-authorized-pages";
+ const trials=[[[["next","next","next","next","run"],"西が読んだ数 0"],[["invalidate","next","next","next","next","run"],"西が読んだ数 1"],[["noteA","noteB","addA","addB","run"],"共有の帳面 2"]],[[["run"],"棚を調べ直した回数 3回"],[["mode:tagged","run"],"棚を調べ直した回数 2回"]],[[["run"],"道具の返事 荷札を読んだ"],[["item:private","run"],"道具の返事 許しにない帳面です"],[["item:other","run"],"道具の返事 別の作業の棚です"]],[[["east","west","run"],"案内の控え 東、西"],[["revoke","east","run"],"今回の返事 古い案内では開けない"],[["discard","east","run"],"今回の返事 今は読む許しがない"],[["west","run"],"今回の返事 西の案内を使って読んだ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
