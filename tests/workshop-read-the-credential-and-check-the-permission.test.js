@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from '../src/workshop-read-the-credential-and-check-the-permission.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-credential-and-check-the-permission";
+ const trials=[[[["mage-scroll","courier-chest","run"],"配達係・物資庫 読める"],[["token","mage-scroll","courier-chest","run"],"配達係・物資庫 読める"]],[[["run"],"返事 読むことができた"],[["act:write","run"],"返事 書き込む許しがない"],[["grant:write","run"],"返事 書き込めた"]],[[["submit","audit","run"],"控え 本人の証を調べていない"],[["verify","other","submit","audit","run"],"控え この係にこの台帳を書く許しはない"],[["own","submit","audit","run"],"注文台帳 6件"]],[[["move","supplies","run"],"今回の返事 物資庫を読めた"],[["revoke","grant","records","run"],"今回の返事 記録庫を読めた"],[["supplies","run"],"今回の返事 物資庫を読む許しがない"],[["borrow","supplies","run"],"今回の返事 物資庫を読めた"],[["close","supplies","run"],"今回の返事 物資庫を読む許しがない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
