@@ -8,6 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=guideEwastePolicyTrials;
  assert.equal(trials.estimate.run([1]).ok,false);
+ assert.match(trials.estimate.run([0]).lines[0],/100台.*27台.*73台/);
+ assert.match(newEntrances['guide-ewaste-policy'].lesson,/6,200万トン.*22.3％/);
  assert.deepEqual(trials.plans.run([1]).plot.rows.map(row=>row.slice(1)),[['0','0','6'],['0','6','0'],['3','3','0']]);
  assert.equal(trials.societies.run([2]).ok,false);
  assert.match(trials.borders.run([2]).lines[0],/事前通告と同意/);

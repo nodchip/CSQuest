@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -42,7 +42,7 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([1]);await p.locator('#guide-web-counter-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('表示層','処理層','データ層');await check();
+   await claim('頼みを受ける係','残りの数を預かる係');await check();
    await choose([2,7]);await trial();await claim('画面から受付へ送る');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 8'))throw Error('direct inventory write accepted');
    await choose([7,4,1,6,5,3,0]);await resume();
@@ -52,9 +52,9 @@ async page=>{
    await choose([0]);await trial();await claim('文字のような変更を表示側に');await check();
    await choose([0]);await trial();await claim('Ｂの表示 1 件');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 8'))throw Error('mixed sessions accepted');
-   await choose([0,1]);await trial();await claim('戻ったＡの表示 1 件、Ｂの表示 0 件','Set-Cookie');await check();
+   await choose([0,1]);await trial();await claim('戻ったＡの表示 1 件、Ｂの表示 0 件','番号付きのしおり');await check();
    await choose([2]);await trial();await claim('Ａの表示は 0 件','以前の記録が受付に 残る','以前の記録が受付に 残らない');await check();
-   await choose([0]);await trial();await claim('localStorage');await check();
+   await choose([0]);await trial();await claim('たときに使えます');await check();
    await choose([1]);await trial();await claim('接続中。手元の合計 20 分、予約の状態 受理','圏外。手元の合計 20 分、予約の状態 未確認');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();

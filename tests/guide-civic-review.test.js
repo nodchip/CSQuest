@@ -12,6 +12,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.equal(trials.biometric.run([0]).ok,false);
  assert.equal(trials.review.run([1]).ok,false);
  assert.match(trials.ballots.run([1]).lines[0],/紙の記録/);
+ assert.match(newEntrances['guide-civic-review'].lesson,/Securing the Vote/);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

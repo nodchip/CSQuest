@@ -1,12 +1,14 @@
-import {localeLanguages,localeTimeFormat,localeZones} from './locale-time-workshop.js';
+import {localeTimeFormat} from './locale-time-workshop.js';
 
 const table=(caption,columns,rows)=>({caption,columns,rows});
 const choices=[['ja','tokyo'],['us','tokyo'],['us','la'],['gb','la']];
+const noticeStyles={ja:'年から書く',us:'月から書く',gb:'日から書く'};
+const towns={tokyo:'東の町',la:'西の町'};
 export const guideFestivalDates=choices.map(([language,zone])=>{
  const {text,values:{month,day,hour,minute}}=localeTimeFormat(language,zone);
- return {language:localeLanguages[language].label,zone:localeZones[zone].label,text,month,day,time:`${hour}:${minute}`};
+ return {language:noticeStyles[language],zone:towns[zone],text,month,day,time:`${hour}:${minute}`};
 });
-const dates=table('同じ開催時刻を四つの条件で表示',['案内の言葉','時間帯','表示された日時'],
+const dates=table('同じ合図を四とおりの案内に書く',['日付の書き方','時計を合わせる町','案内の日付と時刻'],
  guideFestivalDates.map(({language,zone,text})=>[language,zone,text]));
 const practices=table('地域をまたぐ案内で聞いておくこと',['場面','変えられる条件','確かめる人'],[
  ['日時と場所を伝える','言葉、日付の順番、時間帯、地図の読み方','離れた場所から来る人と案内する人'],
@@ -21,13 +23,13 @@ function trial(choices,answer,feedback,plot){
 }
 export const guideFestivalCulturesTrials={
  timing:trial([
-  '東京で4月4日の08:30、ロサンゼルスで4月3日の16:30は、指定した同じ瞬間の表示。案内の言葉と見る人の時間帯を別々に選べるようにする',
-  '同じイベントなら、どの地域でも日付と時刻の数字まで同じなので、時間帯は案内から消す',
-  '英語の表示にすると、住む国にかかわらず全員の時間帯をロサンゼルスと決められる',
+  '合図の瞬間をそろえ、案内の書き方と町の時計を別々に選べるようにする',
+  '東の町の時計にそろえ、どの町にも4月4日08:30と書く',
+  '月から書く案内は、西の町の時計に合わせて配る',
  ],0,[
-  '同じ瞬間でも、時間帯で日付や時刻が変わります。英語（米国）で東京の時刻も示せます。時刻と、その表示のしかたを分けて試します。',
-  '指定の瞬間は 2024年4月3日23:30 UTC です。別の時間帯では数字が変わるので、いつ来るかを話し合う時は時間帯を伝えます。',
-  '言葉や国を選んでも、今どの時間帯の案内を見たいかは決まりません。使う人と設定を分けます。',
+  '東で4月4日08:30、西で4月3日16:30です。東の町の時計に合わせたまま、案内を月から書くこともできます。',
+  '西の旅人が自分の時計で4月4日08:30まで待つと、合図に間に合いません。どちらの町の時計かも伝えましょう。',
+  '東の町にも月から書いた案内を読める人がいます。案内の書き方とは別に、東か西かを選べるようにしましょう。',
  ],dates),
  format:trial([
   '04/05 のような数字だけの日時は、見る人の言葉や慣習にかかわらず必ず4月5日と読める',
@@ -35,7 +37,7 @@ export const guideFestivalCulturesTrials={
   '使う文字を英字と数字だけにすれば、どんな地域の人も分かり、読み上げでも同じ意味が伝わる',
  ],1,[
   '月と日の順が異なると数字だけでは紛らわしいことがあります。日時の区切りや月の名も使って誤解を減らします。',
-  '国際化は、各地の言葉や書く向き、日時、数、手段を選べるように設計することです。実際の案内は使う地域や人にあわせて調整します。',
+  '4月5日か5月4日か、数字だけでは迷います。月の名前を添え、各地の旅人に同じ日が伝わるか確かめましょう。',
   '各地で使う文字や文を支え、表示、検索、読み上げで必要な意味が保たれるか確かめます。',
  ],dates),
  context:trial([

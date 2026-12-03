@@ -11,7 +11,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(lanternLifecyclePlans.map(plan=>lanternLifecycleTotal(plan,0.5)),[167,132]);
  assert.equal(trials.totals.run([1]).ok,false);
  assert.equal(trials.network.run([1]).plot.rows.length,3);
- assert.match(trials.guidelines.run([0]).lines[0],/ITU-T L.1410/);
+ assert.match(trials.guidelines.run([0]).lines[0],/共用の設備をどう数えたか/);
+ assert.match(newEntrances['guide-lantern-lifecycle'].lesson,/ITU-T L\.1410/);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

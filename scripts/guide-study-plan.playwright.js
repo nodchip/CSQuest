@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -22,57 +22,54 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#guide-open-quests').click();
-    const group=p.getByRole('button',{name:/調査方法を確かめる/});
+    const group=p.getByRole('button',{name:/調査と提案の根拠を確かめる/});
     for(let i=0;i<20;i++){
      if(await group.count()){await group.click();return;}
      await p.getByRole('button',{name:'次の種類 →'}).click();
     }
     throw Error('missing plan study group');
    };
-   const quest=p.getByRole('button',{name:/調査の約束を預けてから試す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=()=>p.locator('#guide-study-plan-trial').click();
-   const report=p.locator('#guide-study-plan-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="guide-study-plan",lesson="事前登録には問い、人数、測定する指標、分析方法を残します",trials=[[[["run"],"窓口の受け取り順で分かる"],[["order:recordFirst","run"],"記録を開いた後なので確かめられない"]],[[["run"],"案Aの到着 1／6人、案Bの到着 5／6人"],[["people:noHelp","run"],"案Aの到着 1／4人、案Bの到着 5／5人"]],[[["run"],"二組への分け方 924通り、今回と同じか、それ以上の差が出る分け方 74通り、当てはまる割合 8.01％"],[["direction:one","run"],"37通り、当てはまる割合 4.00％"]],[[["run"],"５％を下回るか 下回らない、最初に決めた結果として出せるか 出せる"],[["direction:one","run"],"５％を下回るか 下回る、最初に決めた結果として出せるか 後で選んだ方法なのでそのまま出せない"]],[[["run"],"前から決めた方法の結果 載らない"],[["method:separate","run"],"前から決めた方法の結果 8.01％、後からの結果 参考として 4.00％"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   const tally=p.getByRole('table',{name:'封を開いた調査の記録'});
-   stage='register';
-   if(await tally.count())throw Error('results shown before registering');
-   await answer(1);
-   await mustShow('同じ基準では判断できません');
-   if(await tally.count())throw Error('results shown after wrong registration');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
-   await p.getByText('先に預けた計画を見る').focus();await p.keyboard.press('Enter');
-   if(await p.locator('details.quest-study-plan').getAttribute('open')===null)throw Error('preregistered plan not reachable');
-   if(await tally.getByRole('rowheader',{name:'Ｂ',exact:true}).count()!==1)throw Error('tally row header missing');
-   await answer(2);
-   stage='randomization';
-   await answer(2);await mustShow('両側の検定');
-   if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('one-sided test passed');
-   await choice(2).click();await choice(1).click();await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selected test not restored');
-   await trial();await mustShow('924 通り');await mustShow('74 通り、約 8.01％');
-   const table=report.getByRole('table',{name:'差がないと仮定した割当の内訳'});
-   if(await table.getByRole('row').count()!==8)throw Error('distribution table incorrect');
-   if(await table.getByRole('columnheader').count()!==3)throw Error('column headers missing');
-   if(!(await table.getByRole('rowheader',{name:'3人',exact:true}).count()))throw Error('center not shown');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('table overflow');
-   await check();await answer(0);
-   stage='disclose';
-   await answer(0);await mustShow('両側検定を書き換えず');
-   if(!(await p.locator('#new-step').innerText()).includes('5 / 5'))throw Error('changing stored plan was accepted');
-   await choice(0).click();await choice(2).click();await trial();await mustShow('約 4.00％');await check();
-   const dialog=p.locator('#success-dialog');
-   if(!(await dialog.innerText()).includes('事前登録'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-study-plan.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("後で見つけた数字も参考に取っておくわ。次はその比べ方を先に預けて、別の旅人に試してもらいましょう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

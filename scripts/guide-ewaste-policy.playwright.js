@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -44,11 +44,11 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='global estimates and six-device model';
-   await answer([1]);await mustShow('実態の異なるもの');await check();
+   await answer([1]);await mustShow('持ち主の家');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('undocumented disposal assumption accepted');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('record interpretation not saved');
-   await trial();await mustShow('22.3％');await check();
+   await trial();await mustShow('残り73台');await check();
    await answer([1]);await mustShow('三台は修理');
    const village=report.getByRole('table',{name:'村にある六台の模型'});
    if((await village.getByRole('row').last().getByRole('cell').allInnerTexts()).join(',')!=='3,3,0')throw Error('six devices not conserved');
@@ -61,7 +61,7 @@ async page=>{
    await answer([1]);await mustShow('法的な効力');await check();
    await answer([2]);await mustShow('事前通告と同意');await check();
    await answer([0]);await mustShow('政策へ反映');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('政策'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('22.3％'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

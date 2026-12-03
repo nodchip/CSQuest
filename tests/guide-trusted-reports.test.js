@@ -11,9 +11,10 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.equal(trials.verify.run([0]).plot.rows.length,3);
  assert.equal(trials.verify.run([2]).ok,false);
  assert.match(trials.distinguish.run([1]).lines[0],/確認した事実/);
- assert.match(trials.history.run([1]).lines[0],/約130/);
+ assert.match(trials.history.run([1]).lines[0],/13人は名前を使われた人/);
  assert.equal(trials.history.run([1]).ok,false);
- assert.match(trials.history.run([2]).lines[0],/受けた人は区別/);
+ assert.match(trials.history.run([2]).lines[0],/品やお金を渡した人/);
+ assert.match(newEntrances['guide-trusted-reports'].lesson,/Twitter.*130を超える/);
  assert.match(trials.recovery.run([1]).lines[0],/アカウントや契約を回復/);
  assert.match(trials.inform.run([0]).lines[0],/本物の知らせ/);
  assert.match(trials.review.run([2]).lines[0],/見つかった後の回復/);

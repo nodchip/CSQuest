@@ -11,9 +11,10 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(trials.capacity.run([1]).plot.rows.map(row=>row.slice(1)),[['12','18'],['24','6'],['18','12']]);
  assert.equal(trials.capacity.run([0]).ok,false);
  assert.match(trials.skills.run([0]).lines[0],/品質/);
- assert.deepEqual(trials.access.run([2]).plot.rows[0],['世界','85％','58％','27']);
- assert.match(trials.exposure.run([0]).lines[0],/直接数えていません/);
- assert.match(trials.exposure.run([1]).lines[0],/四分の一/);
+ assert.deepEqual(trials.access.run([2]).plot.rows[0].slice(1),['82％','56％','26']);
+ assert.match(trials.exposure.run([0]).lines[0],/仕事を失った人を数えた帳面/);
+ assert.match(trials.exposure.run([1]).lines[0],/四人のうち一人/);
+ assert.match(newEntrances['guide-workforce-access'].lesson,/ILO.*四分の一/);
  assert.equal(trials.roles.run([0]).plot.rows.length,3);
  assert.match(trials.plan.run([2]).lines[0],/住民が使える経路/);
 });

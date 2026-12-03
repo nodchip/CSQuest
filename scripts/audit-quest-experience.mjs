@@ -92,8 +92,9 @@ const absolute = /必ず|すべて|全て|どんな場合でも|常に|一切|�
 const technicalTerms = /Transformer|電子計算機|アクチュエーター|アナログ|デッドゾーン|モーター|ログイン|可用性|暗号化|ビルド|バッファ|データベース|メモリ|クラウド|ネットワーク|サーバー|アルゴリズム|CPU|GPU|FAT12|SHA-256|ML-KEM|TLS|UTXO|ChaCha20|AES-GCM|Ed25519|X25519|ノンス|トークン|キャッシュ|ライセンス|GPL|OSI|x86-64/gu;
 const subjectTerms = /[∀∃ελ]|U\+[A-F0-9]{4,6}|C#|C\+\+|アドレス|\b(?:ENIAC|UNIVAC|FORTRAN|TRADIC|OS\/360|System\/360|HDMI|VGA|USB-C|DisplayPort|EDID|Gbit|BGPsec|RPKI|RISC-V|x86|WebAssembly|CS8602|OAuth|MD5|AES|RSA|HMAC|DAG|DNS|LSN|REDO|UNDO|WAL|ARIA|TLA\+|Z3|NaN|OpenSSL)\b|トランジスター|エイリアシング|量子化|標本化|正規形|ドメイン|ラスタ化|コンパイラ|インターフェース|フリーミアム|フェイルオーバー|アクセス制御|アクセス権|オープンソース|プログラム|ウェブサイト|リンク切れ/gu;
 const length = text => [...text.replace(/\s/gu, '')].length;
+const worldReferences = /\b(?:ITU|ILO|WannaCry|Twitter)\b|米国|英国|欧州|国連|[0-9]{4}年|研究者ら|学術誌|国際条約/gu;
 const modernTerms = values => [...new Set(values.filter(text => typeof text === 'string')
-  .flatMap(text => [...text.matchAll(modern), ...text.matchAll(technicalTerms), ...text.matchAll(subjectTerms)].map(match => match[0])))];
+  .flatMap(text => [...text.matchAll(modern), ...text.matchAll(technicalTerms), ...text.matchAll(subjectTerms), ...text.matchAll(worldReferences)].map(match => match[0])))];
 function referenceTexts(value) {
   if (typeof value === 'string') return [value];
   if (!value || typeof value !== 'object') return [];

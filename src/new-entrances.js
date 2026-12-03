@@ -1673,19 +1673,19 @@ export const newEntrances={
  'harbor-board-tools':{region:'harbor',title:'船の到着と出発を掲示する',goal:'数を整える道具を呼び、船の通知に応じた処理を登録する',person:'ren',
   endingAlt:'レンが港の掲示板を整え、到着を知らせる鐘のそばで二つの欄を確かめる',
   intro:'外国から来る船にも分かる掲示を作ろう。重さの表示には数を整える道具が使えるよ。船の到着と出発の通知は港の受付が受け取るから、通知ごとに掲示する処理を登録しよう。',
-  lesson:'この依頼では、数を表示するときに JavaScript の Intl.NumberFormat を自分で呼びます。港の掲示の仕組みには処理を先に登録し、通知が届いたとき、その仕組みが対応する処理を呼びます。後から呼ばれる処理はコールバックです。この模型ではブラウザーでも使える EventTarget が通知を振り分けます。他の人が作った道具を使うときも、説明書で引数、戻り値、通知の条件を確認し、異なる入力や順番で試します。',
+  lesson:'JavaScript の Intl.NumberFormat に数を渡すと、地域の表記に合わせた文字列を得られます。ドイツ向けの de-DE では 1.234,50、米国向けの en-US では 1,234.50 が例です。ブラウザーの EventTarget には、通知を受けたとき呼ぶ処理を先に登録します。後から呼ばれる処理をコールバックと呼びます。説明書で引数、戻り値、通知の名前と条件を確かめ、版が変わったときも異なる入力や順番で試します。',
   scenarios:[
    scenario('重さの計算には数値を使い、掲示だけを読む人の地域に合わせます。何をする道具が必要？',[
-    '数値を地域に合う表記の文字列にする Intl.NumberFormat','入力された文字をどの地域からでも数値に戻す Intl.NumberFormat','荷物の重さそのものを別の値に変える道具'],[0],'この道具は表示用の文字列を作ります。計算に必要な元の数値も残しておきます。'),
-   {...scenario('ドイツの船向けに、1234.5 を「1.234,50」と書きます。０も「0,00」のように小数部２桁にそろえます。地域・小数部・渡す値について、札を一つずつ選びましょう。',
-    harborFormatCards,[0,2,4],'ドイツの表記を選び、小数部を２桁にそろえ、実際に測った数値を渡します。'),operationTrial:'harbor-format'},
+    '量った数を保ち、船の人が慣れた区切りで掲示する道具','掲示に書いた数字を帳面に移し、港でいつも使う書き方に直す道具','量った数を港の人が読みやすい別の値に置き換える道具'],[0],'船に見せる書き方を変えても、重さを量った時の数は残します。'),
+   {...scenario('北から来る船には、1234.5を「1.234,50」、０を「0,00」と書きます。区切り方、端数を揃える桁、道具に渡すものを一つずつ選び、掲示にどう出るか確かめよう。',
+    harborFormatCards,[0,2,4],'千のまとまりと端数の区切りが別です。端数を２桁に揃え、量った数を道具へ渡します。'),operationTrial:'harbor-format'},
    scenario('港の受付は、到着の通知を受けたときに登録済みの処理を呼びます。掲示する処理を受付へ渡すのはいつ？',[
     '先に一度だけ動かし、そのときに返った答えを渡す','到着の通知より先に、後で呼び出せる処理を登録する','全便の出発後に、到着用の処理を登録する'],[1],'今すぐ動かすと、次の到着には対応できません。呼び出せる処理を登録しておけば、通知が届いたときに受付が呼びます。'),
    {...scenario('到着なら到着欄に、出発なら出発欄に書きます。どちらの通知が先に届いても、正しい欄が更新されるように登録しましょう。',
     harborBoardCards,[0,2],'到着と出発を、それぞれ自分の欄に書く処理と結び付けます。'),operationTrial:'harbor-board'},
    scenario('朝は到着の後に出発、夜は出発の後に到着が起きました。掲示係は先に登録して待っていました。どの順で欄が更新される？',[
     '朝も夜も、登録した順で必ず到着、出発になる','朝も夜も、掲示係が改めて処理を直接呼ぶまで更新されない','朝は到着、出発。夜は出発、到着'],[2],'先に来た通知に対応する処理が呼ばれます。登録順と、通知が起きる順は別です。'),
-   scenario('他の港が作った受付の新版では、通知名が arrival から ship-arrival に変わりました。到着欄を更新し続けるには？',[
+   scenario('隣の港で鐘の札が替わり、今までの「到着」の代わりに「船が着いた」と書いて届きます。到着欄にも知らせを出すには、どこを見直しますか？',[
     '説明書で変更を確かめ、新しい通知名で登録して到着の試験を行う','到着欄の見出しだけを変え、登録名は以前のままにする','新版の登録を全部外し、出発のたびに到着欄を書く'],[0],'道具が受け取れる合図の名前に合わせます。版を替える前には、呼ばれる場面や渡す値も変わらないか調べます。'),
   ]},
  'harbor-dependencies':{region:'harbor',title:'港の道と出航の順番を調べる',goal:'片道の道をたどれるか、港の作業を前提どおり進められるかを確かめる',person:'ren',
@@ -3619,12 +3619,17 @@ export const newEntrances={
   ]},
  'guide-web-counter':{region:'guide',title:'薬草の受付と旅のしおりをつなぐ',goal:'申込みを画面・受付・台帳につなぎ、旅人ごとの記録を開く',person:'marta',
   choiceLabels:{
-   5:{"0":"手元のしおりを消したら、受付からも記録が必ず消える","1":"受付で期限が切れても、手元にしおりがあれば前の記録を使える","2":"手元のしおりを消す操作と受付での期限切れは別で、どちらの場合も前の記録をそのまま開けなくなる"},
+   5:{"0":"しおりを消すと、同じ番号で引ける受付の記録もその場で消える","1":"期限切れでも、しおりが元の番号を覚えていれば受付でまた開ける","2":"しおりを失った時も、受付で期限が切れた時も、以前の記録は開けない"},
    6:{"0":"この道具だけの文字の大きさは閲覧用の道具に保存し、別の道具でも読む予約は受付に保存する","1":"全員の予約を一つにまとめて閲覧用の道具に残す","2":"文字の大きさも予約も画面を開いている間だけの置き場に入れ、閉じたあとも残ると考える"},
+   7:{"0":"手元で時間を求め、予約内容を控えに書いた時点で「受付済み」と出す","1":"時間は手元で求める。予約は受付から返事が来るまで「未確認」と出す","2":"手元では保存済みの地図を開く。時間の合計と予約はつながってから出す"},
   },
   endingAlt:'旅人が青いしおりを持って薬草を受け取り、後ろで受付係と台帳係が作業する',
   intro:'薬草を取り置きできる窓口を開くわ。申込みを受ける人と、在庫を預かる人で作業を分けましょう。旅人がまた来たとき、前に頼んだ分も確認できるようにしたいの。',
   lesson:'Web の３層モデルでは、表示、処理、データに役割を分けます。HTTP の複数の要求を旅人ごとの記録につなぐには、Cookie で渡す目印などが使えます。文字の大きさをブラウザーに保存すると、そのブラウザーで再び使えます。別の端末からも使う予約はサーバー側で管理します。ブラウザーの Cookie を消す操作と、サーバーでセッションが期限切れになることは別です。通信中で結果がまだ確かめられない場合も区別します。',
+  choiceFeedback:{
+   5:{"0":"手元のしおりを捨てても、受付はそのことを知らないので、預けた記録は期限まで残ります。","1":"古い番号を見せても、受付でその番号の記録が期限切れなら開けません。新しい受付を始めます。"},
+   7:{"0":"手元で予定を書いても、山道から受付にはまだ届きません。返事が来るまでは予約できたか不明です。","2":"道順と所要時間の計算に要るものは手元にあります。受付と話せなくても、区間の時間は足せます。"},
+  },
   scenarios:[
    {...scenario('薬草の在庫を、違う画面から申し込めるようにします。在庫があるときだけ受け付け、二つの画面で同じ記録を使わせたいそうです。三つの係の分け方は？',counterTrials.tiers.choices,[counterTrials.tiers.answer],'表示は入力を受け、処理は決まりを確かめ、データの係は共有する記録を預かります。'),operationTrial:'spd-counter-tiers'},
    {...sequence('在庫２個のときに、旅人が薬草を１個申し込みます。受付が許可してから台帳に書き、結果が画面に届くように、作業を順に並べましょう。',counterSteps,counterOrder,'受付が台帳を読み、規則を確かめたあとに書きます。受付から結果を返して、画面が旅人に示します。'),operationTrial:'spd-counter-order'},
@@ -3639,6 +3644,18 @@ export const newEntrances={
   endingAlt:'新しい案内板の前でマルタが旅人に地図を手渡し、旅人が石橋へ向かう',
   intro:'新しい案内板を作ったわ。初めてこの町へ来た旅人に、行きたい場所の道を探してもらいましょう。どこで迷うかも聞いておくと、次に直すところが見つかりそうね。',
   lesson:'使いやすさの評価では、目的に合う課題と成功の条件を先に決めます。行動や発言を観察すると迷った理由を探れます。数を比べるときは、誰が試し、どの条件で成功したかも記録します。',
+  choiceLabels:{
+   1:{"0":"到着できた人の時間と感想を取り、道が分からなかった人は聞き取りで調べる","1":"情報の有無、自力での到着、時間、別の道での再試行、感想を分けて見る","2":"目的の道を紹介した上で、二つの案で到着までの時間と分かりやすさを尋ねる"},
+   2:{"0":"初めての人全員がＡ、Ｂの順で同じ道を探し、各案の到着を数える","1":"職員がＡ、初来訪者がＢを使い、同じ荷を助けなしで届けられたか比べる","2":"初来訪者を二組にくじで分け、一人一案で同じ荷を助けなしで届ける"},
+   3:{"0":"「今、何を探していますか」と聞き、押した札と本人の言葉を分けて書く","1":"「『進む』の札で迷いましたか」と尋ね、返事と押した札を一緒に書く","2":"たどった道を記録し、最後に「案内板は使えましたか」と一度だけ尋ねる"},
+   5:{"0":"Ｂで一人多く到着したのでＢを採用し、聞き取った「進む」の声は参考に残す","1":"一人差で判断しづらいので、到着数は報告せず、聞き取った声で修正を決める","2":"Ｂで一人多く到着したと伝え、札の言葉を見直して別の旅人にも試す"},
+  },
+  choiceFeedback:{
+   1:{"0":"到着した人だけの時間を調べると、そもそも必要な道が書かれていなかった案を見分けにくくなります。","2":"先に道を教えると、その札を見て一人で探せるかは測れません。目的と届け物を伝え、札を探す様子を見ます。"},
+   2:{"0":"Ａで道を覚えた人は、Ｂの札をよく読まなくても到着できるかもしれません。","1":"職員の土地勘と札の違いが重なります。初めての旅人だけをくじで振り分けましょう。"},
+   3:{"1":"こちらが先に「進む」を示すと、旅人が実は地名の札を探していた場合も、その違いを聞き逃します。","2":"後で「使えた」と言われても、どの札で何を探していたかは、その時の話を聞かないと分かりません。"},
+   5:{"0":"今回の一人差は手がかりです。例えば夜道に不慣れな旅人でも違いが出るかは、まだ確かめていません。","1":"聞いた言葉からは迷った理由を考えられます。その札のまま着けた人数も、別の観察として残します。"},
+  },
   scenarios:[
    {...scenario('二つの案内をそれぞれ初めて見る人に試します。水辺の村への道を自分で見つけられるか知るには、旅人に何を頼みますか？',signStudyTrials.task.choices,[signStudyTrials.task.answer],'届け物と行き先を伝えると、どの札を選ぶかを観察できます。'),operationTrial:'hci-sign-task'},
    {...scenario('必要な道が載っていても、初めての人が操作に迷うことがあります。案内のどこが役に立ち、使いやすかったかを知るには、何を別々に調べますか？',signStudyTrials.measures.choices,[signStudyTrials.measures.answer],'必要な情報の有無、達成、時間、学習のしやすさ、本人が感じたことを分けます。'),operationTrial:'hci-sign-measures'},
@@ -3651,6 +3668,16 @@ export const newEntrances={
   endingAlt:'マルタたちが案内板と橋についての記録を、案内所の壁に分けて貼る',
   intro:'試してくれた旅人の言葉を並べましょう。案内の札を押すときと、地図が開いたあととでは、迷った理由が違うかもしれないわ。',
   lesson:'質的分析では、観察や発言の一部に短い分類を付け、複数の記録に共通する意味をテーマにします。合わない事例で解釈を見直し、誰に何を試したかと、判断の根拠を報告に残します。',
+  choiceLabels:{
+   3:{"0":"Ｄは二度目の利用なので外し、残りの困りごとを札の意味の問題として数える","1":"橋で迷ったＥも、初めに正しい道へ進めなかった記録として札の問題にまとめる","2":"Ｄで札に慣れた人もいると分かる。ＣとＥの橋の迷いは別の問題として残す"},
+   4:{"0":"係ごとに起きたことと、直す箇所を報告し、聞き取った記録は案内所に置く","1":"試した相手と方法、出来事と匿名の記録例、今回の範囲、次に試す案を伝える","2":"札と地図の修正案を並べ、係が各案を先入観なく試してから理由を確かめる"},
+   5:{"0":"初めて荷を届ける人。地名は知っている。札を押す前に行き先を確かめたい","1":"急いで案内を使う人。地名を読む時間を短くするため、どの札にも絵がほしい","2":"記録Ｅの人。地図の橋で迷う人を代表させ、個人の来訪時の特徴も添える"},
+  },
+  choiceFeedback:{
+   3:{"0":"Ｄを外すと、札に慣れると迷わず使える人がいたことが伝わりません。最初に使う人と慣れた人を分けます。","1":"Ｅは地図を開けています。地図を開く札を直すだけでは、地図の上で橋を見つけられません。"},
+   4:{"0":"試した相手と方法が分からないと、係は誰のために直すか決められません。匿名の例で状況を伝えます。","2":"修正案だけでは、試したときにどこでつまずいたかを各係が見分けにくくなります。元の記録も添えます。"},
+   5:{"1":"急いでいたか、絵が必要かはこの記録から分かりません。初めて札を押す前に行き先が分からなかったことを使います。","2":"橋で迷う状況は伝えられますが、一人を特定できる情報は、その困りごとを説明するためには要りません。"},
+  },
   scenarios:[
    {...scenario('最初の記録を読みます。旅人が実際に話したこととして、そのまま残せる文はどれですか？',findingTrials.observation.choices,findingTrials.observation.answer,'本人の言葉と、その言葉から考えた理由を分けておきます。'),operationTrial:'hci-findings-observation'},
    {...scenario('同じ旅人が二つの出来事を振り返りました。記録を読み、起きたことそれぞれに付けられる札をすべて選びましょう。',findingTrials.coding.choices,findingTrials.coding.answer,'道の地図を開くときと、地図で橋を選ぶときの両方を読み取ります。'),operationTrial:'hci-findings-coding'},
@@ -3690,16 +3717,20 @@ export const newEntrances={
    {...scenario('古い手順ではＡが終わるまでＢを始められず、終わるまで８刻でした。結果を保ったまま、二人で作業する時間を短くするにはどの矢印を外しますか？',harborWorkTrials.repair.choices,harborWorkTrials.repair.answer,'ＡとＢは互いの答えを使いません。Ｃへつなぐ二本と、ＣからＤへの矢印は残します。'),operationTrial:'pdc-work-repair'},
    {...scenario('次は荷物12個を二人で数えます。荷物はどれも１刻で数えられますが、束を受け取るたびに担当者自身の準備が１刻かかります。まとめ方を変えて、かかる時間を短くしましょう。',harborWorkTrials.grain.choices,harborWorkTrials.grain.answer,'一つの束を一人が担当します。二人に分けながら準備の回数を減らせる案を試します。'),operationTrial:'pdc-work-grain'},
   ]},
- 'guide-study-plan':{region:'guide',title:'調査の約束を預けてから試す',goal:'比較の条件と検定方法を先に決め、結果を報告する',person:'marta',
-  endingAlt:'マルタが封の付いた調査計画と、新しく調べた結果の記録を窓口で見せる',
-  intro:'今度は別の旅人たちに、二つの案内をもう一度試すわ。記録を見たあとで「最初からそうするつもりだった」とならないよう、調べ方を先に相談窓口へ預けたいの。',
-  lesson:'事前登録には、調べる問い、参加人数、測る指標、分析方法を残します。割当を入れ替える検定では、案内による差がないとしたときに今回以上の差が出る割当を数えます。後から分析を変えた場合は、先に決めた分析と分けて報告します。',
+ 'guide-study-plan':{region:'guide',person:'marta',
+  title:"約束を先に預け、二つの道しるべを試す",
+  goal:"先に決めた比べ方を残し、二つの案内で着けた人数を比べる。",
+  resultTitle:"二つの案内を比べ、先に決めた約束を確認できた",
+  resultThanks:"後で見つけた数字も参考に取っておくわ。次はその比べ方を先に預けて、別の旅人に試してもらいましょう。",
+  intro:"どちらの案内なら、初めて来た旅人が助けなしで届け先まで行けるかしら。先に、何人に頼み、どのくらいで着けばよいとするかを窓口に預けておきましょう。",
+  endingAlt:"マルタが封をした調べ方の控えと、別に集めた旅人の記録を、窓口の机に並べる。",
+  lesson:"事前登録には問い、人数、測定する指標、分析方法を残します。ここでは各案６人で、２分以内に助けなく到着した割合を数えます。差がないという仮定で６人ずつの割当を列挙した並べ替え検定では、両側は74／924（8.01％）、Ｂが多い側だけなら37／924（4.00％）です。事前に決めた両側が５％を下回らない場合、差があると判断する根拠は足りません。差がないことも証明できません。結果を見てから選んだ片側の分析は探索として別に示し、別の標本で計画を決めて確かめます。",
   scenarios:[
-   {...scenario('初めて来た旅人をくじで二組に分け、同じ届け物の課題で二つの案内を比べます。良くなる場合と悪くなる場合の両方を知りたいそうです。記録を見る前にどんな計画を預けますか？',signPlanTrials.plan.choices,[signPlanTrials.plan.answer],'参加人数、助けなしの到着、両方の方向での比較、５％の基準を事前に決めます。'),operationTrial:'hci-plan-register'},
-   {...scenario('計画を預けた後、試用記録が届きました。決めた達成条件に沿って、どの人数を比べますか？',signPlanTrials.count.choices,[signPlanTrials.count.answer],'各案を試した６人を分母にします。助けなしで時間内に到着した人と、それ以外を分けて数えます。'),operationTrial:'hci-plan-count'},
-   {...scenario('助けなしの到着はＡで１人、Ｂで５人でした。案内の違いで達成が変わらないとした場合、差が４人以上になることはどれほどあるでしょう。預けた両側の方法に合う調べ方を選びましょう。',signPlanTrials.test.choices,[signPlanTrials.test.answer],'同じ12人と達成・未達の記録で、６人ずつへの割当を入れ替えます。観察した以上の差を両方向で数えます。'),operationTrial:'hci-plan-test'},
-   {...scenario('両側で数えると、今回と同じか大きな差が出る割当は約８％でした。最初に決めた５％の基準に沿う報告はどれですか？',signPlanTrials.conclude.choices,[signPlanTrials.conclude.answer],'今回の差を伝え、５％の基準では差があると結論づけられなかったことも伝えます。'),operationTrial:'hci-plan-conclude'},
-   {...scenario('記録を見た仲間が「案Ｂが良かった割当だけを数えると５％未満になる」と気づきました。最初の計画と、後から気づいた結果をどう報告しますか？',signPlanTrials.disclose.choices,[signPlanTrials.disclose.answer],'登録した両側の結果を残し、後から調べた分析は別に書きます。'),operationTrial:'hci-plan-disclose'},
+   scenario("案内を比べる約束を窓口に預ける",signPlanTrials.plan.choices,[signPlanTrials.plan.answer],"案内を比べる約束を窓口に預ける"),
+   scenario("助けなしで着いた人数を数える",signPlanTrials.count.choices,[signPlanTrials.count.answer],"助けなしで着いた人数を数える"),
+   scenario("組み分けを替えて比べる",signPlanTrials.test.choices,[signPlanTrials.test.answer],"組み分けを替えて比べる"),
+   scenario("先に決めた割合と比べる",signPlanTrials.conclude.choices,[signPlanTrials.conclude.answer],"先に決めた割合と比べる"),
+   scenario("窓口に二つの結果を預ける",signPlanTrials.disclose.choices,[signPlanTrials.disclose.answer],"窓口に二つの結果を預ける"),
   ]},
  'garden-output-works':{region:'garden',title:'花の絵を窓と紙とフィルムに出す',goal:'花の絵の出力を比べ、濃淡・細かさ・形を確かめる',person:'nagi',
   endingAlt:'ナギたちが花の印を光る窓で映し、紙の刷り物とフィルムのネガを並べて見る',
@@ -4350,6 +4381,18 @@ export const newEntrances={
   endingAlt:'マルタが広場の案内所で地図の描き手や旅人と相談し、通れる道を示す紙を渡す',
   intro:'案内板に載せられそうな絵地図と、道を覚える歌があります。それぞれの地区の人が、どんな時に誰へ渡してきたものか話してくれました。今必要な通行の知らせを用意しながら、資料をどこまで使えるか一緒に考えましょう。',
   lesson:'案内に関わる人の経験や役割によって、使いやすさや公開の影響の見え方が変わります。関係者を分けて話を聞き、作る側が何を記録に入れたかを問い直します。条例の条件、地域の慣習、危害を避けるよう配慮する倫理は、それぞれの理由から判断します。',
+  choiceLabels:{
+   0:{"0":"まず共通の録音を試し、聞き取りづらい人から公開や案内の希望を聞く","1":"丘と川辺で案内の受け取り方と、どこまで公開してよいかを本人に聞く","2":"それぞれの教え方の代表者に尋ね、その人の返事を地区の希望として使う"},
+   2:{"0":"昼の窓口で受け取った数を同じ方法で測り、夜の人には結果だけ伝える","1":"夜の運び手が集まる場所で資料を渡し、昼の窓口と同じ数え方を使う","2":"夜の運び手と現地を見て、窓口に来ない人への届き方も測れるようにする"},
+   4:{"0":"店が配っている地図を、見た人が描き手を知った上で使えるよう署名付きで掲示する","1":"掲載の許可を待ち、橋に行けない人には自分たちで調べた通路を知らせる","2":"夜の通行に必要な箇所だけを地図から写し、使った部分と出所を後で知らせる"},
+   5:{"0":"会場で聞き返した人向けに試しに公開し、取り下げを希望する人から話を聞く","1":"旅人に関係する箇所だけ短く編集し、元の録音の公開範囲はそのまま使う","2":"旅の案内で使うと伝え、誰が許可を出し、どこまで聞かせてよいか確かめる"},
+  },
+  choiceFeedback:{
+   0:{"0":"困った人だけに後で聞く前に、教えてくれた人が録音を外へ出してよいと思っているか確かめます。","2":"地区を代表して話せる人にも一人の考えがあります。同じ地区で公開を望む人と望まない人の両方に聞きます。"},
+   2:{"0":"夜に使えない窓口へ来た人数では、閉まっているので来られない人を数えられません。","1":"夜に渡した資料の枚数だけでは、仕事の途中で案内を受け取り、道が分かったかまでは分かりません。"},
+   4:{"0":"描き手の名前を書いても、店先で配った地図を別の掲示板に写す許しをもらったことにはなりません。","2":"急ぐ人に知らせる必要があっても、そのために地図を写す必要はありません。自分たちで通路を確認できます。"},
+   5:{"0":"会場で聞き返す許しがあっても、旅人が後から外で聞く使い方はまだ相談していません。","1":"一節だけでも、教える場の外で使うという点は変わりません。使い道を知らせてから聞きます。"},
+  },
   scenarios:[
    {...scenario('丘では案内役と会って道歌を習い、川辺では絵地図を写して広場で配ってきました。録音の公開や地図の掲示について地区内でも意見は分かれています。共通の案内を作る前に何を確かめますか？',guideCommunityTrials.customs.choices,[guideCommunityTrials.customs.answer],'使ってきた手段と、今回何をどこまで共有したいかを分けて聞きます。'),operationTrial:'sep-guide-community-customs'},
    {...sequence('会で聞く順番は、丘の歌の教え手、川辺の地図の描き手、夜の運び手、案内所の当番です。何を確かめたいか、四人の順に札を置いてください。',guideCommunityTrials.stakeholders.choices,guideCommunityTrials.stakeholders.answer,'普段何をしている人かを手がかりに、それぞれの心配や希望に戻ります。'),operationTrial:'sep-guide-community-stakeholders'},
@@ -4363,6 +4406,14 @@ export const newEntrances={
   endingAlt:'雨がやんだ川辺で、マルタと運び手が灯りを置き、旅人が絵の案内板と窓口の札を使う',
   intro:'雨のあと、川辺と町で橋の通れる場所が変わりました。三つの案を小さく試したら、伝わった人数と、困ったことが案ごとに違いました。次の雨に備えて、どの案をどう試し直すか考えましょう。',
   lesson:'倫理の枠組みは、同じ技術が人に与える影響を違う問いから調べます。結果、義務と権利、公正、ケア、徳、合意を考え、観察したことと守ることを理由にします。複数の案が条件を満たすなら、残る課題と次に確かめることを明示します。',
+  choiceLabels:{
+   0:{"0":"一つの札で早く知らせ、公開を断った人には、出した後に訂正を受け付ける","1":"断られた情報は伏せた上で、どの案なら広く早く届くか、届かない人も見つける","2":"本人の希望を先に守り、手元に札が届かない人への影響は次の雨から調べる"},
+   5:{"0":"各案で知らせが届く人数を数え、同じくらいなら、本人の希望と負担を比べる","1":"公開の約束と本人の声で案を選び、地区ごとの届き方は採用後に聞く","2":"届く人数、公開の約束、届きにくい人と必要な助けを、記録に照らして見る"},
+  },
+  choiceFeedback:{
+   0:{"0":"断ったことを後から訂正しても、それまでに名前が外へ出ると、見聞きした人から取り戻せません。","2":"夜の運び手は今の雨で道が分かりません。断られた記録を出さず、今日届く別の案も比べます。"},
+   5:{"0":"多くに届く案でも、断った人の名前を出す案なら人数だけで決められません。","1":"誰も断っていなくても、夜に開いている場所へ行けない人には届きません。採用前に届き方も調べます。"},
+  },
   scenarios:[
    {...scenario('大雨で橋の行き来が止まり、町と川辺に通れる道を知らせます。町は、公開を断った人の記録は外へ出さないと約束しました。一つの画面なら早く届きますが、試作では拒んだ人の記録まで映ります。どんな点を一緒に考えますか？',guideEthicalLensTrials.dilemma.choices,[guideEthicalLensTrials.dilemma.answer],'どの案でも、届く範囲と、知らない人に情報が見える影響を調べます。'),operationTrial:'sep-guide-lenses-dilemma'},
    {...scenario('道の情報が伝わった人を数えました。町と川辺の順に、一つの画面は 18 人と 6 人、絵と音と個別札は 14 人と 8 人、近所の案内係は 9 人と 8 人です。目先の合計だけを比べると、どうなりますか？',guideEthicalLensTrials.effects.choices,[guideEthicalLensTrials.effects.answer],'地区の人数を案ごとに足してから、そこに含まれない影響を考えます。'),operationTrial:'sep-guide-lenses-effects'},
@@ -4376,6 +4427,16 @@ export const newEntrances={
   endingAlt:'夜明けの町で、マルタと運び手が窓口外の絵の案内を試し、当番が訂正の札を受け取る',
   intro:'この案内をほかの地区にも置いてほしいという声が届きました。試したことと、まだ確かめていないことを引き継いでから広げたいです。次の当番が同じ根拠を使えるよう、点検の帳面を一緒に整えましょう。',
   lesson:'チェックリストは見落としたくない項目を確認し、ルーブリックは観点別に根拠と段階を定めます。合計では違いが見えない場合があります。人への影響の検討を繰り返し先送りすると、倫理的負債として影響が残り、直す手段も取りにくくなります。担当と期限、続ける条件を記録します。',
+  choiceLabels:{
+   1:{"0":"拒否された名を伏せると決めて三案とも採点し、資料の許可は採用後に聞く","1":"拒否された案は直す、許可が不明な案は保留、通路だけの案は採点する","2":"拒否された案と許可が不明な案をどちらも除き、通路だけの案を採点する"},
+   3:{"0":"届き方は２。訂正は１に戻し、改善した根拠と、まだ試していないことを記す","1":"夜の届き方は２。訂正の窓口も残ったので、訂正の前回の評点を使い続ける","2":"届き方は前回の１。訂正の窓口があるので訂正を２にし、合計を３にする"},
+   5:{"0":"新しい知らせに切り替えてから、次の雨に夜の人と訂正した人へ感想を聞く","1":"紙の案内を残し、次の雨には新しい案内を使った人数で広げてよいか決める","2":"前の案内を残し、雨までに夜の利用と訂正を試す。困りごとが残れば広げず直す"},
+  },
+  choiceFeedback:{
+   1:{"0":"名を伏せても、写した資料を使えるかは別です。許しがまだ分からない案は一度保留します。","2":"許しが分からない案は、聞いて確かめられる場合があります。拒まれた案と同じ理由で外す必要はありません。"},
+   3:{"1":"受け付けた訂正が新しい掲示に載るかは、まだ試せていません。窓口だけを見て前回と同じとは判断できません。","2":"夜に試せたことと、訂正を反映できるかは別の根拠です。合計が同じでも両方の段階を直します。"},
+   5:{"0":"新しい札が夜に見えなければ、次の雨で頼れる案内がなくなります。前から届いている札も残します。","1":"使った人数では、載った内容を直せるかまでは分かりません。訂正が新しい掲示に届くか別に試します。"},
+  },
   scenarios:[
    {...scenario('新しい案内を試す前に、見直しのための確認をそろえます。誰のどんな情報を出すか、窓口が閉まると誰に届くか、誤りをどう直すか。案内所の確認欄に入れる札をすべて選んでください。',guideReviewTrials.checklist.choices,guideReviewTrials.checklist.answer,'公開の範囲、実際に届いたか、連絡して直せるかを確かめます。'),operationTrial:'sep-guide-review-checklist'},
    {...scenario('試行前に、本人が拒んだ記録は出さないと決めています。一つの画面は拒否された名前を含み、地区ごとの写しは資料の許可が不明。通路だけの絵と音は個人名も他の人の資料も使いません。三案をどう扱いますか？',guideReviewTrials.gates.choices,[guideReviewTrials.gates.answer],'拒否、不明、通路の事実だけの案を分けて考えます。'),operationTrial:'sep-guide-review-gates'},
@@ -4598,9 +4659,9 @@ export const newEntrances={
  'guide-ewaste-policy':{region:'guide',title:'壊れた案内の道具の行き先を決める',goal:'修理、回収と再資源化を比べ、現場と行政がどう決めるか考える',person:'marta',
   endingAlt:'運河沿いの工房で、修理係と行政の担当者が、直った三台と回収箱に入った三台の記録を照合する',
   intro:'村の案内の道具が六台壊れました。回収箱に入れるだけで、直したり材料を再利用したりできるでしょうか。集めた後に何が必要か、誰が方針を決めるかを確かめます。',
-  lesson:'電子廃棄物の調査では、発生量、回収量、修理、再資源化を区別し、分からない範囲も示します。技術者と専門職団体は検査、標準や意見を通して公共政策に関われます。作業する人や住民の経験を聞き、行政が担当する範囲で決めたあとの結果も見直します。',
+  lesson:'電子廃棄物の調査では、発生量、回収量、修理、再資源化を区別します。ITU と UNITAR は2022年の世界の発生量を6,200万トンと推計し、その22.3％が正式な回収・再資源化として記録されたと報告しました。残りの行き先はこの割合からは分かりません。国境を越える移動には、該当する場合、バーゼル条約の事前通告と同意の手続があります。技術者と専門職団体は検査や標準を通して公共政策に関わり、行政は住民や作業者の声を聞いて試行の結果を見直します。',
   scenarios:[
-   {...scenario('ITU と UNITAR が 2022 年分を調べた世界推計を読みます。正式に回収・再資源化された記録は、全体の 22.3％でした。どんなことが分かりますか？',guideEwastePolicyTrials.estimate.choices,[guideEwastePolicyTrials.estimate.answer],'発生した量、記録された量、この資料だけでは分からないことを分けます。'),operationTrial:'sep-guide-ewaste-policy-estimate'},
+   {...scenario('近くの四つの町から、壊れた道具の帳面が届きました。100台のうち27台は材料に戻したと書いてあります。残る道具について何が分かりますか？',guideEwastePolicyTrials.estimate.choices,[guideEwastePolicyTrials.estimate.answer],'壊れた台数と、どこへ渡したか分かる台数を分けます。'),operationTrial:'sep-guide-ewaste-policy-estimate'},
    {...scenario('この村には六台あります。回収の窓口があれば六台を集められます。仕分けは準備が整ってから行い、部品があれば三台を修理できるとします。どの案でどんな結果になりますか？',guideEwastePolicyTrials.plans.choices,[guideEwastePolicyTrials.plans.answer],'持ち込んだ数と、修理や再資源化を済ませた数は場合により違います。'),operationTrial:'sep-guide-ewaste-policy-plans'},
    {...scenario('いろいろな地区で回収を始めると、遠い地区から運びにくいという話も聞きました。保管や再資源化の記録を、政策を決める人にどう伝えますか？',guideEwastePolicyTrials.evidence.choices,[guideEwastePolicyTrials.evidence.answer],'同じ道具を二重に数えず、地域や期間ごとに違う条件を調べます。'),operationTrial:'sep-guide-ewaste-policy-evidence'},
    {...scenario('道具が直ったか調べる人、実際に使う人、回収する人、制度を決める人が集まりました。どのように分担すると相談を進められますか？',guideEwastePolicyTrials.roles.choices,[guideEwastePolicyTrials.roles.answer],'何を知っている人かと、何を決める仕事かを考えます。'),operationTrial:'sep-guide-ewaste-policy-roles'},
@@ -4610,22 +4671,24 @@ export const newEntrances={
   ]},
  'guide-lantern-lifecycle':{region:'guide',title:'案内の灯りを修理するか比べる',goal:'同じ働きで材料、製造、使用、使い終わった後の負担を比べる',person:'marta',
   choiceLabels:{
+   2:{"0":"この地区では修理167、交換132。使う場所や何年使うかで比べ直す","1":"この地区では灯が使う分だけ比べ、灯が節約できる交換を選ぶ","2":"この地区でも作る費用は同じなので、前の地区で選んだ案を採る"},
    5:{"0":"装置や通信、提供する働きの環境への負担を調べる指針を使う。比べる対象と範囲、共用部分の分け方、期間と使った値、調べられなかった段階を説明する"},
   },
   endingAlt:'修理した灯りを案内台に戻し、案内係と職人が道具の電力量と部品の記録を確かめる',
   intro:'案内所に、省電力の新しい灯りが届きました。今の灯りは部品を交換すると使えます。三年間同じ案内を続けるために、何をどう比べればよいでしょうか。',
-  lesson:'同じ働きと期間をそろえる機能単位を決め、材料・製造、使用、使用後の範囲を示して比べます。電力の条件が変わると温室効果ガスの換算量も変わります。遠隔の設備や地域の資源、修理や廃棄の行き先も調べ、結果から案を見直します。ICTの機器・ネットワーク・サービスの環境評価では、比較する対象や範囲、共用部分の配分、期間と測定値を明記します。',
+  lesson:'同じ働きと期間をそろえる機能単位を決め、材料・製造、使用、使用後の範囲を示して比べます。電力の条件が変わると温室効果ガスの換算量も変わります。遠隔の設備や地域の資源、修理や廃棄の行き先も調べます。ITU-T L.1410 は ICT の機器・ネットワーク・サービスのライフサイクル環境評価を扱う規格です。比較する対象や範囲、共用部分の配分、期間と測定値を明記します。',
   scenarios:[
    {...scenario('新しい灯りは使う電力量が少なく、今の灯りは製造済みです。ここから三年使う二つの案について、同じ働きで比べるには何をそろえますか？',guideLanternLifecycleTrials.sameService.choices,[guideLanternLifecycleTrials.sameService.answer],'期間と届ける案内、数える段階を決めます。'),operationTrial:'sep-guide-lantern-lifecycle-sameService'},
    {...scenario('ここでは、電力1 kWhを使うと0.2 kg CO₂eの温室効果ガスが発生すると仮定します。材料から製造・輸送、使用、使用後の値を合わせたとき、全体を表すことができる説明はどれですか？',guideLanternLifecycleTrials.totals.choices,[guideLanternLifecycleTrials.totals.answer],'電力量を先に温室効果ガスの換算量にしてから足します。'),operationTrial:'sep-guide-lantern-lifecycle-totals'},
    {...scenario('別の地区では、電力を作るときに1 kWhあたり0.5 kg CO₂e発生すると想定します。案内の働きと使用期間は前と同じです。前に選んだ案はどんな条件でも使えますか？',guideLanternLifecycleTrials.sensitivity.choices,[guideLanternLifecycleTrials.sensitivity.answer],'電力を作る条件が変わると、負担の比べ方がどう変わるか見ます。'),operationTrial:'sep-guide-lantern-lifecycle-sensitivity'},
    {...scenario('町の灯りは、離れた工房にある記録を読んだり、新しい知らせを受け取ったりします。案内所の電力量以外に何を数えますか？',guideLanternLifecycleTrials.network.choices,[guideLanternLifecycleTrials.network.answer],'画面の外でどの設備が動き、他の仕事とどう分けるかを考えます。'),operationTrial:'sep-guide-lantern-lifecycle-network'},
    {...scenario('部品は他の地域から届き、捨てた道具も町の外へ運ぶことがあります。温室効果ガスの集計とは別に、どんな資料を確かめますか？',guideLanternLifecycleTrials.broader.choices,[guideLanternLifecycleTrials.broader.answer],'資源を取る人、作る人、使う人、廃棄を引き受ける人を考えます。'),operationTrial:'sep-guide-lantern-lifecycle-broader'},
-   {...scenario('別の工房でも結果を確かめられるよう記録を残します。ICT の環境影響を調べる指針を使うとき、どんなことを書き残しますか？',guideLanternLifecycleTrials.guidelines.choices,[guideLanternLifecycleTrials.guidelines.answer],'同じ条件で確認できる期間と範囲、値を見積もるときの前提を示します。'),operationTrial:'sep-guide-lantern-lifecycle-guidelines'},
+   {...scenario('別の工房の職人が、自分たちでも数え直したいと帳面を借りに来ました。何をそろえて比べたのか、どこまで測ったのかが伝わるようにするには、何を書きますか？',guideLanternLifecycleTrials.guidelines.choices,[guideLanternLifecycleTrials.guidelines.answer],'同じ条件で確認できる期間と範囲、値を見積もるときの前提を示します。'),operationTrial:'sep-guide-lantern-lifecycle-guidelines'},
    {...scenario('実際の地域によって条件が違いそうです。手元の灯りについてどんな作業や調査を続けますか？',guideLanternLifecycleTrials.practice.choices,[guideLanternLifecycleTrials.practice.answer],'案内を続けることも確かめ、負担が増えたり減ったりする条件を残します。'),operationTrial:'sep-guide-lantern-lifecycle-practice'},
   ]},
  'guide-system-footprint':{region:'guide',title:'遠い工房まで案内の負担を調べる',goal:'検索・通信・待機と、離れた場所の暮らしへの影響を調べる',person:'marta',
   choiceLabels:{
+   1:{"0":"通行止めも細かな修正も夜にまとめ、日中は前の地図を出す","1":"通行止めも細かな修正も、変更が一つ出るたびすぐ送り直す","2":"通常の修正はまとめ、通行止めだけすぐ送れるかと、板が起きる時間を調べる"},
    4:{"1":"どの台帳も動かす人がいないため、処理の数も、やりとりや電力にかかる負担も比べなくてよい","2":"計算を競う方式と、預けた資産などを使って確認役を選ぶ方式では、どんな作業が必要かを比べる。全体で知らせをやりとりする負担と、できることも確かめる"},
   },
   endingAlt:'道の知らせをまとめて届ける係が案内台へ着き、マルタたちは離れた塔と案内台が動く様子を見守る',
@@ -4705,7 +4768,7 @@ export const newEntrances={
   },
   endingAlt:'町の広間で住民が申込みの確認を受け、別の台では複数の当番が投票の記録と集計を照合する',
   intro:'町は、支援の申込みと、広場の使い方を決める投票に、新しい道具を使う案を考えています。便利なところを取り入れて、申込みや票を確かめられるようにするにはどうすればよいでしょうか。',
-  lesson:'公の知らせ、住民同士の相談、本人の手続、投票には、それぞれ守る条件があります。AI や生体情報を使うときは、誤りを調べ、機械とは別の証拠で人が確かめ、異議や他の手段を用意します。投票の秘密と、票を本人や監査する人が確かめられることも考えます。',
+  lesson:'公の知らせ、住民同士の相談、本人の手続、投票には、それぞれ守る条件があります。AI や生体情報を使うときは、誤りを調べ、機械とは別の証拠で人が確かめ、異議や他の手段を用意します。米国の全米科学・工学・医学アカデミーの報告書『Securing the Vote』は、本人が内容を読んで確認できる紙の票を使い、電子集計と独立に結果を監査できるようにすることを推奨しました。',
   scenarios:[
    {...scenario('町から締切を知らせ、住民が倉庫の使い方を話し合い、支援を希望する人には受付を知らせます。誰から誰へ、何を伝えるかに合わせてどう分けますか？',guideCivicReviewTrials.communication.choices,[guideCivicReviewTrials.communication.answer],'公開の知らせと、本人に知らせる記録の範囲を分けます。'),operationTrial:'sep-guide-civic-review-communication'},
    {...scenario('窓口の支援申込みを、家からもできるようにしたいそうです。回線や本人確認、働く時刻の違いがある中で、何を調べますか？',guideCivicReviewTrials.service.choices,[guideCivicReviewTrials.service.answer],'役所の仕事がしやすいかに加え、住民の手続が続けられるかを見ます。'),operationTrial:'sep-guide-civic-review-service'},
@@ -4717,13 +4780,15 @@ export const newEntrances={
  'guide-network-access':{region:'guide',title:'遠い地区にも町の知らせを届ける',goal:'住む場所で違う接続の条件と、知らせや意見を届けられる方法を確かめる',person:'marta',
   choiceLabels:{
    3:{"2":"記録をもとに判断する仕組みを使うには住民が資料を用意すればよいので、誰が計算の設備を持ち、どんな条件で使えるかは考えない"},
-   5:{"0":"世界と知らせをやりとりできても、便利になるのは買い物だけで、公の情報を得たり意見を伝えたりすることとは関係がない","1":"国連が通信網での権利に触れたので、どの国でも同じ速さの回線を無料で使える法律があると説明する"},
+   4:{"0":"一社に頼んで管理をまとめ、今使っている控えの形式だけ書いておく","1":"他社への持ち出しと切替を試し、回線が止まる村に残せる案内も決める","2":"共通の形式で控えを作り、別の会社が使えるかは会社名の一覧で確かめる"},
+   5:{"0":"まず商いで知らせを届け、広場での意見は今までの窓口だけで受け付ける","1":"知らせを受け取れる約束があるので、全ての土地で同じ速さの道を無料で使えると考える","2":"学び、情報、意見を届ける機会に関係する。使える約束や費用は土地ごとに確かめる"},
   },
   endingAlt:'山あいの集落で住民が新しい連絡台と紙の地図を使い、マルタが窓口で説明を聞く',
   intro:'町では道の知らせを遠くまで伝えられるようになりました。でも山の村では回線や端末が足りず、しばらくしか使えないことがあります。町が使う記録や遠くの計算を、誰がどんな条件で用意しているかも確かめます。',
-  lesson:'デジタル格差は、場所だけでなく、費用、道具、技能、言葉や安心して使える条件にも関わります。回線、情報、計算や AI の基盤を誰が扱うかを見ます。つながることで学んだり、情報や意見を受け渡したりできるように、接続と別の手段の両方を整えます。',
+  lesson:'デジタル格差は場所、費用、道具、技能、言葉や安心して使える条件に関わります。ITU の2025年の推計では、インターネット利用率は世界の都市部で85％、農村部で58％でした。差は27ポイントで、利用しなかった人の理由までは分かりません。回線、情報、計算や AI の基盤を誰が扱うかを調べます。国連人権理事会はオンラインでも権利が守られることを求めています。接続の具体的な制度や義務は地域の制度に応じて確認します。',
+  lessonSources:[['ITU の2025年の都市部・農村部のインターネット利用推計','https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use-in-urban-and-rural-areas/']],
   scenarios:[
-   {...scenario("ITU が2025年にまとめた資料で、都市部と農村部の人が広域の通信網を使える割合を比べます。世界の数字から何が分かり、地域ごとに何を確かめ直しますか？",guideNetworkAccessTrials.use.choices,[guideNetworkAccessTrials.use.answer],'何人が利用したかという集計です。すべての地域が同じとは限りません。'),operationTrial:'sep-guide-network-access-use'},
+   {...scenario("町と村から、旅の知らせを受け取った人の控えが届きました。三地域を合わせた数を見て、どの土地でも同じように届くと言えますか？",guideNetworkAccessTrials.use.choices,[guideNetworkAccessTrials.use.answer],'受け取った人の集計です。各地域の記録と合わせて読みます。'),operationTrial:'sep-guide-network-access-use'},
    {...scenario('山の村では回線はあっても料金が高く、家の端末を自由に使える人ばかりではないと聞きました。何を確かめますか？',guideNetworkAccessTrials.barriers.choices,[guideNetworkAccessTrials.barriers.answer],'回線のほか、料金、道具、言葉、安心して使える条件を考えます。'),operationTrial:'sep-guide-network-access-barriers'},
    {...scenario('離れた町と山の村で、家から使える道具や、学びや公の手続の機会が違います。どんな影響を比べますか？',guideNetworkAccessTrials.opportunities.choices,[guideNetworkAccessTrials.opportunities.answer],'使う数に加え、用事を済ませたり、意見を伝えたりできる機会を見ます。'),operationTrial:'sep-guide-network-access-opportunities'},
    {...scenario('新しい仕組みは多くの人に使われ、回線の提供者、掲示を管理する会社、遠くの計算を貸す工房が関わっています。何を誰が決めているか、どう調べますか？',guideNetworkAccessTrials.control.choices,[guideNetworkAccessTrials.control.answer],'接続と、何が見えるか、誰が計算できるかはそれぞれ違います。'),operationTrial:'sep-guide-network-access-control'},
@@ -4935,6 +5000,10 @@ export const newEntrances={
   endingAlt:'工房の書き手が二つの稿と元の資料を並べ、マルタと共著者が出典と貢献を確かめる',
   intro:'町の報告には、同じ文があるものと、言い方だけが変わったものがあります。似た部分に印を付ける道具を使い、人がどのように確かめればよいかを調べます。',
   lesson:'同じ文があっても、引用や共通の題である場合があります。言い換えや著者の表示、出典の選び方には、一致だけでは分からないことがあります。元の資料や本人の説明を人が確認し、訂正と相談の機会を用意します。',
+  choiceLabels:{
+   4:{"0":"照合に使う部分だけを渡し、目的、預け先、いつ消すかを先に伝える","1":"後の照合を早くするため、対象外の写しや名前も一緒に預ける","2":"提出された文を照合先へ送り、本人には照合が終わってから結果だけ伝える"},
+   5:{"0":"借りた場所と作者を示し、出典が読めれば写しを配る","1":"借りた場所と作者を示し、配る許しと見落としも確かめる","2":"借りた場所と作者を示し、確認に使った個人の資料も載せる"},
+  },
   scenarios:[
    {...sequence('例を四つに分けます。文をそのまま写した時、言い換えて考えを使った時、共著者の記録と違う時、実際と違う出典を示した時の順に、確かめることを選びましょう。',guideSourceReviewTrials.attribution.choices,guideSourceReviewTrials.attribution.answer,'何を借りたかと、誰がどんな仕事をしたかを分けます。'),operationTrial:'sep-guide-source-review-attribution'},
    {...scenario('同じ位置の単語がいくつ一致したかを調べ、二個以上か四個以上で印を付ける模型を試しました。しきい値を上げたときの結果を比べましょう。',guideSourceReviewTrials.thresholds.choices,[guideSourceReviewTrials.thresholds.answer],'印が出た理由を読み、見つからなかった資料も調べます。'),operationTrial:'sep-guide-source-review-thresholds'},
@@ -5015,6 +5084,9 @@ export const newEntrances={
   endingAlt:'花の町の橋で赤と青の伝令が出会い、案内役マルタと店の人が配達経路を確かめている',
   intro:'赤と青の伝令網が、治める人の異なる町に知らせを運んでいます。どの町まで知らせが届くかをマルタと調べましょう。赤と青を結ぶ方法や商いの決まりを変えると、町の人や店が誰とやり取りできるかも比べましょう。',
   lesson:'別々の網を選ぶ人も相手に届けられるよう、町が共通の配達方法を試します。住民の費用、店が参加できる条件、案内の確かさを見ながら続けることにしました。',
+  choiceLabels:{
+   2:{"0":"店どうしで競う時は料金を比べ、遠い場所も同じように扱えると考える","1":"町が最低の届け先を決めたら、店ごとの料金や工夫も町が決める","2":"二つの場合で、料金、遠い場所に届くか、別の店が始めやすいか比べる"},
+  },
   scenarios:[
    {...scenario('赤に三人、青に一人いる場合と、二人ずつで網をつないだ場合、連絡できる組はどう変わりますか？',guideMessageMarketTrials.reach.choices,[guideMessageMarketTrials.reach.answer],'青に残るダンがどこへ届けられるかも数えます。'),operationTrial:'sep-guide-message-market-reach'},
    {...scenario('大きな網に移らなくても、今の仲間と連絡を続ける方法はありますか？',guideMessageMarketTrials.network.choices,[guideMessageMarketTrials.network.answer],'網が異なる人の間に、同じ配送の約束を使えないか考えます。'),operationTrial:'sep-guide-message-market-network'},
@@ -5025,16 +5097,17 @@ export const newEntrances={
   ]},
  'guide-workforce-access':{region:'guide',title:'案内を作る仕事と使える設備を見直す',goal:'案内を作る仕事と受け取る機会が、新しい道具でどう変わるか調べよう。',person:'marta',
   choiceLabels:{
-   3:{"0":"文や絵などを作る仕組みの影響を受けうる仕事が四人に一人分あるという推計を、四人に一人がすでに解雇されたという調査に置き換える","1":"文や絵などを作る仕組みが仕事の一部を助けたり引き受けたりする可能性と、実際に働く人が減ることを分ける。人が受け持つ仕事や、必要な訓練の変化を調べる","2":"文や絵などを作る仕組みがある工程を助けられれば、同じ職業の人が行う全工程を同じように任せられると考える"},
+   3:{"0":"一人分を道具に任せられるとして、次の当番表を三人分に減らす","1":"道具に任せられそうな部分を試し、人に残る仕事や新しく習うことを調べる","2":"下書きを作れそうなら、その仕事をしている人の調べ物や訂正も同じ道具に任せる"},
   },
   endingAlt:'花の町の研修所で職人が案内の下書きを確かめ、奥の窓口で旅人が紙の案内を受け取っている',
   intro:'マルタの町に案内の下書きを助ける道具が届きました。記録を見て、誰が道具を使えて、誰が下書きや誤りを確かめ、遠い村の人がどのように案内を受け取れるか考えましょう。',
-  lesson:'職人が手順を学び直し、下書きの案内を確かめてから出せるようになりました。集落からは、紙の案内や人が応じる窓口も使えます。',
+  lesson:'ITU の2025年の推計では、世界の都市部で85％、農村部で58％がインターネットを使っていました。受け取るための環境と、情報を作るための計算設備・利用料・技能は別に調べます。ILO の2025年の推計では、世界で働く人の約四分の一が、生成 AI が仕事の一部に影響しうる職業に就いています。これは失職した人数の測定ではありません。人が案内を確認し、訂正できる手順と研修を整え、紙や対面の窓口でも案内を利用できるようにします。',
+  lessonSources:[['ITU の2025年の都市部・農村部の利用推計','https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use-in-urban-and-rural-areas/'],['ILO の生成AIと職業への影響の推計','https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure']],
   scenarios:[
    {...scenario('案内の下書きが三十件あり、職人が一人六件ずつ確かめます。人数や道具が変わるとどうなりますか？',guideWorkforceAccessTrials.capacity.choices,[guideWorkforceAccessTrials.capacity.answer],'道具がある例では、二人が一人九件ずつ確認します。'),operationTrial:'sep-guide-workforce-access-capacity'},
    {...scenario('似た仕事が増え、案内の正しさを確認できる人が足りない時は、何を調べますか？',guideWorkforceAccessTrials.skills.choices,[guideWorkforceAccessTrials.skills.answer],'仕事を待つ時間と実際の見落としを分けて考えます。'),operationTrial:'sep-guide-workforce-access-skills'},
-   {...scenario('都市部と農村部の利用を比べた記録から、何が分かりますか？',guideWorkforceAccessTrials.access.choices,[guideWorkforceAccessTrials.access.answer],'世界の利用者の割合と、町の工房や集落の事情を分けて読みます。'),operationTrial:'sep-guide-workforce-access-access'},
-   {...scenario("文章や絵を作る道具によって、一部の仕事が変わるという見積もりが発表されました。この町で、どこまでを見積もりから読み取りますか？",guideWorkforceAccessTrials.exposure.choices,[guideWorkforceAccessTrials.exposure.answer],'できそうな仕事と、実際に起きたことは分けて調べます。'),operationTrial:'sep-guide-workforce-access-exposure'},
+   {...scenario('町と村で知らせを受け取った人数を比べます。マルタは、村の住民に届けることと、小さな工房が自分で知らせを作れるかの両方を調べたいそうです。何を聞きますか？',guideWorkforceAccessTrials.access.choices,[guideWorkforceAccessTrials.access.answer],'受け取る道具と、知らせを作る設備は用途が違います。'),operationTrial:'sep-guide-workforce-access-access'},
+   {...scenario("窓口の四人を見て、一人の下書きには新しい道具が役立ちそうだと分かりました。その結果から、次の仕事をどう決めますか？",guideWorkforceAccessTrials.exposure.choices,[guideWorkforceAccessTrials.exposure.answer],'手伝える部分を見つけたことと、働き方が実際に変わることは分けて調べます。'),operationTrial:'sep-guide-workforce-access-exposure'},
    {...scenario('新しい道具を作る人と案内を使う人は、それぞれ何ができるとよいですか？',guideWorkforceAccessTrials.roles.choices,[guideWorkforceAccessTrials.roles.answer],'間違いに気づいてから、直すまでの流れも確かめます。'),operationTrial:'sep-guide-workforce-access-roles'},
    {...scenario('町でこの道具を試す時は、どんな条件にしますか？',guideWorkforceAccessTrials.plan.choices,[guideWorkforceAccessTrials.plan.answer],'同じ期間の案内を比べ、使いにくい人と職人への影響も調べます。'),operationTrial:'sep-guide-workforce-access-plan'},
   ]},
@@ -5078,6 +5151,9 @@ export const newEntrances={
   endingAlt:'花の町の作業机で、ノノたちが受付の試作品と三人の気づきを記した札を見比べている',
   intro:'マルタの町では、ノノ、リラ、カイが受付の試作品を確かめています。三人は別の使い方を経験してきました。相談の条件でどの指摘が届くか、発見しなかった問題を直す時間まで含めて比べましょう。',
   lesson:'仲間がそれぞれ試した結果を持ち寄り、見つけた三つの障壁を公開前に見直せました。会合の前後でも意見を受け取り、結果にどう反映したか共有します。',
+  choiceLabels:{
+   2:{"0":"相談に6・7・9時間なら、あとで直す手間を足してもその順になる","1":"相談に6・7・9時間の結果を、どの工房でも使える見積もりにする","2":"相談と修正を足すと18・19・9時間。この例で必要だった時間を比べる"},
+  },
   scenarios:[
    {...scenario('三人がこれまでどんな条件で受付を使ったことがあるか、どのように担当を考えますか？',guideTeamReviewTrials.perspectives.choices,[guideTeamReviewTrials.perspectives.answer],'本人が伝えた経験と、今回試したい条件を対応させます。'),operationTrial:'sep-guide-team-review-perspectives'},
    {...scenario('三人を招いても、記録はキーボードで操作できず、会合と違う時間には意見を残せません。三つの相談方法で何が見つかりますか？',guideTeamReviewTrials.compare.choices,[guideTeamReviewTrials.compare.answer],'全員に知らせが届くことと、意見を伝えられることを分けます。'),operationTrial:'sep-guide-team-review-compare'},
@@ -5087,7 +5163,8 @@ export const newEntrances={
   ]},
  'guide-shared-terminology':{region:'guide',title:'誰にも役割が伝わる手引きに直す',goal:'働く仲間と使い手に意味が伝わる言葉を選び、手引きと道具の変更を分けて試そう。',person:'marta',
   choiceLabels:{
-   1:{"0":"役の呼び名を変えるには、やり取りする旗の値もすべて置き換える必要がある","1":"見本の新版では、役の呼び名を Leader と Follower に替えた。旗の値と動作はそのままにし、どの資料を更新するかを示す"},
+   0:{"0":"一覧が許すことと、初めて操作する人に必要な手順を書く","1":"仲間が知っている言葉は残し、その言葉だけ別に説明する","2":"一覧の題は短くし、字だけ変えて今までの手順はそのままにする"},
+   1:{"0":"役の呼び方を変えるので、受け渡す旗の値も一緒に変える","1":"役の呼び方を変え、旗の値とやり取りの手順は前のままにする","2":"旗の値は前のままで、役の呼び方は前の手引きのままにする"},
   },
   endingAlt:'花の町の通信作業場で、職人が古い手引きと新しい手引きを開いて役割を仲間に説明している',
   intro:'通信の手引きに、初めて来た仲間には仕事が伝わりにくい表現が残っています。マルタと新しい説明を考え、使われ続けている古い手引きや道具への影響も調べましょう。',
@@ -5140,9 +5217,9 @@ export const newEntrances={
  'guide-festival-cultures':{region:'guide',title:'土地が変わっても使える祭りの案内を作る',goal:'違う地域の旅人と、案内を読んで参加する方法を見直そう。',person:'marta',
   endingAlt:'花の町の掲示場で、マルタと旅人が二つの時計と別々の案内を見比べている',
   intro:'離れた土地からも祭りへ参加したいと知らせが届きました。マルタと日時の表示を試し、使う言葉や道具、写真や名前を公開したい範囲、意見を伝える方法を旅人と確かめましょう。',
-  lesson:'旅人が自分の言葉と時間帯で祭りの案内を読めるようになりました。名前や写真をどう扱うかも選べます。各地の利用者が、今後の案内をどう直すか一緒に考えます。',
+  lesson:'国際化では、言語や日付の表示と、タイムゾーンの選択を分けます。例では2024年4月3日23:30 UTCを、同じ瞬間として東京とロサンゼルスの現地時刻に変換し、日本語、米国英語、英国英語の日付形式で表示しました。地域に合わせるローカライズでは表示のほか、名前や写真の公開範囲、参加方法を現地の利用者と確かめます。',
   scenarios:[
-   {...scenario('決めた瞬間を東京とロサンゼルスの時間帯で表示すると、日付も変わります。案内に何を伝えますか？',guideFestivalCulturesTrials.timing.choices,[guideFestivalCulturesTrials.timing.answer],'日時の元になる同じ瞬間と、見る場所の時間帯を区別します。'),operationTrial:'sep-guide-festival-cultures-timing'},
+   {...scenario('祭りの始まりに、東と西の町で一斉に鐘を鳴らします。同じ瞬間でも二つの町では時計が違います。旅人が自分の町で合図を待てるよう、どんな案内にしますか？',guideFestivalCulturesTrials.timing.choices,[guideFestivalCulturesTrials.timing.answer],'合図の瞬間、各地の時計、日付を書く順番を分けます。'),operationTrial:'sep-guide-festival-cultures-timing'},
    {...scenario('日付が数字だけで「04/05」と書かれた案内を、違う地域に配ります。どうすると間違いを防げますか？',guideFestivalCulturesTrials.format.choices,[guideFestivalCulturesTrials.format.answer],'日付の順番と、時間帯の設定を分けます。'),operationTrial:'sep-guide-festival-cultures-format'},
    {...scenario('祭りを記録するため、旅人の名前と写真を案内に載せる話が出ました。どんなことを誰と決めますか？',guideFestivalCulturesTrials.context.choices,[guideFestivalCulturesTrials.context.answer],'主催する側だけで決めず、載る人が選べる条件を考えます。'),operationTrial:'sep-guide-festival-cultures-context'},
    {...scenario('町で作った色や絵に、違う意味を感じた旅人がいます。案内を直すところまで誰と進めますか？',guideFestivalCulturesTrials.voices.choices,[guideFestivalCulturesTrials.voices.answer],'暮らす土地や使う道具が異なる人が、考えや提案を伝えられるようにします。'),operationTrial:'sep-guide-festival-cultures-voices'},
@@ -5151,11 +5228,12 @@ export const newEntrances={
  'guide-trusted-reports':{region:'guide',title:'町に届いた知らせを別の窓口で確かめる',goal:'疑わしい知らせを確かめ、影響を受けた人がいつもの窓口を使えるようにしよう。',person:'marta',
   endingAlt:'花の町の窓口で旅人がマルタと係に届けられた知らせを見せ、広場では正しい掲示を人々が読んでいる',
   intro:'町の人から、出した覚えのない注文や知らせが届いたと相談されました。マルタと記録を調べ、人の名前で届いた依頼をどう確かめるか、影響を受けた人に何を知らせるかを考えましょう。',
-  lesson:'町の窓口で、不審な知らせを普段の連絡先から確かめられるようになりました。影響を受けた人は、記録を確認しながら注文や案内を訂正する手続きを進められます。',
+  lesson:'ソーシャルエンジニアリングは人の判断に働きかける手口です。2020年7月のTwitterの事件では、米国司法省によれば130を超えるアカウントが侵害され、一部から他の利用者をだます投稿が出ました。侵害されたアカウントの数、投稿を読んだ人、支払いをした人の数はそれぞれ別です。不審な知らせは独立した連絡先で確かめ、本人の記録や注文が回復したかと、受け手が訂正を受け取ったかを別々に確認します。',
+  lessonSources:[['米国司法省の2020年7月のTwitterの事件に関する発表','https://www.justice.gov/usao-ndca/pr/man-arrested-connection-alleged-role-july-2020-twitter-hack'],['米国司法省の2023年の判決結果の発表','https://www.justice.gov/usao-ndca/pr/uk-citizen-sentenced-five-years-cybercrime-offenses']],
   scenarios:[
    {...scenario('本人確認の合言葉を求める知らせが来ました。どこへ、どう確認しますか？',guideTrustedReportsTrials.verify.choices,[guideTrustedReportsTrials.verify.answer],'受け取った知らせとは別に、信頼して使ってきた連絡先を探します。'),operationTrial:'sep-guide-trusted-reports-verify'},
    {...scenario('三人に届いた知らせと窓口の記録があります。係は何を区別して調べますか？',guideTrustedReportsTrials.distinguish.choices,[guideTrustedReportsTrials.distinguish.answer],'見知らぬ依頼を受けること、誰かの名が使われること、実際に被害が起きることを分けます。'),operationTrial:'sep-guide-trusted-reports-distinguish'},
-   {...scenario('2020年7月の Twitter の事件で、だまされたのはどんな人で、どんな影響が広がりましたか？',guideTrustedReportsTrials.history.choices,[guideTrustedReportsTrials.history.answer],'アカウントの持ち主と、そこから出た知らせを受け取った人に分けて考えます。'),operationTrial:'sep-guide-trusted-reports-history'},
+   {...scenario('市の掲示で、13人が知らないうちに名前を使われました。その名で支払いを求める知らせも広がっています。名前を使われた人と知らせを読んだ人に、何が起きたかどう調べますか？',guideTrustedReportsTrials.history.choices,[guideTrustedReportsTrials.history.answer],'名前が使われたことと、知らせが届いた先で起きたことは別々に記録します。'),operationTrial:'sep-guide-trusted-reports-history'},
    {...scenario('自分で送っていない注文が見つかりました。本人がまた安心して窓口を使うために何をしますか？',guideTrustedReportsTrials.recovery.choices,[guideTrustedReportsTrials.recovery.answer],'やめてもらう処理、保存したい記録、本人が取り戻すものを分けます。'),operationTrial:'sep-guide-trusted-reports-recovery'},
    {...scenario('他の人も、本人が出していない知らせを見ています。係は何を伝えますか？',guideTrustedReportsTrials.inform.choices,[guideTrustedReportsTrials.inform.answer],'正しい案内を確認できる手段と、被害があったときの連絡先を考えます。'),operationTrial:'sep-guide-trusted-reports-inform'},
    {...scenario('次に同じような相談があったとき、町では何を見直しておきますか？',guideTrustedReportsTrials.review.choices,[guideTrustedReportsTrials.review.answer],'住民が確認する方法のほか、窓口の人が扱える範囲や、回復の準備も考えます。'),operationTrial:'sep-guide-trusted-reports-review'},
@@ -5165,6 +5243,9 @@ export const newEntrances={
   intro:'町の診療所で共有する予約台帳が使えなくなりました。病気やけがの人を待たせず案内するために、マルタと確認した事実と推測を分け、別の受付や回復の方法を考えましょう。',
   lesson:'マルウェアは悪意のあるプログラムの総称です。ウイルスは宿主に付き、ワームは自力で広がり、トロイの木馬は便利なものを装います。ランサムウェアは利用を妨げて金銭などを求め、ほかの分類と重なることがあります。2017年にイングランドのNHSが受けたWannaCryの被害では、予約の取り消し6,912件が一部の期間・種類で確認され、全体では19,000件超と推計されました。仕事の継続と復旧の計画では、確認した範囲と推計を分け、安全な代替手段で必要な用件を扱い、元の台帳を段階的に戻す条件を決めます。',
   lessonSources:[['英国会計検査院による2017年のNHSへの影響調査','https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/']],
+  choiceLabels:{
+   2:{"0":"止まった道具の数を村ごとに調べ、数の多い村の仕事から見る","1":"各窓口に残った控えだけを数え、村の中の仕事で影響を比べる","2":"手当て、灯、物資、移動で、止まった仕事と同じ道具を頼る仕事を調べる"},
+  },
   scenarios:[
    {...scenario('道具に害を及ぼす仕掛けを調べた係から、見つかった動きの記録が届きました。どんな違いに注目して分けますか？',guideServiceContinuityTrials.families.choices,[guideServiceContinuityTrials.families.answer],'何に付くか、どう増えるか、何を要求したり隠したりするかを分けます。'),operationTrial:'sep-guide-service-continuity-families'},
    {...scenario('川沿いの診療所から、一週間の控えと、まだ届いていない分も含む見積もりが来ました。マルタはどの数を確認できたと伝えますか？',guideServiceContinuityTrials.evidence.choices,[guideServiceContinuityTrials.evidence.answer],'控えを一枚ずつ読めた分と、届いていない分を含む見積もりを分けます。'),operationTrial:'sep-guide-service-continuity-evidence'},

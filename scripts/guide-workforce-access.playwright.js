@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -51,11 +51,11 @@ async page=>{
    await answer([0]);await mustShow('実際の品質');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('27ポイント');await check();
-   await answer([1]);await mustShow('四分の一');await check();
+   await trial();await mustShow('26ポイント');await check();
+   await answer([1]);await mustShow('四人のうち一人');await check();
    await answer([0]);await mustShow('役に立つか');await check();
    await answer([2]);await mustShow('住民が使える経路');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('人が応じる窓口'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('生成 AI が仕事の一部に影響しうる職業'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -57,9 +57,9 @@ async page=>{
    await answer([1]);await mustShow('二重計上');await check();
    stage='regional effects and guidelines';
    await answer([2]);await mustShow('買い替え頻度');await check();
-   await answer([0]);await mustShow('ITU-T L.1410');await check();
+   await answer([0]);await mustShow('共用の設備をどう数えたか');await check();
    await answer([1]);await mustShow('同じ働き');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('機能単位'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('ITU-T L.1410'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

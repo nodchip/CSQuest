@@ -10,13 +10,14 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(trial=>trial.answer),[0,1,2,1,0]);
  const dates=trials.timing.run([0]).plot.rows;
  assert.equal(dates.length,4);
- assert.equal(dates[0][1],'東京');
+ assert.equal(dates[0][1],'東の町');
  assert.match(dates[0][2],/04\/04.*08:30/);
  assert.match(dates[1][2],/04\/04.*08:30/);
  assert.match(dates[2][2],/04\/03.*16:30/);
  assert.match(dates[3][2],/03\/04.*16:30/);
  assert.equal(trials.timing.run([1]).ok,false);
- assert.match(trials.format.run([1]).lines[0],/国際化/);
+ assert.match(trials.format.run([1]).lines[0],/4月5日か5月4日か/);
+ assert.match(newEntrances['guide-festival-cultures'].lesson,/UTC.*東京とロサンゼルス/);
  assert.match(trials.context.run([2]).lines[0],/本人の希望/);
  assert.match(trials.voices.run([1]).lines[0],/意見を設計に/);
  assert.match(trials.decision.run([0]).lines[0],/地域の中の違い/);

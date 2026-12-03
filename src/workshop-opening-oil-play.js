@@ -13,7 +13,7 @@ const slips=measurement('棚には何本あるか、どの棚か、もう点検�
   return [['札の中身',{number:'数 ',string:'言葉 ',boolean:'はい・いいえの印 '}[typeof value]+(value===true?'はい':value)]];
  },Object.keys(cards).map(card=>({card})));
 const grouping={outside:'二つの箱とは別に３本置く',inside:'二つの箱それぞれに３本足す'};
-const stock=measurement('箱を二つ用意します。箱とは別に３本置く日と、箱それぞれに３本を足す日では、全部で何本になるかな？',
+const stock=measurement('５本ずつ入った箱を二つ用意します。箱とは別に３本置く日と、箱それぞれに３本足す日では、全部で何本になるかな？',
  [['plan','３本をどこに置くか',grouping]],
  ({plan})=>[['全部の本数',(plan==='outside'?5*2+3:(5+3)*2)+'本'],['元の箱の札','５本のまま']],
  [{plan:'outside'},{plan:'inside'}]);

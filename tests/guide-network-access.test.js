@@ -8,10 +8,12 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=guideNetworkAccessTrials;
  assert.deepEqual(accessEstimates.map(({urban,rural})=>urban-rural),[27,25,6]);
+ assert.deepEqual(trials.use.run([0]).plot.rows[0].slice(1),['82％','56％','26']);
+ assert.match(newEntrances['guide-network-access'].lesson,/85％.*58％.*27ポイント/);
  assert.equal(trials.use.run([1]).ok,false);
  assert.equal(trials.control.run([0]).plot.rows.length,3);
  assert.equal(trials.resilience.run([2]).ok,false);
- assert.match(trials.rights.run([2]).lines[0],/権利を行使/);
+ assert.match(trials.rights.run([2]).lines[0],/意見を届けられない/);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

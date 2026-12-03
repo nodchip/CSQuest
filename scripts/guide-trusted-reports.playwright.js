@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -51,11 +51,11 @@ async page=>{
    await answer([1]);await mustShow('確認した事実');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('answer not saved');
-   await trial();await mustShow('受けた人は区別');await check();
+   await trial();await mustShow('品やお金を渡した人');await check();
    await answer([1]);await mustShow('アカウントや契約を回復');await check();
    await answer([0]);await mustShow('本物の知らせ');await check();
    await answer([2]);await mustShow('見つかった後の回復');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('注文や案内を訂正'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('130を超えるアカウント'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -44,18 +44,18 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='read one event in different places';
-   await answer([1]);await mustShow('23:30 UTC');await check();
+   await answer([1]);await mustShow('合図に間に合いません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('same local time incorrectly accepted');
-   await choice(1).click();await answer([0]);await mustShow('英語（米国）で東京');
-   const table=report.getByRole('table',{name:'同じ開催時刻を四つの条件で表示'});
+   await choice(1).click();await answer([0]);await mustShow('西で4月3日16:30');
+   const table=report.getByRole('table',{name:'同じ合図を四とおりの案内に書く'});
    if(await table.getByRole('rowheader').count()!==4||!(await table.innerText()).includes('16:30'))throw Error('local times missing');await check();
-   await answer([1]);await mustShow('国際化');await check();
+   await answer([1]);await mustShow('4月5日か5月4日か');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
    await trial();await mustShow('本人の希望');await check();
    await answer([1]);await mustShow('意見を設計に');await check();
    await answer([0]);await mustShow('地域の中の違い');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('自分の言葉と時間帯'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('東京とロサンゼルス'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

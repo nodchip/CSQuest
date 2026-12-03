@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -57,7 +57,7 @@ async page=>{
    await answer([0]);await mustShow('別の証拠');await check();
    await answer([1]);await mustShow('紙の記録');await check();
    await answer([2]);await mustShow('確認と異議');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('異議や他の手段'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('Securing the Vote'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

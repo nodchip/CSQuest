@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -44,22 +44,23 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='read access data';
-   await answer([1]);await mustShow('多くの地域の集計');await check();
+   await answer([1]);await mustShow('すべてを合わせた26ポイントを各地に当てはめられません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('aggregate treated as universal');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('estimating choice not saved');
-   await trial();await mustShow('2025年');
-   const figures=report.getByRole('table',{name:'ITU の2025年のインターネット利用推計'});
-   if((await figures.getByRole('row').nth(1).getByRole('cell').allInnerTexts()).join(',')!=='85％,58％,27')throw Error('ITU world figures differ');
+   await trial();await mustShow('受け取った人の割合');
+   const figures=report.getByRole('table',{name:'旅の知らせを受け取った人の控え'});
+   if((await figures.getByRole('row').nth(1).getByRole('cell').allInnerTexts()).join(',')!=='82％,56％,26')throw Error('story figures differ');
    await check();
    await answer([1]);await mustShow('費用、技能');await check();
    await answer([2]);await mustShow('学習や支援');await check();
    stage='governance and access rights';
-   await answer([0]);await mustShow('計算の基盤、モデル');await check();
+   await answer([0]);await mustShow('作業台を貸す工房');await check();
    await answer([1]);await mustShow('実際に移せる範囲');await check();
-   await answer([2]);await mustShow('権利を行使する機会');await check();
+   await answer([2]);await mustShow('意見を届けられない');await check();
    await answer([0]);await mustShow('意見を出せる人');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('デジタル格差'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('85％、農村部で58％'))throw Error('reference figures missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
