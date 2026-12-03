@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,42 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/門の閉鎖を知らせ、掲示と記録が別々に受け取れるようにしよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-send-gate-closure-events-to-independent-subscribers-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-send-gate-closure-events-to-independent-subscribers-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const eventModel=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u897f\u9580\u306e\u9589\u9396\u3092\u767a\u884c'})});
-   await eventModel.getByRole('button',{name:'\u897f\u9580\u306e\u9589\u9396\u3092\u767a\u884c'}).click();
-   if(!(await eventModel.getByRole('status').textContent()).includes('\u63b2\u793a \u897f\u9580\u3001\u8a18\u9332 \u897f\u9580'))throw Error('two distinct subscribers did not receive the event');
-   await eventModel.getByRole('button',{name:'\u63b2\u793a\u306e\u8cfc\u8aad\u3092\u89e3\u9664'}).focus();
-   await p.keyboard.press('Space');
-   await eventModel.getByRole('button',{name:'\u5357\u9580\u306e\u9589\u9396\u3092\u767a\u884c'}).click();
-   if(await eventModel.getByRole('status').textContent()!=='\u4eca\u56de\u53d7\u3051\u305f\u4fc2\uff1a\u8a18\u9332 \u5357\u9580\u3002')throw Error('unsubscribe affected another target or leaked previous messages');
-   await answer([1]);await mustShow("役割の依存が変わることを考えます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("イベントを使う設計では、作る側が受け手の中の処理をすべて指定する必要はありません。配達と遅れは使う仕組みで確認します。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じイベントを複数の受け手が扱い、購読は別々に管理されます。実際の非同期の配達、順序、重複は別の設計問題です。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("イベント駆動設計では、状態が変わったことなどを通知し、購読した部品が仕事を行います"))throw Error('lesson missing');
+   const id="workshop-send-gate-closure-events-to-independent-subscribers",lesson="発行・購読方式では、イベントを発行する役と処理する複数の購読者を分けます",trials=[[[["run"],"掲示の係が受け取った門 西門"],[["where:south","run"],"帳面の係が受け取った門 南門"],[["to:report","run"],"掲示の係が受け取った門 届いていない"],[["to:notice","run"],"帳面の係が受け取った門 届いていない"]],[[["run"],"南門の知らせだけ届いた"],[["leave:copy","run"],"掲示に届いた札 西門、南門"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-send-gate-closure-events-to-independent-subscribers.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("掲示係が席を外しても、帳面には残せたね。あとから掲示も直す時だけ、未着の札の控えを取りに行ってもらおう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

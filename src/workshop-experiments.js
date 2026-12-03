@@ -88,6 +88,10 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {workshopVersionExperiments} from './workshop-version-experiments.js';
+import {workshopPartsExperiments} from './workshop-parts-experiments.js';
+import {workshopDraftBoards} from './workshop-draft-boards.js';
+import {workshopDisplayedNotices} from './workshop-displayed-notices.js';
 import {valleyLedgerExperiments} from './valley-ledger-experiments.js';
 import {valleyOrdersExperiments} from './valley-orders-experiments.js';
 import {guideTrustExperiments} from './guide-trust-experiments.js';
@@ -843,6 +847,10 @@ const experiments = {
   ...guideTrustExperiments,
   ...valleyOrdersExperiments,
   ...valleyLedgerExperiments,
+  ...workshopDisplayedNotices,
+  ...workshopDraftBoards,
+  ...workshopPartsExperiments,
+  ...workshopVersionExperiments,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

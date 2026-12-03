@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,47 +31,53 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの模様を試し、前の案を残したまま変更を取り消そう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const sketch=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'1\u884c1\u5217'})});
-   const cell=(row,col)=>sketch.getByRole('button',{name:row+'\u884c'+col+'\u5217'});
-   await cell(1,1).click();
-   await sketch.getByRole('button',{name:'\u6848A\u306b\u4fdd\u5b58'}).click();
-   await cell(1,2).click();
-   await sketch.getByRole('button',{name:'\u6848B\u306b\u4fdd\u5b58'}).click();
-   await sketch.getByRole('button',{name:'\u4e00\u624b\u623b\u3059'}).click();
-   if(await cell(1,2).getAttribute('aria-pressed')!=='false')throw Error('undo did not return to the first design');
-   await sketch.getByRole('button',{name:'\u6848B\u3092\u8aad\u307f\u8fbc\u3080'}).click();
-   if(await cell(1,1).getAttribute('aria-pressed')!=='true'||await cell(1,2).getAttribute('aria-pressed')!=='true')throw Error('loading the second draft lost a cell');
-   await sketch.getByRole('button',{name:'\u6848A\u3092\u8aad\u307f\u8fbc\u3080'}).click();
-   if(await cell(1,2).getAttribute('aria-pressed')!=='false')throw Error('the saved drafts share mutable cells');
-   await answer([1]);await mustShow("元の案が消えると違う案を試しにくくなります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("創作を支える道具は試行の費用を減らし、複製や取り消し、並べて見比べる操作を用意できます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("創造性を支える道具では、探索、比較、戻りやすさを評価できます。操作の回数を創造性そのものとは扱いません。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("創作を助ける道具には、試す、保存する、戻る、並べて比べる方法を用意できます"))throw Error('lesson missing');
+   const id="workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring",lesson="創造性支援の道具では、複製、保存、取り消しと比較が探索の負担を減らせます",trials=[[[["tile:0","save:a","run"],"案A 印のある升目 1"],[["tile:4","save:b","run"],"案B 印のある升目 1、5"],[["tile:8","undo","run"],"いまの模様 印のある升目 1、5"]],[[["load:a","run"],"いまの模様 印のある升目 1、5"],[["load:b","run"],"いまの模様 印のある升目 3、5"],[["tile:1","undo","run"],"いまの模様 印のある升目 3、5"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   let firstDraft;
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const draft=await p.locator('#experiment-picture canvas').evaluate(canvas=>canvas.toDataURL());
+      if(j===0)firstDraft=draft;
+      else if(draft===firstDraft)throw Error('second draft did not appear as a different saved pattern');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("新しい印を試しても、元の二つの案が残ったね。どちらを使うかは、あとで並べて見てから一緒に決めよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {componentSemverAndLockfile} from '../src/workshop-check-a-version-range-and-a-lockfile-before-updating-a-component.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-a-version-range-and-a-lockfile-before-updating-a-component";
+ const trials=[[[["run"],"候補として表示した版 1.2.3、1.2.4、1.3.0"],[["record:kept","run"],"使った版を指定している"],[["record:any","run"],"1.4.0の試作"]],[[["run"],"東で前に持っていた束"],[["cloth:updated","run"],"使うことにした部品 1.3.0"],[["memo:fixed","run"],"二工房で決めた束"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

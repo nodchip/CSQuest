@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {releaseTagAndRollback} from '../src/workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version";
+ const trials=[[[["run"],"夜七時"],[["name:newest","workday:after","run"],"夜八時"],[["name:fixed","run"],"配った日に試した控えがある"]],[[["record:updated","run"],"札は今の版のまま"],[["action:replace","run"],"今の台帳を読めない"],[["action:copy","run"],"書き直した後の便を、前の控えと照合する"],[["record:old","action:replace","run"],"前の欄を読める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

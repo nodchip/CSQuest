@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildAutomationAndCiRevision} from '../src/workshop-match-a-build-and-continuous-integration-report-to-its-revision.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-match-a-build-and-continuous-integration-report-to-its-revision";
+ const trials=[[[["run"],"前の夜七時が残った"],[["stamp:known","run"],"今の札どおり夜八時"],[["copy:complete","run"],"かかった手間 5"]],[[["run"],"旅人が使ってみた記録 最後まで通れた"],[["record:B","run"],"閉じた門を通れると案内した"],[["record:C","run"],"報告待ち"],[["choice:last","run"],"前の版の合格が残った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

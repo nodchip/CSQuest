@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,41 +31,60 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/地図の案内を、狭い画面と広い画面で読みやすく並べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const sample=p.locator('#new-reference [data-layout-sample="gate"]');
-   const geometry=await sample.evaluate(el=>{const [a,b]=[...el.children].map(x=>x.getBoundingClientRect());return {below:b.top>a.top,right:b.left>a.left,overflow:el.scrollWidth>el.clientWidth};});
-   const viewport=p.viewportSize().width;
-   if(geometry.overflow||viewport===213&&!geometry.below||viewport===1200&&!geometry.right)throw Error('responsive layout mismatch '+JSON.stringify(geometry));
-   const notice=await sample.locator('p').first().textContent();
-   if(!notice.includes('\u897f\u9580\u306f\u9589\u9396\u4e2d')||!notice.includes('\u6771\u9580\u3078'))throw Error('essential information changed at the new width');
-   await answer([1]);await mustShow("収まっても文字や押す範囲が小さすぎる場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("配置の違いと、同じ目的のために必要な情報・操作を分けます。狭い場合は折り返しや順序を確かめます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("複数の環境で同じ主要な用件が達成できるかが確認点です。画面幅、入力、機能の有無は別々に試します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("複数のプラットフォームで利用できるようにするには、同じ用件、文の順序、操作の意味を保ち、幅や機能に応じて配置と補助情報を変えます"))throw Error('lesson missing');
+   const id="workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts",lesson="レスポンシブデザインでは、必須の情報と読み順を保ち、領域の幅に応じて並べ方や折り返しを変えます",trials=[[[["run"],"狭い札では文が上"],[["size:wide","run"],"文と道順を横に並べ"]],[[["run"],"東門へ向かえる"],[["copy:diagram","run"],"この札からは門が分からない"],[["picture:available","run"],"東門へ向かえる"],[["copy:plan","run"],"西門は閉鎖中です。東門へ回ってください。"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const layout=await p.locator('#experiment-picture [data-notice-layout]').evaluate(panel=>{
+       const [notice,path]=panel.children;
+       const style=getComputedStyle(panel);
+       const room=panel.clientWidth-parseFloat(style.paddingInlineStart)-parseFloat(style.paddingInlineEnd);
+       return {gap:Math.round(path.getBoundingClientRect().top-notice.getBoundingClientRect().top),
+        fitsTwo:room>=280+parseFloat(style.columnGap),overflow:panel.scrollWidth>panel.clientWidth};
+      });
+      if(layout.overflow)throw Error('notice extends past its own paper');
+      if(j===0&&layout.gap<=0)throw Error('narrow notice did not stack');
+      if(j===1&&(layout.fitsTwo?layout.gap!==0:layout.gap<=0))throw Error('the route did not wrap according to the available space');
+      if(j===1&&width===1280&&!layout.fitsTwo)throw Error('the large viewport did not show the wider sample');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("大きな札では横へ、細い札では下へ並んでも、読み始める知らせは同じだったね。図が見えなくても、東門へ向かう案内を残しておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

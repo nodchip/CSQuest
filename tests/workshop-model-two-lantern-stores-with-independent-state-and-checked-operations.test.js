@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {independentStoreObjectDesign} from '../src/workshop-model-two-lantern-stores-with-independent-state-and-checked-operations.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-model-two-lantern-stores-with-independent-state-and-checked-operations";
+ const trials=[[[["run"],"残りがないので断った"],[["door:port","run"],"貸し出した"],[["model:shared","door:square","run"],"そこにない灯りを貸したと記録"]],[[["run"],"広場の残り -1"],[["how:check","run"],"広場の残り 0"],[["where:port","round:twice","run"],"貸し出したと書いた数 1"],[["how:direct","run"],"港の残り -1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

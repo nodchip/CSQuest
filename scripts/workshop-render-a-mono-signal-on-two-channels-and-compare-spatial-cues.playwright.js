@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,41 +31,56 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/音を左右に振り、二つの出力の大きさを比べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const sound=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u5de6\u5bc4\u308a\u3078\u632f\u308b'})});
-   for(const [side,peak] of [['\u5de6\u5bc4\u308a','0.981\u3001\u53f3 0.195'],['\u4e2d\u592e','0.707\u3001\u53f3 0.707'],['\u53f3\u5bc4\u308a','0.195\u3001\u53f3 0.981']]){
-    await sound.getByRole('button',{name:side+'\u3078\u632f\u308b'}).focus();
-    await p.keyboard.press('Space');
-    await p.waitForFunction(peak=>document.querySelector('#new-reference figure [role="status"]')?.textContent.includes(peak),peak,{timeout:4000});
+   const id="workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues",lesson="モノラル音源をStereoPannerNodeで等電力パンすると、左と右の振幅は指定した位置に応じて変わります",trials=[[[["run"],"左へ送る音の強さ 0.981"],[["place:middle","run"],"両方が同じ"],[["place:right","run"],"右へ送る音の強さ 0.981"]],[[["run"],"右に音が届く遅れ なし"],[["sound:path","run"],"四拍遅れて届く"],[["signals:card","run"],"札を見て左の門へ行ける"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   let firstChart;
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const chart=await p.locator('#experiment-picture canvas').evaluate(canvas=>canvas.toDataURL());
+      if(j===0){
+       firstChart=chart;
+       const listen=p.locator('#experiment-listen');await listen.focus();await p.keyboard.press('Space');
+       await p.getByText('試聴が終わりました。',{exact:true}).waitFor();
+      }else if(chart===firstChart)throw Error('pan did not move the drawn amplitude');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
    }
-   await answer([1]);await mustShow("一つの音でも左右の配分を変えられます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("この等電力パンの例では、左右が相補的に変わります。中央では同じ大きさ、左右の端へ近づくほど片方が強くなります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("空間音響は左右の大きさに加え、時間差、方向依存の周波数、反射などを扱います。模型で確認した範囲を分け、同じ用件を文字等でも扱います。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("空間音響は位置に関わる音の手がかりを設計します"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("左が強いというだけでは、聞こえた時刻や近さまでは分からなかったね。幕が上がる時は、門の名を書いた札も一緒に見せよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

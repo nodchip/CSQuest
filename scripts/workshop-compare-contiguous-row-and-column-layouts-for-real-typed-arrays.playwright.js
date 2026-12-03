@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,45 +31,53 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/予約札を一人ずつ並べる場合と、書く項目ごとに並べる場合を比べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const layout=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u9805\u76ee\u3054\u3068\u306b\u4e26\u3079\u308b'})});
-   const status=layout.getByRole('status');
-   if(!(await status.textContent()).includes('31\u300132\u300133\u300134\u3002\u8aad\u3080\u533a\u753b\u306f 3\u500b'))throw Error('row layout quantity ranges are wrong');
-   await layout.getByRole('button',{name:'\u9805\u76ee\u3054\u3068\u306b\u4e26\u3079\u308b'}).focus();
-   await p.keyboard.press('Space');
-   if(!(await status.textContent()).includes('31\u300132\u300133\u300134\u3002\u8aad\u3080\u533a\u753b\u306f 1\u500b'))throw Error('column layout changed values or groups');
-   await layout.getByRole('button',{name:'\u6700\u521d\u306e\u4eba\u306e\u3059\u3079\u3066\u3092\u8aad\u3080'}).click();
-   if(!(await status.textContent()).includes('11\u300121\u300131\u3002\u8aad\u3080\u533a\u753b\u306f 3\u500b'))throw Error('column layout individual range is wrong');
-   await layout.getByRole('button',{name:'\u4e00\u4eba\u3054\u3068\u306b\u4e26\u3079\u308b'}).click();
-   if(!(await status.textContent()).includes('11\u300121\u300131\u3002\u8aad\u3080\u533a\u753b\u306f 1\u500b'))throw Error('row layout individual range is wrong');
-   await answer([1]);await mustShow("位置と区画の数は別です。同じ区画に入る値もあります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("位置を４で割って切り捨てると一緒に読む区画を数えられます。この例では目的によって触る区画数が逆になります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("データの利用方法と配置を一緒に考える設計では、アクセスのしかたと変更の費用を比べます。仮の区画数は実機の性能ではありません。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("データ指向の設計の一例では、処理が読む場所や順序とデータの並べ方を一緒に考えます"))throw Error('lesson missing');
+   const id="workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays",lesson="連続したUint16Arrayに、行優先と列優先で同じ値を配置できます",trials=[[[["run"],"読む区画の個数 3"],[["method:category","run"],"読む区画の個数 1"],[["task:visitor","run"],"読む区画の個数 3"],[["method:record","run"],"読む区画の個数 1"]],[[["run"],"一日で開く区画の延べ数 7"],[["method:category","run"],"一日で開く区画の延べ数 13"],[["day:all","run"],"一日で開く区画の延べ数 7"],[["method:record","run"],"一日で開く区画の延べ数 13"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   let firstTray;
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&j<2){
+      const tray=await p.locator('#experiment-picture canvas').evaluate(canvas=>canvas.toDataURL());
+      if(j===0)firstTray=tray;
+      else if(tray===firstTray)throw Error('changing the storage order did not change which cells were read');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じ値でも置き場所を替えると、読まない区画が増えたり減ったりしたね。どんな仕事が多いか数えて、盆を選ぼう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
