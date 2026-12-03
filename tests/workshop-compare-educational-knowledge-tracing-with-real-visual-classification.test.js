@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopTeachingAndVision} from '../src/workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-educational-knowledge-tracing-with-real-visual-classification";
+ const trials=[[[["run"],"今回の結果を見たあとの見込み 60%"],[["outcome:wrong","run"],"今回の結果を見たあとの見込み 4%"],[["seen:ready","run"],"今回の結果を見たあとの見込み 27%"],[["outcome:right","run"],"今回の結果を見たあとの見込み 93%"]],[[["run"],"当たった札 49／90"],[["which:learned","run"],"当たった札 89／90"],[["number:five","run"],"当たった札 29／30"]],[[["run"],"次の練習でもできるか確かめる"],[["use:image","run"],"別の書き手の札を追加して確かめる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

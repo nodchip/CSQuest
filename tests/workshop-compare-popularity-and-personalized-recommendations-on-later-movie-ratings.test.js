@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopRecommendationAudit} from '../src/workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings";
+ const trials=[[[["run"],"最初に渡す演目 小舟の歌"],[["order:personal","run"],"最初に渡す演目 峠の鈴"],[["watch:boat","run"],"最初に渡す演目 雨明かりの劇"],[["watch:none","run"],"前の感想がないので人気順"]],[[["run"],"帳面にある感想 86220"],[["role:after","run"],"帳面にある感想 14616"]],[[["run"],"一つ以上見つけた人 8／26"],[["limit:ten","run"],"前に出した札であとから好きと答えた演目 29／886"],[["order:personal","run"],"前に出した札であとから好きと答えた演目 22／886"],[["limit:twenty","run"],"一つ以上見つけた人 10／26"],[["order:popular","run"],"一つ以上見つけた人 12／26"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

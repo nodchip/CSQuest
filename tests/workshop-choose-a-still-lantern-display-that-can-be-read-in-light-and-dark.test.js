@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lanternVisualPerception} from '../src/workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark";
+ const trials=[[[["run"],"字と下地の濃さの差 14"],[["room:bright","run"],"字と下地の濃さの差 19"],[["ink:bold","run"],"字と下地の濃さの差 163"],[["room:dark","run"],"字と下地の濃さの差 195"]],[[["run"],"字と下地の濃さの差 19"],[["back:light","run"],"字と下地の濃さの差 3"],[["ink:bold","run"],"字と下地の濃さの差 106"],[["back:shade","run"],"字と下地の濃さの差 122"]],[[["run"],"まだそこに案内がある"],[["look:later","run"],"まだそこに案内がある"],[["notice:moving","run"],"前と違う場所を探す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

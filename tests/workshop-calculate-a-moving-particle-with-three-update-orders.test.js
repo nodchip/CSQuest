@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gravityIntegratorSteps} from '../src/workshop-calculate-a-moving-particle-with-three-update-orders.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-calculate-a-moving-particle-with-three-update-orders";
+ const trials=[[[["run"],"半拍後に上がった高さ 1"],[["mode:fresh","run"],"半拍後に上がった高さ 0"],[["mode:mid","run"],"半拍後に上がった高さ 0.5"]],[[["run"],"計算した基準との差 0.5"],[["span:quarter","run"],"計算した基準との差 0.25"],[["mode:fresh","run"],"半拍後に上がった高さ 0.25"],[["mode:mid","run"],"計算した基準との差 0"]],[[["run"],"灯りの位置 1"],[["n:two","run"],"灯りの速さ -2"],[["mode:middle","run"],"灯りの位置 -0.75"],[["mode:half","run"],"灯りの位置 -0.5"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

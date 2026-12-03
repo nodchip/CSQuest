@@ -1,12 +1,10 @@
-# 言葉と地面を学び、予測をどう使うか決めた
+# 知らせの言葉と荷車が通る地面を見分けよう
 
-CS2023 の AI-ML を扱う。実資料で、言語のタグ付けと、地形の認識を学ぶ際の違いを判断する。
+CS2023 の AI-ML を扱う。
 
 ## 検証の根拠
 
-- 公開 Universal Dependencies の英語・日本語の品詞注釈を参照。NASAのAI4MARSは探査車の画像から地形を分類するモデルの訓練・評価用。用途は架空の適用。
-
-固定選択。モデルの訓練、実走行、個別の安全性や精度は評価しない。
+UDとAI4MARSの資料の役割を参照し、独自の短文と地面を照合する。地形は明るさで判定する小模型で、実データを使う性能評価や運行判断はしない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Universal Dependencies](https://universaldependencies.org/)

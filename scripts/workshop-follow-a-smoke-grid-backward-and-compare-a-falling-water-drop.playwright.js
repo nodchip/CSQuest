@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/霧の行き先を逆にたどり、水滴の軌道と比べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="advect";
-   await answer([1]);await mustShow("更新したい場所へ来る前の位置を探すので、速度と逆向きにたどります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("更新したい場所から速度分を戻すと2−0.75＝1.25です。0.4＋0.25×(0.8−0.4)で0.5になります。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("自由に飛ぶ滴は重力と接触から軌道を求められます。まとまった水や煙では周囲との作用が大事で、速度などの場を解く模型が使えます。");await check();
-   await answer([2]);await mustShow("両方とも粒子と格子を使います。力や圧力を格子で扱い、粒子へ戻す値が異なります。速度の残り方とノイズの傾向は条件をそろえて確かめます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("半ラグランジュ移流は"))throw Error('lesson missing');
+   const id="workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop",lesson="半ラグランジュ移流では到着点から過去の位置を逆追跡し、以前の場の値を補間します",trials=[[[["run"],"そこにあった霧の濃さ 0.8"],[["wind:small","run"],"そこにあった霧の濃さ 0.5"],[["wind:wide","run"],"そこにあった霧の濃さ 0.4"],[["cell:three","wind:small","run"],"そこにあった霧の濃さ 0.65"]],[[["run"],"二つの水滴の速さ 3、3"],[["take:flip","run"],"二つの水滴の速さ 2、4"],[["change:pull","run"],"二つの水滴の速さ -1、3"],[["take:pic","run"],"二つの水滴の速さ 1、1"]],[[["run"],"一滴の位置と速さ"],[["effect:mist","run"],"場所ごとの濃さと風"],[["effect:water","run"],"水の粒の位置と互いに押し合った動き"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("霧を一つの粒として数えず、場所ごとの濃さを残せたね。水滴の速さは風の渡し方によって別々にも同じにもなったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

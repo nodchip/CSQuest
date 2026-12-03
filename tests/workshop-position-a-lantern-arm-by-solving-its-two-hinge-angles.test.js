@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lanternArmKinematics} from '../src/workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles";
+ const trials=[[[["run"],"先端の位置 2、0"],[["bend:90","run"],"ランタンの向く方向 上へ"],[["base:90","bend:-90","run"],"ランタンの向く方向 右へ"]],[[["run"],"目印とのまっすぐな距離 1.41"],[["shelf:edge","run"],"腕で届くか 届く範囲"],[["shelf:far","run"],"腕で届くか 届かない"]],[[["run"],"上を向いてしまう"],[["pose:higher","run"],"右向きの指定に合うか 合う"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

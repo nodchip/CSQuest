@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/舞台絵と動く案内と人形映画の作り方を選ぼう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="dimensions";
-   await answer([1]);await mustShow("元の絵にない面の情報はカメラを移すだけでは得られません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("平面素材の重なり順で奥行き感を作れます。立体素材は高さ・幅・奥行きを持つので、カメラの位置で隠れる面が変わります。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("モーショングラフィックスは図形、文字、映像の時間的な変化で情報を示します。変化の合図と読む時間を分けられます。");await check();
-   await answer([1]);await mustShow("実物を少しずつ動かして一枚ずつ撮るのがストップモーションです。12枚×２コマで24コマ。新しい姿勢の数は12個です。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("撮る姿勢の数と再生コマ数"))throw Error('lesson missing');
+   const id="workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film",lesson="平面素材と三次元素材の投影の違いを比較します",trials=[[[["run"],"見える幅 8"],[["side:side","run"],"別の絵を用意する"],[["type:shape","run"],"見える幅 4"]],[[["run"],"星の印だけ"],[["beat:second","run"],"時刻と星の印"],[["beat:third","run"],"ひとつ前と違う"],[["board:stay","run"],"前と同じ欄にある"]],[[["run"],"長さ 0.5秒"],[["hold:twice","run"],"長さ 1秒"],[["hold:three","run"],"長さ 1.5秒"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&j<2){
+      const image=await p.locator('#experiment-picture canvas').evaluate(element=>{
+       const pixels=element.getContext('2d').getImageData(0,0,element.width,element.height).data;
+       const different=pixels.some((value,index)=>value!==pixels[index%4]);
+       return different?element.toDataURL():null;
+      });
+      if(!image||image===firstPicture)throw Error('experiment picture did not change after the new condition');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("舞台絵と案内と人形の場面は、それぞれ違う手順だったね。時刻は同じ位置に置いたから、あとで見直せるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

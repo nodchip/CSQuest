@@ -1,12 +1,10 @@
-# 決めた姿勢のあいだを滑らかな動きでつなごう
+# 灯りを運ぶ人形の途中の動きをつなごう
 
-CS2023 の GIT-Animation を扱う。決めた姿勢の間に、動き始めと止まる位置が伝わる軌道が入りました。
+CS2023 の GIT-Animation を扱う。
 
 ## 検証の根拠
 
-- t=1/4、2(3t²−2t³)=5/16=.3125、線形1/2。符号の異なる単位回転の成分補間には長さ0の可能性。
-
-指定した補間式と手順を組み立てます。構文を書いたり一般の時間列や３次元曲線をプログラムしたりする力は評価しません。
+線形とsmoothstepの位置を計算し、時刻を変えて描画する。回転は符号が逆の同じ向きの成分の長さを計算する限定例で、一般の補間実装は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [glTF 2.0: Interpolation](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#appendix-c-spline-interpolation)

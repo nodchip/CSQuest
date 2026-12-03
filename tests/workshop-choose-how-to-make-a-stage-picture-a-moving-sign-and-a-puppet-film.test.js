@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {animationMediumChoices} from '../src/workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film";
+ const trials=[[[["run"],"見える幅 8"],[["side:side","run"],"別の絵を用意する"],[["type:shape","run"],"見える幅 4"]],[[["run"],"星の印だけ"],[["beat:second","run"],"時刻と星の印"],[["beat:third","run"],"ひとつ前と違う"],[["board:stay","run"],"前と同じ欄にある"]],[[["run"],"長さ 0.5秒"],[["hold:twice","run"],"長さ 1秒"],[["hold:three","run"],"長さ 1.5秒"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {inBetweenCurveFrames} from '../src/workshop-place-in-between-frames-along-a-smooth-motion-curve.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-place-in-between-frames-along-a-smooth-motion-curve";
+ const trials=[[[["run"],"人形が進んだ距離 0.5"],[["mode:smooth","run"],"人形が進んだ距離 0.3125"],[["time:middle","run"],"人形が進んだ距離 1"],[["mode:linear","run"],"人形が進んだ距離 1"]],[[["run"],"この区間で進んだ距離 0.5"],[["mode:smooth","run"],"この区間で進んだ距離 0.3125"],[["when:last","run"],"この区間で進んだ距離 0.3125"],[["mode:linear","run"],"この区間で進んだ距離 0.5"]],[[["run"],"長さが消えたので戻せない"],[["arrow:quarter","run"],"途中の印の長さ 0.5"],[["sign:same","arrow:half","run"],"途中の印の長さ 1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

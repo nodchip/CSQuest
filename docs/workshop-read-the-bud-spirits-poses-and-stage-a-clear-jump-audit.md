@@ -1,12 +1,10 @@
-# 芽の精霊の跳び方を見て、動きの作り方を選ぼう
+# 芽の精霊が跳ぶ場面を仕立てよう
 
-CS2023 の GIT-Animation を扱う。舞台の絵では、精霊が跳ぶ前の支度と着地後の葉の揺れがよく見えるようになりました。
+CS2023 の GIT-Animation を扱う。
 
 ## 検証の根拠
 
-- Blender 5.3.0で66頂点・2本の骨のオリジナルモデルを作成。姿勢9枚の輪郭を12fpsのアニメーションから抽出。ゲームの図用モデルと姿勢データはCC0-1.0。
-
-指定の図と時刻、制作案を使います。自由な演出や原画制作、人物の動きの自然さ、芸術的な魅力は直接評価しません。
+既存のBlender素材9姿勢の座標を読み、幅・高さと着地後の差を実行時に描く。自由な作画、演出表現の評価は行わない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Lasseter: Principles of Traditional Animation Applied to 3D Computer Animation](https://www.cs.utexas.edu/~fussell/courses/cs384g-fall2011/projects/animator/lasseter.pdf)

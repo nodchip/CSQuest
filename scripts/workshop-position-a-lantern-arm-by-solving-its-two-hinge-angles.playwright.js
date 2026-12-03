@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/台の二つの関節を曲げてランタンを置こう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="forward";
-   await answer([1]);await mustShow("ひじの角度は床に対する向きではありません。肩の向きに足します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("最初の棒は上へ長さ1。二つ目の向きは90°−90°＝0°なので、ひじから右へ長さ1です。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("位置と向きを指定したとき、両方の条件を照合します。位置だけなら、棒を折る向きが違う複数の解があり得ます。");await check();
-   await answer([0]);await mustShow("棒がまっすぐ伸びたときでも合計は2です。距離が範囲内でも、角度制限や求める向きで使える姿勢は変わります。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("逆運動学では目標"))throw Error('lesson missing');
+   const id="workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles",lesson="順運動学では関節の角度から末端の位置と向きを求めます",trials=[[[["run"],"先端の位置 2、0"],[["bend:90","run"],"ランタンの向く方向 上へ"],[["base:90","bend:-90","run"],"ランタンの向く方向 右へ"]],[[["run"],"目印とのまっすぐな距離 1.41"],[["shelf:edge","run"],"腕で届くか 届く範囲"],[["shelf:far","run"],"腕で届くか 届かない"]],[[["run"],"上を向いてしまう"],[["pose:higher","run"],"右向きの指定に合うか 合う"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&j<2){
+      const image=await p.locator('#experiment-picture canvas').evaluate(element=>{
+       const pixels=element.getContext('2d').getImageData(0,0,element.width,element.height).data;
+       const different=pixels.some((value,index)=>value!==pixels[index%4]);
+       return different?element.toDataURL():null;
+      });
+      if(!image||image===firstPicture)throw Error('experiment picture did not change after the new condition');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("先の場所が一緒でも、上を向く曲げ方があったね。棚に置くときは場所と向きの両方を合わせよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

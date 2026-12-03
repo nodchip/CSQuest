@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {budMotionPrinciples} from '../src/workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump";
+ const trials=[[[["run"],"胴の上下の長さ 1.11"],[["frame:5","run"],"胴の上下の長さ 0.926"],[["frame:9","run"],"胴の根元の高さ 0.85"],[["frame:19","run"],"胴の上下の長さ 0.766"]],[[["run"],"床に沿って動いた距離 -0.15"],[["slice:mid","run"],"床に沿って動いた距離 0.7"],[["slice:last","run"],"床に沿って動いた距離 0.18"]],[[["run"],"葉の先の横位置 2.421"],[["frame:21","run"],"葉の先の横位置 1.965"],[["frame:25","run"],"葉の先の横位置 2.13"]],[[["run"],"胴と葉の輪郭を追える"],[["background:busy","run"],"葉の輪郭に舞台の道具が重なる"],[["background:clear","plan:landing","run"],"先に床の印と合わせた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

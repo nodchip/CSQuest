@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {backtraceOrBallistic} from '../src/workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop";
+ const trials=[[[["run"],"そこにあった霧の濃さ 0.8"],[["wind:small","run"],"そこにあった霧の濃さ 0.5"],[["wind:wide","run"],"そこにあった霧の濃さ 0.4"],[["cell:three","wind:small","run"],"そこにあった霧の濃さ 0.65"]],[[["run"],"二つの水滴の速さ 3、3"],[["take:flip","run"],"二つの水滴の速さ 2、4"],[["change:pull","run"],"二つの水滴の速さ -1、3"],[["take:pic","run"],"二つの水滴の速さ 1、1"]],[[["run"],"一滴の位置と速さ"],[["effect:mist","run"],"場所ごとの濃さと風"],[["effect:water","run"],"水の粒の位置と互いに押し合った動き"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

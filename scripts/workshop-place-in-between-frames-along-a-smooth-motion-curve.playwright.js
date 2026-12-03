@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/決めた姿勢のあいだを滑らかな動きでつなごう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-place-in-between-frames-along-a-smooth-motion-curve-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-place-in-between-frames-along-a-smooth-motion-curve-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="interpolate";
-   await answer([1]);await mustShow("向きの成分をただ混ぜると、長さ1や一定角速度を保てません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("線形補間は二値の間を等速で進み、球面線形補間は単位回転の短い弧をたどります。スプラインは接線も使うので、動き出しや止まり方を指定できます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("3×0.25²−2×0.25³は0.15625。2を掛けると0.3125です。接線が0なので、最初と最後で速度が0になります。");await check();
-   await answer([1]);await mustShow("この方式では回転キーと接線を同じ符号規約で用意し、補間で生じる零ベクトルを避けて正規化します。時間尺度を変えると接線の換算も要ります。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("３次 Hermite 補間では"))throw Error('lesson missing');
+   const id="workshop-place-in-between-frames-along-a-smooth-motion-curve",lesson="キーフレームの間を線形補間と、3t²−2t³の補間で比較します",trials=[[[["run"],"人形が進んだ距離 0.5"],[["mode:smooth","run"],"人形が進んだ距離 0.3125"],[["time:middle","run"],"人形が進んだ距離 1"],[["mode:linear","run"],"人形が進んだ距離 1"]],[[["run"],"この区間で進んだ距離 0.5"],[["mode:smooth","run"],"この区間で進んだ距離 0.3125"],[["when:last","run"],"この区間で進んだ距離 0.3125"],[["mode:linear","run"],"この区間で進んだ距離 0.5"]],[[["run"],"長さが消えたので戻せない"],[["arrow:quarter","run"],"途中の印の長さ 0.5"],[["sign:same","arrow:half","run"],"途中の印の長さ 1"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&j<2){
+      const image=await p.locator('#experiment-picture canvas').evaluate(element=>{
+       const pixels=element.getContext('2d').getImageData(0,0,element.width,element.height).data;
+       const different=pixels.some((value,index)=>value!==pixels[index%4]);
+       return different?element.toDataURL():null;
+      });
+      if(!image||image===firstPicture)throw Error('experiment picture did not change after the new condition');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-place-in-between-frames-along-a-smooth-motion-curve.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("始めと終わりを緩めても、途中の印は同じ時刻に通れたね。回すときも、反対に書かれた同じ向きの印に気をつけよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bindBudArmature} from '../src/workshop-build-bind-and-export-a-small-leaf-spirit-rig.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-bind-and-export-a-small-leaf-spirit-rig";
+ const trials=[[[["run"],"葉の位置 1"],[["body:move","run"],"葉の位置 1"],[["chain:body","run"],"葉の位置 3"]],[[["run"],"境目の印の横位置 3"],[["weight:leaf","run"],"境目の印の横位置 1"],[["weight:mostly","run"],"境目の印の横位置 1.5"],[["weight:half","run"],"見本の位置と合うか 合う"]],[[["run"],"読み直した骨 0"],[["copy:bones","run"],"読み直した骨 2"],[["copy:all","run"],"一枚目から最後までの胴の移動 2.13"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

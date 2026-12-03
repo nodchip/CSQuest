@@ -88,6 +88,12 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {workshopThreeMovingElements} from './workshop-three-moving-elements.js';
+import {workshopPuppetStage} from './workshop-puppet-stage.js';
+import {workshopLanternSignsAndArms} from './workshop-lantern-signs-and-arms.js';
+import {workshopFestivalRecommendations} from './workshop-festival-recommendations.js';
+import {workshopRecordsAndTerms} from './workshop-records-and-terms.js';
+import {workshopEvidenceForDifferentJobs} from './workshop-evidence-for-different-jobs.js';
 import {workshopSharedWorkshopReviews} from './workshop-shared-workshop-reviews.js';
 import {workshopReadAndMixWords} from './workshop-read-and-mix-words.js';
 import {workshopHourlyPower} from './workshop-hourly-power.js';
@@ -795,6 +801,12 @@ const experiments = {
   ...workshopHourlyPower,
   ...workshopReadAndMixWords,
   ...workshopSharedWorkshopReviews,
+  ...workshopEvidenceForDifferentJobs,
+  ...workshopRecordsAndTerms,
+  ...workshopFestivalRecommendations,
+  ...workshopLanternSignsAndArms,
+  ...workshopPuppetStage,
+  ...workshopThreeMovingElements,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

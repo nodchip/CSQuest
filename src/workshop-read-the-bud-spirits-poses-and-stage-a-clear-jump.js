@@ -20,7 +20,11 @@ const poseNames={
   1:"支度",5:"身をかがめる",7:"跳び始め",9:"上昇",13:"跳躍の頂点",17:"下降",19:"着地",21:"葉が戻る途中",25:"静止",
 };
 
-function paintBud(context,pose) {
+export function budPoseAt(frame) {
+  return budPoses[frame];
+}
+
+export function paintBud(context,pose) {
   context.fillStyle="#fcf1da";
   context.fillRect(0,0,276,212);
   const view=([x,z])=>[83+54*x,194-54*z];

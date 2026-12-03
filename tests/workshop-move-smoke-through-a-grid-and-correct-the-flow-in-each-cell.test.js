@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {smokePressureLoop} from '../src/workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js';
@@ -51,4 +52,19 @@ test('the smoke solver projects flow, preserves the walls and responds to its in
  assert(left.density[10]>left.density[13]);
  assert(right.density[13]>right.density[10]);
  assert.notDeepEqual(advanceSmoke(left),advanceSmoke(left,undefined,1));
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell";
+ const trials=[[[["run"],"流れを直した後の差 0.000110"],[["source:east","run"],"煙の中心の横位置 5"]],[[["run"],"煙の中心の横位置 1.996"],[["wind:right","run"],"煙の中心の横位置 2.989"],[["source:east","run"],"煙の中心の横位置 5.62"],[["wind:left","run"],"煙の中心の横位置 4.011"]],[[["run"],"煙の濃さの合計 1.062"],[["wind:again","run"],"煙の濃さの合計 1.29"],[["wind:right","run"],"煙の中心の横位置 2.069"],[["turns:3","run"],"煙の中心の横位置 2.465"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

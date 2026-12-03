@@ -1,12 +1,10 @@
-# 学習用の資料、重み、配るものの条件を確かめた
+# 絵と記録と型の約束を確かめよう
 
-CS2023 の AI-ML を扱う。実際の利用条件を比べ、学習や再配布に使う物の種類ごとに出所と条件を整理する。
+CS2023 の AI-ML を扱う。
 
 ## 検証の根拠
 
-- UCI 該当資料の CC BY 4.0 と GroupLens README の usage license を確認。後者は同一条件で再配布し、商用・収益目的に承諾が必要とする。コードや重みの条件は別資料である場合の架空例。
-
-公開済みの文書の読解。実際の用途への法的評価、学習済み模型や生成物の権利判断は扱わない。
+実資料の配布条件を参照するが、ゲームの判定は架空の品で行う。個別の法的判断、著作物や生成物に対する権利の確定は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [UCI の手書き資料とライセンス](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits)

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,54 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/芽の精霊の跳び方を見て、動きの作り方を選ぼう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="anticipate";
-   const rig=p.locator('#new-reference');
-   const frame=rig.locator('canvas[aria-hidden=true]');
-   const image=()=>frame.evaluate(c=>c.toDataURL());
-   if(await rig.locator('table').count()!==1 || await frame.count()!==1)throw Error('rig diagram or accessible poses missing');
-   const before=await image();
-   await rig.getByRole('button',{name:'\u6b21\u306e\u59ff\u52e2'}).focus();
-   await p.keyboard.press('Space');
-   const position=await rig.getByRole('status').innerText();
-   if(!position.includes('5\u30b3\u30de\u76ee') || await image()===before)throw Error('rig pose did not change');
-   if(!(await p.evaluate(async()=> {
-      const response=await fetch('./docs/bud-rig.glb');
-      if(!response.ok)return false;
-      const data=new DataView(await response.arrayBuffer());
-      return data.getUint32(0,true)===0x46546c67 && data.getUint32(4,true)===2 && data.getUint32(8,true)===data.byteLength;
-   })))throw Error('documented original glTF rig file missing');
-   await answer([1]);await mustShow("同じ形と高さでは柔らかさや地面から受けた力を伝えにくくなります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("予備動作は次の動きを予告します。つぶしと伸ばしは柔らかさや衝撃を示し、幅も調整して量感を残します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("弧を使うと跳躍の道が読み取れます。タイミングは動作に使う時間で、緩急は連続するコマ間の移動量でも作れます。");await check();
-   await answer([2]);await mustShow("つながった部位でも停止の時刻をずらせます。葉の振れが根元の停止後まで残るため、力が伝わるように見えます。");
-   await check();
-   await answer([1]);await mustShow("主要姿勢から組む方法は計画しやすく、順に描く方法は即興を生かせます。構図は見たい動作に注意を集め、誇張や姿勢の個性がキャラクターの魅力を支えます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("アニメーションの原則は"))throw Error('lesson missing');
+   const id="workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump",lesson="アニメーションでは予備動作、つぶしと伸ばし、移動量とタイミング、動作の重なりを使います",trials=[[[["run"],"胴の上下の長さ 1.11"],[["frame:5","run"],"胴の上下の長さ 0.926"],[["frame:9","run"],"胴の根元の高さ 0.85"],[["frame:19","run"],"胴の上下の長さ 0.766"]],[[["run"],"床に沿って動いた距離 -0.15"],[["slice:mid","run"],"床に沿って動いた距離 0.7"],[["slice:last","run"],"床に沿って動いた距離 0.18"]],[[["run"],"葉の先の横位置 2.421"],[["frame:21","run"],"葉の先の横位置 1.965"],[["frame:25","run"],"葉の先の横位置 2.13"]],[[["run"],"胴と葉の輪郭を追える"],[["background:busy","run"],"葉の輪郭に舞台の道具が重なる"],[["background:clear","plan:landing","run"],"先に床の印と合わせた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&j<2){
+      const image=await p.locator('#experiment-picture canvas').evaluate(element=>{
+       const pixels=element.getContext('2d').getImageData(0,0,element.width,element.height).data;
+       const different=pixels.some((value,index)=>value!==pixels[index%4]);
+       return different?element.toDataURL():null;
+      });
+      if(!image||image===firstPicture)throw Error('experiment picture did not change after the new condition');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("胴が止まったあとも、葉がしばらく揺れたね。舞台の印と背景も決まったから、客席から着地が見えるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

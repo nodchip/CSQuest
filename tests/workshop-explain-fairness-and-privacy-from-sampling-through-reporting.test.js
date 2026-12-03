@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FairLearningAuditCouncil} from '../src/workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-explain-fairness-and-privacy-from-sampling-through-reporting";
+ const trials=[[[["run"],"残った見取り図 56"],[["select:sharp","run"],"残った見取り図 50"],[["place:hill","run"],"残った見取り図 10"],[["select:all","run"],"残った見取り図 20"]],[[["run"],"間違いと調べた数 10／76"],[["span:hill","run"],"間違いと調べた数 5／20"],[["time:night","run"],"間違いと調べた数 3／8"]],[[["run"],"当番名が見える"],[["view:totals","run"],"小さい区分をまとめたことを添える"],[["view:one","run"],"違いが合計に隠れる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

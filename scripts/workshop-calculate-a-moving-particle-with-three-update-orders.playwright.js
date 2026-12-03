@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/水滴の位置を、時間の進め方を変えて求めよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-calculate-a-moving-particle-with-three-update-orders-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-calculate-a-moving-particle-with-three-update-orders-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="euler";
-   await answer([1]);await mustShow("1 m/sは中間時刻の速度です。次の時刻は0です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("前進法は古い速度2を使って位置を進めます。半陰的オイラー法は速度を0へ更新してから、位置を進めます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("中点法は中点での傾きを使います。リープフロッグでも位置と速度の時刻を半歩ずらせます。一定加速度では、正しく初期化した中間速度を使うと位置0.5になります。");await check();
-   await answer([0]);await mustShow("位置で力が変わる問題では、算出する時刻に合わせて力を再計算します。刻みと方法によって軌跡やエネルギーの誤差が変わります。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ニュートン力学では"))throw Error('lesson missing');
+   const id="workshop-calculate-a-moving-particle-with-three-update-orders",lesson="一定加速度では前進オイラー、半陰的オイラー、中点法で位置に使う速度が異なります",trials=[[[["run"],"半拍後に上がった高さ 1"],[["mode:fresh","run"],"半拍後に上がった高さ 0"],[["mode:mid","run"],"半拍後に上がった高さ 0.5"]],[[["run"],"計算した基準との差 0.5"],[["span:quarter","run"],"計算した基準との差 0.25"],[["mode:fresh","run"],"半拍後に上がった高さ 0.25"],[["mode:mid","run"],"計算した基準との差 0"]],[[["run"],"灯りの位置 1"],[["n:two","run"],"灯りの速さ -2"],[["mode:middle","run"],"灯りの位置 -0.75"],[["mode:half","run"],"灯りの位置 -0.5"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&j<2){
+      const image=await p.locator('#experiment-picture canvas').evaluate(element=>{
+       const pixels=element.getContext('2d').getImageData(0,0,element.width,element.height).data;
+       const different=pixels.some((value,index)=>value!==pixels[index%4]);
+       return different?element.toDataURL():null;
+      });
+      if(!image||image===firstPicture)throw Error('experiment picture did not change after the new condition');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-calculate-a-moving-particle-with-three-update-orders.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("刻みを細かくすると、基準に近くなった絵があったね。ばねの力は位置とともに変わるから、そのたびに速さを確かめよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

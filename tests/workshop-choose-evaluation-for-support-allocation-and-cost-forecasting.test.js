@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopHealthAndEconomics} from '../src/workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-evaluation-for-support-allocation-and-cost-forecasting";
+ const trials=[[[["run"],"頼まれた仕事を始められる"],[["job:light","run"],"頼まれたものとは違う返事"],[["kind:strength","run"],"測った強さと、予想した強さの差"]],[[["run"],"必要な家に届いた数 2／5"],[["clue:cold","run"],"必要な家に届いた数 4／5"]],[[["run"],"ずれの大きさの平均 0.4287"],[["previous:week","run"],"ずれの大きさの平均 0.5020"],[["scope:peak","run"],"見込みが少なかった刻 14"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
