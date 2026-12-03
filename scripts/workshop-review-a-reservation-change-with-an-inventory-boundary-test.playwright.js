@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,45 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/予約数が在庫を超えるときの動きを確かめ、修正を提案しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-review-a-reservation-change-with-an-inventory-boundary-test-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-review-a-reservation-change-with-an-inventory-boundary-test-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const model=p.locator('#new-reference figure').filter({has:p.locator('select')});
-   await model.getByRole('combobox').selectOption('5');
-   await model.getByRole('button',{name:'\u4fee\u6b63\u524d\u3092\u8a66\u3059'}).click();
-   if(!(await model.getByRole('status').textContent()).includes('\u627f\u8a8d\u3002\u6b8b\u308a -2 \u679a'))throw Error('original overbooking not reproduced in toy fixture');
-   await model.getByRole('button',{name:'\u4fee\u6b63\u5f8c\u3092\u8a66\u3059'}).focus();
-   await p.keyboard.press('Space');
-   if(!(await model.getByRole('status').textContent()).includes('\u62d2\u5426\u3002\u6b8b\u308a 3 \u679a'))throw Error('reservation rejection changed stock');
-   await model.getByRole('combobox').selectOption('3');
-   await model.getByRole('button',{name:'\u4fee\u6b63\u5f8c\u3092\u8a66\u3059'}).click();
-   if(!(await model.getByRole('status').textContent()).includes('\u627f\u8a8d\u3002\u6b8b\u308a 0 \u679a'))throw Error('reservation boundary is not allowed');
-   await answer([1]);await mustShow("通常の処理が通っても、許されない操作が通ることがあります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("レビューでは変更の目的、実際に起きる結果、変更してほしい条件を具体的に伝えます。境界では同じ数と超えた数を区別します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("通常、境界、拒否の経路を再試験します。指摘は人ではなく問題の場所、根拠と修正後の結果に向けます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("コードレビューでは、機能の目的、動作と試験を調べ、根拠のある具体的な指摘を伝えます"))throw Error('lesson missing');
+   const id="workshop-review-a-reservation-change-with-an-inventory-boundary-test",lesson="コードレビューでは目的と具体例を照合して指摘を伝えます",trials=[[[["run"],"受け付け、残り2枚"],[["count:three","run"],"受け付け、残り0枚"],[["count:five","run"],"受け付け、残り-2枚"]],[[["run"],"受け付け、残り2枚"],[["count:three","run"],"受け付け、残り0枚"],[["count:five","run"],"断り、残り3枚"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-review-a-reservation-change-with-an-inventory-boundary-test.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("三枚きっかりなら渡せて、五枚を頼まれても残りを減らさない。直す前にはどこで数が合わなかったかも、倉庫に伝えよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

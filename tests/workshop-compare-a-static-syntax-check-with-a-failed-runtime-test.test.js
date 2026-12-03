@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {staticAndRuntimeChecksInDevelopment} from '../src/workshop-compare-a-static-syntax-check-with-a-failed-runtime-test.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-a-static-syntax-check-with-a-failed-runtime-test";
+ const trials=[[[["run"],"仕掛けを動かしていない"],[["check:practice","run"],"頼まれた数を渡せた"],[["wanted:seven","run"],"足りなければ4枚を残す約束に合わない"]],[[["run"],"動かしていない"],[["plan:regular","run"],"足りない場合はまだ試していない"],[["plan:both","run"],"断り、元の札が4枚残った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

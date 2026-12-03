@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {communicateWithSponsorCustomerAndUsers} from '../src/workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users";
+ const trials=[[[["run"],"引き継ぐ日を相談できた"],[["person:guild","note:guild","run"],"受け取りの条件を確かめられた"],[["person:traveler","run"],"この人の問いに答えられない"],[["note:traveler","run"],"東門を見つけた"]],[[["run"],"閉まった西門まで行ってしまった"],[["plan:split","run"],"東門へ向かえた"],[["event:ordinary","run"],"通れる道は変わらない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

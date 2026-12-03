@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {teamRolesAndReleasePlan} from '../src/workshop-assign-roles-and-follow-a-team-plan-through-a-release-review.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-assign-roles-and-follow-a-team-plan-through-a-release-review";
+ const trials=[[[["run"],"どの台に戻すかを工房へ聞く"],[["people:check","handoff:note","run"],"広場の係は前の台へ戻す手順を読める"]],[[["run"],"空きがないのに札が出た"],[["plan:repair","run"],"空きがないので札は出ない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

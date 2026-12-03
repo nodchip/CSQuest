@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {meetingAgendaAndDependentWork} from '../src/workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule";
+ const trials=[[[["run"],"開始から11時間後"],[["people:two","run"],"開始から8時間後"],[["map:flood","run"],"開始から10時間後"]],[[["run"],"8時間後に集まるが"],[["note:wait","run"],"いつ集まるか決められない"],[["note:full","run"],"開始から10時間後に集まる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
