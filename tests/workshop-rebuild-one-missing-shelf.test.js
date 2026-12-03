@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRebuildOneMissingShelfTrials} from '../src/workshop-rebuild-one-missing-shelf.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-rebuild-one-missing-shelf";
+ const trials=[[[["run"],"読めた記録 なし"],[["plan:separate","run"],"読めた記録 銅が八つ"],[["fault:mistake","run"],"読めた記録 間違った値"],[["plan:prior","run"],"読めた記録 銅が四つ"]],[[["flipA","check","run"],"分かる元の組 1通り"],[["loseSeal","flipP","check","run"],"候補の確認札 印あり"],[["loseBoth","flipB","check","run"],"候補の左札 印なし、候補の右札 印あり"],[["flipA","flipB","check","run"],"候補の左札 印あり、候補の右札 印なし"]],[[["run"],"記録に使える量 200、読み続けられるか 読めない"],[["loss:split","run"],"読み続けられるか 読める"],[["mode:one","run"],"記録に使える量 300、読み続けられるか 読めない"],[["mode:two","run"],"記録に使える量 200、読み続けられるか 読める"]],[[["run"],"前の版を読み直す 読めない"],[["backup:yes","run"],"前の版を読み直す 読める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

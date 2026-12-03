@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSendTheSameOrderWithoutDoublingItTrials} from '../src/workshop-send-the-same-order-without-doubling-it.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-the-same-order-without-doubling-it";
+ const trials=[[[["run"],"注文が届いたか 届いた"],[["fault:locker","run"],"注文が届いたか 届かなかった"],[["plan:other","run"],"注文が届いたか 届いた"]],[[["send","lose","run"],"送り手に届いた返事 まだ届いていない、台帳の数 6"],[["retry","run"],"送り手に届いた返事 同じ注文は記録済み、台帳の数 6"],[["alter","run"],"送り手に届いた返事 同じ番号でも中身が違う、台帳の数 6"]],[[["run"],"仕事の返事 返事が届いた"],[["fault:stalled","plan:restart","run"],"仕事の返事 止まった係だけ再開した"],[["fault:lost","plan:backup","run"],"仕事の返事 控えの時点から再開した"]],[[["run"],"再開時に読めた数 8"],[["plan:retry","run"],"再開時に読めた数 読めない"],[["plan:backup","run"],"再開時に読めた数 6"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/返事が遅れた注文を、二重に数えずに届け直す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-send-the-same-order-without-doubling-it-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-send-the-same-order-without-doubling-it-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose a recovery for transient and persistent faults";
-   await answer([0]);await mustShow("長い故障なら、別の装置へ切り替える方法も考えます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("どの条件で時間と場所を使うか区別できました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("何度頼まれても同じ一件だけを確定できました。");await check();
-   await answer([1]);await mustShow("異なる異常で役に立つ方法と、その範囲を選べました。");await check();
-   await answer([2]);await mustShow("使う資源と、故障のときに必要な再開条件を比較できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("依頼の番号や内容を確認"))throw Error('lesson missing');
+   const id="workshop-send-the-same-order-without-doubling-it",lesson="一時的な失敗には再試行、機器が長く停止する場合には独立した資源への切替えやバックアップからの復元を使えます",trials=[[[["run"],"注文が届いたか 届いた"],[["fault:locker","run"],"注文が届いたか 届かなかった"],[["plan:other","run"],"注文が届いたか 届いた"]],[[["send","lose","run"],"送り手に届いた返事 まだ届いていない、台帳の数 6"],[["retry","run"],"送り手に届いた返事 同じ注文は記録済み、台帳の数 6"],[["alter","run"],"送り手に届いた返事 同じ番号でも中身が違う、台帳の数 6"]],[[["run"],"仕事の返事 返事が届いた"],[["fault:stalled","plan:restart","run"],"仕事の返事 止まった係だけ再開した"],[["fault:lost","plan:backup","run"],"仕事の返事 控えの時点から再開した"]],[[["run"],"再開時に読めた数 8"],[["plan:retry","run"],"再開時に読めた数 読めない"],[["plan:backup","run"],"再開時に読めた数 6"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-send-the-same-order-without-doubling-it.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("返事がなくても、向こうで仕事が済んでいることがあるんだね。同じ札を送るときは、番号も中身も変えないようにするよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
