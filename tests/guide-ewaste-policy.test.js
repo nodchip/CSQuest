@@ -18,8 +18,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='guide-ewaste-policy';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).find(group=>group.id==='local-30')?.available.includes(id)??false;
- assert.equal(visible(["guide-mentored-work","guide-credentials-codes"]),false);
- assert.equal(visible(["guide-mentored-work","guide-credentials-codes","guide-technology-values"]),true);
+ assert.equal(visible(["guide-platform-budgets","guide-platform-io"]),false);
+ assert.equal(visible(["guide-platform-budgets","guide-platform-io","guide-technology-values"]),true);
  assert.equal(newEntrances[id].scenarios.length,7);
  Object.values(guideEwastePolicyTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

@@ -1796,7 +1796,8 @@ function setupMidQuestNavigation(region){
   if(!group){
    panel.innerHTML=`<h1>${placeName}の依頼</h1><p>手伝いたいことを選びましょう。</p><p>✓ は、その種類の依頼をすべて達成した印です。</p><div class="quest-nav-list"></div><button id="windmill-menu-back">← ${placeName}へ戻る</button>`;
    const list=panel.querySelector('.quest-nav-list');
-   const visibleGroups=availableGroups.filter(g=>g.available.length||g.complete),pageSize=5;
+   const visibleGroups=availableGroups.filter(g=>g.available.length||g.complete)
+    .sort((a,b)=>Number(b.remaining>0)-Number(a.remaining>0)),pageSize=5;
    if(availableGroups.length<groups.length){const hint=document.createElement('p');hint.textContent='お手伝いを進めると、ほかの相談も届きます。';list.before(hint);}
    visibleGroups.slice(groupPage*pageSize,(groupPage+1)*pageSize).forEach(g=>{
     const button=document.createElement('button');button.className='quest-nav-card'+(g.complete?' is-complete':'');

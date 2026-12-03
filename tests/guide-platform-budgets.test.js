@@ -50,10 +50,10 @@ test('each stage accepts exactly the reviewed plan',()=>{
  }
 });
 
-test('the devices quest comes after the two public-advice quests and survives older saves',()=>{
+test('the devices quest comes after trying the current notices and survives older saves',()=>{
  const available=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,true),questGroupPlans.guide,done)
   .flatMap(group=>group.available);
- assert(!available(['guide-privacy']).includes('guide-platform-budgets'));
- assert(available(['guide-privacy','guide-release-duty']).includes('guide-platform-budgets'));
+ assert(!available(['guide-access']).includes('guide-platform-budgets'));
+ assert(available(['guide-access','guide-observe']).includes('guide-platform-budgets'));
  assert(available(['guide-platform-budgets']).includes('guide-platform-budgets'));
 });

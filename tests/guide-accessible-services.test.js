@@ -18,8 +18,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='guide-accessible-services';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).find(group=>group.id==='local-36')?.available.includes(id)??false;
- assert.equal(visible(["guide-river-observations","guide-context-directions"]),false);
- assert.equal(visible(["guide-river-observations","guide-context-directions","guide-notice-exposure"]),true);
+ assert.equal(visible(["guide-access","guide-observe"]),false);
+ assert.equal(visible(["guide-access","guide-observe","guide-notice-exposure"]),true);
  assert.equal(newEntrances[id].scenarios.length,6);
  Object.values(guideAccessibleServicesTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

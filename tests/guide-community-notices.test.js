@@ -18,10 +18,10 @@ test('四人の声を区別し、二つの通行案内を受け入れる',()=>{
  assert.equal(alternatives.run([3]).ok,false);
 });
 
-test('提案の根拠と調査を終えてから開き、七つの場面で判定を照合する',()=>{
+test('案内の公開と訂正を終えてから開き、七つの場面で判定を照合する',()=>{
  const id='guide-community-notices';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).flatMap(group=>group.available).includes(id);
- const prerequisites=['guide-study-plan','guide-notice-arguments'];
+ const prerequisites=['guide-privacy','guide-release-duty'];
  assert.equal(visible(prerequisites.slice(0,1)),false);
  assert.equal(visible(prerequisites),true);
  assert.equal(newEntrances[id].scenarios.length,7);

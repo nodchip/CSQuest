@@ -22,8 +22,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='guide-incident-evidence';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).find(group=>group.id==='local-62')?.available.includes(id)??false;
- assert.equal(visible(["guide-festival-cultures","guide-trusted-reports"]),false);
- assert.equal(visible(["guide-festival-cultures","guide-trusted-reports","guide-service-continuity"]),true);
+ assert.equal(visible(["guide-travel-data","guide-private-reports"]),false);
+ assert.equal(visible(["guide-travel-data","guide-private-reports","guide-service-continuity"]),true);
  assert.equal(newEntrances[id].scenarios.length,6);
  Object.values(guideIncidentEvidenceTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

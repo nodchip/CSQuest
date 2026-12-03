@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -53,9 +53,9 @@ async page=>{
    if((await report.getByRole('cell',{name:'届く',exact:true}).count())!==3)throw Error('combined channels did not reach all three');
    await check();
    stage=' dates, source and formal presentation';
-   await answer([1]);await mustShow('午後か午前か');await check();
+   await answer([1]);await mustShow('4月5日と5月4日');await mustShow('午後か午前か');await check();
    await choice(1).click();await answer([0]);await check();
-   await answer([0]);await mustShow('再開を断定');await check();
+   await answer([0]);await mustShow('荷車を点検する時刻');await mustShow('再開を断定');await check();
    await choice(0).click();await answer([1]);await mustShow('情報源');await check();
    await answer([2,0,1]);await mustShow('発表の文字記録');await check();
    await answer([2]);await mustShow('同じ条件が届きます');await check();

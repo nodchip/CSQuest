@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -50,11 +50,14 @@ async page=>{
    for(const index of [0,1,3,4,2])await choice(index).click();
    await choice(0).focus();await p.keyboard.press('Space');await choice(1).click();await resume();
    if(!(await choice(0).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('BFS order not saved');
-   await answer([2,3,4]);await mustShow('距離が 0、1、2');await check();
+   await answer([2,3,4]);await mustShow('通る道が 0、1、2 本');await check();
    await answer([0,1,3,4,2]);await mustShow('最後の分かれ道');await check();
-   await answer([0]);
+   await answer([1]);await mustShow('３本使う道に着いてしまいます');
+   await check();
+   if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('depth-first route counted as the shortest');
+   await choice(1).click();await answer([0]);
    const search=report.getByRole('table',{name:'探索の結果'});
-   if((await search.getByRole('rowheader').allTextContents()).join(',')!=='幅優先,深さ優先')throw Error('both search rows missing');
+   if((await search.getByRole('rowheader').allTextContents()).join(',')!=='近い場所から訪ねる,枝の奥までたどる')throw Error('both search rows missing');
    await check();
    stage='binary tree models, proof and counting';
    await answer([2,0,1]);await mustShow('根 A の位置');await check();

@@ -17,11 +17,11 @@ test('三つの理由、二地区の希望、二種類の法文書を区別す�
  assert.equal(guidePrivacyContextTrials.assembly.run([1]).ok,false);
 });
 
-test('通過記録と伝言の後に開き、六場面の判断を照合する',()=>{
+test('案内の調べ方と根拠を確かめた後に開き、六場面の判断を照合する',()=>{
  const id='guide-privacy-context';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).flatMap(group=>group.available).includes(id);
- assert.equal(visible(['guide-travel-data']),false);
- assert.equal(visible(['guide-travel-data','guide-private-reports']),true);
+ assert.equal(visible(['guide-study-plan']),false);
+ assert.equal(visible(['guide-study-plan','guide-notice-arguments']),true);
  assert.equal(newEntrances[id].scenarios.length,6);
  Object.values(guidePrivacyContextTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

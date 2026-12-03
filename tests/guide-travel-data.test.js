@@ -13,11 +13,11 @@ test('継続する番号の記録と地点別の通過回数を区別する',()=
  assert.equal(guideTravelDataTrials.reduce.run([0]).ok,true);
 });
 
-test('資料と引き継ぎを揃えてから開き、六つの場面で判定を照合する',()=>{
+test('案内の公開と訂正を終えてから開き、六つの場面で判定を照合する',()=>{
  const id='guide-travel-data';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).flatMap(group=>group.available).includes(id);
- assert.equal(visible(['guide-technical-manual']),false);
- assert.equal(visible(['guide-technical-manual','guide-relay-team']),true);
+ assert.equal(visible(['guide-privacy']),false);
+ assert.equal(visible(['guide-privacy','guide-release-duty']),true);
  assert.equal(newEntrances[id].scenarios.length,6);
  Object.values(guideTravelDataTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

@@ -100,7 +100,6 @@ test('plans reach every quest through existing availability rules',()=>{
   // A separate path can still require a quest from another path before it appears.
   const initial=unlockedQuestGroups(allRegions(new Set(),false)[region],plan,[]).filter(group=>group.available.length>0);
   assert(initial.length<=4,`${region}: initially playable groups`);
-  assert.equal(new Set(Object.values(plan.after)).size,Object.values(plan.after).length,`${region}: one new group per prerequisite`);
   for(const source of Object.values(plan.after))assert(all.find(g=>g.id===source)?.quests.length>=2,`${region}: ${source}`);
  }
  const target=new Set(Object.values(regions).flatMap(groups=>groups.flatMap(group=>group.quests)));

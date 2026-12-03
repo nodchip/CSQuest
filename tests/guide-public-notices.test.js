@@ -18,11 +18,11 @@ test('批判・個人の記録・異議を区別し、確認と説明を順に�
  assert.equal(trials.appeal.run([2]).ok,false);
 });
 
-test('集まりと調査を終えた後に開き、七場面で判定を照合する',()=>{
+test('案内係と手引きを引き継いだ後に開き、七場面で判定を照合する',()=>{
  const id='guide-public-notices';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).flatMap(group=>group.available).includes(id);
- assert.equal(visible(['guide-privacy-context']),false);
- assert.equal(visible(['guide-privacy-context','guide-research-privacy']),true);
+ assert.equal(visible(['guide-relay-team']),false);
+ assert.equal(visible(['guide-relay-team','guide-technical-manual']),true);
  assert.equal(newEntrances[id].scenarios.length,7);
  Object.values(guideModerationTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

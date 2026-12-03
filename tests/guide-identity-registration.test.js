@@ -24,8 +24,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='guide-identity-registration';
  const visible=done=>unlockedQuestGroups(lateRegionQuestGroups('guide',done,false),questGroupPlans.guide,done).find(group=>group.id==='local-52')?.available.includes(id)??false;
- assert.equal(visible(["guide-message-market","guide-workforce-access"]),false);
- assert.equal(visible(["guide-message-market","guide-workforce-access","guide-attention-consent"]),true);
+ assert.equal(visible(["guide-notice-exposure","guide-accessible-services"]),false);
+ assert.equal(visible(["guide-notice-exposure","guide-accessible-services","guide-attention-consent"]),true);
  assert.equal(newEntrances[id].scenarios.length,6);
  Object.values(guideIdentityRegistrationTrials).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

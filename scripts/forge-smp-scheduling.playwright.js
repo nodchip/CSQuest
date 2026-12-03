@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -45,7 +45,8 @@ async page=>{
    await claim('終わるまで 4 刻','終わるまで 3 刻','終わるまで 6 刻');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('slower placement accepted');
    await choose([0,1]);await trial();await claim('A は控えを使って２刻');await check();
-   await choose([1]);await trial();await claim('炉 2 が D を開始','炉 2 が C を開始','終わるまで 6 刻','炉１だけなら 10 刻');await check();
+   await choose([0]);await trial();await claim('炉１だけなら４＋２＋２＋２で10刻','全て終わるまで 10 刻');await check();
+   await choose([0,1]);await trial();await claim('炉 2 が D を開始','炉 2 が C を開始','終わるまで 6 刻','炉１だけなら 10 刻');await check();
    await choose([0]);await trial();await claim('2 刻','3 刻');await check();
    await choose([1]);await trial();await claim('割り当てられません','5 刻');await check();
    await choose([1]);await resume();

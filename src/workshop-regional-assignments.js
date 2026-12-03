@@ -25,6 +25,11 @@ export const workshopGroupPlacements = {
   'curriculum-spd-embedded': {region:'windmill',person:'toma',title:'風車のそばの灯りと合図を動かす'},
   'curriculum-spd-sep-game': {region:'city',person:'mina',title:'祭りで遊ぶ人と作る人の支度をする'},
   'curriculum-spd-sep-interactive': {region:'guide',person:'marta',title:'案内を作る係と、知らせを確かめる窓口を決める'},
+  'build-the-circuits-that-run-the-workshop': {region:'forge',person:'akari',title:'鍛冶街の道具へ合図を送る'},
+  'see-how-the-workshop-runs-its-instructions': {region:'forge',person:'akari',title:'鍛冶街の計算台を一手ずつ動かす'},
+  'choose-the-workshops-machines-under-real-limits': {region:'forge',person:'akari',title:'火と時間に合わせて使う台を選ぶ'},
+  'trust-the-workshop-copy': {region:'valley',person:'yuno',title:'谷に預けた写しを取り出す'},
+  'connect-the-workshops-devices-without-losing-work': {region:'sky',person:'alto',title:'途切れても知らせが届く道をつなぐ'},
 };
 
 export const workshopQuestPlacements = new Map(
@@ -41,9 +46,10 @@ export const regionalWorkshopChains = {
   garden: [['curriculum-git-rendering', 'curriculum-git-shading'], ['curriculum-git-image']],
   tailor: [['curriculum-git-animation'], ['curriculum-hci-design']],
   guide: [['curriculum-hci-user', 'curriculum-hci-evaluation'], ['curriculum-hci-accessibility', 'curriculum-hci-sep'], ['curriculum-spd-sep-interactive']],
-  forge: [['curriculum-git-physical']],
+  forge: [['curriculum-git-physical'], ['build-the-circuits-that-run-the-workshop','see-how-the-workshop-runs-its-instructions','choose-the-workshops-machines-under-real-limits']],
+  valley: [['trust-the-workshop-copy']],
   windmill: [['curriculum-spd-embedded']],
   river: [['curriculum-git-simulation']],
-  sky: [['curriculum-sec-crypto']],
+  sky: [['curriculum-sec-crypto'], ['connect-the-workshops-devices-without-losing-work']],
   mist: [['curriculum-sec-forensics']],
 };

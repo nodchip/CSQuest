@@ -85,3 +85,24 @@ test('completing two observation requests opens the next group of experiments', 
   assert.ok(!visible(requests.slice(0,1)).includes(advanced));
   assert.ok(visible(requests.slice(0,2)).includes(advanced));
 });
+
+test('the notice office opens related routes from both starting groups',()=>{
+  const groups=allQuestGroups({completed:[],executed:true},true).guide;
+  const visible=completed=>new Set(unlockedQuestGroups(groups,questGroupPlans.guide,completed).map(group=>group.id));
+  assert.ok(!visible(['guide-access']).has('local-6'));
+  const traveller=visible(['guide-access','guide-observe']);
+  for(const id of ['local-6','local-36','usability'])assert.ok(traveller.has(id),id);
+  for(const id of ['local-20','local-30','local-40','local-50'])assert.ok(!traveller.has(id),id);
+  const local=visible(['guide-privacy','guide-release-duty']);
+  for(const id of ['local-14','local-20','local-40'])assert.ok(local.has(id),id);
+  for(const id of ['local-6','local-36','local-62'])assert.ok(!local.has(id),id);
+});
+
+test('two forge circuit requests open the instruction practice in the forge',()=>{
+  const groups=allQuestGroups({completed:[],executed:true},true).forge;
+  const requests=groups.find(group=>group.id==='build-the-circuits-that-run-the-workshop').quests;
+  const advanced='see-how-the-workshop-runs-its-instructions';
+  const visible=completed=>unlockedQuestGroups(groups,questGroupPlans.forge,completed).some(group=>group.id===advanced);
+  assert.equal(visible(requests.slice(0,1)),false);
+  assert.equal(visible(requests.slice(0,2)),true);
+});
