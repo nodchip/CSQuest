@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAskTheSystemThroughItsInterfaceTrials} from '../src/workshop-ask-the-system-through-its-interface.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-ask-the-system-through-its-interface";
+ const trials=[[[["run"],"受け取った写し ABCD"],[["desk:loan","run"],"受け取った写し AB"],[["desk:count","run"],"戻った数 2"]],[[["run"],"帳面を読めた"],[["book:missing","run"],"見つからない知らせ札"],[["desk:all","run"],"見つからないと書いた便り"]],[[["run"],"集計係が仕事を始めた"],[["task:open","run"],"帳面の貸出札を受け取った"],[["task:drawer","run"],"新しい引き出しを使える"],[["task:send","run"],"別の係に知らせが届いた"]],[[["advance","run"],"書庫へ出した使い 0通"],[["borrow","advance","advance","advance","run"],"書庫へ出した使い 3通"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
