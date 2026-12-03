@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAClockThatReturnsTheBenchTrials} from '../src/workshop-a-clock-that-returns-the-bench.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-a-clock-that-returns-the-bench";
+ const trials=[[[["run"],"台が空いた拍 2拍"],[["mode:batch","run"],"台が空いた拍 2拍"],[["mode:share","run"],"台が空いた拍 0拍"]],[[["advance","advance","advance","run"],"短い仕事 0手"],[["keeper","advance","advance","run"],"次は短い仕事"],[["advance","run"],"短い仕事 1手"]],[[["run"],"道具ごとの引き出し 共通の引き出し"],[["drawer:mapped","run"],"甲は奥の2番、乙は奥の5番"]],[[["run"],"終わった仕事 1件"],[["plan:two","run"],"終わった仕事 2件"],[["plan:follow","run"],"終わった仕事 1件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
