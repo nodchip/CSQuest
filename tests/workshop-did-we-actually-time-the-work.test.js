@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopDidWeActuallyTimeTheWorkTrials} from '../src/workshop-did-we-actually-time-the-work.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-did-we-actually-time-the-work";
+ const trials=[[[["run"],"進めた計算 8拍"],[["machine:optimized","run"],"進めた計算 0拍"],[["use:consume","run"],"進めた計算 8拍"]],[[["run"],"一回あたり 3拍"],[["count:10","run"],"一回あたり 1.2拍"]],[[["run"],"甲 5拍"],[["order:b","run"],"乙 5拍"],[["start:warm","run"],"甲 2拍"]],[[["run"],"時計の時間 2拍"],[["span:visitor","run"],"時計の時間 9拍"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
