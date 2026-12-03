@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCheckThePublicRepairNoticeTrials} from '../src/workshop-check-the-public-repair-notice.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-public-repair-notice";
+ const trials=[[[["post","run"],"工房で動く道具 まだ前のまま"],[["verify","deliver","run"],"工房で動く道具 まだ前のまま"],[["apply","run"],"工房で動く道具 修理した道具"]],[[["run"],"工房の道具 修理前"],[["source:elm","run"],"工房の道具 修理前"],[["tool:updated","run"],"工房の道具 楡の二番に直しが入っている"]],[[["run"],"渡した知らせ 公開済みの直しを工房の当番に届けた"],[["case:new","route:maker","run"],"渡した知らせ 新しい疑いを道具の作り手に伝えた"],[["case:regression","route:test","run"],"渡した知らせ 修理後にできなくなった仕事を試験係に伝えた"]],[[["run"],"修理は効いた はい、いつもの布を裁てる いいえ"],[["candidate:adapted","run"],"修理は効いた はい、いつもの布を裁てる はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

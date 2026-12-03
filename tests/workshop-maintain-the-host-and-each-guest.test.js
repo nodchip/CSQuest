@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMaintainTheHostAndEachGuestTrials} from '../src/workshop-maintain-the-host-and-each-guest.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-maintain-the-host-and-each-guest";
+ const trials=[[[["start","run"],"並べた記録 共同で作る知らせ"],[["draft","terms","run"],"並べた記録 共同で作る知らせ、最初の土台、配り方の変更"]],[[["run"],"修理の知らせ 取り込み済み"],[["supplier:cedar","run"],"修理の知らせ 試験中"]],[[["host","run"],"建物の土台 新しくなった、東の部屋 前のまま、西の部屋 前のまま"],[["east","run"],"建物の土台 新しくなった、東の部屋 新しくなった、西の部屋 前のまま"]],[[["run"],"手入れが残る場所 東の部屋、西の部屋"],[["scope:east","run"],"手入れが残る場所 西の部屋"],[["scope:all","run"],"手入れが残る場所 なし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

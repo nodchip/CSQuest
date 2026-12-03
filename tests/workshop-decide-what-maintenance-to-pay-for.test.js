@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopDecideWhatMaintenanceToPayForTrials} from '../src/workshop-decide-what-maintenance-to-pay-for.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-decide-what-maintenance-to-pay-for";
+ const trials=[[[["run"],"必要な銀貨 0枚、工房での修理 係に頼めない"],[["plan:paid","run"],"必要な銀貨 3枚、工房での修理 係に頼める"]],[[["run"],"返事まで 2刻、直しを使えるまで 7刻"],[["test:long","run"],"返事まで 2刻、直しを使えるまで 10刻"]],[[["run"],"結果 知らせを受け取ったが、試す人がいない"],[["plan:review","run"],"結果 直しを見本で試せた"],[["plan:apply","run"],"結果 工房の道具で仕事まで試せた"]],[[["run"],"足りない条件 夜の受付がない"],[["plan:night","run"],"足りない条件 古い道具が対象外"],[["plan:old","run"],"足りない条件 なし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
