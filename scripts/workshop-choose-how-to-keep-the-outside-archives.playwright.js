@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/回る棚と動かない棚のどちらに記録を置くか/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-how-to-keep-the-outside-archives-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-how-to-keep-the-outside-archives-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare modeled HDD and SSD delays under two storage requirements";
-   await answer([1]);await mustShow("SSDには、磁気ヘッドに対応する回転機構がありません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("部品の違いを見つけ、同じ論理番号でも物理的な処理が違うことが分かりました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("仕事の大きさと、準備の時間で速さの差が変わることを比べられました。");await check();
-   await answer([2]);await mustShow("二つの倉庫が求める条件を分け、説明できる選び方になりました。");await check();
-   await answer([0]);await mustShow("二つの装置を使う時に、どんな仕事と前提に合うかを調べられました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("準備時間が全体に与える影響が違います"))throw Error('lesson missing');
+   const id="workshop-choose-how-to-keep-the-outside-archives",lesson="HDDは磁気ディスクの回転とヘッドの移動を使います",trials=[[[["run"],"数が書かれた所 1列目の1番"],[["position:far","run"],"数が書かれた所 2列目の3番"],[["archive:page","run"],"数が書かれた所 仕切り3の札3"],[["position:first","run"],"数が書かれた所 仕切り1の札3"]],[[["run"],"全部の時間 12.187刻"],[["load:large","run"],"全部の時間 347.711刻"],[["archive:page","run"],"全部の時間 134.318刻"],[["load:few","run"],"全部の時間 0.108刻"]],[[["run"],"求められた条件に合った"],[["archive:page","run"],"台帳が収まらない、予算を越える"],[["place:desk","run"],"求められた条件に合った"],[["archive:turn","run"],"読むまでに1刻以上待つ"]],[[["break","restore","run"],"元の棚から読めた数 読めない"],[["reset","write","copy","break","restore","run"],"元の棚から読めた数 9"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-how-to-keep-the-outside-archives.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じ読取りでも、待たずに小さな札を読む仕事と、束を広げて読む仕事では棚の向き不向きがあったね。どちらも写しから戻せるか確かめられたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

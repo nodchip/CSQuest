@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {controlCardEachStep} from '../src/workshop-read-a-control-card-at-each-step.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-a-control-card-at-each-step";
+ const trials=[[[["run"],"途中の石 10、答えの石 まだ書いていない"],[["phase:second","run"],"答えの石 10"],[["op:sub","run"],"答えの石 4"],[["phase:first","run"],"途中の石 4、答えの石 まだ書いていない"]],[[["zero","one","run"],"答えの石 10"],[["sub","zero","run"],"違う札を読もうとしたか 読まなかった"],[["two","three","run"],"答えの石 4"]],[[["run"],"答えの石 10"],[["op:sub","run"],"答えの石 4"],[["op:invalid","run"],"答えの石 変わらない"],[["kind:micro","run"],"答えの石 変わらない"],[["op:sub","run"],"答えの石 4"],[["op:add","run"],"答えの石 10"]],[[["run"],"答えを書いた石 10"],[["rule:skip","run"],"答えを書いた石 書かなかった"],[["rule:correct","run"],"引き算の答えとして使えるか 使える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

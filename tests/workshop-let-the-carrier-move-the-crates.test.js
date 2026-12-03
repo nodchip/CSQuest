@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {carrierMoveCrates} from '../src/workshop-let-the-carrier-move-the-crates.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-let-the-carrier-move-the-crates";
+ const trials=[[[["run"],"送り先の棚 ABCD"],[["length:5","run"],"送り先の棚 ・・・・"],[["length:4","direction:wrong","run"],"この向きと枚数では受け付けられない"]],[[["order","read","run"],"終わりの知らせ まだ確認していない"],[["other","run"],"いま棚にある札 AB・・"],[["block","run"],"運んでいる刻 3、いま棚にある札 AB・・"],[["other","read","run"],"いま棚にある札 ABCD"]],[[["run"],"送り先の棚 ABCD"],[["permit:some","run"],"送り先の棚 ABCX"],[["permit:more","run"],"送り先の棚 ・・・X"],[["permit:back","run"],"決めた向きと範囲を守るため運ばなかった"]],[[["run"],"係が五刻までに終えた別の仕事 まだ手を付けていない"],[["who:carrier","run"],"札の数え直し、別の荷の控え"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

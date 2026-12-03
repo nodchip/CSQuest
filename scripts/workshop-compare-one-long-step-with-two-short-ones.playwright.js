@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ計算を、一刻と二刻に分けて動かす/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compare-one-long-step-with-two-short-ones-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compare-one-long-step-with-two-short-ones-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare ranked timing and state from single-cycle and phased implementations";
-   await answer([1]);await mustShow("書いてよい場所は命令ごとに指定します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("何を読み、計算して何を更新するか、命令ごとに決められました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("操作の結果と、命令が進む時刻を分けて比べました。");await check();
-   await answer([2]);await mustShow("同じ仕事でも、数える刻とその長さを掛けて比べられました。");await check();
-   await answer([1]);await mustShow("それぞれの計算台に共通する結果と、実装で変わる条件を報告できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("途中の値を保持しながら複数の刻で処理する方式を作れます"))throw Error('lesson missing');
+   const id="workshop-compare-one-long-step-with-two-short-ones",lesson="単一サイクルのデータパスは一つのクロックで命令を進め、二サイクルの例では取り出しと実行を分けます",trials=[[[["tick","run"],"作業皿の数 6、結果の棚の数 0"],[["tick","run"],"作業皿の数 9、結果の棚の数 0"],[["tick","run"],"進めた刻 3"],[["tick","tick","run"],"結果の棚の数 9、進めた刻 5"]],[[["run"],"進めた刻 5、作業皿の数 9"],[["bench:double","run"],"進めた刻 10、作業皿の数 9"],[["source:high","run"],"進めた刻 8、作業皿の数 0"],[["bench:single","run"],"進めた刻 4、作業皿の数 0"]],[[["run"],"終わるまでの長さ 30目盛り"],[["bench:slower","run"],"終わるまでの長さ 35目盛り"],[["bench:faster","run"],"終わるまでの長さ 20目盛り"]],[[["job:carry","run"],"二枚目が仕事を始めた刻 3刻"],[["bench:overlap","job:own","run"],"二枚目が仕事を始めた刻 2刻"],[["job:carry","run"],"先の札の数を待ったか 一刻待った"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-one-long-step-with-two-short-ones.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("仕事の刻を数えるだけでは、どっちが早いか決まらなかったね。しかも前の答えが必要なら、札を重ねて読んでも待たなきゃいけなかったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

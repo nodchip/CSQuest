@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deepCalculationLine} from '../src/workshop-choose-how-deep-the-calculation-line-goes.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-how-deep-the-calculation-line-goes";
+ const trials=[[[["run"],"終了までに進めた刻 11、時計で測った長さ 17.6目盛り"],[["layout:six","run"],"終了までに進めた刻 13、時計で測った長さ 14.3目盛り"]],[[["run"],"時計で測った長さ 17.6目盛り"],[["errors:3","run"],"時計で測った長さ 27.2目盛り"],[["layout:six","run"],"時計で測った長さ 27.5目盛り"],[["errors:0","run"],"時計で測った長さ 14.3目盛り"]],[[["run"],"いまの仕事 Aの数を待つ"],[["job:free","run"],"いまの仕事 始められる"],[["time:5","run"],"仕事が使う数 別の棚の数"],[["job:dependent","run"],"仕事が使う数 届いたAの数"]],[[["run"],"時計で測った長さ 17.6目盛り"],[["tasks:busy","run"],"時計で測った長さ 28.8目盛り"],[["layout:six","run"],"時計で測った長さ 28.6目盛り"],[["tasks:easy","run"],"時計で測った長さ 14.3目盛り"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

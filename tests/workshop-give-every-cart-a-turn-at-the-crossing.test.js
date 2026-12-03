@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cartTurnAtCrossing} from '../src/workshop-give-every-cart-a-turn-at-the-crossing.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-give-every-cart-a-turn-at-the-crossing";
+ const trials=[[[["run"],"橋を渡った荷車 A、A、A"],[["policy:round","run"],"橋を渡った荷車 A、B、C"]],[[["tick","run"],"渡った荷車 まだなし、次に渡れる荷車 A"],[["open","tick","run"],"渡った荷車 A、次に渡れる荷車 B"],[["tick","tick","run"],"渡った荷車 A、B、C"]],[[["run"],"Cが渡るまで 3刻"],[["pause:three","run"],"Cが渡るまで 6刻、その前に渡った回数 2"]],[[["run"],"八刻の間には渡れなかった"],[["plan:cycle","run"],"Bの荷が初めて渡った時刻 2刻"],[["plan:batch","run"],"Bの荷が初めて渡った時刻 5刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

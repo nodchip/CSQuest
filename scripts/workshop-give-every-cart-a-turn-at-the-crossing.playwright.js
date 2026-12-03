@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一本の道で、次に通る荷車を決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-give-every-cart-a-turn-at-the-crossing-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-give-every-cart-a-turn-at-the-crossing-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare fair arbitration after actual transfers with fixed priority";
-   await answer([1]);await mustShow("巡回はAの次にB、Cの順で通します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([2]);await mustShow("一つの道をどの順で譲るか、二つの方針の違いを確認しました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("候補に選ばれた刻と、実際に受取った刻を区別できました。");await check();
-   await answer([1]);await mustShow("順番の公平さと時計で測る待ち時間を分けました。");await check();
-   await answer([2]);await mustShow("工房で使う道の順番を決め、待たせる時間も確認できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("実際に転送できたことは分けて見ます"))throw Error('lesson missing');
+   const id="workshop-give-every-cart-a-turn-at-the-crossing",lesson="アービトレーションは競合する要求からバスを使う相手を選びます",trials=[[[["run"],"橋を渡った荷車 A、A、A"],[["policy:round","run"],"橋を渡った荷車 A、B、C"]],[[["tick","run"],"渡った荷車 まだなし、次に渡れる荷車 A"],[["open","tick","run"],"渡った荷車 A、次に渡れる荷車 B"],[["tick","tick","run"],"渡った荷車 A、B、C"]],[[["run"],"Cが渡るまで 3刻"],[["pause:three","run"],"Cが渡るまで 6刻、その前に渡った回数 2"]],[[["run"],"八刻の間には渡れなかった"],[["plan:cycle","run"],"Bの荷が初めて渡った時刻 2刻"],[["plan:batch","run"],"Bの荷が初めて渡った時刻 5刻"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-give-every-cart-a-turn-at-the-crossing.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("呼んだだけで、橋を渡ったことにはならなかったね。一台の荷を何個ずつ通すかでも、次の台を待たせる時間が変わったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

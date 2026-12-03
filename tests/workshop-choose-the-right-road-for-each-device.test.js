@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rightRoadForEachDevice} from '../src/workshop-choose-the-right-road-for-each-device.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-the-right-road-for-each-device";
+ const trials=[[[["run"],"棚から読み返した数 42"],[["action:write","run"],"棚から読み返した数 9"],[["spot:other","run"],"棚から読み返した数 9"],[["action:read","run"],"棚から読み返した数 16"]],[[["read","receive","run"],"読取りの答え 42"],[["ack","run"],"書いたという返事 まだ受け取っていない"],[["value","write","commit","ack","run"],"書いたという返事 受け取った"]],[[["run"],"温度を測る棒と灯りが同じ札に返事した"],[["symbol:two","run"],"温度を測る棒だけが返事した"],[["path:image","run"],"分かれ道の二番にある鏡"],[["symbol:old","run"],"分かれ道の一番にある文字の板"],[["path:ledger","run"],"根元の二番から表示の板に着いた"],[["symbol:two","run"],"根元の一番から記録庫に着いた"],[["path:memory","run"],"計算をした台の近くの棚"],[["symbol:old","run"],"別々の器具の入口に届いた"]],[[["run"],"同じ名札に二つの返事が来た"],[["issue:image","run"],"この場所からは原因が分からない"],[["part:branches","run"],"鏡は枝分かれの二番につながっている"],[["issue:reply","part:ack","run"],"書き付けをしたという札がまだ届いていない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

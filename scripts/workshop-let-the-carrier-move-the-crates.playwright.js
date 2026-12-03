@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷物を任せ、計算台は別の仕事を進める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-let-the-carrier-move-the-crates-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-let-the-carrier-move-the-crates-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="trace DMA setup, data transfer, bus stalls and completion without changing unauthorized buffers";
-   await answer([1]);await mustShow("転送する範囲を決め、別の領域を書き換えないようにします。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("渡す範囲と向きが合うことを確かめ、転送を頼めました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("道の混み具合と、CPUが別の仕事を進められる刻を区別できました。");await check();
-   await answer([2]);await mustShow("合わない指示で台帳が変わらないことを確認できました。");await check();
-   await answer([0]);await mustShow("荷物を運ぶ役と、CPUが同時にできる仕事を記録して比較できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("完了と必要な同期を確かめてから使います"))throw Error('lesson missing');
+   const id="workshop-let-the-carrier-move-the-crates",lesson="DMAはCPUが転送元、先、長さ、方向を設定し、転送機構が許可された領域内でデータを移します",trials=[[[["run"],"送り先の棚 ABCD"],[["length:5","run"],"送り先の棚 ・・・・"],[["length:4","direction:wrong","run"],"この向きと枚数では受け付けられない"]],[[["order","read","run"],"終わりの知らせ まだ確認していない"],[["other","run"],"いま棚にある札 AB・・"],[["block","run"],"運んでいる刻 3、いま棚にある札 AB・・"],[["other","read","run"],"いま棚にある札 ABCD"]],[[["run"],"送り先の棚 ABCD"],[["permit:some","run"],"送り先の棚 ABCX"],[["permit:more","run"],"送り先の棚 ・・・X"],[["permit:back","run"],"決めた向きと範囲を守るため運ばなかった"]],[[["run"],"係が五刻までに終えた別の仕事 まだ手を付けていない"],[["who:carrier","run"],"札の数え直し、別の荷の控え"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-let-the-carrier-move-the-crates.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("向きと枠を決めたから、別の札を上書きせずに済んだね。終わりの知らせが来るまでは、届いた分だけでそろったと思い込まなくてよかったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

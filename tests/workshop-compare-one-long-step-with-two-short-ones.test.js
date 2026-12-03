@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {oneLongStepTwoShortOnes} from '../src/workshop-compare-one-long-step-with-two-short-ones.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-one-long-step-with-two-short-ones";
+ const trials=[[[["tick","run"],"作業皿の数 6、結果の棚の数 0"],[["tick","run"],"作業皿の数 9、結果の棚の数 0"],[["tick","run"],"進めた刻 3"],[["tick","tick","run"],"結果の棚の数 9、進めた刻 5"]],[[["run"],"進めた刻 5、作業皿の数 9"],[["bench:double","run"],"進めた刻 10、作業皿の数 9"],[["source:high","run"],"進めた刻 8、作業皿の数 0"],[["bench:single","run"],"進めた刻 4、作業皿の数 0"]],[[["run"],"終わるまでの長さ 30目盛り"],[["bench:slower","run"],"終わるまでの長さ 35目盛り"],[["bench:faster","run"],"終わるまでの長さ 20目盛り"]],[[["job:carry","run"],"二枚目が仕事を始めた刻 3刻"],[["bench:overlap","job:own","run"],"二枚目が仕事を始めた刻 2刻"],[["job:carry","run"],"先の札の数を待ったか 一刻待った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
