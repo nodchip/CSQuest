@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの工房を動かす機械を、誰が管理するか決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-who-runs-the-virtual-machine-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-who-runs-the-virtual-machine-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="identify what a hypervisor must mediate";
-   await answer([0]);await mustShow("実機と各ゲストの設定を分けて管理します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("仮想機械と実機の間で仲介する役割を分けました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("構成ごとに、CPUと装置の役割を分けられました。");await check();
-   await answer([0]);await mustShow("命令の変換と、ハードウェアを使った実行の役割を選べました。");await check();
-   await answer([1]);await mustShow("利用できる条件と、測定した範囲を区別できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("LinuxのKVMと組み合わせて"))throw Error('lesson missing');
+   const id="workshop-choose-who-runs-the-virtual-machine",lesson="ハイパーバイザーはゲストごとの仮想CPUの状態を保存・復元し、記憶や装置の割当てを仲介します",trials=[[[["work","switch","work","run"],"琥珀の控え 1、青の控え 2"],[["switch","work","run"],"琥珀の控え 2、青の控え 2"]],[[["run"],"台の割当て 台のそばの管理人"],[["layout:host","run"],"台の割当て 建物を管理する係"],[["layout:parts","run"],"道具の仕事 離れた道具係"]],[[["run"],"返事 図案の印を読めない"],[["engine:translate","run"],"返事 印を読み替えて動いた"],[["plan:local","engine:assisted","run"],"返事 台の助けを借りて動いた"]],[[["run"],"返事 今の工房では使えると確認できない"],[["support:shown","run"],"返事 台の助けは使えると確認できた"],[["tool:yes","run"],"返事 この模型の条件で仕事を始められた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-who-runs-the-virtual-machine.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("交代しても前の数から続けられたね。図案を受け取ったときは、工房の道具で読めるか確かめてから仕事を始めるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from '../src/workshop-measure-what-the-virtual-workroom-adds.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-what-the-virtual-workroom-adds";
+ const trials=[[[["run"],"全部の時間 1000刻"],[["mode:single","run"],"全部の時間 1320刻"],[["mode:grouped","run"],"全部の時間 1080刻"]],[[["run"],"合計 24、読み分けた印 0枚"],[["mode:read","run"],"合計 24、読み分けた印 12枚"],[["size:large","run"],"合計 80、読み分けた印 24枚"],[["mode:direct","run"],"合計 80"]],[[["run"],"時間が増える所 門番との往復"],[["job:memory","run"],"調べ直した案内 4件"],[["support:reuse","run"],"調べ直した案内 2件"],[["job:io","run"],"台に荷が届いた回数 1回"]],[[["run"],"最初の一件 3刻、全部の仕上がり 12刻"],[["mode:grouped","run"],"最初の一件 6刻、全部の仕上がり 9刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

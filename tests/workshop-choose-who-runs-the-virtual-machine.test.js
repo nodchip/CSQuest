@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopChooseWhoRunsTheVirtualMachineTrials} from '../src/workshop-choose-who-runs-the-virtual-machine.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-who-runs-the-virtual-machine";
+ const trials=[[[["work","switch","work","run"],"琥珀の控え 1、青の控え 2"],[["switch","work","run"],"琥珀の控え 2、青の控え 2"]],[[["run"],"台の割当て 台のそばの管理人"],[["layout:host","run"],"台の割当て 建物を管理する係"],[["layout:parts","run"],"道具の仕事 離れた道具係"]],[[["run"],"返事 図案の印を読めない"],[["engine:translate","run"],"返事 印を読み替えて動いた"],[["plan:local","engine:assisted","run"],"返事 台の助けを借りて動いた"]],[[["run"],"返事 今の工房では使えると確認できない"],[["support:shown","run"],"返事 台の助けは使えると確認できた"],[["tool:yes","run"],"返事 この模型の条件で仕事を始められた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
