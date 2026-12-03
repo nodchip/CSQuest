@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ordersByHowTheyRun} from '../src/workshop-sort-the-orders-by-how-they-run.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-sort-the-orders-by-how-they-run";
+ const trials=[[[["run"],"答えの札 19"],[["inputs:two","run"],"答えの札 19、22"],[["orders:two","inputs:one","run"],"答えの札 19、4"],[["inputs:two","run"],"答えの札 19、10"]],[[["run"],"五枚目の札 残っている"],[["tail:extend","run"],"となりの空き枠 余分な印で汚れた"],[["tail:count","run"],"書けた答え 18、19、20、21、22、となりの空き枠 空いたまま"]],[[["run"],"色の答え 18、19、20、21、在庫の答え まだない"],[["who:stock","run"],"色の答え まだない、在庫の答え 23"],[["who:both","run"],"色の答え 18、19、20、21、在庫の答え 23"]],[[["run"],"二組で行った作業 4回"],[["group:matched","run"],"二組で行った作業 2回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

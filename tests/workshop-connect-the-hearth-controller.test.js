@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {hearthController} from '../src/workshop-connect-the-hearth-controller.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-connect-the-hearth-controller";
+ const trials=[[[["fetch","run"],"開いた手順書 読んだ"],[["read","run"],"台に置いた温度 16度"],[["compare","run"],"20度より低いか 低い"],[["output","run"],"炉 火を入れた"]],[[["run"],"読むのにかかった時間 2刻"],[["layout:split","run"],"読むのにかかった時間 1刻"],[["layout:local","run"],"手順も数も手元の別々の控え"],[["copies:empty","run"],"読むのにかかった時間 2刻"]],[[["run"],"炉 火を入れた"],[["temp:19","run"],"炉 火を入れた"],[["temp:20","run"],"炉 火を止めた"],[["temp:24","run"],"炉 火を止めた"],[["temp:20","rule:through","run"],"20度で火を入れてしまった"]],[[["power","run"],"台に置いた温度 まだない"],[["fetch","read","compare","output","run"],"炉 火を入れた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

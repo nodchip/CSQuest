@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lineMustWait} from '../src/workshop-find-three-reasons-the-line-must-wait.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-three-reasons-the-line-must-wait";
+ const trials=[[[["run"],"四枚が仕上がった時刻 5、10、15、20刻"],[["flow:stages","run"],"四枚が仕上がった時刻 5、6、7、8刻"]],[[["run"],"最後の青の数 1"],[["use:arrive","run"],"足し算を始めた時刻 5刻、最後の青の数 3"],[["use:write","run"],"足し算を始めた時刻 6刻、最後の青の数 3"]],[[["run"],"指図のために待った時間 1刻"],[["request:later","run"],"指図のために待った時間 0刻"],[["ports:two","request:same","run"],"指図を取った時刻 4刻"]],[[["run"],"行き先との照合 正しい道だけが残った"],[["actual:right","run"],"左の札まで書いてしまった"],[["action:drop","run"],"取り下げた左の札 2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

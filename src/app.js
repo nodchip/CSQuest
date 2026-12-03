@@ -373,10 +373,6 @@ import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-po
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
-import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
-import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
-import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
-import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
@@ -1749,7 +1745,11 @@ function navigateAdventure(place){
  state.place=place;
  persist();render();focusNewView();window.scrollTo(0,0);
 }
-function dialogue(id,line){const who={lira:'リラ',nono:'ノノ',kaede:'カエデ',mizuho:'ミズホ',mina:'ミナ',sara:'サラ',ren:'レン',aoi:'アオイ',toma:'ゲン',sora:'ソラ',yuno:'ユノ',alto:'アルト',shino:'シノ',akari:'アカリ',haru:'ハル',nagi:'ナギ',sena:'セナ',dario:'ダリオ',marta:'マルタ'}[id];return `<div class="speech"><span class="portrait ${id}" role="img" aria-label="${who}の顔"></span><p class="dialogue"><strong>${who}</strong><br>「${line}」</p></div>`;}
+function dialogue(id,line){
+ const who={lira:'リラ',nono:'ノノ',kaede:'カエデ',mizuho:'ミズホ',mina:'ミナ',sara:'サラ',ren:'レン',aoi:'アオイ',toma:'ゲン',sora:'ソラ',yuno:'ユノ',alto:'アルト',shino:'シノ',akari:'アカリ',haru:'ハル',nagi:'ナギ',sena:'セナ',dario:'ダリオ',marta:'マルタ'}[id];
+ const speech=/^「(?:[^「」]|「[^「」]*」)*」$/u.test(line)?line:`「${line}」`;
+ return `<div class="speech"><span class="portrait ${id}" role="img" aria-label="${who}の顔"></span><p class="dialogue"><strong>${who}</strong><br>${speech}</p></div>`;
+}
 function title(){
   animatedPlace=null;
   delete app.dataset.activeQuest;
@@ -6765,22 +6765,6 @@ const operationTrials={
  "fpl-workshop-find-where-each-instruction-begins-walk":{button:'workshop-find-where-each-instruction-begins-trial',label:"命令の先頭と長さをたどる",success:"札の途中を先頭として読まずに進めました。",run:eachInstructionBegins.walk.run,reference:eachInstructionBegins.walk.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-instruction-begins-operands":{button:'workshop-find-where-each-instruction-begins-trial',label:"明示する場所の数を比べる",success:"どの場所を命令が指定するか区別できました。",run:eachInstructionBegins.operands.run,reference:eachInstructionBegins.operands.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-instruction-begins-trade":{button:'workshop-find-where-each-instruction-begins-trial',label:"短くできる条件を選ぶ",success:"工房で読む順を添えて、短い札を運べるようになりました。",run:eachInstructionBegins.trade.run,reference:eachInstructionBegins.trade.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-find-three-reasons-the-line-must-wait-overlap":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"重ねない方式と、重ねる方式を比べる",success:"命令を連続して処理する速さを確かめました。",run:lineMustWait.overlap.run,reference:lineMustWait.overlap.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-find-three-reasons-the-line-must-wait-data":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"待ちと結果の転送を決める",success:"結果を使える時刻に合わせて計算できました。",run:lineMustWait.data.run,reference:lineMustWait.data.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-find-three-reasons-the-line-must-wait-port":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"道具を使う順を決める",success:"値を待つ場合と、道具を待つ場合を分けました。",run:lineMustWait.port.run,reference:lineMustWait.port.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-find-three-reasons-the-line-must-wait-branch":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"誤った経路の処理を取り消す",success:"正しい順番で次の命令へ進めました。",run:lineMustWait.branch.run,reference:lineMustWait.branch.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-the-shared-count-correct-shared":{button:'workshop-keep-the-shared-count-correct-trial',label:"コアごとの状態と共有領域を見分ける",success:"計算台ごとの状態を整理できました。",run:sharedCountCorrect.shared.run,reference:sharedCountCorrect.shared.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-the-shared-count-correct-order":{button:'workshop-keep-the-shared-count-correct-trial',label:"加算が二回とも残る方法を選ぶ",success:"同時に加算を頼まれても二つとも計上できました。",run:sharedCountCorrect.order.run,reference:sharedCountCorrect.order.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-the-shared-count-correct-measure":{button:'workshop-keep-the-shared-count-correct-trial',label:"二つの作業が終わってから合計を読む",success:"二人が終えた分をまとめられました。",run:sharedCountCorrect.measure.run,reference:sharedCountCorrect.measure.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-keep-the-shared-count-correct-mix":{button:'workshop-keep-the-shared-count-correct-trial',label:"三つの仕組みを仕事に当てはめる",success:"共通の値と各台の処理を使い分けられました。",run:sharedCountCorrect.mix.run,reference:sharedCountCorrect.mix.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sort-the-orders-by-how-they-run-kind":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"命令とデータの流れを分類する",success:"異なる種類の並列性を見分けられました。",run:ordersByHowTheyRun.kind.run,reference:ordersByHowTheyRun.kind.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sort-the-orders-by-how-they-run-vector":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"一つの命令で複数の値を処理する",success:"一覧にある値をすべて処理できました。",run:ordersByHowTheyRun.vector.run,reference:ordersByHowTheyRun.vector.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sort-the-orders-by-how-they-run-workers":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"作業者ごとの独立した手順を比べる",success:"二人が別の結果を作ることを確認できました。",run:ordersByHowTheyRun.workers.run,reference:ordersByHowTheyRun.workers.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sort-the-orders-by-how-they-run-choose":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"並列処理の使い分けを選ぶ",success:"工房の作業に合う計算台を選べました。",run:ordersByHowTheyRun.choose.run,reference:ordersByHowTheyRun.choose.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-connect-the-hearth-controller-connect":{button:'workshop-connect-the-hearth-controller-trial',label:"入力から出力までの部品を選ぶ",success:"炉を操作するまでの道筋が決まりました。",run:hearthController.connect.run,reference:hearthController.connect.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-connect-the-hearth-controller-memory":{button:'workshop-connect-the-hearth-controller-trial',label:"命令と値をどこから読むか比べる",success:"部品の構成と記憶の使い方を見分けました。",run:hearthController.memory.run,reference:hearthController.memory.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-connect-the-hearth-controller-decide":{button:'workshop-connect-the-hearth-controller-trial',label:"設定に合う出力を照合する",success:"境界でも、決めた出力になることを確認しました。",run:hearthController.decide.run,reference:hearthController.decide.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-connect-the-hearth-controller-restart":{button:'workshop-connect-the-hearth-controller-trial',label:"温室の装置を安全に再開する",success:"新しい入力をもとに運転を再開できました。",run:hearthController.restart.run,reference:hearthController.restart.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-message-picture-and-chime-text":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"UTF-8 の見本に合わせて文字を印の列にする",success:"知らせを送るバイトの並びが決まりました。",run:messagePictureAndChime.text.run,reference:messagePictureAndChime.text.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-message-picture-and-chime-image":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"画素の色と順番を確かめる",success:"小さな絵の四つの色を記録できました。",run:messagePictureAndChime.image.run,reference:messagePictureAndChime.image.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-message-picture-and-chime-sound":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"録音の標本と間隔を確かめる",success:"音の大きさと時刻を一緒に伝えられました。",run:messagePictureAndChime.sound.run,reference:messagePictureAndChime.sound.reference,draw:drawNoticeLogicTable},

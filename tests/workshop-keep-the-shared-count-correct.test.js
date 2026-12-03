@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sharedCountCorrect} from '../src/workshop-keep-the-shared-count-correct.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-shared-count-correct";
+ const trials=[[[["read:east","run"],"東の係の札 4、東の係の仕事 読み終わった、西の係の札 まだない"],[["reset","read:west","run"],"西の係の札 4"]],[[["read:east","read:west","write:east","write:west","run"],"棚の帳面 5"],[["reset","add:west","add:east","run"],"棚の帳面 6"]],[[["run"],"帳面に残った印 5,000"],[["ready:west","run"],"終わった知らせ 西の係"],[["ready:both","run"],"帳面に残った印 10,000"]],[[["read:both","run"],"係の一方が書いた数が消えた"],[["write:each","read:first","run"],"控えの確認 次の係を待つ"],[["read:both","run"],"仕上がりと帳面がそろった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
