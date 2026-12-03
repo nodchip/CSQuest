@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記憶に残った誤りを点検し、正しい台帳だけを渡す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-check-the-memory-before-the-next-error-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-check-the-memory-before-the-next-error-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distinguish finding a memory error from correcting it";
-   await answer([0]);await mustShow("パリティだけでは、異なるどの位置が変わっても同じ不一致になる場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("検出、訂正、故障の診断の別を選べました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("いつ点検したかで、次に一つの記録に残る誤りの数が変わりました。");await check();
-   await answer([2]);await mustShow("記憶の誤りへの対応と、試験を行う条件を確認できました。");await check();
-   await answer([1]);await mustShow("正しい値を使うことと、異常が続く範囲を切り分けられました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("点検の記録と、訂正できないとき"))throw Error('lesson missing');
+   const id="workshop-check-the-memory-before-the-next-error",lesson="偶数パリティは奇数個のビット反転を検出できますが、位置を特定できません",trials=[[[["run"],"使える判断 変化を見つけたが位置不明"],[["method:secded","run"],"使える判断 一つの印を戻せる"],[["error:two","run"],"使える判断 二つ変わり、元には戻せない"],[["method:parity","run"],"使える判断 この確認札では変化に気づけない"]],[[["flip3","flip5","read","run"],"使う人への答え 渡せない"],[["case:patrol","flip3","scrub","flip5","read","run"],"使う人への答え 正しい記録を渡した"],[["case:burst","flip3","flip5","scrub","read","run"],"使う人への答え 渡せない"]],[[["run"],"調べた結果 作業中の印には触れなかった"],[["place:spare","run"],"調べた結果 三番目の印が戻らなかった"]],[[["run"],"今の棚の扱い 点検記録を残した"],[["state:repeat","run"],"今の棚の扱い 仕事を別の棚へ移した"],[["state:blocked","run"],"今の棚の扱い その値を渡さず、控えを開いた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-check-the-memory-before-the-next-error.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("印が二つ変わってからでは、元に戻せないこともあるんだね。点検で直した場所も覚えておくよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

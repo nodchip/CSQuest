@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from '../src/workshop-check-the-memory-before-the-next-error.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-memory-before-the-next-error";
+ const trials=[[[["run"],"使える判断 変化を見つけたが位置不明"],[["method:secded","run"],"使える判断 一つの印を戻せる"],[["error:two","run"],"使える判断 二つ変わり、元には戻せない"],[["method:parity","run"],"使える判断 この確認札では変化に気づけない"]],[[["flip3","flip5","read","run"],"使う人への答え 渡せない"],[["case:patrol","flip3","scrub","flip5","read","run"],"使う人への答え 正しい記録を渡した"],[["case:burst","flip3","flip5","scrub","read","run"],"使う人への答え 渡せない"]],[[["run"],"調べた結果 作業中の印には触れなかった"],[["place:spare","run"],"調べた結果 三番目の印が戻らなかった"]],[[["run"],"今の棚の扱い 点検記録を残した"],[["state:repeat","run"],"今の棚の扱い 仕事を別の棚へ移した"],[["state:blocked","run"],"今の棚の扱い その値を渡さず、控えを開いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCheckTheCatalogBeforeReopeningTrials} from '../src/workshop-check-the-catalog-before-reopening.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-catalog-before-reopening";
+ const trials=[[[["run"],"棚の照合 一致"],[["shelf:one","run"],"棚の照合 台帳が使っているのに空き"],[["shelf:two","run"],"棚の照合 二つの台帳が同じ棚を指す"],[["shelf:three","run"],"棚の照合 使用中だが持ち主がない"]],[[["run"],"開いた状態 途中の状態"],[["mode:before","run"],"開いた状態 古い状態"],[["mode:after","run"],"開いた状態 新しい状態"]],[[["run"],"しおりで開いた版 古い版"],[["marker:new","run"],"しおりで開いた版 新しい版"],[["content:changed","run"],"棚の表 合っている、本文の照合 必要な行がない"]],[[["check","run"],"返事 先に書込みを止めよう"],[["freeze","restore","check","read","reopen","run"],"返事 本文まで確かめたので書庫を開いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
