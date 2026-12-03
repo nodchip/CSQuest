@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTheWorkThatCannotBeSharedTrials} from '../src/workshop-the-work-that-cannot-be-shared.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-the-work-that-cannot-be-shared";
+ const trials=[[[["run"],"終わるまで 100拍"],[["crew:four","run"],"終わるまで 40拍"],[["crew:eight","run"],"終わるまで 30拍"]],[[["run"],"上限 5倍"],[["sketch:short","run"],"上限 20倍"]],[[["run"],"終わるまで 40拍"],[["plan:talk","run"],"終わるまで 48拍"],[["plan:short","run"],"終わるまで 38拍"]],[[["run"],"終わるまで 48拍"],[["load:big","run"],"終わるまで 68拍"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
