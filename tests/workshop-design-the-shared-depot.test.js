@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopDesignTheSharedDepotTrials} from '../src/workshop-design-the-shared-depot.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-design-the-shared-depot";
+ const trials=[[[["run"],"渡すと約束した数 2束"],[["policy:line","run"],"渡すと約束した数 1束"]],[[["reply","run"],"帳面を確定するまでは返事を送れない"],[["check","reserve","reply","run"],"薬草を渡す知らせが届いた"]],[[["run"],"一人は受け取れる"],[["case:race","run"],"約束と違う"],[["concurrency:serial","run"],"約束を守った"],[["case:crash","run"],"復旧できない"],[["storage:disk","run"],"在庫だけ保存"],[["commit:atomic","run"],"台帳０件"],[["case:restart","run"],"在庫３を再び読める"],[["case:unauthorized","run"],"権限を確かめず成功"],[["access:checked","run"],"拒否し"]],[[["run"],"確定した依頼 3件"],[["fronts:many","run"],"確定した依頼 7件"],[["store:more","run"],"確定した依頼 12件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
