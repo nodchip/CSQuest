@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from '../src/workshop-choose-how-to-place-the-ledger-pages.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-how-to-place-the-ledger-pages";
+ const trials=[[[["run"],"置いた頁 0／3"],[["mode:linked","run"],"棚を調べた回数 3"],[["mode:indexed","run"],"棚を調べた回数 2"]],[[["pick:5","run"],"青の台帳 0→2→4→5"],[["pick:1","pick:3","pick:1","pick:3","run"],"新しい台帳 1→3"]],[[["run"],"開いた台帳 青の台帳"],[["place:west","run"],"開いた台帳 赤の台帳"],[["place:entrance","run"],"開いた台帳 青の台帳"]],[[["run"],"新しい頁の棚 5番"],[["plan:linked","work:last","run"],"棚を調べた回数 3"],[["plan:indexed","run"],"棚を調べた回数 2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
