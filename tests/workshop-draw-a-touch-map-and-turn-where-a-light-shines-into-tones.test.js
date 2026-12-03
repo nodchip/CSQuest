@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopSensoryTransforms} from '../src/workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones";
+ const trials=[[[["finger:3","run"],"先の印 触れた"],[["stand:empty","run"],"先の印 何も触れていない"],[["stand:present","finger:1","run"],"指の曲がった位置 1"]],[[["run"],"札で分かる場所 下の横一列"],[["mode:number","run"],"札で分かる場所 場所は分からない"],[["press:left","run"],"押した枠の数 2"],[["mode:full","run"],"札で分かる場所 左の縦一列"]],[[["run"],"音の順 低い音、中くらいの音"],[["lamp:right","run"],"音の順 中くらいの音、高い音"],[["mode:count","run"],"音の順 中くらいの音、中くらいの音"],[["lamp:left","run"],"音の順 中くらいの音、中くらいの音"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

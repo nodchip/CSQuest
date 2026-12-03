@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopAudioTasks} from '../src/workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately";
+ const trials=[[[["run"],"この道具で分かったこと 話し声の見本"],[["ask:words","run"],"この道具で分かったこと 荷が来た"],[["ask:speaker","run"],"この道具で分かったこと ミナ役"],[["example:yuri","run"],"この道具で分かったこと ユリ役"],[["ask:words","run"],"この道具で分かったこと 荷が来た"],[["ask:event","run"],"この道具で分かったこと 話し声の見本"],[["example:bell","run"],"この道具で分かったこと 呼び鈴"],[["ask:words","run"],"話し声のことばはない"],[["ask:speaker","run"],"この道具で分かったこと 確認中"]],[[["run"],"残した印 0"],[["example:bell","run"],"残した印 2"],[["example:mina","ask:words","run"],"残した印 荷、が来た"],[["ask:tone","run"],"残した印 120"],[["example:yuri","run"],"残した印 200"]],[[["run"],"聞き取れたことば 荷、が来た"],[["example:covered","run"],"聞き取れたことば 荷、聞き取れない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

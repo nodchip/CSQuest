@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-define-an-ai-assistance-task-around-need-and-check-its-performance"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="target";
-   await answer([1]);await mustShow("支払額はサービスを利用できたかどうかにも左右されます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("費用を当てる目標と、支援の必要性を捉える目標は違います。必要性を何で確かめるか、あらかじめ窓口と決めます。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("予測時に使える入力で表現を作り、手短な規則と学習する手法を比べます。後日の確認は評価に使います。");await check();
-   await answer([1]);await mustShow("窓口の実際の制約の下で、誰が見逃されるかと、候補の負担を合わせて確かめます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("実際の問題を AI で扱うには"))throw Error('lesson missing');
+   const id="workshop-define-an-ai-assistance-task-around-need-and-check-its-performance",lesson="支払いを予測する目的と、支援の必要性を予測する目的を区別します",trials=[[[["run"],"連絡の候補 E、B"],[["task:need","run"],"そのうち後で必要だったと分かった人数 2"]],[[["run"],"あとからの返事 まだ知らない"],[["paper:later","run"],"連絡のあとでしか使えない"],[["paper:before","case:b","run"],"先に使える帳面か 使える"],[["paper:later","case:d","run"],"あとからの返事 助けを必要とした"]],[[["run"],"西・東で見つけた内訳 1／1、0／2"],[["time:later","run"],"必要な人から見つけた人 1／3"],[["limit:3","run"],"必要な人から見つけた人 3／3"],[["rule:money","run"],"西・東で見つけた内訳 1／2、0／1"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("あとから来た返事を、最初から知っていたことにはできないね。見つけた人と、まだ使いを出せない人の両方を帳面に書こう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

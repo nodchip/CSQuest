@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MosaicDenoisingModels} from '../src/workshop-compare-generated-repairs-with-the-details-that-survived.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-generated-repairs-with-the-details-that-survived";
+ const trials=[[[["run"],"見本との差を二乗して足した数 5"],[["restore:average","run"],"色の並び 4.33、6、5.33、6、4.33"],[["amount:much","run"],"色の並び 5、6.67、4.67、6.67、5"],[["restore:noise","run"],"見本との差を二乗して足した数 45"]],[[["run"],"二か所の合計 2"],[["candidate:b","run"],"二か所の合計 2"],[["candidate:contrast","run"],"二か所の合計 5"]],[[["run"],"補った二か所の濃さ 0、0"],[["step:2","run"],"補った二か所の濃さ 4.625、5.375"],[["step:6","run"],"元の23枠と、欠けを補った2枠"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

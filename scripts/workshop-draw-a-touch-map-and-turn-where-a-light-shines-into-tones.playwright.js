@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,52 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="touch";
-   await answer([1]);await mustShow("同じ関節位置でも、外に品がない場合は触れません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("固有感覚は自分の関節の状態などを表します。触覚は、外の物に触れたことや押された場所を表します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("触覚から二次元の絵に変えるときは、強さに加えて、どの区画が押されたかも移せます。");await check();
-   await answer([2]);await mustShow("触覚を絵にする方法と、視覚を音にする方法では、何を残したいかを先に決めます。使う人に分かるかは別に確かめます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("関節の位置を知る固有感覚と"))throw Error('lesson missing');
+   const id="workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones",lesson="固有感覚では関節の状態を、触覚では外部に接触したかや圧分布を観測します",trials=[[[["finger:3","run"],"先の印 触れた"],[["stand:empty","run"],"先の印 何も触れていない"],[["stand:present","finger:1","run"],"指の曲がった位置 1"]],[[["run"],"札で分かる場所 下の横一列"],[["mode:number","run"],"札で分かる場所 場所は分からない"],[["press:left","run"],"押した枠の数 2"],[["mode:full","run"],"札で分かる場所 左の縦一列"]],[[["run"],"音の順 低い音、中くらいの音"],[["lamp:right","run"],"音の順 中くらいの音、高い音"],[["mode:count","run"],"音の順 中くらいの音、中くらいの音"],[["lamp:left","run"],"音の順 中くらいの音、中くらいの音"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===2&&j===0){
+      await p.locator('#experiment-listen').focus();
+      await p.keyboard.press('Space');
+      await p.waitForFunction(()=>document.querySelector('#experiment-listen-status')?.textContent==='試聴が終わりました。');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("音の数が同じでも、高さを場所に合わせたら違いが伝わったね。どの位置がどの音か、使う人にも伝えよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

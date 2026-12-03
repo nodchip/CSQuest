@@ -12,3 +12,4 @@ UCI の `optdigits.tra` と `optdigits.tes` から数字 0、1、8 に限り、�
 ## 数字札の比較で使う最近傍法
 
 荷札の依頼では、`optdigits.tra` から数字3・5・8を元の順で各100枚取り出し、２×２ブロックの平均を特徴として保存した。`node scripts/build-workshop-digit-neighbor-data.mjs <optdigits.tra>` で再生成できる。元ファイルは上記の SHA-256 で照合する。比較には別ファイル由来の数字3・5・8各30枚を使い、同じ評価札を小型CNNと最近傍法で読む。
+数字の特徴と学習方法を変えて比べる依頼では、同じ300枚の64区画の値も保存した。上の再生成スクリプトで `src/workshop-digit-training-data.js` を作れる。各区画の0〜16を1文字に収めており、読み込むと元の値に戻る。評価用90枚は学習には使わない。

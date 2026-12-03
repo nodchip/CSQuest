@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ContourCharmObjects} from '../src/workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile";
+ const trials=[[[["bottom","top","run"],"端がつながらない"],[["right","top","left","run"],"輪郭 閉じた"]],[[["run"],"濃い枠の数 9"],[["shape:ring","run"],"囲まれた空白 一か所"]],[[["run"],"見分けた結果 真ん中の空いた札"],[["view:coarse","run"],"囲まれた空白 見えなかった"],[["view:hidden","run"],"上の端の見え方 一部が見えない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DigitClassifierEvaluation} from '../src/workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags";
+ const trials=[[[["run"],"3か5を見分けられない"],[["method:neighbor","run"],"照らし合わせた札 300"],[["method:centroid","run"],"照らし合わせた札 3"],[["label:8","method:rule","run"],"囲まれた空白の数 2"]],[[["run"],"試験で合っていた数 88／90"],[["label:5","run"],"指定した数字を出したうち合った数 29／30"],[["label:8","run"],"本当にその数字だったうち見つけた数 29／30"]],[[["run"],"試験で合っていた数 88／90"],[["style:blocks","run"],"試験で合っていた数 90／90"],[["method:centroid","run"],"試験で合っていた数 89／90"],[["style:detail","run"],"試験で合っていた数 89／90"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

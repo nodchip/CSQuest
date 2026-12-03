@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopReadinessProblem} from '../src/workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-define-an-ai-assistance-task-around-need-and-check-its-performance";
+ const trials=[[[["run"],"連絡の候補 E、B"],[["task:need","run"],"そのうち後で必要だったと分かった人数 2"]],[[["run"],"あとからの返事 まだ知らない"],[["paper:later","run"],"連絡のあとでしか使えない"],[["paper:before","case:b","run"],"先に使える帳面か 使える"],[["paper:later","case:d","run"],"あとからの返事 助けを必要とした"]],[[["run"],"西・東で見つけた内訳 1／1、0／2"],[["time:later","run"],"必要な人から見つけた人 1／3"],[["limit:3","run"],"必要な人から見つけた人 3／3"],[["rule:money","run"],"西・東で見つけた内訳 1／2、0／1"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
