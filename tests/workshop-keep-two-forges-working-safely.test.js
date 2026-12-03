@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepTwoForgesWorkingSafelyTrials} from '../src/workshop-keep-two-forges-working-safely.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-two-forges-working-safely";
+ const trials=[[[["A","B","A","B","A","B","run"],"同時に入った はい"],[["atomic","A","B","A","B","B","run"],"同時に入った いいえ"]],[[["run"],"待つ間に別の仕事 0刻"],[["mode:sleep","run"],"戸棚へ入れた時刻 2刻"],[["held:4","run"],"待つ間に別の仕事 4刻"],[["mode:spin","run"],"空きを見に来た回数 4回"]],[[["callA","callB","return","return","run"],"赤い注文 青い印"],[["local","callA","callB","return","return","run"],"赤い注文 赤い印"]],[[["pass","read","run"],"次の係が読んだ札 古い札"],[["reset","write","pass","read","run"],"次の係が読んだ札 新しい札"],[["reset","call","run"],"鐘の注文 鍵を待ったまま"],[["reset","defer","write","pass","read","run"],"鐘の注文 新しい札を読めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
