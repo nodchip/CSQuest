@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from '../src/workshop-save-an-older-version-in-a-separate-place.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-save-an-older-version-in-a-separate-place";
+ const trials=[[[["run"],"調べ終わるまで 7刻"],[["layout:scattered","run"],"調べ終わるまで 26刻"],[["device:flash","run"],"調べ終わるまで 4刻"],[["layout:compact","run"],"調べ終わるまで 4刻"]],[[["run"],"台帳の印 若葉"],[["task:blocks","run"],"台帳の棚 2番、3番"],[["task:version","run"],"前の台帳 4"]],[[["save","run"],"写しの数 4"],[["update","recover","run"],"読み直した写し 4"]],[[["run"],"読み戻せた数 4"],[["fault:store","run"],"読み戻せた数 読めない"],[["plan:elsewhere","run"],"読み戻せた数 4"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

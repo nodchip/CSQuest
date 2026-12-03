@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from '../src/workshop-open-different-shelves-through-one-place.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-open-different-shelves-through-one-place";
+ const trials=[[[["reserve","run"],"扉の先 まだつないでいない"],[["arrange","connect","run"],"扉の先 東の書庫"]],[[["run"],"扉の先 工房の控え"],[["source:remote","run"],"扉の先 遠くの仲間の控え"],[["source:bound","run"],"扉の先 工房の控え"],[["source:temporary","run"],"扉の先 作業中の札"]],[[["run"],"開いた口から読めた印 AB"],[["entry:pipe","run"],"開いた口から読めた印 CD"],[["entry:drop","run"],"渡した印を後から読めるか 読めない"]],[[["disconnect","run"],"返事 開いている本がある"],[["close","disconnect","run"],"返事 書きかけの記録がある"],[["finish","disconnect","run"],"返事 道を外した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
