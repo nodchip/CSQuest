@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCheckWhoMayChangeTheLedgerTrials} from '../src/workshop-check-who-may-change-the-ledger.js';
@@ -27,4 +28,34 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-who-may-change-the-ledger";
+ const trials=[[[["desk:tool","run"],"返事 この窓口では引き受けられません"],[["desk:store","run"],"返事 台帳の番が受け付けました"],[["job:setting","desk:master","run"],"返事 工房長が受け付けました"],[["job:tool","desk:tool","run"],"返事 道具係が受け付けました"]],[[["run"],"魔術師・記録庫 閉まる"],[["mage-scroll","courier-chest","run"],"配達人・物資庫 開く"]],[[["request:guest","run"],"返事 鍵が合いません"],[["request:count","run"],"返事 一度に書けるのは一枚から三枚まで"],[["request:outside","run"],"返事 道具が使う棚は持ち場の内側だけです"],[["request:ordinary","run"],"札の数 7枚"]],[[["try","run"],"物資庫の台帳 5枚"],[["grant","try","run"],"物資庫の台帳 6枚"],[["revoke","try","run"],"鍵の記録 リラが魔術師に貸した → リラが魔術師から返してもらった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
+});
+
+test('extra keys fail the check and rejected applications leave the ledger intact',()=>{
+ const id='workshop-check-who-may-change-the-ledger';
+ const keys=['run','mage-scroll','courier-chest','mage-chest','run'];
+ assert.equal(replayWorkshopExperiment(id,1,keys).done,false);
+ assert.equal(replayWorkshopExperiment(id,1,[...keys,'mage-chest','run']).done,true);
+ for(const request of ['guest','count','outside']){
+  const view=replayWorkshopExperiment(id,2,['request:'+request,'run']);
+  assert.equal(view.readings.at(-1)[1],'5枚');
+ }
+ const actions=['try','run','grant','try','run','revoke','try','run','try','run'];
+ const completed=replayWorkshopExperiment(id,3,actions);
+ assert.equal(completed.done,true);
+ assert.equal(completed.readings[1][1],'6枚');
 });
