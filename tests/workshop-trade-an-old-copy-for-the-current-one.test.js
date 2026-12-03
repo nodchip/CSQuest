@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tradeOldCopyForCurrent} from '../src/workshop-trade-an-old-copy-for-the-current-one.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trade-an-old-copy-for-the-current-one";
+ const trials=[[[["read:a","run"],"直前に読んだ数 7"],[["read:b","run"],"両方に同じ写し（7）"],[["mode:silent","read:a","read:b","write:a","read:b","run"],"直前に読んだ数 7"],[["mode:notify","read:a","read:b","write:a","read:b","run"],"直前に読んだ数 14"]],[[["run"],"隣の台が読んだ数 7"],[["order:unfinished","run"],"最後に隣の棚へ届いた数 14"],[["order:agreed","run"],"隣の台が読んだ数 14"]],[[["run"],"盆を渡した回数 7"],[["layout:two","run"],"盆を渡した回数 0"]],[[["run"],"最後の合計 8"],[["order:separate","run"],"最後の合計 9"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

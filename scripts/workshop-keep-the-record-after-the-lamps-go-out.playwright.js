@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-keep-the-record-after-the-lamps-go-out"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-the-record-after-the-lamps-go-out-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-the-record-after-the-lamps-go-out-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="recover only committed records across volatile and nonvolatile storage";
-   await answer([0]);await mustShow("ほかの計算装置から見えることと、電源がなくても残ることは別です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("すぐに使う値と、次に再開するときに残したい値を分けました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("保存した記録を使って、別々の処理をつなげられました。");await check();
-   await answer([2]);await mustShow("保存済みの値と確定の印が揃う条件で、途中から正しい記録を選べました。");
-   await check();
-   await answer([1]);await mustShow("計算の速さを保ちつつ、再開に必要な情報を残す計画を作れました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("どこまで書かれたかと保存順を確認し"))throw Error('lesson missing');
+   const id="workshop-keep-the-record-after-the-lamps-go-out",lesson="揮発性メモリ、書込みを待つ一時領域、永続化された記録を区別します",trials=[[[["run"],"台で読める数 14"],[["power:off","run"],"巻物から読める数 7"],[["place:out","run"],"盆で読める数 残らなかった"],[["place:store","run"],"巻物から読める数 14"]],[[["run"],"読み取った数 9"],[["worker:new","run"],"読み取った数 引き継がれなかった"],[["from:scroll","run"],"読み取った数 14"]],[[["run"],"次に使う数 7"],[["cut:first","run"],"残った中身 14"],[["order:reverse","run"],"次に使う数 封だけで中身がない"],[["order:correct","cut:both","run"],"次に使う数 14"]],[[["run"],"次に使う数 7"],[["cut:both","run"],"次に使う数 7"],[["durability:durable","cut:first","run"],"残った封 なし"],[["cut:both","run"],"次に使う数 14"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-the-record-after-the-lamps-go-out.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("灯りを消す前に中身を書いて、最後に封だね。途中で止まったら前の巻物に戻ろう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

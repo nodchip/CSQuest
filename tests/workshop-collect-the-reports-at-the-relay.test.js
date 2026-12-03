@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reportsAtTheRelay} from '../src/workshop-collect-the-reports-at-the-relay.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-collect-the-reports-at-the-relay";
+ const trials=[[[["run"],"塔から村へ送った荷 4通"],[["method:total","run"],"塔から村へ送った荷 1通"]],[[["time:6","run"],"合計 133"],[["policy:safe","time:5","run"],"まだ届いていない場所がある"],[["time:6","run"],"合計 23"]],[[["run"],"足した数 144"],[["limit:512","run"],"足した数 400"],[["missing:missing","run"],"未着の場所がある"]],[[["run"],"村が知りたいこと 分かった"],[["method:total","run"],"届く知らせ 23"],[["need:detail","run"],"場所ごとの数は分からない"],[["method:letters","run"],"村が知りたいこと 分かった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

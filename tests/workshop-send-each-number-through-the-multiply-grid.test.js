@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {numberThroughMultiplyGrid} from '../src/workshop-send-each-number-through-the-multiply-grid.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-each-number-through-the-multiply-grid";
+ const trials=[[[["tick","tick","tick","run"],"右下 18"],[["tick","run"],"右下 50"]],[[["run"],"棚から取り出した数 16"],[["use:share","run"],"棚から取り出した数 8"],[["rows:single","run"],"四人が待った刻の延べ数 12"]],[[["run"],"照合した答え 4、違った答え 0"],[["shape:edge","run"],"四隅の答え -12、-268、-29、-81"]],[[["run"],"全部の刻 2"],[["table:special","run"],"全部の刻 9"],[["job:large","run"],"全部の刻 26"],[["table:near","run"],"全部の刻 90"],[["job:batch","run"],"全部の刻 900"],[["table:special","run"],"全部の刻 188"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

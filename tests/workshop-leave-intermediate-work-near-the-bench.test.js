@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {intermediateWorkNearBench} from '../src/workshop-leave-intermediate-work-near-the-bench.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-leave-intermediate-work-near-the-bench";
+ const trials=[[[["run"],"隣の台が読んだ数 14"],[["type:copy","run"],"隣の台が読んだ数 7"],[["transfer:done","run"],"隣の台が読んだ数 14"],[["type:named","transfer:none","run"],"読んだ場所 同じ名札で開いた遠い棚"]],[[["run"],"運んだ量 384目盛り"],[["keep:last","run"],"最後の札 21、50"]],[[["run"],"待った刻の合計 420"],[["shelf:mixed","run"],"待った刻の合計 540"],[["shelf:remote","run"],"待った刻の合計 780"]],[[["run"],"すべて届けた刻 9"],[["load:8","run"],"すべて届けた刻 23"],[["place:far","run"],"すべて届けた刻 37"],[["load:1","run"],"すべて届けた刻 16"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

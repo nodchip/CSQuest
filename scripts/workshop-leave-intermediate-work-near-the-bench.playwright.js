@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-leave-intermediate-work-near-the-bench"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-leave-intermediate-work-near-the-bench-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-leave-intermediate-work-near-the-bench-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distinguish address sharing from physical storage and compare transfer counts";
-   await answer([0]);await mustShow("同じ名前で参照していても、別の接続先の記憶にある場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("利用するアドレスと、データが物理的にどこにあるかを区別しました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じ出力で、CPUとGPUの間の送受信操作を6回から2回に減らしました。");await check();
-   await answer([2]);await mustShow("接続先が変わると、同じ回数の読込みでも待ちが変わりました。");
-   await check();
-   await answer([1]);await mustShow("接続による差を、遅延と転送量の両面から確かめる条件を選べました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("記憶の物理的な位置と接続で遅延や帯域が変わります"))throw Error('lesson missing');
+   const id="workshop-leave-intermediate-work-near-the-bench",lesson="物理的に共有する記憶、明示的にコピーする別々の記憶、統一したアドレスで遠隔アクセスできる記憶を区別します",trials=[[[["run"],"隣の台が読んだ数 14"],[["type:copy","run"],"隣の台が読んだ数 7"],[["transfer:done","run"],"隣の台が読んだ数 14"],[["type:named","transfer:none","run"],"読んだ場所 同じ名札で開いた遠い棚"]],[[["run"],"運んだ量 384目盛り"],[["keep:last","run"],"最後の札 21、50"]],[[["run"],"待った刻の合計 420"],[["shelf:mixed","run"],"待った刻の合計 540"],[["shelf:remote","run"],"待った刻の合計 780"]],[[["run"],"すべて届けた刻 9"],[["load:8","run"],"すべて届けた刻 23"],[["place:far","run"],"すべて届けた刻 37"],[["load:1","run"],"すべて届けた刻 16"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-leave-intermediate-work-near-the-bench.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("途中の二回は札を台に置いたままでよかったね。持ち帰った札の最初も最後も、前と同じ数だ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

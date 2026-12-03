@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {whenTwoPulsesMeet} from '../src/workshop-pass-a-signal-when-the-two-pulses-meet.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-pass-a-signal-when-the-two-pulses-meet";
+ const trials=[[[["run"],"合図を返した刻 1"],[["interval:long","run"],"届いた直後の力 0.84375"],[["mode:save","run"],"合図を返した刻 3"]],[[["run"],"右が合図を返した刻 3"],[["travel:2","run"],"右が合図を返した刻 4"],[["interval:long","travel:1","run"],"右が合図を返した刻 なし"]],[[["run"],"帳面に数えた回数 24"],[["mode:signal","run"],"帳面に数えた回数 6"]],[[["run"],"近い合図だけに返事 できなかった"],[["signal:usual","run"],"近い合図だけに返事 できた"],[["signal:strong","run"],"近い合図だけに返事 できなかった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

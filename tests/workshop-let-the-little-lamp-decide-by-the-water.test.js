@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {littleLampByTheWater} from '../src/workshop-let-the-little-lamp-decide-by-the-water.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-let-the-little-lamp-decide-by-the-water";
+ const trials=[[[["run"],"案内灯を変えるまで 12"],[["place:remote","run"],"案内灯を変えるまで 60"]],[[["run"],"灯りを切り替えた回数 2"],[["mode:single","run"],"灯りを切り替えた回数 4"]],[[["run"],"五十の期限 間に合った"],[["place:remote","run"],"五十の期限 間に合わなかった"],[["link:offline","run"],"案内灯を変えるまで 返事が届かない"],[["place:both","run"],"塔への記録 次に連絡できるまで保管"]],[[["run"],"通ってよい印の灯り 点灯"],[["report:old","run"],"札の確認 古い札"],[["report:broken","run"],"札の確認 道具の故障"],[["report:restored","run"],"通ってよい印の灯り 点灯"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

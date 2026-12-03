@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recordAfterLamps} from '../src/workshop-keep-the-record-after-the-lamps-go-out.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-record-after-the-lamps-go-out";
+ const trials=[[[["run"],"台で読める数 14"],[["power:off","run"],"巻物から読める数 7"],[["place:out","run"],"盆で読める数 残らなかった"],[["place:store","run"],"巻物から読める数 14"]],[[["run"],"読み取った数 9"],[["worker:new","run"],"読み取った数 引き継がれなかった"],[["from:scroll","run"],"読み取った数 14"]],[[["run"],"次に使う数 7"],[["cut:first","run"],"残った中身 14"],[["order:reverse","run"],"次に使う数 封だけで中身がない"],[["order:correct","cut:both","run"],"次に使う数 14"]],[[["run"],"次に使う数 7"],[["cut:both","run"],"次に使う数 7"],[["durability:durable","cut:first","run"],"残った封 なし"],[["cut:both","run"],"次に使う数 14"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ordersToEachBench} from '../src/workshop-follow-the-orders-to-each-bench.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-follow-the-orders-to-each-bench";
+ const trials=[[[["bench:single","run"],"一度に使った札 1"],[["bench:same","run"],"3を足した札 4、8、12、5"],[["job:mix","run"],"合計と最大が揃った まだ揃わない"],[["bench:own","run"],"右の札に出た数 43"]],[[["run"],"空いた場所を書こうとした回数 0"],[["tail:extra","run"],"空いた場所を書こうとした回数 1"]],[[["run"],"使わなかった場所の延べ数 0"],[["path:split","run"],"使わなかった場所の延べ数 4"]],[[["run"],"指図の数 1"],[["job:separate","bench:free","run"],"右の最大 43"],[["job:matrix","bench:multiply","run"],"積の合計 4、10"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
