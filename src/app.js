@@ -68,12 +68,9 @@ import {inferenceTrials} from './observatory-brightness-inference.js';
 import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
 import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
 import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
-import {lightLimitTrials,drawLightLimitTable} from './observatory-light-limits.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integrals.js';
-import {orbitLightTrials,drawOrbitLight} from './observatory-orbit-lights.js';
 import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.js';
-import {beamGradientTrials,drawBeamSlopes} from './observatory-beam-gradient.js';
 import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
 import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
@@ -6146,22 +6143,12 @@ const operationTrials={
  'msf-wind-simulation-rotation':{button:'observatory-wind-simulation-trial',label:'二つの座標を同時に更新する',success:'連立した変化率から二つの座標を近似できました',run:windSimulationTrials.rotation.run},
  'msf-wind-simulation-sampling':{button:'observatory-wind-simulation-trial',label:'二組のくじで積分を見積もる',success:'無作為な測定点で積分を近似できました',run:windSimulationTrials.sampling.run,draw:drawWindSimulationTable},
  'msf-wind-simulation-uncertainty':{button:'observatory-wind-simulation-trial',label:'測る数とばらつきを比べる',success:'測定点の数と典型的な誤差を結びつけられました',run:windSimulationTrials.uncertainty.run},
- 'msf-beam-gradient-partials':{button:'observatory-beam-gradient-trial',label:'片方ずつつまみを動かす',success:'二つの偏微分を求めて勾配にまとめられました',run:beamGradientTrials.partials.run,draw:drawBeamSlopes},
- 'msf-beam-gradient-direction':{button:'observatory-beam-gradient-trial',label:'単位距離あたりの変化を比べる',success:'向きごとの傾きを勾配で求められました',run:beamGradientTrials.direction.run},
- 'msf-beam-gradient-level':{button:'observatory-beam-gradient-trial',label:'等しい高さの線に沿う向きを調べる',success:'等高線の接線と、有限の移動との差を確かめられました',run:beamGradientTrials.level.run},
- 'msf-beam-gradient-path':{button:'observatory-beam-gradient-trial',label:'曲線に沿った高さの変化を求める',success:'光の向きごとの変わり方を合わせ、時刻１での変化を求められました',run:beamGradientTrials.path.run},
- 'msf-beam-gradient-jacobian':{button:'observatory-beam-gradient-trial',label:'二つの出力の変化率を求める',success:'ヤコビ行列を使い二つの読みの変化率を求められました',run:beamGradientTrials.jacobian.run},
  'msf-taylor-lamp-coefficients':{button:'observatory-taylor-lamps-trial',label:'中心で値と導関数を合わせる',success:'次数ごとの係数を求められました',run:taylorLampTrials.coefficients.run},
  'msf-taylor-lamp-exponential':{button:'observatory-taylor-lamps-trial',label:'小さい次数から近似を比べる',success:'指数関数の近似を３次まで作れました',run:taylorLampTrials.exponential.run,draw:drawTaylorComparison},
  'msf-taylor-lamp-remainder':{button:'observatory-taylor-lamps-trial',label:'中心からの距離と誤差を調べる',success:'近似値から外れる量の上限を求められました',run:taylorLampTrials.remainder.run},
  'msf-taylor-lamp-sine':{button:'observatory-taylor-lamps-trial',label:'正弦の係数と近似を比べる',success:'正弦の近似に残る項と符号を確かめられました',run:taylorLampTrials.sine.run,draw:drawTaylorComparison},
  'msf-taylor-lamp-centered':{button:'observatory-taylor-lamps-trial',label:'近い中心に置き直す',success:'中心を変えて近くの値を見積もれました',run:taylorLampTrials.centered.run},
  'msf-taylor-lamp-radius':{button:'observatory-taylor-lamps-trial',label:'級数が収束する範囲を調べる',success:'関数が定義される範囲と級数が収束する範囲を比べられました',run:taylorLampTrials.radius.run},
- 'msf-orbit-light-ellipse':{button:'observatory-orbit-lights-trial',label:'楕円の形と進む向きを調べる',success:'同じ形を異なる時間や向きでたどれると確かめました',run:orbitLightTrials.ellipse.run,draw:drawOrbitLight},
- 'msf-orbit-light-rolling':{button:'observatory-orbit-lights-trial',label:'車輪の縁の光を追う',success:'車輪の進みと回転を合わせた軌跡を確かめられました',run:orbitLightTrials.rolling.run,draw:drawOrbitLight},
- 'msf-orbit-light-signs':{button:'observatory-orbit-lights-trial',label:'負の半径を直交座標へ移す',success:'二通りの指定が同じ位置になることを確かめられました',run:orbitLightTrials.signs.run},
- 'msf-orbit-light-spiral':{button:'observatory-orbit-lights-trial',label:'角度とともに光を外へ動かす',success:'角度と半径の両方で位置が決まることを確かめられました',run:orbitLightTrials.spiral.run,draw:drawOrbitLight},
- 'msf-orbit-light-convert':{button:'observatory-orbit-lights-trial',label:'極座標の輪を直交座標で描く',success:'極座標の式から輪の中心と半径を求められました',run:orbitLightTrials.convert.run,draw:drawOrbitLight},
  'msf-stream-integral-sums':{button:'observatory-stream-integrals-trial',label:'分割と長方形の和を比べる',success:'回数を増やしたときの変位の近似を比べられました',run:integralWorkTrials.sums.run,draw:drawIntegralSums},
  'msf-stream-integral-antiderivatives':{button:'observatory-stream-integrals-trial',label:'区間で積んだ量と原始関数を分ける',success:'定積分の値と原始関数の集まりを区別できました',run:integralWorkTrials.antiderivatives.run},
  'msf-stream-integral-signed':{button:'observatory-stream-integrals-trial',label:'逆向きと正向きの移動を合わせる',success:'変位と道のりを別々に求められました',run:integralWorkTrials.signed.run},
@@ -6175,12 +6162,6 @@ const operationTrials={
  'msf-pulse-rate-product':{button:'observatory-pulse-rates-trial',label:'積と和の変化を計算する',success:'和と積の規則で明るさの変化を求められました',run:pulseRateTrials.product.run},
  'msf-pulse-rate-quotient':{button:'observatory-pulse-rates-trial',label:'商の変化を計算する',success:'商の規則を使える範囲と変化率を確かめられました',run:pulseRateTrials.quotient.run},
  'msf-pulse-rate-motion':{button:'observatory-pulse-rates-trial',label:'速度と加速度を確かめる',success:'組み合わせた式から速度と加速度を求められました',run:pulseRateTrials.motion.run},
- 'msf-light-limit-1':{button:'observatory-light-limits-trial',label:'二つの並びの項を比べる',success:'同じ集合から異なる数列ができることを確かめられました',run:lightLimitTrials.order.run,draw:drawLightLimitTable},
- 'msf-light-limit-2':{button:'observatory-light-limits-trial',label:'幅ごとに開始番号を確かめる',success:'どの正の幅にも開始番号を決められました',run:lightLimitTrials.sequence.run},
- 'msf-light-limit-3':{button:'observatory-light-limits-trial',label:'位置と光のずれを比べる',success:'任意の幅で光の印が４へ近づくことを示せました',run:lightLimitTrials.functionLimit.run},
- 'msf-light-limit-4':{button:'observatory-light-limits-trial',label:'光の部分和を並べる',success:'有限の部分和と極限の違いを確かめられました',run:lightLimitTrials.geometric.run,draw:drawLightLimitTable},
- 'msf-light-limit-5':{button:'observatory-light-limits-trial',label:'区間に分けて和の下限を求める',success:'項が０に近づいても級数が発散する例を確かめられました',run:lightLimitTrials.harmonic.run,draw:drawLightLimitTable},
- 'msf-light-limit-6':{button:'observatory-light-limits-trial',label:'比を変形して極限を比べる',success:'二つの比の不定形を解消できました',run:lightLimitTrials.techniques.run},
  'msf-lamp-test-plan':{button:'observatory-lamp-test-trial',label:'試す回数と判定の基準を決める',success:'観測を始める前に判定の基準を決められました',run:lampTestTrials.plan.run},
  'msf-lamp-test-tails':{button:'observatory-lamp-test-trial',label:'両側の結果を数える',success:'両側の p 値を確かめられました',run:lampTestTrials.tails.run},
  'msf-lamp-test-check':{button:'observatory-lamp-test-trial',label:'５％の基準で二つの例を比べる',success:'棄却した結果と棄却しない結果の意味を区別できました',run:lampTestTrials.check.run},

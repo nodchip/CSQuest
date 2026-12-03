@@ -95,6 +95,9 @@ import {towerWiredPlay} from './tower-wired-play.js';
 import {towerRelayPlay} from './tower-relay-play.js';
 import {gardenPatternPlay} from './garden-pattern-play.js';
 import {observatoryFitPlay} from './observatory-fit-play.js';
+import {observatoryLightPlay} from './observatory-light-play.js';
+import {observatoryOrbitPlay} from './observatory-orbit-play.js';
+import {observatoryGradientPlay} from './observatory-gradient-play.js';
 import {guideEcoPlay} from './guide-eco-play.js';
 import {gardenProjectionPlay} from './garden-projection-play.js';
 import {guideStudyPlanPlay} from './guide-study-plan-play.js';
@@ -1074,6 +1077,9 @@ const experiments = {
   ...guideStudyPlanPlay,
   ...gardenProjectionPlay,
   ...guideEcoPlay,
+  ...observatoryGradientPlay,
+  ...observatoryOrbitPlay,
+  ...observatoryLightPlay,
   ...observatoryFitPlay,
   ...gardenPatternPlay,
   'tower-wired-wireless':towerWiredPlay,

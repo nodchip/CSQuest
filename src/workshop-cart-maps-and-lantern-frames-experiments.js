@@ -3,7 +3,7 @@ import {workshopCanvasPicture as picture} from './workshop-observation-charts-ex
 
 const gap={narrow:1.5,wide:2.5};
 const atlas=measurement('隣の部屋へ続く二つの戸口があります。人形の胴は二目盛りの幅です。部屋のつながりだけを記した地図と、戸口の広さも読める地図を替えて、通り抜けられるか確かめよう。',
-  [['map','工房から借りる地図',{links:'部屋のつながり',grid:'一目盛りずつ区切った地図',measure:'戸口の端の位置が分かる地図'}],
+  [['map','借りる見取り図',{links:'部屋のつながり',grid:'一目盛りずつ区切った地図',measure:'戸口の端の位置が分かる地図'}],
     ['door','調べる戸口',{narrow:'狭い戸口',wide:'広い戸口'}]],
   ({map,door})=>{
     const size=gap[door];
@@ -62,15 +62,15 @@ const plan=measurement('棚をよけて東の戸口へ行きます。人形は�
 const spin=([x,y,...z],turn)=>turn==='none'?[x,y,...z]:turn==='left'?[-y,x,...z]:[y,-x,...z];
 const add=(point,origin)=>point.map((value,i)=>value+origin[i]);
 const print=point=>'（'+point.join('・')+'）';
-const turns=['turn','人形の向き',{none:'工房と同じ',left:'左へ直角',right:'右へ直角'}];
-const floor=measurement('人形は工房の地図の（3・2）にいます。人形から見て右へ一目盛りに灯があります。人形の向きを変え、工房のどこに灯の印を付けるか試そう。',
+const turns=['turn','人形の向き',{none:'見取り図と同じ',left:'左へ直角',right:'右へ直角'}];
+const floor=measurement('人形は粉ひき場の見取り図の（3・2）にいます。人形から見て右へ一目盛りに灯があります。人形の向きを変え、見取り図のどこに灯の印を付けるか試そう。',
   [turns],
   ({turn})=>{
     const offset=spin([1,0],turn),world=add(offset,[3,2]);
-    return [['向きを合わせた分',print(offset)],['工房から見た灯',print(world)]];
+    return [['向きを合わせた分',print(offset)],['見取り図に写した灯',print(world)]];
   },
   [{turn:'none'},{turn:'left'},{turn:'right'}],
-  ({turn})=>picture('工房の地図に写した灯の位置',ctx=>{
+  ({turn})=>picture('粉ひき場の見取り図に写した灯の位置',ctx=>{
     const world=add(spin([1,0],turn),[3,2]);
     const x=43+world[0]*54,y=173-world[1]*41;
     ctx.fillStyle='#a5c1ad';ctx.fillRect(39,23,271,120);
@@ -83,11 +83,11 @@ const heights=measurement('今度は高い棚の灯を写します。人形は�
   [turns],
   ({turn})=>{
     const offset=spin([1,2,3],turn);
-    return [['向きを合わせた灯',print(offset)],['工房から見た灯',print(add(offset,[2,5,1]))]];
+    return [['向きを合わせた灯',print(offset)],['見取り図に写した灯',print(add(offset,[2,5,1]))]];
   },
   [{turn:'none'},{turn:'left'},{turn:'right'}]);
 
-const reverse=measurement('工房の地図で灯は（0・6・4）、人形は（2・5・1）にいます。人形は左へ直角に向いています。地図から人形の目盛りに戻すとき、向きを戻す順を替えて比べよう。',
+const reverse=measurement('粉ひき場の見取り図で灯は（0・6・4）、人形は（2・5・1）にいます。人形は左へ直角に向いています。地図から人形の目盛りに戻すとき、向きを戻す順を替えて比べよう。',
   [['order','先に取り消すもの',{offset:'人形のいる場所のずれ',rotation:'人形の向き'}]],
   ({order})=>{
     const world=[0,6,4],negative=[-2,-5,-1];

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,46 +28,73 @@ async page=>{
     }
     throw Error('light calculation group missing');
    };
-   const quest=p.getByRole('button',{name:/鏡を並べて光の行き先を調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-light-limits-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('limit exercise overflow');
-   };
-   const report=p.locator('#observatory-light-limits-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase+'; got '+await report.innerText());
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-light-limits",lesson="級数",trials=[
+    [
+     [["run"],"三枚目の札 3、１の札の数 1"],
+     [["order:interleave","run"],"三枚目の札 1、１の札の数 3"],
+    ],
+    [
+     [["run"],"最初の鏡 4番目、最初の光のずれ 0.25、それ以降の光も幅より内側か 最初が境目にある"],
+     [["start:next","run"],"最初の鏡 5番目、最初の光のずれ 0.2、それ以降の光も幅より内側か すべて内側"],
+     [["width:tenth","run"],"最初の鏡 11番目、最初の光のずれ 0.090909"],
+    ],
+    [
+     [["run"],"いちばん大きいずれ 0.84、二つの端とも幅より内側か 内側"],
+     [["width:narrow","run"],"いちばん大きいずれ 0.84、二つの端とも幅より内側か 片方が外に出る"],
+     [["mirror:scaled","run"],"いちばん大きいずれ 0.0804、二つの端とも幅より内側か 内側"],
+    ],
+    [
+     [["run"],"最後の日に足した光 0.25、初日からの合計 0.75"],
+     [["days:8","run"],"初日からの合計 0.996094"],
+     [["ratio:steady","run"],"初日からの合計 8"],
+    ],
+    [
+     [["run"],"区切りの日数 1、区切りの最後の日に足す光 0.5"],
+     [["block:3","run"],"どの区切りでも足せる量の下限 0.5、初日からの合計の下限 2.5"],
+     [["block:6","run"],"どの区切りでも足せる量の下限 0.5、初日からの合計の下限 4"],
+    ],
+    [
+     [["run"],"上を下で割った値 ０を０で割れない、共通する掛け算を外した式の値 4"],
+     [["distance:0.01","run"],"上を下で割った値 4.01"],
+     [["bench:turn","distance:0","run"],"上を下で割った値 ０を０で割れない、上と下の変わり方を二度調べた後の比 0.5"],
+     [["distance:0.25","run"],"上を下で割った値 0.497401"],
+     [["distance:0.01","run"],"上を下で割った値 0.499996"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='ordered values and limits';
-   await answer(0);await mustShow('項番号ごとの値を区別します');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('sequence confused with set');
-   const order=report.getByRole('table',{name:'二つの並びの最初の６項'});
-   if((await order.getByRole('columnheader').allTextContents()).join(',')!=='項番号,順番に並べる,１を間に入れる')throw Error('sequence table headings missing');
-   if(!(await order.getByRole('row').nth(3).innerText()).endsWith('1'))throw Error('third repeated term missing');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(1);await mustShow('境目より内側に入るのは５番目から');
-   await choice(1).click();await choice(0).click();await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('epsilon selection was not saved');
-   await trial();await mustShow('幅が 1/10 なら 11');await check();
-   await answer(0);await mustShow('x=2 そのもの以外');
-   await choice(0).click();await choice(2).click();await trial();await mustShow('指定幅の５分の１');
-   if(/[εδ]/.test(await report.innerText()))throw Error('formal limit notation shown in the trial');
-   await check();
-   stage='series and indeterminate form';
-   await answer(0);await mustShow('各日に足す量と、初日からの合計は別');
-   await choice(0).click();await choice(1).click();await trial();await mustShow('0.9375');await check();
-   await answer(0);await mustShow('部分和の収束を保証しません');
-   const blocks=report.getByRole('table',{name:'調和級数を区間に分けたときの下限'});
-   if((await blocks.getByRole('rowheader').allTextContents()).join(',')!=='2,3,5,9')throw Error('harmonic intervals missing');
-   await choice(0).click();await answer(2);
-   await answer(2);await mustShow('0/0 は不定形');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('cos x / 2 で、極限は 1/2');await check();
-   const lesson=await p.locator('#success-dialog').innerText();
-   if(!lesson.includes('部分和の極限')||!lesson.includes('ε–δ'))throw Error('formal limit notation missing from the lesson');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {polarLightPoint,orbitPoint,rollingLightPoint,orbitLightTrials} from '../src/observatory-orbit-lights.js';
@@ -42,5 +43,46 @@ test('速さと道のりの依頼のあとに開き、五つの場面で正答�
  assert.equal(newEntrances[id].scenarios.length,trials.length);
  for(const [stage,trial] of trials.entries())for(const selection of [[],[0],[1],[2],[3],[0,1],[1,1]]){
   assert.equal(trial.run(selection).ok,checkNewEntrance(id,stage,selection));
+ }
+});
+
+test('指定した条件で実際の結果を計算してから進む',()=>{
+ const id="observatory-orbit-lights";
+ const expected=[
+  [
+   [["run"],"短い時間のあとに灯りが進んだ場所 （2.121、1.414）、一周にかかる時間 6.283"],
+   [["gear:reverse","run"],"短い時間のあとに灯りが進んだ場所 （2.121、-1.414）、一周にかかる時間 6.283"],
+   [["gear:fast","run"],"短い時間のあとに灯りが進んだ場所 （0、2）、一周にかかる時間 3.142"],
+  ],
+  [
+   [["run"],"灯りの位置 （0、0）、車輪の真ん中が進んだ距離 0"],
+   [["stop:half","run"],"灯りの位置 （3.142、2）"],
+   [["stop:full","run"],"灯りの位置 （6.283、0）"],
+  ],
+  [
+   [["run"],"灯りの位置 （0、2）"],
+   [["side:against","run"],"灯りの位置 （0、-2）"],
+   [["arrow:down","side:along","run"],"灯りの位置 （0、-2）"],
+  ],
+  [
+   [["run"],"一周後の位置 （2、0）"],
+   [["method:spread","run"],"四分の一周の位置 （0、1.571）、一周後の位置 （6.283、0）"],
+  ],
+  [
+   [["run"],"灯りの位置 （1、1）、支点との距離 1.414、真上の１目盛り目との距離 1"],
+   [["view:top","run"],"灯りの位置 （0、2）、支点との距離 2、真上の１目盛り目との距離 1"],
+   [["view:left","run"],"灯りの位置 （-1、1）、支点との距離 1.414、真上の１目盛り目との距離 1"],
+   [["view:rest","run"],"灯りの位置 （0、0）、支点との距離 0、真上の１目盛り目との距離 1"],
+  ],
+ ];
+ for(const [stage,comparisons] of expected.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,phrase]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(phrase),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

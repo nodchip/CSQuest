@@ -31,7 +31,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-keep-human-oversight-and-read-where-responsibility-lies";
- const trials=[[[["run"],"荷台の目の見え方を調べる"],[["paper:keeper","run"],"見守る人の負担と手順を調べる"],[["paper:guild","run"],"工房の点検を調べる"]],[[["conflict","resume","run"],"新しい状態 まだ確かめていない"],[["halt","run"],"荷台 止まっている"],[["inspect","resume","run"],"荷台 合図が届き、動き直した"]],[[["run"],"動き出したあとに人の確認がない"],[["rule:review","run"],"判断のたびに人が確かめて進める"],[["rule:never","run"],"新しい判断は保留する"]]];
+ const trials=[[[["run"],"荷台の目の見え方を調べる"],[["paper:keeper","run"],"見守る人の負担と手順を調べる"],[["paper:guild","run"],"粉ひき場の係が行う点検を調べる"]],[[["conflict","resume","run"],"新しい状態 まだ確かめていない"],[["halt","run"],"荷台 止まっている"],[["inspect","resume","run"],"荷台 合図が届き、動き直した"]],[[["run"],"動き出したあとに人の確認がない"],[["rule:review","run"],"判断のたびに人が確かめて進める"],[["rule:never","run"],"新しい判断は保留する"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

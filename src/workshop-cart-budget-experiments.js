@@ -47,13 +47,13 @@ const rounds=measurement('床の印を読むのに6ミリ秒かかります。�
 const budget=changingConditions([clearance,rounds]);
 
 const sources={table:{distance:.7,unit:'m'},track:{distance:70,unit:'cm'}};
-const ports=[['source','読むしるし',{table:'机の見本',track:'工房の測り札'}],
+const ports=[['source','読むしるし',{table:'机の見本',track:'粉ひき場の測り札'}],
   ['convert','荷車に渡す前に',{raw:'書かれた数をそのまま渡す',meters:'メートルにそろえる'}]];
 function transmitted(row){
   const {distance,unit}=sources[row.source];
   return row.convert==='meters'&&unit==='cm'?distance/100:distance;
 }
-const joins=measurement('道の先に障害物があります。机の見本は0.7 m、工房の測り札は70 cmと知らせます。荷車は、1 m以内に障害物があれば進みません。数をそのまま渡す場合と、メートルにそろえる場合を試そう。',
+const joins=measurement('道の先に障害物があります。机の見本は0.7 m、粉ひき場の測り札は70 cmと知らせます。荷車は、1 m以内に障害物があれば進みません。数をそのまま渡す場合と、メートルにそろえる場合を試そう。',
   ports,
   row=>[['元のしるし',sources[row.source].distance+' '+sources[row.source].unit],
     ['荷車が読み取った距離',transmitted(row)+' m'],['荷車の指示',transmitted(row)<=1?'待つ':'進む']],
@@ -76,7 +76,7 @@ const joins=measurement('道の先に障害物があります。机の見本は0
     }
   }));
 const travel=measurement('障害物から離れた広場で、決めた距離だけ進む札を渡します。合図が遅れて届くとき、床の抵抗で進みが悪いとき、それぞれ実際に進んだ距離を測ろう。',
-  [['route','試す場所',{table:'机の見本',track:'工房の道'}],['signal','合図',{now:'すぐ届く',late:'0.4秒遅れる'}],
+  [['route','試す場所',{table:'机の見本',track:'粉ひき場の道'}],['signal','合図',{now:'すぐ届く',late:'0.4秒遅れる'}],
     ['ground','床',{smooth:'なめらかな道',rough:'車輪が進みにくい道'}]],
   row=>{
     const delay=row.signal==='late'?.4:0;

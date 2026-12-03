@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {RoverWorkshopSystems} from '../src/workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
-import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {allQuestGroups} from '../src/quest-registry.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
 test('各場面の根拠と選択結果を照合する',()=>{
@@ -15,9 +15,11 @@ test('各場面の根拠と選択結果を照合する',()=>{
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks';
- const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='curriculum-ai-robotics')?.available.includes(id)??false;
- assert.equal(visible(["workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label"]),false);
- assert.equal(visible(["workshop-choose-how-to-generate-a-notice-and-check-what-it-claims"]),true);
+ const visible=done=>unlockedQuestGroups(allQuestGroups({completed:done,executed:true},true).windmill,questGroupPlans.windmill,done)
+  .find(group=>group.id==='curriculum-ai-robotics')?.available.includes(id)??false;
+ const first='workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move';
+ assert.equal(visible([first]),false);
+ assert.equal(visible([first,'workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application']),true);
  assert.equal(newEntrances[id].scenarios.length,3);
  Object.values(RoverWorkshopSystems).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

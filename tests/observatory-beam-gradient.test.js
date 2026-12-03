@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {beamHeight,beamGradient,beamPath,beamVelocity,beamReadings,beamJacobian,beamGradientTrials} from '../src/observatory-beam-gradient.js';
@@ -37,5 +38,45 @@ test('光の軌道と近似の依頼のあとで開き、五つの場面で正�
  assert.equal(newEntrances[id].scenarios.length,trials.length);
  for(const [stage,trial] of trials.entries())for(const selection of [[],[0],[1],[2],[3],[0,1],[1,1]]){
   assert.equal(trial.run(selection).ok,checkNewEntrance(id,stage,selection));
+ }
+});
+
+test('指定した条件で実際の結果を計算してから進む',()=>{
+ const id="observatory-beam-gradient";
+ const expected=[
+  [
+   [["run"],"光の高さ 5.75、一目盛りあたりの増え方 3.5"],
+   [["size:0.125","run"],"一目盛りあたりの増え方 3.125"],
+   [["axis:depth","size:0.5","run"],"一目盛りあたりの増え方 6"],
+   [["size:0.125","run"],"一目盛りあたりの増え方 5.25"],
+  ],
+  [
+   [["run"],"出発点での一目盛りあたりの増え方 3"],
+   [["direction:diagonal","run"],"出発点での一目盛りあたりの増え方 5.8"],
+   [["direction:high","run"],"出発点での一目盛りあたりの増え方 5.831"],
+  ],
+  [
+   [["run"],"出発点での高さの変わり方 0、動かした後の高さ 4.0028、出発点の高さ 4"],
+   [["size:long","run"],"出発点での高さの変わり方 0、動かした後の高さ 4.28、出発点の高さ 4"],
+  ],
+  [
+   [["run"],"横と奥の位置 （0.5、0.25）、横と奥へ進む速さ （1、1）、位置で決まる高さの増え方 （1.25、1.5）、この時刻で高さが増える速さ 2.75"],
+   [["clock:later","run"],"横と奥へ進む速さ （1、2）、位置で決まる高さの増え方 （3、5）、この時刻で高さが増える速さ 13"],
+  ],
+  [
+   [["run"],"それぞれの読みの変わる速さ （2、1）"],
+   [["direction:depth","run"],"それぞれの読みの変わる速さ （1、1）"],
+   [["direction:both","run"],"それぞれの読みの変わる速さ （4、3）"],
+  ],
+ ];
+ for(const [stage,comparisons] of expected.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,phrase]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(phrase),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

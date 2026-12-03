@@ -13,24 +13,24 @@ const openEmployment=measurement('よその土地の帳面を借りました。�
 const changePlans={fast:'明日から一気に仕事を替える',taught:'教わる時間を勤務の中に入れて替える',pilot:'一つの仕事から試し、要望を聞く'};
 const teamList=Array.from({length:12},(_,i)=>({job:i<8?'sort':'wrap',available:i%3!==0}));
 const testEmployment=measurement('台の数が増えると品物は早く揃いますが、仕事が変わる人もいます。手順を覚える時間と、要望を伝える道を用意した場合に、何人が教わる時間を取れるか比べよう。',
-  [['plan','工房の進め方',changePlans]],({plan})=>{
+  [['plan','粉ひき場での進め方',changePlans]],({plan})=>{
     const affected=teamList.filter(worker=>worker.job==='sort').slice(0,plan==='pilot'?3:8);
     const access=affected.filter(worker=>plan==='taught'||plan==='pilot'||worker.available);
     return [['仕事が変わる人',affected.length],['教わる時間が取れる人',access.length],
-      ['困ったときに話す場所',plan==='fast'?'工房の変更のあとで聞く':'変更に関わる人と先に話せる']];
+      ['困ったときに話す場所',plan==='fast'?'作業を替えたあとで聞く':'変更に関わる人と先に話せる']];
   },Object.keys(changePlans).map(plan=>({plan})));
 const recordScope={spacing:'通路が混んだ時間だけ記す',map:'足跡が残る地図を取る',portrait:'通った人の姿を写す'};
 const recording=measurement('人形が通れる場所を調べるため、どこを記録するか選びます。通った人を名前で調べたいと言われたときにも、同じ帳面をそのまま渡せるかな。',
   [['read','どんな記録を作るか',recordScope],['request','使う目的',{path:'通りやすい時間を決める',score:'一人ずつ仕事を見たことにする'}]],({read,request})=>{
     const disclosure={spacing:'混んだ時間だけ',map:'足跡から人の居場所が分かる場合がある',portrait:'通った人の姿が残る'}[read];
-    return [['記録に残ること',disclosure],['工房の扱い',request==='score'?'新しい目的なので本人と確かめ直す':read==='spacing'?'必要な分だけ残す':'残す範囲と期間を短くする']];
+    return [['記録に残ること',disclosure],['控えの扱い',request==='score'?'新しい目的なので本人と確かめ直す':read==='spacing'?'必要な分だけ残す':'残す範囲と期間を短くする']];
   },[{read:'spacing',request:'path'},{read:'map',request:'path'},{read:'portrait',request:'path'},{read:'map',request:'score'}]);
 
-const sources={cart:'荷台の目の記録',keeper:'見守る人の帳面',guild:'工房の決め事の帳面'};
+const sources={cart:'荷台の目の記録',keeper:'見守る人の帳面',guild:'粉ひき場の決め事の帳面'};
 const reported={
   cart:['歩いてくる人と置いてある荷を取り違えた','荷台の目の見え方を調べる'],
   keeper:['仕事が重なり、道を見続けられなかった','見守る人の負担と手順を調べる'],
-  guild:['新しい道に出る前の点検が揃っていなかった','決め事を作る工房の点検を調べる'],
+  guild:['新しい道に出る前の点検が揃っていなかった','粉ひき場の係が行う点検を調べる'],
 };
 const inspectIncident=measurement('荷台が止まるのが遅れた日について、三つの帳面を照合します。どの道具や人が何を見ていたか調べ、同じ出来事でも証拠の役目を分けよう。',
   [['paper','開く帳面',sources]],({paper})=>{

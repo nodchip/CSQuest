@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reciprocalLimitIndex,geometricLampSum,harmonicBlock,lightLimitTrials} from '../src/observatory-light-limits.js';
@@ -41,5 +42,52 @@ test('観測の調べ方のあとで開き、六つの場面で正答だけが�
  assert.equal(newEntrances[id].scenarios.length,trials.length);
  for(const [stage,trial] of trials.entries())for(const selection of [[],[0],[1],[2],[3],[0,1],[1,1]]){
   assert.equal(trial.run(selection).ok,checkNewEntrance(id,stage,selection));
+ }
+});
+
+test('指定した条件で実際の結果を計算してから進む',()=>{
+ const id="observatory-light-limits";
+ const expected=[
+  [
+   [["run"],"三枚目の札 3、１の札の数 1"],
+   [["order:interleave","run"],"三枚目の札 1、１の札の数 3"],
+  ],
+  [
+   [["run"],"最初の鏡 4番目、最初の光のずれ 0.25、それ以降の光も幅より内側か 最初が境目にある"],
+   [["start:next","run"],"最初の鏡 5番目、最初の光のずれ 0.2、それ以降の光も幅より内側か すべて内側"],
+   [["width:tenth","run"],"最初の鏡 11番目、最初の光のずれ 0.090909"],
+  ],
+  [
+   [["run"],"いちばん大きいずれ 0.84、二つの端とも幅より内側か 内側"],
+   [["width:narrow","run"],"いちばん大きいずれ 0.84、二つの端とも幅より内側か 片方が外に出る"],
+   [["mirror:scaled","run"],"いちばん大きいずれ 0.0804、二つの端とも幅より内側か 内側"],
+  ],
+  [
+   [["run"],"最後の日に足した光 0.25、初日からの合計 0.75"],
+   [["days:8","run"],"初日からの合計 0.996094"],
+   [["ratio:steady","run"],"初日からの合計 8"],
+  ],
+  [
+   [["run"],"区切りの日数 1、区切りの最後の日に足す光 0.5"],
+   [["block:3","run"],"どの区切りでも足せる量の下限 0.5、初日からの合計の下限 2.5"],
+   [["block:6","run"],"どの区切りでも足せる量の下限 0.5、初日からの合計の下限 4"],
+  ],
+  [
+   [["run"],"上を下で割った値 ０を０で割れない、共通する掛け算を外した式の値 4"],
+   [["distance:0.01","run"],"上を下で割った値 4.01"],
+   [["bench:turn","distance:0","run"],"上を下で割った値 ０を０で割れない、上と下の変わり方を二度調べた後の比 0.5"],
+   [["distance:0.25","run"],"上を下で割った値 0.497401"],
+   [["distance:0.01","run"],"上を下で割った値 0.499996"],
+  ],
+ ];
+ for(const [stage,comparisons] of expected.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,phrase]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(phrase),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

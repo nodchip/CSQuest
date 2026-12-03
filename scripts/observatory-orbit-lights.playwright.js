@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,44 +28,75 @@ async page=>{
     }
     throw Error('orbit light group missing');
    };
-   const quest=p.getByRole('button',{name:/回る灯りが描く軌道を選ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-orbit-lights-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('orbit exercise overflow');
-   };
-   const report=p.locator('#observatory-orbit-lights-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase+'; got '+await report.innerText());
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-orbit-lights",lesson="サイクロイド",trials=[
+    [
+     [["run"],"短い時間のあとに灯りが進んだ場所 （2.121、1.414）、一周にかかる時間 6.283"],
+     [["gear:reverse","run"],"短い時間のあとに灯りが進んだ場所 （2.121、-1.414）、一周にかかる時間 6.283"],
+     [["gear:fast","run"],"短い時間のあとに灯りが進んだ場所 （0、2）、一周にかかる時間 3.142"],
+    ],
+    [
+     [["run"],"灯りの位置 （0、0）、車輪の真ん中が進んだ距離 0"],
+     [["stop:half","run"],"灯りの位置 （3.142、2）"],
+     [["stop:full","run"],"灯りの位置 （6.283、0）"],
+    ],
+    [
+     [["run"],"灯りの位置 （0、2）"],
+     [["side:against","run"],"灯りの位置 （0、-2）"],
+     [["arrow:down","side:along","run"],"灯りの位置 （0、-2）"],
+    ],
+    [
+     [["run"],"一周後の位置 （2、0）"],
+     [["method:spread","run"],"四分の一周の位置 （0、1.571）、一周後の位置 （6.283、0）"],
+    ],
+    [
+     [["run"],"灯りの位置 （1、1）、支点との距離 1.414、真上の１目盛り目との距離 1"],
+     [["view:top","run"],"灯りの位置 （0、2）、支点との距離 2、真上の１目盛り目との距離 1"],
+     [["view:left","run"],"灯りの位置 （-1、1）、支点との距離 1.414、真上の１目盛り目との距離 1"],
+     [["view:rest","run"],"灯りの位置 （0、0）、支点との距離 0、真上の１目盛り目との距離 1"],
+    ],
+   ];
+   let priorChart;
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='parametric paths';
-   await answer(0);await mustShow('横は３まで、縦は２まで');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('ellipse mistaken for circle');
-   const canvas=report.locator('canvas');
-   if(await canvas.getAttribute('aria-hidden')!=='true')throw Error('duplicated graphical content exposed');
-   const drawn=await canvas.evaluate(el=>({
-    sameScale:el.width-52===el.height-40,
-    visible:el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((r,i)=>i%4===0&&r===164),
-   }));
-   if(!drawn.sameScale||!drawn.visible)throw Error('equally scaled path missing');
-   await mustShow('右端 (3, 0)、上端 (0, 2)');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(1);await mustShow('車輪の中心は 2π');
-   await choice(1).click();await choice(2).click();await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('rolling path selection was not saved');
-   await trial();await mustShow('中央 (π, 2)');await check();
-   stage='polar coordinates';
-   await answer(1);await mustShow('同じ方向の反対側');
-   await choice(1).click();await choice(0).click();await trial();await mustShow('直交座標は (0, -2)');await check();
-   await answer(2);await mustShow('最初の半径０と最後の半径 2π');
-   await choice(2).click();await choice(1).click();await trial();await mustShow('を経て (2π, 0)');await check();
-   await answer(1);await mustShow('平方の形に直します');
-   await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('中心は (0, 1)');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('極座標'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===trials.length-1){
+      const graph=p.locator('#experiment-picture canvas');
+      if(!await graph.count())throw Error('the result chart is missing');
+      const drawing=await graph.evaluate(canvas=>canvas.toDataURL());
+      if(j===0)priorChart=drawing;
+      else if(drawing===priorChart)throw Error('the result marker did not move');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

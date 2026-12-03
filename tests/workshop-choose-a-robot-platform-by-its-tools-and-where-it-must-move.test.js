@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {robotPlatformChoice} from '../src/workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
 import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
-import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {allQuestGroups} from '../src/quest-registry.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
 test('各場面の根拠と選択結果を照合する',()=>{
@@ -15,9 +15,10 @@ test('各場面の根拠と選択結果を照合する',()=>{
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move';
- const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='curriculum-spd-robot')?.available.includes(id)??false;
- assert.equal(visible(["workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart"]),false);
- assert.equal(visible(["workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close"]),true);
+ const visible=endgame=>unlockedQuestGroups(allQuestGroups({completed:[],executed:true},endgame).windmill,questGroupPlans.windmill,[])
+  .find(group=>group.id==='curriculum-spd-robot')?.available.includes(id)??false;
+ assert.equal(visible(false),false);
+ assert.equal(visible(true),true);
  assert.equal(newEntrances[id].scenarios.length,2);
  Object.values(robotPlatformChoice).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

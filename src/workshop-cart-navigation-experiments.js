@@ -116,7 +116,7 @@ const sensor=playEvents([
   },
   {
     prompt:'何もない床を読んだあとで、灯りを落とします。前に決めた動きを車輪に知らせようとしてみてね。暗い床を読み直し、止まって知らせる場合と、白い印を見つけて止まる場合も試そう。',
-    start:startSensor,controls:{...sensorControls,clear:'何もない床に戻す',dark:'工房の灯りを落とす',mark:'よく見える床に白い印を置く'},
+    start:startSensor,controls:{...sensorControls,clear:'何もない床に戻す',dark:'粉ひき場の灯りを落とす',mark:'よく見える床に白い印を置く'},
     send:sense,read:senseRead,draw:senseDraw,
     checks:{
       '床が暗くなり、前の決めごとでは動かないところを記す':s=>s.floor==='dark'&&!s.steps&&s.rejected,

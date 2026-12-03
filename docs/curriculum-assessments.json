@@ -399,7 +399,7 @@
       "files": {
         "src/digit-lab.js": "dcb9f2607130597d05b467acde8974fcf9eac3a8942055403e76636d3248a0e7",
         "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee",
-        "src/workshop-reports-and-ink.js": "911b4abc794b8791ae133bdc28ece363f066b68b10d81f3c5631a4fb6e741008",
+        "src/workshop-reports-and-ink.js": "d6eb76b007e9ac53e69a9f2287e3e5dbe6ffab9334407a90a8a645e587ef465b",
         "tests/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.test.js": "49a3362df7b834f95b09129a57b67bd9e48fd18dda8a272a9912c597b956d417"
       }
     },

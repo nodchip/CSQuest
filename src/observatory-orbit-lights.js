@@ -11,7 +11,7 @@ function trace(point,max=2*Math.PI){
  return Array.from({length:97},(_,step)=>point(step*max/96));
 }
 
-function pathPlot(point,caption,{x0=-4,x1=4,y0=-4,y1=4,max=2*Math.PI,marks=[]}={}){
+export function pathPlot(point,caption,{x0=-4,x1=4,y0=-4,y1=4,max=2*Math.PI,marks=[]}={}){
  const normalize=([x,y])=>[(x-x0)/(x1-x0),(y-y0)/(y1-y0)];
  const ticks=(a,b)=>[[0,a],[0.5,(a+b)/2],[1,b]];
  return {

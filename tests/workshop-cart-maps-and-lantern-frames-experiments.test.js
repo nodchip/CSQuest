@@ -18,7 +18,7 @@ test("workshop-choose-a-world-map-and-plan-for-the-whole-body computes records b
 });
 test("workshop-move-a-lantern-between-body-and-workshop-coordinate-frames computes records before advancing",()=>{
   const id="workshop-move-a-lantern-between-body-and-workshop-coordinate-frames";
-  const scenes=[[[["turn:none", "run"], "工房から見た灯 （4・2）"], [["turn:left", "run"], "工房から見た灯 （3・3）"], [["turn:right", "run"], "工房から見た灯 （3・1）"]], [[["turn:none", "run"], "工房から見た灯 （3・7・4）"], [["turn:left", "run"], "工房から見た灯 （0・6・4）"], [["turn:right", "run"], "工房から見た灯 （4・4・4）"]], [[["order:offset", "run"], "人形から見た灯 （1・2・3）"], [["order:rotation", "run"], "人形から見た灯 （4・-5・3）"]]];
+  const scenes=[[[["turn:none", "run"], "見取り図に写した灯 （4・2）"], [["turn:left", "run"], "見取り図に写した灯 （3・3）"], [["turn:right", "run"], "見取り図に写した灯 （3・1）"]], [[["turn:none", "run"], "見取り図に写した灯 （3・7・4）"], [["turn:left", "run"], "見取り図に写した灯 （0・6・4）"], [["turn:right", "run"], "見取り図に写した灯 （4・4・4）"]], [[["order:offset", "run"], "人形から見た灯 （1・2・3）"], [["order:rotation", "run"], "人形から見た灯 （4・-5・3）"]]];
   for(const [stage,trials] of scenes.entries()){
     const actions=[];
     assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

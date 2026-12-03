@@ -41,5 +41,7 @@ export function drawQuestChart(report,{caption:description,ticks,verticalTicks=[
  figure.className='quest-chart';
  caption.textContent=description;
  figure.append(canvas,caption);
- report.querySelector('ol').before(figure);
+ const notes=report.querySelector('ol');
+ if(notes)notes.before(figure);
+ else report.prepend(figure);
 }
