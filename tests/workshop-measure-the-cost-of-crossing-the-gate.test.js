@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMeasureTheCostOfCrossingTheGateTrials} from '../src/workshop-measure-the-cost-of-crossing-the-gate.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-the-cost-of-crossing-the-gate";
+ const trials=[[[["run"],"全体 50刻"],[["batch:grouped","run"],"全体 38刻"]],[[["next","next","next","next","next","run"],"控えを調べ直した回数 3回"],[["tagged","next","next","next","next","next","run"],"控えを調べ直した回数 2回"]],[[["run"],"二人が終わるまで 4刻"],[["second:1","run"],"二人が終わるまで 3刻"]],[[["run"],"確認にかかった時間 2刻"],[["work:swaps","run"],"確認にかかった時間 8刻"],[["bench:quick","run"],"確認にかかった時間 4刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
