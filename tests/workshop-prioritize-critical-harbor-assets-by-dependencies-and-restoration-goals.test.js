@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {criticalHarborAssets} from '../src/workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals";
+ const trials=[[[["run"],"飾りを決めるのは翌朝"],[["stop:lights","run"],"夜の窓口と救護の通り"],[["stop:rescue","run"],"違う場所へ向かう"]],[[["run"],"灯りがつかない"],[["rule:ready","run"],"別の電源と現地の手"],[["asset:guide","run"],"古い控えには時刻"],[["asset:names","run"],"担当の係に必要な行だけ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

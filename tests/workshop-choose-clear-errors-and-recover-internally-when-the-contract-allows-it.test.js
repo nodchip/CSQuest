@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {apiActionableErrorsAndReliableRecovery} from '../src/workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it";
+ const trials=[[[["run"],"人数を1以上"],[["request:one","run"],"希望の席数が空いていない"],[["request:replay","run"],"最初と同じ受け付けの印"],[["request:one","free:some","run"],"残席 1席"]],[[["run"],"前と同じ印を渡す"],[["evidence:unknown","run"],"受付済みか確認中"],[["evidence:fault","run"],"どの作業中だったかを点検用に記す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

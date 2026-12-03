@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defensivePickupInputValidation} from '../src/workshop-validate-a-pickup-count-before-making-a-persistent-change.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-validate-a-pickup-count-before-making-a-persistent-change";
+ const trials=[[[["amount:2","run"],"残っている置き場 2箱分"],[["amount:4","run"],"残っている置き場 0箱分"],[["amount:0","run"],"1箱以上"],[["amount:2.5","run"],"追加された控え 0枚"],[["amount:5","run"],"空いている場所が足りない"]],[[["run"],"申込の控え 1枚"],[["when:reopen","run"],"帳面に残った置き場 2箱分"],[["amount:5","run"],"帳面に残った置き場 4箱分"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

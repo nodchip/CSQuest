@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tripApiDataStructuresAndPersistentIndex} from '../src/workshop-choose-data-structures-and-a-storage-index-for-a-trip-api.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-data-structures-and-a-storage-index-for-a-trip-api";
+ const trials=[[[["run"],"読めた便 4番 16時"],[["mode:ordered","run"],"番号から一枚の札"],[["mode:plain","view:east","run"],"全札を調べ、東の札を時刻順"],[["mode:ordered","run"],"3番 14時、4番 16時、1番 18時"]],[[["run"],"3番 14時、4番 16時、1番 18時"],[["when:cold","run"],"読めた便 なし"],[["mode:ordered","run"],"3番 14時、4番 16時、1番 18時"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

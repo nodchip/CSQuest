@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,44 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/便を番号で探したり、東門の便を時刻順に並べたりできる記録を設計しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const query=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u7d22\u5f15\u304c\u306a\u3044\u3068\u304d\u306e\u8a08\u753b'})});
-   const status=query.getByRole('status');
-   await query.getByRole('button',{name:'\u7d22\u5f15\u304c\u306a\u3044\u3068\u304d\u306e\u8a08\u753b'}).click();
-   if(!(await status.textContent()).includes('SCAN trips'))throw Error('unindexed SQLite plan missing');
-   await query.getByRole('button',{name:'\u7d22\u5f15\u3092\u4f5c\u3063\u305f\u3042\u3068\u306e\u8a08\u753b'}).focus();
-   await p.keyboard.press('Space');
-   if(!(await status.textContent()).includes('COVERING INDEX trips_gate_hour'))throw Error('SQLite covering index evidence missing');
-   await query.getByRole('button',{name:'\u958b\u304d\u76f4\u3057\u305f\u7d50\u679c'}).click();
-   if(await status.textContent()!=='\u4fbf3 14\u6642\u3001\u4fbf4 16\u6642\u3001\u4fbf1 18\u6642')throw Error('saved query witness order changed');
-   await answer([1]);await mustShow("一件と一覧で必要となる比較や並べ方は異なります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("必要な操作に合わせてデータ構造や保存の方法を考えます。索引は探索に使えますが、更新と保存の費用もあります。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("問い合わせの計画はどの方法が選ばれたかを示します。データの量、更新の費用、読んだ結果や実際の時間は別に確かめます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("APIが必要とする検索、並べ方、更新を考えてデータ構造と保存方法を決めます"))throw Error('lesson missing');
+   const id="workshop-choose-data-structures-and-a-storage-index-for-a-trip-api",lesson="一意のIDからの検索と、船着き場を絞り込んだ時刻順の検索は異なる問い合わせです",trials=[[[["run"],"読めた便 4番 16時"],[["mode:ordered","run"],"番号から一枚の札"],[["mode:plain","view:east","run"],"全札を調べ、東の札を時刻順"],[["mode:ordered","run"],"3番 14時、4番 16時、1番 18時"]],[[["run"],"3番 14時、4番 16時、1番 18時"],[["when:cold","run"],"読めた便 なし"],[["mode:ordered","run"],"3番 14時、4番 16時、1番 18時"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("札を置いた場所を変えても、旅人に渡す時刻は変わらなかったね。明日の係も開けられる棚に控えを渡そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

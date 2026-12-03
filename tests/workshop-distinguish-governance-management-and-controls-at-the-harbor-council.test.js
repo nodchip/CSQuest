@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborGovernanceRoles} from '../src/workshop-distinguish-governance-management-and-controls-at-the-harbor-council.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-distinguish-governance-management-and-controls-at-the-harbor-council";
+ const trials=[[[["run"],"どこまで遅れを受け入れる"],[["role:leader","run"],"かかった時間と手直し"],[["role:desk","run"],"止まった時に写しを開く"]],[[["run"],"12分遅れた"],[["share:council","run"],"いつ確認するかを決める"],[["test:fixed","run"],"4分早く開いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborPolicyLevels} from '../src/workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy";
+ const trials=[[[["run"],"必要な仕事と係だけ"],[["scope:carry","run"],"失くした時に係へ連絡"],[["scope:ledger","run"],"保管する期限を決める"]],[[["run"],"応援の係が帳面を開けるか 開けない"],[["permit:indefinite","day:after","run"],"いつ必要なくなるかが書いていない"],[["permit:deadline","day:festival","run"],"応援の係が帳面を開けるか 開ける"],[["day:after","run"],"応援の係が帳面を開けるか 開けない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

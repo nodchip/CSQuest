@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {secureHandlingOfNoticeData} from '../src/workshop-separate-user-text-from-its-interpreter-and-protect-managed-records.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-separate-user-text-from-its-interpreter-and-protect-managed-records";
+ const trials=[[[["run"],"文字で出した"],[["task:search","run"],"届け先が1件見つかった"],[["task:change","run"],"先に窓口で確認する"]],[[["run"],"担当する係に確認を頼む"],[["role:official","card:empty","run"],"届け先にする名前を確かめる"],[["card:valid","run"],"照合した届け先を1件直した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

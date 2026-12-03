@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborCloudOutsourcing} from '../src/workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive";
+ const trials=[[[["run"],"棚の用意、手入れ"],[["role:port","run"],"渡す行と、読む人"],[["role:both","run"],"止まった時の知らせ方"]],[[["run"],"控えは今読めない"],[["copies:second","run"],"別の棚にある、港の係が開ける控え"],[["event:end","run"],"前の保管庫の残りの写し"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,41 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/空の荷物表の試験を先に作り、合計を直してから整理しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const tests=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u4fee\u6b63\u524d\u306e\u8a66\u9a13\u7d50\u679c\u3092\u898b\u308b'})});
-   for(const [label,expected] of [["\u4fee\u6b63\u524d\u306e\u8a66\u9a13\u7d50\u679c\u3092\u898b\u308b","1\u4ef6\u5408\u683c\u30011\u4ef6\u5931\u6557"],["\u4fee\u6b63\u5f8c\u306e\u8a66\u9a13\u7d50\u679c\u3092\u898b\u308b","2\u4ef6\u5408\u683c\u30010\u4ef6\u5931\u6557"],["\u6574\u7406\u5f8c\u306e\u8a66\u9a13\u7d50\u679c\u3092\u898b\u308b","2\u4ef6\u5408\u683c\u30010\u4ef6\u5931\u6557"]]){
-    await tests.getByRole('button',{name:label}).focus();
-    await p.keyboard.press('Space');
-    if(!(await tests.getByRole('status').textContent()).includes(expected))throw Error('Node TDD witness changed');
+   const id="workshop-add-a-failing-empty-manifest-test-before-fixing-a-total",lesson="テスト駆動開発では、期待する動作を表すテストを作り、修正前に失敗することを確認します",trials=[[[["run"],"古い道具で読めた合計 答えを出せない"],[["cargo:loaded","run"],"古い道具で読めた合計 7石"]],[[["run"],"欲しい合計が出た帳面 1 / 2冊"],[["edition:fixed","run"],"0石、7石"],[["edition:tidy","run"],"欲しい合計が出た帳面 2 / 2冊"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
    }
-   await answer([1]);await mustShow("試験が実装の結果の写しになると、仕様の誤りを見付けにくくなります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("テスト駆動では、欲しい動作を表す試験を先に決めます。理由を見て失敗を確認し、必要な修正を行います。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("失敗する試験、必要な修正、再試験した整理の順に確認します。代表と境界を選んで堅牢性を確かめ、検査の範囲を伝えます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("テスト駆動開発では、期待する動作の試験を先に作り、失敗が狙った理由で起きることを確かめます"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-add-a-failing-empty-manifest-test-before-fixing-a-total.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("重さを足していく始めの値を0にしたら、荷物がない日の控えにも数字が残せたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
