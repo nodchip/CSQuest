@@ -55,6 +55,8 @@ async page=>{
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
   "workshop-parts-of-a-computer":[["run","route:store","run"],["advance","run","advance","advance","run","advance","advance","run"],["high","run","tick","run","low","lock","tick","run"],["run","design:stored","run","design:compact","run"]],
+  "workshop-how-much-more-work":[["run","size:64","run"],["run","size:64","run"],["run","way:binary","run","volume:middle","run","volume:absent","run"],["run","shelf:untidy","run","way:linear","run"]],
+  "workshop-track-the-slow-path":[["tick","tick","tick","tick","run","split","tick","tick","tick","tick","run"],["run","rule:stall","run","rule:forward","run"],["advance","run","room","advance","advance","run","deep","advance","advance","advance","run"],["run","retrieval:none","run"]],
   "workshop-benchmarks-from-guild-orders":[["run","orders:large","run"],["run","items:same","run","order:alternate","run"],null,["run","span:all","run"]],
   "workshop-measures-that-answer-the-question":[["tick","run","tick","tick","tick","run","batch","tick","tick","tick","run"],["run","desk:west","run"],["run","desk:west","run"],["run","arrivals:crowd","run"]],
   "workshop-follow-the-cycles":[["run","device:B","run","work:Q","run","device:A","run"],["run","change:fewer","run","change:faster","run"],["run","place:forest","run"],["run","change:near","run","change:noWait","run"]],

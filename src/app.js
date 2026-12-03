@@ -468,8 +468,6 @@ import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
 import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
-import {workshopTrackTheSlowPathTrials} from "./workshop-track-the-slow-path.js";
-import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
@@ -7230,14 +7228,6 @@ const operationTrials={
  "fpl-workshop-listen-for-the-busy-step-measure":{button:'workshop-listen-for-the-busy-step-trial',label:"手元の閲覧画面で二つの区間を測る",success:"記録した時間と結果を比べられました。",run:workshopListenForTheBusyStepTrials.measure.run,reference:workshopListenForTheBusyStepTrials.measure.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-profile":{button:'workshop-listen-for-the-busy-step-trial',label:"計算係がしていた仕事を一定間隔で記録し、どこを調べるか決める",success:"計算役が最も長く手を動かしたところを見つけました。",run:workshopListenForTheBusyStepTrials.profile.run,reference:workshopListenForTheBusyStepTrials.profile.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-interpretation":{button:'workshop-listen-for-the-busy-step-trial',label:"時間と標本を合わせて原因を考える",success:"調査する場所と次に測る値を決められました。",run:workshopListenForTheBusyStepTrials.interpretation.run,reference:workshopListenForTheBusyStepTrials.interpretation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-track-the-slow-path-paths":{button:'workshop-track-the-slow-path-trial',label:"近い棚の命中と取り寄せを数える",success:"速い経路と遅い経路を分けました。",run:workshopTrackTheSlowPathTrials.paths.run,reference:workshopTrackTheSlowPathTrials.paths.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-track-the-slow-path-instructions":{button:'workshop-track-the-slow-path-trial',label:"命令の待ちを一回ずつ数える",success:"待ちに使う周期と正しい結果を照合しました。",run:workshopTrackTheSlowPathTrials.instructions.run,reference:workshopTrackTheSlowPathTrials.instructions.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-track-the-slow-path-page":{button:'workshop-track-the-slow-path-trial',label:"必要なデータを探す層を選ぶ",success:"仕事場の管理役を通る、時間のかかる道を見つけました。",run:workshopTrackTheSlowPathTrials.page.run,reference:workshopTrackTheSlowPathTrials.page.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-track-the-slow-path-cost":{button:'workshop-track-the-slow-path-trial',label:"回数と費用から全体の影響を比べる",success:"よく起きる場合とまれな長い待ちを扱えました。",run:workshopTrackTheSlowPathTrials.cost.run,reference:workshopTrackTheSlowPathTrials.cost.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-how-much-more-work-growth":{button:'workshop-how-much-more-work-trial',label:"本を増やし最も多い比較を数える",success:"探す方法ごとの回数を比べました。",run:workshopHowMuchMoreWorkTrials.growth.run,reference:workshopHowMuchMoreWorkTrials.growth.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-how-much-more-work-doubling":{button:'workshop-how-much-more-work-trial',label:"入力を倍にして増え方を比べる",success:"回数の異なる増え方を分類しました。",run:workshopHowMuchMoreWorkTrials.doubling.run,reference:workshopHowMuchMoreWorkTrials.doubling.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-how-much-more-work-extremes":{button:'workshop-how-much-more-work-trial',label:"探す本の位置を変えて試す",success:"どの本を探したかで回数が違うと分かりました。",run:workshopHowMuchMoreWorkTrials.extremes.run,reference:workshopHowMuchMoreWorkTrials.extremes.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-how-much-more-work-assumptions":{button:'workshop-how-much-more-work-trial',label:"増え方と実際の時間の扱いを選ぶ",success:"見積りに使える情報を区別できました。",run:workshopHowMuchMoreWorkTrials.assumptions.run,reference:workshopHowMuchMoreWorkTrials.assumptions.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-measure":{button:'workshop-benchmarks-from-guild-orders-trial',label:"この端末で二つの探索を測る",success:"実測値と照合した結果を受け取りました。",run:workshopBenchmarksFromGuildOrdersTrials.measure.run,reference:workshopBenchmarksFromGuildOrdersTrials.measure.reference,draw:drawNoticeLogicTable},
 
 

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTrackTheSlowPathTrials} from '../src/workshop-track-the-slow-path.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-track-the-slow-path";
+ const trials=[[[["tick","tick","tick","tick","run"],"ここまでの拍 20"],[["split","tick","tick","tick","tick","run"],"ここまでの拍 12"]],[[["run"],"青の数 1"],[["rule:stall","run"],"終わるまで 5拍"],[["rule:forward","run"],"終わるまで 4拍"]],[[["advance","run"],"手元で見つかった"],[["room","advance","advance","run"],"保管棚で見つかった"],[["deep","advance","advance","advance","run"],"届いた巻物で仕事を再開した"]],[[["run"],"遠くから取り寄せた拍 1000000"],[["retrieval:none","run"],"遠くから取り寄せた拍 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
