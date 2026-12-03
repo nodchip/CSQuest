@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {measureAndAlertOnFailureWindows} from '../src/workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match";
+ const trials=[[[["min:100","run"],"最初に知らせたのは 鐘2"],[["period:2","run"],"最初に知らせたのは 鐘3"],[["min:40","run"],"最初に知らせたのは 鐘2"]],[[["run"],"回復したかも分からない"],[["read:later","run"],"二回とも1%以下だった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

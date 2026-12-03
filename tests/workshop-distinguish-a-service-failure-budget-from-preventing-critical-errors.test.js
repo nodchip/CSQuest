@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {failureBudgetAndFaultPrevention} from '../src/workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors";
+ const trials=[[[["run"],"許せる遅れ 10"],[["answer:open","run"],"閉まった道を開通と伝えた回数 1"],[["load:small","answer:unknown","run"],"約束を超えた"]],[[["run"],"確認済みの迂回路を案内"],[["copy:old","posting:guess","run"],"閉まった橋が通れると誤って表示"],[["posting:safe","run"],"橋の状況は分からないと案内"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

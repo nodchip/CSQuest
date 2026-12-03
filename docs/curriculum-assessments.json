@@ -833,7 +833,8 @@
         "src/language-type-check.js": "a6483f94dc9bf2b1ad65486ab96e6bab41d9e4e4d72c1d5b9a16f5c16a7b80f2",
         "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
         "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
-        "tests/workshop-typing-time.test.js": "d41612d09d28f49fb04f77e5b0bf92661ccca0f0ec0a4bdd0757fbe974577046"
+        "tests/workshop-typing-time.test.js": "07f2ad83ea44caf7c1dafb99098076790684bea4ba0e11d46f300f96a61c1277",
+        "src/workshop-fantasy-instructions.js": "d73e727205bd9542e059e0bc0474afcff19fb1c3beb1eae589cba65ca81d63ef"
       }
     },
     "FPL-Types:学習成果:CS Core:5": {
@@ -845,7 +846,8 @@
         "src/language-type-check.js": "a6483f94dc9bf2b1ad65486ab96e6bab41d9e4e4d72c1d5b9a16f5c16a7b80f2",
         "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
         "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
-        "tests/workshop-typing-time.test.js": "d41612d09d28f49fb04f77e5b0bf92661ccca0f0ec0a4bdd0757fbe974577046"
+        "tests/workshop-typing-time.test.js": "07f2ad83ea44caf7c1dafb99098076790684bea4ba0e11d46f300f96a61c1277",
+        "src/workshop-fantasy-instructions.js": "d73e727205bd9542e059e0bc0474afcff19fb1c3beb1eae589cba65ca81d63ef"
       }
     },
     "HCI-Accessibility:学習成果:KA Core:6": {

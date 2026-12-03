@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTypingTimeTrials} from '../src/workshop-typing-time.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-typing-time";
+ const trials=[[[["run"],"動かす前に調べる"],[["bench:late","run"],"最後まで進み、8個の灯りを用意した"],[["route:right","run"],"いま使った指示で止まった"],[["bench:early","run"],"分かれ道の指示に不整合があり動かせない"]],[[["run"],"数と文字は一緒に足せない"],[["values:numeric","run"],"8個を用意できる"],[["values:text","run"],"文字の「62」"]],[[["run"],"備考の札は入らない"],[["card:number","run"],"数として足せる"],[["rack:marked","card:text","run"],"札の印で数か区別してから足す"],[["rack:mixed","run"],"使うときに何の札か確かめてから足す"]],[[["run"],"動く前に、仕事札が見つからないと分かった"],[["bench:late","run"],"札の要らない道なので最後まで動いた"],[["route:right","run"],"仕事を頼んだ所で札が見つからなかった"]],[[["run"],"数の札が使える"],[["check:run","run"],"必要な8個に足りなかった"],[["orders:eight","run"],"必要な8個を作れた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

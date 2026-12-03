@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,41 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/失敗を数え、少数の記録と繰り返す異常を区別して知らせよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const advance=p.getByRole("button",{name:"\u6b21\u306e\u7a93\u3092\u8aad\u3080"});
-   const monitorOutput=p.locator("#new-reference figure").filter({has:advance}).getByRole("status");
-   for(const message of ["\u8a66\u884c\u6570\u304c\u8db3\u308a\u306a\u3044","\u8b66\u5831\u306e\u6761\u4ef6\u672a\u9054","\u8b66\u5831\u3092\u51fa\u3059","\u8b66\u5831\u306e\u6761\u4ef6\u672a\u9054"]){
-     await advance.click();
-     if(!(await monitorOutput.innerText()).includes(message)) throw Error("Incorrect monitoring decision "+message);
+   const id="workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match",lesson="SLIを測る窓の試行数、割合の閾値、閾値を超えた窓が続く数を定めて通知します",trials=[[[["min:100","run"],"最初に知らせたのは 鐘2"],[["period:2","run"],"最初に知らせたのは 鐘3"],[["min:40","run"],"最初に知らせたのは 鐘2"]],[[["run"],"回復したかも分からない"],[["read:later","run"],"二回とも1%以下だった"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
    }
-   await answer([1]);await mustShow("割合の大きさと判断に必要な記録数は別です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("監視は、何を測り何件あれば判断に使い、どれだけ続いたら知らせるかを決めます。試行数と失敗を分けて記録します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("警報は決めた量の変化を知らせます。どの処理のどんな影響かを調べ、直した後にも測ります。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("監視では測る量、時間の窓、必要な試行数と異常が続く条件を決めます"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("帳面が来なかった一刻まで成功に数える所だった。次の二冊で落ち着いたと分かっても、最初になぜ返せなかったかは別に調べよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

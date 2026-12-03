@@ -125,3 +125,5 @@ export const workshopGatheredLanternsTrials={
   '場所と数を組にして覚えるには、場所をキーとするMapが使えます。',
  ],containers),
 };
+
+export {orders,uniqueReady,firstOccurrence,summarize,pairs,observed};

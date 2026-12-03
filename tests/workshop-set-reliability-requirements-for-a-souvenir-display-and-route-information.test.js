@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reliabilityTargetsByServicePurpose} from '../src/workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information";
+ const trials=[[[["run"],"両方を守れた"],[["purpose:route","demand:crowd","run"],"守れなかった"],[["fallback:guess","run"],"閉まった門を開通と案内"],[["fallback:sign","run"],"両方を守れた"]],[[["run"],"この帳面からは分からない"],[["record:all","run"],"案内に間に合わなかった人 5"],[["crowd:quiet","run"],"案内に間に合わなかった人 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCrossTargetsTrials} from '../src/workshop-cross-targets.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-cross-targets";
+ const trials=[[[["run"],"向こうの作業台に取り付けられた"],[["request:port","run"],"取付口の決まりが違う"],[["designed:port","run"],"向こうの作業台に取り付けられた"]],[[["run"],"頼んだ使い方で作業を始められた"],[["needs:change","run"],"書き直せる巻物がない"],[["output:scroll","run"],"頼んだ使い方で作業を始められた"]],[[["run"],"相手の台が読めなかった"],[["copy:terms","run"],"数の3を受け取った結果 15"],[["job:pump","run"],"数の3を受け取った結果 6"],[["copy:single","run"],"元と同じ仕事か 元と違う"]],[[["run"],"作業台から返った数 15"],[["input:large","run"],"作業台から返った数 21474836475"],[["form:bounded","run"],"作業台から返った数 4294967291"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

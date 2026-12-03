@@ -12,14 +12,14 @@ test('the name, comment and indentation must each be selected and correct',()=>{
 
 test('name and comment describe an unchanged result while the return position changes it',()=>{
  const good=runArchiveStyleTrial([1,3,5]);
- assert.match(good.lines[2],/仕様は 5 kg、動作は 5 kg/);
- assert.match(good.lines[3],/仕様は 0 kg、動作は 0 kg/);
+ assert.match(good.lines[2],/約束は 5 kg、道具が返した答えは 5 kg/);
+ assert.match(good.lines[3],/約束は 0 kg、道具が返した答えは 0 kg/);
  const renamed=runArchiveStyleTrial([0,1,2]);
- assert.match(renamed.lines[2],/動作は 5 kg。コメントと動作は不一致/);
+ assert.match(renamed.lines[2],/道具が返した答えは 5 kg。説明と答えは不一致/);
  const early=runArchiveStyleTrial([3,4,5]);
- assert.match(early.lines[2],/動作は 2 kg/);
- assert.match(early.lines[3],/数値を返さない（Python では None）/);
- assert.match(early.lines[4],/動作は 4 kg/);
+ assert.match(early.lines[2],/道具が返した答えは 2 kg/);
+ assert.match(early.lines[3],/重さの答えを返さない/);
+ assert.match(early.lines[4],/道具が返した答えは 4 kg/);
 });
 
 test('readability, behavior, and explanation of the calculation are each assessed',()=>{

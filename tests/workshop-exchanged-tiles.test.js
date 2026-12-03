@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopExchangedTilesTrials} from '../src/workshop-exchanged-tiles.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-exchanged-tiles";
+ const trials=[[[["run"],"何行読むか分からない"],[["meta:single","run"],"足して得た数 6"],[["meta:all","run"],"足して得た数 21"]],[[["run"],"先頭から飛ばす札 4"],[["size:two","run"],"先頭から飛ばす札 8"],[["order:column","run"],"先頭から飛ばす札 6"]],[[["run"],"二枚から読んだ一つの数 4660"],[["higher:last","run"],"二枚から読んだ一つの数 13330"]],[[["run"],"同じ数を読めた"],[["place:remote","run"],"向こうの棚には盆がないので読めない"],[["send:copy","run"],"同じ数を読めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

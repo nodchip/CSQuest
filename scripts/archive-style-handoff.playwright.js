@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -38,16 +38,16 @@ async page=>{
    await choose([1]);await check();
    await choose([0,1,2]);
    await trial.focus();await p.keyboard.press('Space');
-   if(!(await report.innerText()).includes('動作は 5 kg。コメントと動作は不一致'))throw Error('rename and comment should preserve behavior');
+   if(!(await report.innerText()).includes('道具が返した答えは 5 kg。説明と答えは不一致'))throw Error('rename and comment should preserve behavior');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('comparison heading not focused');
    await choose([0,1,2,3,4,5]);await trial.click();
-   if(!(await report.innerText()).includes('動作は 2 kg')||!(await report.innerText()).includes('Python では None'))throw Error('indentation fault not exposed');
+   if(!(await report.innerText()).includes('道具が返した答えは 2 kg')||!(await report.innerText()).includes('重さの答えを返さない'))throw Error('indentation fault not exposed');
    await choose([4]);await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true'||await choice(5).getAttribute('aria-pressed')!=='true')throw Error('partially edited instructions not restored');
    await choose([1]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('指示書を試す'))throw Error('edit accepted without running trials');
    await trial.click();
-   if(!(await report.innerText()).includes('仕様は 0 kg、動作は 0 kg'))throw Error('empty input fix missing');
+   if(!(await report.innerText()).includes('約束は 0 kg、道具が返した答えは 0 kg'))throw Error('empty input fix missing');
    await check();
    for(const indices of [[2],[0],[1],[2,3,0],[0]]){await choose(indices);await check();}
    if(!(await p.locator('#success-dialog').innerText()).includes('PEP 8'))throw Error('lesson missing');

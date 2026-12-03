@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lifecycleDefectPreventionAndRemoval} from '../src/workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback";
+ const trials=[[[["run"],"予約札を残した"],[["places:full","run"],"満員を伝え"],[["door:south","run"],"場所がないのに予約札が増えた"],[["rule:shared","run"],"満員を伝え"]],[[["run"],"一席に一枚"],[["record:old","run"],"一席に二枚"],[["repair:data","run"],"一席に一枚"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
