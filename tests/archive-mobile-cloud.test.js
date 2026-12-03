@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {archiveMobileCloudTrials} from '../src/archive-mobile-cloud.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="archive-mobile-cloud";
+ const trials=[[[["run"],"短い札"],[["tool:touch","run"],"案内の絵を開けた"],[["place:hill","run"],"受け取れない"]],[[["run"],"実際にその場で持ち帰れた銅貨 6"],[["desk:none","run"],"実際にその場で持ち帰れた銅貨 0"],[["way:stop","desk:coin","run"],"村の帳面に届いた銅貨の数 0"]],[[["day:exhibit","run"],"足りなかった机 4台"],[["lease:pool","run"],"使えた机 6台"],[["day:common","run"],"使えた机 2台"]],[[["run"],"案内箱と、箱を動かす道具"],[["type:place","run"],"箱を動かすための道具と棚"],[["type:parts","run"],"計算机と保管の部品"]],[[["run"],"港には道の控えを追加できない"],[["device:keep","run"],"道具を閉じても道の控えが残る"],[["path:on","run"],"届いたことを確かめられる"]],[[["run"],"絵を出した場所も伝わった"],[["publish:friends","run"],"選んだ二人の友だち"],[["place:hide","run"],"場所の印は渡らなかった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

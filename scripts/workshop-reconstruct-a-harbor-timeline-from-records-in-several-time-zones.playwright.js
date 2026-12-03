@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,54 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/時計の書き方が違う記録を、同じ時刻へ揃えて並べよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("時刻だけでは関係する人や操作が分かりません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("出所によって見える時刻、操作、識別子が違います。ほかの記録で照合します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じ時刻の基準と、時計の誤差が分かる資料を使います。三つの観測が原因を証明するわけではありません。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("記録から出来事を再構成するときは、出所、時差、操作の意味、照合できる識別子を確かめます"))throw Error('lesson missing');
+   const id="workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones",lesson="データベース、Webサービス、利用者側の記録は別の事象を示します",trials=[[[["run"],"同じ申し込みか分からない"],[["record:id","run"],"別の控えと照らし合わせられる"],[["source:notice","run"],"新しい時刻の札を掲げた"],[["source:traveler","run"],"札の控えが道具に届いた"]],[[["run"],"最初に並んだ控え 広場の掲示"],[["mode:same","run"],"港の台帳 → 広場の掲示 → 旅人の持つ道具"],[["drift:unknown","run"],"時計のずれで順が変わる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["SQLiteの日時関数","https://www.sqlite.org/lang_datefunc.html"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("札が届いたことは読めたけれど、旅人が読んだかは分からない。時計のずれで順番が入れ替わる可能性も、控えに書き足しておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

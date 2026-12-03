@@ -88,6 +88,12 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {crossBorderRightsExperiments} from './guide-cross-border-model.js';
+import {inventionPolicyExperiments} from './guide-invention-policy-model.js';
+import {harborEvidenceClocks} from './harbor-evidence-clocks.js';
+import {archiveHistoryWindows} from './archive-history-windows.js';
+import {archivePortableTools} from './archive-portable-tools.js';
+import {archiveDeskTools} from './archive-desk-tools.js';
 import {workshopDefensiveEvidence} from './workshop-defensive-evidence.js';
 import {workshopHarborRecovery} from './workshop-harbor-recovery.js';
 import {guideLedgersAndTrust} from './guide-ledgers-and-trust.js';
@@ -921,6 +927,12 @@ const experiments = {
   ...guideLedgersAndTrust,
   ...workshopHarborRecovery,
   ...workshopDefensiveEvidence,
+  ...archiveDeskTools,
+  ...archivePortableTools,
+  ...archiveHistoryWindows,
+  ...harborEvidenceClocks,
+  ...inventionPolicyExperiments,
+  ...crossBorderRightsExperiments,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

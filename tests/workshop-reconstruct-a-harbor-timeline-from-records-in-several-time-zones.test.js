@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeHarborForensicTimeline} from '../src/workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones";
+ const trials=[[[["run"],"同じ申し込みか分からない"],[["record:id","run"],"別の控えと照らし合わせられる"],[["source:notice","run"],"新しい時刻の札を掲げた"],[["source:traveler","run"],"札の控えが道具に届いた"]],[[["run"],"最初に並んだ控え 広場の掲示"],[["mode:same","run"],"港の台帳 → 広場の掲示 → 旅人の持つ道具"],[["drift:unknown","run"],"時計のずれで順が変わる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

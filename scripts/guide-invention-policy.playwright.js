@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,41 +28,54 @@ async page=>{
     }
     throw Error('guide-invention-policy group missing');
    };
-   const quest=p.getByRole('button',{name:/発明を守ることと学べることを考える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-invention-policy-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-invention-policy overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-invention-policy-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare purposes and sources';
-   await answer([1]);await mustShow('以前に共有');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('unbounded labor-based ownership');
-   await choice(1).click();await answer([0]);await mustShow('作者と作品');await check();
-   await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
-   if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('law order not saved');
-   await answer([1]);await mustShow('議会');
-   if(await report.getByRole('table',{name:'制度の根拠と実際の条件'}).getByRole('rowheader').count()!==4)throw Error('sources missing');
-   await check();
-   await answer([1]);await mustShow('経済的な利用');await check();
-   stage='patent eligibility and tradeoffs';
-   await answer([2]);await mustShow('容易に考えられるか');await check();
-   await answer([0]);await mustShow('対象適格性');await check();
-   await answer([1]);await mustShow('許諾の負担');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('創作者を認め'))throw Error('lesson missing');
+   const id="guide-invention-policy",lesson="知的財産の制度には、創作者への評価、制作への投資、社会への公開や改良を支えるという複数の考え方があります",trials=[[[["run"],"図を読める工房 1軒"],[["policy:funded","run"],"町の共同の財布から出る費用 12"],[["policy:shared","run"],"職人が受け取る銅貨 0"]],[[["run"],"何のために一定の期間だけ"],[["sheet:art","run"],"絵や文の写しを配れる人"],[["sheet:gear","run"],"比べる古い道具と認める範囲"]],[[["run"],"学校の手習いで一部を写してよい"],[["town:hill","run"],"手習いに配る前にも窓口"]],[[["run"],"名前の違いしか"],[["design:draft","run"],"別の職人が作れる説明がない"],[["design:drawn","run"],"古い道具と比べて独自の工夫か"]],[[["run"],"帳面を合わせる決まり"],[["filing:ordinary","run"],"机の動きの工夫は示していない"],[["filing:mechanism","run"],"認める条件はまだすべて調べていない"]],[[["run"],"図を読める工房 0軒"],[["scope:paid","run"],"すぐに改良を始められる工房 2軒"],[["scope:open","run"],"すぐに改良を始められる工房 4軒"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["米国国立公文書館の憲法本文","https://www.archives.gov/founding-docs/constitution-transcript"],["米国最高裁のAlice判決","https://www.supremecourt.gov/opinions/boundvolumes/573BV.pdf#page=251"],["米国特許商標庁の対象適格性の解説","https://www.uspto.gov/web/offices/pac/mpep/s2106.html"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-invention-policy.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("図を読める工房と、すぐ仕事に使える工房の数が違ったね。どこで使うか知っていれば、次の職人も相談しやすいよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

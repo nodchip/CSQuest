@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,39 +28,54 @@ async page=>{
     }
     throw Error('archive-personal-computers group missing');
    };
-   const quest=p.getByRole('button',{name:/一人の机で計算する道具を展示する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#archive-personal-computers-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('archive-personal-computers overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#archive-personal-computers-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="archive-personal-computers",lesson="パーソナルコンピューターの普及に伴い、入力、画面、記憶装置、ソフトウェアを個人が使う形に組み合わせました",trials=[[[["run"],"札の数を入れたり"],[["parts:desk","run"],"5箱"],[["parts:complete","run"],"5箱が控えに残る"]],[[["run"],"当番の順番"],[["where:desk","run"],"今の数をすぐ直せる"],[["backup:copy","run"],"写しを読める"]],[[["run"],"選んだ案内の文"],[["visitor:guest","run"],"旅人の席に届いていない"],[["edition:shared","run"],"選んだ案内の文"]],[[["run"],"地図、帳面"],[["rule:objects","run"],"開いたもの 地図"],[["choice:ledger","run"],"開いたもの 帳面"]],[[["run"],"8刻"],[["device:new","run"],"4刻"],[["device:old","work:paper","run"],"14刻"],[["device:new","run"],"10刻"]],[[["run"],"0年"],[["reader:string","run"],"99年"],[["record:full","reader:number","run"],"100年まで読めるか"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='building a desktop environment';
-   await answer([0]);await mustShow('入力や出力');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('CPU treated as complete working system');
-   await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('PC components not saved');
-   await trial();await mustShow('IBM PC');
-   if(await report.getByRole('table',{name:'職場や家で手に取れるようになった計算'}).getByRole('rowheader').count()!==4)throw Error('environment evidence missing');
-   await check();
-   await answer([0]);await mustShow('自分の机');await check();
-   await answer([1]);await mustShow('実験と製品');await check();
-   stage='growth and legacy format';
-   await answer([2]);await mustShow('Smalltalk');await check();
-   await answer([0]);await mustShow('1975年');await check();
-   await answer([1]);await mustShow('Y2K');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('部品の数が増える'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["IBMのパーソナルコンピューター","https://www.ibm.com/history/personal-computer"],["Xerox Altoの一次資料","https://computerhistory.org/blog/xerox-alto-source-code/"],["米国会計検査院の2000年問題の資料","https://www.gao.gov/products/aimd-10.1.14"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-archive-personal-computers.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("似た見た目の道具にも、工房だけで試したものと、窓口で借りられたものがあったね。控えにその違いを残せたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {archivePersonalComputersTrials} from '../src/archive-personal-computers.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="archive-personal-computers";
+ const trials=[[[["run"],"札の数を入れたり"],[["parts:desk","run"],"5箱"],[["parts:complete","run"],"5箱が控えに残る"]],[[["run"],"当番の順番"],[["where:desk","run"],"今の数をすぐ直せる"],[["backup:copy","run"],"写しを読める"]],[[["run"],"選んだ案内の文"],[["visitor:guest","run"],"旅人の席に届いていない"],[["edition:shared","run"],"選んだ案内の文"]],[[["run"],"地図、帳面"],[["rule:objects","run"],"開いたもの 地図"],[["choice:ledger","run"],"開いたもの 帳面"]],[[["run"],"8刻"],[["device:new","run"],"4刻"],[["device:old","work:paper","run"],"14刻"],[["device:new","run"],"10刻"]],[[["run"],"0年"],[["reader:string","run"],"99年"],[["record:full","reader:number","run"],"100年まで読めるか"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

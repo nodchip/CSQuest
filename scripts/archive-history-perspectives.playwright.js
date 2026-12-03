@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,40 +28,54 @@ async page=>{
     }
     throw Error('archive-history-perspectives group missing');
    };
-   const quest=p.getByRole('button',{name:/いくつもの場所から計算の歴史をたどる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#archive-history-perspectives-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('archive-history-perspectives overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#archive-history-perspectives-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="archive-history-perspectives",lesson="計算機史には、TRADICのようなトランジスタ化、IBM System/360の互換性、Webでの文書の共有などがあります",trials=[[[["run"],"店や書庫を探す"],[["place:trail","run"],"短い返事を受け取る"],[["place:coin","run"],"銅貨を受け取る"]],[[["run"],"小さな部品で信号"],[["piece:instructions","run"],"大きさの違う台"],[["piece:documents","run"],"別の書庫の文書"]],[[["run"],"試作で使えた仕事"],[["evidence:distribution","run"],"借りられた場所"]],[[["run"],"別の二枚に"],[["record:cause","run"],"資料に記されていない"],[["record:follow","run"],"控えを分けた"]],[[["run"],"部品が4倍"],[["record:cost","run"],"費用は以前の1.25倍"]],[[["run"],"二つを終えるまで 6刻"],[["tool:new","run"],"二つを終えるまで 3刻"],[["case:puzzle","run"],"二つを終えるまで 7刻"],[["tool:before","run"],"二つを終えるまで 7刻"]],[[["run"],"近くの窓口ですぐ"],[["task:group","run"],"別の場所でも試したい"],[["place:remote","run"],"まとめて数えられた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='compare regions and match milestones';
-   await answer([0]);await mustShow('政策や慣習');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('a single history was accepted');
-   await choice(0).click();await answer([1]);await mustShow('異なる問題');
-   if(await report.getByRole('table',{name:'場所によって異なる使い方の記録'}).getByRole('rowheader').count()!==3)throw Error('regions missing');
-   await check();
-   await choice(1).focus();await p.keyboard.press('Space');await choice(2).click();await resume();
-   if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(2).innerText()).startsWith('2番'))throw Error('milestones not saved');
-   await answer([0]);await mustShow('OS/360');await check();
-   await answer([0]);await mustShow('Y2K');await check();
-   stage='history evidence and future';
-   await answer([2]);await mustShow('Fred Cohen');await check();
-   await answer([0]);await mustShow('研究開発の目標');await check();
-   await answer([1]);await mustShow('将来について違う仮定');await check();
-   await answer([2]);await mustShow('記録にない場所');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('地域や目的'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["IBM System/360の記録","https://www.ibm.com/history/system-360"],["CERNのWeb史","https://home.cern/science/computing/the-birth-of-the-web/"],["Intelのムーアの法則の解説","https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.htm"],["ベル研究所によるTRADICの紹介","https://www.worldradiohistory.com/Archive-Bell-Laboratories-Record/50s/Bell-Laboratories-Record-1958-08.pdf#page=31"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-archive-history-perspectives.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("試作の絵だけでは、誰が使えたかは分からなかったね。窓口の記録も並べたから、次の旅人も手がかりを見つけられるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

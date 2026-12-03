@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,39 +28,54 @@ async page=>{
     }
     throw Error('archive-mobile-cloud group missing');
    };
-   const quest=p.getByRole('button',{name:/持ち歩く道具と遠くの帳面を比べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#archive-mobile-cloud-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('archive-mobile-cloud overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#archive-mobile-cloud-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="archive-mobile-cloud",lesson="携帯インターネットのiモードと、操作やアプリの展開が異なるスマートフォンを、通信条件と合わせて比較します",trials=[[[["run"],"短い札"],[["tool:touch","run"],"案内の絵を開けた"],[["place:hill","run"],"受け取れない"]],[[["run"],"実際にその場で持ち帰れた銅貨 6"],[["desk:none","run"],"実際にその場で持ち帰れた銅貨 0"],[["way:stop","desk:coin","run"],"村の帳面に届いた銅貨の数 0"]],[[["day:exhibit","run"],"足りなかった机 4台"],[["lease:pool","run"],"使えた机 6台"],[["day:common","run"],"使えた机 2台"]],[[["run"],"案内箱と、箱を動かす道具"],[["type:place","run"],"箱を動かすための道具と棚"],[["type:parts","run"],"計算机と保管の部品"]],[[["run"],"港には道の控えを追加できない"],[["device:keep","run"],"道具を閉じても道の控えが残る"],[["path:on","run"],"届いたことを確かめられる"]],[[["run"],"絵を出した場所も伝わった"],[["publish:friends","run"],"選んだ二人の友だち"],[["place:hide","run"],"場所の印は渡らなかった"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='mobile history and cloud';
-   await answer([0]);await mustShow('地域や時代の条件');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('collapsed history');
-   await choice(0).click();await answer([1]);await mustShow('1999年');await check();
-   await answer([0]);await mustShow('地域の金融');await check();
-   await answer([2]);await mustShow('資源の共用');await check();
-   stage='match management and usage';
-   await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
-   if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('cloud sequence not saved');
-   await answer([1]);await mustShow('契約とサービス');
-   if(await report.getByRole('table',{name:'貸してもらうものと自分で管理するもの'}).getByRole('rowheader').count()!==3)throw Error('cloud service types missing');
-   await check();
-   await answer([1]);await mustShow('どの変更を反映');await check();
-   await answer([0]);await mustShow('写真や位置');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('クラウド'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["NTTドコモの沿革","https://www.docomo.ne.jp/corporate/about/outline/history/"],["Appleの初代iPhone発表","https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"],["ケニアのモバイル送金の研究","https://doi.org/10.1126/science.aah5309"],["NISTによるクラウドの定義","https://doi.org/10.6028/NIST.SP.800-145"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-archive-mobile-cloud.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("峠に便が戻るまで控えが残ったね。道具だけでできることと、離れたところに頼むことを旅人にも伝えよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

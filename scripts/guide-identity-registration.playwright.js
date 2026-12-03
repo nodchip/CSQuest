@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -46,6 +46,7 @@ async page=>{
    stage='review the three visitors';
    await answer([1]);await mustShow('どう見せ');await check();
    await answer([0,2]);await mustShow('合わなかった');
+   if(/ASCII|Unicode/u.test(await p.locator('#app').innerText()))throw Error('technical terms appeared before completion');
    if(!(await report.getByRole('table',{name:'変更後に三人が受付を試した結果'}).innerText()).includes('受付できない'))throw Error('missing registration result');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('partial changes accepted');
@@ -58,7 +59,8 @@ async page=>{
    await answer([2]);await mustShow('公平の考え方');await check();
    await answer([1]);await mustShow('決定に届く');await check();
    await answer([0]);await mustShow('窓口');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('名札に使う名前も決められる'))throw Error('lesson missing');
+   const lessonText=await p.locator('#success-dialog').innerText();
+   if(!lessonText.includes('ASCIIの英字')||!lessonText.includes('Unicodeで表記')||!lessonText.includes('登録した名前と表示名'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

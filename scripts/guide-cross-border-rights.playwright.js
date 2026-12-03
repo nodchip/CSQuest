@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,42 +28,54 @@ async page=>{
     }
     throw Error('guide-cross-border-rights group missing');
    };
-   const quest=p.getByRole('button',{name:/向こうの町でも案内を使えるか調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-cross-border-rights-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-cross-border-rights overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-cross-border-rights-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='read the terms';
-   await answer([2]);await mustShow('他の国の作品');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect claim accepted');
-   await choice(2).click();
-   await answer([0]);await mustShow('領域と行為'); await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(!(await choice(1).innerText()).startsWith('1番'))throw Error('order not saved');
-   await answer([3,0,2]);await mustShow('最低基準'); await check();
-   await answer([1]);await mustShow('512条'); await check();
-   stage='apply evidence and check alternatives';
-   await answer([2]);await mustShow('国境を越える'); await check();
-   await answer([1]);await mustShow('約0.9回');
-   if(await report.getByRole('table',{name:'調査の数字とその範囲'}).getByRole('rowheader').count()!==4)throw Error('evidence rows missing');
-await check();
-   await answer([0]);await mustShow('誤った判断'); await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('地域、行為と許諾'))throw Error('lesson missing');
+   const id="guide-cross-border-rights",lesson="ベルヌ条約では他の同盟国の著作者の国民待遇や、権利の享有・行使を方式に従属させない原則を扱います",trials=[[[["run"],"机で絵を開ける"],[["action:send","run"],"写しを川辺へ渡す許しは読めない"],[["permit:copy","run"],"名を添えて川辺で渡せる"]],[[["run"],"同じ土地の作者とどう扱うか"],[["shelf:trade","run"],"申し立てられる手段"],[["shelf:distance","run"],"好きな時に絵を開ける"],[["shelf:desk","run"],"例外・異議の扱い"]],[[["run"],"受け付けた時刻を控える"],[["record:reply","run"],"見直しの手順を確認する"],[["record:leave","run"],"その町の窓口と規則"]],[[["run"],"無償で配ってよい"],[["copy:quiet","run"],"配る許しがあるかは調べる"],[["copy:fake","run"],"印では出どころを信じられない"]],[[["run"],"写した数や購入した数は数えていない"],[["report:hill","run"],"町全体の数は分からない"],[["report:river","run"],"無断の写しの数は分からない"]],[[["run"],"今も開けるもの 0枚"],[["policy:linked","run"],"置いた人も知らせを送れる"],[["policy:wait","run"],"確かめ直す絵で、開けるもの 3枚"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["ベルヌ条約5条とWIPO著作権条約","https://www.wipo.int/edocs/pubdocs/en/wipo_pub_226.pdf"],["WTOのTRIPS協定","https://www.wto.org/ENGLISH/docs_e/legal_e/31bis_trips_01_e.htm"],["米国著作権局の512条の説明","https://www.copyright.gov/512/"],["EUIPOによる2023年までの調査","https://euipo.europa.eu/tunnel-web/secure/webdav/guest/document_library/observatory/documents/reports/2024_online_copyright_infringement/2024_online_copyright_infringement_in_the_EU_FullR_en.pdf#page=48"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-cross-border-rights.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("札に書かれた許しは、値段や見た人の数とは別に調べられたね。異議を届ける先も、窓口に残しておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

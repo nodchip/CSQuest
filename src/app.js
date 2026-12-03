@@ -16,7 +16,6 @@ import {defendEvidenceIntegrity} from "./workshop-detect-gaps-in-a-harbor-chroni
 import {mobileEvidenceCollectionPlan} from "./workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js";
 import {reviewOwnedLoopbackTraffic} from "./workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js";
 import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
-import {normalizeHarborForensicTimeline} from "./workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.js";
 import {defensibleHarborAuditLog} from "./workshop-design-an-independent-audit-log-with-protected-sequence-and-time.js";
 import {harborInvestigationProcess} from "./workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident.js";
 import {buildAttestationAndTrustedBoot} from "./workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js";
@@ -236,10 +235,8 @@ import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
-import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
-import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
@@ -260,10 +257,7 @@ import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
-import {archivePersonalComputersTrials} from './archive-personal-computers.js';
-import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
 import {archiveAiHistoryTrials} from './archive-ai-history.js';
-import {archiveHistoryPerspectivesTrials} from './archive-history-perspectives.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5557,8 +5551,6 @@ const operationTrials={
  "fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-review":{button:'workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-trial',label:"この判断を試す",success:"窓口で伝言を読んだ順と長さは、道の途中で運ぶ小分けの荷の順や長さとは別です。",run:reviewOwnedLoopbackTraffic.review.run,reference:reviewOwnedLoopbackTraffic.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-observe":{button:'workshop-recover-a-permitted-note-from-a-verified-training-disk-image-trial',label:"この判断を試す",success:"取得と検索の範囲を先に決め、写しを読取り専用で調べます。",run:readOnlyDiskEvidence.observe.run,reference:readOnlyDiskEvidence.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-review":{button:'workshop-recover-a-permitted-note-from-a-verified-training-disk-image-trial',label:"この判断を試す",success:"元の場所と範囲、原本・写しの照合を残すと、この結果を再確認できます。",run:readOnlyDiskEvidence.review.run,reference:readOnlyDiskEvidence.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-observe":{button:'workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-trial',label:"この判断を試す",success:"出所によって見える時刻、操作、識別子が違います。ほかの記録で照合します。",run:normalizeHarborForensicTimeline.observe.run,reference:normalizeHarborForensicTimeline.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-review":{button:'workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-trial',label:"この判断を試す",success:"同じ時刻の基準と、時計の誤差が分かる資料を使います。三つの観測が原因を証明するわけではありません。",run:normalizeHarborForensicTimeline.review.run,reference:normalizeHarborForensicTimeline.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-an-independent-audit-log-with-protected-sequence-and-time-observe":{button:'workshop-design-an-independent-audit-log-with-protected-sequence-and-time-trial',label:"この判断を試す",success:"調査に必要な内容と最小化を両立します。共通の時刻情報と番号にも役割があります。",run:defensibleHarborAuditLog.observe.run,reference:defensibleHarborAuditLog.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-an-independent-audit-log-with-protected-sequence-and-time-review":{button:'workshop-design-an-independent-audit-log-with-protected-sequence-and-time-trial',label:"この判断を試す",success:"独立した保管と保護した照合の根拠は変更に気づく助けになります。取りこぼしは別に監視します。",run:defensibleHarborAuditLog.review.run,reference:defensibleHarborAuditLog.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-observe":{button:'workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-trial',label:"この判断を試す",success:"範囲と保管を決め、取得した資料とその後の変更を区別できるようにします。",run:harborInvestigationProcess.observe.run,reference:harborInvestigationProcess.observe.reference,draw:drawNoticeLogicTable},
@@ -6358,12 +6350,6 @@ const operationTrials={
  'sep-guide-reading-controls-law':{button:'guide-reading-controls-trial',label:'作品の権利と技術に関する規定を区別する',success:'作品の利用と技術の条件をそれぞれ確認できました',run:guideReadingControlsTrials.law.run,reference:guideReadingControlsTrials.law.reference,draw:drawNoticeLogicTable},
  'sep-guide-reading-controls-response':{button:'guide-reading-controls-trial',label:'読みやすい版と継続できる提供方法を探す',success:'困ったときに相談して読める方法を選べました',run:guideReadingControlsTrials.response.run,reference:guideReadingControlsTrials.response.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-cross-border-rights-licensing':{button:'guide-cross-border-rights-trial',label:'利用する地域と許諾を確かめる',success:'根拠と国や地域による扱いを確認できました',run:guideCrossBorderRightsTrials.licensing.run,reference:guideCrossBorderRightsTrials.licensing.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-rights-roles':{button:'guide-cross-border-rights-trial',label:'条約と適用される制度を比べる',success:'どの仕組みで何を調べるか分かりました',run:guideCrossBorderRightsTrials.roles.run,reference:guideCrossBorderRightsTrials.roles.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-rights-local':{button:'guide-cross-border-rights-trial',label:'権利、サービスの責任と異議の条件を確認する',success:'異なる立場の手続を区別できました',run:guideCrossBorderRightsTrials.local.run,reference:guideCrossBorderRightsTrials.local.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-rights-piracy':{button:'guide-cross-border-rights-trial',label:'無断の配布と認められた配布を比べる',success:'価格と利用の許諾を分けて説明できました',run:guideCrossBorderRightsTrials.piracy.run},
- 'sep-guide-cross-border-rights-evidence':{button:'guide-cross-border-rights-trial',label:'実態を調べる資料を同じ範囲で比べる',success:'数字で分かることと、推測できないことを区別できました',run:guideCrossBorderRightsTrials.evidence.run,reference:guideCrossBorderRightsTrials.evidence.reference,draw:drawNoticeLogicTable},
- 'sep-guide-cross-border-rights-response':{button:'guide-cross-border-rights-trial',label:'法に関わる条件と、正規の入手方法を伝える',success:'使う条件と見直す方法を選べました',run:guideCrossBorderRightsTrials.response.run,reference:guideCrossBorderRightsTrials.response.reference,draw:drawNoticeLogicTable},
 
 
  'sep-guide-source-review-attribution':{button:'guide-source-review-trial',label:'引用、言い換え、著者、出典を比べる',success:'文の一致以外にも調べることがあると分かりました',run:guideSourceReviewTrials.attribution.run,reference:guideSourceReviewTrials.attribution.reference,draw:drawNoticeLogicTable},
@@ -6382,12 +6368,6 @@ const operationTrials={
  'sep-guide-open-repair-repair':{button:'guide-open-repair-trial',label:'修理に必要な資料、部品と試し方を考える',success:'道具を長く使うために共有することを選べました',run:guideOpenRepairTrials.repair.run,reference:guideOpenRepairTrials.repair.reference,draw:drawNoticeLogicTable},
 
 
- 'sep-guide-invention-policy-philosophy':{button:'guide-invention-policy-trial',label:'作る人と学ぶ人の立場を照合する',success:'権利の目的をいくつかの見方から比べられました',run:guideInventionPolicyTrials.philosophy.run,reference:guideInventionPolicyTrials.philosophy.reference,draw:drawNoticeLogicTable},
- 'sep-guide-invention-policy-constitutional':{button:'guide-invention-policy-trial',label:'憲法と個別の法律が定めることを選ぶ',success:'制度の目的と、権利の具体的な条件を区別できました',run:guideInventionPolicyTrials.constitutional.run,reference:guideInventionPolicyTrials.constitutional.reference,draw:drawNoticeLogicTable},
- 'sep-guide-invention-policy-local':{button:'guide-invention-policy-trial',label:'知的財産を守る制度を地域ごとに比べる',success:'同じ目的に見えても調べる制度が違うと分かりました',run:guideInventionPolicyTrials.local.run,reference:guideInventionPolicyTrials.local.reference,draw:drawNoticeLogicTable},
- 'sep-guide-invention-policy-patent':{button:'guide-invention-policy-trial',label:'発明を特許として検討するときの資料を読む',success:'対象、発明の内容、先行する技術を分けて考えられました',run:guideInventionPolicyTrials.patent.run,reference:guideInventionPolicyTrials.patent.reference,draw:drawNoticeLogicTable},
- 'sep-guide-invention-policy-example':{button:'guide-invention-policy-trial',label:'判決の対象とその範囲を読む',success:'判決で調べた要件と、別に調べる条件を区別できました',run:guideInventionPolicyTrials.example.run},
- 'sep-guide-invention-policy-tensions':{button:'guide-invention-policy-trial',label:'発明を保護するときの利点と負担を比べる',success:'開発する人と、次の人が利用する条件を両方考えられました',run:guideInventionPolicyTrials.tensions.run,reference:guideInventionPolicyTrials.tensions.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-rights-exhibit-digital':{button:'guide-rights-exhibit-trial',label:'形のない作品と記録する道具を区別する',success:'同じ道具に記録されても使う条件が異なると分かりました',run:guideRightsExhibitTrials.digital.run,reference:guideRightsExhibitTrials.digital.reference,draw:drawNoticeLogicTable},
  'sep-guide-rights-exhibit-classify':{button:'guide-rights-exhibit-trial',label:'保護の種類と守るものを対応づける',success:'四種類の保護の対象を区別できました',run:guideRightsExhibitTrials.classify.run,reference:guideRightsExhibitTrials.classify.reference,draw:drawNoticeLogicTable},
@@ -6396,13 +6376,6 @@ const operationTrials={
  'sep-guide-rights-exhibit-obligations':{button:'guide-rights-exhibit-trial',label:'どんな利用にどんな条件が付くか調べる',success:'配布や利用に関わる確認を種類ごとに選べました',run:guideRightsExhibitTrials.obligations.run,reference:guideRightsExhibitTrials.obligations.reference,draw:drawNoticeLogicTable},
  'sep-guide-rights-exhibit-exhibit':{button:'guide-rights-exhibit-trial',label:'展示する資料と配る資料の範囲を決める',success:'工房と来場者の両方が扱い方を確かめられる展示になりました',run:guideRightsExhibitTrials.exhibit.run,reference:guideRightsExhibitTrials.exhibit.reference,draw:drawNoticeLogicTable},
 
- 'archive-history-perspectives-practices':{button:'archive-history-perspectives-trial',label:'違う場所の技術と暮らしを比べる',success:'同じような道具でも違う仕事に役立ったと分かりました',run:archiveHistoryPerspectivesTrials.practices.run,reference:archiveHistoryPerspectivesTrials.practices.reference,draw:drawNoticeLogicTable},
- 'archive-history-perspectives-milestones':{button:'archive-history-perspectives-trial',label:'部品、互換性、共有する標準を対応させる',success:'技術の変化を三つの観点で整理できました',run:archiveHistoryPerspectivesTrials.milestones.run,reference:archiveHistoryPerspectivesTrials.milestones.reference,draw:drawNoticeLogicTable},
- 'archive-history-perspectives-ranges':{button:'archive-history-perspectives-trial',label:'試作、製品、普及と運用の記録を比べる',success:'資料が示す時期と変化を分けて説明できました',run:archiveHistoryPerspectivesTrials.ranges.run,reference:archiveHistoryPerspectivesTrials.ranges.reference,draw:drawNoticeLogicTable},
- 'archive-history-perspectives-security':{button:'archive-history-perspectives-trial',label:'初期の問題を記録した理由と、組織の対応を調べる',success:'資料の範囲と、必要になった仕事を確かめられました',run:archiveHistoryPerspectivesTrials.security.run},
- 'archive-history-perspectives-change':{button:'archive-history-perspectives-trial',label:'部品が増えるという予測の使い方を比べる',success:'予測を使う目的や条件が異なると分かりました',run:archiveHistoryPerspectivesTrials.change.run,reference:archiveHistoryPerspectivesTrials.change.reference,draw:drawNoticeLogicTable},
- 'archive-history-perspectives-work':{button:'archive-history-perspectives-trial',label:'人と道具の分担が変わる条件を比べる',success:'条件によって変わる仕事や立場を区別できました',run:archiveHistoryPerspectivesTrials.work.run,reference:archiveHistoryPerspectivesTrials.work.reference,draw:drawNoticeLogicTable},
- 'archive-history-perspectives-trends':{button:'archive-history-perspectives-trial',label:'歴史の変化をこれから確かめることにつなげる',success:'部品、規則、人々の違う経験から将来を考えられました',run:archiveHistoryPerspectivesTrials.trends.run,reference:archiveHistoryPerspectivesTrials.trends.reference,draw:drawNoticeLogicTable},
 
  'archive-ai-history-tracks':{button:'archive-ai-history-trial',label:'時代ごとに、研究の目的と方法を比べる',success:'一つの方法だけが使われ続けたわけではないと分かりました',run:archiveAiHistoryTrials.tracks.run,reference:archiveAiHistoryTrials.tracks.reference,draw:drawNoticeLogicTable},
  'archive-ai-history-rules':{button:'archive-ai-history-trial',label:'規則を使った判断の範囲を確かめる',success:'何を規則で確かめるかを説明できました',run:archiveAiHistoryTrials.rules.run,reference:archiveAiHistoryTrials.rules.reference,draw:drawNoticeLogicTable},
@@ -6411,20 +6384,8 @@ const operationTrials={
  'archive-ai-history-generates':{button:'archive-ai-history-trial',label:'研究で試したことと生成物を照合する',success:'研究の範囲と使う時の確認を区別できました',run:archiveAiHistoryTrials.generates.run,reference:archiveAiHistoryTrials.generates.reference,draw:drawNoticeLogicTable},
  'archive-ai-history-humanWork':{button:'archive-ai-history-trial',label:'道具に任せることと人が確かめることを選ぶ',success:'仕事によって役割が変わる条件に気づけました',run:archiveAiHistoryTrials.humanWork.run},
 
- 'archive-mobile-cloud-portable':{button:'archive-mobile-cloud-trial',label:'持ち歩く機器の使い方を比べる',success:'端末とサービスの違いを確かめられました',run:archiveMobileCloudTrials.portable.run,reference:archiveMobileCloudTrials.portable.reference,draw:drawNoticeLogicTable},
- 'archive-mobile-cloud-payments':{button:'archive-mobile-cloud-trial',label:'携帯電話を使った送金の条件を調べる',success:'暮らしの中で何が使う条件になったかを比べられました',run:archiveMobileCloudTrials.payments.run,reference:archiveMobileCloudTrials.payments.reference,draw:drawNoticeLogicTable},
- 'archive-mobile-cloud-cloud':{button:'archive-mobile-cloud-trial',label:'外の仕事場から必要なぶん借りる理由を選ぶ',success:'離れた設備を使う方法の違いを調べられました',run:archiveMobileCloudTrials.cloud.run,reference:archiveMobileCloudTrials.cloud.reference,draw:drawNoticeLogicTable},
- 'archive-mobile-cloud-models':{button:'archive-mobile-cloud-trial',label:'SaaS、PaaS、IaaS に合う使い方を選ぶ',success:'管理する役割の違いを分けられました',run:archiveMobileCloudTrials.models.run,reference:archiveMobileCloudTrials.models.reference,draw:drawNoticeLogicTable},
- 'archive-mobile-cloud-continuity':{button:'archive-mobile-cloud-trial',label:'つながらない時に帳面を使う条件を決める',success:'通信と記録を合わせる手順を確認できました',run:archiveMobileCloudTrials.continuity.run},
- 'archive-mobile-cloud-social':{button:'archive-mobile-cloud-trial',label:'携帯の交流と、記録を守る条件を比べる',success:'暮らしでの使いやすさと守る記録を比べられました',run:archiveMobileCloudTrials.social.run,reference:archiveMobileCloudTrials.social.reference,draw:drawNoticeLogicTable},
 
 
- 'archive-personal-computers-ecosystem':{button:'archive-personal-computers-trial',label:'机で仕事に使うための組み合わせを考える',success:'機械の部品と、それを動かす手順書の両方が使い道を広げると分かりました',run:archivePersonalComputersTrials.ecosystem.run,reference:archivePersonalComputersTrials.ecosystem.reference,draw:drawNoticeLogicTable},
- 'archive-personal-computers-daily':{button:'archive-personal-computers-trial',label:'帳面を使う場所と仕事の前後を比べる',success:'手元でできる仕事と、記録を守る仕事の変化を調べられました',run:archivePersonalComputersTrials.daily.run,reference:archivePersonalComputersTrials.daily.reference,draw:drawNoticeLogicTable},
- 'archive-personal-computers-graphical':{button:'archive-personal-computers-trial',label:'画面で選ぶ操作の研究と製品を比べる',success:'操作の研究と、利用できる形になったことを分けて紹介できました',run:archivePersonalComputersTrials.graphical.run},
- 'archive-personal-computers-paradigm':{button:'archive-personal-computers-trial',label:'手順を作る考え方と画面の操作を結び付ける',success:'一つの作り方だけではなかったことを説明できました',run:archivePersonalComputersTrials.paradigm.run},
- 'archive-personal-computers-growth':{button:'archive-personal-computers-trial',label:'集積回路についての予測と仕事の速さを比べる',success:'何を予測したかと、別に調べる条件を見分けられました',run:archivePersonalComputersTrials.growth.run,reference:archivePersonalComputersTrials.growth.reference,draw:drawNoticeLogicTable},
- 'archive-personal-computers-dates':{button:'archive-personal-computers-trial',label:'2000年をまたぐ記録の意味と試し方を調べる',success:'画面の表示と実際に働く仕組みを両方確かめられました',run:archivePersonalComputersTrials.dates.run},
 
  'archive-early-computers-codebreakers':{button:'archive-early-computers-trial',label:'違う場所で行った研究と仕事を照合する',success:'先に調べた人と装置を使った人の役割を記録できました',run:archiveEarlyComputersTrials.codebreakers.run,draw:drawNoticeLogicTable},
  'archive-early-computers-eniac':{button:'archive-early-computers-trial',label:'部品と、計算を準備する人の仕事を考える',success:'装置を使えるようにする手順の貢献にも気づけました',run:archiveEarlyComputersTrials.eniac.run,draw:drawNoticeLogicTable},
