@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/書庫をつないで、同じ道と別の名前が指す台帳を確かめる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-find-the-file-behind-the-shared-path-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-find-the-file-behind-the-shared-path-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distinguish a mounted path from a file already open";
-   await answer([1]);await mustShow("この模型では、つないだ先を通る間だけ本館の書類が隠れます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("道で探す名前と、開いている参照の違いを確かめました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("本文と名前を管理する場所に、別の権限があると分かりました。");await check();
-   await answer([2]);await mustShow("ファイルの共有と、名前の対応を変える操作を区別できました。");await check();
-   await answer([0]);await mustShow("ファイルの参照がどう残るかを手がかりに、更新と共有の方法を選べました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("名前だけ別の実体へ"))throw Error('lesson missing');
+   const id="workshop-find-the-file-behind-the-shared-path",lesson="マウントで名前を解決するときの参照先が変わっても、開いていたファイルの参照は維持されます",trials=[[[["open","run"],"開いている本 本館の案内"],[["mount","run"],"案内の先 遠くの書庫の案内、開いている本 本館の案内"],[["unmount","run"],"案内の先 本館の案内"]],[[["run"],"返事 読めた"],[["door:shut","run"],"返事 入り口で止まった"],[["door:walk","work:remove","leaf:write","run"],"返事 名札を外す許しがない"],[["door:change","leaf:read","run"],"返事 名札を外せた"]],[[["link","append","run"],"正面の札 収穫、予備の札 収穫"],[["replace","run"],"正面の札 新しい地図、予備の札 収穫"]],[[["run"],"途中で棚を見た人 山道"],[["plan:complete","run"],"途中で棚を見た人 旧道"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-find-the-file-behind-the-shared-path.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("開いている本も、次に来る人への案内も、どちらも守れたね。ほかの報告も、仕上げてから棚に並べられそうだよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
