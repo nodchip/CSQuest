@@ -16,7 +16,7 @@ const names={
   ['二種類の品を定義','オブジェクトのクラス（class）','そのクラスから作った実例'],
  ],
 };
-function moreSpecific(role){
+export function moreSpecific(role){
  if(role==='master'||role==='primary')return 'primary';
  if(role==='slave'||role==='replica')return 'replica';
  return '受け付けない';

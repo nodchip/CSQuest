@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLettersInSharedRecordsTrials} from '../src/workshop-letters-in-shared-records.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-letters-in-shared-records";
+ const trials=[[[["run"],"保管に使う印 3、書いた印の数 1、見た目のまとまり 1"],[["card:accent","run"],"書いた印の数 2、見た目のまとまり 1"]],[[["run"],"読み直した名前 灯花"],[["card:foreign","run"],"読み直した名前 café"],[["card:broken","run"],"読み直した名前 読めない並び"]],[[["run"],"名前がそろう いいえ"],[["mode:normalize","run"],"名前がそろう はい"]],[[["run"],"一つまでの欄に入る いいえ"],[["unit:visible","run"],"一つまでの欄に入る はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

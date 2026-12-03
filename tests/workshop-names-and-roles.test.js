@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopNamesAndRolesTrials} from '../src/workshop-names-and-roles.js';
@@ -24,4 +25,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-names-and-roles";
+ const trials=[[[["run"],"古い控えから読んだ仕事 台帳を更新する"],[["card:copy","run"],"古い控えから読んだ仕事 写しを受け取る"]],[[["run"],"二枚の札 更新元、写しを持つ係"],[["job:device","run"],"二枚の札 指示する係、指示を受ける道具"]],[[["run"],"新しく書いた名前 更新元"],[["card:copy","run"],"新しく書いた名前 写しを持つ係"]],[[["run"],"使える記録 いいえ"],[["card:known","run"],"使える記録 はい"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

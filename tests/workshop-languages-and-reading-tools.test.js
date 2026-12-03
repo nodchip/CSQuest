@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLanguagesAndReadingToolsTrials} from '../src/workshop-languages-and-reading-tools.js';
@@ -24,4 +25,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-languages-and-reading-tools";
+ const trials=[[[["run"],"仕掛けの返事 点灯した"],[["rule:changed","run"],"仕掛けの返事 合図の言葉が違う"],[["rule:normal","guide:hill","run"],"仕掛けの返事 点灯した"]],[[["run"],"配達の結果 月草を包んだ"],[["guide:hill","run"],"配達の結果 月草を包んだ"]],[[["run"],"伝わる名前 なし"],[["label:generic","run"],"伝わる名前 次へ"],[["label:full","run"],"伝わる名前 配達の手順を開く"]],[[["run"],"次に直す場所 伝わらない"],[["notice:text","run"],"次に直す場所 行き先"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

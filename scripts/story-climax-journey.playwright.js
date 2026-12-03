@@ -54,6 +54,10 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-languages-and-reading-tools":[["run","rule:changed","run","rule:normal","guide:hill","run"],["run","guide:hill","run"],["run","label:generic","run","label:full","run"],["run","notice:text","run"]],
+  "workshop-readable-structure-and-formats":[["run","view:sections","run"],["run","locale:day","run"],["advance","run","back","run","advance","advance","run"],["run","unit:yen","run"]],
+  "workshop-names-and-roles":[["run","card:copy","run"],["run","job:device","run"],["run","card:copy","run"],["run","card:known","run"]],
+  "workshop-letters-in-shared-records":[["run","card:accent","run"],["run","card:foreign","run","card:broken","run"],["run","mode:normalize","run"],["run","unit:visible","run"]],
   "workshop-design-a-delivery-language":[["run","method:steps","run"],["run","layout:missing","run","layout:normal","run"],["run","method:reverse","run"],["run","herb:moon","place:mountain","run","place:river","run"]],
   "workshop-one-binary-two-hosts":[["run","card:zero","run","card:four","run","card:text","run","card:fraction","run"],["run","label:known","run","card:number","run"],["run","place:hill","run"],["run","place:old","run"]],
   "workshop-energy-across-a-language-tool":[["run","plan:tuned","run","count:many","run","plan:basic","run"],["run","reuse:keep","run","job:changed","run"],["run","intake:clear","run"],["run","scope:delivery","run","scope:making","run"]],

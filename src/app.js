@@ -487,10 +487,6 @@ import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
 import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
-import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
-import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
-import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
-import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7326,22 +7322,6 @@ const operationTrials={
  "fpl-workshop-parts-of-a-computer-trace":{button:'workshop-parts-of-a-computer-trial',label:"データ経路と命令の順をたどる",success:"途中の値と書く場所を確認できました。",run:workshopPartsOfAComputerTrials.trace.run,reference:workshopPartsOfAComputerTrials.trace.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-parts-of-a-computer-storage":{button:'workshop-parts-of-a-computer-trial',label:"値を作る回路と値を保つ回路を比べる",success:"合図で値が変わる理由が分かりました。",run:workshopPartsOfAComputerTrials.storage.run,reference:workshopPartsOfAComputerTrials.storage.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-parts-of-a-computer-history":{button:'workshop-parts-of-a-computer-trial',label:"計算機の部品と構成の変化を照合する",success:"計算機の歴史と部品の役割をつなげられました。",run:workshopPartsOfAComputerTrials.history.run,reference:workshopPartsOfAComputerTrials.history.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-letters-in-shared-records-measurements":{button:'workshop-letters-in-shared-records-trial',label:"文字を数える三つの単位を比べる",success:"文字によって三つの数が違うことを確認できました。",run:workshopLettersInSharedRecordsTrials.measurements.run,reference:workshopLettersInSharedRecordsTrials.measurements.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-letters-in-shared-records-transport":{button:'workshop-letters-in-shared-records-trial',label:"複数の文字を同じ方式で保存する",success:"名前を保って読み直せました。",run:workshopLettersInSharedRecordsTrials.transport.run,reference:workshopLettersInSharedRecordsTrials.transport.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-letters-in-shared-records-equality":{button:'workshop-letters-in-shared-records-trial',label:"元の記録と正規化した名前を比べる",success:"照合するための処理を選べました。",run:workshopLettersInSharedRecordsTrials.equality.run,reference:workshopLettersInSharedRecordsTrials.equality.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-letters-in-shared-records-support":{button:'workshop-letters-in-shared-records-trial',label:"違う言葉での保存・表示・照合を調べる",success:"同じ台帳を使える条件が分かりました。",run:workshopLettersInSharedRecordsTrials.support.run,reference:workshopLettersInSharedRecordsTrials.support.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-names-and-roles-history":{button:'workshop-names-and-roles-trial',label:"用語の由来と技術の意味を照合する",success:"歴史を調べ、古い資料で指していた意味が分かりました。",run:workshopNamesAndRolesTrials.history.run,reference:workshopNamesAndRolesTrials.history.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-names-and-roles-names":{button:'workshop-names-and-roles-trial',label:"実際の役割が分かる名前を選ぶ",success:"二つの場面で違う役割を表せました。",run:workshopNamesAndRolesTrials.names.run,reference:workshopNamesAndRolesTrials.names.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-names-and-roles-compatibility":{button:'workshop-names-and-roles-trial',label:"前の記録と新しい名前を対応付ける",success:"役割を保って新しい名前に移せました。",run:workshopNamesAndRolesTrials.compatibility.run,reference:workshopNamesAndRolesTrials.compatibility.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-names-and-roles-inclusive":{button:'workshop-names-and-roles-trial',label:"包摂的な名前を確認する試験を選ぶ",success:"新しい名前が使えるか調べる条件が分かりました。",run:workshopNamesAndRolesTrials.inclusive.run,reference:workshopNamesAndRolesTrials.inclusive.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-readable-structure-and-formats-structure":{button:'workshop-readable-structure-and-formats-trial',label:"構文の範囲が伝わる方法を選ぶ",success:"入れ子の情報を受け取りやすくできました。",run:workshopReadableStructureAndFormatsTrials.structure.run,reference:workshopReadableStructureAndFormatsTrials.structure.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-readable-structure-and-formats-formats":{button:'workshop-readable-structure-and-formats-trial',label:"同じ値を地域に合う形で表示する",success:"表し方から誤って別の値に読まれないようにできました。",run:workshopReadableStructureAndFormatsTrials.formats.run,reference:workshopReadableStructureAndFormatsTrials.formats.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-readable-structure-and-formats-pacing":{button:'workshop-readable-structure-and-formats-trial',label:"読み方や進む速さを選べるようにする",success:"自分の操作を確認しながら進める案にできました。",run:workshopReadableStructureAndFormatsTrials.pacing.run,reference:workshopReadableStructureAndFormatsTrials.pacing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-readable-structure-and-formats-evaluation":{button:'workshop-readable-structure-and-formats-trial',label:"異なる読み方と進め方を検査する",success:"使い方を変えて同じ仕事を確かめられました。",run:workshopReadableStructureAndFormatsTrials.evaluation.run,reference:workshopReadableStructureAndFormatsTrials.evaluation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-languages-and-reading-tools-languages":{button:'workshop-languages-and-reading-tools-trial',label:"翻訳と構文の違いを確かめる",success:"言葉を選べる範囲が分かりました。",run:workshopLanguagesAndReadingToolsTrials.languages.run,reference:workshopLanguagesAndReadingToolsTrials.languages.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-languages-and-reading-tools-audiences":{button:'workshop-languages-and-reading-tools-trial',label:"複数の言葉で学べる手引きを選ぶ",success:"必要な説明と検査を選べました。",run:workshopLanguagesAndReadingToolsTrials.audiences.run,reference:workshopLanguagesAndReadingToolsTrials.audiences.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-languages-and-reading-tools-names":{button:'workshop-languages-and-reading-tools-trial',label:"ボタンの役割と名前を選ぶ",success:"操作名を両方で使えるようにできました。",run:workshopLanguagesAndReadingToolsTrials.names.run,reference:workshopLanguagesAndReadingToolsTrials.names.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-languages-and-reading-tools-access":{button:'workshop-languages-and-reading-tools-trial',label:"キー操作と状態の伝え方を選ぶ",success:"操作が分かる条件を選べました。",run:workshopLanguagesAndReadingToolsTrials.access.run,reference:workshopLanguagesAndReadingToolsTrials.access.reference,draw:drawNoticeLogicTable},
 
 
 

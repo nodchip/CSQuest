@@ -7,10 +7,10 @@ const structure={
   ['構造も一緒に伝える','どの条件の下で操作するか','条件、成立時、当てはまらない時の操作を見出しで区別'],
  ],
 };
-const fixture=new Date(Date.UTC(2026,0,2));
-const dateFormatter=locale=>new Intl.DateTimeFormat(locale,{dateStyle:'short',timeZone:'UTC'});
-const numberFormatter=locale=>new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
-const currency=(locale,unit)=>new Intl.NumberFormat(locale,{style:'currency',currency:unit,currencyDisplay:'code'}).format(1234.5);
+export const fixture=new Date(Date.UTC(2026,0,2));
+export const dateFormatter=locale=>new Intl.DateTimeFormat(locale,{dateStyle:'short',timeZone:'UTC'});
+export const numberFormatter=locale=>new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
+export const currency=(locale,unit)=>new Intl.NumberFormat(locale,{style:'currency',currency:unit,currencyDisplay:'code'}).format(1234.5);
 const formats={
  caption:'同じ日や数が、地域に合わせて違う形に見える',
  columns:['同じ値','表示の例1','表示の例2','確かめること'],

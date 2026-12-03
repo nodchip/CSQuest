@@ -1,6 +1,6 @@
-const encoder=new TextEncoder();
+export const encoder=new TextEncoder();
 const decoder=new TextDecoder('utf-8',{fatal:true});
-const segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'});
+export const segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'});
 const names=[
  {label:'A',text:'A'},
  {label:'灯',text:'灯'},
@@ -15,7 +15,7 @@ const measurements={
   label,String(encoder.encode(text).length),String(Array.from(text).length),String(Array.from(segmenter.segment(text)).length),
  ]),
 };
-function decode(data){
+export function decode(data){
  try{return decoder.decode(data);}
  catch(error){if(error instanceof TypeError)return 'UTF-8として読めない';throw error;}
 }
