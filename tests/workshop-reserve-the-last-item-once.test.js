@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReserveTheLastItemOnceTrials} from '../src/workshop-reserve-the-last-item-once.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reserve-the-last-item-once";
+ const trials=[[[["run"],"帳面に残った数 5"],[["method:added","run"],"帳面に残った数 6"]],[[["readA","readB","takeA","takeB","run"],"残り −1個"],[["split","readA","takeA","readB","run"],"受け付けた件数 1件"]],[[["readA","readB","takeA","readB","run"],"西の窓口 在庫なし"],[["compare","readA","readB","takeA","takeB","run"],"西の窓口 読み直しが必要"],[["readB","run"],"西の窓口 在庫なし"]],[[["run"],"約束を破った順番 4通り"],[["method:compare","run"],"約束を破った順番 0通り"],[["amount:zero","run"],"最も多く取り置いた件数 0件"],[["amount:two","run"],"最も多く取り置いた件数 2件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
