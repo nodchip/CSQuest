@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/仕掛けを渡す箱に、使い方と守る条件を添える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-share-with-the-right-terms-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-share-with-the-right-terms-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distinguish four software license terms";
-   await answer([0]);await mustShow("どの許諾も同じではなく");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("同じコードを渡す場合でも");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("自分で利用する場合と");await check();
-   await answer([1]);await mustShow("特許条項とファイル単位");await check();
-   await answer([2]);await mustShow("渡すものと確認した条件");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ソフトウェアライセンス"))throw Error('lesson missing');
+   const id="workshop-share-with-the-right-terms",lesson="MIT、Apache 2.0、MPL 2.0、GPLv3 は通知、特許条項、変更表示とソース提供義務の範囲に違いがあります",trials=[[[["run"],"作り手の名と約束"],[["plan:granted","run"],"変更したこと、別添の出所の知らせ"],[["plan:sheet","run"],"その紙の書き直した原本"],[["plan:whole","run"],"渡す版の原本への案内"]],[[["run"],"外へ渡す段取りはまだない"],[["scope:give","run"],"手を入れたその紙を渡せるようにする"],[["plan:whole","run"],"仕掛けの渡す版の原本を用意する"]],[[["run"],"書き直した原本がまだない"],[["papers:copy","run"],"作り手と約束の控えがまだない"],[["papers:both","run"],"箱の品がそろった"]],[[["run"],"この版の約束は分からない"],[["check:current","run"],"箱の版と約束を結びつけて残せる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-share-with-the-right-terms.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("工房で使うだけのときと、箱を渡すときでは必要な物が違ったね。箱に入れた版の約束を控えと結びつけておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

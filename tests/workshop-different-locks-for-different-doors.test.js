@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopDifferentLocksForDifferentDoorsTrials} from '../src/workshop-different-locks-for-different-doors.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-different-locks-for-different-doors";
+ const trials=[[[["run"],"その頼みを受け付けるか 受け付ける"],[["ask:ledger","run"],"その役では受け付けない"],[["who:clerk","ask:change","run"],"受け付けるか 受け付ける"],[["ask:write","run"],"その役では受け付けない"],[["who:keeper","run"],"受け付けるか 受け付ける"]],[[["run"],"今の守りで止めた"],[["case:boot","run"],"受付の確認とは別の守りが必要"],[["case:disk","run"],"受付の確認とは別の守りが必要"],[["case:boot","defense:all","run"],"今の守りで止めた"],[["case:disk","run"],"今の守りで止めた"]],[[["run"],"どの役が来たか"],[["entries:action","run"],"どの役が何を頼んだか"],[["entries:decision","run"],"どの役の頼みを断ったかまで分かる"]],[[["run"],"その場で通った"],[["rule:pause","run"],"許可が分かるまで止まった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房の道具を分ける前に、どんな権利があるか調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-whose-work-may-we-share-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-whose-work-may-we-share-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="classify the four intellectual property subjects";
-   await answer([0]);await mustShow("具体的な表現、技術的な発明");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("同じ工房の道具に関わっても");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("具体的な表現と手順に");await check();
-   await answer([2]);await mustShow("一つの道具の中でも");await check();
-   await answer([1]);await mustShow("共有する道具の種類と");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("著作権"))throw Error('lesson missing');
+   const id="workshop-whose-work-may-we-share",lesson="日本の著作権は具体的なプログラムの表現を対象にし、言語、規約、解法に保護が及ばないと定めます",trials=[[[["run"],"その絵や説明を書いた人"],[["item:mechanism","run"],"水門を作った人と登録の帳面"],[["item:crest","run"],"印を届け出た店"],[["item:private","run"],"その作り方を預かる工房"]],[[["run"],"その用途で写せるか"],[["plan:own","run"],"元の表現を写していないか"],[["plan:mechanism","run"],"使う場所での扱い"]],[[["run"],"範囲に入る"],[["purpose:sell","run"],"今回について確かめる必要がある"],[["place:other","purpose:show","run"],"今回について確かめる必要がある"]],[[["run"],"どの品を入れたか"],[["record:owner","run"],"入れた品と問い合わせ先"],[["record:full","run"],"どの版をどの用途で使えるか見直せる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-whose-work-may-we-share.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("広間で見せるための了承では、売る手引きに入れられるか分からなかったね。次の係にも品ごとの控えを渡そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

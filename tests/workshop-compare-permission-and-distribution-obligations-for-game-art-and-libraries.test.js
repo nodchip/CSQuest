@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareGameReuseLicenses} from '../src/workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries";
+ const trials=[[[["run"],"決められた表示を添えて使う"],[["sale:sell","run"],"決められた表示を添えて使う"],[["rights:nonpay","run"],"有料で使う了承を確かめる"],[["rights:unknown","run"],"元の約束を探す"]],[[["run"],"必要な取り決めを添えられた"],[["tool:source","run"],"原本の案内がまだない"],[["bag:whole","run"],"必要な取り決めを添えられた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

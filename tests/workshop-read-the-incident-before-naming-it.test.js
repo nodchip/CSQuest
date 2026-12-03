@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReadTheIncidentBeforeNamingItTrials} from '../src/workshop-read-the-incident-before-naming-it.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-incident-before-naming-it";
+ const trials=[[[["run"],"帳面へ入った記録とその人の許可"],[["case:task","run"],"どの札がいつ働いたか"],[["case:crowd","run"],"列の記録、止まった時刻"],[["case:bargain","run"],"誰が受け取ったか"]],[[["run"],"止まったが理由はまだ分からない"],[["fact:closed","run"],"台の不具合の記録がある"],[["fact:harm","run"],"責任者に渡し、ほかの記録と照合する"]],[[["run"],"担当に確かめる"],[["share:keeper","run"],"分かった事実を責任者へ渡す"],[["role:helper","run"],"割り当てられた控えを読む"]],[[["run"],"許可の範囲と見た事実と連絡先"],[["path:open","run"],"後から確かめた許可"],[["path:skip","run"],"判断した理由が辿れない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

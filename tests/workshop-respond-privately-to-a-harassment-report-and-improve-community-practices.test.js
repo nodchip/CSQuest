@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {moderateHarborNoticeCommunity} from '../src/workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-respond-privately-to-a-harassment-report-and-improve-community-practices";
+ const trials=[[[["run"],"まだ旅人に見える"],[["display:hide","run"],"旅人の手元で隠れた"],[["report:private","run"],"相談の控えを開ける人 担当の係だけ"]],[[["run"],"相談便を何通受け取ったか"],[["desk:support","run"],"初めての質問を送る場所が分かる"],[["wish:appeal","run"],"別の係に見直しを頼める"],[["wish:tally","run"],"相談できなかった人の話は別に聞く"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

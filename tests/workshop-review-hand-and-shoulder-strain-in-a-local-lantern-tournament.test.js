@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reduceGameInjuryRisk} from '../src/workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament";
+ const trials=[[[["run"],"同じ動きが気になる"],[["change:near","run"],"さっきより続けやすい"],[["report:twist","run"],"同じ動きが気になる"],[["change:height","run"],"さっきより続けやすい"]],[[["run"],"同じ操作を使う"],[["options:round","run"],"別の操作を選べた"],[["wish:stop","run"],"次の区切りなら休める"],[["options:now","run"],"係に知らせて中断できた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

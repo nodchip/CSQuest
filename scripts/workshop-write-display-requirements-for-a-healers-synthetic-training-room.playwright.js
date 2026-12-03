@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,53 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/手術室での重ね合わせを、人形を使って設計しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-write-display-requirements-for-a-healers-synthetic-training-room-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="applications";
-   await answer([1]);await mustShow("画面の細かさだけでは、目印の位置や利用者の作業が分かりません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ表示技術でも、求める成果は用途によって異なります。必要な入力、表示、誤りへの対応を用途ごとに設計します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("誤った位置を正しいように示すと判断を妨げます。表示の有効な条件と消す条件、代わりに確認できる表示、模擬評価で測る誤差を仕様に書きます。");await check();
-   await answer([0]);await mustShow("正常時と、位置合わせや追跡が失敗した時を分けて試します。必要な許容差と安全性は用途や責任者が決め、模擬評価の範囲を記録します。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("手術室向けのARを設計するときは"))throw Error('lesson missing');
+   const id="workshop-write-display-requirements-for-a-healers-synthetic-training-room",lesson="位置合わせを使うARでは、対象の姿勢や時刻が有効か確認します",trials=[[[["run"],"目印が人形の場所に合う"],[["show:room","run"],"通れる道を選び直せる"],[["show:bridge","run"],"回り込んで橋の高さや形を確かめられる"]],[[["run"],"人形に印を合わせた"],[["pose:offset","run"],"基準からのずれ 2.24"],[["setting:safe","run"],"目印を消して、位置の確認を待つ"],[["pose:lost","run"],"基準からのずれ 場所が分からない"],[["pose:true","setting:off","run"],"表示を消した"]],[[["run"],"目印 人形に合っている"],[["scene:covered","run"],"目印 消えた"],[["setting:paper","run"],"この練習では使わない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===1&&j<2){
+      const image=await p.locator('#experiment-picture canvas').evaluate(canvas=>canvas.toDataURL());
+      if(image===firstPicture)throw Error('experiment picture did not change after the new condition');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-write-display-requirements-for-a-healers-synthetic-training-room.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("模様が出ていても、幕の後ろでは位置が合っているとは分からなかったね。係が印を消せるようにし、元の帳面で確かめよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

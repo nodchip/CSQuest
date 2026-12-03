@@ -1,12 +1,10 @@
-# 手術室での重ね合わせを、人形を使って設計しよう
+# 稽古の人形に目印を重ねよう
 
-CS2023 の GIT-Immersion を扱う。工房は、位置が正しいと判断できるときだけ目印を重ねるように、模擬訓練用の条件を書きました。
+CS2023 の GIT-Immersion を扱う。
 
 ## 検証の根拠
 
-- 既知位置からの誤差、遮蔽からの異常検出、重畳表示を消せること、代替表示と記録をチェック。人形と架空の場面で検証方針を選ぶ。
-
-仕様の要素を選ぶ代替体験です。医療行為、装置の許容差の決定、規制判断、患者を対象とする有効性・安全性の評価は扱いません。
+人形の相対位置を算出し、表示の有効範囲、遮蔽時と手動の停止を描画する。閾値は単位をもたないゲーム内の値。医療行為、実装置の許容差・認可判定、患者への利用は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [FDA: Augmented Reality and Virtual Reality in Medical Devices](https://www.fda.gov/medical-devices/digital-health-center-excellence/augmented-reality-and-virtual-reality-medical-devices)

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkGameAssetOwnership} from '../src/workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-rights-and-provenance-of-original-game-stage-assets";
+ const trials=[[[["run"],"借りた木版を最初の上演で見せられる"],[["use:give","run"],"木版の写しを配る了承はまだない"],[["work:song","run"],"録音を配る条件を確認する"],[["work:draft","run"],"台に渡した見本と出来た絵"]],[[["run"],"どの人からどの版を受け取ったか分からない"],[["records:history","run"],"問い合わせ先と配った版を辿れる"],[["action:hold","run"],"照合が済むまでは出ない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

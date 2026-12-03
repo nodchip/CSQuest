@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWhichGuardNoticesWhatTrials} from '../src/workshop-which-guard-notices-what.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-which-guard-notices-what";
+ const trials=[[[["run"],"門を通ったか 通った"],[["letter:late","run"],"門を通ったか 止まった"],[["letter:new","run"],"門を通ったか 止まった"],[["policy:open","run"],"門を通ったか 通った"],[["letter:asked","policy:closed","run"],"門を通ったか 止まった"]],[[["run"],"必要な知らせの見逃し 0"],[["level:4","run"],"必要な知らせの見逃し 1"],[["level:6","run"],"必要な知らせの見逃し 2"]],[[["run"],"気づかずに見過ごした包み 1"],[["cards:new","run"],"間違って留めた包み 1"],[["cards:review","run"],"間違って留めた包み 0"]],[[["run"],"門を通すか決める"],[["desk:watch","run"],"調べる必要がある場合に合図を出す"],[["desk:check","run"],"調べる間は荷を脇に置く"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

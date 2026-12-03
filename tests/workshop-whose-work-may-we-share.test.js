@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWhoseWorkMayWeShareTrials} from '../src/workshop-whose-work-may-we-share.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-whose-work-may-we-share";
+ const trials=[[[["run"],"その絵や説明を書いた人"],[["item:mechanism","run"],"水門を作った人と登録の帳面"],[["item:crest","run"],"印を届け出た店"],[["item:private","run"],"その作り方を預かる工房"]],[[["run"],"その用途で写せるか"],[["plan:own","run"],"元の表現を写していないか"],[["plan:mechanism","run"],"使う場所での扱い"]],[[["run"],"範囲に入る"],[["purpose:sell","run"],"今回について確かめる必要がある"],[["place:other","purpose:show","run"],"今回について確かめる必要がある"]],[[["run"],"どの品を入れたか"],[["record:owner","run"],"入れた品と問い合わせ先"],[["record:full","run"],"どの版をどの用途で使えるか見直せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

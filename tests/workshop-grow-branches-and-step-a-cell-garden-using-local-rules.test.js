@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopGrowthRules} from '../src/workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-grow-branches-and-step-a-cell-garden-using-local-rules";
+ const trials=[[[["run"],"描いた枝の線の数 3"],[["times:2","run"],"描いた枝の線の数 9"],[["shape:two","run"],"描いた枝の線の数 16"]],[[["run"],"まだ残る実の目印 2"],[["growth:enough","run"],"枝先の位置 1.5、0／0、2.5"],[["growth:whole","run"],"まだ残る実の目印 0"]],[[["run"],"芽のある区画 2行3列、3行3列、4行3列"],[["turns:2","run"],"芽のある区画 3行2列、3行3列、3行4列"],[["seed:block","run"],"芽の残った数 4"],[["seed:glider","run"],"芽の残った数 5"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

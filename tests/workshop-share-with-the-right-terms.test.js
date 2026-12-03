@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopShareWithTheRightTermsTrials} from '../src/workshop-share-with-the-right-terms.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-share-with-the-right-terms";
+ const trials=[[[["run"],"作り手の名と約束"],[["plan:granted","run"],"変更したこと、別添の出所の知らせ"],[["plan:sheet","run"],"その紙の書き直した原本"],[["plan:whole","run"],"渡す版の原本への案内"]],[[["run"],"外へ渡す段取りはまだない"],[["scope:give","run"],"手を入れたその紙を渡せるようにする"],[["plan:whole","run"],"仕掛けの渡す版の原本を用意する"]],[[["run"],"書き直した原本がまだない"],[["papers:copy","run"],"作り手と約束の控えがまだない"],[["papers:both","run"],"箱の品がそろった"]],[[["run"],"この版の約束は分からない"],[["check:current","run"],"箱の版と約束を結びつけて残せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

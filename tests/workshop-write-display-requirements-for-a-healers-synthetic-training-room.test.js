@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {operatingRoomOverlaySpecification} from '../src/workshop-write-display-requirements-for-a-healers-synthetic-training-room.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-write-display-requirements-for-a-healers-synthetic-training-room";
+ const trials=[[[["run"],"目印が人形の場所に合う"],[["show:room","run"],"通れる道を選び直せる"],[["show:bridge","run"],"回り込んで橋の高さや形を確かめられる"]],[[["run"],"人形に印を合わせた"],[["pose:offset","run"],"基準からのずれ 2.24"],[["setting:safe","run"],"目印を消して、位置の確認を待つ"],[["pose:lost","run"],"基準からのずれ 場所が分からない"],[["pose:true","setting:off","run"],"表示を消した"]],[[["run"],"目印 人形に合っている"],[["scene:covered","run"],"目印 消えた"],[["setting:paper","run"],"この練習では使わない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

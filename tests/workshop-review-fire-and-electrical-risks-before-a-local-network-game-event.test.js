@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prioritizeTournamentFireRisks} from '../src/workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-fire-and-electrical-risks-before-a-local-network-game-event";
+ const trials=[[[["run"],"問題が残ったまま人を迎える"],[["choice:wait","run"],"受け入れを待つ"],[["case:lights","run"],"設備を点検する担当"],[["case:ready","choice:open","run"],"出口と点検を確かめてから始められる"]],[[["run"],"中断を決める人を探す必要がある"],[["authority:named","run"],"当番が中断と連絡を決められる"],[["report:device","run"],"設備の担当"],[["report:shop","run"],"道具を検査する作り手"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

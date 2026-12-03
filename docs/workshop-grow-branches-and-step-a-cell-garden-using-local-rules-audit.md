@@ -1,12 +1,10 @@
-# 枝と小さな庭が育つ三種類の規則を試そう
+# 枝と庭の芽が育つところを見よう
 
-CS2023 の GIT-Simulation を扱う。枝には文字から描く形と目印へ伸びる形ができ、庭は隣り合う区画から全体の様子が変わりました。
+CS2023 の GIT-Simulation を扱う。
 
 ## 検証の根拠
 
-- Lシステム |F|=3^n。空間占有はP→A・Q→B、0.5伸びると到達距離0.5。Life B3/S23、三対象は生・生・空。
-
-各方式の限定した状態を扱います。任意の規則、長期の形の予測、植物種の実測は評価しません。
+二種類の書換え列から線を計算して描画し、誘引点への最近傍と枝の進みを計算する。Lifeは既存実装を使用。任意の字句規則や一般的な空間占有法、実際の植物の成長は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Prusinkiewicz and Lindenmayer: The Algorithmic Beauty of Plants](https://algorithmicbotany.org/papers/abop/abop.pdf)
