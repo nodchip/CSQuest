@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSignalsAndMarksTrials} from '../src/workshop-signals-and-marks.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-signals-and-marks";
+ const trials=[[[["run"],"強さ 0.8"],[["style:marks","run"],"印 00"],[["time:half","run"],"同じ強さの位置は記録されなかった"],[["style:needle","run"],"同じ強さの位置は記録されなかった"]],[[["run"],"合図は記録にない"],[["pulse:none","run"],"合図は記録にない"],[["pulse:short","interval:fast","run"],"時刻1に合図を記録"]],[[["run"],"印 00"],[["light:stronger","run"],"印 00"],[["light:over","run"],"範囲外"]],[[["run"],"00・00"],[["setting:fine","run"],"000・001"],[["setting:wide","run"],"4.2は範囲内"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

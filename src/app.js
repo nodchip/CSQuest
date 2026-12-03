@@ -476,10 +476,6 @@ import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-fro
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
-import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
-import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
-import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
-import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7271,22 +7267,6 @@ const operationTrials={
  "fpl-workshop-machines-keeping-their-place-alternate":{button:'workshop-machines-keeping-their-place-trial',label:"命令による表現と結果の式を比べる",success:"同じ計算を異なる目的で表せました。",run:workshopMachinesKeepingTheirPlaceTrials.alternate.run,reference:workshopMachinesKeepingTheirPlaceTrials.alternate.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-machines-keeping-their-place-connection":{button:'workshop-machines-keeping-their-place-trial',label:"つなぐ、使う、閉じる順に並べる",success:"合図を送る側と受ける側の状態を追えました。",run:workshopMachinesKeepingTheirPlaceTrials.connection.run,reference:workshopMachinesKeepingTheirPlaceTrials.connection.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-machines-keeping-their-place-observed":{button:'workshop-machines-keeping-their-place-trial',label:"同じ時刻の両端の状態を照合する",success:"同じ接続の両側を別々に確認できました。",run:workshopMachinesKeepingTheirPlaceTrials.observed.run,reference:workshopMachinesKeepingTheirPlaceTrials.observed.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-state-from-many-trails-branching":{button:'workshop-one-state-from-many-trails-trial',label:"赤の後の候補をすべて残す",success:"分かれた道をどちらも残せました。",run:workshopOneStateFromManyTrailsTrials.branching.run,reference:workshopOneStateFromManyTrailsTrials.branching.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-state-from-many-trails-deterministic":{button:'workshop-one-state-from-many-trails-trial',label:"候補の組の次の行き先を決める",success:"一種類の印で次の組を一つに決めました。",run:workshopOneStateFromManyTrailsTrials.deterministic.run,reference:workshopOneStateFromManyTrailsTrials.deterministic.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-state-from-many-trails-sequences":{button:'workshop-one-state-from-many-trails-trial',label:"印の順を追い、最後の組を調べる",success:"最後まで読んで判定を出しました。",run:workshopOneStateFromManyTrailsTrials.sequences.run,reference:workshopOneStateFromManyTrailsTrials.sequences.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-one-state-from-many-trails-checks":{button:'workshop-one-state-from-many-trails-trial',label:"列の結果と一文字ごとの規則を照合する",success:"表の結果と元の条件が一致しました。",run:workshopOneStateFromManyTrailsTrials.checks.run,reference:workshopOneStateFromManyTrailsTrials.checks.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-gate-through-one-shift-configuration":{button:'workshop-gate-through-one-shift-trial',label:"始めと終わりを含めて状態を決める",success:"入口の仕事を状態に分けました。",run:workshopGateThroughOneShiftTrials.configuration.run,reference:workshopGateThroughOneShiftTrials.configuration.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-gate-through-one-shift-journey":{button:'workshop-gate-through-one-shift-trial',label:"通過に必要な遷移を順に並べる",success:"一回の通過に必要な規則を組みました。",run:workshopGateThroughOneShiftTrials.journey.run,reference:workshopGateThroughOneShiftTrials.journey.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-gate-through-one-shift-alternative":{button:'workshop-gate-through-one-shift-trial',label:"現在の状態ごとの次を比べる",success:"入力と現在の状態の両方を使えました。",run:workshopGateThroughOneShiftTrials.alternative.run,reference:workshopGateThroughOneShiftTrials.alternative.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-gate-through-one-shift-repairs":{button:'workshop-gate-through-one-shift-trial',label:"異なる経過を時刻順にたどる",success:"通してよい時刻を追えました。",run:workshopGateThroughOneShiftTrials.repairs.run,reference:workshopGateThroughOneShiftTrials.repairs.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-a-clock-to-keep-bits-gateTrace":{button:'workshop-a-clock-to-keep-bits-trial',label:"ゲートをまとめて全入力で試す",success:"出力が同じになる短い式を見つけました。",run:workshopAClockToKeepBitsTrials.gateTrace.run,reference:workshopAClockToKeepBitsTrials.gateTrace.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-a-clock-to-keep-bits-storage":{button:'workshop-a-clock-to-keep-bits-trial',label:"入力と、合図に残る値を比べる",success:"値を覚える回路の違いを確認できました。",run:workshopAClockToKeepBitsTrials.storage.run,reference:workshopAClockToKeepBitsTrials.storage.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-a-clock-to-keep-bits-sequential":{button:'workshop-a-clock-to-keep-bits-trial',label:"二つの値を更新する順を確かめる",success:"合図に沿って00から順に進められました。",run:workshopAClockToKeepBitsTrials.sequential.run,reference:workshopAClockToKeepBitsTrials.sequential.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-a-clock-to-keep-bits-memory":{button:'workshop-a-clock-to-keep-bits-trial',label:"番地を選び、合図で値を書き込む",success:"書いた番地と残した番地を確認できました。",run:workshopAClockToKeepBitsTrials.memory.run,reference:workshopAClockToKeepBitsTrials.memory.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-signals-and-marks-representations":{button:'workshop-signals-and-marks-trial',label:"時刻と値の扱いを例ごとに比べる",success:"二つの違いを実例で説明できました。",run:workshopSignalsAndMarksTrials.representations.run,reference:workshopSignalsAndMarksTrials.representations.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-signals-and-marks-time":{button:'workshop-signals-and-marks-trial',label:"読む時刻と合図の記録を比べる",success:"短い合図がどこで残るか見つけました。",run:workshopSignalsAndMarksTrials.time.run,reference:workshopSignalsAndMarksTrials.time.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-signals-and-marks-quantity":{button:'workshop-signals-and-marks-trial',label:"四つの印と測れる範囲を調べる",success:"値の区切りと範囲外を確認しました。",run:workshopSignalsAndMarksTrials.quantity.run,reference:workshopSignalsAndMarksTrials.quantity.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-signals-and-marks-improvements":{button:'workshop-signals-and-marks-trial',label:"問題ごとの測り方を選び直す",success:"必要な情報を残す方法を分けられました。",run:workshopSignalsAndMarksTrials.improvements.run,reference:workshopSignalsAndMarksTrials.improvements.reference,draw:drawNoticeLogicTable},
 
 
 

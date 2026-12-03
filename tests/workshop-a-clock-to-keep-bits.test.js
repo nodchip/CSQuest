@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAClockToKeepBitsTrials} from '../src/workshop-a-clock-to-keep-bits.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-a-clock-to-keep-bits";
+ const trials=[[[["run"],"違う組 001、010、011"],[["route:shared","run"],"違う組 なし"]],[[["one","run"],"石に残る印 0"],[["clock","run"],"石に残る印 1"],[["zero","run"],"石に残る印 1"],[["clock","run"],"石に残る印 0"]],[[["run"],"00 → 11 → 10 → 01 → 00"],[["order:old","run"],"00 → 01 → 10 → 11 → 00"]],[[["clock","run"],"棚1 00"],[["shelf1","permit","clock","run"],"棚1 10"],[["shelf0","other","clock","run"],"棚0 11"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

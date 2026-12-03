@@ -1,4 +1,4 @@
-const states={
+export const states={
  closed:'赤：待機',
  checking:'橙：通路確認',
  open:'緑：通行可',
@@ -20,7 +20,7 @@ const events={
  shut:'戸が閉じた',
  end:'閉じた状態で終業する',
 };
-function next(state,event){
+export function next(state,event){
  return transitions[state][event]??state;
 }
 function trace(inputs){

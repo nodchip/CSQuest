@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopGateThroughOneShiftTrials} from '../src/workshop-gate-through-one-shift.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-gate-through-one-shift";
+ const trials=[[[["run"],"橙：通路確認"],[["place:stopped","run"],"赤：作業終了"]],[[["request","clear","run"],"緑：通行可"],[["passed","shut","run"],"赤：待機"]],[[["run"],"赤：待機"],[["place:checking","run"],"緑：通行可"],[["place:stopped","run"],"赤：作業終了"]],[[["request","blocked","clear","run"],"赤：待機"],[["request","clear","passed","shut","end","request","run"],"赤：作業終了"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
