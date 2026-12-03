@@ -3,7 +3,7 @@ import {createPredictionTable,predictTrace} from './workshop-ll-table.js';
 
 const transformed={E:[['num','R']],R:[['-','num','R'],[]]};
 const leftRecursive={E:[['E','-','num'],['num']]};
-const before=createPredictionTable(leftRecursive,'E'),after=createPredictionTable(transformed,'E');
+export const before=createPredictionTable(leftRecursive,'E'),after=createPredictionTable(transformed,'E');
 const generation={
  caption:'変換の前後で同じ長さの巻物を作る',
  columns:['数字の回数','左から同じ決まりを繰り返す列（aを数字の位置に置く）','変換後の並び'],
@@ -25,9 +25,9 @@ const parser={
   ['num -','同じ変換前の表では衝突','最後の num がないので'+(predictTrace(after,'E',['num','-']).ok?'受理':'拒否')],
  ],
 };
-const numbers=[8,3,2];
-const left=([first,...rest])=>rest.reduce((total,next)=>total-next,first);
-function right(sequence){
+export const numbers=[8,3,2];
+export const left=([first,...rest])=>rest.reduce((total,next)=>total-next,first);
+export function right(sequence){
  const [first,...rest]=sequence;
  return rest.length?first-right(rest):first;
 }

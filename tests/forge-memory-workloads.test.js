@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -57,7 +58,7 @@ test('６段階の選択と進行判定が一致し、遅延の依頼の達成�
  assert.equal(quest.scenarios.length,6);
  for(const [index,trial] of trials.entries()){
   const stage=quest.scenarios[index];
-  assert.match(stage.operationTrial,/^ar-memory-/);
+  assert.ok(replayWorkshopExperiment("forge-memory-workloads",index,[]));
   for(const selection of [[],[0],[1],[2],[3],[0,1],[0,0]]){
    assert.equal(trial.run(selection).ok,checkNewEntrance(id,index,selection));
   }

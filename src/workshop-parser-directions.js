@@ -1,7 +1,7 @@
 import {createPredictionTable,predictTrace} from './workshop-ll-table.js';
 
 const grammar={S:[['(','S',')'],['a'],[]]};
-const prediction=createPredictionTable(grammar,'S');
+export const prediction=createPredictionTable(grammar,'S');
 
 const S1=['S',3,'S → ( S )'];
 const S2=['S',1,'S → a'];
@@ -17,7 +17,7 @@ const actions=[
 ];
 const afterReduce=[{S:1},{},{S:4},{},{},{}];
 
-function shiftReduceTrace(input){
+export function shiftReduceTrace(input){
  const tokens=[...input,'$'],states=[0],symbols=[],rows=[];
  let cursor=0;
  for(;;){

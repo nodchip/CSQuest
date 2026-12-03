@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -52,7 +53,7 @@ test('８段階の条件と実行結果が一致し、順序違いでも通過�
  assert.equal(newEntrances[id].scenarios.length,8);
  for(const [index,run] of runs.entries()){
   const stage=newEntrances[id].scenarios[index];
-  assert.match(stage.operationTrial,/^sf-latency-/);
+  assert.ok(replayWorkshopExperiment("forge-memory-latencies",index,[]));
   for(const selection of [[],[0],[1],[2],[99],stage.answer,[...stage.answer,99],stage.answer.slice(0,-1)]){
    assert.equal(run(selection).ok,checkNewEntrance(id,index,selection));
   }

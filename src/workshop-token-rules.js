@@ -6,7 +6,7 @@ const specifications=[
  ['数',/^[0-9]+/],
  ['等号',/^=/],
 ];
-function scan(source){
+export function scan(source){
  const tokens=[];
  let rest=source;
  while(rest.length){
@@ -57,7 +57,7 @@ const terms={
   ['意味','例えば、名前が指す所に数を記録するという動作'],
  ],
 };
-function parseParentheses(id,text){
+export function parseParentheses(id,text){
  let trial=createParserTrial();
  const input=text+'$';
  while(trial.status==='running'){

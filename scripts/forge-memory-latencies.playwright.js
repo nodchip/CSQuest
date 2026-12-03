@@ -4,6 +4,7 @@ async page=>{
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -19,12 +20,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
-   const trial=()=>click('#forge-memory-latencies-trial');
-   const report=p.locator('#forge-memory-latencies-trial-results');
-   const quest=p.getByRole('button',{name:/記録が届くまでの時間を調べる/});
    const open=async()=>{
     await click('#forge-open-quests');
     const group=p.getByRole('button',{name:/計算道具を動かす/});
@@ -35,33 +30,82 @@ async page=>{
     }
     await group.click();
    };
-   const claim=async(...expected)=>{
-    const text=await report.innerText();
-    for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
-   };
+   const id="forge-memory-latencies",lesson="メモリアドレス",trials=[
+    [
+     [["run"],"10回ほど"],
+     [["timer:2","run"],"20回ほど"],
+    ],
+    [
+     [["run"],"3.5 刻"],
+     [["queue:wait","run"],"7.5 刻"],
+    ],
+    [
+     [["run"],"印を線に乗せる刻み 0.2 刻"],
+     [["link:2","run"],"印を線に乗せる刻み 0.1 刻"],
+    ],
+    [
+     [["run"],"いちばん近い控え、"],
+     [["place:middle","run"],"次に近い広い控え"],
+     [["place:whole","run"],"作業場の大棚"],
+     [["place:store","run"],"しまっておく保管庫"],
+    ],
+    [
+     [["run"],"銅貨 64"],
+     [["large:dram","run"],"倉の四刻後の印 残っているか分からない"],
+     [["care:refresh","run"],"銅貨 28"],
+     [["fast:dram","run"],"手元を読む時間 4 刻"],
+    ],
+    [
+     [["run"],"書庫まで取りに行った回数 4"],
+     [["size:2","run"],"書庫まで取りに行った回数 2"],
+     [["pattern:stride","run"],"書庫まで取りに行った回数 8"],
+     [["size:1","run"],"書庫まで取りに行った回数 4"],
+    ],
+    [
+     [["run"],"平均で掛かる刻み 10.4"],
+     [["shelf:mid","run"],"平均で掛かる刻み 6.4"],
+     [["shelf:big","run"],"平均で掛かる刻み 8.48"],
+    ],
+    [
+     [["run"],"大棚まで行く回数 2、毎回の平均でかかる刻み 3"],
+     [["further:30","run"],"大棚まで行く回数 6、毎回の平均でかかる刻み 5"],
+     [["near:40","run"],"大棚まで行く回数 12、毎回の平均でかかる刻み 9"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   await choose([0]);await p.locator('#forge-memory-latencies-trial').focus();await p.keyboard.press('Space');
-   if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('10.01 ns','20.01 周期');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('clock frequency mistaken for signal speed');
-   await choose([0,1]);await trial();await claim('10.01 周期','真空中の光');await check();
-   await choose([2]);await trial();await claim('3.50 ms','7.50 ms','50 ns');await check();
-   await choose([2]);await trial();await claim('塔が読む速さはこの条件では変えていません','片道 1.50 ms');await check();
-   await choose([2,0]);await trial();await claim('片道 1.50 ms','0.10 ms','3.30 ms');await check();
-   await choose([1,0,4,3,2]);await trial();await claim('レジスター → 計算役の中にある広めの控え L2');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('hierarchy in wrong order accepted');
-   await choose([1,0,4,3,2]);await choose([1,4,0,3,2]);await resume();
-   if(!(await choice(4).innerText()).startsWith('2番'))throw Error('chosen hierarchy order not restored');
-   await trial();await claim('レジスター → 計算役の中で最も近い控え L1','主記憶（DRAM） → SSD');await check();
-   await choose([1]);await trial();await claim('費用は 28','リフレッシュ','保証できません');await check();
-   await choose([2]);await trial();
-   await claim('ミス 2 回・18 刻','ミス 8 回・48 刻','0 ミス → 1 命中 → 2 ミス → 3 命中');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trace report overflow');
-   await check();await choose([1]);await trial();await claim('10.40 ns','6.40 ns','8.48 ns');await check();
-   await choose([2]);await trial();await claim('６%');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('8 / 8'))throw Error('unconditional L2 miss rate accepted');
-   await choose([2,1]);await trial();await claim('＝ 5 ns','そのうちの30%');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('キャッシュ'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-forge-memory-latencies.webp"]');

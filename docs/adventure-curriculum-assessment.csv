@@ -846,8 +846,8 @@ AI-ML:トピック:Non-core:19b,observatory-penalty-tuning,検証済み,直交�
 AI-ML:トピック:KA Core:13d.i,observatory-model-search,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。別地域の資料や自由な実装は評価していない。,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:20e,observatory-model-search,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。別地域の資料や自由な実装は評価していない。,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:20f.i,observatory-model-search,検証済み,実測の４分割で毎回学習し直す。繰り返し測定の例で、札ごとと個体ごとの分割結果を比べる。別地域の資料や自由な実装は評価していない。,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,実装時の教材照合
-AI-ML:トピック:Non-core:18e,observatory-probability-ranking,検証済み,点を確率に変え、対数損失と勾配で学習し、検証で選んだ設定を実測のテストに適用する。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
-AI-ML:トピック:Non-core:20f.iii,observatory-probability-ranking,検証済み,実測値でしきい値を動かし、二つの割合を描く。面積を計算し、同点と校正の違いを確認する。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:18e,observatory-probability-ranking,検証済み,花の点を見込みに変え、調整回数と係数への追加点を変更して当たりにくさを比べる。独立の検証・テストの役割を解説で読む。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:20f.iii,observatory-probability-ranking,検証済み,取り置いた実測値で仕分けの境目を動かし、ROC 曲線と同点がある例の面積を比較する。点を正の倍率で変え、順位と校正の差を測る。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
 AI-ML:学習成果:未記載:7,observatory-probability-ranking,検証済み,代替評価。札でロジスティック回帰の更新を組み、学習と検証で予測器を選んで未使用の観測に適用する。ソースコードの自由記述は評価外。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:18a,observatory-decision-tree,検証済み,実測アヤメの分岐候補を重み付きジニ不純度で比較し、枝をたどって予測し、検証で枝刈りの強さを選ぶ。数値を予測する葉の平均も試す。欠損のある資料や任意の実装は評価外。,docs/observatory-decision-tree-audit.md,tests/observatory-decision-tree.test.js,実装時の教材照合
 AI-ML:トピック:KA Core:11a,observatory-tree-votes,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。２種類、２特徴の教材で、自由な実装は評価外。,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,実装時の教材照合
@@ -997,9 +997,9 @@ OS-Process:学習成果:KA Core:4,forge-memory-layout,検証済み,代替評価�
 OS-Memory:トピック:KA Core:5,forge-memory-layout,検証済み,空き一覧の先頭・最小適合と解放、頁の末尾の余り、バディ方式による等分と合流で、確保・解放の作業と柔軟性を比較する。,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,実装時の教材照合
 FPL-Translation:トピック:CS Core:8,forge-link-and-load,検証済み,式の字句・構文・型の検査、命令生成と最適化、リンク、読込み、実行の順番と結果を確かめる。,docs/forge-link-and-load-audit.md,tests/forge-link-and-load.test.js,実装時の教材照合
 OS-Process:トピック:KA Core:3,forge-link-and-load,検証済み,オブジェクトの定義と相対呼出しを結び、領域と開始位置を用意する。共有ライブラリの欠落と名前の欠落、起動時と呼出し時の結び付けを区別する。,docs/forge-link-and-load-audit.md,tests/forge-link-and-load.test.js,実装時の教材照合
-OS-Process:トピック:KA Core:5,forge-process-communication,検証済み,同じ端末のパイプと共有メモリ、標準シグナル、起動時の環境変数を使い分け、終端と書込み完了を確かめる。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
-OS-Process:学習成果:KA Core:5,forge-process-communication,検証済み,代替評価。子への初期設定と計算結果の受取りに合う環境変数とパイプを選び、結果と EOF を確かめる。自由なコードの記述は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
-PDC-Communication:学習成果:CS Core:1,forge-process-communication,検証済み,代替評価。１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
+OS-Process:トピック:KA Core:5,forge-process-communication,検証済み,筒へ印を送り、書き口が残る場合と全部閉じた場合を操作する。共用の控え、鐘の合図、起動前の控えの違いを比べる。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
+OS-Process:学習成果:KA Core:5,forge-process-communication,検証済み,代替評価。色の控えで道具を起動し、別の筒で結果を読める案を試運転する。実行した筒に印が残る間と読み終える状態を比べる。自由なコードは評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
+PDC-Communication:学習成果:CS Core:1,forge-process-communication,検証済み,代替評価。使い切る伝言、共有する箱、遅れて更新される分館の写しを切り替え、書記が読み直した値を確かめる。自由な説明は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
 OS-Real-time:トピック:KA Core:1,forge-realtime-energy,検証済み,周期で優先する固定方式と、到着した仕事の期限で優先する方式の並びと実行結果を比較する。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
 OS-Real-time:トピック:KA Core:2,forge-realtime-energy,検証済み,各周期の期限、予定を基準にした起動、周期を超える実行、負荷が処理能力を上回る場合を区別する。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
 OS-Real-time:トピック:KA Core:3,forge-realtime-energy,検証済み,毎回の期限、遅れによる品質の低下、平均を短くしたい仕事を区別し、平均と超過件数を比較する。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
@@ -1080,18 +1080,18 @@ GIT-Fundamentals:学習成果:CS Core:1,garden-exhibit-sources,検証済み,展�
 GIT-Fundamentals:トピック:KA Core:10,garden-display-controls,検証済み,状態を持ち、ボタンで変化させ、Canvas 2D で背景と灯を描き直す。入力や描画の順を変えたときの出力も比べる。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
 GIT-Fundamentals:トピック:KA Core:11,garden-display-controls,検証済み,HDMI–VGA の信号変換、USB-C の DisplayPort Alt Mode、画素に必要な容量、EDID と接続経路で共通する表示条件を確かめる。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:KA Core:14,garden-display-controls,検証済み,代替評価。部品と処理順を選び、ボタンで動く Canvas 2D の案内板と連動する文字表示を組み立てる。自由なコードの記述は評価外。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
-SF-Performance:トピック:CS Core:1a,forge-memory-latencies,検証済み,真空中を３ m 進む時間を計算し、同じ時間が1 GHz・2 GHz の計算器で何周期かを比べる。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-SF-Performance:トピック:CS Core:1b,forge-memory-latencies,検証済み,主記憶の読取り、ディスクの機械的な待ち、遠隔の伝搬・送出・塔での処理を区別して比較する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-SF-Performance:トピック:CS Core:4,forge-memory-latencies,検証済み,レジスター、L1、L2、主記憶、SSD を並べて使い方を区別し、SRAM・DRAM の配置を費用と待ち時間で選ぶ。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-SF-Performance:学習成果:CS Core:1,forge-memory-latencies,検証済み,代替評価。主記憶、ディスク、塔で待つ項目ごとに値を見て、待ち行列や送出速度を変えた経路を選ぶ。実機と自由な説明は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-SF-Performance:学習成果:CS Core:3,forge-memory-latencies,検証済み,代替評価。３構成と２段階のキャッシュで、確認時間と条件付きミス率から平均を選ぶ。自由な計算・説明は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-SF-Performance:トピック:KA Core:5,forge-memory-latencies,検証済み,確認時間とミス時だけ加わる費用から平均を求め、２段目に進む場合は条件付きミス率で計算する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-AR-Memory:トピック:CS Core:1,forge-memory-latencies,検証済み,内側から主記憶までの階層を並べ、４頁のキャッシュで１頁単位と２頁単位、連続読取りと飛ばし読みの命中率と時間を比較する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
-AR-Memory:トピック:CS Core:4,forge-memory-workloads,検証済み,１要求の４刻、同じバンクが再発行できる間隔、全８件の処理量を区別し、４バンクでの連続要求、競合、依存を比べる。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
-AR-Memory:トピック:CS Core:5a,forge-memory-workloads,検証済み,16ビット番地、４バイト単位、４組の直接対応でタグ・組・組内の位置を求め、固定の命令・データの列で命中を確認する。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
-AR-Memory:トピック:CS Core:5b,forge-memory-workloads,検証済み,保持容量を16バイトにそろえ、４バイト・８バイトの転送でミス回数と転送時間を比べる。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
-AR-Memory:学習成果:CS Core:1,forge-memory-workloads,検証済み,記憶階層の図を読み、SRAM、DRAM、SSD の用途と相対的な速さ、枠の費用を区別する。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
-AR-Memory:学習成果:CS Core:4,forge-memory-workloads,検証済み,代替評価。合計２枠で命令とデータを共通・別々に保ち、命令４対データ４と命令７対データ１の平均を求める。自由な計算と実機は評価外。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+SF-Performance:トピック:CS Core:1a,forge-memory-latencies,検証済み,同じ３メートルを光が進む間に、二つの速さの時計で約10回・20回の印を打つことを確かめる。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:トピック:CS Core:1b,forge-memory-latencies,検証済み,塔の順番待ちと印の送出速度を変えて返事が届くまでを計り、手元の箱と大棚の読取り時間と比べる。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:トピック:CS Core:4,forge-memory-latencies,検証済み,必要な札を置く場所を変え、照合する棚の順をたどる。記憶灯の組合せにより費用と時間、４刻後の値がどう変わるか調べる。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:学習成果:CS Core:1,forge-memory-latencies,検証済み,代替評価。塔の待ち時間と印を送る速さを操作し、手元の箱より早い条件を観察する。実機や自由な説明は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:学習成果:CS Core:3,forge-memory-latencies,検証済み,代替評価。棚の大きさ、次の棚へ進む割合を変え、読む総時間の平均と大棚へ行く割合の変化を調べる。自由な導出は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:トピック:KA Core:5,forge-memory-latencies,検証済み,二段の棚を調べるとき、次の棚に入る条件付きの割合を変え、大棚へ進む割合と平均時間を比較する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:1,forge-memory-latencies,検証済み,札を置く棚を替えて読む順を確かめ、隣接する頁と飛ばした頁を１枚・２枚ずつ運んで控えに残る回数と時間を調べる。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:4,forge-memory-workloads,検証済み,八件の連続要求を一塔と四塔で比較し、四塔あっても番号が一塔に集まる場合と、前の返事が次の要求に必要な場合を別に試す。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:5a,forge-memory-workloads,検証済み,複数の番地で区画と区画内の位置と組の印を求める。同じ区画に違う印が入ることと、二つの仕事の列で競合することを試す。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:5b,forge-memory-workloads,検証済み,保持容量を16バイトにそろえたまま、一度に運ぶ量を４と８へ替え、ミスと時間を比べる。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:学習成果:CS Core:1,forge-memory-workloads,検証済み,速い小棚と容量のある大棚、灯りを消しても残る保管庫を試す。達成後に SRAM、DRAM、SSD の用途を確認する。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:学習成果:CS Core:4,forge-memory-workloads,検証済み,代替評価。命令と記録を同じ棚または別々の棚へ置き、二つの読み取り列で優劣が変わることを確かめる。自由な導出・実機は評価外。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:5c,forge-cache-temporal;forge-cacheways-two;forge-writepolicy-compare,検証済み,満杯の棚で LRU の入替えを操作し、ライトスルー・ライトバックで下位への書込みが行われる時点と回数を比べる。,docs/forge-cache-replacement-write-audit.md,tests/endgame-write-policy.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:2,forge-memory-maintenance,検証済み,バンクで行を開いて二つの列を読み、書込み後に別の行へ切り替える。閉じた状態でリフレッシュし元の値を読み直す。,docs/forge-memory-maintenance-audit.md,tests/forge-memory-maintenance.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:5d,forge-memory-maintenance,検証済み,ミスの次の番号を先に運び、連続と飛ばしの二つの列で要求ミス、転送数、追い出し、到着時点の意味を比べる。,docs/forge-memory-maintenance-audit.md,tests/forge-memory-maintenance.test.js,実装時の教材照合
@@ -1678,12 +1678,12 @@ FPL-Types:トピック:Non-core:13,workshop-type-equations,検証済み,関数�
 FPL-Types:学習成果:Non-core:17,workshop-type-equations,検証済み,型の制約を作る、分解と置換、誤り検査、置換を結果型に当てる各処理を札で組み立てる。コードの自由記述の代替。,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:15,workshop-proofs-as-tools,検証済み,含意に対する関数の構成と適用、連言の積、選言の和を五つの構成で比較し、選言の片側だけでは完成しないことを判定する。,docs/workshop-proofs-as-tools-audit.md,tests/workshop-proofs-as-tools.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:16,workshop-counted-vectors,検証済み,Π 型を任意の長さへの関数、Σ 型を一致する長さと列の組で示し、連結・範囲を確認する。全称・存在との対応を選ぶ。,docs/workshop-counted-vectors-audit.md,tests/workshop-counted-vectors.test.js,実装時の教材照合
-FPL-Abstraction:トピック:KA Core:1,workshop-token-rules,検証済み,文字の種類で字句を作る正規表現と、括弧の入れ子を定めるBNFを比較する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
-FPL-Abstraction:トピック:KA Core:3a,workshop-token-rules,検証済み,使う文字、空白・等号の区切り、文の札の並び、構文と文が行う動作を区別する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:1,workshop-token-rules,検証済み,()の繰返しに対応する右線形文法と、内側にSを置く文脈自由文法を括弧列で比較する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:2,workshop-token-rules,検証済み,正規表現の字句規則と、許容するトークン列または括弧の構文規則を別に適用する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:3,workshop-token-rules,検証済み,現在位置を示すアンカーと繰返し、最長の名前、予約語認識、対応できない文字を比べる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:4,workshop-token-rules,検証済み,ifxとif x、等号、数を種類付きの札にし、解析に渡したときの順を確認する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:1,workshop-token-rules,検証済み,文字のまとまりを札にする決まりと、括りを横に並べるか内側へ重ねるかの決まりを別々に試す。達成後に正規表現と BNF を確認する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:3a,workshop-token-rules,検証済み,同じ巻物を札にするだけの場合と、文の決まりを確かめて棚に数を書く場合で読めた札と実行の結果を区別する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:1,workshop-token-rules,検証済み,括りを横に二組並べる列、括りの中にもう一組入れる列、閉じ忘れの列を、二つの決まりに通して確かめる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:2,workshop-token-rules,検証済み,文字として認めない印と、認めた印の並びが文として成り立たない場合を調べ、別々に止めることを比べる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:3,workshop-token-rules,検証済み,今いる位置から一桁または数字の連なりを読む方式を試し、空白のある名前と見知らぬ印を別々に調べる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:4,workshop-token-rules,検証済み,空白を入れた印と続いた印を読み、名前・特別な印・等号・数字の札に分けられた結果を確かめる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
 FPL-Abstraction:トピック:KA Core:3b,workshop-grammar-trees,検証済み,型付きの式で構文解析、型の照合、評価が別々に失敗し得る例を区別する。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
 FPL-Abstraction:トピック:KA Core:4,workshop-grammar-trees,検証済み,二通りの読み方を許す規則を、結合と優先順位を定める文法に置き換えて値を確かめる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
 FPL-Abstraction:学習成果:KA Core:5,workshop-grammar-trees,検証済み,小さな式言語のBNFを選び、括弧付きの式の抽象構文木に必要な枝を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
@@ -1697,12 +1697,12 @@ FPL-Translation:学習成果:CS Core:4,workshop-grammar-trees,検証済み,算�
 FPL-Translation:学習成果:CS Core:6,workshop-grammar-trees,検証済み,引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
 FPL-Translation:学習成果:CS Core:3,workshop-grammar-routes,検証済み,C11のifとelse、int・longの宣言、whileの小部分について、構文を表すBNFと拡張BNFの規則を選ぶ。,docs/workshop-grammar-routes-audit.md,tests/workshop-grammar-routes.test.js,実装時の教材照合
 FPL-Translation:学習成果:CS Core:5,workshop-grammar-routes,検証済み,矢印と分岐から、省略可能な組と必須の札を保つ規則を選び、実例の受理と拒否で確かめる。,docs/workshop-grammar-routes-audit.md,tests/workshop-grammar-routes.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:5a,workshop-parser-directions,検証済み,FIRSTとFOLLOWから作るLL表で空規則を選び、親項目のトップダウンLLとボトムアップSLRを同じ規則で比較する。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合
-FPL-Syntax:学習成果:Non-core:2,workshop-parser-directions,検証済み,山の先頭Sと次の (、a、)、末尾から表を引き、空の規則は入力を消費しないことを例示する。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:5a,workshop-parser-directions,検証済み,次に見せる印を替えて置く札を確かめ、図を先に広げる LL と札を積んでまとめる SLR を一手ずつ動かす。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合
+FPL-Syntax:学習成果:Non-core:2,workshop-parser-directions,検証済み,括りの内側に何もない場合に札を置かず進むと、次の閉じる印はまだ消費されていないことを、一手ずつ動かして観察する。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:8,workshop-parser-plates,検証済み,宣言した規則の最長一致字句解析器と、文法を変更すると再生成される先読み表の結果を比べる。,docs/workshop-parser-plates-audit.md,tests/workshop-parser-plates.test.js,実装時の教材照合
 FPL-Syntax:学習成果:Non-core:3,workshop-parser-plates,検証済み,固定の正規表現規則と文法を選び、生成された二つの解析器をつないで巻物を検証する。,docs/workshop-parser-plates-audit.md,tests/workshop-parser-plates.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:6c,workshop-grammar-repair,検証済み,直接左再帰の除去、入力が進まない例、変換前後の導出の一致、左結合を保つASTを確かめる。,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,実装時の教材照合
-FPL-Syntax:トピック:Non-core:7,workshop-broken-scrolls,検証済み,既存の区切りで再開する解析に加え、すぐ止まる方法と局所的な区切り挿入を比較し、保持した文と診断を検査する。,docs/workshop-broken-scrolls-audit.md,tests/workshop-broken-scrolls.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:6c,workshop-grammar-repair,検証済み,再び同じ決まりに戻る道具と、最初に数を読む道具で進んだ印の数を比べる。同じ引き算を左右別の順に組んで３と７を比べる。,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:7,workshop-broken-scrolls,検証済み,傷んだ巻物ごとに、止める、区切りまでよける、区切りを局所的に仮追加する手順を選び、残った文と診断を別々に読む。,docs/workshop-broken-scrolls-audit.md,tests/workshop-broken-scrolls.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:6a,archive-models,検証済み,代替評価。正規・文脈自由・文脈依存・チューリング認識可能の各モデル、言語の厳密な包含と境界の例、文法の規則の違いを比較する。一般の文法設計・包含の自由な証明は評価外。,森の文庫で到達、試行、誤答、途中保存と再開、結末を3幅で確認。,CS2023 印字141頁、tests/archive-models.test.js、scripts/archive-models.playwright.js,docs/archive-models-audit.md
 FPL-Abstraction:トピック:KA Core:2,workshop-program-tools,検証済み,同じ関数を、値・命令・型の診断・説明書を返す四種類の道具に渡して比べる。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
 FPL-Abstraction:トピック:Non-core:14,workshop-program-tools,検証済み,文字列、木、スタック命令、UTF-8のJSON表現に向く処理を区別して、復元した木を実行する。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合

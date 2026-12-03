@@ -10,13 +10,9 @@ import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
 import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
 import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
-import {workshopTokenRulesTrials} from './workshop-token-rules.js';
 import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
-import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
-import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
-import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
@@ -43,8 +39,6 @@ import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forg
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
-import {drawMemoryComparison,memoryTechnologyMarkup,memoryWorkloadTrials} from './forge-memory-workloads.js';
-import {forgeLatencyTrials,orderForgeHierarchy} from './forge-memory-latencies.js';
 import {assembleGardenPanel,drawGardenPanel,gardenDisplayTrials,simulateGardenRedraw} from './garden-display-controls.js';
 import {drawExhibitWeather,exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {drawGrayPair,drawPathLabels,drawVisionRamp,runVisionExhibit,visionTrials} from './garden-vision-access.js';
@@ -126,7 +120,6 @@ import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {runForgeCheckedRestart,runForgeRecoveryPair,runForgeReserveDisk,runForgeReserveMemory,runForgeRtos,runForgeSafeOutput,runForgeWatchdogProgress,runForgeWatchdogTimeout} from './forge-realtime-recovery.js';
 import {runForgeAdmission,runForgeDrift,runForgeEnergy,runForgePriorityDelay,runForgeRealtimeEvidence,runForgeRealtimeKind,runForgeRealtimePolicy,runForgeResponseBound} from './forge-realtime-energy.js';
-import {runForgeEnvironment,runForgeMediaCompare,runForgePipeEof,runForgePipeUse,runForgeSharedOrder,runForgeSharedUse,runForgeSignalUse,runForgeTransportPlan} from './forge-process-communication.js';
 import {runForgeExecutableLoad,runForgeLazyBinding,runForgeOptimization,runForgePipeline,runForgeRelativeCall,runForgeSharedCode,runForgeSharedModule,runForgeSymbol} from './forge-link-and-load.js';
 import {runForgeBuddyMerge,runForgeBuddySplit,runForgeFit,runForgeFrames,runForgeImage,runForgeLifetime} from './forge-memory-layout.js';
 import {runForgeContextRestore,runForgeProtectedPages,runForgeSchedulerRoles,runForgeTaskQueue,runForgeThreadPurpose} from './forge-task-contexts.js';
@@ -267,7 +260,6 @@ import {drawLearnedLoss,drawLearnedSpace,runLearnedCurve,runLearnedForward,runLe
 import {runBasisAssumptions,runBasisCurve,runBasisProduct,runBasisShapes,runBasisSquare} from './observatory-feature-basis.js';
 import {runTreeBagging,runTreeBoosting,runTreeForest,runTreeOob,runTreeVotes} from './observatory-tree-votes.js';
 import {runDecisionGrow,runDecisionPrune,runDecisionRegression,runDecisionRoute,runDecisionSplits} from './observatory-decision-tree.js';
-import {drawRankingRoc,runRankingCalibration,runRankingFit,runRankingOdds,runRankingRoc,runRankingThresholds,runRankingTrain} from './observatory-probability-ranking.js';
 import {runSearchFolds,runSearchGrid,runSearchGroups,runSearchRandom,runSearchRefit} from './observatory-model-search.js';
 import {drawLearningCurve,runCurveBias,runCurveFit,runCurveManage,runCurveSamples} from './observatory-learning-curves.js';
 import {runPrepColor,runPrepFlow,runPrepMissing,runPrepResults,runPrepScale} from './observatory-prepare-records.js';
@@ -5362,7 +5354,6 @@ function renderDeferredView(name,args){
 function newActivity(id,scenario,selected,index){
  if(id==='garden-nullspace-lights')return gateMatrixMarkup(scenario.operationTrial);
  if(id==='guide-study-findings')return findingNotesMarkup(scenario.operationTrial);
- if(scenario?.operationTrial==='ar-memory-technology')return memoryTechnologyMarkup();
  if(id!=='garden-mosaic')return '';
  const colors=index===0?['青','黄']:['赤','白'];
  const positions=['左','真ん中','右'];
@@ -5536,23 +5527,13 @@ const operationTrials={
  'fpl-workshop-name-boxes-alias':{button:'workshop-name-boxes-trial',label:'代入が届く箱を追う',success:'同じ場所を読む名前と、内側で別の場所を使う名前を見分けられました。',run:workshopNameBoxesTrials.alias.run,draw:drawNoticeLogicTable},
 
 
- 'fpl-workshop-broken-scrolls-panic':{button:'workshop-broken-scrolls-trial',label:'区切りまで読み飛ばす',success:'区切りの欠落で、次の正常な文まで失うことを確かめました。',run:workshopBrokenScrollsTrials.panic.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-broken-scrolls-repair':{button:'workshop-broken-scrolls-trial',label:'次の指示の手がかりを使う',success:'新しい文の印があるときだけ、区切りを仮に補えました。',run:workshopBrokenScrollsTrials.repair.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-broken-scrolls-verify':{button:'workshop-broken-scrolls-trial',label:'復旧した札と診断を渡す',success:'正常な指示、仮に補った箇所、確定できない指示を区別できました。',run:workshopBrokenScrollsTrials.verify.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-grammar-repair-language':{button:'workshop-grammar-repair-trial',label:'受け取る巻物の形を保つ',success:'変換の前後で、同じ個数の引き算を表せると確かめました。',run:workshopGrammarRepairTrials.language.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-grammar-repair-parse':{button:'workshop-grammar-repair-trial',label:'入力を先に読む解析機にする',success:'札を読まずに規則を広げ続ける状態を解消しました。',run:workshopGrammarRepairTrials.parse.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-grammar-repair-meaning':{button:'workshop-grammar-repair-trial',label:'元の数を出すよう木を組む',success:'式の並びと、式を計算する順の両方を保てました。',run:workshopGrammarRepairTrials.meaning.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-parser-plates-scanner':{button:'workshop-parser-plates-trial',label:'文字の決まりから札を切り出す道具を作る',success:'長い名前と、同じ長さなら優先される予約語を確かめました。',run:workshopParserPlatesTrials.scanner.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-plates-conflict':{button:'workshop-parser-plates-trial',label:'生成した表の衝突を直す',success:'共通の先頭をまとめ、次の札で使う規則を分けました。',run:workshopParserPlatesTrials.conflict.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-plates-generate':{button:'workshop-parser-plates-trial',label:'ことばの規則を変えて解析器を作り直す',success:'文字を札に分ける決まりは保ち、値を必ず書く決まりで表を作り直せました。',run:workshopParserPlatesTrials.generate.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-plates-verify':{button:'workshop-parser-plates-trial',label:'生成した二台を続けて試す',success:'札にできない文字がある場合と、札の並びが合わない場合を見分けました。',run:workshopParserPlatesTrials.verify.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-parser-directions-table':{button:'workshop-parser-directions-trial',label:'次の札を見て案内表を引く',success:'各規則の最初の札と、空にできる記号の後ろの札を使い分けました。',run:workshopParserDirectionsTrials.table.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-parser-directions-top':{button:'workshop-parser-directions-trial',label:'空の部分を先読みで選ぶ',success:'内側の S を空にしたあと、閉じ括弧を読み進められました。',run:workshopParserDirectionsTrials.top.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-parser-directions-bottom':{button:'workshop-parser-directions-trial',label:'状態を見て移動と還元を選ぶ',success:'読んだ部品から、右辺を左辺へまとめて根を作れました。',run:workshopParserDirectionsTrials.bottom.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-parser-directions-compare':{button:'workshop-parser-directions-trial',label:'二つの解析の受理結果を比べる',success:'文法を同じにして、二台の進み方と受理条件の違いを見分けました。',run:workshopParserDirectionsTrials.compare.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-grammar-routes-if':{button:'workshop-grammar-routes-trial',label:'条件文の分岐を規則に直す',success:'else と、それに続くブロックを一組にできました。',run:workshopGrammarRoutesTrials.if.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-routes-declaration':{button:'workshop-grammar-routes-trial',label:'宣言の必須と省略を分ける',success:'初期値の組だけを省略し、末尾の記号は両方に残せました。',run:workshopGrammarRoutesTrials.declaration.run,draw:drawNoticeLogicTable},
@@ -5565,11 +5546,6 @@ const operationTrials={
  'fpl-workshop-grammar-trees-trees':{button:'workshop-grammar-trees-trial',label:'読んだ札を残す木と、計算のまとまりを残す木を比べる',success:'使った規則を残す木と、計算のまとまりを残す木を区別できました。',run:workshopGrammarTreesTrials.trees.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-trees-semantics':{button:'workshop-grammar-trees-trial',label:'構文、型、評価を分けて調べる',success:'巻物が読めても、別の理由で計算できない場合があると分かりました。',run:workshopGrammarTreesTrials.semantics.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-token-rules-pieces':{button:'workshop-token-rules-trial',label:'文字の列を種類の付いた札にする',success:'空白と最長一致で、名前と予約語を区別できました。',run:workshopTokenRulesTrials.pieces.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-token-rules-patterns':{button:'workshop-token-rules-trial',label:'札を抜き出すための文字の決まりを選ぶ',success:'最長の名前、複数桁の数、等号の札を区別して読めました。',run:workshopTokenRulesTrials.patterns.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-token-rules-vocabulary':{button:'workshop-token-rules-trial',label:'巻物を読む段階を確かめる',success:'文字から文がする仕事まで、呼び方を区別できました。',run:workshopTokenRulesTrials.vocabulary.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-token-rules-handoff':{button:'workshop-token-rules-trial',label:'文字を札に分け、どこで読めなくなるか調べる',success:'読めない文字と、読むことはできても合わない順を区別できました。',run:workshopTokenRulesTrials.handoff.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-token-rules-grammar':{button:'workshop-token-rules-trial',label:'括弧が何重にもなる巻物を読む',success:'平らな繰返しと、内側にも組を置ける文法を区別できました。',run:workshopTokenRulesTrials.grammar.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-counted-vectors-pi':{button:'workshop-counted-vectors-trial',label:'数によって結果の型を変える',success:'渡した値に応じて、違う長さの列を作れました。',run:workshopCountedVectorsTrials.pi.run,draw:drawNoticeLogicTable},
  'fpl-workshop-counted-vectors-sigma':{button:'workshop-counted-vectors-trial',label:'添える数と列の長さを合わせる',success:'二つの石の列に、その長さを表す数を添えられました。',run:workshopCountedVectorsTrials.sigma.run,draw:drawNoticeLogicTable},
@@ -6350,20 +6326,6 @@ const operationTrials={
  'ar-maintenance-next':{button:'forge-memory-maintenance-trial',label:'選んだまとまりを先に運ぶ',success:'次の要求に備えて手元へ運べました',run:forgePrefetchTrials.next.run},
  'ar-maintenance-patterns':{button:'forge-memory-maintenance-trial',label:'先読みを二つの読み方で試す',success:'要求ミスと余分な転送を比べられました',run:forgePrefetchTrials.patterns.run},
  'ar-maintenance-interpret':{button:'forge-memory-maintenance-trial',label:'先読みの記録を確かめる',success:'要求のミスと転送、到着の時点を区別できました',run:forgePrefetchTrials.interpret.run},
- 'ar-memory-technology':{button:'forge-memory-workloads-trial',label:'三つの置き場所の役割を確かめる',success:'速い棚、主記憶、電源を切っても残る記録を選べました',run:memoryWorkloadTrials.technology.run},
- 'ar-memory-address':{button:'forge-memory-workloads-trial',label:'選んだ番地の分け方を調べる',success:'タグ、組、中の位置を見つけました',run:memoryWorkloadTrials.address.run},
- 'ar-memory-block':{button:'forge-memory-workloads-trial',label:'１回に運ぶ量を変えて比べる',success:'ミスと転送時間を合わせて比べられました',run:memoryWorkloadTrials.block.run},
- 'ar-memory-mixed':{button:'forge-memory-workloads-trial',label:'命令とデータの読取りを試す',success:'交互に読むときの待ち時間を求められました',run:memoryWorkloadTrials.mixed.run,draw:drawMemoryComparison},
- 'ar-memory-instruction':{button:'forge-memory-workloads-trial',label:'命令の多い読取りを試す',success:'参照回数の違う平均を求められました',run:memoryWorkloadTrials.instruction.run,draw:drawMemoryComparison},
- 'ar-memory-banks':{button:'forge-memory-workloads-trial',label:'１つと４つの塔で８件を運ぶ',success:'１件の待ち時間と全体の処理量を区別できました',run:memoryWorkloadTrials.banks.run,draw:drawMemoryComparison},
- 'sf-latency-signal':{button:'forge-memory-latencies-trial',label:'信号が進む時間を周期で調べる',success:'距離の影響を二つの時計で確かめられました',run:forgeLatencyTrials.signal.run},
- 'sf-latency-routes':{button:'forge-memory-latencies-trial',label:'手元と塔の読取りを比べる',success:'伝搬、送出、待ち、読取りを分けられました',run:forgeLatencyTrials.routes.run},
- 'sf-latency-link':{button:'forge-memory-latencies-trial',label:'送る速さを２倍にする',success:'送出時間の変化と伝搬を区別できました',run:forgeLatencyTrials.link.run},
- 'sf-latency-hierarchy':{button:'forge-memory-latencies-trial',label:'記録の置き場所の順を確かめる',success:'計算器から長く残る記録までの階層をたどれました',run:orderForgeHierarchy},
- 'sf-latency-cells':{button:'forge-memory-latencies-trial',label:'棚と倉の費用と時間を調べる',success:'速い棚と大きな主記憶の両方を用意できました',run:forgeLatencyTrials.cells.run},
- 'sf-latency-locality':{button:'forge-memory-latencies-trial',label:'二つの読み方で棚を使ってみる',success:'まとまりを変えたときのミスと時間を比べられました',run:forgeLatencyTrials.locality.run},
- 'sf-latency-mean':{button:'forge-memory-latencies-trial',label:'三つの棚の平均を比べる',success:'ミスの割合と確認時間から構成を選べました',run:forgeLatencyTrials.mean.run},
- 'sf-latency-twolevels':{button:'forge-memory-latencies-trial',label:'２段の棚の平均を求める',success:'各段で掛かる時間とその割合を確かめられました',run:forgeLatencyTrials.twolevels.run},
  'git-display-build':{button:'garden-display-controls-trial',label:'選んだ部品で案内板を作る',success:'灯を動かし、位置を文字でも確かめられる案内板ができました',run:assembleGardenPanel,draw:drawGardenPanel},
  'git-display-update':{button:'garden-display-controls-trial',label:'操作を受け取って絵を描く',success:'前の絵を消して、灯と文字が新しい位置を示しました',run:simulateGardenRedraw},
  'git-display-paint':{button:'garden-display-controls-trial',label:'描く順番を確かめる',success:'小道の上に灯が見える順に描けました',run:gardenDisplayTrials.paint.run},
@@ -6398,14 +6360,6 @@ const operationTrials={
  'os-rt-energy-tight':{button:'forge-realtime-energy-trial',label:'３刻の期限と消費を比べる',success:'期限を守りながら消費を抑えられました',run:choice=>runForgeEnergy(choice,'low',3)},
  'os-rt-energy-high':{button:'forge-realtime-energy-trial',label:'基本電力が大きい炉で試す',success:'早く待機に移る方法を選べました',run:choice=>runForgeEnergy(choice,'high',6)},
  'os-rt-energy-low':{button:'forge-realtime-energy-trial',label:'基本電力が小さい炉で試す',success:'時間の余裕を使って消費を抑えられました',run:choice=>runForgeEnergy(choice,'low',6)},
- 'os-ipc-pipe':{button:'forge-process-communication-trial',label:'筒で印を送って読む',success:'届いた印を順番どおり受け取りました',run:runForgePipeUse},
- 'os-ipc-eof':{button:'forge-process-communication-trial',label:'筒の空と読み終わりを比べる',success:'書き口が閉じたことを確かめて読み終えました',run:runForgePipeEof},
- 'os-ipc-shared':{button:'forge-process-communication-trial',label:'共有する欄から記録を読む',success:'一つの場所から同じ記録を読めました',run:runForgeSharedUse},
- 'os-ipc-order':{button:'forge-process-communication-trial',label:'書込みと読取りの順を試す',success:'二つの値を揃えて渡せました',run:runForgeSharedOrder},
- 'os-ipc-signal':{button:'forge-process-communication-trial',label:'通知と記録の件数を比べる',success:'通知から二件の記録を確認できました',run:runForgeSignalUse},
- 'os-ipc-environment':{button:'forge-process-communication-trial',label:'二つの子に渡る設定を確かめる',success:'起動したときの設定がそれぞれに渡りました',run:runForgeEnvironment},
- 'os-ipc-media':{button:'forge-process-communication-trial',label:'読み直したときの値を比べる',success:'伝言、手元の札、分館の台帳で、読み方の違いを確かめました',run:runForgeMediaCompare},
- 'os-ipc-program':{button:'forge-process-communication-trial',label:'設定を渡して結果を読む',success:'子を指定どおり起動し、結果を最後まで読めました',run:runForgeTransportPlan},
  'os-link-pipeline':{button:'forge-link-and-load-trial',label:'巻物を翻訳して実行できる形にする',success:'巻物を実行まで順に用意できました',run:runForgePipeline},
  'os-link-opt':{button:'forge-link-and-load-trial',label:'短くした命令で計算する',success:'短い命令で同じ結果を得られました',run:runForgeOptimization},
  'os-link-symbol':{button:'forge-link-and-load-trial',label:'名前と定義をつなぐ',success:'頼む手順を一つに決められました',run:runForgeSymbol},
@@ -6563,12 +6517,6 @@ const operationTrials={
  'decision-grow':{button:'observatory-decision-tree-trial',label:'質問を増やして比べる',success:'木の深さと正解数を比べました',run:runDecisionGrow},
  'decision-prune':{button:'observatory-decision-tree-trial',label:'枝の減らし方を比べる',success:'検証の結果で枝を減らしました',run:runDecisionPrune},
  'decision-regression':{button:'observatory-decision-tree-trial',label:'明るさの予測を試す',success:'葉の平均から明るさを予測しました',run:runDecisionRegression},
- 'ranking-odds':{button:'observatory-probability-ranking-trial',label:'点を確率に変換する',success:'予測の点から確率を求めました',run:runRankingOdds},
- 'ranking-train':{button:'observatory-probability-ranking-trial',label:'手本で係数を更新する',success:'正解に近づくように係数を更新しました',run:runRankingTrain},
- 'ranking-fit':{button:'observatory-probability-ranking-trial',label:'４つの候補を学習して比べる',success:'検証の損失で候補を選びました',run:runRankingFit},
- 'ranking-thresholds':{button:'observatory-probability-ranking-trial',label:'しきい値を変えて数える',success:'誤判定と見逃しを比べました',run:runRankingThresholds},
- 'ranking-roc':{button:'observatory-probability-ranking-trial',label:'ROC 曲線を描く',success:'しきい値の移り変わりを曲線にしました',run:runRankingRoc,draw:drawRankingRoc},
- 'ranking-calibration':{button:'observatory-probability-ranking-trial',label:'確率と実際の割合を比べる',success:'順位と確率の違いを確かめました',run:runRankingCalibration},
  'search-folds':{button:'observatory-model-search-trial',label:'四つの組を順に検証に回す',success:'訓練と検証の組を入れ替えました',run:runSearchFolds},
  'search-grid':{button:'observatory-model-search-trial',label:'10候補をすべて試す',success:'全候補の検証結果から鑑定法を選びました',run:runSearchGrid},
  'search-random':{button:'observatory-model-search-trial',label:'４候補を引いて比べる',success:'引いた候補を使って鑑定法を選びました',run:runSearchRandom},

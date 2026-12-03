@@ -1,9 +1,10 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -20,11 +21,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const trial=p.locator('#observatory-probability-ranking-trial');
-   const report=p.locator('#observatory-probability-ranking-trial-results');
-   const quest=p.getByRole('button',{name:/花の見込みから仕分けを決める/});
    const open=async()=>{
     await click('#observatory-open-quests');
     const group=p.getByRole('button',{name:/鑑定の方法を比べる/});
@@ -35,29 +31,80 @@ async page=>{
     }
     await group.click();
    };
-   const claim=async(...expected)=>{
-    const text=await report.innerText();
-    for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
-   };
+   const id="observatory-probability-ranking",lesson="ロジスティック回帰",trials=[
+    [
+     [["run"],"アヤメである見込み 20％"],
+     [["score:middle","run"],"アヤメである見込み 50％"],
+     [["score:high","run"],"アヤメである見込み 80％"],
+    ],
+    [
+     [["run"],"当たりにくさの点 0.693"],
+     [["count:once","run"],"当たりにくさの点 0.667"],
+     [["count:repeat","run"],"当たりにくさの点 0.648"],
+    ],
+    [
+     [["run"],"別に取った花での当たりにくさ"],
+     [["turns:many","run"],"別に取った花での当たりにくさ"],
+     [["turns:few","rule:charge","run"],"別に取った花での当たりにくさ"],
+     [["turns:many","run"],"別に取った花での当たりにくさ 0.394"],
+    ],
+    [
+     [["run"],"正しく紫の籠に入った花 10"],
+     [["cut:middle","run"],"正しく紫の籠に入った花 10"],
+     [["cut:high","run"],"正しく紫の籠に入った花 10、間違って紫の籠に入った花 0"],
+    ],
+    [
+     [["run"],"曲線と下の軸の間の広さ 1"],
+     [["set:tied","run"],"曲線と下の軸の間の広さ 0.875、境目を50％に固定して当たった割合 75％"],
+    ],
+    [
+     [["divisor:normal","run"],"曲線と下の軸の間の広さ 1"],
+     [["divisor:small","run"],"曲線と下の軸の間の広さ 1"],
+     [["divisor:large","run"],"見込みと結果の差を二乗して平均 0.032"],
+    ],
+   ];
+   let priorChart;
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   await choose([0,2,3]);await trial.focus();await p.keyboard.press('Space');
-   if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('確率は 20％','確率は 50％','確率は 80％');await click('#new-check');
-   await choose([1,3]);await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('partial sequence not restored');
-   await choose([2,0]);await trial.click();await claim('最初は -0.250','対数損失 0.693');await click('#new-check');
-   await choose([1]);await trial.click();await claim('検証の対数損失 0.176');await click('#new-check');
-   await choose([0]);await trial.click();await click('#new-check');
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 6'))throw Error('wrong threshold conclusion accepted');
-   await choose([0,1,3]);await trial.click();await claim('しきい値 0.8','誤って拾う 0');await click('#new-check');
-   await choose([0,2,3]);await trial.click();await claim('曲線の下の面積（AUC）は 1.000','AUC は 0.875');
-   const graph=report.locator('canvas');
-   if(await graph.getAttribute('aria-hidden')!=='true'||!(await report.locator('figcaption').innerText()).includes('横軸は誤って拾った割合'))throw Error('graph explanation missing');
-   if(!await graph.evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,1,1).data[3]===255))throw Error('curve not rendered');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ROC report overflow');
-   await click('#new-check');
-   await choose([0,2]);await trial.click();await claim('確率と正解の平均二乗誤差 0.027','実際のヴァージニカの割合');await click('#new-check');
-   if(!(await p.locator('#success-dialog').innerText()).includes('ロジスティック回帰'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===4){
+      const graph=p.locator('#experiment-picture canvas');
+      await graph.waitFor();
+      const drawing=await graph.evaluate(canvas=>canvas.toDataURL());
+      if(j===0)priorChart=drawing;
+      else if(priorChart===drawing)throw Error('curve did not change');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

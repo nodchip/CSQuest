@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,33 +31,69 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/巻物の文字を読める札に分ける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-token-rules-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-token-rules-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='inspect lexical rules and the grammar boundary';
-   await answer([0]);await mustShow('最長の名前');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('keyword prefix misclassified');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('lexical rule choice not saved');
-   await trial();await mustShow('予約語 if ／ 名前 x');await check();
-   await answer([0]);await mustShow('^[0-9]+');await check();
-   await answer([0]);await mustShow('文字、区切り');await check();
-   await answer([2]);await mustShow('札に分けるところで止まる @');await mustShow('構文の規則に合わない');
-   if(await report.getByRole('table',{name:'文字の列から種類の付いた札へ'}).getByRole('rowheader').count()!==5)throw Error('token cases missing');
-   await check();await answer([1]);await mustShow('(())');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('字句解析'))throw Error('lesson missing');
+   const id="workshop-token-rules",lesson="字句解析",trials=[
+    [
+     [["run"],"火灯（名前）／＝（等号）／12（数）"],
+     [["text:two","run"],"火（特別な印）／灯（名前）／＝（等号）／12（数）"],
+    ],
+    [
+     [["run"],"数の札 1／2、数の札の枚数 2枚"],
+     [["rule:whole","run"],"数の札 12、数の札の枚数 1枚"],
+     [["text:short","run"],"数の札 1、数の札の枚数 1枚"],
+    ],
+    [
+     [["run"],"棚に書かれた数 まだ何も書かれていない"],
+     [["task:write","run"],"棚に書かれた数 12"],
+     [["text:short","run"],"棚に書かれた数 1"],
+     [["text:double","run"],"棚に書かれた数 まだ何も書かれていない"],
+    ],
+    [
+     [["run"],"途中で止まった所 最後まで読めた"],
+     [["text:double","run"],"途中で止まった所 札を文として並べる所"],
+     [["text:stray","run"],"途中で止まった所 文字「＊」を札にする所"],
+     [["text:front","run"],"読めた札 なし"],
+    ],
+    [
+     [["run"],"読み取り 最後まで読めた"],
+     [["text:nested","run"],"読み取り 閉じる場所が合わない"],
+     [["rule:inside","run"],"読み取り 最後まで読めた"],
+     [["text:broken","run"],"読み取り 閉じる場所が合わない"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

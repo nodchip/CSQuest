@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,70 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二台の読み取り機で同じ巻物を読む/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-parser-directions-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-parser-directions-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare predictive and shift-reduce parsers';
-   await answer([2]);await mustShow('S の直後');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('epsilon applied for every lookahead');
-   await choice(2).click();
-   await answer([1]);await mustShow('S は何も置かない');
-   if(/[εϵ]/.test(await report.innerText()))throw Error('empty-symbol notation shown before achievement');
-   await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('lookahead choice not saved');
-   await trial();await mustShow('S は何も置かない');await check();
-   await answer([2]);await mustShow('S → ( S ) で還元');await check();
-   await answer([1]);await mustShow('((a))');await check();
-   const lesson=await p.locator('#success-dialog').innerText();
-   if(!lesson.includes('先読み表')||!lesson.includes('S → ε'))throw Error('formal notation missing from the lesson');
+   const id="workshop-parser-directions",lesson="ボトムアップ",trials=[
+    [
+     [["run"],"空けた所に置くもの （ □ ）"],
+     [["peek:star","run"],"空けた所に置くもの ★"],
+     [["peek:close","run"],"空けた所に置くもの 何も置かない"],
+     [["peek:end","run"],"空けた所に置くもの 何も置かない"],
+    ],
+    [
+     [["step"],"空けた所に （ □ ） を置く"],
+     [["step"],"（ と同じ印を一つ読む"],
+     [["step"],"空けた所には何も置かない"],
+     [["step"],"） と同じ印を一つ読む"],
+     [["step"],"最後まで読めた"],
+     [["run"],"あと何手あるか 0"],
+    ],
+    [
+     [["step"],"（ を積み"],
+     [["step"],"★ を積み"],
+     [["step"],"星を一組にまとめ"],
+     [["step"],"） を積み"],
+     [["step"],"（ □ ）を一組にまとめ"],
+     [["step"],"最後まで読めた"],
+     [["run"],"あと何手あるか 0"],
+    ],
+    [
+     [["run"],"外から作る道具 最後まで読めた、積んで作る道具 最後まで読めた"],
+     [["text:nested","run"],"外から作る道具 最後まで読めた、積んで作る道具 最後まで読めた"],
+     [["text:broken","run"],"外から作る道具 途中で止まった、積んで作る道具 途中で止まった"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

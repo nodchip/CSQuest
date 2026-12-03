@@ -1,9 +1,10 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -19,12 +20,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
-   const trial=()=>click('#forge-process-communication-trial');
-   const report=p.locator('#forge-process-communication-trial-results');
-   const quest=p.getByRole('button',{name:/別々の作業場へ結果を届ける/});
    const open=async()=>{
     await click('#forge-open-quests');
     const group=p.getByRole('button',{name:/計算道具を動かす/});
@@ -35,30 +30,79 @@ async page=>{
     }
     await group.click();
    };
-   const claim=async(...expected)=>{
-    const text=await report.innerText();
-    for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
-   };
+   const id="forge-process-communication",lesson="プロセス間通信",trials=[
+    [
+     [["run"],"書記に届いた印 なし、鳴った鐘の回数 0"],
+     [["way:signal","run"],"書記に届いた印 なし、鳴った鐘の回数 2"],
+     [["way:pipe","run"],"書記に届いた印 赤・青"],
+    ],
+    [
+     [["writeA","block","closeA","block","nonblock","run"],"開いた書き口 1"],
+     [["writeB","closeB","block","block","run"],"書記が読んだ印 赤・青、開いた書き口 0"],
+    ],
+    [
+     [["run"],"地図を丸ごと別の箱へ写した回数 0"],
+     [["how:copy","run"],"地図を丸ごと別の箱へ写した回数 1"],
+     [["how:send","run"],"更新した地図の数 出発の控えのまま"],
+    ],
+    [
+     [["run"],"読んだ控え 7・0、読み始める合図 なし"],
+     [["timing:finish","run"],"読んだ控え 7・9、読み始める合図 あり"],
+     [["timing:early","run"],"読んだ控え 7・0、読み始める合図 あり"],
+    ],
+    [
+     [["run"],"数えられた仕事 1、実際に届いた仕事 2"],
+     [["read:ledger","run"],"数えられた仕事 2、実際に届いた仕事 2"],
+    ],
+    [
+     [["run"],"先に動かした道具 青、あとで動かした道具 青"],
+     [["new:red","run"],"先に動かした道具 青、あとで動かした道具 赤"],
+    ],
+    [
+     [["run"],"書記が順に読んだ数 1・何もない"],
+     [["medium:box","run"],"書記が順に読んだ数 1・1"],
+     [["medium:archive","run"],"書記が順に読んだ数 0・1・1"],
+    ],
+    [
+     [["run"],"道具が受け取った色 青、受け取れた結果 なし"],
+     [["how:pipe","run"],"道具が受け取った色 青、受け取れた結果 7"],
+     [["how:bell","run"],"道具が受け取った色 受け取れなかった"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   await choose([0]);await p.locator('#forge-process-communication-trial').focus();await p.keyboard.press('Space');
-   if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('パイプで受け取った印　A・B');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('environment payload accepted');
-   await choose([0,1]);await trial();await claim('パイプの中はバイトの列');await check();
-   await choose([1]);await trial();await claim('待つ方式の読取りは待ちます','EAGAIN','EOF（戻り値０）','残った印 A・B');await check();
-   await choose([0]);await trial();await claim('同じ端末の別プロセス','7・9');await check();
-   await choose([2]);await trial();await claim('受け取った値　7・0。合図 あり');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('early notification accepted');
-   await choose([2,1]);await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('synchronization choice not persisted');
-   await trial();await claim('受け取った値　7・9。合図 あり');await check();
-   await choose([1]);await trial();await claim('2 回送りました','1 回届きました','7・9');await check();
-   await choose([0]);await trial();await claim('最初の子は 青','次に起動した子は 赤');await check();
-   await choose([0]);await trial();await claim('２回目は 伝言なし','読取りのたびに 1・1','更新が届く前に 0','届いた後に 1・1');await check();
-   await choose([1]);await trial();await claim('子の設定　青。親が読んだ結果　7','最後の書き口も閉じると EOF');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('プロセス間通信'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

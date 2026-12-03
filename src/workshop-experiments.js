@@ -101,6 +101,11 @@ import {observatoryGradientPlay} from './observatory-gradient-play.js';
 import {guideAccessRoutesPlay} from './guide-access-routes-play.js';
 import {guideMessageMarketPlay} from './guide-message-market-play.js';
 import {guideNoticeChoicePlay} from './guide-notice-choice-play.js';
+import {workshopScrollReadingPlay} from './workshop-scroll-reading-play.js';
+import {workshopScrollRepairPlay} from './workshop-scroll-repair-play.js';
+import {forgeRecordsPlay} from './forge-records-play.js';
+import {forgeMessengerPlay} from './forge-messenger-play.js';
+import {observatoryFlowerRankingPlay} from './observatory-flower-ranking-play.js';
 import {guideEcoPlay} from './guide-eco-play.js';
 import {gardenProjectionPlay} from './garden-projection-play.js';
 import {guideStudyPlanPlay} from './guide-study-plan-play.js';
@@ -1080,6 +1085,11 @@ const experiments = {
   ...guideStudyPlanPlay,
   ...gardenProjectionPlay,
   ...guideEcoPlay,
+  ...observatoryFlowerRankingPlay,
+  ...forgeMessengerPlay,
+  ...forgeRecordsPlay,
+  ...workshopScrollRepairPlay,
+  ...workshopScrollReadingPlay,
   ...guideNoticeChoicePlay,
   ...guideMessageMarketPlay,
   ...guideAccessRoutesPlay,

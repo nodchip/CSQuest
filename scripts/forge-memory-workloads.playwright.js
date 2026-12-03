@@ -1,9 +1,10 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -19,12 +20,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
-   const trial=()=>click('#forge-memory-workloads-trial');
-   const report=p.locator('#forge-memory-workloads-trial-results');
-   const quest=p.getByRole('button',{name:/指示書と記録に合う棚を選ぶ/});
    const open=async()=>{
     await click('#forge-open-quests');
     const group=p.getByRole('button',{name:/計算道具を動かす/});
@@ -35,39 +30,70 @@ async page=>{
     }
     await group.click();
    };
-   const claim=async(...expected)=>{
-    const text=await report.innerText();
-    for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
-   };
+   const id="forge-memory-workloads",lesson="キャッシュ",trials=[
+    [
+     [["run"],"読むまでの刻み 1、灯りを消した後の記録 残らない"],
+     [["device:dram","run"],"読むまでの刻み 4"],
+     [["device:stone","run"],"灯りを消した後の記録 残る"],
+    ],
+    [
+     [["run"],"棚の区画 1、組の中の位置 2、区画の札に書く印 1"],
+     [["address:54","run"],"棚の区画 1、組の中の位置 2、区画の札に書く印 3"],
+     [["address:55","run"],"棚の区画 1、組の中の位置 3、区画の札に書く印 3"],
+    ],
+    [
+     [["run"],"手元で見つからなかった回数 4、全体を読む刻み 56"],
+     [["size:8","run"],"手元で見つからなかった回数 2、全体を読む刻み 40"],
+    ],
+    [
+     [["run"],"一回あたりの刻み 21"],
+     [["shelf:own","run"],"一回あたりの刻み 6"],
+    ],
+    [
+     [["run"],"一回あたりの刻み 8.5"],
+     [["shelf:own","run"],"一回あたりの刻み 18.5"],
+    ],
+    [
+     [["run"],"八件がそろう時刻 32 刻"],
+     [["banks:4","run"],"八件がそろう時刻 11 刻"],
+     [["pattern:stride","run"],"八件がそろう時刻 32 刻"],
+     [["pattern:dependent","run"],"使った塔の数 4、最初に届く時刻 4 刻、八件がそろう時刻 32 刻"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   const diagram=p.locator('.memory-technology');
-   if(await diagram.getByRole('listitem').count()!==3||!(await diagram.innerText()).includes('DRAM'))throw Error('memory diagram missing');
-   await choose([1]);await p.locator('#forge-memory-workloads-trial').focus();await p.keyboard.press('Space');
-   if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('小さくて速い SRAM','費用が小さい DRAM');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('volatile memory chosen for durable backup');
-   await choose([1,0]);await trial();await check();
-   await choose([0]);await trial();await claim('まとまり番号 13','組 1、残ったタグは 3','上の12ビット');await check();
-   await choose([1]);await trial();await claim('56 ns','40 ns');await check();
-   await choose([2]);await trial();await claim('平均は 21.00 ns','平均は 6.00 ns');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 6'))throw Error('cache averages reversed');
-   await choose([2,1]);await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('choice of cache arrangement not restored');
-   await trial();
-   let table=report.getByRole('table',{name:'キャッシュ構成ごとの平均アクセス時間'});
-   if(await table.getByRole('columnheader').count()!==3||await table.getByRole('rowheader').count()!==3)throw Error('table header semantics missing');
-   const totalRow=()=>table.getByRole('row').filter({hasText:'全体'});
-   if(!await totalRow().getByRole('cell',{name:'21.00 ns'}).count()||!await totalRow().getByRole('cell',{name:'6.00 ns'}).count())throw Error('shared and separate cache totals missing');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('table report overflow');
-   await check();await choose([2]);await trial();await claim('平均は 8.50 ns','平均は 18.50 ns','回数で重み付け');
-   if(!await totalRow().getByRole('cell',{name:'8.50 ns'}).count()||!await totalRow().getByRole('cell',{name:'18.50 ns'}).count())throw Error('mix-dependent averages missing');
-   await check();await choose([1]);await trial();
-   await claim('32 刻と 11 刻','１件の所要は４刻','0.73件／刻');
-   table=report.getByRole('table',{name:'８件がすべて届く時刻（刻）'});
-   if(await table.getByRole('cell',{name:'32',exact:true}).count()!==5)throw Error('bank conflicts or dependencies not displayed');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('bank table report overflow');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('記憶バンク'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-forge-memory-workloads.webp"]');

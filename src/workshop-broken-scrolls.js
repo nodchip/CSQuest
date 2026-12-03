@@ -1,13 +1,13 @@
 import {recoveryCases,recoveryExecute,recoveryInitial,recoveryNext} from './parser-recovery.js';
 
-const lists={
+export const lists={
  missingNumber:['火','=','1',';','水','=',';','風','=','3',';'],
  missingEnd:['火','=','1',';','水','=','2','風','=','3',';','土','=','4',';'],
  unfinished:['火','=','1',';','水','=','2'],
 };
 const name=token=>typeof token==='string'&&/^[火水風土]$/.test(token);
 const number=token=>typeof token==='string'&&/^[0-9]+$/.test(token);
-function parse(tokens,policy){
+export function parse(tokens,policy){
  const accepted=[],discarded=[],diagnostics=[];
  let cursor=0;
  while(cursor<tokens.length){
