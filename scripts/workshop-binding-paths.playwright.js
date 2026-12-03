@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -51,7 +51,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('scope modes reversed');
    await choice(2).click();await answer([0]);await mustShow('手順を書いた部屋の周りから探す');await check();
    await answer([1]);await mustShow('static int pin');await check();
-   await answer([2]);await mustShow('モジュール全体の値');await check();
+   await answer([2]);await mustShow('巻物全体で使う札');await check();
    await answer([2,3,0]);await mustShow('先にブロックを区切り');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 4'))throw Error('invalid resolver sequence accepted');
    for(const index of [2,3,0])await choice(index).click();

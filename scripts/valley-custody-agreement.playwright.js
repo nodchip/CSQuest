@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -55,7 +55,7 @@ async page=>{
    await trial();await mustShow('受取番号のみ');await mustShow('集計済みの合計のみ');
    if(await report.getByRole('table',{name:'受取・集計・案内の依頼を仕分ける'}).getByRole('rowheader').count()!==3)throw Error('sharing decisions missing');
    await check();await answer([2]);await mustShow('資料で変わります');await check();
-   await answer([0]);await mustShow('第5条・第25条');await check();
+   await answer([0]);await mustShow('置く期間、開ける係');await check();
    await answer([1]);await mustShow('不利益を減らせます');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('預かった責任'))throw Error('lesson missing');
    stage='ending';

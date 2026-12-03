@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lockFreeProgressAndDataRaceDistinction} from '../src/workshop-reason-about-shared-state-and-progress-in-a-lock-free-design.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reason-about-shared-state-and-progress-in-a-lock-free-design";
+ const trials=[[[["run"],"帳面の印を読み直した回数 1回"],[["arrival:clear","run"],"自分が書き換えられた回数 1回"],[["arrival:repeat","run"],"帳面の印を読み直した回数 3回"]],[[["run"],"途中の片方だけが見えることを避ける"],[["report:other","run"],"最初の係が進む刻は分からない"],[["report:limit","run"],"何回で進むかを別に調べる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

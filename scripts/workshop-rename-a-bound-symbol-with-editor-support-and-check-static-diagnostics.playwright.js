@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,43 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ名の別の道具を残し、頼み先の名をそろえる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const references=p.getByRole("button",{name:"\u610f\u5473\u3067\u7d50\u3073\u3064\u304f\u53c2\u7167\u3092\u8868\u793a"});
-   const diagnostics=p.getByRole("button",{name:"\u578b\u306e\u8a3a\u65ad\u3092\u8868\u793a"});
-   const renameOutput=p.locator("#new-reference figure").filter({has:references}).getByRole("status");
-   await references.focus();
-   await references.press("Space");
-   if(!(await renameOutput.innerText()).includes("1\u30fb2\u30fb5\u884c")) throw Error("\u53c2\u7167\u306e\u884c\u756a\u53f7\u304c\u9055\u3044\u307e\u3059");
-   await diagnostics.click();
-   if(!(await renameOutput.innerText()).includes("2345")) throw Error("\u578b\u306e\u8a3a\u65ad\u304c\u898b\u3048\u307e\u305b\u3093");
-   await answer([1]);await mustShow("文字の一致とプログラム中で同じ対象を指すことは異なります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("IDEは参照を解析して一つの定義への参照を変更できます。同じ文字でも別の定義や文字列を区別します。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("静的な手掛かりを使って改善箇所を見つけ、実行の動作と役割の境目を検査します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("IDEの名前変更や抽出は参照の関係を使えます"))throw Error('lesson missing');
+   const id="workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics",lesson="IDEの名前変更は名前の見た目だけでなく、束縛された定義と参照を追います",trials=[[[["run"],"変えた札の数 5枚"],[["action:bound","run"],"変えた札の数 3枚"]],[[["run"],"残った空き 2席"],[["card:name","run"],"数が要る場所に文字の札がある"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じ名前に見えても、別の道具を呼ぶ札があったね。数字を読む場所へ文字の札を渡した返事も控えよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

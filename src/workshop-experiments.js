@@ -88,6 +88,12 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {seLampTypes} from './workshop-se-lamp-types.js';
+import {seLimitsAndProof} from './workshop-se-limits-and-proof.js';
+import {seFormalFerry} from './workshop-se-formal-ferry.js';
+import {seLifecycle} from './workshop-se-lifecycle.js';
+import {seRefactorChecks} from './workshop-se-refactor-checks.js';
+import {seCompatibility} from './workshop-se-compatibility.js';
 import {sePouchWorkshop} from './workshop-se-pouch-workshop.js';
 import {seDiagnosticMethods} from './workshop-se-diagnostic-methods.js';
 import {seDiagnostics} from './workshop-se-diagnostics.js';
@@ -979,6 +985,12 @@ const experiments = {
   ...seDiagnostics,
   ...seDiagnosticMethods,
   ...sePouchWorkshop,
+  ...seCompatibility,
+  ...seRefactorChecks,
+  ...seLifecycle,
+  ...seFormalFerry,
+  ...seLimitsAndProof,
+  ...seLampTypes,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {modelCheckAsynchronousCircularWait} from '../src/workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc";
+ const trials=[[[["north","run"],"どちらも進めない"],[["begin","north","run"],"準備を知らせた係 北"],[["south","run"],"両方の準備が揃った"]],[[["usual","run"],"終わった状態のまま"],[["late","run"],"待つ時間を試す"],[["lost","run"],"別の知らせが必要か"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -54,7 +54,7 @@ async page=>{
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('prefix selection not saved');
    await trial();await mustShow('では 3 件');
    if(await report.getByRole('table',{name:'接頭辞で選ばれた地図や報告'}).getByRole('rowheader').count()!==2)throw Error('prefix results missing');
-   await check();await answer([2]);await mustShow('鍵で識別します');await check();
+   await check();await answer([2]);await mustShow('鍵全体で識別します');await check();
    await answer([1]);await mustShow('整理の方針');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('目録'))throw Error('lesson missing');
    stage='ending';

@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.equal(trials.prefix.run([1,0]).ok,true);
  assert.equal(trials.prefix.run([0]).ok,false);
  assert.deepEqual(trials.prefix.run([0,1]).plot.rows,[['north/','north/map.png、north/report.txt'],['north','north/map.png、north/report.txt、northwest/map.png']]);
- assert.match(trials.keys.run([2]).lines[0],/鍵で識別/);
+ assert.match(trials.keys.run([2]).lines[0],/一枚を選ぶ時は鍵全体で識別/);
  assert.deepEqual(trials.lake.run([1]).plot.rows.map(row=>row[0]),['元の記録','加工した記録','目録']);
 });
 

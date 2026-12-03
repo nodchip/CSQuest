@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {technicalDebtChangeCostComparison} from '../src/workshop-decide-when-repeated-change-costs-justify-a-small-refactor.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-decide-when-repeated-change-costs-justify-a-small-refactor";
+ const trials=[[[["run"],"手直しを終えるまでの合計 10分"],[["plan:joined","run"],"手直しを終えるまでの合計 47分"],[["changes:five","run"],"手直しを終えるまでの合計 55分"],[["changes:six","run"],"手直しを終えるまでの合計 57分"],[["plan:same","run"],"手直しを終えるまでの合計 60分"]],[[["run"],"まとめる手間を含めて考える"],[["future:longer","run"],"小さな範囲でまとめる"],[["future:observed","run"],"実際にかかった時間と誤った箇所"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

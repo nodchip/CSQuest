@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyDocumentationAndInstructionalArtifacts} from '../src/workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it";
+ const trials=[[[["run"],"手引きから読めたこと 予約を確かめる"],[["book:new","run"],"手引きから読めたこと 申込みを確認"],[["case:full","run"],"満員。次の便を選ぶ"],[["case:resume","run"],"前の日と同じ申込の番号"]],[[["run"],"次の便を選べた"],[["reader:guest","run"],"手引きでは次の便へ進む札が分からない"],[["book:new","run"],"どの版の手引きを試したか控える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

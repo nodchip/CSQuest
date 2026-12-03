@@ -14,7 +14,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
  }
  assert.match(trials.sharing.run([0]).lines[0],/この目的への提供は約束されていません/);
  assert.deepEqual(trials.sharing.run([1,2,3]).plot.rows.map(row=>row[0]),['包みの受取','商人からの宣伝依頼','村の収穫報告']);
- assert.match(trials.design.run([0]).lines[0],/第5条・第25条/);
+ assert.match(trials.design.run([0]).lines[0],/必要な欄、置く期間、開ける係/);
+ assert.match(newEntrances['valley-custody-agreement'].lesson,/GDPR.*第5条.*第25条/);
  assert.match(trials.benefit.run([1]).lines[0],/不利益/);
 });
 

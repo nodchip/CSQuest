@@ -62,7 +62,7 @@ const choices={
  caption:'手元の札、外側の机の札、工房全体の札のどこに書くか',
  columns:['設定','自分の作業台の札','外側の関数の値','巻物全体で共用する値'],
  rows:['local','enclosing','global'].map(update).map(([key,...counts])=>[
-  {local:'自分の作業台で置いた札',enclosing:'外側の作業台の札（Python では nonlocal）',global:'巻物全体で使う札（Python では global）'}[key],...counts,
+  {local:'自分の作業台で置いた札',enclosing:'外側の作業台の札',global:'巻物全体で使う札'}[key],...counts,
  ]),
 };
 function single(choices,answer,feedback,plot){
@@ -92,11 +92,11 @@ export const workshopBindingPathsTrials={
  ],storage),
  update:single([
   '自分の台、外側の机、工房全体のどの札に書いても、同じ名前なら工房全体の値が変わる',
-  'nonlocal なら自分の台の札が、global なら直前に仕事を頼んだ場所の札が変わる',
-  '自分の台だけで使う札なら、自分の札を書き換えます。Python の見本では、nonlocal は外側の机の札、global は巻物全体で使う札を選びます。',
+  '外側の札を選んでも自分の台の札が、工房の札を選んでも頼んだ人の札が変わる',
+  '手元、外側の机、巻物全体のどの札か確かめてから書き換える',
  ],2,[
   '同じ綴りでも別々に定義した値です。どの宣言を指すかで更新先が変わります。',
-  'Python の見本では、nonlocal で外側の手順が持つ札、global で巻物全体で共用する札を選べます。',
+  '札を選ぶ場所によって、外側の机だけで使う数と、みんなの数を区別できます。',
   '内側の計算から外側の値が変わることがあります。どの宣言が更新されたかを確かめます。',
  ],choices),
  analysis:{
