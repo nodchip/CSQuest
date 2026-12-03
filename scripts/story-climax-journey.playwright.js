@@ -55,6 +55,7 @@ async page=>{
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
   "workshop-parts-of-a-computer":[["run","route:store","run"],["advance","run","advance","advance","run","advance","advance","run"],["high","run","tick","run","low","lock","tick","run"],["run","design:stored","run","design:compact","run"]],
+  "workshop-listen-for-the-busy-step":[["run","route:far","run"],null,["run","interval:short","run"],["run","improve:work","run","improve:wait","run"]],
   "workshop-test-one-ledger-setting":[["run","index:on","run"],["read","run","prepare","switch","read","run"],["run","index:on","run","size:long","run","index:off","run"],["run","guard:skip","run"]],
   "workshop-did-we-actually-time-the-work":[["run","machine:optimized","run","use:consume","run"],["run","count:10","run"],["run","order:b","run","start:warm","run"],["run","span:visitor","run"]],
   "workshop-how-much-more-work":[["run","size:64","run"],["run","size:64","run"],["run","way:binary","run","volume:middle","run","volume:absent","run"],["run","shelf:untidy","run","way:linear","run"]],

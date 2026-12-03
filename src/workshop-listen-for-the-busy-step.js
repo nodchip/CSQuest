@@ -56,9 +56,9 @@ function step(choices,answer,feedback,plot){
  }};
 }
 const measureChoices=[
- '計算も結果を集める処理も、同じ一つの区間で測って内訳を出します。',
- '板を処理する区間と、結果を集める区間を分けて、同じ時計で測ります。',
- '時計を読まず、プログラムの行数だけで時間を出します。',
+ '一つの時計を、板を仕上げる前から数を合わせる後まで回す。',
+ '時計を読み取る印を、初めと、仕事の境目と、終わりに置く。',
+ '二つの時計を初めに回し、仕事がそれぞれ終わったときに止める。',
 ];
 export const workshopListenForTheBusyStepTrials={
  purposes:step([
@@ -74,7 +74,9 @@ export const workshopListenForTheBusyStepTrials={
   answer:1,
   run(selected){
    if(selected.length!==1||measureChoices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
-   if(selected[0]!==1)return {ok:false,lines:['各区間の開始時刻と終了時刻をそれぞれ取ると内訳が出ます。']};
+   if(selected[0]!==1)return {ok:false,lines:[selected[0]===0
+    ?'初めから終わりまでの長さは分かります。どちらに何拍かかったかを見るには、仕事の境目にも印を置こう。'
+    :'二つ目の時計には、先に板を仕上げた時間も入ります。数を合わせ始めた時刻も読もう。']};
    return {ok:true,lines:['この端末で二つの区間の時間と計算結果を確かめました。'],
     plot:{caption:'閲覧の道具で今測った二つの区間',columns:['操作','経過時間','計算結果'],rows:measureHere()},
    };

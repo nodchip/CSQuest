@@ -347,27 +347,29 @@
       }
     },
     "SF-Evaluation:トピック:KA Core:7": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-sf-evaluation-timing.md",
       "row_sha256": "9019d91f800b039d8e54cab6a13016171077db235744b12ff975c8aff08a9ecd",
       "files": {
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
-        "src/workshop-listen-for-the-busy-step.js": "f3b557f3c52ccbc721cd86385c44276f381c6270184440add798b32ea519f9eb",
-        "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
+        "src/workshop-listen-for-the-busy-step.js": "1ce30b0e2ad1cfaa07083bb18f3dc095f982cf6fb1804fcbb33f8ff4ac8235f2",
+        "tests/workshop-listen-for-the-busy-step.test.js": "ddebf1ba4bf088926e074b727d58838b92f0cc4dc27a2c8306bda6e5b64ac202",
+        "src/workshop-read-the-clock.js": "3b7333f276fa2d2927f26d633614b0ef7e3110f9c4c73759666c2d502f0d26f9"
       }
     },
     "SF-Evaluation:学習成果:CS Core:6": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-sf-evaluation-timing.md",
       "row_sha256": "39d78d52d7dc5bf315a24b852139f9c8208340870da7c48bb7575369934d224d",
       "files": {
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
-        "src/workshop-listen-for-the-busy-step.js": "f3b557f3c52ccbc721cd86385c44276f381c6270184440add798b32ea519f9eb",
-        "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
+        "src/workshop-listen-for-the-busy-step.js": "1ce30b0e2ad1cfaa07083bb18f3dc095f982cf6fb1804fcbb33f8ff4ac8235f2",
+        "tests/workshop-listen-for-the-busy-step.test.js": "ddebf1ba4bf088926e074b727d58838b92f0cc4dc27a2c8306bda6e5b64ac202",
+        "src/workshop-read-the-clock.js": "3b7333f276fa2d2927f26d633614b0ef7e3110f9c4c73759666c2d502f0d26f9"
       }
     },
     "AI-NLP:トピック:Non-core:3d": {

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopListenForTheBusyStepTrials} from '../src/workshop-listen-for-the-busy-step.js';
@@ -27,4 +28,20 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-listen-for-the-busy-step";
+ const trials=[[[["run"],"注文から手渡しまで 9拍"],[["route:far","run"],"注文から手渡しまで 13拍"]],null,[[["run"],"数を合わせる印 0個"],[["interval:short","run"],"数を合わせる印 1個"]],[[["run"],"注文から手渡しまで 13拍"],[["improve:work","run"],"注文から手渡しまで 10拍"],[["improve:wait","run"],"注文から手渡しまで 9拍"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  if(comparisons===null){assert.equal(replayWorkshopExperiment(id,stage,[]),null);continue;}
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
