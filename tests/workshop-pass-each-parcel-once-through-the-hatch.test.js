@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parcelThroughHatch} from '../src/workshop-pass-each-parcel-once-through-the-hatch.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-pass-each-parcel-once-through-the-hatch";
+ const trials=[[[["run"],"受け手の控え 受取りなし"],[["ready:ready","run"],"受け手の控え 受取りなし"],[["offer:offer","run"],"荷Aを一つ受け取った"],[["ready:wait","run"],"渡し手に残った荷 荷A"]],[[["tick","tick","run"],"受け口の荷 A、渡し手に残った荷 B"],[["ready","tick","run"],"受け口の荷 B、渡し手に残った荷 なし、受け手の控え A"],[["tick","run"],"受け手の控え A、B"]],[[["run"],"受け口の荷 A、渡し手に残った荷 B、C"],[["space:two","run"],"受け口の荷 A、B、渡し手に残った荷 C"],[["state:drain","run"],"受け手の控え A、B、C"],[["space:one","run"],"受け手の控え A、B、C"]],[[["run"],"渡し手が合図を出していた刻 2、実際に渡した荷の数 2"],[["pause:three","run"],"渡し手が合図を出していた刻 4、実際に渡した荷の数 2"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

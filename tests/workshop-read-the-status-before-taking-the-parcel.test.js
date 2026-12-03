@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {statusBeforeTakingParcel} from '../src/workshop-read-the-status-before-taking-the-parcel.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-status-before-taking-the-parcel";
+ const trials=[[[["take","run"],"札を取った回数 0、台帳にある数 123"],[["check","check","check","take","run"],"札を取った回数 1、台帳にある数 65"],[["take","run"],"札を取った回数 1、台帳にある数 65"]],[[["run"],"確かめた回数 1、札を取った回数 0"],[["limit:2","run"],"確かめた回数 2、札を取った回数 0"],[["limit:3","run"],"札を取った回数 1、台帳にある数 65"]],[[["run"],"受け取りへの返事 札を受け取った"],[["day:shut","run"],"台帳にある数 123、受け取りへの返事 待つ時間が切れた"]],[[["run"],"札を運んだ人 窓口の係"],[["plan:notice","run"],"知らせを知った時点の台帳 まだ札がない"],[["plan:automatic","run"],"知らせを知った時点の台帳 65、札を運んだ人 運び役"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

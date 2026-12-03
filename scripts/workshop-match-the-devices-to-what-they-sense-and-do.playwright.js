@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/見る道具、動かす道具、知らせる道具を選ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-match-the-devices-to-what-they-sense-and-do-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-match-the-devices-to-what-they-sense-and-do-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distinguish device roles and verify keyboard, pointer, and visible output evidence";
-   await answer([1]);await mustShow("キーは入力で、何を表示するかは処理と画面が担当します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("それぞれの道具が得る情報と、返す結果の役割を選べました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("入力する装置、押した場所、入力された意味、画面の結果を区別しました。");await check();
-   await answer([2]);await mustShow("温度を読む場所と、窓の動き、表示する値を分けられました。");await check();
-   await answer([0]);await mustShow("入出力の役割に合う道具を選び、値が届かない場合にも対処できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("取得した値と操作の結果をそれぞれ確かめます"))throw Error('lesson missing');
+   const id="workshop-match-the-devices-to-what-they-sense-and-do",lesson="入力装置は文字、接触位置、画像、センサー値などを渡し、出力装置は表示、音、物理的な動きを担います",trials=[[[["run"],"押した文字の知らせ"],[["tool:pointer","run"],"指した場所"],[["tool:image","run"],"鏡で写した絵"],[["tool:temperature","run"],"測った熱の数"],[["tool:screen","run"],"人が読める表示"],[["tool:chime","run"],"人に届く音"],[["tool:motor","run"],"窓を動かす力"]],[[["small","run"],"さっき届いた文字 a"],[["large","run"],"さっき操作したもの aの位置、途中の文字 aA"],[["point","run"],"表示で確定した文字 aA"],[["accept","run"],"さっき操作したもの 文字の板の決定"]],[[["run"],"窓へ送った合図 閉じたままにする"],[["temp:52","run"],"窓へ送った合図 開ける、実際の窓 開いた"],[["lever:stuck","run"],"窓へ送った合図 開ける、実際の窓 閉じたまま"]],[[["run"],"新しい値を使ったか 使った"],[["reading:missing","rule:old","run"],"現在の温度として読んだ数 52"],[["rule:hold","run"],"温室を見に行くよう知らせた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-match-the-devices-to-what-they-sense-and-do.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("開ける合図が出たことだけでは、窓が開いたかは分からなかったね。温度が来なかったときは、見回りにも知らせられたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

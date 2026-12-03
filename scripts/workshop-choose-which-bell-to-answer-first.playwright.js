@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの鐘が鳴ったら、応じる順を決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-choose-which-bell-to-answer-first-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-choose-which-bell-to-answer-first-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="trace interrupt priority, vector table lookup and device data through the CPU";
-   await answer([1]);await mustShow("通知は出来事を知らせます。データは別に読取り・転送します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("入ってきた知らせと、装置にあるデータを区別して、正しい道に通せました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("外部割込み番号を表の番号に直し、入口が置かれた場所を読めました。");await check();
-   await answer([1]);await mustShow("受け付ける順と、途中まで進めた仕事の再開を確かめました。");await check();
-   await answer([2]);await mustShow("通知の処理と、後で値を使う作業に分けて受け取れました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ベクタ表から対応する処理の入口を読みます"))throw Error('lesson missing');
+   const id="workshop-choose-which-bell-to-answer-first",lesson="割込みコントローラーは通知を選び、CPUはベクタ表で対応する処理の入口を読みます",trials=[[[["run"],"窓から持ち帰った札 取っていない"],[["check:slip","run"],"窓から持ち帰った札 青の荷札"],[["check:both","run"],"荷が来た、窓から持ち帰った札 青の荷札"]],[[["run"],"見た札の位置 3番目"],[["offset:slots","run"],"見た札の位置 19番目"],[["bell:fire","run"],"向かう場所 134,218,304番"],[["offset:only","run"],"見た札の位置 4番目"]],[[["water","first","fire","guess","second","finish","finish","run"],"終わった順 火鐘、水鐘"],[["reset","stop","water","fire","run"],"待っている鐘 水鐘、火鐘"],[["open","guess","second","finish","first","finish","run"],"終わった順 火鐘、水鐘"]],[[["run"],"準備ができていないので置けない"],[["work:all","run"],"窓口が空くまで 6刻"],[["work:later","run"],"窓口が空くまで 2刻、普通の仕事に戻ってから使う時間 4刻"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-which-bell-to-answer-first.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("知らせが鳴っただけでは荷の札は届いていなかったね。火鐘に急いで応じても、そのあとは水鐘の途中から続けられたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

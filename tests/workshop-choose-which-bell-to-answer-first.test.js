@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bellToAnswerFirst} from '../src/workshop-choose-which-bell-to-answer-first.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-which-bell-to-answer-first";
+ const trials=[[[["run"],"窓から持ち帰った札 取っていない"],[["check:slip","run"],"窓から持ち帰った札 青の荷札"],[["check:both","run"],"荷が来た、窓から持ち帰った札 青の荷札"]],[[["run"],"見た札の位置 3番目"],[["offset:slots","run"],"見た札の位置 19番目"],[["bell:fire","run"],"向かう場所 134,218,304番"],[["offset:only","run"],"見た札の位置 4番目"]],[[["water","first","fire","guess","second","finish","finish","run"],"終わった順 火鐘、水鐘"],[["reset","stop","water","fire","run"],"待っている鐘 水鐘、火鐘"],[["open","guess","second","finish","first","finish","run"],"終わった順 火鐘、水鐘"]],[[["run"],"準備ができていないので置けない"],[["work:all","run"],"窓口が空くまで 6刻"],[["work:later","run"],"窓口が空くまで 2刻、普通の仕事に戻ってから使う時間 4刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

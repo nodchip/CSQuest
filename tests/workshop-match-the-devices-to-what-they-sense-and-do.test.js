@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {devicesSenseAndDo} from '../src/workshop-match-the-devices-to-what-they-sense-and-do.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-match-the-devices-to-what-they-sense-and-do";
+ const trials=[[[["run"],"押した文字の知らせ"],[["tool:pointer","run"],"指した場所"],[["tool:image","run"],"鏡で写した絵"],[["tool:temperature","run"],"測った熱の数"],[["tool:screen","run"],"人が読める表示"],[["tool:chime","run"],"人に届く音"],[["tool:motor","run"],"窓を動かす力"]],[[["small","run"],"さっき届いた文字 a"],[["large","run"],"さっき操作したもの aの位置、途中の文字 aA"],[["point","run"],"表示で確定した文字 aA"],[["accept","run"],"さっき操作したもの 文字の板の決定"]],[[["run"],"窓へ送った合図 閉じたままにする"],[["temp:52","run"],"窓へ送った合図 開ける、実際の窓 開いた"],[["lever:stuck","run"],"窓へ送った合図 開ける、実際の窓 閉じたまま"]],[[["run"],"新しい値を使ったか 使った"],[["reading:missing","rule:old","run"],"現在の温度として読んだ数 52"],[["rule:hold","run"],"温室を見に行くよう知らせた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
