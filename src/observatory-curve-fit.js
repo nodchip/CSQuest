@@ -10,7 +10,7 @@ const normal=multiplyMatrices(transpose,design);
 const rhs=transpose.map(row=>dot(row,observations));
 const format=values=>'('+values.join(', ')+')';
 
-function calibrationResult(coefficients){
+export function calibrationResult(coefficients){
  const fitted=design.map(row=>dot(row,coefficients));
  const residuals=observations.map((value,i)=>value-fitted[i]);
  return {fitted,residuals,sse:dot(residuals,residuals),innerProducts:transpose.map(row=>dot(row,residuals))};

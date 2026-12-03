@@ -1,4 +1,6 @@
-# 光の絵を少ない数字で残す
+# 色ガラスの絵を小さな控えで届ける
+
+鏡の左右を動かして濃さの変化を測り、つまみの控えを一つに減らした時の誤差を比べる。絵の12マスを復元し、濃さの誤差を表と絵で確かめる。
 
 星読みの庭園で「二本の光で目標の色に近づける」を終えると、`garden-compress-patterns` が開く。行列の入出力を保つ向きと、観測した絵どうしの違いを保つ向きを比べる。
 
@@ -15,4 +17,4 @@
 
 - 出典は [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)、[MIT の特異値分解](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/singular-value-decomposition/)、[Penn State の主成分分析](https://online.stat.psu.edu/stat505/Lesson11)。
 - `tests/garden-compress-patterns.test.js` は特異成分の誤差、中心化前後、８枚の復元、正答と開放を確認する。
-- `scripts/garden-compress-patterns.playwright.js` は幅213・390・1200pxのローカルの Edge で、誤答、成分の選択、復元値、キーボード、途中保存・再開、結末と達成状態を確認する。
+- `scripts/garden-compress-patterns.playwright.js` は幅213・390・1200・1280pxのローカルの Edge で、条件の切り替え、試す前の進行制限、復元値と絵の変化、キーボード、途中保存・再開、結末と達成状態を確認する。

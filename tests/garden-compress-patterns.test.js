@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compressImageSamples,mosaicApproximation,patternTrials} from '../src/garden-compress-patterns.js';
@@ -39,7 +40,6 @@ test('各操作の判定と進行が一致し、直交射影の依頼のあと�
  const quest=newEntrances[id],trials=Object.values(patternTrials);
  assert.equal(quest.scenarios.length,trials.length);
  for(const [index,trial] of trials.entries()){
-  assert.match(quest.scenarios[index].operationTrial,/^msf-compress-/);
   for(const selection of [[],[0],[1],[2],[3],[0,1],[2,2]]){
    assert.equal(trial.run(selection).ok,checkNewEntrance(id,index,selection));
   }
@@ -47,4 +47,48 @@ test('各操作の判定と進行が一致し、直交射影の依頼のあと�
  const available=done=>lateRegionQuestGroups('garden',done,false).find(group=>group.quests.includes(id)).available;
  assert.deepEqual(available([]),['garden-projected-light']);
  assert.deepEqual(available(['garden-projected-light']),['garden-projected-light',id]);
+});
+
+test('試行で結果を比べてから次へ進む',()=>{
+ const id="garden-compress-patterns";
+ const expected=[
+  [
+   [["run"],"上の段 3、真ん中の段 3、下の段 0、まとめた変化の大きさ 4.24"],
+   [["knob:right","run"],"上の段 1、真ん中の段 -1、下の段 0、まとめた変化の大きさ 1.41"],
+  ],
+  [
+   [["run"],"まとめた変化の大きさ 4.24"],
+   [["scale:yes","run"],"上の段 0.71、真ん中の段 0.71、下の段 0、まとめた変化の大きさ 1"],
+   [["knob:right","run"],"上の段 0.71、真ん中の段 -0.71、下の段 0、まとめた変化の大きさ 1"],
+  ],
+  [
+   [["run"],"元の濃さとの違い 2、一枚に収まるか 収まる"],
+   [["keep:right","run"],"元の濃さとの違い 18、一枚に収まるか 収まる"],
+   [["keep:all","run"],"元の濃さとの違い 0、一枚に収まるか 二枚要る"],
+  ],
+  [
+   [["run"],"大きさを二乗して足した値 上18、下300"],
+   [["base:remove","run"],"大きさを二乗して足した値 上18、下0"],
+  ],
+  [
+   [["run"],"一本の札に残る数 -3、0、3、ずれを二乗して足した値 0"],
+   [["direction:diagonal","run"],"ずれを二乗して足した値 9"],
+   [["direction:up","run"],"ずれを二乗して足した値 18"],
+  ],
+  [
+   [["run"],"戻した絵のずれ 5、ずれを１以下にできたか まだ大きい"],
+   [["keep:two","run"],"戻した絵のずれ 1、ずれを１以下にできたか できた"],
+   [["keep:three","run"],"戻した絵のずれ 0、ずれを１以下にできたか できた"],
+  ],
+ ];
+ for(const [stage,comparisons] of expected.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,phrase]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(phrase),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

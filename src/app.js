@@ -65,7 +65,6 @@ import {averageTrials,drawAverageSummary} from './observatory-lamp-averages.js';
 import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-wind-records.js';
 import {inferenceTrials} from './observatory-brightness-inference.js';
-import {calibrationTrials,drawCalibrationFit} from './observatory-curve-fit.js';
 import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
 import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
 import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
@@ -120,7 +119,6 @@ import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
-import {patternTrials} from './garden-compress-patterns.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
 import {drawHarborScaling,harborScalingTrials} from './harbor-scaling-tides.js';
@@ -6199,13 +6197,6 @@ const operationTrials={
  'msf-pattern-isotropic':{button:'observatory-pattern-summary-trial',label:'別の散布図の広がりを比べる',success:'一本に減らすと失う記録の量を確かめられました',run:patternSummaryTrials.isotropic.run,draw:drawObservationPattern},
  'msf-pattern-smoothing':{button:'observatory-pattern-summary-trial',label:'前後を含めて平均を取る',success:'窓の長さで短い風の変化の見え方が変わることを確かめられました',run:patternSummaryTrials.smoothing.run,draw:drawObservationPattern},
  'msf-pattern-live':{button:'observatory-pattern-summary-trial',label:'今日までの三日分を取る',success:'分かっている日だけで移動平均を作れました',run:patternSummaryTrials.live.run},
- 'msf-curve-likelihood':{button:'observatory-curve-fit-trial',label:'正規誤差の尤度を比べる',success:'二つの値を使い、ずれの二乗の合計が小さくなるように見通しを立てられました',run:calibrationTrials.likelihood.run},
- 'msf-curve-coefficients':{button:'observatory-curve-fit-trial',label:'三つの列の積を計算する',success:'記録とのずれが最も小さくなる係数を求められました',run:calibrationTrials.coefficients.run},
- 'msf-curve-projection':{button:'observatory-curve-fit-trial',label:'列と残差の内積を調べる',success:'回帰の予測を直交射影として確かめられました',run:calibrationTrials.projection.run},
- 'msf-curve-prior':{button:'observatory-curve-fit-trial',label:'尤度と事前密度の対数を比べる',success:'正規事前分布と係数の二乗の罰をつなげられました',run:calibrationTrials.prior.run},
- 'msf-curve-map':{button:'observatory-curve-fit-trial',label:'罰を加えて係数を求める',success:'最大事後推定で曲がり方を抑えられました',run:calibrationTrials.map.run,draw:drawCalibrationFit},
- 'msf-curve-polynomial':{button:'observatory-curve-fit-trial',label:'新しい時刻の特徴を作る',success:'多項式を係数に対する線形回帰として扱えました',run:calibrationTrials.polynomial.run},
- 'msf-curve-order':{button:'observatory-curve-fit-trial',label:'並べた手順で曲線を当てはめる',success:'二つの推定で新しい測定の予測を比べられました',run:calibrationTrials.order.run,draw:drawCalibrationFit},
  'msf-inference-likelihood':{button:'observatory-brightness-inference-trial',label:'点灯と消灯の尤度を比べる',success:'点灯の記録が最も出やすい確率を求められました',run:inferenceTrials.likelihood.run},
  'msf-inference-boundary':{button:'observatory-brightness-inference-trial',label:'範囲の端で尤度を確かめる',success:'試せる確率の範囲の端で、記録が最も出やすくなる例を確かめられました',run:inferenceTrials.boundary.run},
  'msf-inference-gaussian':{button:'observatory-brightness-inference-trial',label:'二つの直線の残差を比べる',success:'正規誤差の尤度を最小二乗の計算につなげられました',run:inferenceTrials.gaussian.run},
@@ -6273,12 +6264,6 @@ const operationTrials={
  'msf-bend-weights':{button:'garden-bend-path-trial',label:'選んだ重みで点を描く',success:'三点の重みから道の点を求められました',run:bendTrials.weights.run,draw:drawGardenBend},
  'msf-bend-interpolate':{button:'garden-bend-path-trial',label:'点の間をたどって描く',success:'二段階で同じ点を作れました',run:bendTrials.interpolate.run,draw:drawGardenBend},
  'msf-bend-shape':{button:'garden-bend-path-trial',label:'中央の高さを確かめる',success:'道の中央を高さ２に合わせられました',run:bendTrials.shape.run,draw:drawGardenBend},
- 'msf-compress-singular':{button:'garden-compress-patterns-trial',label:'二つの列の長さを比べる',success:'二つの特異値を求められました',run:patternTrials.singular.run},
- 'msf-compress-directions':{button:'garden-compress-patterns-trial',label:'入力と出力の方向を確かめる',success:'伸び方から出力の単位方向を作れました',run:patternTrials.directions.run},
- 'msf-compress-preserve':{button:'garden-compress-patterns-trial',label:'一方向で復元して比べる',success:'一方向で残すときの誤差を小さくできました',run:patternTrials.preserve.run},
- 'msf-compress-center':{button:'garden-compress-patterns-trial',label:'平均を引く前後を比べる',success:'平均を引いて変化の方向を見つけられました',run:patternTrials.center.run},
- 'msf-compress-residual':{button:'garden-compress-patterns-trial',label:'直線に写した誤差を調べる',success:'一つの数で記録できる方向を選べました',run:patternTrials.residual.run},
- 'msf-compress-tiles':{button:'garden-compress-patterns-trial',label:'係数を使って８枚を復元する',success:'二つの係数で決めた誤差に収められました',run:patternTrials.tiles.run},
  'msf-null-homogeneous':{button:'garden-nullspace-lights-trial',label:'二つの門の式を作る',success:'表から同次の連立方程式を作れました',run:gateLightTrials.homogeneous.run},
  'msf-null-sample':{button:'garden-nullspace-lights-trial',label:'選んだ灯りで信号を出す',success:'二つの信号が零になる組を選べました',run:gateLightTrials.sample.run},
  'msf-null-line':{button:'garden-nullspace-lights-trial',label:'表した解を式に当てはめる',success:'一つの値を使ってすべての解を表せました',run:gateLightTrials.line.run},

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,42 +28,78 @@ async page=>{
     }
     throw Error('compression group missing');
    };
-   const quest=p.getByRole('button',{name:/光の絵を少ない数字で残す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=()=>p.locator('#garden-compress-patterns-trial').click();
-   const report=p.locator('#garden-compress-patterns-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="garden-compress-patterns",lesson="特異値分解",trials=[
+    [
+     [["run"],"上の段 3、真ん中の段 3、下の段 0、まとめた変化の大きさ 4.24"],
+     [["knob:right","run"],"上の段 1、真ん中の段 -1、下の段 0、まとめた変化の大きさ 1.41"],
+    ],
+    [
+     [["run"],"まとめた変化の大きさ 4.24"],
+     [["scale:yes","run"],"上の段 0.71、真ん中の段 0.71、下の段 0、まとめた変化の大きさ 1"],
+     [["knob:right","run"],"上の段 0.71、真ん中の段 -0.71、下の段 0、まとめた変化の大きさ 1"],
+    ],
+    [
+     [["run"],"元の濃さとの違い 2、一枚に収まるか 収まる"],
+     [["keep:right","run"],"元の濃さとの違い 18、一枚に収まるか 収まる"],
+     [["keep:all","run"],"元の濃さとの違い 0、一枚に収まるか 二枚要る"],
+    ],
+    [
+     [["run"],"大きさを二乗して足した値 上18、下300"],
+     [["base:remove","run"],"大きさを二乗して足した値 上18、下0"],
+    ],
+    [
+     [["run"],"一本の札に残る数 -3、0、3、ずれを二乗して足した値 0"],
+     [["direction:diagonal","run"],"ずれを二乗して足した値 9"],
+     [["direction:up","run"],"ずれを二乗して足した値 18"],
+    ],
+    [
+     [["run"],"戻した絵のずれ 5、ずれを１以下にできたか まだ大きい"],
+     [["keep:two","run"],"戻した絵のずれ 1、ずれを１以下にできたか できた"],
+     [["keep:three","run"],"戻した絵のずれ 0、ずれを１以下にできたか できた"],
+    ],
+   ];
+   let priorImage;
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='singular directions';
-   await answer(2);await mustShow('長さの二乗');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('squared singular values accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('(18, 0)、(0, 2)');await check();
-   await choice(0).click();await trial();await mustShow('(3, 3, 0)');await check();
-   stage='rank one';
-   await answer(0);await mustShow('二乗和は 18');
-   await choice(0).click();await choice(2).click();await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('retained direction not restored');
-   await trial();await mustShow('二乗和は 2');await check();
-   stage='centering and reconstruction';
-   await choice(1).focus();await p.keyboard.press('Enter');await trial();
-   await mustShow('共分散行列');await mustShow('固有値は６と０');await check();
-   await answer(1);await mustShow('二乗和は 9');
-   await choice(1).click();await answer(0);
-   await answer(0);await mustShow('８枚のどれも 5');
-   await choice(0).click();await answer(2);await mustShow('８枚のどれも 0');
-   if(!(await p.locator('#new-step').innerText()).includes('6 / 6'))throw Error('using all three accepted under the storage budget');
-   await choice(2).click();await choice(1).click();await trial();
-   await mustShow('分散は 36、4、1');
-   await mustShow('８枚のどれも 1');
-   await mustShow('7・9・9.5 から 7・9・10');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('特異値分解'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===trials.length-1){
+      const canvas=p.locator('#experiment-picture canvas');
+      if(!await canvas.count())throw Error('the result image is missing');
+      const display=await canvas.evaluate(board=>board.getContext('2d').getImageData(0,0,board.width,board.height).data.join(','));
+      if(j===0)priorImage=display;
+      else if(display===priorImage)throw Error('the result image did not change');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

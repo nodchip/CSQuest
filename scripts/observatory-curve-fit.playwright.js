@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,44 +28,83 @@ async page=>{
     }
     throw Error('curve fit group missing');
    };
-   const quest=p.getByRole('button',{name:/水晶の明るさに曲線を合わせる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-curve-fit-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('probability expressions overflow');
-   };
-   const report=p.locator('#observatory-curve-fit-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-curve-fit",lesson="正規方程式",trials=[
+    [
+     [["run"],"ずれをそのまま足す 0、ずれの大きさを足す 6、ずれを二乗して足す 10"],
+     [["shape:without","run"],"ずれをそのまま足す 0、ずれの大きさを足す 10、ずれを二乗して足す 24"],
+    ],
+    [
+     [["run"],"五回の見立て 3、2、3、6、11、ずれを二乗して足す 10"],
+     [["shape:without","run"],"五回の見立て 1、3、5、7、9、ずれを二乗して足す 24"],
+     [["shape:large","run"],"五回の見立て 13、-9、-3、31、93"],
+    ],
+    [
+     [["run"],"基準の明るさ 0、時刻で増える分 0、曲がり方の分 0"],
+     [["shape:without","run"],"基準の明るさ 0、時刻で増える分 0、曲がり方の分 14"],
+    ],
+    [
+     [["run"],"測った値とのずれの二乗和 10、曲がりの大きさで足した点 0、帳面の点 10"],
+     [["cost:on","run"],"曲がりの大きさで足した点 14、帳面の点 24"],
+     [["shape:half","run"],"測った値とのずれの二乗和 13.5、曲がりの大きさで足した点 3.5、帳面の点 17"],
+    ],
+    [
+     [["run"],"基準の明るさ 5、時刻で増える分 2、曲がり方の分 1、帳面の点 10"],
+     [["cost:medium","run"],"基準の明るさ 5、時刻で増える分 2、曲がり方の分 0.5、帳面の点 17"],
+     [["cost:high","run"],"基準の明るさ 5、時刻で増える分 2、曲がり方の分 0.33、帳面の点 19.33"],
+    ],
+    [
+     [["run"],"五回分のずれの二乗和 10、六回目の見立て 18、六回目の測定 15、六回目のずれの二乗 9"],
+     [["cost:medium","run"],"五回分のずれの二乗和 13.5、六回目の見立て 14.5、六回目の測定 15、六回目のずれの二乗 0.25"],
+    ],
+    [
+     [["check"],"先に時刻から曲がりの札を作りましょう。"],
+     [["prepare","check"],"六回目を比べる前に、初めの五回の記録でつまみの組を求めましょう。"],
+     [["fit","check","run"],"六回目の見立て 18と14.5、六回目の測定 15、六回目のずれの二乗 9と0.25"],
+    ],
+   ];
+   let priorImage;
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='normal equations and projection';
-   await answer(2);await mustShow('別々の係数');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('wrong likelihood accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(1);await mustShow('(5, 10, 14)');
-   await choice(1).click();await choice(0).click();await trial();await mustShow('(3, 2, 3, 6, 11)');await check();
-   await choice(2).click();await trial();await mustShow('(0, 0, 0)');await mustShow('10から 24');await check();
-   stage='maximum a posteriori';
-   await answer(2);await mustShow('分散が小さいほど');
-   await choice(2).click();await answer(0);
-   await choice(1).click();await trial();await mustShow('(5, 2, 0.5)');await mustShow('最大事後の係数では 17');await check();
-   await answer(2);
-   stage='ordered curve fitting';
-   for(const index of [0,1,2])await choice(index).click();
-   await trial();await check();
-   if(!(await p.locator('#new-step').innerText()).includes('7 / 7'))throw Error('wrong order accepted');
-   for(const index of [0,1,2])await choice(index).click();
-   await choice(1).click();await choice(0).click();await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true'||await choice(0).getAttribute('aria-pressed')!=='true')throw Error('partial order not restored');
-   await choice(2).focus();await p.keyboard.press('Space');await trial();
-   const comparison=report.getByRole('table',{name:'二つの当てはめの結果'});
-   if(await comparison.getByRole('columnheader').count()!==3||await comparison.getByRole('rowheader').count()!==2)throw Error('fit table headings missing');
-   await mustShow('最尤で 18、最大事後で 14.5');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('正規事前分布'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    stage='compare conditions '+(i+1);
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===trials.length-2){
+      const canvas=p.locator('#experiment-picture canvas');
+      if(!await canvas.count())throw Error('the result image is missing');
+      const display=await canvas.evaluate(board=>board.getContext('2d').getImageData(0,0,board.width,board.height).data.join(','));
+      if(j===0)priorImage=display;
+      else if(display===priorImage)throw Error('the result image did not change');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

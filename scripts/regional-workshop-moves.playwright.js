@@ -16,6 +16,8 @@ async page=>{
    actions:['order:swapped','run'],result:'2枚目「地図」 相手・物、3枚目「読む」 動き'},
   {id:'workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser',title:'東と西の灯りを三手で点けよう',region:'灯花の街',requester:'ミナ',open:'#city-open-quests',
    actions:['east','west'],result:'両方の灯りが点いた'},
+  {id:'workshop-tessellate-six-faces-and-orient-the-triangles-outwards',title:'三角の板で木箱の六面を張ろう',region:'願いをかなえる仕立て屋',requester:'ダリオ',open:'#tailor-open-quests',
+   actions:['cut:meet','run'],result:'すき間の目印 0、重なった目印 0'},
  ];
  for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
