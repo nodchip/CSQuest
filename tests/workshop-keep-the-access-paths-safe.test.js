@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepTheAccessPathsSafeTrials} from '../src/workshop-keep-the-access-paths-safe.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-access-paths-safe";
+ const trials=[[[["run"],"記した注文 1件"],[["role:tally","run"],"返事 書き込みは受付だけです"],[["act:read","run"],"返事 台帳の写しを渡しました"],[["role:visitor","run"],"返事 台帳を読む許しがありません"]],[[["run"],"受付の仕事 待ち"],[["plan:reserve","run"],"受付の仕事 進めた"],[["resource:cards","plan:open","run"],"受付の空き 0枚"],[["plan:reserve","run"],"受付の空き 2枚"],[["resource:shelf","plan:open","run"],"受付の空き 0段"],[["plan:reserve","run"],"受付の空き 3段"]],[[["set","run"],"集計に使った時間 まだ回していない"],[["light","run"],"集計に使った時間 0刻"],[["full","run"],"集計に使った時間 1刻"]],[[["submit","deny","tick","run"],"受付の注文 待ち"],[["reserve","tick","run"],"受付の注文 記入済み"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
