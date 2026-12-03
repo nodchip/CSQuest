@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {valleyLedgerWorkloadsTrials} from '../src/valley-ledger-workloads.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-ledger-workloads";
+ const trials=[[[["run"],"Bの一枚を書き替えた"],[["purpose:summary","run"],"北の村は 3束"]],[[["update","run"],"全村の今の束数 11"],[["insert","run"],"全村の今の束数 13"],[["remove","run"],"全村の今の束数 12"]],[[["run"],"係が読む束数 10"],[["read:now","run"],"係が読む束数 12"],[["read:refreshed","run"],"今日の札も含む"]],[[["run"],"2（文字）"],[["task:edit","run"],"台帳に残ったBの束数 4"],[["task:flat","run"],"Aの札、Bの札"]],[[["run"],"手に取った札の合計 42"],[["plan:cached","run"],"手に取った札の合計 14"],[["day:desk","run"],"手に取った札の合計 26"],[["plan:none","run"],"手に取った札の合計 18"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

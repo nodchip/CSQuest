@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
@@ -33,5 +34,20 @@ test('５つの段階で選んだ対策・分離水準が一致する必要が�
   assert.equal(trials[index](step.answer).ok,true);
   assert.equal(checkNewEntrance(id,index,[]),false);
   assert.equal(trials[index]([]).ok,false);
+ }
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-transaction-rules";
+ const trials=[[[["run"],"北2・南1"],[["rules:safe","run"],"北5・南1"],[["case:consistency","rules:bare","run"],"北-1・南7"],[["rules:safe","run"],"北1・南5"],[["case:isolation","rules:bare","run"],"在庫1"],[["rules:safe","run"],"在庫0"],[["case:durability","rules:bare","run"],"再起動後4"],[["rules:safe","run"],"再起動後7"]],[[["run"],"書きかけた間に読んだ束数 1"],[["rule:each","run"],"書きかけた間に読んだ束数 5"]],[[["run"],"四束で確定した後の読み直し 4"],[["rule:copy","run"],"四束で確定した後の読み直し 5"]],[[["run"],"S4の札を足した後に見つけた札 S1、S4"],[["rule:copy","run"],"S4の札を足した後に見つけた札 S1"],[["rule:order","run"],"S4の札を足した後に見つけた札 S1"]],[[["run"],"係が誰もいない"],[["rule:order","run"],"南の係は確かめ直して持ち場に残る"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

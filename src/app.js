@@ -313,7 +313,6 @@ import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
-import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
@@ -321,12 +320,10 @@ import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
-import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
-import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
@@ -414,14 +411,11 @@ import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
-import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {valleyParcelIndexesTrials} from './valley-parcel-indexes.js';
 import {valleyMappedParcelsTrials} from './valley-mapped-parcels.js';
-import {valleyLedgerWorkloadsTrials} from './valley-ledger-workloads.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
-import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
 import {runGrowHash,runLeafSteps,runLedgerSqlIndex,runStaticBucket,runTreeDeletion,runTreeSplit} from './valley-ledger-indexes.js';
@@ -432,8 +426,6 @@ import {drawErDiagram,runConceptualParts,runDiagramChoice,runModelParts,runRelat
 import {runParcelAnomalies,runParcelAtomic,runParcelLayout,runParcelNormal,runShelfLayout,runShelfNormal,runSingleKeyNormal} from './valley-ledger-normalization.js';
 import {runParcelClosure,runParcelCounterexample,runParcelCover,runParcelKeys,runParcelReference} from './valley-ledger-keys.js';
 import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOrder,runWriteLock} from './valley-lock-orders.js';
-import {runAcidRules,runDirtyRead,runSnapshot,runStaffTransactions} from './valley-transaction-rules.js';
-import {runEmbeddedQuery,runHostBind,runHostCorrelation,runHostFlow,runHostLoop} from './valley-program-query.js';
 import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
 import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './valley-query-cards.js';
 import {replayListJourney,advanceListJourney} from './endgame-list-journey.js';
@@ -6323,11 +6315,6 @@ const operationTrials={
  'fpl-workshop-typed-lanterns-call':{button:'workshop-typed-lanterns-trial',label:'渡す値、返る値、記録の欄を結びつける',success:'束の数を渡し、灯りがつくかどうかを受け取れました。',run:workshopTypedLanternsTrials.call.run,draw:drawNoticeLogicTable},
  'fpl-workshop-typed-lanterns-legal':{button:'workshop-typed-lanterns-trial',label:'型が合う接続で結果を比べる',success:'型で見つかる接続の誤りと、結果を確かめて見つけた誤りを区別できました。',run:workshopTypedLanternsTrials.legal.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-ledger-workloads-needs':{button:'valley-ledger-workloads-trial',label:'窓口と集計の処理を比べる',success:'それぞれの目的に合う処理を選べました。',run:valleyLedgerWorkloadsTrials.needs.run,draw:drawNoticeLogicTable},
- 'dm-valley-ledger-workloads-changes':{button:'valley-ledger-workloads-trial',label:'更新・追加・削除の効果を追う',success:'現在の全村の束数を12と計算できました。',run:valleyLedgerWorkloadsTrials.changes.run,draw:drawNoticeLogicTable},
- 'dm-valley-ledger-workloads-summary':{button:'valley-ledger-workloads-trial',label:'控えを作り直す場合と比べる',success:'集計を速く読むことと、控えの鮮度を区別できました。',run:valleyLedgerWorkloadsTrials.summary.run,draw:drawNoticeLogicTable},
- 'dm-valley-ledger-workloads-products':{button:'valley-ledger-workloads-trial',label:'三つの製品の道具を照らし合わせる',success:'入れ子のデータに対する読み出し、更新、展開の違いを確認できました。',run:valleyLedgerWorkloadsTrials.products.run,draw:drawNoticeLogicTable},
- 'dm-valley-ledger-workloads-decision':{button:'valley-ledger-workloads-trial',label:'窓口と報告の運用を決める',success:'読取りと書込みにかかる手間や、求める鮮度が違う場合を整理できました。',run:valleyLedgerWorkloadsTrials.decision.run,draw:drawNoticeLogicTable},
 
  'dm-valley-mapped-parcels-key':{button:'valley-mapped-parcels-trial',label:'座標からZ順の番号を求める',success:'一列の順で探せる番号を求められました。',run:valleyMappedParcelsTrials.key.run,draw:drawNoticeLogicTable},
  'dm-valley-mapped-parcels-ranges':{button:'valley-mapped-parcels-trial',label:'地図の範囲と候補を比べる',success:'区間を分けると、読む札と余分な候補が減りました。',run:valleyMappedParcelsTrials.ranges.run,draw:drawNoticeLogicTable},
@@ -6351,10 +6338,6 @@ const operationTrials={
  'dm-valley-scroll-meaning-contrast':{button:'valley-scroll-meaning-trial',label:'負例に選んだ語の変化を見る',success:'確かめる組を絞り、手本と負例の得点を違う方向へ調整できました。',run:valleyScrollMeaningTrials.contrast.run,draw:drawNoticeLogicTable},
  'dm-valley-scroll-meaning-lookup':{button:'valley-scroll-meaning-trial',label:'同じ二つ組の数を、近さと比率で比べる',success:'保存した座標の作り方をそろえ、尺度によって順位が変わることを確かめました。',run:valleyScrollMeaningTrials.lookup.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-procedure-calls-call':{button:'valley-procedure-calls-trial',label:'手続きの札を試す',success:'台帳に置いた手続きに数量を渡せました。',run:valleyProcedureCallsTrials.call.run,draw:drawNoticeLogicTable},
- 'dm-valley-procedure-calls-allowed':{button:'valley-procedure-calls-trial',label:'数を変えて呼び出す',success:'在庫が足りる場合と足りない場合を確認できました。',run:valleyProcedureCallsTrials.allowed.run,draw:drawNoticeLogicTable},
- 'dm-valley-procedure-calls-denied':{button:'valley-procedure-calls-trial',label:'呼出しの許可を確かめる',success:'呼出しが拒まれれば在庫確認や更新に入らないと分かりました。',run:valleyProcedureCallsTrials.denied.run,draw:drawNoticeLogicTable},
- 'dm-valley-procedure-calls-shared':{button:'valley-procedure-calls-trial',label:'共通の手続きの使い方を選ぶ',success:'手続きの共有と、取引を安全に組むための設計を区別できました。',run:valleyProcedureCallsTrials.shared.run,draw:drawNoticeLogicTable},
 
  'dm-valley-paths-and-links-branch':{button:'valley-paths-and-links-trial',label:'東の村から荷の名前を探す',success:'東の村の枝だけをたどって名前を探せました。',run:valleyPathsAndLinksTrials.branch.run,draw:drawNoticeLogicTable},
  'dm-valley-paths-and-links-predicate':{button:'valley-paths-and-links-trial',label:'束数の条件で名前の札を探す',success:'二つの別々の節から、同じ月草という名前が得られました。',run:valleyPathsAndLinksTrials.predicate.run,draw:drawNoticeLogicTable},
@@ -6693,13 +6676,6 @@ const operationTrials={
  'sep-guide-open-repair-governance':{button:'guide-open-repair-trial',label:'直し方を共有し、変更を確かめる手順を選ぶ',success:'他の工房も参加しながら改善できるようになりました',run:guideOpenRepairTrials.governance.run,reference:guideOpenRepairTrials.governance.reference,draw:drawNoticeLogicTable},
  'sep-guide-open-repair-repair':{button:'guide-open-repair-trial',label:'修理に必要な資料、部品と試し方を考える',success:'道具を長く使うために共有することを選べました',run:guideOpenRepairTrials.repair.run,reference:guideOpenRepairTrials.repair.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-license-choices-purpose':{button:'guide-license-choices-trial',label:'目的に合う許諾を読み分ける',success:'使う目的と許諾で示したい条件を比べられました',run:guideLicenseChoicesTrials.purpose.run,reference:guideLicenseChoicesTrials.purpose.reference,draw:drawNoticeLogicTable},
- 'sep-guide-license-choices-apache':{button:'guide-license-choices-trial',label:'Apache の表示と特許条項の範囲を読む',success:'ライセンスと表示、許諾の範囲を確かめられました',run:guideLicenseChoicesTrials.apache.run,reference:guideLicenseChoicesTrials.apache.reference,draw:drawNoticeLogicTable},
- 'sep-guide-license-choices-files':{button:'guide-license-choices-trial',label:'MPL で条件がかかる記録を確かめる',success:'配る部品と公開しておくソースの範囲を調べられました',run:guideLicenseChoicesTrials.files.run,reference:guideLicenseChoicesTrials.files.reference,draw:drawNoticeLogicTable},
- 'sep-guide-license-choices-copyleft':{button:'guide-license-choices-trial',label:'GPL の対象とソースの配り方を選ぶ',success:'実際に渡す版に対応する条件を確かめられました',run:guideLicenseChoicesTrials.copyleft.run,reference:guideLicenseChoicesTrials.copyleft.reference,draw:drawNoticeLogicTable},
- 'sep-guide-license-choices-versions':{button:'guide-license-choices-trial',label:'許可された版と組み合わせの範囲を調べる',success:'追加の部品を配る条件や許諾を確認できました',run:guideLicenseChoicesTrials.versions.run,reference:guideLicenseChoicesTrials.versions.reference,draw:drawNoticeLogicTable},
- 'sep-guide-license-choices-pictures':{button:'guide-license-choices-trial',label:'絵の再利用と必要な表示を選ぶ',success:'道具を動かす手順書と、添える絵の許しをそれぞれ確認できました',run:guideLicenseChoicesTrials.pictures.run,reference:guideLicenseChoicesTrials.pictures.reference,draw:drawNoticeLogicTable},
- 'sep-guide-license-choices-release':{button:'guide-license-choices-trial',label:'一緒に配る部品ごとの条件と根拠を揃える',success:'受け取った人も条件を確認できる案を選べました',run:guideLicenseChoicesTrials.release.run,reference:guideLicenseChoicesTrials.release.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-invention-policy-philosophy':{button:'guide-invention-policy-trial',label:'作る人と学ぶ人の立場を照合する',success:'権利の目的をいくつかの見方から比べられました',run:guideInventionPolicyTrials.philosophy.run,reference:guideInventionPolicyTrials.philosophy.reference,draw:drawNoticeLogicTable},
  'sep-guide-invention-policy-constitutional':{button:'guide-invention-policy-trial',label:'憲法と個別の法律が定めることを選ぶ',success:'制度の目的と、権利の具体的な条件を区別できました',run:guideInventionPolicyTrials.constitutional.run,reference:guideInventionPolicyTrials.constitutional.reference,draw:drawNoticeLogicTable},
@@ -6782,12 +6758,6 @@ const operationTrials={
  'sep-guide-civic-review-ballots':{button:'guide-civic-review-trial',label:'投票の秘密と集計を確かめる方法を選ぶ',success:'利用する人が票を選べて、集めた結果も調べられる条件を選べました',run:guideCivicReviewTrials.ballots.run,reference:guideCivicReviewTrials.ballots.reference,draw:drawNoticeLogicTable},
  'sep-guide-civic-review-compare':{button:'guide-civic-review-trial',label:'支援と投票の手続を比べ、監督を決める',success:'使える条件と、問題が起きた時の別の手段を選べました',run:guideCivicReviewTrials.compare.run,reference:guideCivicReviewTrials.compare.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-accessible-services-assumptions':{button:'guide-accessible-services-trial',label:'受付を作った時の前提を調べる',success:'使う人の操作と、作る人が考えた条件の違いを見つけられました',run:guideAccessibleServicesTrials.assumptions.run,reference:guideAccessibleServicesTrials.assumptions.reference,draw:drawNoticeLogicTable},
- 'sep-guide-accessible-services-contrast':{button:'guide-accessible-services-trial',label:'普通の文字と背景の比を比べる',success:'文字と背景の比を確認できました',run:guideAccessibleServicesTrials.contrast.run,reference:guideAccessibleServicesTrials.contrast.reference,draw:drawNoticeLogicTable},
- 'sep-guide-accessible-services-interactions':{button:'guide-accessible-services-trial',label:'同じ手続きを別の方法で試す',success:'操作方法や知らせ方が違っても使えるか確認できました',run:guideAccessibleServicesTrials.interactions.run,reference:guideAccessibleServicesTrials.interactions.reference,draw:drawNoticeLogicTable},
- 'sep-guide-accessible-services-laws':{button:'guide-accessible-services-trial',label:'使う技術基準と適用される制度を区別する',success:'地域やサービスに合う制度と条件を調べる方法を選べました',run:guideAccessibleServicesTrials.laws.run},
- 'sep-guide-accessible-services-team':{button:'guide-accessible-services-trial',label:'作る仕事と評価に参加できる条件を考える',success:'経験の異なる人の判断が設計に届く方法を選べました',run:guideAccessibleServicesTrials.team.run,reference:guideAccessibleServicesTrials.team.reference,draw:drawNoticeLogicTable},
- 'sep-guide-accessible-services-access':{button:'guide-accessible-services-trial',label:'実際の受付と相談する方法を確かめる',success:'使い続けられる窓口と再確認を選べました',run:guideAccessibleServicesTrials.access.run,reference:guideAccessibleServicesTrials.access.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-notice-exposure-exchange':{button:'guide-notice-exposure-trial',label:'個別の伝言と集まりの知らせを比べる',success:'一人の連絡と集まりの相談を分けて使えました',run:guideNoticeExposureTrials.exchange.run,reference:guideNoticeExposureTrials.exchange.reference,draw:drawNoticeLogicTable},
  'sep-guide-notice-exposure-culture':{button:'guide-notice-exposure-trial',label:'表示順と、人や地区で違う条件を確かめる',success:'地域の習慣や言葉で届き方が変わることを考えられました',run:guideNoticeExposureTrials.culture.run},
@@ -6995,12 +6965,6 @@ const operationTrials={
  'sep-guide-mentor-mentor':{button:'guide-mentored-work-trial',label:'見習いが練習して確かめる方法を選ぶ',success:'自分で試せる練習と、公開前の確認を両方用意できました',run:guideMentoringTrials.mentor.run},
  'sep-guide-mentor-gap':{button:'guide-mentored-work-trial',label:'二つの試行から得意な点と不足を選ぶ',success:'できた条件と、まだ身に付けたい条件を区別できました',run:guideMentoringTrials.gap.run,draw:drawNoticeLogicTable},
  'sep-guide-mentor-learn':{button:'guide-mentored-work-trial',label:'学び直す順番を組み立てる',success:'資料、制度、使う人の声を使って練習を見直せました',run:guideMentoringTrials.learn.run,draw:drawNoticeLogicTable},
- 'sep-guide-credentials-kinds':{button:'guide-credentials-codes-trial',label:'五つの証明を内容と発行者で比べる',success:'個人や教育課程の、どんな証明か見分けられました',run:guideCredentialsTrials.kinds.run,draw:drawNoticeLogicTable},
- 'sep-guide-credentials-appointment':{button:'guide-credentials-codes-trial',label:'任せる仕事と免許や認定を照合する',success:'仕事の要件ごとに、どんな証明が役に立つか判断できました',run:guideCredentialsTrials.appointment.run,draw:drawNoticeLogicTable},
- 'sep-guide-credentials-assess':{button:'guide-credentials-codes-trial',label:'職業の証明の効力と経験を比べる',success:'仕事の条件に合う証明と実際の経験を選べました',run:guideCredentialsTrials.assess.run},
- 'sep-guide-credentials-rules':{button:'guide-credentials-codes-trial',label:'三つの規範が扱う仕事を照合する',success:'規範が重なるところと、仕事の違いを確かめられました',run:guideCredentialsTrials.rules.run,draw:drawNoticeLogicTable},
- 'sep-guide-credentials-scope':{button:'guide-credentials-codes-trial',label:'規範で分かることと、続ける調査を選ぶ',success:'規範から問いを立て、事実と法を調べる必要が分かりました',run:guideCredentialsTrials.scope.run,draw:drawNoticeLogicTable},
- 'sep-guide-credentials-practice':{button:'guide-credentials-codes-trial',label:'資格と規範を試行の判断に使う',success:'仕事の技能と、利用者への影響の確認を組み合わせました',run:guideCredentialsTrials.practice.run},
  'sep-guide-mentor-maintain':{button:'guide-mentored-work-trial',label:'次の係が確認し続けられる記録を選ぶ',success:'変化があったときに学び直せる記録を残せました',run:guideMentoringTrials.maintain.run},
  'sep-guide-work-rhythm':{button:'guide-work-conditions-trial',label:'仕事の間に姿勢を変える方法を選ぶ',success:'台の調整と姿勢を変える時間を組み合わせられました',run:guideWorkConditionsTrials.rhythm.run},
  'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},
@@ -7444,13 +7408,6 @@ const operationTrials={
  'dm-parallel-skew':{button:'valley-parallel-queries-trial',label:'集中した番号を二人で照合する',success:'組を漏らさず二人に分担できました',run:runSkewJoin},
  'dm-parallel-arch':{button:'valley-parallel-queries-trial',label:'棚と手元の置き場を比べる',success:'棚だけを共有する構成を選べました',run:runShelfArchitecture},
  'dm-parallel-time':{button:'valley-parallel-queries-trial',label:'かかる刻を比べる',success:'二人で早く終えられる場合を選べました',run:runShelfSchedule},
- 'dm-tune-covering':{button:'valley-index-tuning-trial',label:'索引で品名を探す',success:'必要な品名まで索引に載せられました',run:runCoveringDesign},
- 'dm-tune-visibility':{button:'valley-index-tuning-trial',label:'可視性と台帳を確かめる',success:'必要な頁の可視性を確かめられました',run:runCoveringVisibility},
- 'dm-tune-reads':{button:'valley-index-tuning-trial',label:'市の日の読取りと書込みを比べる',success:'検索の多い日に合う索引を選べました',run:choice=>runIndexWorkload(choice,'reads')},
- 'dm-tune-mixed':{button:'valley-index-tuning-trial',label:'種類と値段で探す日の費用を比べる',success:'よく使う検索用の索引を残せました',run:choice=>runIndexWorkload(choice,'mixed')},
- 'dm-tune-writes':{button:'valley-index-tuning-trial',label:'入荷の日の読取りと書込みを比べる',success:'入荷日に必要な書込みを減らせました',run:choice=>runIndexWorkload(choice,'writes')},
- 'dm-tune-copy':{button:'valley-index-tuning-trial',label:'村名を読む行と書く行を比べる',success:'村名の写しを使う費用を比べられました',run:runCopyingChoice},
- 'dm-tune-rename':{button:'valley-index-tuning-trial',label:'変更した村名を確かめる',success:'村台帳と両方の写しを更新できました',run:runCopyingUpdate},
  'dm-plan-access-narrow':{button:'valley-query-plans-trial',label:'必要な頁を読む',success:'少ない頁で条件に合う荷物を見つけました',run:choice=>runShipmentAccess(choice,18,1)},
  'dm-plan-access-wide':{button:'valley-query-plans-trial',label:'台帳全体で試す',success:'索引の１頁を余分に読まずに済みました',run:choice=>runShipmentAccess(choice,2,0)},
  'dm-plan-range':{button:'valley-query-plans-trial',label:'見積もりと現物を比べる',success:'区間の中で条件に合う割合を求められました',run:runRangeEstimate},
@@ -7517,17 +7474,6 @@ const operationTrials={
  'tx-strict-order':{button:'valley-lock-orders-trial',label:'取り消した後の値を確かめる',success:'取り消す前の値を他の係に見せずに済みました',run:runWriteLock},
  'tx-deadlock-victim':{button:'valley-lock-orders-trial',label:'互いに待つ輪を調べる',success:'少ないやり直しで待ちの輪を解けました',run:runVictim},
  'tx-deadlock-order':{button:'valley-lock-orders-trial',label:'鍵を取る順を試す',success:'二人が順に鍵を使えるようになりました',run:runLockOrder},
- 'tx-acid':{button:'valley-transaction-rules-trial',label:'４つの場面で対策を試す',success:'台帳を守る４つの対策がそろいました',run:runAcidRules},
- 'tx-dirty':{button:'valley-transaction-rules-trial',label:'変更前・未確定中・取消し後を読む',success:'未確定の束数が見える水準を見つけました',run:runDirtyRead},
- 'tx-read-committed':{button:'valley-transaction-rules-trial',label:'同じ札を２回読む',success:'後から確定した束数を読み取れました',run:choice=>runSnapshot(choice,1)},
- 'tx-snapshot':{button:'valley-transaction-rules-trial',label:'３束以上の札を２回探す',success:'同じ時点の台帳から札を読めました',run:choice=>runSnapshot(choice,2)},
- 'tx-staff':{button:'valley-transaction-rules-trial',label:'二人の休憩を確定してみる',success:'窓口に担当者が残りました',run:runStaffTransactions},
- 'sql-host-bind':{button:'valley-program-query-trial',label:'同じ文に３通りの値を渡す',success:'村番号と束数をそれぞれ渡せました',run:runHostBind},
- 'sql-host-loop':{button:'valley-program-query-trial',label:'行を読み取って数を確かめる',success:'返った行の束数を合計できました',run:runHostLoop},
- 'sql-host-flow':{button:'valley-program-query-trial',label:'通常とエラー時の順番を試す',success:'処理を終えたカーソルを閉じられました',run:runHostFlow},
- 'sql-host-embedded':{button:'valley-program-query-trial',label:'C で値に名前を付け、三通りの条件を試す',success:'SQL の見本に二つの値を渡せました',run:runEmbeddedQuery},
- 'sql-host-correlated':{button:'valley-program-query-trial',label:'村と在庫の関係を確かめる',success:'外側の村を参照する文を見つけました',run:choice=>runHostCorrelation(choice,1)},
- 'sql-host-uncorrelated':{button:'valley-program-query-trial',label:'村番号の集まりと照合する',success:'内側だけで村番号の集まりを作れました',run:choice=>runHostCorrelation(choice,2)},
  'sql-stock-schema':{button:'valley-schema-cards-trial',label:'８つの札で制約を試す',success:'表の５つの決まりが働きました',run:runSchemaCards},
  'sql-stock-insert':{button:'valley-schema-cards-trial',label:'選んだ札を追加する',success:'新しい在庫の札を保存できました',run:runStockInsert},
  'sql-stock-update':{button:'valley-schema-cards-trial',label:'束数の変更を試す',success:'１枚だけ束数を変更できました',run:runStockUpdate},

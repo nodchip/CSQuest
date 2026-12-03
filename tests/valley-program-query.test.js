@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
@@ -40,5 +41,20 @@ test('６段階の札と試行は正答を受理し、未選択は受理しな�
   assert.equal(trials[index](step.answer).ok,true);
   assert.equal(checkNewEntrance(id,index,[]),false);
   assert.equal(trials[index]([]).ok,false);
+ }
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-program-query";
+ const trials=[[[["run"],"当てはまる札はない"],[["order:matched","run"],"S1の札 5束、S2の札 2束"],[["town:B","run"],"S3の札 3束"],[["town:A","limit:six","run"],"当てはまる札はない"],[["order:short","run"],"帳面を調べられない"]],[[["run"],"数えた結果 5"],[["read:count","run"],"数えた結果 2"],[["read:sum","run"],"数えた結果 7"],[["order:empty","run"],"数えた結果 0"]],[[["run"],"先に閉じたので札を頼めなかった"],[["when:done","run"],"最後の札まで数えた"],[["work:failed","run"],"閉めずに残ってしまった"],[["when:always","run"],"受け口は閉じた"],[["work:normal","run"],"最後の札まで数えた"]],[[["minimum:four","run"],"当てはまる札はない"],[["place:fixed","run"],"S2の札 2束"],[["place:named","run"],"S1の札 5束"],[["minimum:six","run"],"当てはまる札はない"],[["minimum:two","run"],"S1の札 5束、S2の札 2束"]],[[["run"],"印が付いた村 A、B"],[["method:separate","run"],"印が付いた村 A"],[["ledger:empty","run"],"印が付いた村 なし"]],[[["run"],"印が付いた村 A"],[["method:separate","run"],"その村の札を確かめた"],[["method:set","ledger:empty","run"],"印が付いた村 なし"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,44 +28,47 @@ async page=>{
     }
     throw Error('guide-credentials-codes group missing');
    };
-   const quest=p.getByRole('button',{name:/仕事を任せるための証明と規範を調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-credentials-codes-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-credentials-codes overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-credentials-codes-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='identify and judge different credentials';
-   await answer([0,1]);await mustShow('対象の仕事');await check();
-   await choice(0).click();await choice(1).click();
-   await choice(3).focus();await p.keyboard.press('Space');await choice(1).click();await resume();
-   if(!(await choice(3).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('credential order not saved');
-   await answer([0,2,4]);await mustShow('証明の対象');
-   if(await report.getByRole('table',{name:'仕事のために確かめる証明'}).getByRole('rowheader').count()!==5)throw Error('credential types missing');
-   await check();
-   await answer([0]);await mustShow('認定');await check();
-   await choice(0).click();await answer([1]);await mustShow('管轄');await check();
-   await answer([0]);await mustShow('手がかり');await check();
-   stage='compare code scopes and limits';
-   await answer([1,2,0]);await mustShow('AAAI');
-   if(await report.getByRole('table',{name:'使う仕事と専門職の規範'}).getByRole('rowheader').count()!==3)throw Error('professional codes missing');
-   await check();
-   await answer([2]);await mustShow('責任が衝突');await check();
-   await answer([1]);await mustShow('実際の影響や安全');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('証明の範囲'))throw Error('lesson missing');
+   const id="guide-credentials-codes",lesson="講習の修了証、職業上の認定、免許、学位、教育課程の認定では、証明する主体と評価範囲が違います",trials=[[[["run"],"講習を最後まで受けた"],[["record:guild","run"],"腕や経験を確かめた"],[["record:permit","run"],"その町で図面に名を書ける"],[["record:degree","run"],"学校の課程を終えた"],[["record:program","run"],"学校の課程が基準に合った"]],[[["run"],"この町で図面に名を書ける"],[["worker:repair","run"],"名を書く許しが確認できない"],[["work:notices","run"],"今の札の修理を確かめられた"],[["worker:course","run"],"修理できるかはこの証から分からない"]],[[["run"],"頼んだ仕事ができた"],[["task:detour","run"],"直す仕事を確かめられなかった"],[["evidence:repair","run"],"頼んだ仕事ができた"]],[[["run"],"町の人に与える影響"],[["book:makers","run"],"公開を決める人"],[["book:learned","run"],"選ばれにくい人への影響"]],[[["run"],"現地のことはまだ分からない"],[["evidence:logs","run"],"担当と期限はまだ分からない"],[["evidence:both","run"],"当日中に点検する約束"]],[[["run"],"一緒に使う試験をまだしていない"],[["checks:travelers","run"],"誰が止めるかまだ決めていない"],[["checks:full","run"],"窓口の係が止めて、別の案内を伝えられる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-credentials-codes.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("この町の許しを持つ人でも、今の札を直せるとは限りませんでしたね。札を渡す前に、使う人と一緒に歩き、困ったときの相談先も決めました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

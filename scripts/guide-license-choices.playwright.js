@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,42 +28,47 @@ async page=>{
     }
     throw Error('guide-license-choices group missing');
    };
-   const quest=p.getByRole('button',{name:/案内の道具と絵を配る条件を決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-license-choices-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-license-choices overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-license-choices-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='license purposes and obligations';
-   await answer([1]);await mustShow('同じ条件で配る');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('MIT misclassified');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('license choice not saved');
-   await trial();await mustShow('特許について明示的');
-   if(await report.getByRole('table',{name:'案内のプログラムを配るための候補'}).getByRole('rowheader').count()!==4)throw Error('license comparison missing');
-   await check();
-   await answer([1]);await mustShow('NOTICE');await check();
-   await answer([2]);await mustShow('対象ファイル');await check();
-   stage='software and art licensing';
-   await answer([0]);await mustShow('対応するソース');await check();
-   await answer([1]);await mustShow('以降も可');await check();
-   await answer([2]);await mustShow('CC BY 4.0');await check();
-   await answer([0]);await mustShow('部品ごとの条件');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('MIT、Apache'))throw Error('lesson missing');
+   const id="guide-license-choices",lesson="現実のソフトウェアには、表示を残して再配布できるMIT、特許の許諾や変更・NOTICEの扱いを明示するApache 2.0、対象ファイルのソースを入手できるようにするMPL 2.0、配布する対象と対応するソース・条件を扱うGPLなどがあります",trials=[[[["run"],"同じ約束を守って作業できる"],[["purpose:patent","run"],"発明の許しが分からない"],[["guild:bridge","run"],"発明の許しの範囲"],[["guild:river","purpose:reuse","run"],"書き替えられる形"],[["guild:hill","run"],"対応する巻物と約束"]],[[["run"],"改めた所と元の知らせがない"],[["bundle:repair","run"],"元から入っていた知らせがない"],[["bundle:all","run"],"必要な札が揃った"],[["part:other","run"],"別の工房の許しが要る"]],[[["run"],"どこをどう直すか読めない"],[["copy:scope","run"],"直せる巻物も受け取れる"],[["copy:together","run"],"庭の作者に尋ねず"]],[[["run"],"渡す道具の版に合う巻物が必要"],[["version:current","run"],"渡す方も受け取る方も同じ版"],[["deliver:here","version:prior","run"],"箱を配る時の約束は生じない"]],[[["run"],"一緒に使う条件と合わない"],[["edition:three","run"],"許していない"],[["notice:later","run"],"両方の札で確認できた"]],[[["run"],"絵の作者と約束の表示を足す"],[["credit:shown","run"],"絵の作者の約束を添えて渡せる"],[["picture:free","run"],"このままでは売る地図に使えない"],[["market:gift","run"],"絵の作者の約束を添えて渡せる"]],[[["run"],"どの人の絵か分からない"],[["inventory:parts","run"],"元の絵と変えた所は分からない"],[["inventory:complete","scroll:source","run"],"今回の版を直す巻物もある"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-license-choices.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("絵を描いた人の約束と、道具の作り手の約束を別々に箱へ入れました。受け取る人も、どの巻物を開けば手直しできるか分かります。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

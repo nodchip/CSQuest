@@ -34,7 +34,8 @@
         "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
         "src/valley-transaction-rules.js": "14d4710e2104c0a22764f938e9bff7aefeee8a455efb4168f0002a69f5403f18",
-        "tests/valley-transaction-rules.test.js": "86385884a57fb77bbcc2f6ecffa178c0fa9532101318cfb6d9efeae41a02fad6"
+        "tests/valley-transaction-rules.test.js": "1f22e06b01a47d7bc87c63a02c396f9dd9c6347319c230e1a33a4794038d37a7",
+        "src/valley-orders-experiments.js": "21e70edbe32caa933d8076c5d2e3547434a6bf25e22649fdb82ab8bc4884741a"
       }
     },
     "DM-Core:学習成果:CS Core:6": {
@@ -46,7 +47,8 @@
         "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
         "src/valley-transaction-rules.js": "14d4710e2104c0a22764f938e9bff7aefeee8a455efb4168f0002a69f5403f18",
-        "tests/valley-transaction-rules.test.js": "86385884a57fb77bbcc2f6ecffa178c0fa9532101318cfb6d9efeae41a02fad6"
+        "tests/valley-transaction-rules.test.js": "1f22e06b01a47d7bc87c63a02c396f9dd9c6347319c230e1a33a4794038d37a7",
+        "src/valley-orders-experiments.js": "21e70edbe32caa933d8076c5d2e3547434a6bf25e22649fdb82ab8bc4884741a"
       }
     },
     "NC-Applications:トピック:CS Core:3": {

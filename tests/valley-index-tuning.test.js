@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {newEntrances} from '../src/new-entrances.js';
@@ -40,6 +41,21 @@ test('all seven stages require choosing one correct approach',()=>{
    const result=trial([candidate]);
    assert.equal(result.ok,candidate===[0,1,2,1,0,1,2][index],stages[index].operationTrial);
    assert.ok(result.lines.every(line=>typeof line==='string' && line.length>0));
+  }
+ }
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-index-tuning";
+ const trials=[[[["run"],"元の帳面を開く頁数 2"],[["pages:named","run"],"元の帳面を開く頁数 0"],[["pages:namesOnly","run"],"名前からしか引けない"]],[[["run"],"開く頁数 0"],[["seal:part","run"],"開く頁数 1"],[["seal:none","run"],"開く頁数 2"]],[[["run"],"合計で触れた頁 50"],[["books:one","run"],"合計で触れた頁 34"],[["books:both","run"],"合計で触れた頁 18"]],[[["run"],"合計で触れた頁 32"],[["books:one","run"],"合計で触れた頁 18"],[["books:both","run"],"合計で触れた頁 19"]],[[["run"],"合計で触れた頁 16"],[["books:one","run"],"合計で触れた頁 21"],[["books:both","run"],"合計で触れた頁 26"]],[[["run"],"合計で触れた行 38"],[["mode:copied","run"],"合計で触れた行 30"],[["rate:often","run"],"合計で触れた行 48"],[["mode:separate","run"],"合計で触れた行 44"]],[[["run"],"前の名前が注文に残った"],[["write:one","run"],"次の注文の村名 森"],[["write:all","run"],"三か所の名前が揃った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
   }
  }
 });

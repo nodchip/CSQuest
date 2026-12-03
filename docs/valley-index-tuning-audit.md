@@ -13,3 +13,7 @@
 - 出典は [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字117〜119頁、[PostgreSQL の索引のみの走査](https://www.postgresql.org/docs/18/indexes-index-only-scans.html) と[複合索引](https://www.postgresql.org/docs/18/indexes-multicolumn.html)、[SQLite の問い合わせ計画](https://www.sqlite.org/queryplanner.html)。
 - `node scripts/check-valley-index-tuning.mjs` は SQLite 3.54.1 で通常の索引と２つの被覆索引の計画と結果、追加後の両索引の結果、村名変更３通りの途中状態と取り消し・確定を照合した。PostgreSQL 独自の可視性確認は教材の模型を `tests/valley-index-tuning.test.js` で検査した。
 - 2026-11-27、ローカルの Edge で幅213・390・1200pxを確認した。誤った列と更新が漏れた写しを差し戻し、全７段階を進めた。キーボードでの試行、選択の途中保存、達成ダイアログと依頼専用の結末絵、達成状態の再開を検査した。 `scripts/valley-index-tuning.playwright.js`
+
+## 現在の冒険での操作
+
+既存の索引と非正規化の模型で、選んだ条件に対して数値を計算する。作業の割合、可視性の印、コピーの更新箇所で結果が変わる。根拠が固定されたページ数の模型であって、一般の問い合わせ計画や実データでの性能保証は対象外。

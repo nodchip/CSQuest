@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -23,7 +23,6 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=()=>click('#valley-transaction-rules-trial');
    const report=p.locator('#valley-transaction-rules-trial-results');
-   const quest=p.getByRole('button',{name:/二つの窓口で薬草台帳を守る/});
    const open=async()=>{
     await click('#valley-open-quests');
     const group=p.getByRole('button',{name:/荷物と届け先を確かめる/});
@@ -34,31 +33,48 @@ async page=>{
     }
     await group.click();
    };
-   const claim=async(...expected)=>{
-    const text=await report.innerText();
-    for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
-   };
+   const id="valley-transaction-rules",lesson="ACIDの原子性・一貫性・分離性・永続性はそれぞれ、途中で失敗した移動、在庫規則、並行更新、確定後の停止に対応します",trials=[[[["run"],"北2・南1"],[["rules:safe","run"],"北5・南1"],[["case:consistency","rules:bare","run"],"北-1・南7"],[["rules:safe","run"],"北1・南5"],[["case:isolation","rules:bare","run"],"在庫1"],[["rules:safe","run"],"在庫0"],[["case:durability","rules:bare","run"],"再起動後4"],[["rules:safe","run"],"再起動後7"]],[[["run"],"書きかけた間に読んだ束数 1"],[["rule:each","run"],"書きかけた間に読んだ束数 5"]],[[["run"],"四束で確定した後の読み直し 4"],[["rule:copy","run"],"四束で確定した後の読み直し 5"]],[[["run"],"S4の札を足した後に見つけた札 S1、S4"],[["rule:copy","run"],"S4の札を足した後に見つけた札 S1"],[["rule:order","run"],"S4の札を足した後に見つけた札 S1"]],[[["run"],"係が誰もいない"],[["rule:order","run"],"南の係は確かめ直して持ち場に残る"]]];
+   let stage='open';
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   await choose([0,2,3,4]);await p.locator('#valley-transaction-rules-trial').focus();await p.keyboard.press('Space');
-   if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('選んだ対策では 再起動後4');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('wrong durability decision accepted');
-   await choice(4).click();await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('partial selection not restored');
-   await choose([5]);await trial();await claim('選んだ対策では 再起動後7');await check();
-   await choose([0]);await trial();await claim('未確定中 1 束、取り消した後 5 束');await check();
-   await choose([1]);await trial();await claim('１回目 5 束、２回目 4 束','１回目 S1、２回目 S1・S4');await check();
-   await choose([2]);await trial();await claim('１回目 5 束、２回目 5 束','１回目 S1、２回目 S1');await check();
-   await choose([2]);await trial();await claim('確定後の窓口　誰もいない');
-   await choose([2,3]);await trial();await claim('確定後の窓口　南の担当者','南が取引を最初からやり直す');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('原子性'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-valley-transaction-rules.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("最初に見た台帳を持っているだけでは、二人とも休憩に行けましたね。先に休んだ係がいると分かれば、もう一人は持ち場に残れます。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');await open();

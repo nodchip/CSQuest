@@ -14,3 +14,7 @@ CS2023 の DM-Querying を扱う。手続きの定義、引数付きの CALL、�
 - [PostgreSQL CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html)
 - [PostgreSQL CALL](https://www.postgresql.org/docs/current/sql-call.html)
 - [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+
+## 現在の冒険での操作
+
+既存の許可・在庫の判定を再利用する。二つの窓口の読み取りの順を変え、在庫と実際の約束数を別々に確認する。任意のストアドプロシージャの作成、型や権限の全条件、業務での運用保証は扱わない。

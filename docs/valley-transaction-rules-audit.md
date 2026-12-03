@@ -12,3 +12,7 @@
 - 出典は [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字116・120頁、[CMU のトランザクション講義](https://15445.courses.cs.cmu.edu/spring2024/slides/16-concurrencycontrol.pdf)、[PostgreSQL の分離水準](https://www.postgresql.org/docs/17/transaction-iso.html)と[再試行](https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html)、[SQLite の分離](https://sqlite.org/isolation.html)。
 - `node scripts/check-valley-transaction-rules.mjs` は SQLite 3.53.4 の２接続で、共有キャッシュを使った未確定値と取消し、WAL の確定済みの値、固定したスナップショット、次の取引で更新を読む例、開き直したときに確定値が残る例を確認した。PostgreSQL の水準そのものを実行する検証とは区別する。 `tests/valley-transaction-rules.test.js` と `tests/acid-workshop.test.js` は模型の結果、代替評価の条件、達成判定を検査する。
 - 2026-11-27、ローカルの Edge で幅213・390・1200pxを確認した。永続性と直列化の誤答と修正、途中再開、全５段階、キーボードによる試行、達成ダイアログと依頼専用の結末絵、達成状態の再開を検査した。 `scripts/valley-transaction-rules.playwright.js`
+
+## 現在の冒険での操作
+
+既存の四つの失敗ケースと台帳を読み直す二人、並行する休憩の模型を再利用する。設定を替えた結果を比較する。ゲームで新たにPostgreSQLプロセスを起動したり、一般の取引の分離性を証明したりはしない。

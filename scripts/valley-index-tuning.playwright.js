@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -23,7 +23,6 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=()=>click('#valley-index-tuning-trial');
    const report=p.locator('#valley-index-tuning-trial-results');
-   const quest=p.getByRole('button',{name:/荷物に合わせて索引を整える/});
    const open=async()=>{
     await click('#valley-open-quests');
     const group=p.getByRole('button',{name:/荷物と届け先を確かめる/});
@@ -34,35 +33,48 @@ async page=>{
     }
     await group.click();
    };
-   const claim=async(...expected)=>{
-    const text=await report.innerText();
-    for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
-   };
+   const id="valley-index-tuning",lesson="複合インデックスは列順や条件により使い方が変わり、索引の維持で書き込みも増えます",trials=[[[["run"],"元の帳面を開く頁数 2"],[["pages:named","run"],"元の帳面を開く頁数 0"],[["pages:namesOnly","run"],"名前からしか引けない"]],[[["run"],"開く頁数 0"],[["seal:part","run"],"開く頁数 1"],[["seal:none","run"],"開く頁数 2"]],[[["run"],"合計で触れた頁 50"],[["books:one","run"],"合計で触れた頁 34"],[["books:both","run"],"合計で触れた頁 18"]],[[["run"],"合計で触れた頁 32"],[["books:one","run"],"合計で触れた頁 18"],[["books:both","run"],"合計で触れた頁 19"]],[[["run"],"合計で触れた頁 16"],[["books:one","run"],"合計で触れた頁 21"],[["books:both","run"],"合計で触れた頁 26"]],[[["run"],"合計で触れた行 38"],[["mode:copied","run"],"合計で触れた行 30"],[["rate:often","run"],"合計で触れた行 48"],[["mode:separate","run"],"合計で触れた行 44"]],[[["run"],"前の名前が注文に残った"],[["write:one","run"],"次の注文の村名 森"],[["write:all","run"],"三か所の名前が揃った"]]];
+   let stage='open';
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   await choose([1]);await p.locator('#valley-index-tuning-trial').focus();await p.keyboard.press('Space');
-   if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('索引に村名を載せても');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('wrong payload accepted');
-   await choose([1,0]);await trial();await claim('月草・星草・風草','INCLUDE (name)','2 頁','0 頁');await check();
-   await choose([1]);await trial();await claim('P2','1 頁');await check();
-   await choose([2]);await trial();await claim('合計 50 頁','合計 34 頁','合計 18 頁');await check();
-   await choose([1]);await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('index choice not restored');
-   await trial();await claim('合計 32 頁','合計 18 頁','合計 19 頁');await check();
-   await choose([0]);await trial();await claim('合計 16 頁','合計 21 頁','合計 26 頁');await check();
-   await choose([1]);await trial();await claim('合計 38 行','合計 30 行');await check();
-   await choose([1]);await trial();await claim('注文１　新森。注文２　森','古い名前');
-   await check();
-   if(!(await p.locator('#new-step').innerText()).includes('7 / 7'))throw Error('partially updated copies accepted');
-   await choose([1,2]);await trial();await claim('注文１　新森。注文２　新森','一つの取引');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('索引'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-valley-index-tuning.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("さっと読める目次でも、札を増やす日に何冊も直すと時間がかかりましたね。村名を書き換える時は、控えにも一緒に新しい名前を入れます。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');await open();

@@ -13,3 +13,7 @@
 - 出典は [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字118頁、[Python sqlite3](https://docs.python.org/3/library/sqlite3.html)、[Python DB-API](https://peps.python.org/pep-0249/)、[ECPG の命令](https://www.postgresql.org/docs/17/ecpg-commands.html)と[ホスト変数](https://www.postgresql.org/docs/17/ecpg-variables.html)、[PostgreSQL の部分問い合わせ](https://www.postgresql.org/docs/17/functions-subquery.html)。
 - `node scripts/check-valley-program-query.mjs` は位置と名前による値の受け渡し、反復、部分問い合わせの33通りを SQLite 3.53.4 と比較した。 `tests/valley-program-query.test.js` は２値、空結果、早期終了、解放、相関の区別と達成判定を検査する。
 - 2026-11-27、ローカルの Edge で幅213・390・1200pxを確認した。引数の順と相関の誤答からの修正、札を並べている途中の再開、全６段階、キーボードでの試行、達成ダイアログと依頼専用の結末絵、達成状態の再開を検査した。 `scripts/valley-program-query.playwright.js`
+
+## 現在の冒険での操作
+
+既存の台帳の値の受け渡し、束数集計、状態を変えた帳面での検索を再利用する。受け口の終了時点を模型で確かめる。Pythonのsqlite3、Cの埋め込みSQLおよびSQLの相関・非相関の実行は旧来の照合結果を参照し、任意の文の作成は評価しない。

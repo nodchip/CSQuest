@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,41 +28,54 @@ async page=>{
     }
     throw Error('guide-accessible-services group missing');
    };
-   const quest=p.getByRole('button',{name:/町の受付をいくつかの方法で使えるようにする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-accessible-services-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-accessible-services overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-accessible-services-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='find barriers and contrast';
-   await answer([1]);await mustShow('誰を利用者として考えた');await check();
-   await answer([1]);await mustShow('丸めてから比較しません');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('rounded ratio accepted');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('contrast choice not saved');
-   await trial();await mustShow('4.4781');
-   if(await report.getByRole('table',{name:'白い背景に載せる普通の文字'}).getByRole('rowheader').count()!==2)throw Error('swatches missing');
-   await check();
-   await answer([2]);await mustShow('キーボード操作');await check();
-   stage='standards and inclusive participation';
-   await answer([0]);await mustShow('技術標準と');await check();
-   await answer([1]);await mustShow('働く場の文化');await check();
-   await answer([2]);await mustShow('本人の試し方');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('本人の道具'))throw Error('lesson missing');
+   const id="guide-accessible-services",lesson="アクセシビリティを評価する際は、入力、言葉、画面幅、認知や支援技術を分けて試します",trials=[[[["run"],"次の説明が札の外に隠れた"],[["visitor:keys","run"],"「申し込む」にたどり着けない"],[["visitor:audio","run"],"申し込みが済んだか聞こえない"],[["visitor:newWords","run"],"言い回しで止まった"]],[[["run"],"4.4781"],[["ink:dark","run"],"4.5422"],[["ink:old","letters:large","run"],"目安を満たした"],[["ink:soft","run"],"目安に届かなかった"]],[[["run"],"最後の行まで読めた"],[["visitor:keys","run"],"「申し込む」にたどり着けない"],[["change:keys","run"],"申し込みの札にたどり着けた"],[["change:audio","visitor:audio","run"],"申し込みが済んだと聞こえた"],[["change:newWords","visitor:newWords","run"],"身近な言葉で手順が分かった"]],[[["run"],"この手引きには書かれていない"],[["book:ordinance","run"],"東の市で公の受付が備える範囲"],[["town:west","run"],"西の市で公の受付が備える範囲"]],[[["run"],"届かない"],[["invitation:letter","run"],"提案した人にはまだ分からない"],[["invitation:follow","run"],"返事を受け取り、試して確かめられた"]],[[["visit:cannot","run"],"札以外の連絡先が見つからない"],[["desk:help","run"],"別の受付がない"],[["desk:route","run"],"受付まで進める"],[["visit:read","run"],"受付まで進める"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if((await p.locator('#app').innerText()).includes('WCAG'))throw Error('real-world standards appear before the lesson');
+   let firstInk;
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===1&&j<2){
+      const ink=await p.locator('#experiment-picture canvas').evaluate(canvas=>canvas.toDataURL());
+      if(j===0)firstInk=ink;
+      else if(ink===firstInk)throw Error('changing the ink did not change the drawing');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-accessible-services.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("読める札を作っても、申し込みの最後まで進めるかは人によって違いましたね。困ったときの連絡先と、窓口でも頼めることを書いておきます。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
