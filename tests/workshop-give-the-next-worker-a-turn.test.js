@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopGiveTheNextWorkerATurnTrials} from '../src/workshop-give-the-next-worker-a-turn.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-give-the-next-worker-a-turn";
+ const trials=[[[["A","B","A","run"],"赤い前掛けの職人 青い鍵を待つ"],[["B","run"],"進み具合 二人とも鍵を待ったまま"]],[[["A","B","A","A","B","B","B","run"],"進み具合 二人とも完了"],[["atomic","A","B","A","B","B","run"],"進み具合 二人とも完了"]],[[["tick","tick","tick","tick","tick","run"],"修理 順番待ち"],[["aging","tick","tick","tick","tick","tick","run"],"修理 3刻目に完了"]],[[["run"],"先に来た依頼 まだ待っている"],[["rule:wait","run"],"先に来た依頼 3刻目に受付"],[["place:loan","rule:default","run"],"先に来た依頼 まだ待っている"],[["rule:wait","run"],"先に来た依頼 1刻目に受付"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
