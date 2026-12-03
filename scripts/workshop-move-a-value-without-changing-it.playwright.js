@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/数字の書き方を変えて値を渡す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-move-a-value-without-changing-it-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-move-a-value-without-changing-it-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="preserve decoded numeric values across radices and fixed and floating formats";
-   await answer([0]);await mustShow("十六進ではBが値11を表す数字です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("基数ごとに桁の重みを変えて、同じ整数に変換できました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("元の符号の規則に合う広げ方を選びました。");await check();
-   await answer([0]);await mustShow("元の目盛りで数を読み、結果を移す先の規則を使って記録できました。");await check();
-   await answer([1]);await mustShow("変換の前後で誤差と範囲を確認し、値が変わる場合も見分けました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("最初の基数や符号の規則で値を読み"))throw Error('lesson missing');
+   const id="workshop-move-a-value-without-changing-it",lesson="基数が変わっても、各桁の重みを使って同じ値を変換できます",trials=[[[["run"],"束ねた数を書く印 10110101"],[["group:b10","run"],"合計 181"],[["group:b16","run"],"束ねた数を書く印 B5"]],[[["run"],"長い帯から読んだ数 210、読み比べた結果 違う数"],[["fill:lit","run"],"長い帯から読んだ数 −46、読み比べた結果 同じ数"],[["sign:none","run"],"長い帯から読んだ数 65490、読み比べた結果 違う数"],[["fill:dark","run"],"長い帯から読んだ数 210、読み比べた結果 同じ数"]],[[["run"],"読み比べた結果 高さが変わった"],[["copy:decode","run"],"長い帯の印 40500000"],[["copy:count","run"],"端数があるためそのまま書けない"]],[[["run"],"写した結果 4"],[["method:trunc","run"],"写した結果 3"],[["value:large","method:small","run"],"帯の端を越え、書けなかった"],[["method:wide","run"],"写した結果 13.25"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-move-a-value-without-changing-it.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("印をそのまま移しても、向こうが同じ数を読むとは限らないんだね。どの目盛りで読み直すかまで添えられたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

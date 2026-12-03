@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rightScaleForTheGauge} from '../src/workshop-find-the-right-scale-for-the-gauge.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-the-right-scale-for-the-gauge";
+ const trials=[[[["run"],"測れる両端 −8から7.9375"],[["format:fine","run"],"測れる両端 −2から1.984375"]],[[["run"],"帳面を読んだ高さ 1.3125"],[["height:tieZero","run"],"帳面を読んだ高さ 0"],[["height:tieTwo","run"],"帳面を読んだ高さ 0.125"],[["height:lowerTie","run"],"帳面を読んだ高さ −8"]],[[["run"],"帳面への記録 7.9375を記した"],[["height:upper","run"],"零から数えた線の番号 128"],[["height:lowerTie","run"],"帳面への記録 −8を記した"],[["height:lowerOverflow","run"],"使える線の番号を外れたため記録できない"]],[[["run"],"目盛りの間隔が広い"],[["format:fine","run"],"高さの範囲が足りない"],[["format:long","run"],"届く高さと目盛りの間隔が注文に合った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

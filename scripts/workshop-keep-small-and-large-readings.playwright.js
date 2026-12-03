@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/小さな値と大きな値を記録する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-small-and-large-readings-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-small-and-large-readings-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="inspect floating-point fields and compare format choices";
-   await answer([0]);await mustShow("このビット列が表す値は約0.10000000149です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("32ビットの三つの欄と、丸めて記録する例を確認しました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("小数部に同じ1を加えても、指数が変わると実際の間隔は変わります。");await check();
-   await answer([1]);await mustShow("普通の数と同じ式で読めない値を、欄の違いで分けられました。");await check();
-   await answer([2]);await mustShow("数えるものと広い範囲を測るものを、条件に合う形式で記録できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("隣の値までの間隔は一定ではありません"))throw Error('lesson missing');
+   const id="workshop-keep-small-and-large-readings",lesson="IEEE 754 binary32 は符号、指数、小数部で値を表します",trials=[[[["run"],"帯の印 3F800000"],[["height:eighth","run"],"帯の印 3E000000"],[["height:tenth","run"],"元の数との照合 わずかにずれた"]],[[["run"],"間隔 0.00000011920929"],[["height:large","run"],"間隔 0.00000190734863"]],[[["run"],"道具の読み方 正の零"],[["sign:1","run"],"道具の読み方 負の零"],[["sign:0","steps:1","run"],"道具の読み方 零のすぐとなりの特別な目盛り"],[["exp:255","steps:0","run"],"道具の読み方 上限のない大きさ"],[["steps:1","run"],"道具の読み方 数として読めない印"]],[[["run"],"仕事の条件 必要な数を残せた"],[["book:pay","method:float","run"],"仕事の条件 必要な数と違う"],[["method:coins","run"],"仕事の条件 必要な数を残せた"],[["book:height","run"],"仕事の条件 必要な数と違う"],[["method:float","run"],"仕事の条件 必要な数を残せた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-small-and-large-readings.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("代金は小銭一枚の違いまで、塔の高さは見張りが求めた細かさで読めたよ。帳面を渡すときに、どの書き方を使ったかも添えておくね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

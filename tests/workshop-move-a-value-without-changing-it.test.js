@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {moveValueWithoutChangingIt} from '../src/workshop-move-a-value-without-changing-it.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-move-a-value-without-changing-it";
+ const trials=[[[["run"],"束ねた数を書く印 10110101"],[["group:b10","run"],"合計 181"],[["group:b16","run"],"束ねた数を書く印 B5"]],[[["run"],"長い帯から読んだ数 210、読み比べた結果 違う数"],[["fill:lit","run"],"長い帯から読んだ数 −46、読み比べた結果 同じ数"],[["sign:none","run"],"長い帯から読んだ数 65490、読み比べた結果 違う数"],[["fill:dark","run"],"長い帯から読んだ数 210、読み比べた結果 同じ数"]],[[["run"],"読み比べた結果 高さが変わった"],[["copy:decode","run"],"長い帯の印 40500000"],[["copy:count","run"],"端数があるためそのまま書けない"]],[[["run"],"写した結果 4"],[["method:trunc","run"],"写した結果 3"],[["value:large","method:small","run"],"帯の端を越え、書けなかった"],[["method:wide","run"],"写した結果 13.25"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recordsAnotherShopCanRead} from '../src/workshop-pack-records-so-another-shop-can-read-them.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-pack-records-so-another-shop-can-read-them";
+ const trials=[[[["run"],"一件に使った枠 12"],[["order:grouped","run"],"一件に使った枠 8"]],[[["run"],"二件目で読んだ場所 116番"],[["field:mark","run"],"二件目で読んだ場所 112番"],[["order:grouped","run"],"二件目で読んだ場所 112番"],[["field:count","run"],"二件目で読んだ場所 108番"]],[[["run"],"送り札に使った印 E7 81 AF"],[["writing:long","run"],"送り札に使った印 706F"],[["name:sprout","run"],"送り札に使った印 D83C DF31"],[["writing:short","run"],"送り札に使った印 F0 9F 8C B1"],[["name:pair","run"],"送り札に使った印 41 E7 81 AF"],[["writing:long","run"],"送り札に使った印 0041 706F"]],[[["run"],"書いてある長さと届いた名前の長さが違う"],[["length:stamps","run"],"受け取り手の返事 A灯と読み取った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

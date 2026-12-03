@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {smallAndLargeReadings} from '../src/workshop-keep-small-and-large-readings.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-small-and-large-readings";
+ const trials=[[[["run"],"帯の印 3F800000"],[["height:eighth","run"],"帯の印 3E000000"],[["height:tenth","run"],"元の数との照合 わずかにずれた"]],[[["run"],"間隔 0.00000011920929"],[["height:large","run"],"間隔 0.00000190734863"]],[[["run"],"道具の読み方 正の零"],[["sign:1","run"],"道具の読み方 負の零"],[["sign:0","steps:1","run"],"道具の読み方 零のすぐとなりの特別な目盛り"],[["exp:255","steps:0","run"],"道具の読み方 上限のない大きさ"],[["steps:1","run"],"道具の読み方 数として読めない印"]],[[["run"],"仕事の条件 必要な数を残せた"],[["book:pay","method:float","run"],"仕事の条件 必要な数と違う"],[["method:coins","run"],"仕事の条件 必要な数を残せた"],[["book:height","run"],"仕事の条件 必要な数と違う"],[["method:float","run"],"仕事の条件 必要な数を残せた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

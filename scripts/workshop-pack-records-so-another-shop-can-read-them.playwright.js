@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録の欄をそろえて別の工房へ送る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-pack-records-so-another-shop-can-read-them-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-pack-records-so-another-shop-can-read-them-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="find array members and send deterministic records with explicit UTF lengths";
-   await answer([0]);await mustShow("数を置く位置や、次のレコードの先頭をそろえるために余白ができます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("同じ情報を記録する二つの配置を比べ、余白と実際の欄を分けました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("余白を含む1件分と、その中での欄の位置を使って番地を求めました。");await check();
-   await answer([2]);await mustShow("符号化によって表す数や幅が異なることを確認しました。");await check();
-   await answer([1]);await mustShow("どの機械でも読み戻せるように、欄と文字列の境目を決められました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("欄の幅や順番を決めます"))throw Error('lesson missing');
+   const id="workshop-pack-records-so-another-shop-can-read-them",lesson="構造体では、アラインメントに合わせて欄の間や末尾にパディングが入ります",trials=[[[["run"],"一件に使った枠 12"],[["order:grouped","run"],"一件に使った枠 8"]],[[["run"],"二件目で読んだ場所 116番"],[["field:mark","run"],"二件目で読んだ場所 112番"],[["order:grouped","run"],"二件目で読んだ場所 112番"],[["field:count","run"],"二件目で読んだ場所 108番"]],[[["run"],"送り札に使った印 E7 81 AF"],[["writing:long","run"],"送り札に使った印 706F"],[["name:sprout","run"],"送り札に使った印 D83C DF31"],[["writing:short","run"],"送り札に使った印 F0 9F 8C B1"],[["name:pair","run"],"送り札に使った印 41 E7 81 AF"],[["writing:long","run"],"送り札に使った印 0041 706F"]],[[["run"],"書いてある長さと届いた名前の長さが違う"],[["length:stamps","run"],"受け取り手の返事 A灯と読み取った"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-pack-records-so-another-shop-can-read-them.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("向こうが使う帳面と違っても、送り札を決めた順に並べておけば読めるんだね。伝票の返事に「A灯」と書いてあったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
