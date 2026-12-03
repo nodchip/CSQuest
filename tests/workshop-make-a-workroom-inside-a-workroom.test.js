@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from '../src/workshop-make-a-workroom-inside-a-workroom.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-make-a-workroom-inside-a-workroom";
+ const trials=[[[["run"],"一部屋で取り寄せた回数 9回"],[["space:three","run"],"一部屋で取り寄せた回数 3回"]],[[["run"],"扉と棚の管理 管理人が守る、管理人に渡した仕事 3件"],[["method:needed","run"],"扉と棚の管理 管理人が守る、管理人に渡した仕事 1件"],[["method:free","run"],"扉と棚の管理 割当てを各部屋で変えられる"]],[[["run"],"返事 足し算の答えは5"],[["task:limit","run"],"返事 新しい台を貸せるか管理人が決める"],[["task:status","run"],"返事 内側の部屋に合う印を管理人が返す"]],[[["run"],"内側の部屋 開けない"],[["support:yes","run"],"内側の部屋 開いた、取り寄せた回数 9回"],[["space:three","run"],"内側の部屋 開いた、取り寄せた回数 3回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

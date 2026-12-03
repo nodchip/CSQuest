@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from '../src/workshop-give-each-workroom-the-power-it-needs.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-give-each-workroom-the-power-it-needs";
+ const trials=[[[["run"],"月の道具 止まった、星の道具 動いた"],[["layout:containersOld","run"],"月の道具 動いた、星の道具 止まった"],[["layout:machines","run"],"月の道具 動いた、星の道具 動いた"]],[[["run"],"月が仕上げた数 4"],[["load:busy","run"],"月が仕上げた数 1"],[["mode:capped","run"],"月が仕上げた数 2"],[["load:idle","run"],"使わなかった台 2"]],[[["run"],"月の台帳を開けるか 開けた、星が使える台 3"],[["record:closed","run"],"月の台帳を開けるか 開けない、星が使える台 3"],[["mode:capped","run"],"月の台帳を開けるか 開けない、星が使える台 2"]],[[["run"],"注文への返事 月の道具が動かない"],[["layout:machines","run"],"注文への返事 月の仕事が一件しか進まない"],[["mode:capped","run"],"注文への返事 両方が動き、月が二件進んだ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
