@@ -23,7 +23,7 @@ const trace={
   return [action,String(state.pc),String(state.acc),String(state.value)];
  }),
 };
-function register(oldValue,input,clock,load){
+export function register(oldValue,input,clock,load){
  return clock&&load?input:oldValue;
 }
 let held=0;

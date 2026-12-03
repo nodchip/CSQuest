@@ -54,6 +54,8 @@ async page=>{
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
   "workshop-courier-environment":[["color","run","both","run"],["blue","run","green","run","next","run"],["test","run","absent","test","run","blank","either","test","run"]],
+  "workshop-parts-of-a-computer":[["run","route:store","run"],["advance","run","advance","advance","run","advance","advance","run"],["high","run","tick","run","low","lock","tick","run"],["run","design:stored","run","design:compact","run"]],
+  "workshop-sum-and-carry-gates":[["run","b:on","run","a:on","run"],["add:011","run","add:101","add:110","add:111","run"],["run","form:pairs","run"],["run","p:XOR","sum:XOR","run"]],
   "workshop-languages-and-reading-tools":[["run","rule:changed","run","rule:normal","guide:hill","run"],["run","guide:hill","run"],["run","label:generic","run","label:full","run"],["run","notice:text","run"]],
   "workshop-readable-structure-and-formats":[["run","view:sections","run"],["run","locale:day","run"],["advance","run","back","run","advance","advance","run"],["run","unit:yen","run"]],
   "workshop-names-and-roles":[["run","card:copy","run"],["run","job:device","run"],["run","card:copy","run"],["run","card:known","run"]],

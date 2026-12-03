@@ -485,8 +485,6 @@ import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-wo
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
-import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
-import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7314,14 +7312,6 @@ const operationTrials={
  "fpl-workshop-layers-of-a-tool-layers":{button:'workshop-layers-of-a-tool-trial',label:"四つの層の仕事を合わせる",success:"各層の役割を確かめました。",run:workshopLayersOfAToolTrials.layers.run,reference:workshopLayersOfAToolTrials.layers.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-layers-of-a-tool-path":{button:'workshop-layers-of-a-tool-trial',label:"台帳を読む依頼を順にたどる",success:"依頼と結果が層の間を通りました。",run:workshopLayersOfAToolTrials.path.run,reference:workshopLayersOfAToolTrials.path.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-layers-of-a-tool-replacements":{button:'workshop-layers-of-a-tool-trial',label:"内部を変えても同じ結果になる例を選ぶ",success:"上の層が頼る約束を守れました。",run:workshopLayersOfAToolTrials.replacements.run,reference:workshopLayersOfAToolTrials.replacements.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sum-and-carry-gates-truth":{button:'workshop-sum-and-carry-gates-trial',label:"和と繰り上がりの表を見る",success:"二つの出力を区別しました。",run:workshopSumAndCarryGatesTrials.truth.run,reference:workshopSumAndCarryGatesTrials.truth.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sum-and-carry-gates-products":{button:'workshop-sum-and-carry-gates-trial',label:"真理値表から積和形を選ぶ",success:"繰り上がる行の条件を式にまとめました。",run:workshopSumAndCarryGatesTrials.products.run,reference:workshopSumAndCarryGatesTrials.products.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sum-and-carry-gates-simplify":{button:'workshop-sum-and-carry-gates-trial',label:"短い式を全入力で比較する",success:"短い式が8通りとも一致しました。",run:workshopSumAndCarryGatesTrials.simplify.run,reference:workshopSumAndCarryGatesTrials.simplify.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-sum-and-carry-gates-build":{button:'workshop-sum-and-carry-gates-trial',label:"部品をつないで8通りで試す",success:"計数台が正しく動きました。",run:workshopSumAndCarryGatesTrials.build.run,reference:workshopSumAndCarryGatesTrials.build.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parts-of-a-computer-components":{button:'workshop-parts-of-a-computer-trial',label:"部品を役割に合わせる",success:"各部品をどうつなぐか説明できました。",run:workshopPartsOfAComputerTrials.components.run,reference:workshopPartsOfAComputerTrials.components.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parts-of-a-computer-trace":{button:'workshop-parts-of-a-computer-trial',label:"データ経路と命令の順をたどる",success:"途中の値と書く場所を確認できました。",run:workshopPartsOfAComputerTrials.trace.run,reference:workshopPartsOfAComputerTrials.trace.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parts-of-a-computer-storage":{button:'workshop-parts-of-a-computer-trial',label:"値を作る回路と値を保つ回路を比べる",success:"合図で値が変わる理由が分かりました。",run:workshopPartsOfAComputerTrials.storage.run,reference:workshopPartsOfAComputerTrials.storage.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-parts-of-a-computer-history":{button:'workshop-parts-of-a-computer-trial',label:"計算機の部品と構成の変化を照合する",success:"計算機の歴史と部品の役割をつなげられました。",run:workshopPartsOfAComputerTrials.history.run,reference:workshopPartsOfAComputerTrials.history.reference,draw:drawNoticeLogicTable},
 
 
 
