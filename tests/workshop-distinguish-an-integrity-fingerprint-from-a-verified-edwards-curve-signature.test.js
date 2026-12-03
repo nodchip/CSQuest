@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {signedDispatchVerification} from '../src/workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature.js';
@@ -36,4 +37,19 @@ test('the public Ed25519 signature from RFC 8032 validates only against the exam
   'e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b','hex');
  assert.equal(verify(null,Buffer.alloc(0),publicKey,signature),true);
  assert.equal(verify(null,Buffer.from('East Dock'),publicKey,signature),false);
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature";
+ const trials=[[[["run"],"送り主はこの確認だけでは分からない"],[["method:signature","run"],"確かめた係の鍵で合う"],[["method:covered","run"],"読むための鍵"]],[[["run"],"元の札に付いた印が合う"],[["message:different","run"],"この本文の印とは合わない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

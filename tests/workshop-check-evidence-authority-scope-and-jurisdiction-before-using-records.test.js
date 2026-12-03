@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {forensicEvidenceRules} from '../src/workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records";
+ const trials=[[[["run"],"日と目的が許しの札に揃う"],[["paper:other","run"],"保管場所と資料が許しの札の外"],[["paper:more","run"],"許された日が違う"]],[[["run"],"照合に使った方法"],[["place:elsewhere","run"],"支流の提出の決まり"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

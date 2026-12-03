@@ -89,9 +89,10 @@ for (const line of read('docs/adventure-curriculum-assessment.csv').split(/\r?\n
 
 const modern = /CC\s*(?:BY|0)\b(?:[-‐–][A-Z]+)*|Hundt|ロボット|有給インターン|JavaScript|TypeScript|Python|GitHub|PostgreSQL|MongoDB|Snowflake|Cambridge Analytica|ブダペスト条約|欧州連合|米国司法省|米国最高裁|米国著作権局|ベルモント・レポート|ベルヌ条約|スマートフォン|iモード|コンピューター|プリム法|参照渡し|値渡し|シミュレーション|\b(?:SQL|HTTPS?|URL|TCP|UDP|IPv[46]|JSON|HTML|CSS|IEEE|NIST|ISO|WCAG|GDPR|EU|FTC|HIPAA|Git|OpenGL|Facebook|Netflix|Docker|Kubernetes|React|Node\.js|Linux|CERN|NCSA|ARPANET|Mosaic|Amazon|Google|Microsoft|Oracle|Apple|Web|FUTEX_WAIT|FUTEX_WAKE|EAGAIN|POSIX|REST|CFAA|TRIPS|WIPO|ReDigi|UsedSoft|ASCII|Unicode|Android(?: Studio)?|iOS|Kotlin|Swift|Xcode|Lua|SDK|CSV|API|MIT|GET|POST|OAuth|PyTorch|Rust|UUID|Java|ACM)\b|(?:らの研究|らの論文|年の論文)/gu;
 const absolute = /必ず|すべて|全て|どんな場合でも|常に|一切|だけで十分|確認しなくてよい|無視する|調べなくてよい|必要はない/u;
+const technicalTerms = /Transformer|電子計算機|アクチュエーター|アナログ|デッドゾーン|モーター|ログイン|可用性|暗号化|ビルド|バッファ|データベース|メモリ|クラウド|ネットワーク|サーバー|アルゴリズム|CPU|GPU|FAT12|SHA-256|ML-KEM|TLS|UTXO|ChaCha20|AES-GCM|Ed25519|X25519|ノンス|トークン|キャッシュ|ライセンス|GPL|OSI|x86-64/gu;
 const length = text => [...text.replace(/\s/gu, '')].length;
 const modernTerms = values => [...new Set(values.filter(text => typeof text === 'string')
-  .flatMap(text => [...text.matchAll(modern)].map(match => match[0])))];
+  .flatMap(text => [...text.matchAll(modern), ...text.matchAll(technicalTerms)].map(match => match[0])))];
 function referenceTexts(value) {
   if (typeof value === 'string') return [value];
   if (!value || typeof value !== 'object') return [];
@@ -167,7 +168,7 @@ for (const definition of [...questDefinitions.values(), gatheringQuest]) {
   const experimentTopics = staticScenes.length ? areas.filter(area => techAreas[area]).map(area => techAreas[area]) : [];
   const speech = modernTerms([quest?.intro, quest?.dialogue]);
   const adventureTerms = modernTerms([
-    title, quest?.goal, quest?.briefing, quest?.endingAlt, quest?.resultTitle, quest?.resultThanks,
+    title, quest?.title, quest?.goal, quest?.briefing, quest?.endingAlt, quest?.resultTitle, quest?.resultThanks,
     ...scenes.flatMap((scene, i) => {
       const experiment = experiments[i];
       return experiment ? [experiment.prompt, ...Object.values(experiment.controls)] : [

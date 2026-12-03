@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cryptographyThreeViews} from '../src/workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key";
+ const trials=[[[["run"],"どれだけ手間がかかるか"],[["record:instructions","run"],"どの札と鍵を渡すか"],[["record:people","run"],"誰が何の鍵を持ち"]],[[["run"],"鍵を使う係だけ"],[["design:secret","run"],"別の係の記録がない"],[["design:public","key:notice","run"],"広場の人にも見える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

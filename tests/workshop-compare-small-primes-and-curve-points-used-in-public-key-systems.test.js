@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {primeAndCurveBasics} from '../src/workshop-compare-small-primes-and-curve-points-used-in-public-key-systems.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-small-primes-and-curve-points-used-in-public-key-systems";
+ const trials=[[[["run"],"掛け合わせた札 55"],[["pair:different","run"],"掛け合わせた札 21"],[["pair:notPrime","run"],"別の数で割れる札があった"]],[[["run"],"横と縦から出た余り 1と1"],[["work:twice","run"],"次の印 6、3"],[["mark:other","work:check","run"],"横と縦から出た余り 9と9"],[["mark:wrong","run"],"地図に乗る印か 乗らない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

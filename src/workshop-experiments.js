@@ -88,6 +88,14 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {secHarborIncidentResolution} from './workshop-sec-harbor-incident-resolution.js';
+import {secHarborScope} from './workshop-sec-harbor-scope.js';
+import {secHarborProtectedRecords} from './workshop-sec-harbor-protected-records.js';
+import {secSealStandards} from './workshop-sec-seal-standards.js';
+import {secCryptographicEvidence} from './workshop-sec-cryptographic-evidence.js';
+import {secCryptoChoices} from './workshop-sec-crypto-choices.js';
+import {secSealedLetters} from './workshop-sec-sealed-letters.js';
+import {secCryptoCounting} from './workshop-sec-crypto-counting.js';
 import {seLampTypes} from './workshop-se-lamp-types.js';
 import {seLimitsAndProof} from './workshop-se-limits-and-proof.js';
 import {seFormalFerry} from './workshop-se-formal-ferry.js';
@@ -991,6 +999,14 @@ const experiments = {
   ...seFormalFerry,
   ...seLimitsAndProof,
   ...seLampTypes,
+  ...secCryptoCounting,
+  ...secSealedLetters,
+  ...secCryptoChoices,
+  ...secCryptographicEvidence,
+  ...secSealStandards,
+  ...secHarborProtectedRecords,
+  ...secHarborScope,
+  ...secHarborIncidentResolution,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {verifiedCryptographicBlocks} from '../src/workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash.js';
@@ -49,4 +50,19 @@ test('the authenticated-encryption and HMAC examples reproduce their public test
  assert.throws(()=>open(damaged));
  const mac=createHmac('sha256',Buffer.alloc(20,0x0b)).update('Hi There').digest('hex');
  assert.equal(mac,'b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7');
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash";
+ const trials=[[[["run"],"送り手や書き換えの有無は、この準備だけでは確かめられない"],[["seal:joined","run"],"届いた札と印が合うか"],[["seal:fingerprint","run"],"誰が付けたかは分からない"],[["seal:shared","run"],"同じ鍵を持つ相手の印"]],[[["run"],"初回なので開いて受け取る"],[["letter:other","run"],"手紙は受け付けない"],[["letter:repeat","run"],"前に受け取った控えと同じなので使わない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

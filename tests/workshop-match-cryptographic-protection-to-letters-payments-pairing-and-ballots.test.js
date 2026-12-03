@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cryptographicApplicationGoals} from '../src/workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots";
+ const trials=[[[["run"],"旅人から窓口までの便"],[["use:letter","run"],"手紙を作った人から、指定した受取人まで"],[["use:bind","run"],"目の前の台に書かれた印"]],[[["run"],"同じ札を使った記録"],[["use:vote","run"],"どこに入れたか"],[["use:hidden","run"],"見つかった手紙を読まれない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

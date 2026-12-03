@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chainOfCustodyAndExpertEvidence} from '../src/workshop-document-evidence-custody-from-collection-through-disposal-and-testimony.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-document-evidence-custody-from-collection-through-disposal-and-testimony";
+ const trials=[[[["run"],"まだ控えがない"],[["discard","run"],"保管の指示の確認が必要"],[["record","run"],"係、時刻、帳面の印がある"],[["transfer","run"],"二人の係、渡した写しの印がある"],[["keep","run"],"指定した期日まで保持"],[["pending","run"],"預かったまま"],[["approved","run"],"担当と結果を記録"]],[[["run"],"未確認"],[["checked","run"],"照合で一件の違いを確認した"],[["reason","run"],"時計のずれが分からない"],[["who","run"],"受け渡しの係しか分からない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

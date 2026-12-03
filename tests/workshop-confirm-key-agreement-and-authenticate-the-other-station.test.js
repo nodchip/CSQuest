@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {authenticatedKeyAgreement} from '../src/workshop-confirm-key-agreement-and-authenticate-the-other-station.js';
@@ -36,4 +37,19 @@ test('each side of the X25519 example obtains the same shared value',()=>{
  const fromWest=diffieHellman({privateKey:west.privateKey,publicKey:east.publicKey});
  assert.equal(fromEast.length,32);
  assert.deepEqual(fromEast,fromWest);
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-confirm-key-agreement-and-authenticate-the-other-station";
+ const trials=[[[["run"],"西から受け取った札"],[["side:west","run"],"東から受け取った札"],[["side:both","run"],"同じ長さの同じ結果"]],[[["run"],"西の係かどうかは確認していない"],[["proof:also","run"],"西の係のものと確かめた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

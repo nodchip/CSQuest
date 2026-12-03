@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defendEvidenceIntegrity} from '../src/workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records";
+ const trials=[[[["run"],"ない番号 2"],[["which:paired","run"],"時計のずれは未確認"],[["which:protected","run"],"三件ともある"]],[[["run"],"ない番号を記す"],[["alarm:stop","run"],"最後に届いた控えを保全"],[["alarm:clock","run"],"時計のずれを調べ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

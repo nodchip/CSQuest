@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cryptographicThreatReview} from '../src/workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results";
+ const trials=[[[["run"],"用途と依頼を照らし合わせて受け取る"],[["letter:changed","run"],"受付を止めて調べる"]],[[["run"],"同じ印が含まれる組 8通り"],[["count:three","run"],"同じ印が含まれる組 176通り"]],[[["run"],"用途と検査の控え"],[["report:time","run"],"同じ条件で点検"],[["report:part","run"],"結果が確認できるまで手紙を渡さない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

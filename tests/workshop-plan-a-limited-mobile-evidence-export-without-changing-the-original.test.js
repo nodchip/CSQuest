@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mobileEvidenceCollectionPlan} from '../src/workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original";
+ const trials=[[[["run"],"朝に板に残っていた"],[["record:archive","run"],"板の時刻と揃っていない"],[["record:locked","run"],"確認の範囲に含めない"]],[[["run"],"朝の板に出発"],[["source:second","run"],"昼の棚に到着"],[["source:both","run"],"朝の板に出発、昼の棚に到着"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

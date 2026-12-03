@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {historicalPuzzleCiphers} from '../src/workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions";
+ const trials=[[[["run"],"できた札 水、水、風、火"],[["rule:perm","run"],"同じ数の同じ印が残ったか 残った"],[["word:second","run"],"できた札 木、水、風、水"]],[[["run"],"入れ替えた札 火、風、水、火"],[["pair:ends","run"],"火の札の枚数 2枚"]],[[["run"],"戻った札 火、火、木、風"],[["trial:two","run"],"同じ印が繰り返す場所 最初の二つ"],[["trial:perm","run"],"同じ印が繰り返す場所 最後の二つ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

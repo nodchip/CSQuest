@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readOnlyDiskEvidence} from '../src/workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-recover-a-permitted-note-from-a-verified-training-disk-image";
+ const trials=[[[["run"],"読んだ行 2行"],[["item:west","run"],"読んだ行 1行"],[["item:other","run"],"調べる許しがない"]],[[["run"],"「再開」を含む行 0件"],[["place:all","run"],"東の掲示の帳面の2行目：09:12"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reviewOwnedLoopbackTraffic} from '../src/workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-record-the-length-and-order-of-owned-loopback-ferry-messages";
+ const trials=[[[["run"],"工房の道具だけ"],[["range:desk","run"],"旅人の手紙は対象外"],[["range:order","run"],"本文を残さず"]],[[["run"],"到着順3 案内、長さ13"],[["keep:notice","run"],"到着順1 案内、長さ18"],[["keep:check","run"],"到着順2 照会、長さ11"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

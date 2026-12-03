@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ferrySecretAndPublicKeys} from '../src/workshop-choose-which-party-holds-the-key-for-a-private-ferry-message.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-which-party-holds-the-key-for-a-private-ferry-message";
+ const trials=[[[["run"],"東と西だけが同じ鍵"],[["way:receiver","run"],"西だけが持つ対の鍵"],[["way:registry","run"],"西の鍵の印と合っている"]],[[["run"],"西だけが開ける封"],[["goal:sender","run"],"前に確かめた控えと照らし合わせる"],[["goal:minimum","run"],"封の外の宛先、残す期間"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
