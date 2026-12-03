@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopUseTheRightViewOfAFileTrials} from '../src/workshop-use-the-right-view-of-a-file.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-use-the-right-view-of-a-file";
+ const trials=[[[["run"],"返事 節の途中からは開けない"],[["start:boundary","run"],"開いて読めた印 木麦蜜薪"]],[[["write","run"],"手元の頁 木茶塩薪、原本 木麦蜜薪"],[["shared","write","flush","run"],"手元の頁 木茶塩薪、原本 木茶塩薪"]],[[["run"],"読めたこと 織り場が作業中"],[["place:devices","run"],"読めたこと 道具が二つある"],[["place:bench","run"],"読めたこと 作業中の目印"]],[[["run"],"明日読めるか 読めない"],[["keep:archive","run"],"明日読めるか 読める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
