@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopProgramToolsTrials} from '../src/workshop-program-tools.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-program-tools";
+ const trials=[[[["run"],"計算結果 20"],[["tool:punch","run"],"帯に入る刻み 2 1 2 1 3 3 4"],[["tool:check","run"],"掛け算に使うのはどちらも数"],[["tool:copy","run"],"数を一つ受け取り、数を一つ返す"]],[[["run"],"受け取った数 ×（２ ＋ ３）"],[["format:branches","run"],"外側は掛け算"],[["format:band","run"],"帯を機械へ渡した結果 20"],[["format:crate","run"],"箱から巻物を開き、４を渡した結果 20"]],[[["run"],"掛け算に使うのはどちらも数"],[["sample:wrong","run"],"「はい」は掛け算に使えない"],[["sample:missing","run"],"受け取っていない数を使っている"]],[[["run"],"元の帯 20、刻み 7個、短くした帯 20、刻み 4個"],[["amount:7","run"],"元の帯 35、刻み 7個、短くした帯 35、刻み 4個"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

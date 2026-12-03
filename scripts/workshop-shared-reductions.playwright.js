@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの枝で同じ計算を一度だけ行う/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-shared-reductions-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-shared-reductions-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='share an argument graph node and compare lazy and eager evaluation';
-   await answer([0]);await mustShow('実際に計算する回数');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('shared evaluation counted every use');
-   await choice(0).click();await answer([1]);await mustShow('初めて使うときの答えを控える');await check();
-   await answer([2,3,0]);await mustShow('最初に必要になった');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('graph read value before reducing shared node');
-   for(const index of [2,3,0])await choice(index).click();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('shared graph chain not saved');
-   await answer([0,3]);await mustShow('節の値 5 を読む');await check();
-   await answer([0]);await mustShow('10 と 14');await check();
-   await answer([2]);await mustShow('別の節を二つ作る');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('グラフ簡約'))throw Error('lesson missing');
+   const id="workshop-shared-reductions",lesson="グラフ簡約では、同じ引数を読む二本の枝を一つの節につなぎます",trials=[[[["run"],"仕事の答え 10、札の式を計算した回数 1回"],[["method:name","run"],"札の式を計算した回数 2回"],[["method:need","run"],"札の式を計算した回数 1回"],[["method:eager","use:constant","run"],"仕事の答え 7、札の式を計算した回数 1回"],[["method:need","run"],"仕事の答え 7、札の式を計算した回数 0回"]],[[["right:far","run"],"札の式を計算した回数 2回"],[["right:near","run"],"札の式を計算した回数 1回"]],[[["run"],"仕事の答え 10"],[["input:four","run"],"仕事の答え 14"]],[[["run"],"札の式を計算した回数 1回"],[["copies:separate","run"],"札の式を計算した回数 2回"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-shared-reductions.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("同じ式を二枚に写すと二度手が掛かるのね。一枚に答えを残せば、もう片方もすぐ読めるわ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -44,17 +44,20 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='distinguish observations and recovery';
-   await answer([0]);await mustShow('分類は重なる');await check();
+   await answer([0]);await mustShow('別の札に付いて届く');await check();
    await answer([0]);await mustShow('記録のない部分');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('estimate was treated as confirmed');
-   await choice(0).click();await answer([1]);await mustShow('推計と確認数');
-   if(await report.getByRole('table',{name:'2017年の英国の医療サービスへの影響'}).getByRole('rowheader').count()!==2)throw Error('outage evidence missing');await check();
+   await choice(0).click();await answer([1]);await mustShow('見積もりと確認数');
+   if(await report.getByRole('table',{name:'川沿いの診療所から集めた予約の控え'}).getByRole('rowheader').count()!==2)throw Error('outage evidence missing');await check();
    await answer([2]);await mustShow('代わりの手段');await check();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('plan not saved');
    await trial();await mustShow('予定を重ねて入れない');await check();
    await answer([0]);await mustShow('別の環境');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('元の台帳を段階的に戻す'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('6,912件'))throw Error('reference figures missing');
+   await p.locator('#success-dialog details').filter({hasText:'出典'}).locator('summary').click();
+   if(await p.getByRole('link',{name:'英国会計検査院による2017年のNHSへの影響調査'}).getAttribute('href')!=='https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/')throw Error('reference missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

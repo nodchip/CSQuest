@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/灯りの札から動く手順を選ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-lamp-dispatch-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-lamp-dispatch-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare overload and virtual method dispatch';
-   await answer([0]);await mustShow('参照先は同じMoonLamp');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('upcast replacement advanced');
-   await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('upcast choice not saved');
-   await trial();await mustShow('上位型で使える');await check();
-   await answer([1]);await mustShow('inspect:moon');await mustShow('inspect:lamp');await check();
-   await answer([0]);await mustShow('仮想メソッドの実装');await check();
-   await answer([2]);await mustShow('一方が全体で優れず曖昧');await check();
-   await answer([0]);await mustShow('Echo<T>');
-   if(await report.getByRole('table',{name:'複数の型に対する四つの仕組み'}).getByRole('rowheader').count()!==4)throw Error('polymorphism modes missing');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('オーバーロード'))throw Error('lesson missing');
+   const id="workshop-lamp-dispatch",lesson="多相性には、共通の型変数を使うパラメータ多相、上位型の約束で下位型を扱うサブタイプ多相、同名の手順を選ぶオーバーロード、型変換などがあります",trials=[[[["run"],"札の書き方 普通の灯り、台に残った灯り 月の灯り"],[["visitor:fireFire","run"],"札の書き方 月の灯り"]],[[["run"],"開いた点検帳 普通の灯りの帳面"],[["visitor:fireFire","run"],"開いた点検帳 月の灯りの帳面"]],[[["run"],"鳴った合図 普通の灯りの音"],[["lamp:fire","run"],"札を見て開いた点検帳 普通の灯りの帳面、鳴った合図 月の灯りの音"]],[[["run"],"普通の桁をそのまま受け取る道具"],[["case:wide","run"],"大きな桁をそのまま受け取る道具"],[["case:only","run"],"大きな桁に写して受け取る道具"],[["case:pair","run"],"一つに決められない"]],[[["run"],"返った札 数 2"],[["task:copyText","run"],"返った札 言葉 月"],[["task:light","run"],"受け取った灯り 月の灯り"],[["task:inspect","run"],"開いた点検帳 月の灯りの帳面"],[["task:measure","run"],"写した数 2"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-lamp-dispatch.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("札を替えると開く帳面が変わって、音は台に置いた灯りで決まるんだね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

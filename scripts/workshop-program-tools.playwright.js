@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,40 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一枚の巻物から計算と説明書を作る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-program-tools-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-program-tools-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='run program-processing tools and build a postorder optimization';
-   await answer([1]);await mustShow('コンパイラは実行する前');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('tools returned the same output');
-   await choice(1).click();
-   await answer([0]);await mustShow('命令バイト 2 1 2 1 3 3 4');await check();
-   await answer([1]);await mustShow('glow(4) の結果は 20');await check();
-   await answer([2]);await mustShow('未定義の名前 m');await check();
-   await answer([0,2,3]);await mustShow('初めに枝をたどり');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 4'))throw Error('invalid optimization order accepted');
-   for(const index of [0,2,3])await choice(index).click();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('optimization ordering not saved');
-   await answer([0,3]);await mustShow('2 1 5 4');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('中間コード'))throw Error('lesson missing');
+   const id="workshop-program-tools",lesson="インタプリタは式を実行し、コンパイラは別の形式に変換します",trials=[[[["run"],"計算結果 20"],[["tool:punch","run"],"帯に入る刻み 2 1 2 1 3 3 4"],[["tool:check","run"],"掛け算に使うのはどちらも数"],[["tool:copy","run"],"数を一つ受け取り、数を一つ返す"]],[[["run"],"受け取った数 ×（２ ＋ ３）"],[["format:branches","run"],"外側は掛け算"],[["format:band","run"],"帯を機械へ渡した結果 20"],[["format:crate","run"],"箱から巻物を開き、４を渡した結果 20"]],[[["run"],"掛け算に使うのはどちらも数"],[["sample:wrong","run"],"「はい」は掛け算に使えない"],[["sample:missing","run"],"受け取っていない数を使っている"]],[[["run"],"元の帯 20、刻み 7個、短くした帯 20、刻み 4個"],[["amount:7","run"],"元の帯 35、刻み 7個、短くした帯 35、刻み 4個"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-program-tools.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("帯を短くしても、４を渡すと20、７を渡すと35。渡す数が変わっても同じ答えが出たわ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

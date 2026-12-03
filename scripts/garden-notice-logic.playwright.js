@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,47 +28,47 @@ async page=>{
     }
     throw Error('notice group missing');
    };
-   const quest=p.getByRole('button',{name:/庭の配達の知らせを条件の札にする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#garden-notice-logic-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('notice logic overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#garden-notice-logic-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="garden-notice-logic",lesson="真理値表で、式の括弧や結び方が同じ値を返すか調べられます",trials=[[[["run"],"札の返事 配達する"],[["rule:both","run"],"札の返事 配達を見送る、配達係の決まり 配達する"],[["day:rain","rule:anyWeather","run"],"札の返事 配達する、配達係の決まり 配達を見送る"],[["rule:either","run"],"札の返事 配達を見送る"]],[[["run"],"二つの入口が同じ状態か 同じ"],[["day:broken","run"],"水路が通れるのに門が閉じている"],[["day:leave","run"],"約束を破ったか 破っていない、二つの入口が同じ状態か 違う"],[["day:shut","run"],"約束を破ったか 破っていない"]],[[["run"],"八通りとも二枚の返事が同じ"],[["rules:omission","run"],"二枚の返事が違う日 2通り"]],[[["run"],"どの村にも担当がいるか いる、全村を受け持つ一人がいるか いない"],[["roster:shared","run"],"全村を受け持つ一人がいるか いる"]],[[["run"],"担当が誰もいない村 東の村"],[["roster:full","run"],"担当が誰もいない村 なし"]],[[["run"],"北と南の担当 いる、村全体の担当 いる"],[["roster:east","run"],"北と南の担当 いる、村全体の担当 いない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='propositional logic';
-   await answer(2);await mustShow('かっこの位置で条件の効く範囲');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('rain rule advanced');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(1);await mustShow('この条件だけでは求められません');
-   const implication=report.getByRole('table',{name:'含意と同値の真理値表'});
-   if((await implication.getByRole('columnheader').allTextContents()).join('|')!=='P,Q|含意|同値')throw Error('implication headers missing');
-   await choice(1).click();await answer(0);
-   await answer(1);await mustShow('010、100、110');
-   const values=report.getByRole('table',{name:'配達条件 D の真理値表'});
-   if(await values.getByRole('rowheader').count()!==8)throw Error('three-variable table missing rows');
-   await choice(1).click();await choice(2).click();await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('normal form was not saved');
-   await trial();await check();
-   stage='predicate logic and scope';
-   await answer(0);await mustShow('共通の係がいる式は 偽');
-   await choice(0).click();await answer(1);
-   await answer(2);await mustShow('東が反例');
-   await choice(2).click();await answer(0);
-   await answer(0);await mustShow('式にない東');
-   await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('連言は 真。全村の条件は 偽');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('真理値表'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-garden-notice-logic.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("北も南も東も、誰が届けるのか分かるね。これで安心して荷を渡せるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

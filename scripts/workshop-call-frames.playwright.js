@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -49,10 +49,13 @@ async page=>{
    stage='compare native frame state, control return, and lexical links';
    await answer([1]);await mustShow('まず outer に戻ります');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('returned past the immediate caller');
+   stage='verify returning to the immediate caller';
    await choice(1).click();await answer([0]);await mustShow('main に復帰');await check();
+   stage='preserve the selected rule across reload';
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('frame pointer decision not saved');
    await trial();await mustShow('lea rbp, [rsp + 48]');await check();
+   stage='distinguish the caller from the enclosing scope';
    await answer([2]);await mustShow('read → outer');await mustShow('read → helper');await check();
    await answer([0]);await mustShow('10 を読む');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('スタック'))throw Error('lesson missing');
@@ -65,7 +68,7 @@ async page=>{
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});
-  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
+  }catch(error){results.push({width,ok:false,stage,view:(await p.locator('h1,h3').allTextContents()).slice(0,4),error:String(error),errors});}
   finally{await context.close();}
  }
  return {ok:results.every(result=>result.ok),results};

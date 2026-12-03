@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSharedReductionsTrials} from '../src/workshop-shared-reductions.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-shared-reductions";
+ const trials=[[[["run"],"仕事の答え 10、札の式を計算した回数 1回"],[["method:name","run"],"札の式を計算した回数 2回"],[["method:need","run"],"札の式を計算した回数 1回"],[["method:eager","use:constant","run"],"仕事の答え 7、札の式を計算した回数 1回"],[["method:need","run"],"仕事の答え 7、札の式を計算した回数 0回"]],[[["right:far","run"],"札の式を計算した回数 2回"],[["right:near","run"],"札の式を計算した回数 1回"]],[[["run"],"仕事の答え 10"],[["input:four","run"],"仕事の答え 14"]],[[["run"],"札の式を計算した回数 1回"],[["copies:separate","run"],"札の式を計算した回数 2回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

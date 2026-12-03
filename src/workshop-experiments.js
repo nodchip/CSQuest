@@ -88,6 +88,12 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {workshopProgramToolsPlay} from './workshop-program-tools-play.js';
+import {workshopSharedReductionsPlay} from './workshop-shared-reductions-play.js';
+import {workshopLampDispatchPlay} from './workshop-lamp-dispatch-play.js';
+import {valleyRecoveryPlay} from './valley-recovery-play.js';
+import {observatoryLensPlay} from './observatory-lens-play.js';
+import {gardenNoticePlay} from './garden-notice-play.js';
 import {observatoryPenaltyPlay} from './observatory-penalty-play.js';
 import {workshopTypeRulesPlay} from './workshop-type-rules-play.js';
 import {workshopMatchingToolsPlay} from './workshop-matching-tools-play.js';
@@ -1045,6 +1051,12 @@ const experiments = {
   ...workshopMatchingToolsPlay,
   ...workshopTypeRulesPlay,
   ...observatoryPenaltyPlay,
+  ...gardenNoticePlay,
+  ...observatoryLensPlay,
+  ...valleyRecoveryPlay,
+  ...workshopLampDispatchPlay,
+  ...workshopSharedReductionsPlay,
+  ...workshopProgramToolsPlay,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

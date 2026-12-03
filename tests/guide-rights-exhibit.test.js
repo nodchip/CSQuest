@@ -10,7 +10,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.equal(trials.digital.run([2]).ok,false);
  assert.equal(trials.classify.run([2,0,3,1]).plot.rows.length,4);
  assert.equal(trials.classify.run([0,2,3,1]).ok,false);
- assert.match(trials.emblem.run([1]).lines[0],/商標/);
+ assert.match(trials.emblem.run([1]).lines[0],/どこの工房の品.*絵を写して配れる/);
+ assert.match(newEntrances['guide-rights-exhibit'].lesson,/著作権.*特許.*商標.*営業秘密/);
  assert.match(trials.publication.run([2]).lines[0],/独立して作った/);
 });
 

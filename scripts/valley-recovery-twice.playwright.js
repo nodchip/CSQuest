@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/復旧の途中で止まった台帳を戻す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#valley-recovery-twice-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#valley-recovery-twice-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='recover the ledger twice';
-   await answer([0]);await mustShow('どの取引を取り消すか');await check();
-   await answer([0,1,2]);await mustShow('ログの履歴を作り直して');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('reversed recovery order advanced');
-   for(const i of [0,1,2])await choice(i).click();
-   await choice(1).focus();await p.keyboard.press('Space');await choice(0).click();await choice(2).click();await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('recovery order not saved');
-   await trial();await mustShow('分析、履歴を再現するREDO');await check();
-   await answer([1]);await mustShow('適用済みのログは飛ばし');await check();
-   await answer([2]);await mustShow('20／60');
-   if(await report.getByRole('table',{name:'二度目の復旧の値と頁LSN'}).getByRole('rowheader').count()!==5)throw Error('repeat recovery states missing');
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('補償ログ'))throw Error('lesson missing');
+   const id="valley-recovery-twice",lesson="ARIES は完了したチェックポイントとログを分析し、REDO で障害までの履歴を再現し、UNDO で未確定の変更を取り消します",trials=[[[["run"],"どちらが済んだか分からない"],[["clue:copies","run"],"甲の仕事だけ完了の印が残る"]],[[["before:undo","run"],"先に残った控えを調べる必要がある"],[["before:review","next:undo","last:replay","run"],"頁は控えと合う。済まなかった仕事が残る"],[["next:replay","last:undo","run"],"済まなかった仕事を戻し始めた"]],[[["run"],"Bの頁に入った最後の控え まだない"],[["length:2","run"],"Aの頁に残った数 12、Bの頁に残った数 20"],[["length:3","run"],"Bの頁に残った数 25"],[["length:4","run"],"Bの頁に残った数 28"]],[[["run"],"Bの頁に残った数 20、二度目の復旧 途中"],[["length:10","run"],"Bの頁に残った数 28"],[["length:11","run"],"Bの頁に残った数 25"],[["length:13","run"],"Aの頁に残った数 12、Bの頁に残った数 20、二度目の復旧 完了"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-valley-recovery-twice.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("二度暗くなったのに、前に戻したところが控えで分かったわ。今度は安心して帳面を閉じられる。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

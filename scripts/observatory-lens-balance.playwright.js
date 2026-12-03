@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,46 +28,47 @@ async page=>{
     }
     throw Error('lens group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの腕でレンズの釣り合いを取る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-lens-balance-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('lens exercise overflow');
-   };
-   const report=p.locator('#observatory-lens-balance-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase+'; got '+await report.innerText());
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-lens-balance",lesson="最適化では近くの局所最小値と全体の大域最小値を区別します",trials=[[[["run"],"ぼやけ 24"],[["mark:center","run"],"ぼやけ 0"],[["mark:right","run"],"ぼやけ 24"]],[[["mark:-1","run"],"高さ -0.4167"],[["mark:0","run"],"高さ 0"],[["mark:2","run"],"高さ -2.6667"]],[[["run"],"1歩目 横 2・奥 2、ぼやけ 4"],[["step:0.75","run"],"1歩目 横 6・奥 6、ぼやけ 36"]],[[["run"],"合計が６か 合計 8"],[["way:balance","run"],"腕を保つ重りの量 24"],[["way:reverse","run"],"腕を保つ重りの量 36"]],[[["run"],"必要な重り 72"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"必要な重り 24"],[["x:6","run"],"必要な重り 36"]],[[["run"],"必要な重り 72"],[["x:2","run"],"必要な重り 36"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"横の腕が３を越える"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='convexity, minima and descent';
-   await answer(1);await mustShow('凸関数の値は直線以下');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('inverse convexity advanced');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(0);await mustShow('−5/12');await mustShow('−8/3');
-   await choice(0).click();await choice(1).click();await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('minimum was not saved');
-   await trial();await check();
-   await answer(1);await mustShow('誤差 4');await mustShow('誤差 36');
-   const steps=report.getByRole('table',{name:'刻み幅と調整後の誤差'});
-   if((await steps.getByRole('columnheader').allTextContents()).join(',')!=='歩数,幅 1/4,幅 3/4')throw Error('descent comparison headers missing');
-   await mustShow('512.25');
-   await choice(1).click();await answer(2);
-   stage='constraints and boundary';
-   await answer(0);await mustShow('許される方向 (1,−1)');
-   await choice(0).click();await answer(1);
-   await answer(2);await mustShow('費用は 24');await mustShow('72 と 36');
-   await choice(2).click();await answer(0);
-   await answer(1);await mustShow('範囲の端に最小点');
-   await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('端 (3,3) の費用は 27');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('未定乗数法'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-observatory-lens-balance.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("大きく動かせば早く合うと思っていたけど、小さく調整した方がよく見えたね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

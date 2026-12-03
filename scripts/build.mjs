@@ -1,7 +1,8 @@
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
-import {relative} from 'node:path';
+import {relative, resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {newEntrances} from '../src/new-entrances.js';
 import {lessonBundles} from './lesson-bundles.mjs';
 
@@ -42,6 +43,21 @@ const outputName=file=>relative(out,file).replaceAll('\\','/');
 const lessonFiles=Object.fromEntries(outputs.filter(([,meta])=>meta.entryPoint?.startsWith('lesson:')||meta.entryPoint?.startsWith('view:'))
   .map(([file,meta])=>[meta.entryPoint.replace(/^lesson:/,''),outputName(file)]));
 if(!appEntry||Object.keys(lessonFiles).length!==entries.length)throw new Error('Incomplete lesson build');
+// Evaluate the emitted lessons to catch missing imports after separating them
+// from the main bundle. View modules use the browser and are checked there.
+for(const [id,file] of Object.entries(lessonFiles)){
+  if(id.startsWith('view:'))continue;
+  try{
+    const {quest,operationTrials}=await import(pathToFileURL(resolve(out,file)).href);
+    for(const {operationTrial} of quest.scenarios){
+      if(operationTrial&&typeof operationTrials[operationTrial]?.run!=='function'){
+        throw new Error(`Missing operation trial: ${operationTrial}`);
+      }
+    }
+  }catch(error){
+    throw new Error(`Unable to load lesson ${id}`,{cause:error});
+  }
+}
 await writeFile(`${out}/lesson-modules.json`,JSON.stringify(lessonFiles));
 
 const currentOutputs=new Set(outputs.map(([file])=>outputName(file)));

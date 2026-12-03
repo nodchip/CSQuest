@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {noticeImplies,deliveryTruth,keeperQuantifiers,noticeLogicTrials} from '../src/garden-notice-logic.js';
@@ -32,5 +33,20 @@ test('証明と数え方の二件のあとに開き、六つの場面の条件�
  assert.equal(newEntrances[id].scenarios.length,trials.length);
  for(const [stage,trial] of trials.entries())for(const selection of [[],[0],[1],[2],[3],[0,1],[1,1]]){
   assert.equal(trial.run(selection).ok,checkNewEntrance(id,stage,selection));
+ }
+});
+
+test('trial results determine advancement',()=>{
+ const id="garden-notice-logic";
+ const trials=[[[["run"],"札の返事 配達する"],[["rule:both","run"],"札の返事 配達を見送る、配達係の決まり 配達する"],[["day:rain","rule:anyWeather","run"],"札の返事 配達する、配達係の決まり 配達を見送る"],[["rule:either","run"],"札の返事 配達を見送る"]],[[["run"],"二つの入口が同じ状態か 同じ"],[["day:broken","run"],"水路が通れるのに門が閉じている"],[["day:leave","run"],"約束を破ったか 破っていない、二つの入口が同じ状態か 違う"],[["day:shut","run"],"約束を破ったか 破っていない"]],[[["run"],"八通りとも二枚の返事が同じ"],[["rules:omission","run"],"二枚の返事が違う日 2通り"]],[[["run"],"どの村にも担当がいるか いる、全村を受け持つ一人がいるか いない"],[["roster:shared","run"],"全村を受け持つ一人がいるか いる"]],[[["run"],"担当が誰もいない村 東の村"],[["roster:full","run"],"担当が誰もいない村 なし"]],[[["run"],"北と南の担当 いる、村全体の担当 いる"],[["roster:east","run"],"北と南の担当 いる、村全体の担当 いない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
  }
 });

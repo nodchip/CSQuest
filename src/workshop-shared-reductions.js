@@ -134,3 +134,14 @@ export const workshopSharedReductionsTrials={
   '実行中に同じ場所に値を残せるかどうかで、計算した回数が変わります。',
  ],identity),
 };
+
+export function tryNoteReadings(use,method,{seed,twoNotes=false}={}){
+ if(twoNotes){
+  const [total,calculations]=separate();
+  return [['二つの机の合計',total],['札の式を計算した回数',calculations+'回'],['先に求めた答えを右で使えたか','使えない']];
+ }
+ const body=use==='twice'?twice:constant;
+ const reading=seed===undefined?evaluate(body,method):evaluate(body,method,namedArgument,{seed});
+ return [['仕事の答え',String(reading.result)],['札の式を計算した回数',reading.calculations+'回'],
+  ['札の答え',reading.cell==='済み'?'次に開く人へ残る':'札には書き残さない']];
+}

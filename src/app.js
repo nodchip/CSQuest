@@ -5,7 +5,6 @@ import {loadAdventureView} from './load-lesson-package.js';
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
-import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
@@ -18,7 +17,6 @@ import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
-import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
@@ -34,7 +32,6 @@ import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
-import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
@@ -78,7 +75,6 @@ import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integral
 import {orbitLightTrials,drawOrbitLight} from './observatory-orbit-lights.js';
 import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.js';
 import {beamGradientTrials,drawBeamSlopes} from './observatory-beam-gradient.js';
-import {lensBalanceTrials,drawLensSteps} from './observatory-lens-balance.js';
 import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
 import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
@@ -86,7 +82,7 @@ import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patte
 import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recurrences.js';
 import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
 import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
-import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
+import {drawNoticeLogicTable} from './garden-notice-logic.js';
 import {gardenGraphTrials} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
@@ -174,7 +170,6 @@ import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
-import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
@@ -5472,10 +5467,6 @@ const operationTrials={
  'fpl-workshop-four-trays-nested':{button:'workshop-four-trays-trial',label:'入れ子のラムダ式を機械で動かす',success:'仕事の終わりに前の記録を戻し、控えの３と新しく受け取った４を足せました。',run:workshopFourTraysTrials.nested.run,draw:drawNoticeLogicTable},
  'fpl-workshop-four-trays-kept':{button:'workshop-four-trays-trial',label:'関数が使う環境の寿命を確かめる',success:'呼び出しが終わった時点と、環境を回収できる時点を区別できました。',run:workshopFourTraysTrials.kept.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-shared-reductions-strategy':{button:'workshop-shared-reductions-trial',label:'いつ計算するかを変え、回数を比べる',success:'渡した式が使われる回数と、実際に計算した回数を比べられました。',run:workshopSharedReductionsTrials.strategy.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-reductions-graph':{button:'workshop-shared-reductions-trial',label:'グラフの節を共有して簡約する',success:'同じ節を二つの枝から読み、式の計算を一度にできました。',run:workshopSharedReductionsTrials.graph.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-reductions-cell':{button:'workshop-shared-reductions-trial',label:'遅らせた式の環境と値を持つ',success:'式と環境を保ってから値を求め、同じ節から再利用できました。',run:workshopSharedReductionsTrials.cell.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-reductions-identity':{button:'workshop-shared-reductions-trial',label:'同じ式と同じ節を見分ける',success:'式の印だけでなく、実際に同じ節を使ったかで計算回数を比較できました。',run:workshopSharedReductionsTrials.identity.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-guest-machines-loading':{button:'workshop-guest-machines-trial',label:'仮想機械が読み込む段階を分ける',success:'読み込み、検査、初期化を順に確かめられました。',run:workshopGuestMachinesTrials.loading.run,draw:drawNoticeLogicTable},
  'fpl-workshop-guest-machines-check':{button:'workshop-guest-machines-trial',label:'命令に必要な型を検査する',success:'値の種類や個数が足りない命令を、開始する前に区別できました。',run:workshopGuestMachinesTrials.check.run,draw:drawNoticeLogicTable},
@@ -5558,10 +5549,6 @@ const operationTrials={
  'fpl-workshop-name-boxes-assignment':{button:'workshop-name-boxes-trial',label:'式から場所と値を分ける',success:'値が求まることと、その場所へ代入できることを区別しました。',run:workshopNameBoxesTrials.assignment.run,draw:drawNoticeLogicTable},
  'fpl-workshop-name-boxes-alias':{button:'workshop-name-boxes-trial',label:'代入が届く箱を追う',success:'同じ場所を読む名前と、内側で別の場所を使う名前を見分けられました。',run:workshopNameBoxesTrials.alias.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-program-tools-tools':{button:'workshop-program-tools-trial',label:'巻物を四台の道具に渡す',success:'同じ巻物から、道具の目的に合う四つの出力を得られました。',run:workshopProgramToolsTrials.tools.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-program-tools-formats':{button:'workshop-program-tools-trial',label:'目的に合う表し方を選ぶ',success:'道具の目的に合わせて巻物を表し、伝送先で復元できました。',run:workshopProgramToolsTrials.formats.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-program-tools-types':{button:'workshop-program-tools-trial',label:'名前の宣言と子の型を確かめる',success:'演算の子の型と、宣言にない名前を区別できました。',run:workshopProgramToolsTrials.types.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-program-tools-fold':{button:'workshop-program-tools-trial',label:'定数だけをまとめる手順を実行する',success:'組み直した枝は少ない指図で済み、違う数を渡しても元と同じ答えを返しました。',run:workshopProgramToolsTrials.fold.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-broken-scrolls-panic':{button:'workshop-broken-scrolls-trial',label:'区切りまで読み飛ばす',success:'区切りの欠落で、次の正常な文まで失うことを確かめました。',run:workshopBrokenScrollsTrials.panic.run,draw:drawNoticeLogicTable},
  'fpl-workshop-broken-scrolls-repair':{button:'workshop-broken-scrolls-trial',label:'次の指示の手がかりを使う',success:'新しい文の印があるときだけ、区切りを仮に補えました。',run:workshopBrokenScrollsTrials.repair.run,draw:drawNoticeLogicTable},
@@ -5629,11 +5616,6 @@ const operationTrials={
 
 
 
- 'fpl-workshop-lamp-dispatch-upcast':{button:'workshop-lamp-dispatch-trial',label:'上位型として同じ灯りを受け取る',success:'上位型で扱っても、同じ月の灯りが残りました。',run:workshopLampDispatchTrials.upcast.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-overload':{button:'workshop-lamp-dispatch-trial',label:'渡した値の種類に合う手順を選ぶ',success:'渡す札に書かれた種類によって、別の手順が選ばれました。',run:workshopLampDispatchTrials.overload.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-virtual':{button:'workshop-lamp-dispatch-trial',label:'実際の灯りの種類に合う合図を確かめる',success:'ここでは実際の型に合わせて月の合図が返りました。',run:workshopLampDispatchTrials.virtual.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-numbers':{button:'workshop-lamp-dispatch-trial',label:'数を渡したとき、どの手順を使えるか確かめる',success:'暗黙の変換と、呼び出せる候補が曖昧な場合を見分けました。',run:workshopLampDispatchTrials.numbers.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lamp-dispatch-compare':{button:'workshop-lamp-dispatch-trial',label:'四つの方法で値の扱いを比べる',success:'型によって使う手順が決まる四つの方式を区別できました。',run:workshopLampDispatchTrials.compare.run,draw:drawNoticeLogicTable},
 
 
 
@@ -5677,10 +5659,6 @@ const operationTrials={
  'dm-valley-transaction-stamps-stamp':{button:'valley-transaction-stamps-trial',label:'読取りと書込みの時刻札を試す',success:'三つの順序違反と、許可できる順序を確かめました。',run:valleyTransactionStampsTrials.stamp.run,draw:drawNoticeLogicTable},
  'dm-valley-transaction-stamps-compare':{button:'valley-transaction-stamps-trial',label:'二つの方式と復旧を比べる',success:'順序を守る判定と、記録を回復する仕組みの役割を整理できました。',run:valleyTransactionStampsTrials.compare.run},
 
- 'dm-valley-recovery-twice-start':{button:'valley-recovery-twice-trial',label:'復旧の出発点を調べる',success:'チェックポイントと、続いて保存されたログを調べられました。',run:valleyRecoveryTwiceTrials.start.run,draw:drawNoticeLogicTable},
- 'dm-valley-recovery-twice-order':{button:'valley-recovery-twice-trial',label:'並べた順で復旧を試す',success:'分析、REDO、UNDO の順で確認できました。',run:valleyRecoveryTwiceTrials.order.run,draw:drawNoticeLogicTable},
- 'dm-valley-recovery-twice-redo':{button:'valley-recovery-twice-trial',label:'同じ頁の二重の反映を避ける',success:'頁ごとに既に反映した変更を区別できました。',run:valleyRecoveryTwiceTrials.redo.run,draw:drawNoticeLogicTable},
- 'dm-valley-recovery-twice-repeat':{button:'valley-recovery-twice-trial',label:'補償ログを使って続ける',success:'確定した甲の記録を守り、未確定の乙だけを取り消せました。',run:valleyRecoveryTwiceTrials.repeat.run,draw:drawNoticeLogicTable},
 
  'dm-valley-before-page-policy':{button:'valley-before-page-trial',label:'手元の控えを使う四つの決まりを比べる',success:'頁がいつ保存されるかで、必要な復旧処理が変わると分かりました。',run:valleyBeforePageTrials.policy.run,draw:drawNoticeLogicTable},
  'dm-valley-before-page-writeAhead':{button:'valley-before-page-trial',label:'ログと頁を保存する順を試す',success:'頁の更新や確定の返事に必要なログを先に保存できます。',run:valleyBeforePageTrials.writeAhead.run,draw:drawNoticeLogicTable},
@@ -6151,12 +6129,6 @@ const operationTrials={
  'sep-guide-community-nextPlan':{button:'guide-community-notices-trial',label:'影響を確かめながら試せる案を選ぶ',success:'どの資料を使うかと、使えるかの確認方法が決まりました',run:guideCommunityTrials.nextPlan.run},
  'sep-guide-arguments-revise':{button:'guide-notice-arguments-trial',label:'根拠を保って提案を組み直す',success:'事実と配慮を使って試行を提案できました',run:guideArgumentTrials.revise.run},
  'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},
- 'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},
- 'msf-notice-logic-implication':{button:'garden-notice-logic-trial',label:'含意と同値の真偽を比べる',success:'前提と結果で含意が偽になる行を見分けられました',run:noticeLogicTrials.implication.run,draw:drawNoticeLogicTable},
- 'msf-notice-logic-forms':{button:'garden-notice-logic-trial',label:'二つの標準形で判定を比べる',success:'同じ条件の選言標準形と連言標準形を作れました',run:noticeLogicTrials.forms.run,draw:drawNoticeLogicTable},
- 'msf-notice-logic-quantifiers':{button:'garden-notice-logic-trial',label:'村ごとの係と共通の係を調べる',success:'量化の順で同じ表の真偽が変わることを確かめられました',run:noticeLogicTrials.quantifiers.run,draw:drawNoticeLogicTable},
- 'msf-notice-logic-negate':{button:'garden-notice-logic-trial',label:'全員に係がいる条件の反例を探す',success:'二つの量化記号と関係の否定を確かめられました',run:noticeLogicTrials.negate.run,draw:drawNoticeLogicTable},
- 'msf-notice-logic-scope':{button:'garden-notice-logic-trial',label:'名指しの条件と全体の条件を比べる',success:'命題と述語で表せる範囲を見分けられました',run:noticeLogicTrials.scope.run},
  'msf-garden-feast-rules':{button:'garden-feast-counts-trial',label:'条件ごとに和・積・包除を使う',success:'組み合わせと重なりに合う数え方を選べました',run:gardenFeastTrials.rules.run},
  'msf-garden-feast-sums':{button:'garden-feast-counts-trial',label:'等差と等比の札を合計する',success:'増え方が異なる二つの数列の和を求められました',run:gardenFeastTrials.sums.run},
  'msf-garden-feast-roles':{button:'garden-feast-counts-trial',label:'並ぶ順を数える場合と省く場合を比べる',success:'順列と組合せを選び分けられました',run:gardenFeastTrials.roles.run},
@@ -6200,12 +6172,6 @@ const operationTrials={
  'msf-wind-simulation-rotation':{button:'observatory-wind-simulation-trial',label:'二つの座標を同時に更新する',success:'連立した変化率から二つの座標を近似できました',run:windSimulationTrials.rotation.run},
  'msf-wind-simulation-sampling':{button:'observatory-wind-simulation-trial',label:'二組のくじで積分を見積もる',success:'無作為な測定点で積分を近似できました',run:windSimulationTrials.sampling.run,draw:drawWindSimulationTable},
  'msf-wind-simulation-uncertainty':{button:'observatory-wind-simulation-trial',label:'測る数とばらつきを比べる',success:'測定点の数と典型的な誤差を結びつけられました',run:windSimulationTrials.uncertainty.run},
- 'msf-lens-balance-convex':{button:'observatory-lens-balance-trial',label:'谷の形と一番低い点を調べる',success:'二つのつまみの誤差が凸になる理由を確かめられました',run:lensBalanceTrials.convex.run},
- 'msf-lens-balance-minima':{button:'observatory-lens-balance-trial',label:'近くの谷と一番深い谷を比べる',success:'局所最小点と大域最小点を見分けられました',run:lensBalanceTrials.minima.run},
- 'msf-lens-balance-descent':{button:'observatory-lens-balance-trial',label:'刻み幅を変えて調整する',success:'動かす向きと、一度に動かす幅が、レンズの位置合わせにどう影響するか分かりました。',run:lensBalanceTrials.descent.run,draw:drawLensSteps},
- 'msf-lens-balance-feasible':{button:'observatory-lens-balance-trial',label:'許される動きだけを試す',success:'制約に沿う方向と費用の勾配を関係づけられました',run:lensBalanceTrials.feasible.run},
- 'msf-lens-balance-lagrange':{button:'observatory-lens-balance-trial',label:'二つの勾配を揃えて費用を比べる',success:'制約の中で費用が最小の点を見つけられました',run:lensBalanceTrials.lagrange.run},
- 'msf-lens-balance-boundary':{button:'observatory-lens-balance-trial',label:'短くなった範囲の端を確かめる',success:'新しい制約の境界にある最小点を見つけられました',run:lensBalanceTrials.boundary.run},
  'msf-beam-gradient-partials':{button:'observatory-beam-gradient-trial',label:'片方ずつつまみを動かす',success:'二つの偏微分を求めて勾配にまとめられました',run:beamGradientTrials.partials.run,draw:drawBeamSlopes},
  'msf-beam-gradient-direction':{button:'observatory-beam-gradient-trial',label:'単位距離あたりの変化を比べる',success:'向きごとの傾きを勾配で求められました',run:beamGradientTrials.direction.run},
  'msf-beam-gradient-level':{button:'observatory-beam-gradient-trial',label:'等しい高さの線に沿う向きを調べる',success:'等高線の接線と、有限の移動との差を確かめられました',run:beamGradientTrials.level.run},

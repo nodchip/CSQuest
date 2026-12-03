@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -44,20 +44,22 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='distinguish media and types of protection';
-   await answer([2]);await mustShow('所有');await check();
+   await answer([2]);await mustShow('描いた人が写して配ることまで許した');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('physical ownership treated as copyright');
-   await choice(2).click();await answer([0]);await mustShow('創作的な選び方');await check();
+   await choice(2).click();await answer([0]);await mustShow('作り手が工夫した選び方');await check();
    await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('rights classification order not saved');
-   await answer([3,1]);await mustShow('営業秘密');
-   if(await report.getByRole('table',{name:'米国の制度を参考にした保護の比較'}).getByRole('rowheader').count()!==4)throw Error('rights not shown');
+   await answer([3,1]);await mustShow('確かめる相手も違います');
+   if(await report.getByRole('table',{name:'展示係が確かめる四つの約束'}).getByRole('rowheader').count()!==4)throw Error('rights not shown');
    await check();
    stage='overlap and conditions';
-   await answer([1]);await mustShow('商標');await check();
+   await answer([1]);await mustShow('どこの工房の品だと受け取るか');await check();
    await answer([2]);await mustShow('独立して作った');await check();
-   await answer([0]);await mustShow('秘密の管理');await check();
+   await answer([0]);await mustShow('工房で預かる作り方');await check();
    await answer([1]);await mustShow('何を公開してよいか');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('秘密の情報'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('営業秘密は合理的に管理された情報'))throw Error('lesson missing');
+   await p.locator('#success-dialog details').filter({hasText:'出典'}).locator('summary').click();
+   if(await p.getByRole('link',{name:'米国特許商標庁の知的財産の案内'}).getAttribute('href')!=='https://www.uspto.gov/learning-and-resources/getting-started')throw Error('reference missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

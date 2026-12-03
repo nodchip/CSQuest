@@ -152,3 +152,24 @@ export const workshopProgramToolsTrials={
   },
  },
 };
+
+// Keep the activity's output tied to the same interpreter, type checker and machine.
+export function runProgramTools(tool,sample='ok'){
+ const program={ok:spell,wrong,missing}[sample];
+ if(tool==='read')return [['計算結果',String(interpret(program.body,new Map([['n',4]])))]];
+ if(tool==='punch')return [['帯に入る刻み',Array.from(bytecode).join(' ')]];
+ if(tool==='copy')return [['案内札',program.description+'。数を一つ受け取り、数を一つ返す。']];
+ const result=check(program);
+ return [['巻物の検査',result==='Intを返す'?'掛け算に使うのはどちらも数':
+  result.startsWith('未定義')?'受け取っていない数を使っている':'「はい」は掛け算に使えない']];
+}
+export function inspectProgramTool(format){
+ if(format==='ink')return [['巻物の文','受け取った数 ×（２ ＋ ３）']];
+ if(format==='branches')return [['札の組','外側は掛け算、右の札は２と３の足し算']];
+ if(format==='band')return [['帯を機械へ渡した結果',String(machine(bytecode,4))]];
+ return [['箱から巻物を開き、４を渡した結果',String(interpret(received.body,new Map([['n',4]])))]];
+}
+export function compareProgramTools(amount){
+ return [['元の帯',machine(bytecode,amount)+'、刻み '+bytecode.length+'個'],
+  ['短くした帯',machine(shorter,amount)+'、刻み '+shorter.length+'個']];
+}
