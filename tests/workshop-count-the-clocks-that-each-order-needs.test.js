@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {clocksEachOrderNeeds} from '../src/workshop-count-the-clocks-that-each-order-needs.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-count-the-clocks-that-each-order-needs";
+ const trials=[[[["run"],"待ちを除く全部 140刻"],[["clock:second","run"],"待ちを除く全部 150刻"]],[[["run"],"札を待った刻 30、数を待った刻 32、道を選び直した刻 6、全部でかかった刻 208"],[["clock:second","run"],"全部でかかった刻 182"]],[[["run"],"割って出した数 2.08"],[["measure:kinds","run"],"一種類あたりで、一枚あたりは分からない"],[["clock:second","run"],"一種類あたりで、一枚あたりは分からない"],[["measure:jobs","run"],"割って出した数 1.82"]],[[["run"],"時計で測った長さ 166.4目盛り"],[["wait:same","run"],"同じ刻を一度ずつ数えた合計 206"],[["clock:second","run"],"同じ刻を一度ずつ数えた合計 180"],[["wait:apart","run"],"時計で測った長さ 182目盛り"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

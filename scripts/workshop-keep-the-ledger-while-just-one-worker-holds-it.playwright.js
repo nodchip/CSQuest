@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/帳面を一人ずつ使い、加算が消えないようにする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-the-ledger-while-just-one-worker-holds-it-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-the-ledger-while-just-one-worker-holds-it-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="reason about shared update interleavings and verify atomic and lock results";
-   await answer([0]);await mustShow("最後に二人とも5を書くと、増えたのは一つだけです。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("同じ場所の値を何回更新するかに合わせ、二つの方法を選べました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("一人だけが貸し出しを確定し、終わったら次の人に渡せました。");await check();
-   await answer([0]);await mustShow("動かした命令と、加算が失われていないことを確かめました。");
-   await check();
-   await answer([1]);await mustShow("必要な更新を守りつつ、同じ帳面で取り合う回数を減らせました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("取り合いを減らす方法も考えます"))throw Error('lesson missing');
+   const id="workshop-keep-the-ledger-while-just-one-worker-holds-it",lesson="読み取りと書込みを別々に行うと、二つの更新が失われることがあります",trials=[[[["run"],"帳面を読み返した数 5"],[["plan:atomic","run"],"帳面を読み返した数 6"],[["plan:separate","run"],"二つ残った"]],[[["get:east","get:west","run"],"帳面を借りている人 東の係"],[["write:east","free:east","get:west","write:west","free:west","run"],"帳面の数 6、書いた係の数 2"]],[[["run"],"帳面に残った数 20,000"],[["workers:4","run"],"帳面に残った数 40,000、借りた回数 0"],[["plan:lock","run"],"帳面に残った数 40,000、借りた回数 40,000"],[["workers:2","run"],"帳面に残った数 20,000"]],[[["run"],"相手が記録するまで 1刻"],[["plan:long","run"],"相手が記録するまで 5刻"],[["plan:separate","run"],"二つの帳面を合わせてから読む"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-the-ledger-while-just-one-worker-holds-it.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("空いていると聞いただけでは、借りられたとは限らないんだね。数を書いたらすぐ返した方が、次の係の待ちも短くなったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

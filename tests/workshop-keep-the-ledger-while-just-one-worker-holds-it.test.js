@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ledgerOneWorkerHolds} from '../src/workshop-keep-the-ledger-while-just-one-worker-holds-it.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-ledger-while-just-one-worker-holds-it";
+ const trials=[[[["run"],"帳面を読み返した数 5"],[["plan:atomic","run"],"帳面を読み返した数 6"],[["plan:separate","run"],"二つ残った"]],[[["get:east","get:west","run"],"帳面を借りている人 東の係"],[["write:east","free:east","get:west","write:west","free:west","run"],"帳面の数 6、書いた係の数 2"]],[[["run"],"帳面に残った数 20,000"],[["workers:4","run"],"帳面に残った数 40,000、借りた回数 0"],[["plan:lock","run"],"帳面に残った数 40,000、借りた回数 40,000"],[["workers:2","run"],"帳面に残った数 20,000"]],[[["run"],"相手が記録するまで 1刻"],[["plan:long","run"],"相手が記録するまで 5刻"],[["plan:separate","run"],"二つの帳面を合わせてから読む"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

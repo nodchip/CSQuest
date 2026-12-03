@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pairsWithoutExtraSlots} from '../src/workshop-add-each-pair-without-touching-extra-slots.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-add-each-pair-without-touching-extra-slots";
+ const trials=[[[["run"],"答えの列 5、6、9、10"],[["assignment:same","run"],"見本と合った札 1"]],[[["run"],"集めた組 78"],[["plan:wide","run"],"並んだ人数 10,112、足せた札 10,003、札がなかった人 109"],[["plan:guard","run"],"足せた札 10,003"]],[[["run"],"答えのない札が残った"],[["plan:wide","run"],"書き換えた空き枠 109"],[["plan:guard","run"],"見本との照合 全部合った、書き換えた空き枠 0"]],[[["deliver","order","compare","run"],"作業の進み 答えを待っている"],[["receive","compare","run"],"照らし合わせた札 10,003"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

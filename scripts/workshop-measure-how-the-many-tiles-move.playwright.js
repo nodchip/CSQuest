@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/たくさんの札を運ぶ時間と電力を測る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-measure-how-the-many-tiles-move-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-measure-how-the-many-tiles-move-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose scatter axes and six paired observations from a real GPU benchmark";
-   await answer([1]);await mustShow("仕事の量が変わると、読み方だけによる差を比べられません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("同じ仕事を保ったまま、メモリの使い方と組の大きさを変えられました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("時刻の計測範囲と電力を観測した範囲をそろえて確認できました。");await check();
-   await answer([2]);await mustShow("一回ごとの時間と電力を、同じ測定の組のまま散布図にできました。");
-   await check();
-   await answer([1]);await mustShow("工房で再現できる比較として、測った範囲とデータを持ち帰れました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("同じ測定で得た二つの値を散布図の一つの点にします"))throw Error('lesson missing');
+   const id="workshop-measure-how-the-many-tiles-move",lesson="GPUでは、近接したメモリアクセスをまとめられる場合があり、ストライドやワークグループの大きさによってアクセスが変わります",trials=[[[["run"],"組ごとに開けた棚ののべ数 8"],[["size:large","run"],"組ごとに開けた棚ののべ数 4"],[["layout:skip","run"],"組ごとに開けた棚ののべ数 8"],[["size:small","run"],"組ごとに開けた棚ののべ数 16"]],[[["run"],"その間に使った平均の力 91.7目盛り"],[["which:second","run"],"その間に使った平均の力 98.0目盛り"],[["profile:rowLarge","run"],"その間に使った平均の力 90.5目盛り"],[["which:first","run"],"その間に使った平均の力 86.5目盛り"],[["profile:skipLarge","run"],"仕事の長さ 2.4330目盛り"],[["which:second","run"],"その間に使った平均の力 103.8目盛り"]],[[["run"],"その間に使った平均の力 91.7目盛り"],[["which:second","run"],"その間に使った平均の力 98.0目盛り"],[["profile:rowLarge","run"],"その間に使った平均の力 90.5目盛り"],[["profile:skipLarge","which:first","run"],"仕事の長さ 2.4330目盛り、その間に使った平均の力 102.7目盛り"]],[[["profile:rowLarge","run"],"読める平均の力 86.5、90.5目盛り"],[["profile:skipLarge","run"],"読める平均の力 102.7、103.8目盛り"],[["scope:all","run"],"台の外については記録がない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(i===2){
+     const figure=p.locator('#experiment-picture');
+     if(!(await figure.locator('figcaption').innerText()).includes('横は仕事の長さ'))throw Error('chart axes missing');
+     const plotted=await figure.locator('canvas').evaluate(canvas=>{
+      const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      for(let i=0;i<pixels.length;i+=4)if(pixels[i]>110&&pixels[i+1]<90&&pixels[i+2]<75&&pixels[i+3]===255)return true;
+      return false;
+     });
+     if(!plotted)throw Error('measurement point missing');
+    }
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-measure-how-the-many-tiles-move.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("答えが合うのを確かめてから測ったので、棚の並びで何が変わったか見えたね。報告には、使った台の外で何が起きたかまでは書かれていなかったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

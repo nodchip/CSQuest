@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {howManyTilesMove} from '../src/workshop-measure-how-the-many-tiles-move.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-how-the-many-tiles-move";
+ const trials=[[[["run"],"組ごとに開けた棚ののべ数 8"],[["size:large","run"],"組ごとに開けた棚ののべ数 4"],[["layout:skip","run"],"組ごとに開けた棚ののべ数 8"],[["size:small","run"],"組ごとに開けた棚ののべ数 16"]],[[["run"],"その間に使った平均の力 91.7目盛り"],[["which:second","run"],"その間に使った平均の力 98.0目盛り"],[["profile:rowLarge","run"],"その間に使った平均の力 90.5目盛り"],[["which:first","run"],"その間に使った平均の力 86.5目盛り"],[["profile:skipLarge","run"],"仕事の長さ 2.4330目盛り"],[["which:second","run"],"その間に使った平均の力 103.8目盛り"]],[[["run"],"その間に使った平均の力 91.7目盛り"],[["which:second","run"],"その間に使った平均の力 98.0目盛り"],[["profile:rowLarge","run"],"その間に使った平均の力 90.5目盛り"],[["profile:skipLarge","which:first","run"],"仕事の長さ 2.4330目盛り、その間に使った平均の力 102.7目盛り"]],[[["profile:rowLarge","run"],"読める平均の力 86.5、90.5目盛り"],[["profile:skipLarge","run"],"読める平均の力 102.7、103.8目盛り"],[["scope:all","run"],"台の外については記録がない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

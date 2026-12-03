@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/速さだけで決めず、仕事に使った力と場所を比べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compare-speed-with-energy-and-space-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compare-speed-with-energy-and-space-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose equivalent measurements and interpret workload performance and energy";
-   await answer([0]);await mustShow("同じ時間に終わる件数と、個々の応答に要する時間は別々に測ります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("一秒当たりに引き受けたい数と、遅い応答が収まる時間を比べられました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じ1000件に使った時間と電力から、仕事一件の消費を比べました。");await check();
-   await answer([2]);await mustShow("読み取った複数の条件を使い、工房の注文に合う台を選べました。");
-   await check();
-   await answer([1]);await mustShow("異なる仕事や範囲の値を混ぜず、注文に必要な条件を報告できました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("記憶に使う容量や通信するデータの量も"))throw Error('lesson missing');
+   const id="workshop-compare-speed-with-energy-and-space",lesson="スループットは単位時間に終わった件数で、レイテンシは各要求にかかった時間です",trials=[[[["run"],"一刻あたりに届けた数 500"],[["amount:half","run"],"届けた数 500"],[["bench:second","run"],"百通のうち九十五通が届くまで 30目盛り"],[["amount:full","run"],"一刻あたりに届けた数 400"]],[[["run"],"使った力の合計 18目盛り"],[["pause:wait","run"],"使った力の合計 27目盛り"],[["bench:second","run"],"使った力の合計 17.5目盛り"],[["pause:work","run"],"使った力の合計 12.5目盛り"]],[[["run"],"知らせが間に合わない、置き場が足りない"],[["bench:second","run"],"足りない条件 三つとも守れた"]],[[["run"],"時計に入れた長さ 2刻"],[["where:whole","run"],"時計に入れた長さ 2.25刻"],[["bench:second","run"],"時計に入れた長さ 2.75刻"],[["where:only","run"],"時計に入れた長さ 2.5刻"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-speed-with-energy-and-space.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("全部が早く届くかだけでは決められなかったね。遅い知らせや置き場にも目印をつけて調べられたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {independentOrdersFirst} from '../src/workshop-run-the-independent-orders-first.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-run-the-independent-orders-first";
+ const trials=[[[["B","run"],"Bの答え まだない"],[["A","C","tick","run"],"Cの答え 9"],[["tick","tick","B","tick","run"],"Aの答え 6、Bの答え 7、Cの答え 9"]],[[["run"],"みんなが最後に棚で読んだ数 6"],[["method:separate","run"],"みんなが最後に棚で読んだ数 9"],[["finish:A","run"],"Bが使えた数 6"],[["method:shared","run"],"Bが使えた数 9"]],[[["run"],"札の枚数 40、それぞれの列を終えるまで 80刻"],[["chains:two","run"],"札の枚数 40、それぞれの列を終えるまで 40刻"],[["sets:large","run"],"札の枚数 400、それぞれの列を終えるまで 400刻"],[["chains:one","run"],"札の枚数 400、それぞれの列を終えるまで 800刻"]],[[["run"],"数字が合った"],[["route:wrong","run"],"違う道の数が残った"],[["rule:later","run"],"棚で最後に読めた数字 7"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

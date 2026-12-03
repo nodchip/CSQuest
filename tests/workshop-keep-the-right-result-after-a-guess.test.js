@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rightResultAfterGuess} from '../src/workshop-keep-the-right-result-after-a-guess.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-right-result-after-a-guess";
+ const trials=[[[["right","run"],"当たった回数 1"],[["right","right","right","run"],"いまの目盛り 弱く左を選ぶ"],[["left","left","run"],"当たった回数 4"]],[[["guess","write","read","run"],"実際の道 左、最後の記録 5"],[["reset","guess","read","undo","run"],"最後の記録 0"],[["left","write","run"],"最後の記録 2"]],[[["run"],"二つ目が出した答え 10"],[["rules:verify","run"],"二つ目が使った数字 まだ待っている"],[["arrived:first","run"],"二つ目が出した答え 7"],[["rules:same","run"],"二つ目が出した答え 7"]],[[["run"],"同じ名前の棚に残った数 6"],[["plan:verified","run"],"同じ名前の棚に残った数 9"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
