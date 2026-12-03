@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {instructionThroughTheBench} from '../src/workshop-follow-an-instruction-through-the-bench.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-follow-an-instruction-through-the-bench";
+ const trials=[[[["fetch","run"],"作業皿の数 0"],[["decode","run"],"札の仕事をする前"],[["execute","run"],"作業皿の数 3"]],[[["run"],"棚の目印 4番"],[["input:three","run"],"棚の目印 2番"]],[[["run"],"たどった棚 0 → 1 → 4、6番の棚の数 0"],[["input:three","run"],"たどった棚 0 → 1 → 2 → 3 → 4、6番の棚の数 5"]],[[["run"],"三枚が仕上がるまで 9刻"],[["bench:overlap","run"],"三枚が仕上がるまで 5刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

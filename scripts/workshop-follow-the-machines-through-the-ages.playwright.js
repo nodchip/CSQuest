@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/真空管から倉庫規模まで、計算機の記録をたどる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-follow-the-machines-through-the-ages-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-follow-the-machines-through-the-ages-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="interpret historic records about circuit integration and system scale";
-   await answer([1]);await mustShow("ENIACの公開とSystem/360の発表が先です。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("四つの記録を、公開・発表・刊行された年の順に置きました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("個別の半導体を使う変化と、高密度の集積を区別できました。");await check();
-   await answer([2]);await mustShow("大型機の互換性と、倉庫規模のサービスの構成を比べられました。");await check();
-   await answer([1]);await mustShow("技術と使い方を分け、資料が示す範囲も展示に添えました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("倉庫規模の設計があります"))throw Error('lesson missing');
+   const id="workshop-follow-the-machines-through-the-ages",lesson="ENIAC は真空管を使い1946年に公開されました",trials=[[[["mainframe","run"],"最後に置けなかった巻物 同じ札を使う大小の台"],[["eniac","mainframe","microprocessor","warehouse","run"],"展示台の順番 大広間の光る筒 → 同じ札を使う大小の台 → 細かな仕掛けを収めた一枚の板 → 倉庫に並ぶ受付"]],[[["run"],"使った台の枠 24"],[["era:chip","run"],"使った台の枠 6"],[["era:board","run"],"使った台の枠 2、板の外でつないだ所 0"]],[[["road:blocked","run"],"二つの台で得た数 7、7"],[["plan:coordinated","run"],"二つの受付の控え そろっていない"],[["road:open","run"],"二つの受付の控え そろった"]],[[["run"],"細かな仕掛けを収めた一枚の板"],[["claim:hall","run"],"倉庫に並ぶ受付"],[["claim:replacement","run"],"書かれた巻物がない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks)throw Error('incorrect placement changed the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-follow-the-machines-through-the-ages.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("板を小さくする工夫と、離れた受付に力を合わせてもらう工夫が、どちらも見える展示になったね。来た人にも巻物と見本を見比べてもらえるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

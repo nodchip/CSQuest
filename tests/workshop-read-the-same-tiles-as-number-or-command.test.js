@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sameTilesAsNumberOrCommand} from '../src/workshop-read-the-same-tiles-as-number-or-command.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-same-tiles-as-number-or-command";
+ const trials=[[[["run"],"数字の札の変化 3 → 6 → 7"],[["job:raise","run"],"数字の札の変化 3 → 4 → 8"],[["bench:stored","run"],"棚の札を取り替える"],[["job:scale","run"],"数字の札の変化 3 → 6 → 7"]],[[["run"],"空の受け皿の数に13を足して左の受け皿へ置く"],[["mouth:number","run"],"読み取ったもの 13,632,147"],[["mouth:look","run"],"棚に並んだ印 93 02 D0 00"]],[[["letter","run"],"左の受け皿 13"],[["letter","run"],"右の受け皿 18"],[["letter","run"],"24番の書き付け 18"]],[[["run"],"台の返事 数として読めた"],[["mouth:tool","run"],"台の返事 この棚からは指図できない"],[["shelf:script","run"],"台の返事 指図として受け取った"],[["mouth:number","run"],"台の返事 数として読めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

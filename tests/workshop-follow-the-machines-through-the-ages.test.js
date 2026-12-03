@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {machinesThroughTheAges} from '../src/workshop-follow-the-machines-through-the-ages.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-follow-the-machines-through-the-ages";
+ const trials=[[[["mainframe","run"],"最後に置けなかった巻物 同じ札を使う大小の台"],[["eniac","mainframe","microprocessor","warehouse","run"],"展示台の順番 大広間の光る筒 → 同じ札を使う大小の台 → 細かな仕掛けを収めた一枚の板 → 倉庫に並ぶ受付"]],[[["run"],"使った台の枠 24"],[["era:chip","run"],"使った台の枠 6"],[["era:board","run"],"使った台の枠 2、板の外でつないだ所 0"]],[[["road:blocked","run"],"二つの台で得た数 7、7"],[["plan:coordinated","run"],"二つの受付の控え そろっていない"],[["road:open","run"],"二つの受付の控え そろった"]],[[["run"],"細かな仕掛けを収めた一枚の板"],[["claim:hall","run"],"倉庫に並ぶ受付"],[["claim:replacement","run"],"書かれた巻物がない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
