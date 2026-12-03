@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWaitForTheApprenticeToFinishTrials} from '../src/workshop-wait-for-the-apprentice-to-finish.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-wait-for-the-apprentice-to-finish";
+ const trials=[[[["ready","work","pause","bell","run"],"見習い 台帳待ち"],[["deliver","run"],"見習い 台の順番待ち"],[["take","finish","run"],"見習い 作業済み"]],[[["east","east","run"],"東の作業 2手"],[["west","run"],"共用の留め具束 1個"],[["east","run"],"東の作業 3手"]],[[["start","wait","run"],"留め具の結果 まだ受け取れない"],[["deliver","finish","wait","run"],"留め具の結果 6個"],[["start","run"],"仕事を頼む札 使用済みで出し直せない"]],[[["create","join","run"],"親方 見習いの終了待ち"],[["finish","run"],"親方の受取り 7個"],[["late","create","finish","join","run"],"親方の受取り 7個"],[["detached","create","detach","finish","inspect","run"],"親方の受取り 受け取らない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

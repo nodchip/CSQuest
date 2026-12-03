@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/見習いが仕事を終えるのを待ち、結果を受け取る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-wait-for-the-apprentice-to-finish-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-wait-for-the-apprentice-to-finish-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="distinguish a waiting task from a runnable task";
-   await answer([1]);await mustShow("実行可能でも、OSが実際に選ぶまでは待つ場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("待機中と、実行できるが順番を待っている状態を区別できました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("一つのスレッドを再開する状態と、共同で使う資源を区別できました。");await check();
-   await answer([1]);await mustShow("joinで待つことと、期限までに終わることを区別できました。");await check();
-   await answer([0]);await mustShow("終了を待って結果を得る仕事と、自動的に資源を解放する指定を区別できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("実行できる状態、実行中、待機中"))throw Error('lesson missing');
+   const id="workshop-wait-for-the-apprentice-to-finish",lesson="スレッドには開始前、実行可能、実行中、待機中、終了などの状態があります",trials=[[[["ready","work","pause","bell","run"],"見習い 台帳待ち"],[["deliver","run"],"見習い 台の順番待ち"],[["take","finish","run"],"見習い 作業済み"]],[[["east","east","run"],"東の作業 2手"],[["west","run"],"共用の留め具束 1個"],[["east","run"],"東の作業 3手"]],[[["start","wait","run"],"留め具の結果 まだ受け取れない"],[["deliver","finish","wait","run"],"留め具の結果 6個"],[["start","run"],"仕事を頼む札 使用済みで出し直せない"]],[[["create","join","run"],"親方 見習いの終了待ち"],[["finish","run"],"親方の受取り 7個"],[["late","create","finish","join","run"],"親方の受取り 7個"],[["detached","create","detach","finish","inspect","run"],"親方の受取り 受け取らない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-wait-for-the-apprentice-to-finish.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("留め具の数がそろったから、これで注文を包めるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
