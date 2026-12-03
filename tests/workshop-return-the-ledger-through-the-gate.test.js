@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopReturnTheLedgerThroughTheGateTrials} from '../src/workshop-return-the-ledger-through-the-gate.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-return-the-ledger-through-the-gate";
+ const trials=[[[["run"],"窓口の受付 0回"],[["way:reach","run"],"返事 柵の外からは取れません"],[["way:window","run"],"窓口の受付 1回"]],[[["run"],"受け取った写し 1行"],[["amount:4","run"],"受け取った写し 3行"],[["destination:other","run"],"受け取った写し 0行"],[["destination:own","source:locked","run"],"返事 その台帳を読む許しがありません"]],[[["order","run"],"次の仕事 仕分けの続き"],[["reset","lend","order","run"],"次の仕事 荷造り"],[["return","resume","run"],"次の仕事 仕分けの続き"],[["clock","run"],"窓口の受付 0回"]],[[["run"],"窓口の往復 6回"],[["size:3","run"],"窓口の往復 2回"],[["permit:missing","run"],"写せた行 0行"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
