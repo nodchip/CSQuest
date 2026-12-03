@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fitCalculatingPlates} from '../src/workshop-fit-small-calculating-plates-together.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-fit-small-calculating-plates-together";
+ const trials=[[[["run"],"板をまたぐつなぎ目 0か所"],[["build:side","run"],"印をつないだ場所 二枚の横"],[["build:stack","run"],"印をつないだ場所 二枚の上下"]],[[["run"],"値段 24.29"],[["build:side","run"],"値段 17.05"],[["build:stack","run"],"値段 19.54"]],[[["run"],"一番熱いところ 75"],[["build:side","run"],"知らせが届くまで 8"],[["build:stack","run"],"一番熱いところ 91"],[["build:cool","run"],"注文の条件 両方とも満たした"]],[[["run"],"この点検で見つけた"],[["fault:connection","run"],"この点検では見つからなかった"],[["check:joint","run"],"この点検で見つけた"],[["fault:heat","check:warm","run"],"この点検で見つけた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sourceOfEachMark} from '../src/workshop-check-the-source-of-each-unpredictable-mark.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-the-source-of-each-unpredictable-mark";
+ const trials=[[[["run"],"二度の続き 同じ並び"],[["seed:different","run"],"二度の続き 違う並び"]],[[["run"],"受け取ったと数えた回数 64"],[["rule:all","run"],"受け取ったと数えた回数 309"],[["device:marks","rule:ready","run"],"返事を受け取らなかった数 0"]],[[["run"],"簡単な点検 通った"],[["word:flat","run"],"簡単な点検 止めた"],[["word:cluster","run"],"1の印の数 7"],[["word:alternating","run"],"交互なので分かる"]],[[["run"],"この点検では見つからない"],[["condition:down","run"],"番人の承認した印を受け取る"],[["condition:odd","run"],"使用を止める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {totalFromStoreRoom} from '../src/workshop-send-only-the-total-from-the-store-room.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-only-the-total-from-the-store-room";
+ const trials=[[[["run"],"工房へ届ける印の数 262144"],[["mode:near","run"],"印の数 256、合計 3276228"]],[[["run"],"届けた合計 3276228"],[["mode:inside","run"],"届けた合計 3276228"],[["request:sort","run"],"この棚は足し算だけできる"],[["mode:wide","run"],"札 100、99、98、97、96、95、0"]],[[["run"],"工房へ届く数 3276228"],[["synced:yes","run"],"工房へ届く数 3276329"],[["request:detail","run"],"工房へ届く数 101"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

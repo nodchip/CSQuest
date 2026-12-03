@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sealAtRightWorkbench} from '../src/workshop-seal-the-records-at-the-right-workbench.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-seal-the-records-at-the-right-workbench";
+ const trials=[[[["run"],"69c4e0d8 6a7b0430 d8cdb780 70b4c55a"],[["slab:changed","run"],"見本と照合 違った"]],[[["run"],"全部の刻 10"],[["bench:inner","run"],"全部の刻 4"],[["bench:outer","run"],"全部の刻 15"],[["size:100","run"],"全部の刻 114"],[["bench:inner","run"],"全部の刻 202"]],[[["run"],"使える知らせ 渡し舟は昼の鐘で出る"],[["record:rejected","run"],"照合した結果 不一致"],[["record:waiting","run"],"照合した結果 未確認"]],[[["run"],"封をした札を渡せる"],[["act:key","run"],"鍵を持ち出せる"],[["kind:chest","run"],"鍵は箱に残す"],[["act:seal","run"],"封をした札を渡せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

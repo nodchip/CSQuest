@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-give-each-workroom-a-separate-map"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-give-each-workroom-a-separate-map-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-give-each-workroom-a-separate-map-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="verify two-stage virtual-machine isolation and classify configuration evidence";
-   await answer([1]);await mustShow("何号かは部屋ごとの地図で変わります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("それぞれのOSで同じ番号を使っても、別の記憶を渡せました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("計算中の通路と、管理する操作や装置を分けて隔離できました。");await check();
-   await answer([2]);await mustShow("求める隔離の範囲に合う環境を選べました。");
-   await check();
-   await answer([0]);await mustShow("利用環境から確認できることと、運用の証拠を揃えられました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ゲストが使う記憶を別々の実際の場所に割り当てます"))throw Error('lesson missing');
+   const id="workshop-give-each-workroom-a-separate-map",lesson="仮想化ではゲストのアドレス変換と、ハイパーバイザが管理する二段目の割当てを区別します",trials=[[[["run"],"結果 数 7"],[["room:b","run"],"外で開く棚 H29"],[["op:write","run"],"見るだけの棚なので止めた"],[["room:a","slot:5","op:read","run"],"割り当てなし"]],[[["run"],"部屋だけで進める"],[["job:master","run"],"工房の番人に引き継ぐ"],[["job:porter","run"],"割当てた棚へ荷を置いた"],[["shelf:other","run"],"この道具に許した棚ではない"]],[[["run"],"星の道具 動かなかった"],[["setup:containersNew","run"],"月の道具 動かなかった"],[["setup:machines","run"],"月の道具 動いた、星の道具 動いた"]],[[["run"],"貸出しの点検 別々に開ける"],[["map:overlap","run"],"棚が重なっている"],[["map:proper","sight:hidden","run"],"この入口からは確認できない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-give-each-workroom-a-separate-map.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("棚4と書いてあっても、外の棚は別なんだね。貸す道具がどこまで荷を届けられるかも、今の地図に残しておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eachWorkroomSeparateMap} from '../src/workshop-give-each-workroom-a-separate-map.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-give-each-workroom-a-separate-map";
+ const trials=[[[["run"],"結果 数 7"],[["room:b","run"],"外で開く棚 H29"],[["op:write","run"],"見るだけの棚なので止めた"],[["room:a","slot:5","op:read","run"],"割り当てなし"]],[[["run"],"部屋だけで進める"],[["job:master","run"],"工房の番人に引き継ぐ"],[["job:porter","run"],"割当てた棚へ荷を置いた"],[["shelf:other","run"],"この道具に許した棚ではない"]],[[["run"],"星の道具 動かなかった"],[["setup:containersNew","run"],"月の道具 動かなかった"],[["setup:machines","run"],"月の道具 動いた、星の道具 動いた"]],[[["run"],"貸出しの点検 別々に開ける"],[["map:overlap","run"],"棚が重なっている"],[["map:proper","sight:hidden","run"],"この入口からは確認できない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

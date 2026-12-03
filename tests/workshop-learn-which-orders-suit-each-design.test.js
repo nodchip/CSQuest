@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {learnOrdersForDesign} from '../src/workshop-learn-which-orders-suit-each-design.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-learn-which-orders-suit-each-design";
+ const trials=[[[["run"],"違った件数 2"],[["bound:2","run"],"違った件数 0"],[["bound:4","run"],"違った件数 2"]],[[["run"],"違った件数 1"],[["bound:2","run"],"2.1は実際に「荷を運ぶ待ち」"],[["bound:4","run"],"違った件数 0"]],[[["run"],"締切 過ぎた"],[["due:15","run"],"締切 間に合った"],[["bench:y","due:12","run"],"見込む力 80"],[["bench:z","due:15","run"],"見込む時間 17"]],[[["run"],"新しい仕事でかかった刻 13"],[["due:15","run"],"締切 間に合った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

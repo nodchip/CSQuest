@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recognizeEachSeal} from '../src/workshop-recognize-each-seal-without-confusing-their-marks.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-recognize-each-seal-without-confusing-their-marks";
+ const trials=[[[["run"],"開く判断 開けられる"],[["plate:different","run"],"登録した版と不一致"],[["source:self","plate:good","run"],"照合できない"]],[[["run"],"違った場所 0"],[["sample:weak","run"],"違った場所 1"],[["sample:noisy","run"],"違った場所 3"],[["sample:near","run"],"違った場所 2"],[["sample:far","run"],"違った場所 8"]],[[["run"],"誤って止めた数 2"],[["allowed:1","run"],"誤って止めた数 1"],[["allowed:2","run"],"誤って通した数 1"],[["allowed:3","run"],"誤って止めた数 0"]],[[["run"],"誤って止めた数 2"],[["allowed:1","run"],"誤って通した数 0"],[["sample:new","run"],"誤って通した数 1"],[["allowed:0","run"],"誤って通した数 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
