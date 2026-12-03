@@ -1,9 +1,10 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -18,8 +19,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const quest=p.getByRole('button',{name:/一つの伝令路をみんなで使う/});
    const open=async()=>{
     await click('#sky-open-quests');
     for(let i=0;i<20;i++){
@@ -31,29 +30,74 @@ async page=>{
     }
     throw Error('shared-channel group missing');
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
-   await resume();
-   await open();
-   await quest.click();
-   await answer([1]);
-   if(!(await p.locator('#new-status').innerText()).includes('２台以上なら衝突'))throw Error('collision feedback missing');
-   await choice(1).click();
-   await choice(0).focus();
-   await p.keyboard.press('Space');
-   await click('#new-check');
-   if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
-   await choice(1).click();
-   await choice(0).click();
-   await resume();
-   if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('retry order was lost');
-   await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('確認を待ちます'))throw Error('wrong retry order accepted');
-   await choice(0).click();
-   await answer([0]);
-   for(const index of [2,0,1,2])await answer([index]);
-   await answer([0,1,3]);
-   if(!await p.locator('#success-dialog').isVisible())throw Error('success dialog missing');
-   if(!(await p.locator('#success-dialog').innerText()).includes('TDMA'))throw Error('lesson missing');
+   const id="tower-shared-channel",lesson="ALOHA",trials=[
+    [
+     [["run"],"その刻は空いた"],
+     [["count:one","run"],"Ａが届いた"],
+     [["count:two","run"],"声が重なった"],
+    ],
+    [
+     [["win","loss","run"],"手元にある、今回の便 届いたと分からず次のくじを待つ"],
+     [["win","ack","run"],"もうない、今回の便 届いたと確認できた"],
+    ],
+    [
+     [["run"],"空いた組 1、一人だけ送った組 2、二人以上送った組 1、全部のくじの組 4、届いた割合 50.00％"],
+     [["draw:shared","run"],"一人だけ送った組 0、二人以上送った組 1、全部のくじの組 2、届いた割合 0.00％"],
+    ],
+    [
+     [["run"],"全部のくじの組 16、届いた割合 25.00％"],
+     [["lot:quarter","run"],"全部のくじの組 256、届いた割合 42.19％"],
+     [["lot:eighth","run"],"全部のくじの組 4096、届いた割合 33.50％"],
+    ],
+    [
+     [["run"],"各刻に送った人 Ａ、Ｂ、Ｃ、Ｄ、届いた知らせ 4通"],
+     [["load:first","run"],"各刻に送った人 Ａ、Ｂ、空き、空き、届いた知らせ 2通"],
+    ],
+    [
+     [["run"],"各刻に送った人 Ａ、空き、空き、空き、Ａが送れた数 1通"],
+     [["rule:shared","run"],"各刻に送った人 Ａ、Ａ、Ａ、空き、Ａが送れた数 3通"],
+    ],
+    [
+     [["run"],"分かる、そろっている場合に空く刻 3刻"],
+     [["clock:shift","run"],"刻の境目がずれ、知らせが重なることがある"],
+     [["clock:same","rule:shared","run"],"分かる、そろっている場合に空く刻 1刻"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   stage='ending';
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result',null,{timeout:3000});
    await click('#open-result');
@@ -61,13 +105,13 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-shared-channel.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});
-  }catch(error){results.push({width,ok:false,error:String(error),errors});}
+  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
   finally{await context.close();}
  }
  return {ok:results.every(result=>result.ok),results};

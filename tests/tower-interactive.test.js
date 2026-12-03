@@ -29,3 +29,158 @@ test('two relay routes calculate delivery and preserve separate groups',()=>{
   }
  }
 });
+
+test("学び舎へ送った知らせの行方と進行を照合する",()=>{
+ const id="tower-campus-lan";
+ const cases=[
+  [
+   [["run"],"手紙が出た口 2と3、Ｃへの手紙 届いた"],
+   [["group:red","run"],"手紙が出た口 2、Ｃへの手紙 別の組なので届かない"],
+  ],
+  [
+   [["run"],"まだ覚えていなかった、返事が出た口 1と3"],
+   [["seen:before","run"],"口1を覚えていた、返事が出た口 1、今の控えにあるＢ 2"],
+  ],
+  [
+   [["run"],"10番の学び舎、机まで運ぶときの札 組の札を外す"],
+   [["tag:twenty","run"],"20番の学び舎"],
+   [["tag:missing","run"],"どの学び舎か判別できず預かる"],
+  ],
+  [
+   [["run"],"起点 A、止まる口 BC:C"],
+   [["order:second","run"],"起点 B"],
+  ],
+  [
+   [["run"],"待機したまま、Ｃが使える道 切れた道の手前で止まる"],
+   [["rules:revised","run"],"進める、Ｃが使える道 Ｃ→Ｂ→Ａ"],
+  ],
+  [
+   [["merge","run"],"1枚目でつながらない"],
+   [["reset","local","merge","central","run"],"知らせの行方 別の学び舎へ向かう道に出た"],
+  ],
+  [
+   [["run"],"学び舎A 書庫へ届く、学び舎B 書庫へ届く"],
+   [["fault:switch","run"],"学び舎A 書庫へ届かない、学び舎B 書庫へ届かない"],
+  ],
+  [
+   [["run"],"一刻に届く数 6、運んだ合計 24、運べずに残った数 0"],
+   [["sources:together","run"],"一刻に届く数 12、運んだ合計 40、運べずに残った数 8"],
+  ],
+  [
+   [["run"],"学び舎の箱からまとめ塔へ"],
+   [["review:fault","run"],"片道の故障 別の道がある、まとめる塔の故障 届かなくなる"],
+   [["review:capacity","run"],"三つの学び舎から来る数 18、運びきれない数 8"],
+   [["review:loop","run"],"輪ができる接続は使う口を決めておく"],
+  ],
+ ];
+ for(const [stage,comparisons] of cases.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
+});
+
+test("移動中の呼び出し結果と進行を照合する",()=>{
+ const id="tower-mobile-handoff";
+ const cases=[
+  [
+   [["run"],"3目盛り、自分あての合図 重なって聞き取れない"],
+   [["gap:far","run"],"1目盛り、自分あての合図 聞き取れる"],
+   [["gap:near","note:different","run"],"0目盛り、自分あての合図 聞き取れる"],
+  ],
+  [
+   [["page","run"],"帳面にある所 まだない"],
+   [["detect","register","page","run"],"水晶が呼び出されたか 返事をした"],
+  ],
+  [
+   [["run"],"北の区域の中、伝令が次にすること 今の控えで待てる"],
+   [["destination:south1","run"],"北の区域の外、伝令が次にすること 南に着いたと届ける"],
+  ],
+  [
+   [["move","page","run"],"前の区域で呼んだため届かなかった"],
+   [["detect","register","page","run"],"今いる所 南の区域、帳面にある所 南の区域、水晶が呼び出されたか 返事をした"],
+  ],
+  [
+   [["run"],"南で話せない"],
+   [["listen:b","run"],"水晶を待つ塔が違う"],
+   [["route:b","run"],"南の塔で続けられる"],
+  ],
+  [
+   [["run"],"ここで聞ける灯台 AとB、水晶が返事をできるか 返事が届く"],
+   [["tower:b","run"],"ここで聞ける灯台 AとB、水晶が返事をできるか 返事が届く"],
+   [["place:valley","tower:a","run"],"ここで聞ける灯台 B、水晶が返事をできるか 範囲を出たので届かない"],
+  ],
+  [
+   [["run"],"探す時間 5刻、つなぐ時間 4刻、続きが届くまで 9刻"],
+   [["map:have","run"],"探す時間 2刻、つなぐ時間 4刻、続きが届くまで 6刻"],
+   [["map:none","record:have","run"],"探す時間 5刻、つなぐ時間 2刻、続きが届くまで 7刻"],
+   [["map:have","run"],"探す時間 2刻、つなぐ時間 2刻、続きが届くまで 4刻"],
+  ],
+  [
+   [["run"],"今の水晶の番号 4、前の返事は使えるか 同じ番号で続けられる"],
+   [["area:other","run"],"今の水晶の番号 9、前の返事は使えるか 今の番号でつなぎ直す"],
+  ],
+ ];
+ for(const [stage,comparisons] of cases.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
+});
+
+test("伝令路を共用する試行結果と進行を照合する",()=>{
+ const id="tower-shared-channel";
+ const cases=[
+  [
+   [["run"],"その刻は空いた"],
+   [["count:one","run"],"Ａが届いた"],
+   [["count:two","run"],"声が重なった"],
+  ],
+  [
+   [["win","loss","run"],"手元にある、今回の便 届いたと分からず次のくじを待つ"],
+   [["win","ack","run"],"もうない、今回の便 届いたと確認できた"],
+  ],
+  [
+   [["run"],"空いた組 1、一人だけ送った組 2、二人以上送った組 1、全部のくじの組 4、届いた割合 50.00％"],
+   [["draw:shared","run"],"一人だけ送った組 0、二人以上送った組 1、全部のくじの組 2、届いた割合 0.00％"],
+  ],
+  [
+   [["run"],"全部のくじの組 16、届いた割合 25.00％"],
+   [["lot:quarter","run"],"全部のくじの組 256、届いた割合 42.19％"],
+   [["lot:eighth","run"],"全部のくじの組 4096、届いた割合 33.50％"],
+  ],
+  [
+   [["run"],"各刻に送った人 Ａ、Ｂ、Ｃ、Ｄ、届いた知らせ 4通"],
+   [["load:first","run"],"各刻に送った人 Ａ、Ｂ、空き、空き、届いた知らせ 2通"],
+  ],
+  [
+   [["run"],"各刻に送った人 Ａ、空き、空き、空き、Ａが送れた数 1通"],
+   [["rule:shared","run"],"各刻に送った人 Ａ、Ａ、Ａ、空き、Ａが送れた数 3通"],
+  ],
+  [
+   [["run"],"分かる、そろっている場合に空く刻 3刻"],
+   [["clock:shift","run"],"刻の境目がずれ、知らせが重なることがある"],
+   [["clock:same","rule:shared","run"],"分かる、そろっている場合に空く刻 1刻"],
+  ],
+ ];
+ for(const [stage,comparisons] of cases.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
+});

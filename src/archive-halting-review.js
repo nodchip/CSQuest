@@ -24,7 +24,7 @@ export function decodeMachineRows(code){
 export const haltCodeCards=[
  '現在の状態、読む印、書く印、移動、次の状態の順に番号を並べる',
  '各欄を「その数だけ 1 を置き、0 で区切る」と書く',
- '先頭に 1 を付け、列全体を二進数として読む',
+ '先頭に１を足し、右から１、２、４と重みを倍にして、一つの数にする',
  '区切りなしで十進数の数字を並べれば、どの欄の値か必ず復元できる',
 ];
 export const haltBuildCards=[

@@ -88,6 +88,9 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {towerCampusPlay} from './tower-campus-play.js';
+import {towerMobilePlay} from './tower-mobile-play.js';
+import {towerChannelPlay} from './tower-channel-play.js';
 import {towerWiredPlay} from './tower-wired-play.js';
 import {towerRelayPlay} from './tower-relay-play.js';
 import {guideEcoPlay} from './guide-eco-play.js';
@@ -1070,6 +1073,9 @@ const experiments = {
   ...gardenProjectionPlay,
   ...guideEcoPlay,
   'tower-wired-wireless':towerWiredPlay,
+  "tower-shared-channel":towerChannelPlay,
+  "tower-mobile-handoff":towerMobilePlay,
+  "tower-campus-lan":towerCampusPlay,
   'tower-programmable-relay':towerRelayPlay,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
