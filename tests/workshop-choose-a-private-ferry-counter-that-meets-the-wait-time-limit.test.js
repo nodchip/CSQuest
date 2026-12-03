@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {counterTradeoff} from '../src/workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit";
+ const trials=[[[["run"],"札を残す期間 30日"],[["plan:minimal","run"],"両方を満たす"],[["plan:source","run"],"遅い方から二番目の待ち時間 90秒"]],[[["run"],"二番目の待ち時間 55秒"],[["flow:split","run"],"二番目の待ち時間 51秒"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ferryDeskAvailability} from '../src/workshop-keep-the-ferry-desk-available-during-an-overload.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-ferry-desk-available-during-an-overload";
+ const trials=[[[["run"],"超えている場所 港の入口"],[["day:wide","run"],"超えている場所 外から来る便"],[["day:fair","run"],"数を確認した旅人 47人"]],[[["run"],"窓口へ通れる"],[["day:wide","run"],"窓口の詰まりが残る"],[["plan:carrier","run"],"窓口へ通れる"],[["plan:notice","run"],"別の掲示で読める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

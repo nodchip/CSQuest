@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safeModelFloodgate} from '../src/workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree";
+ const trials=[[[["run"],"係が現地で位置を確認する"],[["signal:agree","run"],"周りの人と荷が離れるまで待つ"],[["order:missing","area:clear","run"],"新しい合図が届くまで待つ"],[["order:current","run"],"模型の水門を動かした"]],[[["run"],"その場で位置を保てる仕掛けは別に用意していない"],[["guard:local","run"],"位置を保ち、係がその場で確認できる"],[["failure:signal","run"],"今の指示を受け取れない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {harborWebCloudMobile} from '../src/workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service";
+ const trials=[[[["run"],"出航の時刻、運休の知らせ"],[["place:archive","run"],"旅人の申込札、担当する便"],[["place:portable","run"],"担当する便の今の状態"]],[[["run"],"許しを止める前に置いた控えは残る"],[["guard:small","run"],"少量の控えが鍵で守られている"],[["guard:clear","run"],"控えが残っていると扱う"],[["connection:up","run"],"道具から確認できた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {boundedStorageAndCheckedArithmetic} from '../src/workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection";
+ const trials=[[[["run"],"今回帳面に書いた数 3枚"],[["count:four","run"],"今回帳面に書いた数 4枚"],[["count:five","run"],"今回帳面に書いた数 書き加えない"]],[[["run"],"帳面で読める合計 98"],[["delta:four","run"],"帳面で読める合計 99"],[["delta:five","run"],"帳面で読める合計 95"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

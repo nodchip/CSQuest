@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assistFogAlert} from '../src/workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors";
+ const trials=[[[["run"],"危ない日20回のうち知らせた回数 14"],[["method:bell","run"],"安全な日80回のうち鳴った回数 25"],[["method:both","run"],"安全な日80回のうち鳴った回数 11"]],[[["run"],"危ないのに気づかない回数も数える"],[["event:conflict","run"],"時刻と出所を読む"],[["event:queue","run"],"急ぎの知らせを先に渡せたか"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

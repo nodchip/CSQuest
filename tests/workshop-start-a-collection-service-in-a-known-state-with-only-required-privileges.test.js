@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initializeCollectionServiceAndRepairDefensively} from '../src/workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges";
+ const trials=[[[["run"],"窓口は開けない"],[["permit:read","run"],"新しい札は受け付けない"],[["permit:write","run"],"新しい札を受け付けられる"]],[[["run"],"荷物は受け付けられない"],[["role:clerk","item:tooMany","run"],"棚に入りきらず"],[["item:small","run"],"新しく埋まった場所 3箱分"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -88,6 +88,11 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {seWorkTime} from './workshop-se-work-time.js';
+import {ferryStatePractice} from './workshop-ferry-state-practice.js';
+import {ferryIntegrationFlow} from './workshop-ferry-integration-flow.js';
+import {secureHarborDecisions} from './workshop-secure-harbor-decisions.js';
+import {secureHarborModels} from './workshop-secure-harbor-models.js';
 import {harborEvidenceCare} from './workshop-harbor-evidence-care.js';
 import {harborCouncilOperations} from './workshop-harbor-council.js';
 import {ferryOfficePractice} from './workshop-ferry-office-practice.js';
@@ -943,6 +948,11 @@ const experiments = {
   ...ferryOfficePractice,
   ...harborCouncilOperations,
   ...harborEvidenceCare,
+  ...secureHarborModels,
+  ...secureHarborDecisions,
+  ...ferryIntegrationFlow,
+  ...ferryStatePractice,
+  ...seWorkTime,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ferryManifestThreatReview} from '../src/workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries";
+ const trials=[[[["run"],"時刻と運休の有無"],[["place:keeper","run"],"便の係が持つ鍵が必要"],[["place:paper","run"],"出航できるかを伝える紙"]],[[["run"],"港での見積もり 9点"],[["issue:roles","run"],"港での見積もり 6点"],[["issue:papers","run"],"港での見積もり 2点"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {independentArchiveDefenses} from '../src/workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-protect-the-archive-with-independent-guards-and-safe-defaults";
+ const trials=[[[["run"],"この札は開けない"],[["role:record","run"],"担当する札を開けた"],[["role:unknown","run"],"この札は開けない"],[["role:notice","asset:schedule","run"],"担当する札を開けた"]],[[["run"],"名簿を開けないようにできた"],[["issue:change","run"],"この備えだけでは判断・復旧できない"],[["defense:log","run"],"いつ誰が変更したか"],[["defense:copy","issue:loss","run"],"点検済みの前の名簿を開けた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

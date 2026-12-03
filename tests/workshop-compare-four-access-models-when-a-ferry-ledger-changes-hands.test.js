@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareFerryAccessModels} from '../src/workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands";
+ const trials=[[[["run"],"その人が帳面を開けるか 開ける"],[["user:prior","run"],"その人が帳面を開けるか 開けない"],[["policy:central","user:holder","run"],"その人が帳面を開けるか 開けない"],[["user:audit","run"],"その人が帳面を開けるか 開ける"],[["policy:job","user:holder","run"],"その人が帳面を開けるか 開ける"],[["policy:checks","user:audit","run"],"その人が帳面を開けるか 開ける"]],[[["run"],"開いた回数 1回"],[["policy:job","run"],"開いた回数 2回"],[["policy:checks","run"],"開いた回数 3回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

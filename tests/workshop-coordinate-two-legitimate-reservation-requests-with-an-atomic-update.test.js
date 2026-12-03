@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {atomicReservationStateAcrossWorkers} from '../src/workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update";
+ const trials=[[[["north","south","run"],"空いた席 0席、受け付けた印 1件"],[["clear","south","north","run"],"南の窓口に印を渡した → 北の窓口は満員"]],[[["north","north","run"],"受け付けた印 1件"],[["cancel","run"],"空いた席 1席"],[["north"],"同じ札は取り消し済み"],[["lost","run"],"受け付けた印 0件"],[["south","run"],"北の窓口の印を取り消した → 南の窓口に印を渡した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {amdahlGustafsonAndScalingModes} from '../src/workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies";
+ const trials=[[[["run"],"この人数で仕分けを終える時間 100刻"],[["hands:four","run"],"一人に対する速さ 2.5倍"],[["hands:eight","run"],"一人に対する速さ 3.333倍"],[["hands:four","scope:scale","run"],"一人に対する速さ 3.4倍"]],[[["run"],"2.5倍の速さ"],[["mode:per","run"],"時間から見た効率は80％"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
