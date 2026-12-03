@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepTheDeliveriesMovingTrials} from '../src/workshop-keep-the-deliveries-moving.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-deliveries-moving";
+ const trials=[[[["run"],"終わった時刻 15刻"],[["mode:double","run"],"終わった時刻 11刻"]],[[["send","send","run"],"受け取って仕上げを待つ荷 赤、青"],[["finish","finish","send","finish","run"],"仕上がった荷 赤、青、緑"]],[[["peek","run"],"返事 まだ荷が届いていない"],[["start","work","peek","read","run"],"返事 赤い荷を受け取った"]],[[["run"],"係が使った時間 4刻"],[["method:porter","run"],"係が使った時間 7刻"],[["load:64","run"],"係が使った時間 7刻"],[["method:hand","run"],"係が使った時間 64刻"]],[[["reserve","start","open","run"],"直前の返事 まだ運んでいるので開けられない"],[["finish","open","run"],"直前の返事 荷を開いて引き渡した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
