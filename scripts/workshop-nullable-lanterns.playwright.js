@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,36 +31,54 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/空の灯りを読まないよう約束を添える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-nullable-lanterns-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-nullable-lanterns-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='verify local null refinements and cross-call contracts';
-   await answer([1]);await mustShow('確認を通った枝');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('ignored branch information');
-   await choice(1).click();await answer([0]);await mustShow('CS8602');await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('annotation choice not saved');
-   await trial();await mustShow('[NotNullWhen(true)]');await check();
-   await answer([2]);await mustShow('この用例は警告なし');await mustShow('満たさない');await check();
-   await answer([0]);await mustShow('空の灯りの油は読めない');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('静的解析'))throw Error('lesson missing');
+   const id="workshop-nullable-lanterns",lesson="C#でLamp?はnullの可能性を表します",trials=[[[["run"],"台に灯がない"],[["rule:check","run"],"油を読まずに戻る"],[["place:full","run"],"油の数が読める"]],[[["run"],"もう一度台を見よう"],[["promise:yes","run"],"「はい」の返事の時だけ"],[["promise:all","run"],"灯があることにはできない"]],[[["run"],"台に灯がない時の返事 いいえ"],[["method:bad","run"],"満たさない"]],[[["run"],"灯がなくて読めない"],[["case:dry","run"],"油がなく、仕事を始めない"],[["case:filled","run"],"先に「はい」と答える係 2を読む"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["Microsoftのnull状態解析の注釈","https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/nullable-analysis"],["Microsoftのnull許容参照型","https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-nullable-lanterns.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("手順に約束を書くだけでは、台に灯が現れないね。灯がない時にも、係がどう答えるか試せてよかった。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

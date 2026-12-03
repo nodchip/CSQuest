@@ -88,6 +88,14 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {observatoryPenaltyPlay} from './observatory-penalty-play.js';
+import {workshopTypeRulesPlay} from './workshop-type-rules-play.js';
+import {workshopMatchingToolsPlay} from './workshop-matching-tools-play.js';
+import {gardenLoanPlay} from './garden-loan-play.js';
+import {workshopStoredStepsPlay} from './workshop-stored-steps-play.js';
+import {archiveEarlyComputersPlay} from './archive-early-computers-play.js';
+import {workshopLanternMeaningPlay} from './workshop-lantern-meaning-play.js';
+import {workshopNullablePlay} from './workshop-nullable-play.js';
 import {guideReadingControlsPlay} from './guide-reading-controls-play.js';
 import {guideComputingContributorsPlay} from './guide-computing-contributors-play.js';
 import {guideMarketServicesPlay} from './guide-market-services-play.js';
@@ -1029,6 +1037,14 @@ const experiments = {
   ...guideMarketServicesPlay,
   ...guideComputingContributorsPlay,
   ...guideReadingControlsPlay,
+  ...workshopNullablePlay,
+  ...workshopLanternMeaningPlay,
+  ...archiveEarlyComputersPlay,
+  ...workshopStoredStepsPlay,
+  ...gardenLoanPlay,
+  ...workshopMatchingToolsPlay,
+  ...workshopTypeRulesPlay,
+  ...observatoryPenaltyPlay,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

@@ -10,15 +10,15 @@ test('固有基底の順序を変えると対角成分の順序も変わる',()=
  assert.deepEqual(mirrorInBasis(false).diagonal,[[2,0],[0,3]]);
  assert.deepEqual(mirrorInBasis(true).basis,[[1,1],[1,0]]);
  assert.deepEqual(mirrorInBasis(true).diagonal,[[3,0],[0,2]]);
- assert.match(eigenMirrorTrials.diagonal.run([1]).lines[0],/AP の行は \(3, 2\)、\(3, 0\).*PD の行は \(2, 3\)、\(2, 0\)/);
- assert.match(eigenMirrorTrials.diagonal.run([2]).lines[1],/逆行列がありません/);
+ assert.match(eigenMirrorTrials.diagonal.run([1]).lines[0],/鏡を通した表は \(3, 2\)、\(3, 0\).*倍率を掛けた表は \(2, 3\)、\(2, 0\)/);
+ assert.match(eigenMirrorTrials.diagonal.run([2]).lines[1],/縦に進む矢印は作れません/);
 });
 
 test('三回分を固有基底で計算し、元の座標での反復と照らし合わせる',()=>{
  assert.match(eigenMirrorTrials.repeat.run([0]).lines[0],/\(15, 9\).*\(35, 27\)/);
  assert.match(eigenMirrorTrials.repeat.run([1]).lines[0],/\(35, 27\).*\(35, 27\)/);
  assert.match(eigenMirrorTrials.repeat.run([2]).lines[0],/\(16, 27\).*\(35, 27\)/);
- assert.match(eigenMirrorTrials.comparison.run([2]).lines[1],/y=0.*任意の \(x,y\)/);
+ assert.match(eigenMirrorTrials.comparison.run([2]).lines[1],/Bで \(1, 2\)、Cで \(0, 2\)/);
 });
 
 test('固有方向の依頼は前の依頼を終えると開き、正答だけで進む',()=>{

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopNullableLanternsTrials} from '../src/workshop-nullable-lanterns.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-nullable-lanterns";
+ const trials=[[[["run"],"台に灯がない"],[["rule:check","run"],"油を読まずに戻る"],[["place:full","run"],"油の数が読める"]],[[["run"],"もう一度台を見よう"],[["promise:yes","run"],"「はい」の返事の時だけ"],[["promise:all","run"],"灯があることにはできない"]],[[["run"],"台に灯がない時の返事 いいえ"],[["method:bad","run"],"満たさない"]],[[["run"],"灯がなくて読めない"],[["case:dry","run"],"油がなく、仕事を始めない"],[["case:filled","run"],"先に「はい」と答える係 2を読む"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

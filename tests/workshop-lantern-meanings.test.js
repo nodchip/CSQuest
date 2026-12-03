@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLanternMeaningsTrials} from '../src/workshop-lantern-meanings.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-lantern-meanings";
+ const trials=[[[["run"],"係へ届く知らせ 点灯"],[["layout:ready","run"],"係へ届く知らせ 待機"],[["oil:two","run"],"油の札に残った数 0"]],[[["run"],"終わった時の油 1杯"],[["oil:two","run"],"残りの数 0 を控える"],[["oil:five","run"],"終わった時の油 3杯"]],[[["run"],"巻物を動かした結果 0杯、待機"],[["oil:two","run"],"控えの見込み 0杯、点灯"],[["oil:five","run"],"巻物を動かした結果 3杯、点灯"]],[[["run"],"残った札は0以上か はい"],[["oil:five","run"],"残った札の数 3"],[["oil:wrong","run"],"残った札は0以上か いいえ"]],[[["run"],"点灯 → 確認"],[["order:second","run"],"確認 → 点灯"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

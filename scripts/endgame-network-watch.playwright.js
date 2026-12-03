@@ -45,7 +45,7 @@ async page=>{
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    for(const index of [1,2,0,1,2])await answer([index]);
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('発信元の組み合わせ'))throw Error('origin feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('どの塔が知らせてよいか'))throw Error('origin feedback missing');
    await choice(2).click();
    await answer([0]);
    await answer([1]);

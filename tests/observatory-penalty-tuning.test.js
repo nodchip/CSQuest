@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fitPenaltyModel,penaltyErrors,runPenaltyCoefficients,runPenaltyObjective,runPenaltyScale,runPenaltyValidation} from '../src/observatory-penalty-tuning.js';
@@ -45,4 +46,19 @@ test('only the correct selection is accepted in all four stages',()=>{
  const validation=runPenaltyValidation([1,3]).lines;
  assert.deepEqual(validation.slice(0,5).map(line=>line.match(/検証の平均二乗誤差 ([\d.]+)。$/)?.[1]),['2','0.5','0','4','0.5']);
  assert.match(validation.at(-1),/観測４件.*二乗誤差は 0\.25/);
+});
+
+test('trial results determine advancement',()=>{
+ const id="observatory-penalty-tuning";
+ const trials=[[[["run"],"抑える目盛り 0"],[["strength:normal","run"],"抑える目盛り 4"],[["method:l2","run"],"抑える目盛り 5"]],[[["run"],"温度の効き方 3、風の効き方 1"],[["strength:normal","run"],"温度の効き方 2、風の効き方 0"],[["method:l2","run"],"温度の効き方 1.5、風の効き方 0.5"]],[[["run"],"元の風の目盛りに戻した効き方 0"],[["records:larger","run"],"元の風の目盛りに戻した効き方 0.9"],[["records:linked","run"],"風の効き方"],[["method:l2","run"],"風の効き方"]],[[["run"],"別の日のずれ 2"],[["strength:gentle","run"],"別の日のずれ 0.5"],[["strength:normal","run"],"別の日のずれ 0"],[["strength:strong","run"],"別の日のずれ 4"],[["method:l2","strength:normal","run"],"別の日のずれ 0.5"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

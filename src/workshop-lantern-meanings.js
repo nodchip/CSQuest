@@ -1,9 +1,9 @@
 const make=(lit,test,then,otherwise)=>({kind:'if',lit,test,then,otherwise});
 const write=amount=>({kind:'subtract',amount});
 const emit=message=>({kind:'emit',message});
-const program=make('oil',2,[write(2),emit('点灯')],[emit('待機')]);
+export const program=make('oil',2,[write(2),emit('点灯')],[emit('待機')]);
 
-function execute(tree,initial){
+export function execute(tree,initial){
  let oil=initial;
  const events=[],steps=[];
  const passed=oil>=tree.test;
@@ -20,7 +20,7 @@ function execute(tree,initial){
  }
  return {oil,events,steps};
 }
-function meaning(initial){
+export function meaning(initial){
  return initial>=2?{oil:initial-2,events:['点灯']}:{oil:initial,events:['待機']};
 }
 
@@ -62,7 +62,7 @@ const rules={
   ['最初の油は -1','油が0以上、とは言えない','待機の枝では油を変えず、-1のまま'],
  ],
 };
-const orderVariants=[
+export const orderVariants=[
  ['作業A',make('oil',2,[write(2),emit('点灯'),emit('確認')],[emit('待機')])],
  ['作業B',make('oil',2,[write(2),emit('確認'),emit('点灯')],[emit('待機')])],
 ];

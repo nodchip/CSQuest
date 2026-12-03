@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -39,16 +39,16 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='characteristic polynomial';
-   await answer(0);await mustShow('λ の係数は 5');
+   await answer(0);await mustShow('□を一つだけ掛ける数は 5');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong polynomial accepted');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
-   await mustShow('λ の係数は -5');await check();
+   await mustShow('□を一つだけ掛ける数は -5');await check();
    await answer(2);
    stage='independent directions and powers';
-   await answer(2);await mustShow('逆行列がありません');
+   await answer(2);await mustShow('縦に進む矢印は作れません');
    await choice(2).click();await choice(0).click();await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('basis selection not restored');
-   await trial();await mustShow('AP の行は (2, 3)、(0, 3)');await check();
+   await trial();await mustShow('鏡を通した表は (2, 3)、(0, 3)');await check();
    await answer(2);await mustShow('(16, 27)');await mustShow('(35, 27)');
    await choice(2).click();await answer(1);
    await answer(1);await mustShow('すべての方向が２倍');

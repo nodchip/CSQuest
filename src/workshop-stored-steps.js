@@ -1,5 +1,5 @@
 function initial(){return {east:{count:2},west:{count:3}};}
-function update(mode){
+export function update(mode){
  const old=initial(),next=mode==='inplace'?old:{...old};
  if(mode==='path')next.east={...old.east,count:4};
  else next.east.count=4;
@@ -19,17 +19,18 @@ const structures={
   ['外側と変更する東の枝を写す',...update('path')],
  ],
 };
-const supplies=[2,3,4,1],requests=[3,2,3];
+export const supplies=[2,3,4,1];
+const requests=[3,2,3];
 
-function direct(values){
+export function direct(values,queries=requests){
  let additions=0;
- const totals=requests.map(length=>values.slice(0,length).reduce((sum,n)=>{additions++;return sum+n;},0));
+ const totals=queries.map(length=>values.slice(0,length).reduce((sum,n)=>{additions++;return sum+n;},0));
  return {totals,additions};
 }
-function partial(values){
+export function partial(values,queries=requests){
  const prefix=[0];
  for(const value of values)prefix.push(prefix.at(-1)+value);
- return {totals:requests.map(length=>prefix[length]),additions:values.length,stored:prefix};
+ return {totals:queries.map(length=>prefix[length]),additions:values.length,stored:prefix};
 }
 const scratch=direct(supplies),retained=partial(supplies);
 const changed=[5,...supplies.slice(1)],renewed=partial(changed);

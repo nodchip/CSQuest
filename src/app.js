@@ -6,8 +6,6 @@ import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
-import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
-import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
@@ -24,11 +22,8 @@ import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
-import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
-import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
-import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
@@ -92,7 +87,6 @@ import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recur
 import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
 import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
 import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
-import {gardenLoanTrials} from './garden-loan-logic.js';
 import {gardenGraphTrials} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
@@ -132,7 +126,6 @@ import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
-import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -295,7 +288,6 @@ import {runTreeBagging,runTreeBoosting,runTreeForest,runTreeOob,runTreeVotes} fr
 import {runDecisionGrow,runDecisionPrune,runDecisionRegression,runDecisionRoute,runDecisionSplits} from './observatory-decision-tree.js';
 import {drawRankingRoc,runRankingCalibration,runRankingFit,runRankingOdds,runRankingRoc,runRankingThresholds,runRankingTrain} from './observatory-probability-ranking.js';
 import {runSearchFolds,runSearchGrid,runSearchGroups,runSearchRandom,runSearchRefit} from './observatory-model-search.js';
-import {runPenaltyCoefficients,runPenaltyObjective,runPenaltyScale,runPenaltyValidation} from './observatory-penalty-tuning.js';
 import {drawLearningCurve,runCurveBias,runCurveFit,runCurveManage,runCurveSamples} from './observatory-learning-curves.js';
 import {runPrepColor,runPrepFlow,runPrepMissing,runPrepResults,runPrepScale} from './observatory-prepare-records.js';
 import {runLampError,runLampFit,runLampGradient,runLampHoldout,runLampNeighbor,runLampTask} from './observatory-lamp-regression.js';
@@ -5537,21 +5529,12 @@ const operationTrials={
  'fpl-workshop-execution-plans-jit':{button:'workshop-execution-plans-trial',label:'実行時に使った前提と戻り方を確かめる',success:'最適化の前提が変わっても、決まった計算の値を保てました。',run:workshopExecutionPlansTrials.jit.run,draw:drawNoticeLogicTable},
 
 
- 'fpl-workshop-nullable-lanterns-flow':{button:'workshop-nullable-lanterns-trial',label:'分岐で空の可能性を絞る',success:'通った条件によって、同じ名前でも空の可能性が変わると分かりました。',run:workshopNullableLanternsTrials.flow.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-nullable-lanterns-contract':{button:'workshop-nullable-lanterns-trial',label:'呼ぶ側へ条件の約束を伝える',success:'真の結果を使う枝に、灯りを読める条件を伝えられました。',run:workshopNullableLanternsTrials.contract.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-nullable-lanterns-verify':{button:'workshop-nullable-lanterns-trial',label:'約束と実装を照合する',success:'注釈が同じでも、実装が約束を守るかを確かめられました。',run:workshopNullableLanternsTrials.verify.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-nullable-lanterns-runtime':{button:'workshop-nullable-lanterns-trial',label:'空の入力を渡して実行する',success:'解析に使う注釈を添え、実装でも空から油を読まないようにできました。',run:workshopNullableLanternsTrials.runtime.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-attribute-trees-attributes':{button:'workshop-attribute-trees-trial',label:'継承する属性と合成する属性を分ける',success:'環境を下へ渡し、型を子から親へ戻す規則を分けられました。',run:workshopAttributeTreesTrials.attributes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-attribute-trees-cases':{button:'workshop-attribute-trees-trial',label:'同じ式を三つの環境で調べる',success:'型の不一致と、名前に宣言がない場合を区別できました。',run:workshopAttributeTreesTrials.cases.run,draw:drawNoticeLogicTable},
  'fpl-workshop-attribute-trees-order':{button:'workshop-attribute-trees-trial',label:'属性の依存をたどる手順を組む',success:'環境が葉に届き、葉から得た型を使って親の型を求められました。',run:workshopAttributeTreesTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-attribute-trees-context':{button:'workshop-attribute-trees-trial',label:'構文と宣言を合わせて調べる',success:'木の形に周りの宣言の情報を加えると、診断を区別できました。',run:workshopAttributeTreesTrials.context.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-lantern-meanings-trees':{button:'workshop-lantern-meanings-trial',label:'行き先の分かれ方を表す木を組む',success:'具体構文の記号をたどり、実行に必要な条件と二つの枝を組めました。',run:workshopLanternMeaningsTrials.trees.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lantern-meanings-steps':{button:'workshop-lantern-meanings-trial',label:'操作の順を一手ずつ追う',success:'油の量に合わせて選んだ枝と、書き換えや知らせの順を追えました。',run:workshopLanternMeaningsTrials.steps.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lantern-meanings-mapping':{button:'workshop-lantern-meanings-trial',label:'初めの値と結果を対応づける',success:'入力から結果を返す関数と、手順を実行した結果が一致しました。',run:workshopLanternMeaningsTrials.mapping.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lantern-meanings-conditions':{button:'workshop-lantern-meanings-trial',label:'実行前の条件から実行後を確かめる',success:'初めの数に応じて、最後に保証できる条件を選べました。',run:workshopLanternMeaningsTrials.conditions.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-lantern-meanings-observation':{button:'workshop-lantern-meanings-trial',label:'受け取る人に見える順を比べる',success:'同じ量の油を残しても異なる順で知らせが届くと分かりました。',run:workshopLanternMeaningsTrials.observation.run,draw:drawNoticeLogicTable},
 
 
  'fpl-workshop-module-boundaries-api':{button:'workshop-module-boundaries-trial',label:'公開する操作と内側の値を選ぶ',success:'別の巻物から使える操作を残し、初めの数は中にしまえました。',run:workshopModuleBoundariesTrials.api.run,draw:drawNoticeLogicTable},
@@ -5560,10 +5543,6 @@ const operationTrials={
  'fpl-workshop-module-boundaries-recover':{button:'workshop-module-boundaries-trial',label:'例外を区別して台を片付ける',success:'原因に合う結果を返し、どの場合も作業台を閉じられました。',run:workshopModuleBoundariesTrials.recover.run,draw:drawNoticeLogicTable},
 
 
- 'fpl-workshop-stored-steps-update':{button:'workshop-stored-steps-trial',label:'更新する場所と新しい版を比べる',success:'更新の費用と狙いに応じて、同じ箱と新しい版を選べました。',run:workshopStoredStepsTrials.update.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-stored-steps-alias':{button:'workshop-stored-steps-trial',label:'古い版を保つために写す枝を選ぶ',success:'変える東の枝を写し、変えない西の枝は共有できました。',run:workshopStoredStepsTrials.alias.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-stored-steps-partial':{button:'workshop-stored-steps-trial',label:'途中の合計を保存して使う',success:'加算の回数と保管する合計の数を比べられました。',run:workshopStoredStepsTrials.partial.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-stored-steps-invalidation':{button:'workshop-stored-steps-trial',label:'保存した合計を帳面の版に合わせる',success:'保存した合計と入力の版の対応を保てました。',run:workshopStoredStepsTrials.invalidation.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-lanterns-global':{button:'workshop-shared-lanterns-trial',label:'工房全体で使う帳面を書き換え、結果を追う',success:'後の呼び出しが、先に書き換えた値を読むと分かりました。',run:workshopSharedLanternsTrials.global.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-lanterns-nonlocal':{button:'workshop-shared-lanterns-trial',label:'外側の作業で使った値を覚えている数取りを比べる',success:'二つの数取りが、それぞれ別の外側の値を持つと分かりました。',run:workshopSharedLanternsTrials.nonlocal.run,draw:drawNoticeLogicTable},
@@ -5647,18 +5626,8 @@ const operationTrials={
  'fpl-workshop-analysis-limits-order':{button:'workshop-analysis-limits-trial',label:'止まる機械と誤りをつなぐ',success:'指定した誤りに到達するかの判定が、停止の判定にもなることを確認できました。',run:workshopAnalysisLimitsTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-analysis-limits-limits':{button:'workshop-analysis-limits-trial',label:'検査できる範囲を選ぶ',success:'型の規則と、実行時の振る舞いを確かめる限界を区別できました。',run:workshopAnalysisLimitsTrials.limits.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-type-rules-nested':{button:'workshop-type-rules-trial',label:'部分ごとの規則で式を調べる',success:'数の操作と、型が合わない分岐を区別できました。',run:workshopTypeRulesTrials.nested.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-type-rules-product':{button:'workshop-type-rules-trial',label:'組の値を作って二つの欄を読む',success:'積を作る規則と、左右から値を取る規則を使えました。',run:workshopTypeRulesTrials.product.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-type-rules-sum':{button:'workshop-type-rules-trial',label:'二つの場合の結果の型を照合する',success:'和に入れる規則と、どちらの値も処理する規則を選べました。',run:workshopTypeRulesTrials.sum.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-type-rules-functions':{button:'workshop-type-rules-trial',label:'手順に渡す値と、返ってくる値を確かめる',success:'関数で受け取る型と、具体的な型に決めた後の結果を確かめました。',run:workshopTypeRulesTrials.functions.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-type-rules-recursive':{button:'workshop-type-rules-trial',label:'空とつなぐ札で列を作る',success:'繰り返し使う決まりの受け口をそろえ、終わりのある列を作れました。',run:workshopTypeRulesTrials.recursive.run,draw:drawNoticeLogicTable},
 
 
- 'fpl-workshop-matching-tools-shapes':{button:'workshop-matching-tools-trial',label:'巻物の名前と形を照合する',success:'名前が違っても、同じ形の巻物を見つけられました。',run:workshopMatchingToolsTrials.shapes.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-matching-tools-use':{button:'workshop-matching-tools-trial',label:'二つの規則が使える巻物を試す',success:'同じ欄を持つ地図点の扱いが、規則によって違うことを確かめました。',run:workshopMatchingToolsTrials.use.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-matching-tools-inheritance':{button:'workshop-matching-tools-trial',label:'継承と共通の型を使い分ける',success:'元になった道具、外に示す約束、持っている部品の違いを見分けられました。',run:workshopMatchingToolsTrials.inheritance.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-matching-tools-replace':{button:'workshop-matching-tools-trial',label:'別の袋で同じ約束を試す',success:'元の入力を受け、預けた荷が戻る袋を選べました。',run:workshopMatchingToolsTrials.replace.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-matching-tools-observe':{button:'workshop-matching-tools-trial',label:'預けた後の結果まで確かめる',success:'署名を合わせることと、実際に振る舞いを守ることを区別できました。',run:workshopMatchingToolsTrials.observe.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-lamp-dispatch-upcast':{button:'workshop-lamp-dispatch-trial',label:'上位型として同じ灯りを受け取る',success:'上位型で扱っても、同じ月の灯りが残りました。',run:workshopLampDispatchTrials.upcast.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lamp-dispatch-overload':{button:'workshop-lamp-dispatch-trial',label:'渡した値の種類に合う手順を選ぶ',success:'渡す札に書かれた種類によって、別の手順が選ばれました。',run:workshopLampDispatchTrials.overload.run,draw:drawNoticeLogicTable},
@@ -5978,12 +5947,6 @@ const operationTrials={
 
 
 
- 'archive-early-computers-codebreakers':{button:'archive-early-computers-trial',label:'違う場所で行った研究と仕事を照合する',success:'先に調べた人と装置を使った人の役割を記録できました',run:archiveEarlyComputersTrials.codebreakers.run,draw:drawNoticeLogicTable},
- 'archive-early-computers-eniac':{button:'archive-early-computers-trial',label:'部品と、計算を準備する人の仕事を考える',success:'装置を使えるようにする手順の貢献にも気づけました',run:archiveEarlyComputersTrials.eniac.run,draw:drawNoticeLogicTable},
- 'archive-early-computers-census':{button:'archive-early-computers-trial',label:'統計の仕事と新しい装置を照合する',success:'装置を使った組織の目的と技術を結び付けられました',run:archiveEarlyComputersTrials.census.run,draw:drawNoticeLogicTable},
- 'archive-early-computers-switch':{button:'archive-early-computers-trial',label:'真空管とトランジスターを比べる',success:'部品の変更で調べられることを選べました',run:archiveEarlyComputersTrials.switch.run,draw:drawNoticeLogicTable},
- 'archive-early-computers-compatible':{button:'archive-early-computers-trial',label:'System/360 が機種間で共通にしたものを調べる',success:'仕事に見合う機械を選びながら、同じ手順書を使える意味が分かりました',run:archiveEarlyComputersTrials.compatible.run,draw:drawNoticeLogicTable},
- 'archive-early-computers-exhibit':{button:'archive-early-computers-trial',label:'組織が解きたかった課題と工夫をまとめる',success:'いくつかの立場から初期の計算機を説明できました',run:archiveEarlyComputersTrials.exhibit.run,draw:drawNoticeLogicTable},
 
  'archive-calculation-instruments-alignment':{button:'archive-calculation-instruments-trial',label:'配置の証拠と目的を区別する',success:'観察したものと、そこから調べたいことを分けられました',run:archiveCalculationInstrumentsTrials.alignment.run,reference:archiveCalculationInstrumentsTrials.alignment.reference,draw:drawNoticeLogicTable},
  'archive-calculation-instruments-gears':{button:'archive-calculation-instruments-trial',label:'歯車の周期と資料から分かることを調べる',success:'発見された物と、復元して調べたことを区別できました',run:archiveCalculationInstrumentsTrials.gears.run,reference:archiveCalculationInstrumentsTrials.gears.reference,draw:drawNoticeLogicTable},
@@ -6102,12 +6065,6 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
- 'msf-garden-loan-model':{button:'garden-loan-logic-trial',label:'袋の貸し出しの決まりを式にする',success:'袋の事実と判断の規則を別々に記録できました',run:gardenLoanTrials.model.run},
- 'msf-garden-loan-chain':{button:'garden-loan-logic-trial',label:'事実から二つの含意を順に使う',success:'二つの規則から受取口への予定を導けました',run:gardenLoanTrials.chain.run},
- 'msf-garden-loan-reverse':{button:'garden-loan-logic-trial',label:'前提と結果のどちらを否定したか調べる',success:'後件否定と逆向きの誤りを区別できました',run:gardenLoanTrials.reverse.run},
- 'msf-garden-loan-valid':{button:'garden-loan-logic-trial',label:'前提が真なのに結論が偽の行を探す',success:'妥当な推論と反例がある推論を区別できました',run:gardenLoanTrials.valid.run,draw:drawNoticeLogicTable},
- 'msf-garden-loan-witnessIntroduction':{button:'garden-loan-logic-trial',label:'青い袋で規則を使い、存在を示す',success:'全称の具体化と存在の導入を使えました',run:gardenLoanTrials.witnessIntroduction.run},
- 'msf-garden-loan-witnesses':{button:'garden-loan-logic-trial',label:'二つの存在の証拠を見比べる',success:'違う例から同じ袋の性質を結論できないことを確かめられました',run:gardenLoanTrials.witnesses.run,draw:drawNoticeLogicTable},
  'msf-garden-graph-terms':{button:'garden-path-graphs-trial',label:'頂点と辺、閉路と孤立を調べる',success:'道の地図をグラフの言葉で記録できました',run:gardenGraphTrials.terms.run,draw:drawNoticeLogicTable},
  'msf-garden-graph-breadth':{button:'garden-path-graphs-trial',label:'近くから訪れる順を確かめる',success:'近い地点から順に記録できました',run:gardenGraphTrials.breadth.run,draw:drawNoticeLogicTable},
  'msf-garden-graph-depth':{button:'garden-path-graphs-trial',label:'枝の奥までたどる順を確かめる',success:'進めるところまで進み、足あとで戻れました',run:gardenGraphTrials.depth.run,draw:drawNoticeLogicTable},
@@ -6194,7 +6151,6 @@ const operationTrials={
  'sep-guide-community-nextPlan':{button:'guide-community-notices-trial',label:'影響を確かめながら試せる案を選ぶ',success:'どの資料を使うかと、使えるかの確認方法が決まりました',run:guideCommunityTrials.nextPlan.run},
  'sep-guide-arguments-revise':{button:'guide-notice-arguments-trial',label:'根拠を保って提案を組み直す',success:'事実と配慮を使って試行を提案できました',run:guideArgumentTrials.revise.run},
  'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},
- 'msf-garden-loan-records':{button:'garden-loan-logic-trial',label:'確認した事実とまだない記録を分ける',success:'論証の妥当性と現場での確認を区別できました',run:gardenLoanTrials.records.run},
  'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},
  'msf-notice-logic-implication':{button:'garden-notice-logic-trial',label:'含意と同値の真偽を比べる',success:'前提と結果で含意が偽になる行を見分けられました',run:noticeLogicTrials.implication.run,draw:drawNoticeLogicTable},
  'msf-notice-logic-forms':{button:'garden-notice-logic-trial',label:'二つの標準形で判定を比べる',success:'同じ条件の選言標準形と連言標準形を作れました',run:noticeLogicTrials.forms.run,draw:drawNoticeLogicTable},
@@ -6536,7 +6492,7 @@ const operationTrials={
  'git-display-build':{button:'garden-display-controls-trial',label:'選んだ部品で案内板を作る',success:'灯を動かし、位置を文字でも確かめられる案内板ができました',run:assembleGardenPanel,draw:drawGardenPanel},
  'git-display-update':{button:'garden-display-controls-trial',label:'操作を受け取って絵を描く',success:'前の絵を消して、灯と文字が新しい位置を示しました',run:simulateGardenRedraw},
  'git-display-paint':{button:'garden-display-controls-trial',label:'描く順番を確かめる',success:'小道の上に灯が見える順に描けました',run:gardenDisplayTrials.paint.run},
- 'git-display-analog':{button:'garden-display-controls-trial',label:'HDMI と VGA の信号を確かめる',success:'出力から入力への変換を選べました',run:gardenDisplayTrials.analog.run},
+ 'git-display-analog':{button:'garden-display-controls-trial',label:'箱の絵の印を古い板に届ける',success:'古い板でも読める絵の合図に直せました',run:gardenDisplayTrials.analog.run},
  'git-display-usb':{button:'garden-display-controls-trial',label:'端子と映像方式を確認する',success:'映像を出せる端末と接続を選べました',run:gardenDisplayTrials.usb.run},
  'git-display-rate':{button:'garden-display-controls-trial',label:'１秒に運ぶ画素の量を調べる',success:'画素用の容量内で、高い解像度を選べました',run:gardenDisplayTrials.rate.run},
  'git-display-edid':{button:'garden-display-controls-trial',label:'つないだ機器の条件を照らし合わせる',success:'共通して使える表示条件を見つけました',run:gardenDisplayTrials.edid.run},
@@ -6750,10 +6706,6 @@ const operationTrials={
  'search-random':{button:'observatory-model-search-trial',label:'４候補を引いて比べる',success:'引いた候補を使って鑑定法を選びました',run:runSearchRandom},
  'search-refit':{button:'observatory-model-search-trial',label:'作り直して最後の束で試す',success:'鑑定法を固定して最終テストを行いました',run:runSearchRefit},
  'search-groups':{button:'observatory-model-search-trial',label:'札の分け方を比べる',success:'同じ水晶の記録を一緒の組にしました',run:runSearchGroups},
- 'penalty-objective':{button:'observatory-penalty-tuning-trial',label:'二つの罰則を計算する',success:'誤差と罰則を分けて計算しました',run:runPenaltyObjective},
- 'penalty-coefficients':{button:'observatory-penalty-tuning-trial',label:'二つの方法で係数を求める',success:'罰則に応じて係数を調整しました',run:runPenaltyCoefficients},
- 'penalty-scale':{button:'observatory-penalty-tuning-trial',label:'測り方や手本を変えて試す',success:'目盛や特徴の関係で係数が変わりました',run:runPenaltyScale},
- 'penalty-validation':{button:'observatory-penalty-tuning-trial',label:'検証の誤差を比べる',success:'別の観測を使って予測を選びました',run:runPenaltyValidation},
  'curve-fit':{button:'observatory-learning-curves-trial',label:'訓練と別の観測で試す',success:'手本に合いすぎた予測を見つけました',run:runCurveFit},
  'curve-bias':{button:'observatory-learning-curves-trial',label:'二つの訓練記録で比べる',success:'平均のずれとばらつきを区別しました',run:runCurveBias},
  'curve-samples':{button:'observatory-learning-curves-trial',label:'学習曲線を描く',success:'手本の数と二つの成績を比べました',run:runCurveSamples,draw:drawLearningCurve},

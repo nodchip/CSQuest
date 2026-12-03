@@ -29,6 +29,7 @@ const validation=settings.map(([heat,wind])=>({features:[heat,wind],light:10+2*h
 const heldOut=settings.map(([heat,wind])=>({features:[heat/2,wind/2],light:10+heat+wind/2}));
 const correlated=settings.map(([heat,shift])=>({features:[heat,heat+shift],light:10+2*heat+shift}));
 const changedUnits=training.map(({features:[heat,wind],light})=>({features:[heat,10*wind],light}));
+export {training,validation,correlated,changedUnits};
 const mean=values=>values.reduce((total,value)=>total+value,0)/values.length;
 const round=value=>String(Number(value.toFixed(4)));
 const exact=(choice,answer)=>choice.length===answer.length&&answer.every(index=>choice.includes(index));
