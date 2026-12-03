@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopWorkFromTheCommandLineTrials} from '../src/workshop-work-from-the-command-line.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-work-from-the-command-line";
+ const trials=[[[["count","run"],"まだ数える行が届いていない"],[["open","filter","count","run"],"油の行数 2"]],[[["run"],"拾った行 油4、油2"],[["route:reader","run"],"拾った行 油4、油2"],[["sort:lamp","run"],"拾った行 灯り3"]],[[["launch","run"],"道具が受け取った設定 油"],[["lamp","run"],"道具が受け取った設定 油"],[["launch","run"],"道具が受け取った設定 灯り"]],[[["run"],"最後の知らせ 予定どおり終わった"],[["book:damaged","run"],"その数を確定できない"],[["check:count","run"],"途中までの数を渡してしまった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

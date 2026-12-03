@@ -1,13 +1,10 @@
-# 作業をつなぐシェルと、OSへ頼む道具を使う
+# 帳面から必要な行だけ届けよう
 
-CS2023 の OS-Purpose を扱う。実験はWindows PowerShellのGet-ContentとWhere-Objectを使い、同じ一時ファイルをNode.jsのreadFileSyncで開いた。操作の入力は選択カードで、固定の行や終了時の値を照合する。
+CS2023 の OS-Purpose を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| シェルとプログラムの入出力 | 代替 | 実シェルの読み出し、絞り込み、個数の計算を順に置く。Nodeの同じファイルを読む処理の結果と比べる。 |
-| プロセスに渡す値 | 代替 | ローカルでプロセスが環境のworkshopを取得し、出力で値を返すこと、別の子の終了が7になることを確認して、用途を選ぶ。 |
+## 検証の根拠
 
-実際のコマンドを自由に入力する能力、他のシェルの全種類の入出力、任意のOS APIやエラーへの対処を評価しない。
+帳面を開き、行を絞り、数える順に操作する。別の窓口で同じ行が読めること、設定を道具に渡すのは起動時であること、途中の出力と終了結果の違いを固定の模型で調べる。Windows PowerShellのGet-ContentとWhere-Object、Node.jsのreadFileSyncを使った同じファイルの照合結果は解説に残す。任意のコマンドの入力・実行や、任意のOS APIの利用は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Microsoft PowerShell About Pipelines](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines)
