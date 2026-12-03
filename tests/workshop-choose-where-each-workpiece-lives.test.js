@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {whereEachWorkpieceLives} from '../src/workshop-choose-where-each-workpiece-lives.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-where-each-workpiece-lives";
+ const trials=[[[["run"],"必要な間、そこから使える"],[["item:sum","run"],"指図を読む棚なので書けない"],[["store:fixed","run"],"必要な間、そこから使える"],[["item:check","store:scratch","run"],"必要な間、そこから使える"],[["item:parcel","store:rent","run"],"必要な間、そこから使える"]],[[["run"],"見つけた欄 指図の欄"],[["entry:constant","run"],"動かし始めたとき 20"],[["entry:initial","run"],"動かし始めたとき 7"],[["entry:zero","run"],"動かし始めたとき 0"]],[[["store:scratch","run"],"そこからはもう読めない"],[["store:rent","run"],"読んだ数字 27"],[["event:release","run"],"そこからはもう読めない"],[["store:fixed","event:restart","run"],"そこからはもう読めない"],[["store:archive","run"],"読んだ数字 27"]],[[["run"],"指図の棚 100番"],[["room:west","run"],"指図の棚 240番"],[["space:no","run"],"置き場がないので控えを書けない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

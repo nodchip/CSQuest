@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {wayBackFromTwoCalls} from '../src/workshop-keep-the-way-back-from-two-calls.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-way-back-from-two-calls";
+ const trials=[[[["run"],"帰り札の棚 16番"],[["tag:there","run"],"帰り札の棚 28番"]],[[["call","inside","finish","run"],"いまいる棚 16番"],[["reset","take","keep","call","inside","restore","tidy","finish","run"],"帰り札 256番、仕事で出た数 10"]],[[["method:skip","run"],"途中の16番へ戻った"],[["method:save","run"],"仕事を頼んだ棚に戻ったか 戻った"]],[[["arrangement:other","run"],"決めた皿から読んだ数 9"],[["arrangement:undo","run"],"決めた皿から読んだ数 6"],[["arrangement:shared","run"],"答えが返った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

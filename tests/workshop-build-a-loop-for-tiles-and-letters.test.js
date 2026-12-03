@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loopForTilesAndLetters} from '../src/workshop-build-a-loop-for-tiles-and-letters.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-a-loop-for-tiles-and-letters";
+ const trials=[[[["run"],"札がない棚を読もうとした"],[["plan:ready","run"],"読んだ札の数 0、合計 0"],[["plan:single","load:two","run"],"棚の途中を読もうとした"],[["plan:ready","run"],"読んだ札の数 2、合計 7"]],[[["run"],"合計 14"],[["load:two","run"],"合計 7"],[["load:empty","run"],"合計 0"]],[[["run"],"終わり札までの枠 4"],[["letter:empty","run"],"終わり札までの枠 0"],[["letter:center","run"],"終わり札までの枠 1"],[["letter:unfinished","run"],"渡された範囲には終わり札がない"]],[[["run"],"道具の印 00 05 23 03"],[["width:one","run"],"数の札が使う四枠のうち一枠しか取れない"],[["item:words","run"],"終わり札までの枠 4"],[["width:four","run"],"次を読むための枠がそろわない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

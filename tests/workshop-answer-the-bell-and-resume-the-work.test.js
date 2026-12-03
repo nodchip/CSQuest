@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bellAndResumeWork} from '../src/workshop-answer-the-bell-and-resume-the-work.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-answer-the-bell-and-resume-the-work";
+ const trials=[[[["run"],"窓口に手を取られた回数 4"],[["plan:bell","run"],"窓口に手を取られた回数 1"],[["load:crowd","run"],"窓口へ応じる時刻 2、3、5、6刻"],[["plan:batch","run"],"窓口へ応じる時刻 3、6刻"]],[[["bell","cargo","back","run"],"いまいる棚 8番、作業皿の数 2"],[["reset","bell","keep","cargo","restore","back","run"],"いまいる棚 8番、作業皿の数 14"]],[[["check","run"],"受け取った知らせ 知らせは届いていない"],[["sum","signal","check","run"],"知らせを受け取った、手元の札を足した数 14"],[["check","run"],"受け取った知らせ 知らせは届いていない"]],[[["run"],"知らせだけ受け取った"],[["what:early","run"],"札を渡せる状態になっていない"],[["what:result","run"],"札に赤い印と書いてあった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
