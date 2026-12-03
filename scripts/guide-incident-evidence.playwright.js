@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -44,7 +44,7 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='review facts, motives and support';
-   await answer([1]);await mustShow('地域での信頼');await check();
+   await answer([1]);await mustShow('お金が動かなくても');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('non-financial harms incorrectly excluded');
    await choice(1).click();await answer([0]);await mustShow('次の詐欺');
    if(await report.getByRole('table',{name:'町の窓口が集めた四つの報告（架空）'}).getByRole('rowheader').count()!==4)throw Error('incident evidence missing');await check();
@@ -52,10 +52,10 @@ async page=>{
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
    await trial();await mustShow('声明の出どころ');await check();
-   await answer([1]);await mustShow('事実と定義');await check();
+   await answer([1]);await mustShow('届いた文と実際に止まった仕事');await check();
    await answer([0]);await mustShow('条件付きで民事');await check();
    await answer([2]);await mustShow('必要な先');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('まだ調べる点'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('適用される地域の定義'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

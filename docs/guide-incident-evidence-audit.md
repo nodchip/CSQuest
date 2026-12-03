@@ -10,6 +10,8 @@ CS2023 の SEP-Security を扱う。四つの架空の報告から、犯罪の�
 
 固定の記録を比較し、理由と影響の説明を選ぶ体験で、自由な説明と判断を代替評価する。実際の行為者の特定、捜査、被害の評価、地域での法的責任や救済手続の判断には追加の評価が必要。
 
+町の窓口では届いた文、止まった仕事、助けを必要とする人を手がかりに判断する。ランサムウェア、ハクティビズム、サイバーテロの名称と定義の違いは、達成後の「情報科学とのつながり」で説明する。390px・1280pxのローカルブラウザーで、早合点したときの説明、選び直し、達成後の解説を確認した。
+
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [UNODC のサイバーテロについての教材](https://www.unodc.org/e4j/pt/cybercrime/module-14/key-issues/cyberterrorism.html)
 - [UNODC のハクティビズムについての教材](https://sherloc.unodc.org/cld/en/education/tertiary/cybercrime/module-14/key-issues/hacktivism.html)

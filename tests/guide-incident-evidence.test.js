@@ -12,7 +12,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.equal(trials.theft.run([1]).ok,false);
  assert.equal(trials.money.run([1]).plot.rows.length,4);
  assert.match(trials.protest.run([2]).lines[0],/声明の出どころ/);
- assert.match(trials.intimidation.run([1]).lines[0],/事実と定義/);
+ assert.match(trials.intimidation.run([1]).lines[0],/届いた文と実際に止まった仕事/);
  assert.equal(trials.redress.run([1]).ok,false);
  assert.match(trials.redress.run([0]).lines[0],/条件付きで民事/);
  assert.equal(trials.redress.run([0]).plot.rows.length,3);
