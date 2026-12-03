@@ -81,7 +81,7 @@ const work=[
 const stall=[
   work[0],{name:'台車',reported:3,done:4,failed:true},work[2],
 ];
-const closingControls={tick:'次の知らせや片づけまで待つ',close:'工房の戸を閉められるか確かめる',inspect:'中間の点検を確かめる',reset:'日暮れの最初から試す'};
+const closingControls={tick:'次の知らせや片づけまで待つ',close:'駅の作業場の戸を閉められるか確かめる',inspect:'中間の点検を確かめる',reset:'日暮れの最初から試す'};
 function closingScene({prompt,tasks=work,barrier=null,actions,checks,doneNote}){
   const events=[...new Set(tasks.flatMap(task=>[task.reported,task.done]).concat(barrier===null?[]:[barrier]))].sort((a,b)=>a-b);
   const start=()=>({time:0,last:null,note:''});
@@ -111,7 +111,7 @@ function closingScene({prompt,tasks=work,barrier=null,actions,checks,doneNote}){
   };
 }
 const allDone=closingScene({
-  prompt:'三つの台がそれぞれ違う時に片づきます。一つ目が片づいた時と、最後の台が片づいた時に、工房の戸を閉められるか確かめましょう。',
+  prompt:'作業場の三つの台はそれぞれ違う時に片づきます。一つ目が片づいた時と、最後の台が片づいた時に、戸を閉められるか確かめよう。',
   actions:['tick','close'],doneNote:'6刻みで三つの台を閉めた。',
   checks:{'最初の台だけ片づいても戸を閉められないと記録する':s=>s.last==='waiting'&&s.time===2,
     '全部の台の片づけを待って戸を閉める':s=>s.last==='closed'},

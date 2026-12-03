@@ -30,6 +30,9 @@ export const workshopGroupPlacements = {
   'choose-the-workshops-machines-under-real-limits': {region:'forge',person:'akari',title:'火と時間に合わせて使う台を選ぶ'},
   'trust-the-workshop-copy': {region:'valley',person:'yuno',title:'谷に預けた写しを取り出す'},
   'connect-the-workshops-devices-without-losing-work': {region:'sky',person:'alto',title:'途切れても知らせが届く道をつなぐ'},
+  'split-and-coordinate-work-in-the-workshop': {region:'station',person:'haru',title:'駅の仕事を手分けして進める'},
+  'coordinate-the-workshops-parallel-activities': {region:'station',person:'haru',title:'重なる便と荷物の順を整える'},
+  'read-meaning-in-the-words-and-their-context': {region:'archive',person:'aoi',title:'巻物の言葉から人と出来事を読み取る'},
 };
 
 export const workshopQuestPlacements = new Map(
@@ -52,4 +55,6 @@ export const regionalWorkshopChains = {
   river: [['curriculum-git-simulation']],
   sky: [['curriculum-sec-crypto'], ['connect-the-workshops-devices-without-losing-work']],
   mist: [['curriculum-sec-forensics']],
+  station: [['split-and-coordinate-work-in-the-workshop','coordinate-the-workshops-parallel-activities']],
+  archive: [['read-meaning-in-the-words-and-their-context']],
 };

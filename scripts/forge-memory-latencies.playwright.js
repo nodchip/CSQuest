@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -46,12 +46,13 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('clock frequency mistaken for signal speed');
    await choose([0,1]);await trial();await claim('10.01 周期','真空中の光');await check();
    await choose([2]);await trial();await claim('3.50 ms','7.50 ms','50 ns');await check();
-   await choose([0]);await trial();await claim('片道 1.50 ms','0.10 ms','3.30 ms');await check();
-   await choose([1,0,4,3,2]);await trial();await claim('レジスター → プロセッサ内の L2');await check();
+   await choose([2]);await trial();await claim('塔が読む速さはこの条件では変えていません','片道 1.50 ms');await check();
+   await choose([2,0]);await trial();await claim('片道 1.50 ms','0.10 ms','3.30 ms');await check();
+   await choose([1,0,4,3,2]);await trial();await claim('レジスター → 計算役の中にある広めの控え L2');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('hierarchy in wrong order accepted');
    await choose([1,0,4,3,2]);await choose([1,4,0,3,2]);await resume();
    if(!(await choice(4).innerText()).startsWith('2番'))throw Error('chosen hierarchy order not restored');
-   await trial();await claim('レジスター → プロセッサ内の L1','主記憶（DRAM） → SSD');await check();
+   await trial();await claim('レジスター → 計算役の中で最も近い控え L1','主記憶（DRAM） → SSD');await check();
    await choose([1]);await trial();await claim('費用は 28','リフレッシュ','保証できません');await check();
    await choose([2]);await trial();
    await claim('ミス 2 回・18 刻','ミス 8 回・48 刻','0 ミス → 1 命中 → 2 ミス → 3 命中');

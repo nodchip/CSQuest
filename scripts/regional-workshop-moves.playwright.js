@@ -10,6 +10,10 @@ async page=>{
    actions:['update:wait','run'],result:'東の台が読み直した数字 6'},
   {id:'workshop-pass-each-parcel-once-through-the-hatch',title:'受け口の荷を順番に渡そう',region:'空の中継塔',requester:'アルト',open:'#sky-open-quests',
    actions:['ready:ready','offer:offer','run'],result:'荷Aを一つ受け取った'},
+  {id:'workshop-load-the-cart-before-everyone-has-finished',title:'荷車をいつ出せるか見届ける',region:'風待ちの駅',requester:'ハル',open:'#station-open-quests',
+   actions:['tick','load','run'],result:'灯りの点検中に積み始めた'},
+  {id:'workshop-build-a-sentence-one-adjacent-span-at-a-time',title:'隣り合う札をつないで伝言を読もう',region:'森の文庫',requester:'アオイ',open:'#archive-open-quests',
+   actions:['order:swapped','run'],result:'2枚目「地図」 相手・物、3枚目「読む」 動き'},
  ];
  for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});

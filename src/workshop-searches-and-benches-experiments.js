@@ -21,7 +21,7 @@ const searches = {
 };
 const cleanup = {
   prompt:'北と東に一人ずつ合図を送り、すぐに報告しよう。二人に片づけの時間を取ってから、もう一度報告してみよう。',
-  controls:{north:'北に合図を送る',east:'東に合図を送る',report:'リラに終わったか報告する',step:'道具を返す時間を取る',reset:'合図を送る前に戻る'},
+  controls:{north:'北に合図を送る',east:'東に合図を送る',report:'ハルに終わったか報告する',step:'道具を返す時間を取る',reset:'合図を送る前に戻る'},
   start:()=>({north:'探索中',east:'探索中',report:null,note:''}),
   send(state,action){
     if(action==='reset')return cleanup.start();
@@ -55,7 +55,7 @@ const ledger = {
     }
     if(state.canceled)return {...state,note:'東は探索を終えている。'};
     if(action==='hold')return {...state,local:true,note:'東の候補は本人の札にだけ残した。'};
-    return {...state,entries:[...new Set([...state.entries,'東の輪'])],note:'東の輪を書いた。帳面は工房のみんなが読める。'};
+    return {...state,entries:[...new Set([...state.entries,'東の輪'])],note:'東の輪を書いた。帳面は駅の係が読める。'};
   },
   read:s=>[['共有の帳面',s.entries.join('、')||'白紙'],['東の手元',s.local?'候補を書いた札':'候補の札なし'],['今の様子',s.note]],
   checks:{'合図を送っても、帳面に書いた東の候補は残る':s=>s.canceled&&s.entries.join()==='東の輪',

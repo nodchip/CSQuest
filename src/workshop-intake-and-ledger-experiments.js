@@ -1,7 +1,7 @@
 import {playEvents} from './workshop-measurements.js';
 
 const opening={
-  prompt:'窓口を開けて朝の点検を始めたあと、工房に一つ目の荷が届きます。二つのきっかけで、何の仕事が始まるか記録しましょう。',
+  prompt:'駅の窓口を開けて朝の点検を始めると、一つ目の荷が届きます。窓口を開けた時と荷が届いた時、どの仕事が始まるか記録しよう。',
   controls:{morning:'窓口を開け、朝の点検を頼む',arrival:'松印の荷1箱が届く'},
   start:()=>({opened:false,arrived:false,note:''}),
   send(state,action){

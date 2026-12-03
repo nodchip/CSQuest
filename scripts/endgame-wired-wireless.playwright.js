@@ -1,9 +1,10 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -18,8 +19,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const quest=p.getByRole('button',{name:/有線と無線で中継所につなぐ/});
    const open=async()=>{
     await click('#sky-open-quests');
     for(let i=0;i<20;i++){
@@ -31,27 +30,42 @@ async page=>{
     }
     throw Error('wired/wireless group missing');
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
-   await resume();
-   await open();
-   await quest.click();
-   await choice(1).focus();
-   await p.keyboard.press('Space');
-   await choice(2).click();
-   await resume();
-   if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(2).innerText()).startsWith('2番'))throw Error('frame order was lost');
-   await answer([3,4,0]);
-   if(!(await p.locator('#new-status').innerText()).includes('宛先・送信元'))throw Error('wrong frame order accepted');
-   for(const index of [1,2,3,4,0])await choice(index).click();
-   await answer([2,1,3,4,0]);
-   if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
-   for(const index of [0,2,0])await answer([index]);
-   await answer([0]);
-   if(!(await p.locator('#new-status').innerText()).includes('カウントを止めます'))throw Error('radio backoff feedback missing');
-   await choice(0).click();
-   for(const index of [1,2,0,1])await answer([index]);
-   if(!await p.locator('#success-dialog').isVisible())throw Error('success dialog missing');
-   if(!(await p.locator('#success-dialog').innerText()).includes('FCS'))throw Error('lesson missing');
+   const id="tower-wired-wireless",lesson="FCS",trials=[[[["sender","run"],"1枚目に届け先の印が必要"],[["clear","destination","sender","kind","text","seal","run"],"順に読めた"]],[[["run"],"46ます、受け手の返事 まだ短い"],[["pad:exact","run"],"64ます、受け手の返事 必要な長さがある"]],[[["run"],"C0018DF7、受け手の返事 印が一致した"],[["damage:changed","run"],"B706BD61、受け手の返事 印が違うので受け取らない"]],[[["run"],"甲→乙・乙→甲、重なった知らせ なし"],[["wire:shared","run"],"どちらも届かない"]],[[["run"],"残り 2刻、Ｂが送れたか 空いてから送れた"],[["count:keep","run"],"残り 0刻、Ｂが送れたか Ａの知らせと重なった"]],[[["run"],"聞き取れた声 なし、声が重なった刻 1刻"],[["time:later","run"],"聞き取れた声 Ａ、Ｃ、声が重なった刻 0刻"]],[[["run"],"渡った、送り手の次の仕事 返事を確認して終了"],[["loss:letter","run"],"渡らなかった、送り手の次の仕事 成功が分からない"],[["loss:reply","run"],"渡った、送り手の次の仕事 成功が分からない"]],[[["run"],"灯台の範囲外で届かない"],[["tower:b","run"],"つなぎ直してから送れた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('destination').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('destination').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   stage='ending';
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result',null,{timeout:3000});
    await click('#open-result');
@@ -59,13 +73,13 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-wired-wireless.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});
-  }catch(error){results.push({width,ok:false,error:String(error),errors});}
+  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
   finally{await context.close();}
  }
  return {ok:results.every(result=>result.ok),results};

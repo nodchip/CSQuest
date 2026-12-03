@@ -1,8 +1,8 @@
-# 有線と無線で中継所につなぐ
+# 塔へつながる線と風に知らせを送る
 
 [CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf#page=200) 印字200頁、NC-SingleHop の KA Core トピック4と学習成果4に対応する。物語の結末後、空の中継塔の「宛先と送り方を確かめる」から開く。
 
-| 場面 | 選択で確かめること |
+| 場面 | 操作で確かめること |
 | --- | --- |
 | Ethernet の MAC フレーム | タグのない ARP の例で、宛先、送信元、EtherType 0806、データとパディング、FCS の順に並べる。 |
 | フレーム長 | ARP の28バイトに18バイトを追加する。宛先から種類までの14バイトと FCS の４バイトを含めると64バイト。 |
@@ -13,11 +13,11 @@
 | Wi-Fi の確認応答 | 確認が期限までになければ成功未確認。上限までの再試行でも無線を使う順番を守る。 |
 | 接続先の切り替え | 範囲外に移動したら、利用可能なアクセスポイントを探して接続する。切り替え時に通信は途切れ得る。 |
 
-FCS の固定例は、宛先 FF:FF:FF:FF:FF:FF、送信元 02:00:00:00:00:0A、ARP で 192.0.2.1 から 192.0.2.2 を問い合わせ、18バイトのゼロで埋めた60バイトを対象にする。末尾のパディング１ビットの変化で値が変わる。値は32ビット整数の16進表示で、伝送上のバイト順やビット順は設問の外。Wi-Fi は基本的な競合と個別宛て確認応答の例を扱う。 [IEEE 802.3](https://standards.ieee.org/ieee/802.3/10422/) · [IEEE 802.3 MAC フレームの記述](https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2025-00835%2F1007) · [IEEE 802.11 作業部会の DCF 案](https://www.ieee802.org/11/Documents/DocumentArchives/1995_docs/1195183_scan.pdf) · [Cisco のフレーム間隔と再試行の資料](https://www.cisco.com/c/dam/en/us/td/docs/wireless/controller/technotes/8-5/cisco-enterprise-mobility-design-guide-8-5.pdf)
+FCS を計算する試しの知らせは、宛先 FF:FF:FF:FF:FF:FF、送信元 02:00:00:00:00:0A、ARP で 192.0.2.1 から 192.0.2.2 を問い合わせ、18バイトのゼロで埋めた60バイトを対象にする。送信前と受信後の CRC-32 をその場で計算する。末尾のパディング１ビットを変えると検査値が変わる。値は32ビット整数の16進表示で、伝送上のバイト順やビット順は設問の外。Wi-Fi は基本的な競合と個別宛て確認応答の例を扱う。 [IEEE 802.3](https://standards.ieee.org/ieee/802.3/10422/) · [IEEE 802.3 MAC フレームの記述](https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2025-00835%2F1007) · [IEEE 802.11 作業部会の DCF 案](https://www.ieee802.org/11/Documents/DocumentArchives/1995_docs/1195183_scan.pdf) · [Cisco のフレーム間隔と再試行の資料](https://www.cisco.com/c/dam/en/us/td/docs/wireless/controller/technotes/8-5/cisco-enterprise-mobility-design-guide-8-5.pdf)
 
-学習成果4の自由な説明に代えて、Ethernet の欄を順に並べ、パディング量と受信時の検査を判断し、全二重を見分ける。NIC の実装、電気・光の信号処理、フレームを実回線で測る操作、Wi-Fi の接続時の認証や高度なスケジューリングは未評価。
+学習成果4の自由な説明に代えて、Ethernet の欄を並べ、長さと検査値を計算する。全二重と半二重、無線で待つ条件、受信の確認と接続先の切り替えで、結果がどう変わるか観察する。NIC の実装、電気・光の信号処理、フレームを実回線で測る操作、Wi-Fi の接続時の認証や高度なスケジューリングは未評価。
 
-`tests/new-entrances.test.js` で８場面の正誤、FCS の再計算、選択途中の保存形式を検証し、`tests/tower-gate-quest-groups.test.js` で開放を確認した。`scripts/story-climax-journey.playwright.js` で新規開始から結末を経て依頼を達成した。`scripts/endgame-wired-wireless.playwright.js` は検証用の保存データを使い、ローカルの Edge の幅213・390・1200 pxで誤答、キー操作、順序の保存・再開、達成と結末絵を確認した。
+`tests/tower-interactive.test.js` で実際の操作列から８場面の観察と進行を検証した。従来の例の検査値と保存形式は `tests/new-entrances.test.js`、開放は `tests/tower-gate-quest-groups.test.js` で照合した。幅390px・1280pxと補助幅213px・1200pxのローカルのEdgeで、札の順、検査値、保存・再開、解説と結末を確認した。
 
 既存のアルトの絵を参照して結末絵を生成し、`data/art/result-tower-wired-wireless.webp` に保存した。
 
