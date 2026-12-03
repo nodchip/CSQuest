@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {iterationAndRecursionTradeoff} from '../src/workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-the-same-product-by-repeating-or-calling-smaller-steps";
+ const trials=[[[["run"],"最後の積 1"],[["max:4","run"],"最後の積 24"],[["max:6","run"],"最後の積 720"]],[[["run"],"これ以上頼まない数 0"],[["max:4","run"],"頼んで答えを待つ最大の人数 3"],[["max:6","run"],"最後の積 720"]],[[["run"],"置いておく途中の記録 1"],[["mode:ask","run"],"置いておく途中の記録 3"],[["max:6","run"],"置いておく途中の記録 5"],[["mode:repeat","run"],"二つの方法の答え 同じ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

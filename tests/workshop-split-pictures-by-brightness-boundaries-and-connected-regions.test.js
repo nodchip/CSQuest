@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ThreeWaysToSegment} from '../src/workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-split-pictures-by-brightness-boundaries-and-connected-regions";
+ const trials=[[[["limit:5","run"],"札の中で見落とした場所 なし"],[["scene:shadow","run"],"札の中で見落とした場所 3、4"],[["limit:3","run"],"札として選んだ場所 3、4、5"]],[[["run"],"全部の境目の数 2"],[["scene:shadow","run"],"付いた境目の印 3と4の間、5と6の間"],[["scene:texture","run"],"全部の境目の数 4"]],[[["run"],"続けて印を付けた場所 2、3"],[["seed:5","run"],"続けて印を付けた場所 5、6"],[["seed:2","difference:6","run"],"続けて印を付けた場所 1、2、3、4、5、6"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

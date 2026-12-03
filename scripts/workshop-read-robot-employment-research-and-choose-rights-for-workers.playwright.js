@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-read-robot-employment-research-and-choose-rights-for-workers"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-read-robot-employment-research-and-choose-rights-for-workers-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-read-robot-employment-research-and-choose-rights-for-workers-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="study";
-   await answer([1]);await mustShow("−0.39 はこの地域推定の就業割合のポイント差です。全工場に一律には当てはまりません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("地域と全国では比較と推定が違います。就業割合の差のポイントと、賃金の変化率も区別します。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じ技術でも、誰が利益を受け、誰に負担が出るかは用途や制度で変わります。導入前後の関係者と現地の記録を確かめます。");await check();
-   await answer([1]);await mustShow("カメラを止めても、距離センサーの地図や時刻から周囲の情報を知れる場合があります。集める前に用途と残す範囲を決めます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("実際のロボット導入は"))throw Error('lesson missing');
+   const id="workshop-read-robot-employment-research-and-choose-rights-for-workers",lesson="AcemogluとRestrepoは1990～2007年の米国の産業用ロボットの影響を推定しました",trials=[[[["run"],"割合の差 -0.39ポイント"],[["what:pay","run"],"代金の変わった割合 -0.77%"],[["scope:all","run"],"代金の変わった割合 -0.42%"],[["what:jobs","run"],"割合の差 -0.2ポイント"]],[[["run"],"教わる時間が取れる人 5"],[["plan:taught","run"],"教わる時間が取れる人 8"],[["plan:pilot","run"],"仕事が変わる人 3"]],[[["run"],"必要な分だけ残す"],[["read:map","run"],"足跡から人の居場所が分かる場合がある"],[["read:portrait","run"],"通った人の姿が残る"],[["read:map","request:score","run"],"本人と確かめ直す"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-read-robot-employment-research-and-choose-rights-for-workers.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("品物を早く揃えられても、仕事が変わる人全員がすぐ教われるわけじゃなかったね。本人に尋ねる時間も取ろう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

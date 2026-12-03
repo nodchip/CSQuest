@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DigitEdgeAtelier} from '../src/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences";
+ const trials=[[[["run"],"残った濃さ 0、0、7、15、13、1、0、0"],[["exposure:dim","run"],"残った濃さ 0、0、4、8、7、1、0、0"],[["width:coarse","run"],"いくつに写したか 4"],[["exposure:bright","run"],"残った濃さ 0、11、7、0"]],[[["run"],"隣との差 0、7、8、2、12、1、0"],[["min:8","run"],"印をつけたところ 3と4の間、5と6の間"],[["min:13","run"],"印をつけたところ なし"]],[[["run"],"数字の候補3"],[["job:flaw","run"],"必要な場所が分からなかった"],[["mode:place","run"],"左の下"],[["job:count","run"],"石は2つ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

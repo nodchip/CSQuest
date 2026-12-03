@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkshopRobotImpacts} from '../src/workshop-read-robot-employment-research-and-choose-rights-for-workers.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-robot-employment-research-and-choose-rights-for-workers";
+ const trials=[[[["run"],"割合の差 -0.39ポイント"],[["what:pay","run"],"代金の変わった割合 -0.77%"],[["scope:all","run"],"代金の変わった割合 -0.42%"],[["what:jobs","run"],"割合の差 -0.2ポイント"]],[[["run"],"教わる時間が取れる人 5"],[["plan:taught","run"],"教わる時間が取れる人 8"],[["plan:pilot","run"],"仕事が変わる人 3"]],[[["run"],"必要な分だけ残す"],[["read:map","run"],"足跡から人の居場所が分かる場合がある"],[["read:portrait","run"],"通った人の姿が残る"],[["read:map","request:score","run"],"本人と確かめ直す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

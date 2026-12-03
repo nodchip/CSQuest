@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {iterativeImprovementResiduals} from '../src/workshop-reroute-earlier-flow-to-let-more-water-through.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-reroute-earlier-flow-to-let-more-water-through";
+ const trials=[[[["long","run"],"砦へ届く量 1"],[["bottom","run"],"空きがなく流せなかった"]],[[["bottom","run"],"砦へ届く量 1"],[["reverse","run"],"砦へ届く量 2、AからBに残った量 0"]],[[["run"],"仕上がりの点数 9"],[["corner:mid","run"],"仕上がりの点数 17"],[["corner:right","run"],"仕上がりの点数 19"],[["corner:past","run"],"仕事に回せない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

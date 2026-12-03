@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/人と人形が間を空け、合図を確かめて布を運んだ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-carry-with-a-person-using-space-and-clear-signals-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-carry-with-a-person-using-space-and-clear-signals-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="space";
-   await answer([1]);await mustShow("この模型の間隔は両側から狭まります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("止まるまでに人も進むので、双方の移動を数えます。人形が止まったあとにも、人の動きは変わり得ます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("決めて伝えた合図なら、言葉でも札でも明示できます。こちらが推測して読む動きは、本人が伝えた決定と分けます。");await check();
-   await answer([0]);await mustShow("人と同じ物を持つと、体の動きや受け取る力にも影響します。時刻の調整に加え、双方が理解した合図と停止を使います。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("人とロボットが空間や品を共有"))throw Error('lesson missing');
+   const id="workshop-carry-with-a-person-using-space-and-clear-signals",lesson="人とロボットの協働では人とロボットの動き、停止距離、接触、力、理解できる合図を考えます",trials=[[[["run"],"二人の間に残った歩数 1"],[["tick:2","run"],"近づいた結果 触れた"],[["space:6","run"],"二人の間に残った歩数 1"],[["tick:1","run"],"二人の間に残った歩数 3"]],[[["run"],"相手が伝えたこと 布を置こう"],[["signal:card","run"],"相手が伝えたこと 止まろう"],[["signal:step","run"],"どうしたいかまだ聞いていない"],[["action:pull","run"],"相手の考えを聞く前に布が動いた"]],[[["run"],"二人の息が揃ったか 揃った"],[["team:human","run"],"二人の息が揃ったか 揃わなかった"],[["rule:wait","run"],"人形が布を動かしたか 待った"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-carry-with-a-person-using-space-and-clear-signals.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("足を動かしただけで布を引かなくてよかったね。旅人が持ち直したら、もう一度合図が届くまで待とう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

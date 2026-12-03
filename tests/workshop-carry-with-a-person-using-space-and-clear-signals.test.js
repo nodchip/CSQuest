@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {HumanRobotWorkshopCarry} from '../src/workshop-carry-with-a-person-using-space-and-clear-signals.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-carry-with-a-person-using-space-and-clear-signals";
+ const trials=[[[["run"],"二人の間に残った歩数 1"],[["tick:2","run"],"近づいた結果 触れた"],[["space:6","run"],"二人の間に残った歩数 1"],[["tick:1","run"],"二人の間に残った歩数 3"]],[[["run"],"相手が伝えたこと 布を置こう"],[["signal:card","run"],"相手が伝えたこと 止まろう"],[["signal:step","run"],"どうしたいかまだ聞いていない"],[["action:pull","run"],"相手の考えを聞く前に布が動いた"]],[[["run"],"二人の息が揃ったか 揃った"],[["team:human","run"],"二人の息が揃ったか 揃わなかった"],[["rule:wait","run"],"人形が布を動かしたか 待った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

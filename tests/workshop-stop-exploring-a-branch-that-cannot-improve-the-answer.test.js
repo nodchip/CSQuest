@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {exponentialSearchAndBounds} from '../src/workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-stop-exploring-a-branch-that-cannot-improve-the-answer";
+ const trials=[[[["run"],"途中と最後の組の数 15"],[["policy:prune","run"],"荷車に載せられた組の数 2"],[["load:heavy","run"],"途中と最後の組の数 1"],[["policy:all","run"],"荷車に載せられた組の数 0"]],[[["run"],"どんなに早くてもかかる刻 11"],[["plan:bound","run"],"調べた先の道 0"],[["road:low","run"],"いちばん早く着く刻 7"],[["plan:all","run"],"いちばん早く着く刻 7"]],[[["run"],"見る順 Y、X"],[["method:bounds","run"],"見る順 X、Y"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

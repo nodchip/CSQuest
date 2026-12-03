@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recognizeAlgorithmParadigms} from '../src/workshop-review-why-each-method-fits-its-problem.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-review-why-each-method-fits-its-problem";
+ const trials=[[[["run"],"最後まで調べた組 8"],[["method:halve","run"],"毎回に残した範囲 8、3、1"],[["method:rest","run"],"毎回の余り 28、14、0"]],[[["run"],"そろえた札 1、2、3、4、5、9"],[["method:duplicate","run"],"同じ番号 3"],[["method:save","run"],"五段目までの上り方 8"]],[[["run"],"最初の選び方で使った札 3"],[["case:bound","run"],"置く必要がある少なくとも 2"],[["case:improve","run"],"この三通りの中の最大 16"]],[[["run"],"二日目と三日目の合計 5"],[["case:prune","run"],"ここから先は調べない"],[["case:sample","run"],"全十六通りの平均 2"]],[[["run"],"控えた掛ける数の最大 1"],[["method:nested","run"],"控えた掛ける数の最大 3"]],[[["run"],"調べた札の枚数 4"],[["method:light","run"],"欲しい札が出る割合 100%"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

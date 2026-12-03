@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {instanceAndRepresentationTransform} from '../src/workshop-rearrange-the-list-before-looking-for-matches.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-rearrange-the-list-before-looking-for-matches";
+ const trials=[[[["run"],"照合した組 10"],[["method:organized","run"],"札の順 2、3、3、7、9"],[["method:wrong","run"],"同じ番号 見つからなかった"]],[[["run"],"最も小さい数と照合 違う"],[["method:shelf","run"],"いちばん上にある数 2"],[["add:one","run"],"いちばん上にある数 1"]],[[["run"],"すべての仕事 5"],[["method:shelf","run"],"一回読む仕事 1"],[["asks:6","run"],"一回読む仕事 1"],[["method:row","run"],"すべての仕事 30"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

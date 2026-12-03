@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomizedCutExpectation} from '../src/workshop-count-which-trails-cross-a-random-two-color-split.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-count-which-trails-cross-a-random-two-color-split";
+ const trials=[[[["run"],"違う色に渡る本数 0"],[["A","run"],"違う色に渡る本数 2"],[["C","run"],"違う色に渡る本数 4"]],[[["run"],"0本・2本・4本になった置き方 2、12、2"],[["policy:linked","run"],"平均の本数 0"]],[[["run"],"全通りの平均 2"],[["count:1000","run"],"くじで調べた最多の本数 4"],[["seed:second","run"],"全通りの最多 4"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

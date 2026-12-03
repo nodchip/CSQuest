@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {greedyCounterexampleAndExchange} from '../src/workshop-check-whether-the-first-best-choice-stays-best.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-whether-the-first-best-choice-stays-best";
+ const trials=[[[["run"],"選んだ札 4、1、1"],[["rule:fewest","run"],"選んだ札 3、3"],[["money:plain","run"],"選んだ枚数 2"],[["rule:largest","run"],"選んだ札 4、2"]],[[["run"],"引き受けた仕事 A、D"],[["method:long","run"],"引き受けた件数 2"],[["method:end","run"],"引き受けた仕事 B、C、D"]],[[["run"],"予定が重なった仕事 なし"],[["first:A","run"],"予定が重なった仕事 C"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

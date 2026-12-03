@@ -390,15 +390,15 @@
       }
     },
     "AI-Vision:学習成果:未記載:1": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-ai-vision-applications.md",
       "row_sha256": "58b2bd5aada1d935b3c9c7538d0dfc47d5e9a345cad534466c7ca09ac0fe6c1c",
       "files": {
         "src/digit-lab.js": "dcb9f2607130597d05b467acde8974fcf9eac3a8942055403e76636d3248a0e7",
         "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee",
-        "src/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js": "8f2584709e1a3c400cda2cbb9479d22977a6fd97cb4a4aca7d3fdd2db7c09909",
-        "tests/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.test.js": "2d7e1b0e63d59a22b96eea572f117f3d3c167f36a2900607c678af0984a20195"
+        "src/workshop-reports-and-ink.js": "911b4abc794b8791ae133bdc28ece363f066b68b10d81f3c5631a4fb6e741008",
+        "tests/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.test.js": "49a3362df7b834f95b09129a57b67bd9e48fd18dda8a272a9912c597b956d417"
       }
     },
     "AI-Search:トピック:CS Core:4": {

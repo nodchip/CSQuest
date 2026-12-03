@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,57 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="acquire";
-   await answer([1]);await mustShow("一つのマスにまとめた中の細かい違いは残らない場合があります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("光学像を格子と値にすると扱えます。取得や表現で失った細部は、数の並びだけから必ず戻せるわけではありません。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("隣との差の大きさは順に 0、7、8、2、12、1、0 です。8 以上の二か所を境界の特徴として残します。");await check();
-   await answer([2]);await mustShow("数字の種類、欠陥の場所、物体の数は必要な出力が違います。用途に合わせて、どんな見逃しが起こると困るかも考えます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("画像を扱うには"))throw Error('lesson missing');
+   const id="workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences",lesson="光学像の取得、空間の標本化と値の量子化を区別します",trials=[[[["run"],"残った濃さ 0、0、7、15、13、1、0、0"],[["exposure:dim","run"],"残った濃さ 0、0、4、8、7、1、0、0"],[["width:coarse","run"],"いくつに写したか 4"],[["exposure:bright","run"],"残った濃さ 0、11、7、0"]],[[["run"],"隣との差 0、7、8、2、12、1、0"],[["min:8","run"],"印をつけたところ 3と4の間、5と6の間"],[["min:13","run"],"印をつけたところ なし"]],[[["run"],"数字の候補3"],[["job:flaw","run"],"必要な場所が分からなかった"],[["mode:place","run"],"左の下"],[["job:count","run"],"石は2つ"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const chart=p.locator('figure').filter({hasText:'札の上の列に残った濃さ'}).locator('canvas');
+      const shown=await chart.evaluate((canvas,coarse)=>{
+       const context=canvas.getContext('2d');
+       const first=context.getImageData(36,52,1,1).data[0];
+       const dark=context.getImageData(coarse?108:153,52,1,1).data[0];
+       return first===255&&dark<225;
+      },j>=2);
+      if(!shown)throw Error('the ink sample and its change did not draw');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("一番濃い枠がそのまま境目じゃなかったね。隣の枠との違いを見て、どこを調べたかも伝えよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
