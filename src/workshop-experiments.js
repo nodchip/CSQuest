@@ -88,6 +88,13 @@ import {workshopNoticeDraftsAndScoutsExperiments} from './workshop-notice-drafts
 import {workshopMapAndUncertaintyExperiments} from './workshop-map-and-uncertainty-experiments.js';
 import {workshopCartMapsAndLanternFramesExperiments} from './workshop-cart-maps-and-lantern-frames-experiments.js';
 import {workshopCourierControlsAndRouteCostsExperiments} from './workshop-courier-controls-and-route-costs-experiments.js';
+import {valleyRecordRoad} from './valley-record-road.js';
+import {guideSafetyLetters} from './guide-safety-letters.js';
+import {guideNoticeDesk} from './guide-notice-desk.js';
+import {guideGatheringChoices} from './guide-gathering-choices.js';
+import {workshopDesignWorktables} from './workshop-design-worktables.js';
+import {workshopFerryWorkrooms} from './workshop-ferry-workrooms.js';
+import {archiveConnectedLibraries} from './archive-connected-libraries.js';
 import {workshopLookupCounts} from './workshop-lookup-counts.js';
 import {workshopTestEvidence} from './workshop-test-evidence.js';
 import {workshopFerryPlans} from './workshop-ferry-plans.js';
@@ -897,6 +904,13 @@ const experiments = {
   ...workshopFerryPlans,
   ...workshopTestEvidence,
   ...workshopLookupCounts,
+  ...archiveConnectedLibraries,
+  ...workshopFerryWorkrooms,
+  ...workshopDesignWorktables,
+  ...guideGatheringChoices,
+  ...guideNoticeDesk,
+  ...guideSafetyLetters,
+  ...valleyRecordRoad,
   ...workshopCourierControlsAndRouteCostsExperiments,
   ...workshopCartMapsAndLanternFramesExperiments,
   ...workshopMapAndUncertaintyExperiments,

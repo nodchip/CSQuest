@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,41 +28,54 @@ async page=>{
     }
     throw Error('safety dissent group missing');
    };
-   const quest=p.getByRole('button',{name:/安全への懸念を調べる人に届ける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-safety-dissent-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('safety dissent overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-safety-dissent-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="guide-safety-dissent",lesson="専門職の報告では観測した事実、証拠の欠落、推測を区別します",trials=[[[["entry:motive","run"],"誰が何をしたかを示す控えがない"],[["entry:lamp","run"],"どの時刻の表示と控えを比べるか分かる"]],[[["run"],"灯りを止め、いつの表示か確かめる"],[["case:afraid","desk:afraid","run"],"事情を預けた人を明かす範囲"],[["case:unseen","desk:unseen","run"],"扱う条件に照らして相談できる"]],[[["run"],"混んでいる場所に「空き」と出た"],[["plan:board","run"],"当番がいまの混み方を知らせた"]],[[["run"],"誰が名前を読むかは分からないまま"],[["plan:scope","run"],"この相談に合う窓口"]],[[["run"],"知らなくてよい係にも広がる"],[["plan:none","run"],"混んだ時に何が出たか伝わらない"],[["plan:limits","run"],"必要な点検の係にだけ届く"]],[[["run"],"残る準備と日取りを一緒に決められる"],[["problem:report","run"],"控えが外れた理由は分からない"],[["path:inspect","run"],"点検係が元の控えを見て、条件を確認できる"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='evidence routes and urgent response';
-   await answer([1]);await mustShow('意図を推測で報告せず');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('intent treated as evidence');
-   await choice(1).click();await answer([0]);await check();
-   await choice(1).focus();await p.keyboard.press('Space');await choice(2).click();await resume();
-   if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(2).innerText()).startsWith('2番'))throw Error('report routes not saved');
-   await answer([0]);await mustShow('外部への相談');
-   const channels=report.getByRole('table',{name:'町の相談と調査の役割'});
-   if(await channels.getByRole('rowheader').count()!==3)throw Error('report roles missing');
-   await check();
-   await answer([2]);await mustShow('当面の表示を止め');await check();
-   stage='protection and follow-up';
-   await answer([0]);await mustShow('手続きには条件');await check();
-   await choice(0).click();await answer([1]);await mustShow('内部・外部');await check();
-   await answer([0]);await mustShow('公平に調べる');await check();
-   await answer([1]);await mustShow('倫理的な異議');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('報告する人への不利益'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["通報する人の保護に関するEU指令2019/1937","https://eur-lex.europa.eu/eli/dir/2019/1937/oj/eng"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-safety-dissent.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("今の間違いを止めても、控えがなぜ外れたかは別に調べられますね。必要な人にだけ話を渡せました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

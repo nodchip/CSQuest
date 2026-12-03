@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {valleyRecordProtectionTrials} from '../src/valley-record-protection.js';
@@ -31,4 +32,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="valley-record-protection";
+ const trials=[[[["run"],"棚から控えを取った人には鍵がない"],[["phase:road","run"],"今の場所で読む人を守るには別の手立て"],[["guard:road","run"],"係の印を確かめてから袋を渡せた"],[["phase:desk","guard:desk","run"],"担当は仕事に使う欄だけ読めた"]],[[["person:guest","run"],"別の旅人の荷と連絡先も見えた"],[["plan:only","run"],"ほかの人の控えは見えなかった"],[["person:staff","run"],"荷と受け取りの確認に要る欄だけ見えた"]],[[["run"],"帳面を失っても読み直せる例を確かめた"],[["rule:entrust","run"],"この約束をどう守るか分からない"],[["evidence:entrust","run"],"頼んだ範囲と確かめる当番が分かった"]],[[["run"],"次の仕事がなくても残っている"],[["plan:empty","run"],"読み直しに使える控えがない"],[["plan:clean","run"],"今の仕事に不要な控えは残さない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

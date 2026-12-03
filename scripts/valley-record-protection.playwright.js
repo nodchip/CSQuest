@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,54 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録を預けて使う間の守り方を決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#valley-record-protection-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#valley-record-protection-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='protect at rest, in transit and during processing';
-   await answer([0,3]);await mustShow('三つの段階のうち 2');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('missing processing protection accepted');
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('processing setting not saved');
-   await trial();await mustShow('三つの段階のうち 3');
-   if(await report.getByRole('table',{name:'三つの段階で記録を守る'}).getByRole('rowheader').count()!==3)throw Error('protection stages missing');
-   await check();await answer([2]);await mustShow('平文');await check();
-   await answer([0]);await mustShow('第25条');await check();
-   await answer([1]);await mustShow('事故時の対応');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('委託の条件'))throw Error('lesson missing');
+   const id="valley-record-protection",lesson="保存中、通信中、処理中のデータには別々の保護が必要です",trials=[[[["run"],"棚から控えを取った人には鍵がない"],[["phase:road","run"],"今の場所で読む人を守るには別の手立て"],[["guard:road","run"],"係の印を確かめてから袋を渡せた"],[["phase:desk","guard:desk","run"],"担当は仕事に使う欄だけ読めた"]],[[["person:guest","run"],"別の旅人の荷と連絡先も見えた"],[["plan:only","run"],"ほかの人の控えは見えなかった"],[["person:staff","run"],"荷と受け取りの確認に要る欄だけ見えた"]],[[["run"],"帳面を失っても読み直せる例を確かめた"],[["rule:entrust","run"],"この約束をどう守るか分からない"],[["evidence:entrust","run"],"頼んだ範囲と確かめる当番が分かった"]],[[["run"],"次の仕事がなくても残っている"],[["plan:empty","run"],"読み直しに使える控えがない"],[["plan:clean","run"],"今の仕事に不要な控えは残さない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["サイバーセキュリティフレームワーク2.0（NIST）","https://www.nist.gov/cyberframework"],["GDPR第5条・第32条（EUR-Lex）","https://eur-lex.europa.eu/eli/reg/2016/679"],["個人情報保護法ガイドライン通則編（個人情報保護委員会）","https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-valley-record-protection.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("封を開けたあとも、係が使う欄だけを見せられました。大事な控えを戻せるか試し、期限が来たものは片付けましょう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

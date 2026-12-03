@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareApiConsistencyAndGrowth} from '../src/workshop-compare-an-api-for-consistency-composition-and-extending-it.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-an-api-for-consistency-composition-and-extending-it";
+ const trials=[[[["run"],"控えは東38番。受け付けました"],[["desk:cargo","run"],"行き先が決められません"],[["format:same","run"],"控えは東38番。受け付けました"],[["desk:seat","run"],"控えは東38番。受け付けました"]],[[["run"],"知らせの印がなく、申し込めない"],[["choice:optional","run"],"同じ東38番の控えを渡せる"],[["card:note","run"],"希望した席の変更を知らせる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

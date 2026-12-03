@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,44 +28,54 @@ async page=>{
     }
     throw Error('privacy context group missing');
    };
-   const quest=p.getByRole('button',{name:/集まりに来る人の記録をどう扱うか決める/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-privacy-context-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('privacy context overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-privacy-context-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="guide-privacy-context",lesson="プライバシーには私生活、自己決定、文脈に合う情報の流れなどの考え方があります",trials=[[[["run"],"頼まれたことを守れた"],[["person:choose","help:choose","run"],"頼まれたことを守れた"],[["person:purpose","help:purpose","run"],"頼まれたことを守れた"]],[[["policy:need","run"],"頼んだ手助けに必要な滞在先だった"],[["role:care","run"],"頼んだ手助けに必要な滞在先だった"],[["role:board","policy:all","run"],"頼んでいない掲示へ滞在先が広がった"],[["policy:need","run"],"本人が頼んでいない掲示には渡さない"]],[[["run"],"通りかかった旅人も掲示を見られた"],[["plan:ask","run"],"手助けをする係だけが知った"],[["place:hill","run"],"必要な道具を持つ当番につながった"]],[[["run"],"家での話を聞かれないようにする"],[["scene:record","run"],"今回の頼みの返事が決まらない"],[["book:record","run"],"本人と照らして名簿を直し"]],[[["run"],"広場に来たことが残る"],[["record:count","run"],"名前を名乗らずに入れた"],[["queue:full","run"],"外で待つ人 2人"]],[[["visitor:help","run"],"入口にいる旅人にも事情が聞こえた"],[["choice:desk","run"],"事情は手当ての係にだけ話せた"],[["visitor:join","run"],"相談せずに集まりに参加した"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='privacy views and local customs';
-   await answer([0,2,1]);await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('misaligned privacy meanings advanced');
-   for(const index of [0,2,1])await choice(index).click();
-   await choice(1).focus();await p.keyboard.press('Space');await choice(2).click();await resume();
-   if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(2).innerText()).startsWith('2番'))throw Error('privacy selection not saved');
-   await answer([0]);await mustShow('使う場面に合った情報の流れ');await check();
-   await answer([1]);await mustShow('相手、情報の内容');await check();
-   await answer([1]);await mustShow('一人ずつの希望');await check();
-   await choice(1).click();await answer([0]);await check();
-   stage='charter and peaceful assembly';
-   await answer([0]);await mustShow('独立した監督');await check();
-   await choice(0).click();await answer([2]);
-   const rights=report.getByRole('table',{name:'プライバシーと個人データの保護'});
-   if(await rights.getByRole('rowheader').count()!==4)throw Error('rights references missing');
-   await check();
-   await answer([1]);await mustShow('いつでも探せる');await check();
-   await choice(1).click();await answer([0]);await mustShow('定員確認に氏名が必要か');await check();
-   await answer([1]);await mustShow('参加の条件とは分けます');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('平和な集まり'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["EU基本権憲章第7条・第8条","https://eur-lex.europa.eu/eli/treaty/char_2016/oj/eng"],["自由権規約第21条（国際連合）","https://treaties.un.org/doc/Publication/CTC/Ch_IV_4.pdf#page=43"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-guide-privacy-context.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("名前を聞かなくても、満員なら広場の前で待ってもらえましたね。手当てのことは、本人が話したい相手にだけ届きました。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

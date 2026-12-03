@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,39 +28,54 @@ async page=>{
     }
     throw Error('archive-network-history group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた書庫をつなぐ記録を展示する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#archive-network-history-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('archive-network-history overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#archive-network-history-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const id="archive-network-history",lesson="ARPANETではパケット交換を使い、1983年にTCP/IPへ移行しました",trials=[[[["run"],"東の棚へ届いた包み 2"],[["load:both","run"],"西の書庫へ届いた包み 0"],[["route:shared","run"],"西の書庫へ届いた包み 2"]],[[["run"],"頼みが届かない"],[["plan:route","run"],"地図の文と絵が開けない"],[["plan:all","run"],"地図へ進む札が読めた"]],[[["run"],"地図につながる見出しを読める"],[["reader:new","script:local","run"],"巻物をどう開くか分からない"],[["script:shared","run"],"文と地図を一緒に読めた"]],[[["run"],"いまの台帳を読めた"],[["path:stop","run"],"いまの数は分からない"],[["record:none","run"],"港の数を確かめられない"]],[[["booth:find","run"],"人数だけでは分からない"],[["details:budget","run"],"増えた銅貨 -10枚"],[["booth:store","run"],"増えた銅貨 6枚"]],[[["run"],"次の便を待つ"],[["tool:reader","run"],"遠くの巻物をその場で開けた"],[["path:isolated","run"],"台への便が戻るまで開けない"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='networks and linked documents';
-   await answer([1]);await mustShow('ブラウザー');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('browser treated as origin of networks');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('network choice not saved');
-   await trial();await mustShow('TCP/IP');
-   if(await report.getByRole('table',{name:'つながる仕組みと資料を開く仕組み'}).getByRole('rowheader').count()!==4)throw Error('network layers missing');
-   await check();
-   await answer([1]);await mustShow('HTTP と URL');await check();
-   await answer([2]);await mustShow('パブリックドメイン');await check();
-   stage='services and daily life';
-   await answer([0]);await mustShow('分散システム');await check();
-   await answer([1]);await mustShow('2000年前後');await check();
-   await answer([2]);await mustShow('依存も変わります');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('サーバー'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["ARPANET（DARPA）","https://www.darpa.mil/news/features/arpanet"],["Webの発祥（CERN）","https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born/"],["Mosaicの歴史（NCSA）","https://www.ncsa.illinois.edu/research/project-highlights/ncsa-mosaic/"],["2001年の年次報告（米連邦準備制度理事会）","https://www.federalreserve.gov/boarddocs/rptcongress/annual01/ar01.pdf"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-archive-network-history.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("遠くへ行かなくても地図を開ける場所ができましたね。便が止まった時や、見る台がない集落には紙の写しも残しましょう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

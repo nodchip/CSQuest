@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reservationCouplingAndCohesionDependencies} from '../src/workshop-trace-dependencies-and-keep-related-reservation-work-together.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-dependencies-and-keep-related-reservation-work-together";
+ const trials=[[[["run"],"影響を受ける箇所 3か所"],[["design:boundary","run"],"影響を受ける箇所 0か所"],[["change:answer","run"],"影響を受ける箇所 2か所"]],[[["run"],"旅人へ案内する係"],[["work:policy","run"],"舟の申し込みを受け付ける係"],[["work:shelf","run"],"前の控えも新しい控えも取り出せる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -124,14 +124,6 @@ import {designModelsForFerryReservations} from "./workshop-choose-class-entity-a
 import {apiActionableErrorsAndReliableRecovery} from "./workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it.js";
 import {extendReservationApiWithCompatibility} from "./workshop-extend-a-reservation-api-without-changing-older-callers.js";
 import {reservationOperationContractAndInvariants} from "./workshop-write-an-operation-contract-and-check-data-and-time-invariants.js";
-import {composableTwoPartReservations} from "./workshop-compose-two-reservation-operations-with-a-clear-failure-outcome.js";
-import {compareApiConsistencyAndGrowth} from "./workshop-compare-an-api-for-consistency-composition-and-extending-it.js";
-import {correctnessAndDesignQualityAtScale} from "./workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system.js";
-import {recognizeStandardArchitectureStyles} from "./workshop-recognize-six-architecture-styles-from-the-way-components-communicate.js";
-import {topDownLayeredFerryService} from "./workshop-decompose-a-ferry-request-from-the-top-into-tested-layers.js";
-import {reservationCouplingAndCohesionDependencies} from "./workshop-trace-dependencies-and-keep-related-reservation-work-together.js";
-import {separateReservationConcernsAndAbstraction} from "./workshop-separate-a-public-reservation-operation-from-its-storage-details.js";
-import {compareFerryWorkEstimatesWithActual} from "./workshop-compare-three-point-effort-estimates-with-a-recorded-work-log.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
@@ -239,10 +231,7 @@ import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
-import {guidePrivacyContextTrials} from './guide-privacy-context.js';
-import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
-import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
@@ -283,7 +272,6 @@ import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
-import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
 import {archiveAiHistoryTrials} from './archive-ai-history.js';
 import {archiveHistoryPerspectivesTrials} from './archive-history-perspectives.js';
@@ -317,7 +305,6 @@ import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {valleyPrivateCounterTrials} from './valley-private-counter.js';
-import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
@@ -5800,22 +5787,6 @@ const operationTrials={
  "fpl-workshop-extend-a-reservation-api-without-changing-older-callers-review":{button:'workshop-extend-a-reservation-api-without-changing-older-callers-trial',label:"この判断を試す",success:"拡張では追加入力の他に、出力、古いデータ、既定値と運用を考えます。互換にできない変更には移行の契約が必要です。",run:extendReservationApiWithCompatibility.review.run,reference:extendReservationApiWithCompatibility.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-an-operation-contract-and-check-data-and-time-invariants-observe":{button:'workshop-write-an-operation-contract-and-check-data-and-time-invariants-trial',label:"この判断を試す",success:"操作の契約は、呼び出す前の条件と、成功・拒否の後に何が変化するかを表します。内部の保存方法とは別です。",run:reservationOperationContractAndInvariants.observe.run,reference:reservationOperationContractAndInvariants.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-write-an-operation-contract-and-check-data-and-time-invariants-review":{button:'workshop-write-an-operation-contract-and-check-data-and-time-invariants-trial',label:"この判断を試す",success:"不変条件は許される状態や時間の関係を定めます。境界の時刻と、状態を変化させる操作の前後で確かめます。",run:reservationOperationContractAndInvariants.review.run,reference:reservationOperationContractAndInvariants.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-observe":{button:'workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-trial',label:"この判断を試す",success:"操作は入力や結果をつなげて使えます。途中で片方が失敗した場合、全部をやり直す、取り消す、別に確認するなど、目標に合う約束が必要です。",run:composableTwoPartReservations.observe.run,reference:composableTwoPartReservations.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-review":{button:'workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-trial',label:"この判断を試す",success:"一括処理と、後から補償する方法では、途中の状態と保証できる条件が異なります。所定の不変条件を守るか検査します。",run:composableTwoPartReservations.review.run,reference:composableTwoPartReservations.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-observe":{button:'workshop-compare-an-api-for-consistency-composition-and-extending-it-trial',label:"この判断を試す",success:"一貫性では名前、入力や単位、戻る結果やエラーの意味を揃えます。似た道具の共通の使い方も考え、学ぶ量と誤りを減らします。",run:compareApiConsistencyAndGrowth.observe.run,reference:compareApiConsistencyAndGrowth.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-review":{button:'workshop-compare-an-api-for-consistency-composition-and-extending-it-trial',label:"この判断を試す",success:"一貫性、組合せ、拡張性は異なる評価です。以前の使い手と新しく組み合わせる使い手が求める条件を確認します。",run:compareApiConsistencyAndGrowth.review.run,reference:compareApiConsistencyAndGrowth.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-observe":{button:'workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-trial',label:"この判断を試す",success:"コードスメルは変更しにくさなどの兆候です。現在のバグを示すとは限りません。規則が契約として同じかを確かめ、変更点を減らせるか比較します。",run:correctnessAndDesignQualityAtScale.observe.run,reference:correctnessAndDesignQualityAtScale.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-review":{button:'workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-trial',label:"この判断を試す",success:"小規模の仕事は局所の動作が中心です。大規模では部品の境界、役割、配布や変更が及ぶ範囲、互換性も考えます。",run:correctnessAndDesignQualityAtScale.review.run,reference:correctnessAndDesignQualityAtScale.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-observe":{button:'workshop-recognize-six-architecture-styles-from-the-way-components-communicate-trial',label:"この判断を試す",success:"層は依存の方向、パイプは変換の流れ、MVCは状態・表示・入力を分ける見方です。部品間の関係から判断します。",run:recognizeStandardArchitectureStyles.observe.run,reference:recognizeStandardArchitectureStyles.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-review":{button:'workshop-recognize-six-architecture-styles-from-the-way-components-communicate-trial',label:"この判断を試す",success:"頼む側と受け付ける側の役割は、ほかの仕組みとも組み合わせられます。品物ごとに頼む方法では、品物の見分け方と共通の頼み方を調べます。窓口を分ける方法では、それぞれが別に動くか、どんな約束でつながるかを調べます。",run:recognizeStandardArchitectureStyles.review.run,reference:recognizeStandardArchitectureStyles.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-observe":{button:'workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-trial',label:"この判断を試す",success:"全体の仕事から小さな持ち場へ分け、どの持ち場に仕事を頼むか決めます。ここではすぐ隣の段に頼みます。",run:topDownLayeredFerryService.observe.run,reference:topDownLayeredFerryService.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-review":{button:'workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-trial',label:"この判断を試す",success:"設計方法には着目する問題が異なります。受付の入力、規則、記録を分け、必要な依存に沿って実装と試験を考えます。",run:topDownLayeredFerryService.review.run,reference:topDownLayeredFerryService.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-dependencies-and-keep-related-reservation-work-together-observe":{button:'workshop-trace-dependencies-and-keep-related-reservation-work-together-trial',label:"この判断を試す",success:"結合度は部品どうしの依存の強さです。境界と使ってよい操作を示すと、変更が及ぶ先を追いやすくなります。",run:reservationCouplingAndCohesionDependencies.observe.run,reference:reservationCouplingAndCohesionDependencies.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-dependencies-and-keep-related-reservation-work-together-review":{button:'workshop-trace-dependencies-and-keep-related-reservation-work-together-trial',label:"この判断を試す",success:"凝集度は一つの部品の仕事がどの程度関係するかを考える観点です。依存と変更の理由を調べ、まとめる仕事を決めます。",run:reservationCouplingAndCohesionDependencies.review.run,reference:reservationCouplingAndCohesionDependencies.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-separate-a-public-reservation-operation-from-its-storage-details-observe":{button:'workshop-separate-a-public-reservation-operation-from-its-storage-details-trial',label:"この判断を試す",success:"画面、受付、保存は違う関心を持ちます。公開の操作と内部の記録方法を分けると、規則の適用と変更の範囲を確認できます。",run:separateReservationConcernsAndAbstraction.observe.run,reference:separateReservationConcernsAndAbstraction.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-separate-a-public-reservation-operation-from-its-storage-details-review":{button:'workshop-separate-a-public-reservation-operation-from-its-storage-details-trial',label:"この判断を試す",success:"抽象の段階を変えると、同じ仕組みでも要点を変えて説明できます。公開の効果と内部で実現する方法を分けます。",run:separateReservationConcernsAndAbstraction.review.run,reference:separateReservationConcernsAndAbstraction.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-observe":{button:'workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-trial',label:"この判断を試す",success:"３点の加重平均では最頻を４倍して６で割ります。数は一つの見通しで、完了を保証しません。",run:compareFerryWorkEstimatesWithActual.observe.run,reference:compareFerryWorkEstimatesWithActual.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-review":{button:'workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-trial',label:"この判断を試す",success:"見積もりと実績を同じ作業・単位で比較し、追加作業、前提や測り方の違いを調べます。計画を見直す根拠にできます。",run:compareFerryWorkEstimatesWithActual.review.run,reference:compareFerryWorkEstimatesWithActual.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-measure":{button:'workshop-listen-for-the-busy-step-trial',label:"手元の閲覧画面で二つの区間を測る",success:"記録した時間と結果を比べられました。",run:workshopListenForTheBusyStepTrials.measure.run,reference:workshopListenForTheBusyStepTrials.measure.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-measure":{button:'workshop-benchmarks-from-guild-orders-trial',label:"この端末で二つの探索を測る",success:"実測値と照合した結果を受け取りました。",run:workshopBenchmarksFromGuildOrdersTrials.measure.run,reference:workshopBenchmarksFromGuildOrdersTrials.measure.reference,draw:drawNoticeLogicTable},
 
@@ -6251,10 +6222,6 @@ const operationTrials={
  'dm-valley-restore-audit-integrity':{button:'valley-restore-audit-trial',label:'記録を正しく保つ道具を選ぶ',success:'危険の場所に合わせて対策を選びました。',run:valleyRestoreAuditTrials.integrity.run,draw:drawNoticeLogicTable},
  'dm-valley-restore-audit-recovery':{button:'valley-restore-audit-trial',label:'回復と次の備えを選ぶ',success:'事故の担当者と、復元できる独立した控えの条件を選べました。',run:valleyRestoreAuditTrials.recovery.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-record-protection-stages':{button:'valley-record-protection-trial',label:'三つの段階の保護を試す',success:'保存、通信、処理に合う保護を組み合わせられました。',run:valleyRecordProtectionTrials.stages.run,draw:drawNoticeLogicTable},
- 'dm-valley-record-protection-gap':{button:'valley-record-protection-trial',label:'暗号が守る場所と残る仕事を比べる',success:'データを使う権限や出力への配慮も選べました。',run:valleyRecordProtectionTrials.gap.run,draw:drawNoticeLogicTable},
- 'dm-valley-record-protection-rules':{button:'valley-record-protection-trial',label:'二つの法令の確認点を調べる',success:'保護、復旧、委託の責任を調べる場所が分かりました。',run:valleyRecordProtectionTrials.rules.run,draw:drawNoticeLogicTable},
- 'dm-valley-record-protection-review':{button:'valley-record-protection-trial',label:'受取から廃止までの対応を選ぶ',success:'利用する人、使う目的、処分と事故時の対応をつなげられました。',run:valleyRecordProtectionTrials.review.run,draw:drawNoticeLogicTable},
 
  'dm-valley-private-counter-purpose':{button:'valley-private-counter-trial',label:'三つの場面で守ることを比べる',success:'アクセスの許可と本人への影響を分けて考えられました。',run:valleyPrivateCounterTrials.purpose.run,draw:drawNoticeLogicTable},
  'dm-valley-private-counter-identify':{button:'valley-private-counter-trial',label:'四つの記録を調べる',success:'直接分かる項目と、照合すると分かり得る項目を区別できました。',run:valleyPrivateCounterTrials.identify.run,draw:drawNoticeLogicTable},
@@ -6497,12 +6464,6 @@ const operationTrials={
  'archive-mobile-cloud-continuity':{button:'archive-mobile-cloud-trial',label:'つながらない時に帳面を使う条件を決める',success:'通信と記録を合わせる手順を確認できました',run:archiveMobileCloudTrials.continuity.run},
  'archive-mobile-cloud-social':{button:'archive-mobile-cloud-trial',label:'携帯の交流と、記録を守る条件を比べる',success:'暮らしでの使いやすさと守る記録を比べられました',run:archiveMobileCloudTrials.social.run,reference:archiveMobileCloudTrials.social.reference,draw:drawNoticeLogicTable},
 
- 'archive-network-history-networks':{button:'archive-network-history-trial',label:'網同士を結ぶ通信と使うサービスを比べる',success:'網をつなぐ規則と、上でできる仕事を区別できました',run:archiveNetworkHistoryTrials.networks.run,reference:archiveNetworkHistoryTrials.networks.reference,draw:drawNoticeLogicTable},
- 'archive-network-history-hypertext':{button:'archive-network-history-trial',label:'Web で離れた文書を開く条件を選ぶ',success:'リンクの名前と文書や通信を組み合わせられました',run:archiveNetworkHistoryTrials.hypertext.run,reference:archiveNetworkHistoryTrials.hypertext.reference,draw:drawNoticeLogicTable},
- 'archive-network-history-browsers':{button:'archive-network-history-trial',label:'初期の閲覧道具と、Web が広まった条件を比べる',success:'公開され共通の条件で使える仕組みに気づけました',run:archiveNetworkHistoryTrials.browsers.run,reference:archiveNetworkHistoryTrials.browsers.reference,draw:drawNoticeLogicTable},
- 'archive-network-history-distributed':{button:'archive-network-history-trial',label:'遠い計算機で仕事を分ける場合を確かめる',success:'使える場所と、記録が揃う条件の違いを調べられました',run:archiveNetworkHistoryTrials.distributed.run,reference:archiveNetworkHistoryTrials.distributed.reference,draw:drawNoticeLogicTable},
- 'archive-network-history-firms':{button:'archive-network-history-trial',label:'Web で始まった事業と広がり方を調べる',success:'使う人が増えることと事業が続く条件を区別できました',run:archiveNetworkHistoryTrials.firms.run,reference:archiveNetworkHistoryTrials.firms.reference,draw:drawNoticeLogicTable},
- 'archive-network-history-compare':{button:'archive-network-history-trial',label:'日常の用事で使い方が変わったことを選ぶ',success:'便利になった用事と、新たに頼る設備を調べられました',run:archiveNetworkHistoryTrials.compare.run,reference:archiveNetworkHistoryTrials.compare.reference,draw:drawNoticeLogicTable},
 
  'archive-personal-computers-ecosystem':{button:'archive-personal-computers-trial',label:'机で仕事に使うための組み合わせを考える',success:'機械の部品と、それを動かす手順書の両方が使い道を広げると分かりました',run:archivePersonalComputersTrials.ecosystem.run,reference:archivePersonalComputersTrials.ecosystem.reference,draw:drawNoticeLogicTable},
  'archive-personal-computers-daily':{button:'archive-personal-computers-trial',label:'帳面を使う場所と仕事の前後を比べる',success:'手元でできる仕事と、記録を守る仕事の変化を調べられました',run:archivePersonalComputersTrials.daily.run,reference:archivePersonalComputersTrials.daily.reference,draw:drawNoticeLogicTable},
@@ -6711,28 +6672,12 @@ const operationTrials={
  'sep-guide-private-goals':{button:'guide-private-reports-trial',label:'伝言と公開する集計で守る対象を比べる',success:'伝言そのものを封じる場合と、集めた結果から個人が分からないようにする場合を使い分けられました',run:guidePrivateReportTrials.goals.run},
  'sep-guide-private-response':{button:'guide-private-reports-trial',label:'四枚の札で出る回答を数える',success:'一回の出力が答えによって変わる大きさを確かめられました',run:guidePrivateReportTrials.response.run,draw:drawNoticeLogicTable},
  'sep-guide-private-estimates':{button:'guide-private-reports-trial',label:'報告の割合から全体を推定する',success:'全体の傾向を推定し、観測の誤差が残ると分かりました',run:guidePrivateReportTrials.estimates.run},
- 'sep-guide-context-meanings':{button:'guide-privacy-context-trial',label:'三つのプライバシーの考え方を確かめる',success:'それぞれの考え方が守るものを説明できました',run:guidePrivacyContextTrials.meanings.run},
- 'sep-guide-context-contexts':{button:'guide-privacy-context-trial',label:'同じ情報が異なる場へ流れるときを比べる',success:'項目が同じでも渡す相手と条件を区別できました',run:guidePrivacyContextTrials.contexts.run,draw:drawNoticeLogicTable},
- 'sep-guide-context-cultures':{button:'guide-privacy-context-trial',label:'地区の経験と個々の希望を照合する',success:'慣習と本人の希望がどう違うかを確かめられました',run:guidePrivacyContextTrials.cultures.run,draw:drawNoticeLogicTable},
- 'sep-guide-context-charter':{button:'guide-privacy-context-trial',label:'私生活の尊重と個人データの保護を比べる',success:'二つの権利と制度を確かめる範囲を区別できました',run:guidePrivacyContextTrials.charter.run,draw:drawNoticeLogicTable},
- 'sep-guide-context-assembly':{button:'guide-privacy-context-trial',label:'広場の人数と参加する人の自由を考える',success:'安全の目的と、記録が参加に与える影響を比べられました',run:guidePrivacyContextTrials.assembly.run,draw:drawNoticeLogicTable},
- 'sep-guide-moderation-opinion':{button:'guide-public-notices-trial',label:'意見を伝えられる条件を確かめる',success:'ルールと意見の賛否を分けて考えられました',run:guideModerationTrials.opinion.run,draw:drawNoticeLogicTable},
- 'sep-guide-moderation-narrow':{button:'guide-public-notices-trial',label:'必要な範囲だけ見直す案を比べる',success:'他の人の記録を広めず、苦情を出せるようにできました',run:guideModerationTrials.narrow.run,draw:drawNoticeLogicTable},
- 'sep-guide-moderation-context':{button:'guide-public-notices-trial',label:'知らない言い方を前後の話と照合する',success:'機械の印と、内容についての判断を区別できました',run:guideModerationTrials.context.run,draw:drawNoticeLogicTable},
- 'sep-guide-moderation-procedure':{button:'guide-public-notices-trial',label:'受付から異議を確かめるまでを組む',success:'制限の判断と見直しの経路を作れました',run:guideModerationTrials.procedure.run,draw:drawNoticeLogicTable},
- 'sep-guide-moderation-responsibility':{button:'guide-public-notices-trial',label:'投稿する人と保存する側の条件を比べる',success:'サービス側の責任と手続きが生じる条件を確かめました',run:guideModerationTrials.responsibility.run},
- 'sep-guide-moderation-appeal':{button:'guide-public-notices-trial',label:'新しい説明で掲示の扱いを見直す',success:'判断を直し、同じ見落としが起きる箇所を見つけられました',run:guideModerationTrials.appeal.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-need':{button:'guide-release-quality-trial',label:'新しい道具が必要かを確かめる',success:'技術でできることと、旅人が必要とすることを区別できました',run:guideReleaseQualityTrials.need.run},
  'sep-guide-release-quality-evidence':{button:'guide-release-quality-trial',label:'誤る条件と試験結果の範囲を調べる',success:'試したこととまだ保証できない条件が分かりました',run:guideReleaseQualityTrials.evidence.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-duties':{button:'guide-release-quality-trial',label:'三つの根拠と仕事の責任を対応させる',success:'公衆への配慮、法の要件、組織の手順を区別できました',run:guideReleaseQualityTrials.duties.run},
  'sep-guide-release-quality-release':{button:'guide-release-quality-trial',label:'日程と安全を比べ、守れる公開の条件を決める',success:'必要な案内を維持しながら、修正や確認を続けられます',run:guideReleaseQualityTrials.release.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-law':{button:'guide-release-quality-trial',label:'責任の根拠と必要な確認を対応させる',success:'保証、過失、欠陥に基づく責任の違いを確かめられました',run:guideReleaseQualityTrials.law.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-secureReport':{button:'guide-release-quality-trial',label:'見つけた問題を修正する担当へ届ける',success:'修正と利用者の案内のために必要な事実を渡せました',run:guideReleaseQualityTrials.secureReport.run},
- 'sep-guide-dissent-observed':{button:'guide-safety-dissent-trial',label:'試行とまとめにある事実を確かめる',success:'根拠と、これから調べることを区別できました',run:guideDissentTrials.observed.run,draw:drawNoticeLogicTable},
- 'sep-guide-dissent-paths':{button:'guide-safety-dissent-trial',label:'条件に合う相談先を照合する',success:'相談する人と影響を受ける人を考えて経路を選べました',run:guideDissentTrials.paths.run,draw:drawNoticeLogicTable},
- 'sep-guide-dissent-urgent':{button:'guide-safety-dissent-trial',label:'危険を減らす連絡と、経緯を調べる連絡を分ける',success:'今できる案内の切り替えと調査につなげられました',run:guideDissentTrials.urgent.run},
- 'sep-guide-dissent-protections':{button:'guide-safety-dissent-trial',label:'内部、外部、公表の条件を比べる',success:'どの窓口が使え、どんな保護があるかを確かめられました',run:guideDissentTrials.protections.run,draw:drawNoticeLogicTable},
- 'sep-guide-dissent-safeguard':{button:'guide-safety-dissent-trial',label:'相談の記録と不利益を防ぐ方法を選ぶ',success:'相談した人を守りながら確認を進められました',run:guideDissentTrials.safeguard.run},
  'sep-guide-work-patterns':{button:'guide-work-conditions-trial',label:'嫌がる行為や参加の制限に気づく',success:'どの行動が仕事への参加を妨げるか確認できました',run:guideWorkConditionsTrials.patterns.run,draw:drawNoticeLogicTable},
  'sep-guide-work-assistance':{button:'guide-work-conditions-trial',label:'同じ上司以外に相談できる先を調べる',success:'本人が誰に相談でき、相談の内容を誰が確認するかを説明できました',run:guideWorkConditionsTrials.assistance.run},
  'sep-guide-work-response':{button:'guide-work-conditions-trial',label:'不利益を防ぎ、事実を確かめる対応を選ぶ',success:'事情を必要な範囲で調べ、対応のあとも確認できます',run:guideWorkConditionsTrials.response.run},
@@ -6745,10 +6690,7 @@ const operationTrials={
  'sep-guide-mentor-learn':{button:'guide-mentored-work-trial',label:'学び直す順番を組み立てる',success:'資料、制度、使う人の声を使って練習を見直せました',run:guideMentoringTrials.learn.run,draw:drawNoticeLogicTable},
  'sep-guide-mentor-maintain':{button:'guide-mentored-work-trial',label:'次の係が確認し続けられる記録を選ぶ',success:'変化があったときに学び直せる記録を残せました',run:guideMentoringTrials.maintain.run},
  'sep-guide-work-rhythm':{button:'guide-work-conditions-trial',label:'仕事の間に姿勢を変える方法を選ぶ',success:'台の調整と姿勢を変える時間を組み合わせられました',run:guideWorkConditionsTrials.rhythm.run},
- 'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},
  'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},
- 'sep-guide-moderation-observe':{button:'guide-public-notices-trial',label:'判断の記録と、意見を出せたかを確かめる',success:'数と事例から、次に調べる条件を決められました',run:guideModerationTrials.observe.run},
- 'sep-guide-context-support':{button:'guide-privacy-context-trial',label:'参加と手当ての連絡を別々に用意する',success:'情報を必要とする役と期間を決め、参加の選択を保てました',run:guidePrivacyContextTrials.support.run},
  'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-trace':{button:'guide-technical-manual-trial',label:'資料と試行の記録を結び付ける',success:'実際の操作と資料をあとから照合できます',run:guideManualTrials.trace.run},

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guidePrivacyContextTrials} from '../src/guide-privacy-context.js';
@@ -27,4 +28,19 @@ test('通過記録と伝言の後に開き、六場面の判断を照合する',
   assert.equal(trial.run(answer).ok,true);
   for(const choice of [answer,[],[0],[1],[2],[3],[0,1],[1,0,2],[1,1,2]])assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice));
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="guide-privacy-context";
+ const trials=[[[["run"],"頼まれたことを守れた"],[["person:choose","help:choose","run"],"頼まれたことを守れた"],[["person:purpose","help:purpose","run"],"頼まれたことを守れた"]],[[["policy:need","run"],"頼んだ手助けに必要な滞在先だった"],[["role:care","run"],"頼んだ手助けに必要な滞在先だった"],[["role:board","policy:all","run"],"頼んでいない掲示へ滞在先が広がった"],[["policy:need","run"],"本人が頼んでいない掲示には渡さない"]],[[["run"],"通りかかった旅人も掲示を見られた"],[["plan:ask","run"],"手助けをする係だけが知った"],[["place:hill","run"],"必要な道具を持つ当番につながった"]],[[["run"],"家での話を聞かれないようにする"],[["scene:record","run"],"今回の頼みの返事が決まらない"],[["book:record","run"],"本人と照らして名簿を直し"]],[[["run"],"広場に来たことが残る"],[["record:count","run"],"名前を名乗らずに入れた"],[["queue:full","run"],"外で待つ人 2人"]],[[["visitor:help","run"],"入口にいる旅人にも事情が聞こえた"],[["choice:desk","run"],"事情は手当ての係にだけ話せた"],[["visitor:join","run"],"相談せずに集まりに参加した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

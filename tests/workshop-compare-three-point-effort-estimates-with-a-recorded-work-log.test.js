@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareFerryWorkEstimatesWithActual} from '../src/workshop-compare-three-point-effort-estimates-with-a-recorded-work-log.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-three-point-effort-estimates-with-a-recorded-work-log";
+ const trials=[[[["method:all","run"],"予定に書く時間 2時間"],[["task:model","method:usual","run"],"予定に書く時間 3時間"],[["method:all","run"],"予定に書く時間 3.67時間"],[["task:verify","run"],"予定に書く時間 3時間"]],[[["run"],"追加の相談がなかった"],[["task:model","run"],"前の申し込みを読み直す仕事が後で加わった"],[["task:verify","run"],"満員の時の案内を見直した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

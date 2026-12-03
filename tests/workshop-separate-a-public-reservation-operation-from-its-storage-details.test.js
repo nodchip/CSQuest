@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {separateReservationConcernsAndAbstraction} from '../src/workshop-separate-a-public-reservation-operation-from-its-storage-details.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-separate-a-public-reservation-operation-from-its-storage-details";
+ const trials=[[[["request:closed","run"],"棚に残った空き -1席"],[["mode:rules","run"],"旅人への返事 満員"],[["request:repeat","run"],"すでに受け付けた札"],[["request:open","run"],"旅人への返事 札を渡した"]],[[["run"],"一席の受け付けを記録した"],[["shelf:changed","run"],"古い空きの欄が見つからない"],[["mode:rules","run"],"窓口では頼む札をそのまま使える"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

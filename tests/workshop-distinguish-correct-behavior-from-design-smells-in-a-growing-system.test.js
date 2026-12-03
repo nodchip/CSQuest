@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {correctnessAndDesignQualityAtScale} from '../src/workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system";
+ const trials=[[[["run"],"西の窓口 受け付けた"],[["edit:partial","run"],"東の窓口 一席までと伝えた"],[["edit:shared","run"],"西の窓口 一席までと伝えた"],[["seats:one","run"],"広場の台 受け付けた"]],[[["run"],"東の窓口の通常の返事だけ分かった"],[["plan:multi","run"],"同じ人数でも窓口で返事が違うと分かった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
