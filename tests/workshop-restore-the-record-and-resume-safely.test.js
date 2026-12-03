@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from '../src/workshop-restore-the-record-and-resume-safely.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-restore-the-record-and-resume-safely";
+ const trials=[[[["run"],"空き 4、予約済み 0"],[["stop:after","run"],"空き 1、予約済み 3"]],[[["open","run"],"返事 現場の様子が分からないので止めた"],[["inspect","open","run"],"返事 前に舟がいるので止めた"],[["clear","inspect","open","run"],"返事 水門を開いた"]],[[["run"],"見張りの判定 3刻で止めた"],[["wait:five","run"],"見張りの判定 5刻で止めた"],[["job:slow","run"],"見張りの判定 進んだ合図を受け取った"],[["wait:three","run"],"見張りの判定 3刻で止めた"]],[[["run"],"台帳の仕事 予約を再開できる、水門の仕事 現場の合図を待つ"],[["field:clear","run"],"台帳の仕事 予約を再開できる、水門の仕事 水門を開けられる"],[["record:unchecked","run"],"台帳の仕事 数を照合してから受付を開く"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

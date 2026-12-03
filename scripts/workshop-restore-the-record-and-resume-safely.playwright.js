@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録を揃えて戻し、道具を動かせる状態を確かめる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-restore-the-record-and-resume-safely-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-restore-the-record-and-resume-safely-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose a consistent pair of values after interruption";
-   await answer([0]);await mustShow("空きと予約済みが一つのまとまりとして変わる条件を確認します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("取引を一つのまとまりにして、組で正しい状態に戻せました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("記録が戻ることと、安全に動かせる条件を分けました。");await check();
-   await answer([2]);await mustShow("検出の速さと誤って止める場合を比較できました。");await check();
-   await answer([0]);await mustShow("安全と正しさの条件を、試すときに照合できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("安全が確認できるまで"))throw Error('lesson missing');
+   const id="workshop-restore-the-record-and-resume-safely",lesson="トランザクションの原子性とは、複数の変更を全部反映するか、どれも反映しないかを揃える性質です",trials=[[[["run"],"空き 4、予約済み 0"],[["stop:after","run"],"空き 1、予約済み 3"]],[[["open","run"],"返事 現場の様子が分からないので止めた"],[["inspect","open","run"],"返事 前に舟がいるので止めた"],[["clear","inspect","open","run"],"返事 水門を開いた"]],[[["run"],"見張りの判定 3刻で止めた"],[["wait:five","run"],"見張りの判定 5刻で止めた"],[["job:slow","run"],"見張りの判定 進んだ合図を受け取った"],[["wait:three","run"],"見張りの判定 3刻で止めた"]],[[["run"],"台帳の仕事 予約を再開できる、水門の仕事 現場の合図を待つ"],[["field:clear","run"],"台帳の仕事 予約を再開できる、水門の仕事 水門を開けられる"],[["record:unchecked","run"],"台帳の仕事 数を照合してから受付を開く"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-restore-the-record-and-resume-safely.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("台帳を読めるようになっても、水門の前の舟までは分からないね。次も現場の合図を待ってから開けるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

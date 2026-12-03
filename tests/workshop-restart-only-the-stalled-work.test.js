@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRestartOnlyTheStalledWorkTrials} from '../src/workshop-restart-only-the-stalled-work.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-restart-only-the-stalled-work";
+ const trials=[[[["run"],"返事 3回、仕上げた注文 0件"],[["state:normal","run"],"返事 3回、仕上げた注文 3件"]],[[["inspect","run"],"次の油の注文 進んでいない"],[["replace","load","send","run"],"次の油の注文 一件進んだ、墨の受付 開いている"]],[[["run"],"仕事が戻る 油の受付が戻った"],[["fault:tool","run"],"仕事が戻る 道具の故障は残った"],[["plan:alternate","run"],"仕事が戻る 予備の道具で続けられた"],[["fault:whole","plan:whole","run"],"仕事が戻る 別の工房で仕事を再開した"]],[[["run"],"交代した回数 1回、最後の結果 上限に達して当番を呼んだ"],[["limit:two","run"],"交代した回数 2回、最後の結果 一件の注文を受けた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
