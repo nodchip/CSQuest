@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopOverlappingWorkbenchStepsTrials} from '../src/workshop-overlapping-workbench-steps.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-overlapping-workbench-steps";
+ const trials=[[[["tick","tick","tick","run"],"仕上げ台 青"],[["tick","tick","tick","run"],"仕上がり 4枚"]],[[["run"],"全部の板 12拍"],[["pace:overlap","run"],"全部の板 6拍"],[["count:single","run"],"全部の板 3拍"]],[[["run"],"青の数 1"],[["rule:stall","run"],"青の数 3"],[["rule:forward","run"],"青の数 3"]],[[["run"],"仕上がり間隔 1拍"],[["check:2","run"],"仕上がり間隔 2拍"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

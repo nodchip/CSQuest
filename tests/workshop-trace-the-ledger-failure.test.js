@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTraceTheLedgerFailureTrials} from '../src/workshop-trace-the-ledger-failure.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-the-ledger-failure";
+ const trials=[[[["run"],"置き場所を確かめる"],[["sheet:broken","run"],"油の欄を直す"],[["sheet:zero","run"],"在庫0"]],[[["run"],"不正な値を使う"],[["policy:report","run"],"失敗を知らせる"]],[[["advance","run"],"帳面で読んだ数 0"],[["advance","run"],"窓に渡す数 9"]],[[["run"],"窓に渡す内容 9"],[["rule:missing","run"],"窓に渡す内容 0"],[["sheet:missing","run"],"窓に渡す内容 9"],[["sheet:four","run"],"窓に渡す内容 4"],[["sheet:broken","run"],"油の欄を直す"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

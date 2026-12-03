@@ -480,9 +480,6 @@ import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-ma
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
-import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
-import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
-import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7290,18 +7287,6 @@ const operationTrials={
  "fpl-workshop-signals-and-marks-time":{button:'workshop-signals-and-marks-trial',label:"読む時刻と合図の記録を比べる",success:"短い合図がどこで残るか見つけました。",run:workshopSignalsAndMarksTrials.time.run,reference:workshopSignalsAndMarksTrials.time.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-signals-and-marks-quantity":{button:'workshop-signals-and-marks-trial',label:"四つの印と測れる範囲を調べる",success:"値の区切りと範囲外を確認しました。",run:workshopSignalsAndMarksTrials.quantity.run,reference:workshopSignalsAndMarksTrials.quantity.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-signals-and-marks-improvements":{button:'workshop-signals-and-marks-trial',label:"問題ごとの測り方を選び直す",success:"必要な情報を残す方法を分けられました。",run:workshopSignalsAndMarksTrials.improvements.run,reference:workshopSignalsAndMarksTrials.improvements.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-more-hands-more-panels-fixed":{button:'workshop-more-hands-more-panels-trial',label:"全体を16枚にして時間を測る",success:"同じ仕事の所要時間を比べられました。",run:workshopMoreHandsMorePanelsTrials.fixed.run,reference:workshopMoreHandsMorePanelsTrials.fixed.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-more-hands-more-panels-growing":{button:'workshop-more-hands-more-panels-trial',label:"一人16枚のまま全体の枚数を増やす",success:"増えた注文にも対応できるか比べられました。",run:workshopMoreHandsMorePanelsTrials.growing.run,reference:workshopMoreHandsMorePanelsTrials.growing.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-more-hands-more-panels-overhead":{button:'workshop-more-hands-more-panels-trial',label:"準備と連絡の費用を合わせて比べる",success:"どこで時間が増えたかを説明できました。",run:workshopMoreHandsMorePanelsTrials.overhead.run,reference:workshopMoreHandsMorePanelsTrials.overhead.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-more-hands-more-panels-measured":{button:'workshop-more-hands-more-panels-trial',label:"二つの実測結果から言えることを選ぶ",success:"測った条件と結果を対応づけられました。",run:workshopMoreHandsMorePanelsTrials.measured.run,reference:workshopMoreHandsMorePanelsTrials.measured.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-overlapping-workbench-steps-timeline":{button:'workshop-overlapping-workbench-steps-trial',label:"違う板の工程を同じ拍に置く",success:"三つの台が同じ拍に動きました。",run:workshopOverlappingWorkbenchStepsTrials.timeline.run,reference:workshopOverlappingWorkbenchStepsTrials.timeline.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-overlapping-workbench-steps-performance":{button:'workshop-overlapping-workbench-steps-trial',label:"一枚の時間と全体の時間を比べる",success:"数が増えると工程を重ねる効果が出ました。",run:workshopOverlappingWorkbenchStepsTrials.performance.run,reference:workshopOverlappingWorkbenchStepsTrials.performance.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-overlapping-workbench-steps-hazards":{button:'workshop-overlapping-workbench-steps-trial',label:"待ちと転送を実行して比べる",success:"速さと最後の値を両方確かめました。",run:workshopOverlappingWorkbenchStepsTrials.hazards.run,reference:workshopOverlappingWorkbenchStepsTrials.hazards.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-overlapping-workbench-steps-slow":{button:'workshop-overlapping-workbench-steps-trial',label:"流れを制限する工程を選ぶ",success:"速くできる場所を見つけました。",run:workshopOverlappingWorkbenchStepsTrials.slow.run,reference:workshopOverlappingWorkbenchStepsTrials.slow.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-the-ledger-failure-errors":{button:'workshop-trace-the-ledger-failure-trial',label:"三つの場合を検出した層に分ける",success:"正常な0とエラーを分けました。",run:workshopTraceTheLedgerFailureTrials.errors.run,reference:workshopTraceTheLedgerFailureTrials.errors.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-the-ledger-failure-propagation":{button:'workshop-trace-the-ledger-failure-trial',label:"失敗を層の間で伝える",success:"エラーを隠さず役立つ知らせを出せます。",run:workshopTraceTheLedgerFailureTrials.propagation.run,reference:workshopTraceTheLedgerFailureTrials.propagation.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-the-ledger-failure-trace":{button:'workshop-trace-the-ledger-failure-trial',label:"途中で実行を止め、値をたどる",success:"取り違えた箇所を見つけました。",run:workshopTraceTheLedgerFailureTrials.trace.run,reference:workshopTraceTheLedgerFailureTrials.trace.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-trace-the-ledger-failure-repairs":{button:'workshop-trace-the-ledger-failure-trial',label:"条件を直して正常と失敗の両方を試す",success:"読めた値を保ち、失敗時の案内も確かめました。",run:workshopTraceTheLedgerFailureTrials.repairs.run,reference:workshopTraceTheLedgerFailureTrials.repairs.reference,draw:drawNoticeLogicTable},
 
 
 
