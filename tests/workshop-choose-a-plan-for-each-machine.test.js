@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopChooseAPlanForEachMachineTrials} from '../src/workshop-choose-a-plan-for-each-machine.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-choose-a-plan-for-each-machine";
+ const trials=[[[["run"],"約束 水を4拍以内に届ける"],[["place:lamp","run"],"約束 合図から1拍以内に点ける"],[["place:gate","run"],"約束 通し札を確かめて荷を渡す"]],[[["advance","advance","advance","advance","advance","run"],"水を届けた拍 5"],[["prioritize","advance","advance","advance","run"],"水を届けた拍 3"],[["separate","advance","advance","run"],"水を届けた拍 2"]],[[["run"],"待つ間に使った油 8目盛り"],[["rest:light","run"],"待つ間に使った油 4目盛り"],[["rest:deep","run"],"合図には間に合わない"]],[[["run"],"札を確かめて渡した数 2件"],[["desk:two","run"],"札を確かめて渡した数 3件"],[["desk:skip","run"],"通し札なしで渡した数 1件"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
