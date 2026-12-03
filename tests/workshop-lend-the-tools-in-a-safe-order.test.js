@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopLendTheToolsInASafeOrderTrials} from '../src/workshop-lend-the-tools-in-a-safe-order.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-lend-the-tools-in-a-safe-order";
+ const trials=[[[["A","B","A","run"],"待つ職人 東"],[["B","run"],"待つ職人 東、西"]],[[["rollback","A","A","B","B","B","run"],"完了した職人 2人"],[["ordered","A","B","A","A","B","B","B","run"],"完了した職人 2人"]],[[["east","run"],"終えられる順 まだ見つからない"],[["reset","west","run"],"終えられる順 西 → 東"],[["finishWest","east","east","finishEast","run"],"返った工具 3本"]],[[["run"],"先に来た職人 まだ借りられない"],[["rule:first","run"],"先に来た職人 1刻目に借りた"],[["return:held","run"],"次に貸した回数 0回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

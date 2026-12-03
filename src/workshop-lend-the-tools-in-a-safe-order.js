@@ -1,6 +1,5 @@
-function completionOrder(available,allocated){
- const jobs=[{name:'A',maximum:3},{name:'B',maximum:2}];
- const remaining=jobs.map((job,index)=>({...job,held:allocated[index]}));
+export function completionOrder(available,jobs){
+ const remaining=[...jobs];
  const order=[];
  while(remaining.length){
   const index=remaining.findIndex(job=>job.maximum-job.held<=available);
@@ -70,7 +69,10 @@ export const workshopLendTheToolsInASafeOrderTrials={
    ['空いている1本をAに追加で貸す',[2,1]],
   ].map(([label,allocated])=>{
    const available=3-allocated[0]-allocated[1];
-   const order=completionOrder(available,allocated);
+   const order=completionOrder(available,[
+    {name:'A',maximum:3,held:allocated[0]},
+    {name:'B',maximum:2,held:allocated[1]},
+   ]);
    return [label,`${available}本`,order?order.join('→'):'見つからない'];
   }),
  }),
