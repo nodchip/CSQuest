@@ -34,9 +34,9 @@ function step(choices,answer,feedback,plot){
  }};
 }
 const measurementChoices=[
- '同じ条件で両方を温め、先に走る側を交互にして五回測り、正しい結果も確認する。',
- '先に一度だけ実行した方を、二度目以降のもう一方と比べる。',
- '探索を呼ばず、時計を読む処理だけで二つの探索を比較する。',
+ 'どちらも一度試してから、先に試す方を交互に替えて五組測る。',
+ '甲は使い始めの一回を測り、乙は何度か使って慣らしてから測る。',
+ 'どちらも五組測る。毎回、甲を先にしてから乙を動かす。',
 ];
 function statistics(values){
  const sorted=values.toSorted((a,b)=>a-b);
@@ -65,7 +65,9 @@ export const workshopBenchmarksFromGuildOrdersTrials={
   answer:0,
   run(selected){
    if(selected.length!==1||measurementChoices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
-   if(selected[0]!==0)return {ok:false,lines:['同じ入力で結果を確認し、両方を二回以上試します。']};
+   if(selected[0]!==0)return {ok:false,lines:[selected[0]===1
+    ?'使い始めの時間を含むのは甲だけです。準備をそろえると、探し方の違いを比べられます。'
+    :'毎回同じ順だと、先に探す方にだけ準備直後の影響が重なります。順を入れ替えてみよう。']};
    const clock=()=>performance.now();
    benchmarkPair(0,clock);
    const samples=Array.from({length:5},(_,index)=>benchmarkPair(index,clock));

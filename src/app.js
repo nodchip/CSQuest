@@ -7238,10 +7238,7 @@ const operationTrials={
  "fpl-workshop-how-much-more-work-doubling":{button:'workshop-how-much-more-work-trial',label:"入力を倍にして増え方を比べる",success:"回数の異なる増え方を分類しました。",run:workshopHowMuchMoreWorkTrials.doubling.run,reference:workshopHowMuchMoreWorkTrials.doubling.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-how-much-more-work-extremes":{button:'workshop-how-much-more-work-trial',label:"探す本の位置を変えて試す",success:"どの本を探したかで回数が違うと分かりました。",run:workshopHowMuchMoreWorkTrials.extremes.run,reference:workshopHowMuchMoreWorkTrials.extremes.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-how-much-more-work-assumptions":{button:'workshop-how-much-more-work-trial',label:"増え方と実際の時間の扱いを選ぶ",success:"見積りに使える情報を区別できました。",run:workshopHowMuchMoreWorkTrials.assumptions.run,reference:workshopHowMuchMoreWorkTrials.assumptions.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-benchmarks-from-guild-orders-totals":{button:'workshop-benchmarks-from-guild-orders-trial',label:"二つの日の注文の構成で時間を比べる",success:"試験が代表する負荷を選べました。",run:workshopBenchmarksFromGuildOrdersTrials.totals.run,reference:workshopBenchmarksFromGuildOrdersTrials.totals.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-benchmarks-from-guild-orders-planning":{button:'workshop-benchmarks-from-guild-orders-trial',label:"公平に比べる測定の条件を選ぶ",success:"測る前の条件を決めました。",run:workshopBenchmarksFromGuildOrdersTrials.planning.run,reference:workshopBenchmarksFromGuildOrdersTrials.planning.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-measure":{button:'workshop-benchmarks-from-guild-orders-trial',label:"この端末で二つの探索を測る",success:"実測値と照合した結果を受け取りました。",run:workshopBenchmarksFromGuildOrdersTrials.measure.run,reference:workshopBenchmarksFromGuildOrdersTrials.measure.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-benchmarks-from-guild-orders-interpretation":{button:'workshop-benchmarks-from-guild-orders-trial',label:"調べた範囲と未確認の条件を選ぶ",success:"測定結果を適用できる場面が分かりました。",run:workshopBenchmarksFromGuildOrdersTrials.interpretation.run,reference:workshopBenchmarksFromGuildOrdersTrials.interpretation.reference,draw:drawNoticeLogicTable},
 
 
 

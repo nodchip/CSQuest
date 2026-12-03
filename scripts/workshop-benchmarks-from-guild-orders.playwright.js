@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,62 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房の実際の注文に近い仕事を選んで測る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-benchmarks-from-guild-orders-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-benchmarks-from-guild-orders-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose the workloads representative of actual orders";
-   await answer([1]);await mustShow("大きい依頼が9割の場合は");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("仕事の割合が変わると結果も");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("同じ負荷で正しさも確かめ");await check();
-   await answer([0]);await mustShow("この端末で両方を5回ずつ測り");await check();
-   await answer([1]);await mustShow("測定の条件と、実際の負荷");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ベンチマーク"))throw Error('lesson missing');
+   const id="workshop-benchmarks-from-guild-orders",lesson="ベンチマークは、実際の処理に近いワークロードで実施します",trials=[[[["run"],"甲 15拍"],[["orders:large","run"],"乙 22拍"]],[[["run"],"同じ探し物ではない"],[["items:same","run"],"先に動く道具が一方に偏る"],[["order:alternate","run"],"両方を二回ずつ先に動かした"]],null,[[["run"],"この時計に入る仕事 探す"],[["span:all","run"],"棚を整える、探す、荷を運ぶ"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    if(comparisons===null){
+     stage='measure on the current device';
+     const choose=index=>p.locator('[data-new-choice="'+index+'"]').click();
+     const measure=p.locator('#workshop-benchmarks-from-guild-orders-trial');
+     const report=p.locator('#workshop-benchmarks-from-guild-orders-trial-results');
+     await choose(1);await measure.click();await advance.click();
+     if(!(await p.locator('#new-step').innerText()).includes('3 / 4'))throw Error('unmatched conditions passed');
+     await choose(1);await choose(0);
+     await measure.focus();await p.keyboard.press('Space');
+     const results=await report.innerText();
+     if(!results.includes('5回一致')||(results.match(/\d+\.\d{3} ms/g)?.length??0)!==6)throw Error('live measurements missing');
+     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('measurement overflow');
+     await advance.click();
+     continue;
+    }
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-benchmarks-from-guild-orders.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("違う仕事に替えたら、時計も置き直して測ってみるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
