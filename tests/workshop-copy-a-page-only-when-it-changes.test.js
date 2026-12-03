@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCopyAPageOnlyWhenItChangesTrials} from '../src/workshop-copy-a-page-only-when-it-changes.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-copy-a-page-only-when-it-changes";
+ const trials=[[[["open","run"],"使っている紙 1枚"],[["write","run"],"工房の返事 写しを作るまで書き直せない"],[["copy","run"],"東の品数 7、西の品数 9"]],[[["run"],"西の品数 9、原本の品数 7"],[["mode:shared","run"],"西の品数 9、原本の品数 9"]],[[["run"],"着いた棚 8番"],[["room:west","run"],"着いた棚 12番"]],[[["run"],"写す升目 1"],[["width:wide","run"],"写す升目 4"],[["work:read","run"],"写す升目 0"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
