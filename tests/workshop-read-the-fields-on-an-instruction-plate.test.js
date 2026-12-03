@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fieldsOnInstructionPlate} from '../src/workshop-read-the-fields-on-an-instruction-plate.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-fields-on-an-instruction-plate";
+ const trials=[[[["run"],"白・赤・青の皿 13、6、7"],[["plate:blue","run"],"白・赤・青の皿 0、6、6"]],[[["run"],"白の皿に置いた数 96"],[["work:load","run"],"白の皿に置いた数 21"]],[[["run"],"棚への書き付け 112番に27"],[["distance:eight","run"],"112番の棚の数 空いている"]],[[["run"],"札に刻んだ印 007302B3"],[["note:west","run"],"札に刻んだ印 007302B3"],[["bench:others","run"],"この台では読めない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

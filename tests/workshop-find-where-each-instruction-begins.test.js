@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eachInstructionBegins} from '../src/workshop-find-where-each-instruction-begins.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-where-each-instruction-begins";
+ const trials=[[[["run"],"読んだあとの作業皿 4"],[["form:short","run"],"読んだあとの作業皿 この台では読めない"],[["bench:mixed","run"],"札が使う枠 2、読んだあとの作業皿 4"],[["form:long","run"],"札が使う枠 4、読んだあとの作業皿 4"]],[[["spot:0","spot:2","run"],"選んだ位置が先頭でなかった試行 2番"],[["spot:4","spot:6","spot:10","run"],"読んだ先頭の位置 0、4、6、10"]],[[["run"],"札に書いた場所の数 0"],[["style:acc","run"],"札に書いた場所の数 1"],[["style:two","run"],"札に書いた場所の数 2"],[["style:three","run"],"白の皿に13、赤6と青7はそのまま"]],[[["run"],"棚で使う枠 16"],[["format:all","run"],"短い札では作れない"],[["format:mixed","run"],"棚で使う枠 12、四枚とも指図を渡せたか 四枚とも使えた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

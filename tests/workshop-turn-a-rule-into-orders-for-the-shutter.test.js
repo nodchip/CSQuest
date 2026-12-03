@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ordersForTheShutter} from '../src/workshop-turn-a-rule-into-orders-for-the-shutter.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-turn-a-rule-into-orders-for-the-shutter";
+ const trials=[[[["run"],"開ける目盛り 5"],[["temp:warm","run"],"開ける目盛り 2"],[["rule:bench","run"],"進んだ道 暖かいときの道"],[["temp:cold","run"],"進んだ道 寒いときの道"],[["rule:slip","run"],"進んだ道 暖かいときの道"]],[[["run"],"控えにあった数 4、開ける目盛り 5"],[["temp:warm","run"],"控えにあった数 2、開ける目盛り 2"]],[[["write","run"],"風よけ 動いていない"],[["measure","choose","run"],"選んだ道 寒いときの道"],[["open","write","run"],"風よけ 目盛り5まで開いた"]],[[["run"],"控えに5と書いた、風よけ 動かなかった"],[["tool:device","run"],"風よけ 目盛り5まで開いた"],[["tool:port","run"],"その道具の合図は受け付けない"],[["method:lever","run"],"風よけ 目盛り5まで開いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

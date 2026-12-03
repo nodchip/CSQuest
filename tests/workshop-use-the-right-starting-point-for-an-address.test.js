@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rightStartingPointForAddress} from '../src/workshop-use-the-right-starting-point-for-an-address.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-use-the-right-starting-point-for-an-address";
+ const trials=[[[["run"],"札を使った結果 124"],[["rule:two","run"],"札を使った結果 135"],[["rule:shelf","run"],"基準にしたもの 124番の棚、札を使った結果 7"],[["rule:path","run"],"20番の道しるべへ進む"]],[[["run"],"たどり着いた場所 128番"],[["where:threeCells","run"],"一つの棚の先頭ではない"],[["where:third","run"],"たどり着いた場所 140番、そこから読める数 29"]],[[["run"],"通った目印 0、4、8、12、16、20、最後に皿へ置いた数 29"],[["record:empty","run"],"通った目印 0、4、20、最後に皿へ置いた数 0"]],[[["run"],"その棚から29を読んだ"],[["door:deny","run"],"その棚を読む許しがない"],[["spot:crooked","door:allow","run"],"棚の先頭と合わない"],[["spot:outside","run"],"棚の列を越えている"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
