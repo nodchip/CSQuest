@@ -1,5 +1,5 @@
-const outer={lantern:10},caller={lantern:1},centre={lantern:100};
-const resolve=(environments,name)=>environments.find(scope=>Object.hasOwn(scope,name))?.[name];
+export const outer={lantern:10},caller={lantern:1},centre={lantern:100};
+export const resolve=(environments,name)=>environments.find(scope=>Object.hasOwn(scope,name))?.[name];
 const visibility={
  caption:'呼び出された関数が探す環境を比べる',
  columns:['方式','内側の関数が探す範囲','lantern の値'],
@@ -8,7 +8,7 @@ const visibility={
   ['仕事を頼んだ部屋を順にたどる','呼び出した関数を先に探す',String(resolve([caller,outer,centre],'lantern'))],
  ],
 };
-function runCounters(){
+export function runCounters(){
  const rows=[];
  let pin=0;
  for(let call=1;call<=2;call++){
@@ -22,7 +22,7 @@ const storage={
  columns:['呼んだ回数','int temporary の値','static int pin の値','名前が見える範囲'],
  rows:runCounters(),
 };
-const uses=[
+export const uses=[
  ['declare','lantern','行1'],
  ['read','oil','行2'],
  ['block',[
@@ -35,7 +35,7 @@ const uses=[
  ['read','oil','行8'],
 ];
 
-function bindUses(entries,parent=[],rows=[]){
+export function bindUses(entries,parent=[],rows=[]){
  const local=new Map(),scopes=[local,...parent];
  for(const [action,name,line] of entries){
   if(action==='block'){
@@ -53,7 +53,7 @@ const analysis={
  columns:['名前を使う場所','その地点で参照する宣言'],
  rows:bindUses(uses),
 };
-function update(scope){
+export function update(scope){
  const global={lantern:100},enclosing={lantern:10},local={lantern:3};
  ({global,enclosing,local}[scope]).lantern++;
  return [scope,String(local.lantern),String(enclosing.lantern),String(global.lantern)];

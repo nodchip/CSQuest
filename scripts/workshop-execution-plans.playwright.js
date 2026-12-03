@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,31 +31,69 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/巻物をいつ機械の命令に直すか選ぶ/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-execution-plans-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-execution-plans-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='compare preparation, interpreted work, and specialization with fallback';
-   await answer([0]);await mustShow('実行の手順を区別');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('compile and interpret swapped');
-   await choice(0).click();await answer([1]);await mustShow('必要に応じて翻訳');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('execution cost choice not saved');
-   await trial();await mustShow('翻訳済みを受け取る');await check();
-   await answer([2]);await mustShow('観測と追加のコード');await check();
-   await answer([1]);await mustShow('最適化前へ戻る');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('JIT'))throw Error('lesson missing');
+   const id="workshop-execution-plans",lesson="JIT",trials=[
+    [
+     [["run"],"札を作らない"],
+     [["method:prepared","run"],"札を10刻で作り、２刻で台へ置く"],
+     [["method:received","run"],"届いた札を２刻で台へ置く"],
+     [["method:adapt","run"],"４回目の前に札を４刻で作る"],
+    ],
+    [
+     [["run"],"全部終わるまで 5刻"],
+     [["method:prepared","run"],"全部終わるまで 13刻"],
+     [["method:received","run"],"全部終わるまで 3刻"],
+     [["method:adapt","run"],"全部終わるまで 5刻"],
+     [["times:20","run"],"全部終わるまで 36刻"],
+     [["method:read","run"],"全部終わるまで 100刻"],
+     [["method:prepared","run"],"全部終わるまで 32刻"],
+    ],
+    [
+     [["run"],"間に合わない"],
+     [["method:received","run"],"終わるか 間に合う"],
+     [["job:large","run"],"屋根の台で使える札は届いていない"],
+     [["method:adapt","run"],"終わるか 間に合う"],
+     [["method:prepared","run"],"台に掛かる時間 32刻"],
+    ],
+    [
+     [["decorated"],"巻物を読んで豆を数えました"],
+     [["plain","plain","plain","plain"],"丸い受け皿向けに札を作り"],
+     [["decorated","run"],"今回、数を五倍した答え 35、今まで使った時間 30刻"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

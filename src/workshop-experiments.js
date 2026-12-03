@@ -106,6 +106,9 @@ import {workshopScrollRepairPlay} from './workshop-scroll-repair-play.js';
 import {forgeRecordsPlay} from './forge-records-play.js';
 import {forgeMessengerPlay} from './forge-messenger-play.js';
 import {observatoryFlowerRankingPlay} from './observatory-flower-ranking-play.js';
+import {workshopSlatePlay} from './workshop-slate-play.js';
+import {workshopScrollCostPlay} from './workshop-scroll-cost-play.js';
+import {workshopFormPlay} from './workshop-form-play.js';
 import {guideEcoPlay} from './guide-eco-play.js';
 import {gardenProjectionPlay} from './garden-projection-play.js';
 import {guideStudyPlanPlay} from './guide-study-plan-play.js';
@@ -1085,6 +1088,9 @@ const experiments = {
   ...guideStudyPlanPlay,
   ...gardenProjectionPlay,
   ...guideEcoPlay,
+  ...workshopSlatePlay,
+  'workshop-execution-plans':workshopScrollCostPlay,
+  'workshop-mold-and-mirror':workshopFormPlay,
   ...observatoryFlowerRankingPlay,
   ...forgeMessengerPlay,
   ...forgeRecordsPlay,

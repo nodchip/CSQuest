@@ -7,7 +7,7 @@ const models={
   ['実行時コンパイル（JIT）','実行中に情報を集め、選んだ部分を必要に応じて翻訳する','翻訳した部分を使い、条件が変われば別の実行方法へ戻ることがある'],
  ],
 };
-function costs(calls){
+export function costs(calls){
  const interpreted=5*calls;
  const ahead=10+2+calls;
  const runtimeAhead=2+calls;

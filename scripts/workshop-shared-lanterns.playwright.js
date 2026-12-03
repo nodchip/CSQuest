@@ -31,31 +31,58 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/灯りの数が知らない間に変わる理由を探す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-shared-lanterns-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-shared-lanterns-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='identify hidden updates and replace them with explicit inputs and outputs';
-   await answer([0]);await mustShow('共有の値を12へ更新');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('hidden shared update ignored');
-   await choice(0).click();await answer([1]);await mustShow('12 ／ 15');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('closure side effect choice not saved');
-   await trial();await mustShow('Bの外側の変数');await check();
-   await answer([2]);await mustShow('新しい箱の写し');await check();
-   await answer([0]);await mustShow('合計 13');await mustShow('合計 15');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('副作用'))throw Error('lesson missing');
+   const id="workshop-shared-lanterns",lesson="副作用",trials=[
+    [
+     [["run"],"はじめの仕事の答え 12、次の仕事の答え 15、共用の札に残る数 15"],
+     [["method:own","run"],"はじめの仕事の答え 12、次の仕事の答え 13、共用の札に残る数 10"],
+    ],
+    [
+     [["run"],"一台目の控え 15、二台目の控え 10"],
+     [["desk:other","run"],"一台目の控え 12、二台目の控え 13"],
+    ],
+    [
+     [["run"],"一枚目の札で読む数 12、二枚目の札で読む数 12"],
+     [["board:copy","run"],"一枚目の札で読む数 12、二枚目の札で読む数 10"],
+    ],
+    [
+     [["run"],"最初の答え 12、次に出た答え 13"],
+     [["input:prior","run"],"最初の答え 12、次に出た答え 15"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

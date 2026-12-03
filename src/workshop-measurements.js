@@ -87,6 +87,19 @@ export function playEvents(scenes) {
     picture:(stage,state)=>state.show?scenes[stage].draw?.(state.event):undefined,
   };
 }
+export function followWith(first, second) {
+  const split = first.prompts.length;
+  return {
+    prompts: [...first.prompts, ...second.prompts],
+    start: stage => stage < split ? first.start(stage) : second.start(stage - split),
+    controls: stage => stage < split ? first.controls(stage) : second.controls(stage - split),
+    apply: (state, action, stage) => stage < split ? first.apply(state, action, stage) : second.apply(state, action, stage - split),
+    view: (state, stage) => stage < split ? first.view(state, stage) : second.view(state, stage - split),
+    complete: (stage, state) => stage < split ? first.complete(stage, state) : second.complete(stage - split, state),
+    pending: (stage, state) => stage < split ? first.pending(stage, state) : second.pending(stage - split, state),
+  };
+}
+
 function turnJoint(total, target) {
   let angle = 0, speed = 0, maximum = 0, clipped = false;
   for (let step = 0; step < 12; step++) {

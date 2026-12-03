@@ -4,22 +4,22 @@ const root=new Map([
  ['limit',{location:'C',writable:false}],
 ]);
 const local=new Map([['x',{location:'B',writable:true}]]);
-const initial=new Map([['A',2],['B',9],['C',5]]);
+export const initial=new Map([['A',2],['B',9],['C',5]]);
 
-function binding(scopes,name){
+export function binding(scopes,name){
  for(const scope of scopes)
   if(scope.has(name))return scope.get(name);
  throw new ReferenceError('宣言がない '+name);
 }
-function stored(scopes,store,name){
+export function stored(scopes,store,name){
  return store.get(binding(scopes,name).location);
 }
-function assign(scopes,store,name,value){
+export function assign(scopes,store,name,value){
  const {location,writable}=binding(scopes,name);
  if(!writable)throw new TypeError('代入できない '+name);
  return new Map(store).set(location,value);
 }
-const outside=[root],inside=[local,root];
+export const outside=[root],inside=[local,root];
 const afterAlias=assign(inside,initial,'y',stored(inside,initial,'x')+1);
 const afterLocal=assign(inside,afterAlias,'x',stored(inside,afterAlias,'y')+1);
 

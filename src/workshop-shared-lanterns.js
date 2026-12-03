@@ -1,9 +1,9 @@
-function globalUpdates(){
+export function globalUpdates(){
  const room={total:10};
  const mark=extra=>{room.total+=extra;return room.total;};
  return [mark(2),mark(3),room.total];
 }
-function freshCounters(){
+export function freshCounters(){
  let total=10;
  return increase=>{total+=increase;return total;};
 }
@@ -28,7 +28,7 @@ const nonlocal={
   action,String(value),[0,3].includes(index)?'Aの外側の変数':'Bの外側の変数',
  ]),
 };
-function fromBaskets(shared){
+export function fromBaskets(shared){
  const a={count:10},b=shared?a:{...a};
  a.count+=2;
  return [String(a.count),String(b.count)];
@@ -38,7 +38,7 @@ const aliases={
  columns:['二枚目の札','更新した一枚目から読む','二枚目から読む'],
  rows:[['同じ箱を指す',...fromBaskets(true)],['新しい箱の写しを作る',...fromBaskets(false)]],
 };
-function calculate(total,extra){
+export function calculate(total,extra){
  const next=total+extra;
  return {next,receipt:'合計 '+next};
 }

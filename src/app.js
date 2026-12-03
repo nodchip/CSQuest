@@ -13,12 +13,8 @@ import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
-import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
-import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
-import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
-import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
@@ -31,7 +27,6 @@ import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
-import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
@@ -5425,10 +5420,6 @@ const operationTrials={
  'fpl-workshop-waiting-equations-unification':{button:'workshop-waiting-equations-trial',label:'式を計算してから値を照合する',success:'二つの形を値へ直してから、同じ灯りの数を得られました。',run:workshopWaitingEquationsTrials.unification.run,draw:drawNoticeLogicTable},
  'fpl-workshop-waiting-equations-solutions':{button:'workshop-waiting-equations-trial',label:'条件を満たす種を全部調べる',success:'種が見つかる場合と、この規則では見つからない場合を区別できました。',run:workshopWaitingEquationsTrials.solutions.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-mold-and-mirror-generated':{button:'workshop-mold-and-mirror-trial',label:'ひな型から二つの関数を作る',success:'同じ形から違う計算を作り、それぞれの結果を確かめました。',run:workshopMoldAndMirrorTrials.generated.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-mold-and-mirror-info':{button:'workshop-mold-and-mirror-trial',label:'使う道具から操作の情報を得る',success:'まだ仕事を始めていない手順でも、渡す数がいくつ要るか確かめられました。',run:workshopMoldAndMirrorTrials.info.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-mold-and-mirror-revising':{button:'workshop-mold-and-mirror-trial',label:'変わった相手に合わせて札を作る',success:'今の手順に合わせて、渡す数をそろえられました。',run:workshopMoldAndMirrorTrials.revising.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-mold-and-mirror-phases':{button:'workshop-mold-and-mirror-trial',label:'処理の生成と実物の調査を区別する',success:'手順を作る仕事と、その手順がどんなものをいくつ受け取るか調べる仕事を使い分けられました。',run:workshopMoldAndMirrorTrials.phases.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-mailbox-wait':{button:'workshop-shared-mailbox-trial',label:'容量がいっぱいの箱から一件読む',success:'Aが出るまでCを待たせ、空いた場所にCを入れられました。',run:workshopSharedMailboxTrials.wait.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-mailbox-schedules':{button:'workshop-shared-mailbox-trial',label:'一つの順と、二つの仕事の動きを比べる',success:'一人なら順を変え、二つの仕事なら受け手を進めて三件を届けられました。',run:workshopSharedMailboxTrials.schedules.run,draw:drawNoticeLogicTable},
@@ -5491,10 +5482,6 @@ const operationTrials={
  'fpl-workshop-runtime-holders-compare':{button:'workshop-runtime-holders-trial',label:'二つの実行時の表現を比べる',success:'処理の参照と、使う状態の組み合わせを区別できました。',run:workshopRuntimeHoldersTrials.compare.run,draw:drawNoticeLogicTable},
 
 
- 'fpl-workshop-execution-plans-models':{button:'workshop-execution-plans-trial',label:'いつ翻訳するかで方式を分ける',success:'翻訳する時点と、実際に命令を動かす方法を区別しました。',run:workshopExecutionPlansTrials.models.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-execution-plans-costs':{button:'workshop-execution-plans-trial',label:'少ない回数と多い回数の費用を比べる',success:'準備を含む費用と、使うときだけの費用を分けて比べられました。',run:workshopExecutionPlansTrials.costs.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-execution-plans-needs':{button:'workshop-execution-plans-trial',label:'使い方に合わせて方式を選ぶ',success:'方式ごとの利点と、同じ条件では得られない場合を見分けました。',run:workshopExecutionPlansTrials.needs.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-execution-plans-jit':{button:'workshop-execution-plans-trial',label:'実行時に使った前提と戻り方を確かめる',success:'最適化の前提が変わっても、決まった計算の値を保てました。',run:workshopExecutionPlansTrials.jit.run,draw:drawNoticeLogicTable},
 
 
 
@@ -5512,19 +5499,8 @@ const operationTrials={
 
 
 
- 'fpl-workshop-shared-lanterns-global':{button:'workshop-shared-lanterns-trial',label:'工房全体で使う帳面を書き換え、結果を追う',success:'後の呼び出しが、先に書き換えた値を読むと分かりました。',run:workshopSharedLanternsTrials.global.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-lanterns-nonlocal':{button:'workshop-shared-lanterns-trial',label:'外側の作業で使った値を覚えている数取りを比べる',success:'二つの数取りが、それぞれ別の外側の値を持つと分かりました。',run:workshopSharedLanternsTrials.nonlocal.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-lanterns-alias':{button:'workshop-shared-lanterns-trial',label:'札の別名と箱の複製を比べる',success:'共有している場合だけ、片方からの更新がもう片方に見えました。',run:workshopSharedLanternsTrials.alias.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-lanterns-repair':{button:'workshop-shared-lanterns-trial',label:'値を渡して受け取る計算に直す',success:'別々の計算も、値を順に引き継ぐ計算も、呼ぶ側で選べるようになりました。',run:workshopSharedLanternsTrials.repair.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-binding-paths-visibility':{button:'workshop-binding-paths-trial',label:'二つのスコープで探す順を比べる',success:'どの範囲を先に探すかで、同じつづりから読む値が変わりました。',run:workshopBindingPathsTrials.visibility.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-binding-paths-storage':{button:'workshop-binding-paths-trial',label:'手元だけで使う札と、次の仕事にも残す札を比べる',success:'関数内だけで使える名前でも、値が残る場合があると分かりました。',run:workshopBindingPathsTrials.storage.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-binding-paths-update':{button:'workshop-binding-paths-trial',label:'どの宣言が更新されるか調べる',success:'同じ名前の増加でも、三つの場所を区別できました。',run:workshopBindingPathsTrials.update.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-binding-paths-analysis':{button:'workshop-binding-paths-trial',label:'名前を解決する処理を組む',success:'行ごとに有効な宣言を探し、まだ宣言のない名前に診断を出しました。',run:workshopBindingPathsTrials.analysis.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-name-boxes-lookup':{button:'workshop-name-boxes-trial',label:'名前を場所につないで数を読む',success:'環境とストアを順にたどり、名前が指す場所と今の値を確かめました。',run:workshopNameBoxesTrials.lookup.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-name-boxes-assignment':{button:'workshop-name-boxes-trial',label:'式から場所と値を分ける',success:'値が求まることと、その場所へ代入できることを区別しました。',run:workshopNameBoxesTrials.assignment.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-name-boxes-alias':{button:'workshop-name-boxes-trial',label:'代入が届く箱を追う',success:'同じ場所を読む名前と、内側で別の場所を使う名前を見分けられました。',run:workshopNameBoxesTrials.alias.run,draw:drawNoticeLogicTable},
 
 
 

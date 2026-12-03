@@ -31,34 +31,61 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/名前が通じる部屋と値が残る時間を調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-binding-paths-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-binding-paths-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='trace lexical binding, storage duration, and static name resolution';
-   await answer([2]);await mustShow('仕事を頼んだ順');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('scope modes reversed');
-   await choice(2).click();await answer([0]);await mustShow('手順を書いた部屋の周りから探す');await check();
-   await answer([1]);await mustShow('static int pin');await check();
-   await answer([2]);await mustShow('巻物全体で使う札');await check();
-   await answer([2,3,0]);await mustShow('先にブロックを区切り');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('4 / 4'))throw Error('invalid resolver sequence accepted');
-   for(const index of [2,3,0])await choice(index).click();
-   await choice(3).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('resolver ordering not saved');
-   await answer([2,0]);await mustShow('この地点には宣言がない');await mustShow('行5 の lantern');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('スコープ'))throw Error('lesson missing');
+   const id="workshop-binding-paths",lesson="スコープ",trials=[
+    [
+     [["run"],"見つかった控え 10"],
+     [["route:caller","run"],"見つかった控え 1"],
+    ],
+    [
+     [["run"],"作業が始まると０に戻す札 1、先の作業から残す札 1"],
+     [["turn:2","run"],"作業が始まると０に戻す札 1、先の作業から残す札 2"],
+    ],
+    [
+     [["run"],"この机 4、一つ外側の机 10、工房の入口 100"],
+     [["place:enclosing","run"],"この机 3、一つ外側の机 11、工房の入口 100"],
+     [["place:global","run"],"この机 3、一つ外側の机 10、工房の入口 101"],
+    ],
+    [
+     [["run"],"探す欄 行3 の 灯、見つかった札 行1で置いた札"],
+     [["place:inside","run"],"探す欄 行5 の 灯、見つかった札 行4で置いた札"],
+     [["place:outside","run"],"探す欄 行7 の 灯、見つかった札 行1で置いた札"],
+     [["place:early","run"],"探す欄 行2 の 油、見つかった札 まだ置かれていない"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

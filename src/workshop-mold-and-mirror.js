@@ -1,5 +1,5 @@
 const specifications=[{name:'double',factor:2},{name:'five',factor:5}];
-function makeRule({factor}){return value=>value*factor;}
+export function makeRule({factor}){return value=>value*factor;}
 const generated={
  caption:'指定した名前と数から、同じ形の処理を作る',
  columns:['ひな型に渡す札','生成する関数の形','3を渡した結果'],
@@ -17,12 +17,12 @@ class Bright{
  static kind='Bright';
  double(value,extra){return value*2+extra;}
 }
-function query(receiver){
+export function query(receiver){
  const prototype=Object.getPrototypeOf(receiver);
  const descriptor=Object.getOwnPropertyDescriptor(prototype,'double');
  return {type:prototype.constructor.kind,method:descriptor.value,arity:descriptor.value.length};
 }
-const plain=new Lamp(),decorated=new Bright();
+export const plain=new Lamp(),decorated=new Bright();
 const info={
  caption:'渡された実物によって、使える操作の情報が変わる',
  columns:['種類','調べた操作','受け取る数はいくつか'],
@@ -31,7 +31,7 @@ const info={
   return [entry.type,entry.method.name,String(entry.arity)];
  }),
 };
-function call(receiver,entry,args){
+export function call(receiver,entry,args){
  return args.length===entry.arity?String(entry.method.call(receiver,...args)):'渡す札の枚数を確かめる';
 }
 const revising={
