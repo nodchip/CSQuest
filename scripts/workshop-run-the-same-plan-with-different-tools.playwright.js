@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道具が変わっても、同じ仕事を進められるようにする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-run-the-same-plan-with-different-tools-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-run-the-same-plan-with-different-tools-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="identify the virtualization layer seen by a user";
-   await answer([0]);await mustShow("ゲストOSを用意する場合と、通信やサービスを分けて見せる場合を区別します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("仮想化する対象と、実際に仕事を引き受けるものを整理できました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("読み替えと隔離を二つの役割として選べました。");await check();
-   await answer([1]);await mustShow("仮想命令の同じ部品を、二つの環境で動かせました。");await check();
-   await answer([0]);await mustShow("動く命令、必要な外部機能、隔離の範囲を確認できました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("隔離は使える資源を制限します"))throw Error('lesson missing');
+   const id="workshop-run-the-same-plan-with-different-tools",lesson="仮想化は機械、OS の名前空間、実行環境、サービスや通信路など、どの対象を独立して見せるかで役割が異なります",trials=[[[["run"],"届いた先 別々に起動する二つの作業部屋"],[["kind:instructions","run"],"届いた先 図案の印を読む台"],[["kind:rooms","run"],"届いた先 見える棚を分けた作業部屋"],[["kind:service","run"],"届いた先 空いた受付の係"],[["kind:road","run"],"届いた先 別々に決めた二つの道"]],[[["run"],"旅の図案 動かない"],[["engine:emulated","wall:open","run"],"隣の箱 見えた"],[["wall:wall","run"],"隣の箱 開けない"]],[[["run"],"部品が返した数 -3"],[["bench:west","run"],"部品が返した数 -3"],[["input:zero","run"],"部品が返した数 1"],[["bench:east","run"],"部品が返した数 1"],[["input:four","run"],"部品が返した数 9"],[["bench:west","run"],"部品が返した数 9"]],[[["run"],"返事 図案の印を読めない"],[["reader:yes","run"],"返事 仕事に要る道具がない"],[["tool:yes","run"],"返事 仕事はできたが隣の箱も開く"],[["wall:wall","run"],"返事 仕事ができ、隣の箱は守られた"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-run-the-same-plan-with-different-tools.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("ここでも同じ数で仕事ができたね。どの図案にも使える道具が揃っているか、持ち込んだときに確かめておくよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

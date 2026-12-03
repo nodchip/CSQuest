@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRunTheSamePlanWithDifferentToolsTrials} from '../src/workshop-run-the-same-plan-with-different-tools.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-run-the-same-plan-with-different-tools";
+ const trials=[[[["run"],"届いた先 別々に起動する二つの作業部屋"],[["kind:instructions","run"],"届いた先 図案の印を読む台"],[["kind:rooms","run"],"届いた先 見える棚を分けた作業部屋"],[["kind:service","run"],"届いた先 空いた受付の係"],[["kind:road","run"],"届いた先 別々に決めた二つの道"]],[[["run"],"旅の図案 動かない"],[["engine:emulated","wall:open","run"],"隣の箱 見えた"],[["wall:wall","run"],"隣の箱 開けない"]],[[["run"],"部品が返した数 -3"],[["bench:west","run"],"部品が返した数 -3"],[["input:zero","run"],"部品が返した数 1"],[["bench:east","run"],"部品が返した数 1"],[["input:four","run"],"部品が返した数 9"],[["bench:west","run"],"部品が返した数 9"]],[[["run"],"返事 図案の印を読めない"],[["reader:yes","run"],"返事 仕事に要る道具がない"],[["tool:yes","run"],"返事 仕事はできたが隣の箱も開く"],[["wall:wall","run"],"返事 仕事ができ、隣の箱は守られた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

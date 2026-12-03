@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from '../src/workshop-align-two-maps-before-opening-a-box.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-align-two-maps-before-opening-a-box";
+ const trials=[[[["run"],"箱の置き場 1438番"],[["room:blue","run"],"箱の置き場 1950番"]],[[["run"],"返事 工房の地図で書き直しを断った"],[["room:blue","run"],"返事 門番の地図で書き直しを断った"],[["page:zero","run"],"返事 両方が書き直しを許した"]],[[["read","run"],"読んだ記録 麻"],[["swap","read","run"],"読んだ記録 羊毛"]],[[["run"],"門番に届けた回数 3回"],[["delivery:grouped","run"],"門番に届けた回数 1回"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
