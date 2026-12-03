@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,55 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/文字の読みやすさを測り、関係のある札を近くに置こう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-check-text-contrast-and-group-related-parts-of-a-route-notice-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-check-text-contrast-and-group-related-parts-of-a-route-notice-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("コントラスト比を丸めて閾値を越えたと扱いません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("ここでは背景に対して6.49の方が基準を満たします。コントラスト比と、色だけで状態を区別していないことは別に確認します。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("ゲシュタルト原則の近接や共通領域はまとまりの知覚に関わります。文書上の意味と順も保持して、両方で対応を確かめます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("視覚設計では、文字と背景のコントラスト、色以外の手がかり、関係する情報の配置を確かめます"))throw Error('lesson missing');
+   const id="workshop-check-text-contrast-and-group-related-parts-of-a-route-notice",lesson="コントラスト比と色だけで意味を伝えないことは別の条件です",trials=[[[["run"],"目安を満たした"],[["ink:light","run"],"目安に届かなかった"],[["labels:written","run"],"西門は閉鎖中、東門は通れる"],[["ink:dark","run"],"目安を満たした"]],[[["run"],"西門・閉鎖中、東門・通れます"],[["layout:apart","run"],"読んだ順ではつながらない"],[["order:east","run"],"東門、西門、閉鎖中"],[["layout:together","run"],"東門・通れます、西門・閉鎖中"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   let inkColor;
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const sample=p.locator('#experiment-picture [data-contrast-example]');
+      const color=await sample.evaluate(element=>getComputedStyle(element).color);
+      if(j===0)inkColor=color;
+      if(j===1&&color===inkColor)throw Error('changing the ink did not change the display');
+      if(j===2&&!(await sample.innerText()).includes('西門：閉鎖中'))throw Error('closed state is only distinguished with color');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-check-text-contrast-and-group-related-parts-of-a-route-notice.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("濃い墨なら字を読みやすくできるけれど、門が閉まったかどうかは色だけでは伝わらなかったね。門の名と状態を並べて書こう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

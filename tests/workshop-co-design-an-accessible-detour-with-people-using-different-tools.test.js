@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {coDesignAccessibleDetourForCommunity} from '../src/workshop-co-design-an-accessible-detour-with-people-using-different-tools.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-co-design-an-accessible-detour-with-people-using-different-tools";
+ const trials=[[[["run"],"閉門の情報が聞こえない"],[["plan:reading","run"],"東門へ回ると読み上げで聞けた"],[["person:paper","run"],"昨日のものか分からない"],[["plan:shared","run"],"古い紙と交換できた"],[["person:hand","plan:drawing","run"],"荷物を持ったまま図を開けない"],[["plan:shared","run"],"片手で案内を開き、東門へ向かえた"]],[[["run"],"札ができてから初めて知らせた"],[["work:sketch","run"],"準備中に話せた"],[["work:again","run"],"優先する場所を選べた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

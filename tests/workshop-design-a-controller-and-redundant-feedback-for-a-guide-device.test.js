@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guideControllerTactileHardware} from '../src/workshop-design-a-controller-and-redundant-feedback-for-a-guide-device.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-design-a-controller-and-redundant-feedback-for-a-guide-device";
+ const trials=[[[["run"],"左の門が選ばれた"],[["press:right","run"],"右の門が選ばれた"],[["wire:cross","run"],"左の門が選ばれた"],[["press:both","wire:straight","run"],"門を選ばない"]],[[["run"],"手に短い振動"],[["board:quiet","run"],"震えが届かなかった"],[["feedback:both","run"],"文字で左門・閉鎖中"],[["board:vibrate","run"],"左門は閉鎖中と読めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

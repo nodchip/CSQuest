@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {immersiveBridgeDataChoices} from '../src/workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs";
+ const trials=[[[["run"],"必要な動きを受け取れなかった"],[["supply:enough","run"],"頭と手の動き"],[["view:overlay","run"],"机の目印の位置"],[["view:move","run"],"机の目印の位置、手の動き"],[["supply:all","run"],"周りにいる人の姿や声"]],[[["run"],"新しく記録した場面 2"],[["plan:stop","run"],"前の控えを片付けた"],[["plan:paper","run"],"紙に橋の場所が書いてある"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

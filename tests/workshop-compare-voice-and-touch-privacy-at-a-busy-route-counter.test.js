@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {routeCounterInputOutputPrivacy} from '../src/workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter";
+ const trials=[[[["firm:broad","run"],"名前が聞こえた"],[["desk:plate","firm:just","run"],"後ろから手元の札の番号が見える"],[["desk:room","run"],"衝立の向こうに名前は聞こえなかった"],[["firm:broad","run"],"声で話したことも残った"]],[[["run"],"本人が選んだ手段では確かめられない"],[["plan:private","run"],"自分に合う方法で確かめられた"],[["visitor:listen","run"],"自分に合う方法で確かめられた"],[["visitor:mistake","run"],"その場で変えられない"],[["plan:undo","run"],"自分に合う方法で確かめられた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {routeVoiceInterfaceClarification} from '../src/workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback";
+ const trials=[[[["run"],"違う東森へ案内した"],[["next:ask","run"],"東門と本人に確かめてから案内した"],[["hear:noise","run"],"行き先は確認できていない"],[["next:written","run"],"東門と本人に確かめてから案内した"],[["hear:quiet","run"],"声の頼みは届いていない"]],[[["run"],"場所はまだ決まっていない"],[["next:stop","run"],"聞くのをやめた"],[["next:written","run"],"同じ候補を札から選べる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recentExclusionEvidenceAndChanges} from '../src/workshop-compare-two-recent-documented-cases-of-exclusion-in-design.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-two-recent-documented-cases-of-exclusion-in-design";
+ const trials=[[[["run"],"別の人に頼んだ"],[["account:market","run"],"旅人が誤って呼び止められた"],[["scope:broad","run"],"ほかの土地での試行結果がない"]],[[["run"],"読み上げの道具で本人が申し込めた"],[["account:market","run"],"本人を取り違えた"],[["change:check","run"],"門番が訂正した"],[["account:clinic","change:color","run"],"本人の道具で分からない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

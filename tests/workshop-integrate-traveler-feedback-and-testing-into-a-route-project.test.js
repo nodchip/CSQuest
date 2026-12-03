@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {integratedHumanCenteredRouteProject} from '../src/workshop-integrate-traveler-feedback-and-testing-into-a-route-project.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-integrate-traveler-feedback-and-testing-into-a-route-project";
+ const trials=[[[["run"],"六人のうち五人"],[["condition:night","run"],"字が暗くて読めない"],[["condition:paper","run"],"昨日のまま"],[["phase:updated","run"],"今の行き先を書けた"],[["condition:night","run"],"暗い広場でも次の門の名が読めた"]],[[["run"],"まだ昨日のまま"],[["follow:paper","run"],"いつの案内か読めた"],[["follow:again","run"],"実際に歩いて東門を選べた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

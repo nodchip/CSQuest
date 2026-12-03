@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reservationServiceOwnershipAndImpact} from '../src/workshop-design-a-reservation-system-with-visible-ownership-and-community-impact.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-design-a-reservation-system-with-visible-ownership-and-community-impact";
+ const trials=[[[["run"],"通った予約 1"],[["lists:separate","request:two","run"],"同じ席を二人に渡してしまった"],[["lists:shared","run"],"席数を超えずに返事できた"]],[[["run"],"舟の控えに残った"],[["desk:keeper","run"],"舟の台帳と窓口の控えで揃った"],[["desk:help","run"],"何を直し、いつ見直すか分かる"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

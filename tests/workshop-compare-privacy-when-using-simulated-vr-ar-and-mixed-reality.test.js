@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mixedRealityPrivacyComparison} from '../src/workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality";
+ const trials=[[[["run"],"頭と手の動き"],[["view:lens","run"],"近くを通った人も映り得る"],[["view:hands","run"],"近くの人の形も含まれ得る"]],[[["run"],"部屋の見え方の記録"],[["company:near","run"],"部屋と近くにいる人の記録"],[["way:local","run"],"別の場所へ記録を送らない"],[["way:paper","run"],"紙で読める"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
