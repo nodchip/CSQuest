@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopShareTheWorkbenchSlotsTrials} from '../src/workshop-share-the-workbench-slots.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-share-the-workbench-slots";
+ const trials=[[[["lockA","lockB","run"],"台帳の鍵 東の係"],[["writeA","lockB","writeB","run"],"記した貸出し 2件"]],[[["A","B","C","run"],"西の係 順番待ち"],[["returnA","C","run"],"西の係 使用中"]],[[["waitA","waitB","put","wakeA","takeA","wakeB","checkB","run"],"西の係 また棚を待つ"],[["put","wakeB","checkB","takeB","run"],"受け取った人 2人"]],[[["checkA","checkB","claimA","claimB","run"],"同じ台を借りた人数 2人"],[["guarded","checkA","checkB","claimA","checkB","run"],"西の係 空きを待つ"],[["releaseA","checkB","claimB","run"],"同じ台を借りた人数 1人"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
