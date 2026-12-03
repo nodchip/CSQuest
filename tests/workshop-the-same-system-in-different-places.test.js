@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopTheSameSystemInDifferentPlacesTrials} from '../src/workshop-the-same-system-in-different-places.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-the-same-system-in-different-places";
+ const trials=[[[["run"],"水が出た刻 3刻"],[["support:timer","run"],"水が出た刻 2刻"],[["place:music","support:stock","run"],"歌 途切れなかった"],[["support:none","run"],"歌 途中で途切れた"]],[[["advance","advance","advance","run"],"仕掛け 動き始めた"],[["old","advance","advance","advance","run"],"仕掛け 止めた"]],[[["poll","poll","poll","service","run"],"別の仕事を進めた刻 0"],[["bell","work","work","work","service","run"],"別の仕事を進めた刻 3"]],[[["run"],"水晶 点灯"],[["stone:B","run"],"水晶 点かない"],[["worker:ready","run"],"乙の印に変えた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
