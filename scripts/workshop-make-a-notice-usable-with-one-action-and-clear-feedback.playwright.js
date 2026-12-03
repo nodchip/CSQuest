@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,35 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一回の操作で、今使える道を確かめられるようにしよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-make-a-notice-usable-with-one-action-and-clear-feedback-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-make-a-notice-usable-with-one-action-and-clear-feedback-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   await answer([1]);await mustShow("文字の大きさだけではドラッグの操作は代替できません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("代わりの入力を同じ目的に結びつけます。操作後に何が変わったか知らせ、間違いから戻れるようにします。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("指定された方法で目的を達成できる配置・操作・返事を考え、共用できる設計と代わりの操作を確認します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("インタラクション設計では、入力、変化した状態、結果を伝える方法、誤りから戻る手段を組み立てます"))throw Error('lesson missing');
+   const id="workshop-make-a-notice-usable-with-one-action-and-clear-feedback",lesson="インタラクション設計では入力、状態、結果のフィードバック、取り消しや回復を確認します",trials=[[[["run"],"札を開けなかった"],[["control:button","run"],"西門は閉じている。東門へ回る"],[["person:keys","run"],"札を開けなかった"],[["control:key","run"],"道を選んだ回数 1"]],[[["run"],"行き先が書かれていない"],[["out:text","run"],"西門は閉まっている。東門へ回る"],[["next:back","run"],"前に見ていた門へ戻った"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-make-a-notice-usable-with-one-action-and-clear-feedback.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("開けたことが分かっても、色だけでは行き先は分からなかったね。どの門を見ているか書いて、前の札にも戻れるようにしよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

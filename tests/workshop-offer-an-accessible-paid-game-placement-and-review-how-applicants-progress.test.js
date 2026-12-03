@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assessGameCareerAccess} from '../src/workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress";
+ const trials=[[[["run"],"手当の条件も合って参加できる人 1"],[["reach:all","run"],"見本を出せる人 2"],[["method:both","run"],"見本を出せる人 4"],[["allow:paid","run"],"手当の条件も合って参加できる人 4"]],[[["run"],"どこで知らせを読めず、見本を出せなかったか"],[["time:working","run"],"担当の助けと学ぶ時間があったか"],[["time:after","run"],"次の仕事や練習に進む道があったか"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

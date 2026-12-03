@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assignAiProfessionalDuties} from '../src/workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper";
+ const trials=[[[["run"],"使ってよい原簿と、頼んだ条件を確かめる"],[["role:makers","run"],"送った内容が残る範囲を調べる"],[["role:release","run"],"原簿に沿ったか係へ確認する"],[["issue:public","run"],"該当の知らせを止め、確認のあとに出し直す"]],[[["run"],"同じ間違いが出るかまだ分からない"],[["review:both","run"],"朝の鐘に直し、原因を元の帳面と照合"],[["review:hold","run"],"確認できるまで留めた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

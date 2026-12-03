@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {asyncRouteNoticeSynchronization} from '../src/workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-a-pending-notice-distinct-from-a-synced-route-update";
+ const trials=[[[["run"],"読めた共通の版 10版、東門は開いている"],[["time:local","run"],"手元の下書き 東門は閉鎖"],[["time:remote","run"],"読めた共通の版 10版、東門は開いている"],[["desk:west","run"],"読めた共通の版 11版、東門は掃除中"]],[[["run"],"掃除中の知らせが掲示から消えた"],[["steps:read","run"],"下書きは10版が元"],[["steps:confirm","run"],"夕の鐘と担当名を残して12版を出した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

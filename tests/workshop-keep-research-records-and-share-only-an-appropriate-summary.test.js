@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluateResearchRecordsAndSharing} from '../src/workshop-keep-research-records-and-share-only-an-appropriate-summary.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-research-records-and-share-only-an-appropriate-summary";
+ const trials=[[[["run"],"今の範囲で扱える"],[["recipient:hall","run"],"担当の引き出しに戻す"],[["document:links","run"],"旅人の印と本人を結ぶ控え"],[["document:group","run"],"個々の旅人と結ぶ欄はつけていない"]],[[["run"],"一人だけのまとまり 1"],[["scope:broad","run"],"全体 5／6"],[["scope:small","run"],"尾根・水辺 3／4"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

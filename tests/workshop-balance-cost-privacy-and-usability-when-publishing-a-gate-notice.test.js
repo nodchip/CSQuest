@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {designGateNoticeTradeoffs} from '../src/workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice";
+ const trials=[[[["run"],"予算で足りるか 間に合う"],[["budget:seven","run"],"予算で足りるか 不足する"],[["plan:paper","run"],"個別の控えは要らない"],[["plan:clerk","run"],"水晶がなくても読める"]],[[["run"],"紙は古いので、時刻と別の確認先を添える"],[["plan:clerk","run"],"夕方は案内を聞けない"],[["plan:paper","shift:often","run"],"いまの閉鎖と回る先"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

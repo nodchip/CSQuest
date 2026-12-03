@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,42 +31,53 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道を選んでもらい、迷ったところを次の案に反映しよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-repeat-a-route-sign-design-after-observing-its-use-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-repeat-a-route-sign-design-after-observing-its-use-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const paper=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u9580\u306e\u540d\u524d\u3060\u3051\u306e\u672d'})});
-   await paper.getByRole('button',{name:'\u897f\u9580',exact:true}).click();
-   if(!(await paper.getByRole('status').textContent()).includes('\u897f\u9580\u306f\u9589\u9396\u4e2d'))throw Error('old prototype did not show closure');
-   await paper.getByRole('button',{name:'\u9589\u9396\u3068\u8fc2\u56de\u5148\u3092\u8a18\u3057\u305f\u672d'}).focus();
-   await p.keyboard.press('Space');
-   await paper.getByRole('button',{name:'\u6771\u9580\uff08\u8fc2\u56de\u5148\uff09'}).click();
-   if(!(await paper.getByRole('status').textContent()).includes('\u6771\u9580\u304b\u3089\u5165\u308c\u307e\u3057\u305f'))throw Error('revised prototype did not provide the detour');
-   await answer([1]);await mustShow("原因に関わる文と状態を追加し、実際に選んだ結果を見ます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("目的、最初の増分、観察から、迷った理由に関わる変更を試します。操作を教えずに結果を見られる課題を使います。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("反復は変更の後にも続きます。所見と背景を記録し、次に改善する条件を選び、同じ目的で確認します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("反復設計では、使う人と作業を理解し、改善の一部を作って試し、分かったことを次の変更へ戻します"))throw Error('lesson missing');
+   const id="workshop-repeat-a-route-sign-design-after-observing-its-use",lesson="反復設計では、利用者の目的を定めて案を試し、観察した失敗とその条件を次の変更へつなぎます",trials=[[[["run"],"教えずに通れる門を選んだ人 3／5"],[["board:direct","run"],"教えずに通れる門を選んだ人 4／5"]],[[["run"],"助けを借りずに通れる門を選んだ人 4／5"],[["light:dark","run"],"助けを借りずに通れる門を選んだ人 2／5"],[["type:bold","run"],"助けを借りずに通れる門を選んだ人 4／5"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    let firstPicture;
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0&&(j===0||j===1)){
+      const image=await p.locator('#experiment-picture canvas').evaluate(canvas=>canvas.toDataURL());
+      if(image===firstPicture)throw Error('the paper sign picture did not change');
+      firstPicture=image;
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-repeat-a-route-sign-design-after-observing-its-use.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("明るいうちに読めた札が、日が落ちると読みにくかったね。見る刻も、使う人が確かめた結果と一緒に残そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {doubleDiamondFestivalDesign} from '../src/workshop-widen-and-narrow-the-design-questions-in-a-double-diamond.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-widen-and-narrow-the-design-questions-in-a-double-diamond";
+ const trials=[[[["run"],"名前、分かれ道、知らせの時刻に関する三つの話"],[["stage:choose","focus:floor","run"],"分かれ道に着いた時、閉鎖の札が見えない"],[["focus:time","run"],"前の日の知らせと今日の変更が紛らわしい"]],[[["run"],"今日の閉鎖に気づいた人 1／3"],[["layout:turn","run"],"今日の閉鎖に気づいた人 3／3"],[["layout:both","run"],"急な変更にも同じ場所で気づけるか"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
