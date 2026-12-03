@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopCountTheSamePanelsTrials} from '../src/workshop-count-the-same-panels.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-count-the-same-panels";
+ const trials=[[[["tick","run"],"合計 5"],[["tick","tick","tick","tick","tick","run"],"合計 48"]],[[["collect","run"],"まだ板が残っている"],[["a","a","b","b","c","c","tick","tick","collect","run"],"合計 48"]],[[["run"],"そろうまで 7拍"],[["crew:three","run"],"そろうまで 3拍"]],[[["run"],"一人の方が早い"],[["count:many","run"],"三人の方が早い"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

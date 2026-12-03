@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopMachinesKeepingTheirPlaceTrials} from '../src/workshop-machines-keeping-their-place.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-machines-keeping-their-place";
+ const trials=[[[["advance","advance","run"],"次の札 4番"],[["three","advance","advance","run"],"次の札 2番"]],[[["run"],"仕掛けの答え 0"],[["seed:three","run"],"仕掛けの答え 5"]],[[["connect","run"],"まだ呼びかけていない"],[["start","connect","close","reply","run"],"受取りも終わって待機"]],[[["run"],"どちらも便りを送れる"],[["at:half","run"],"北だけ返事を待つ"],[["at:done","run"],"南は窓口を閉じた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

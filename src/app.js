@@ -474,8 +474,6 @@ import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
-import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
-import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -7259,14 +7257,6 @@ const operationTrials={
  "fpl-workshop-measures-that-answer-the-question-distribution":{button:'workshop-measures-that-answer-the-question-trial',label:"応答時間の分布を比べる",success:"長い待ちを平均とは別に確かめました。",run:workshopMeasuresThatAnswerTheQuestionTrials.distribution.run,reference:workshopMeasuresThatAnswerTheQuestionTrials.distribution.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-throughput":{button:'workshop-measures-that-answer-the-question-trial',label:"成功した件数と失敗率を分ける",success:"一拍あたりの成功と返事の内訳が分かりました。",run:workshopMeasuresThatAnswerTheQuestionTrials.throughput.run,reference:workshopMeasuresThatAnswerTheQuestionTrials.throughput.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-metrics":{button:'workshop-measures-that-answer-the-question-trial',label:"工房の問いごとに指標を選ぶ",success:"見る指標を工房の問いに合わせられました。",run:workshopMeasuresThatAnswerTheQuestionTrials.metrics.run,reference:workshopMeasuresThatAnswerTheQuestionTrials.metrics.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-count-the-same-panels-sequential":{button:'workshop-count-the-same-panels-trial',label:"順に板を処理して合計する",success:"一人で処理する順番を組みました。",run:workshopCountTheSamePanelsTrials.sequential.run,reference:workshopCountTheSamePanelsTrials.sequential.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-count-the-same-panels-distribute":{button:'workshop-count-the-same-panels-trial',label:"分担する、計算する、集める順に並べる",success:"三人の担当をつなげて同じ合計になりました。",run:workshopCountTheSamePanelsTrials.distribute.run,reference:workshopCountTheSamePanelsTrials.distribute.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-count-the-same-panels-timeline":{button:'workshop-count-the-same-panels-trial',label:"二つの方法で操作を時刻表に置く",success:"同じ時刻にできる仕事を見つけました。",run:workshopCountTheSamePanelsTrials.timeline.run,reference:workshopCountTheSamePanelsTrials.timeline.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-count-the-same-panels-measured":{button:'workshop-count-the-same-panels-trial',label:"実測から、分担の効果を読み取る",success:"件数ごとの速さとやりとりの費用を比べました。",run:workshopCountTheSamePanelsTrials.measured.run,reference:workshopCountTheSamePanelsTrials.measured.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-machines-keeping-their-place-machine":{button:'workshop-machines-keeping-their-place-trial',label:"番地と記憶から、機関の遷移を追う",success:"命令が決める状態の変化を見つけました。",run:workshopMachinesKeepingTheirPlaceTrials.machine.run,reference:workshopMachinesKeepingTheirPlaceTrials.machine.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-machines-keeping-their-place-alternate":{button:'workshop-machines-keeping-their-place-trial',label:"命令による表現と結果の式を比べる",success:"同じ計算を異なる目的で表せました。",run:workshopMachinesKeepingTheirPlaceTrials.alternate.run,reference:workshopMachinesKeepingTheirPlaceTrials.alternate.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-machines-keeping-their-place-connection":{button:'workshop-machines-keeping-their-place-trial',label:"つなぐ、使う、閉じる順に並べる",success:"合図を送る側と受ける側の状態を追えました。",run:workshopMachinesKeepingTheirPlaceTrials.connection.run,reference:workshopMachinesKeepingTheirPlaceTrials.connection.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-machines-keeping-their-place-observed":{button:'workshop-machines-keeping-their-place-trial',label:"同じ時刻の両端の状態を照合する",success:"同じ接続の両側を別々に確認できました。",run:workshopMachinesKeepingTheirPlaceTrials.observed.run,reference:workshopMachinesKeepingTheirPlaceTrials.observed.reference,draw:drawNoticeLogicTable},
 
 
 
