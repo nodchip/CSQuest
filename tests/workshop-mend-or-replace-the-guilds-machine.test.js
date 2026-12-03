@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mendOrReplaceMachine} from '../src/workshop-mend-or-replace-the-guilds-machine.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-mend-or-replace-the-guilds-machine";
+ const trials=[[[["run"],"代金 75枚"],[["year:3","run"],"代金 135枚"],[["plan:replace","run"],"代金 193枚"],[["year:6","run"],"代金 256枚"]],[[["run"],"三年の煙の目安 132"],[["plan:replace","run"],"三年の煙の目安 124"],[["power:0.1","run"],"三年の煙の目安 61"],[["plan:repair","run"],"三年の煙の目安 42"]],[[["run"],"二つの上限 どちらも守れた"],[["plan:replace","run"],"二つの上限 選び方を見直す"],[["plan:repair","durable:no","run"],"代金 180枚"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

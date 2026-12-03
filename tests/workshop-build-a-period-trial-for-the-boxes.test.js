@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {periodTrialForBoxes} from '../src/workshop-build-a-period-trial-for-the-boxes.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-build-a-period-trial-for-the-boxes";
+ const trials=[[[["run"],"選んだ鏡の出やすさ 0.2%"],[["mode:all","run"],"選んだ鏡の出やすさ 16.67%"],[["sample:85","run"],"選んだ鏡の出やすさ 11.4%"]],[[["run"],"使える間隔 別の記録を使う"],[["sample:85","run"],"近い分数 1/6、余り 1"],[["sample:171","run"],"近い分数 1/3、余り 8"],[["sample:256","run"],"近い分数 1/2、余り 4"]],[[["run"],"両方を同じ数で分ける組 7"],[["neighbor:8","run"],"両方を同じ数で分ける組 1"],[["neighbor:9","run"],"両方を同じ数で分ける組 3"]],[[["run"],"余りが1へ戻る最初の回 6"],[["base:4","run"],"余りが1へ戻る最初の回 3"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

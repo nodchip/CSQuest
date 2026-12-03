@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,58 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-make-the-marked-shelves-easier-to-find"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-make-the-marked-shelves-easier-to-find-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-make-the-marked-shelves-easier-to-find-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="choose an amplification count for fixed Grover search populations";
-   await answer([1]);await mustShow("符号だけでは確率が変わりません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("印と振幅の増幅を組み合わせられました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("候補の数と当たりの割合に合う回数を選べました。");await check();
-   await answer([2]);await mustShow("確率から試行を選び、同じ仕事の費用を比べられました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("続けすぎると成功の確率が下がることもあります"))throw Error('lesson missing');
+   const id="workshop-make-the-marked-shelves-easier-to-find",lesson="Groverの探索ではオラクルが解の位相を反転し、振幅を平均のまわりに反転して解の確率を増幅します",trials=[[[["run"],"当たりが出る割合 25%"],[["step:mark","run"],"光の強さ -0.5"],[["step:spread","run"],"当たりが出る割合 100%"]],[[["run"],"見つかる割合 6.25%"],[["round:3","run"],"見つかる割合 96.13%"],[["round:4","run"],"見つかる割合 58.17%"],[["shelf:many","round:1","run"],"見つかる割合 100%"],[["shelf:wide","round:3","run"],"見つかる割合 96.13%"]],[[["run"],"開いた札 当たりの印"],[["sample:miss","run"],"開いた札 外れの札"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===1){
+      const chart=p.locator('figure').filter({hasText:'繰り返し回数ごとの当たる割合'}).locator('canvas');
+      const bars=await chart.evaluate(canvas=>{
+       const pixels=canvas.getContext('2d').getImageData(80,25,220,72).data;
+       for(let k=0;k<pixels.length;k+=4){
+        if(pixels[k]===96&&pixels[k+1]===113&&pixels[k+2]===108&&pixels[k+3]===255)return true;
+       }
+       return false;
+      });
+      if(!bars)throw Error('the trial chart did not draw its probability bars');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-make-the-marked-shelves-easier-to-find.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("何度も続けたら、光がいちばん集まる回を通り過ぎることもあるんだね。見えた棚は、札を開いて印まで確かめよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

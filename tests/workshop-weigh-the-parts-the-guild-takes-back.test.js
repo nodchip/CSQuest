@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {weighPartsTakenBack} from '../src/workshop-weigh-the-parts-the-guild-takes-back.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-weigh-the-parts-the-guild-takes-back";
+ const trials=[[[["run"],"使い続ける本体の重さ 20"],[["path:return","run"],"回収に運んだ分 2.8"],[["path:material","run"],"売り場に戻る原料 1.4"],[["sort:better","run"],"売り場に戻る原料 2.1"]],[[["run"],"出た量 62"],[["view:certified","run"],"記録を追えた量 13.826"],[["view:rest","run"],"記録に載らない量 48.174"]],[[["run"],"捨てた部品の重さ 1.2"],[["record:air","run"],"今回の範囲の煙の目安 0.6"],[["reused:spare","run"],"今回の範囲の煙の目安 9"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

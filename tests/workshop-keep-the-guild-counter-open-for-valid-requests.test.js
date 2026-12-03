@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safeAvailableRequestGate} from '../src/workshop-keep-the-guild-counter-open-for-valid-requests.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-guild-counter-open-for-valid-requests";
+ const trials=[[[["run"],"窓口の返事 受け付けた"],[["entry:form","run"],"札の形 整っていない"],[["entry:role","run"],"帳面の許可 なし"]],[[["run"],"受け付けたA、B、Cの数 4、0、0"],[["rule:each","run"],"受け付けたA、B、Cの数 2、1、1"]],[[["run"],"あなたの札は受け付けた"],[["notice:others","run"],"その札の中身は返せない"],[["who:visitor","notice:public","run"],"今日は四件を受け付けた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

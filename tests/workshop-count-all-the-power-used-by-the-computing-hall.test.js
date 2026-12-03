@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {countComputingHallPower} from '../src/workshop-count-all-the-power-used-by-the-computing-hall.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-count-all-the-power-used-by-the-computing-hall";
+ const trials=[[[["run"],"台、棚、知らせの道具が使った力 5.2"],[["plan:rest","run"],"台、棚、知らせの道具が使った力 3.65"],[["plan:idle","run"],"台、棚、知らせの道具が使った力 5.75"]],[[["run"],"工房全体の力 6.76"],[["plan:rest","run"],"工房全体の力 5.84"],[["plan:idle","run"],"工房全体の力 9.2"]],[[["run"],"一日に出る煙の目安 2.028"],[["plan:rest","source:smoke","run"],"一日に出る煙の目安 2.92"],[["source:wind","run"],"一日に出る煙の目安 1.46"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

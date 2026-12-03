@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {joinLightPairs} from '../src/workshop-join-the-light-pairs-between-three-towers.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-join-the-light-pairs-between-three-towers";
+ const trials=[[[["run"],"中央にそろった光 2"],[["link:west","run"],"もう片方を待つ"],[["link:east","run"],"中央にそろった光 1"]],[[["run"],"二つの塔の光 そろった"],[["symbol:s1","run"],"まっすぐに見ると同じ印 0%"],[["gate:x","run"],"二つの塔の光 そろった"],[["symbol:s2","gate:z","run"],"二つの塔の光 そろった"],[["symbol:s3","gate:both","run"],"二つの塔の光 そろった"]],[[["run"],"一回で両端がそろう割合 30%"],[["attempt:3","run"],"一度はそろう割合 65.7%"],[["hold:short","run"],"一度はそろう割合 0%"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

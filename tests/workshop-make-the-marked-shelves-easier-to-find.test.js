@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {markedShelvesEasierToFind} from '../src/workshop-make-the-marked-shelves-easier-to-find.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-make-the-marked-shelves-easier-to-find";
+ const trials=[[[["run"],"当たりが出る割合 25%"],[["step:mark","run"],"光の強さ -0.5"],[["step:spread","run"],"当たりが出る割合 100%"]],[[["run"],"見つかる割合 6.25%"],[["round:3","run"],"見つかる割合 96.13%"],[["round:4","run"],"見つかる割合 58.17%"],[["shelf:many","round:1","run"],"見つかる割合 100%"],[["shelf:wide","round:3","run"],"見つかる割合 96.13%"]],[[["run"],"開いた札 当たりの印"],[["sample:miss","run"],"開いた札 外れの札"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

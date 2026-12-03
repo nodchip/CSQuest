@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-build-a-period-trial-for-the-boxes"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-build-a-period-trial-for-the-boxes-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-build-a-period-trial-for-the-boxes-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="assemble an order-finding simulator and verify classical factors";
-   await answer([0]);await mustShow("先に一つの入力を選ぶと、繰り返し全体の干渉を使えません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("模型の部品をつないで測定分布を作れました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("分数の候補を元の規則に当て、使える周期を見つけました。");await check();
-   await answer([2]);await mustShow("量子の測定を、通常の整数計算で二つの約数につなげました。");
-   await check();
-   await answer([1]);await mustShow("別の底で結果が条件に合うかを確かめました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("古典の計算で周期と約数を確かめます"))throw Error('lesson missing');
+   const id="workshop-build-a-period-trial-for-the-boxes",lesson="Shorの因数分解のうち量子的な位数推定と古典の後処理を扱います",trials=[[[["run"],"選んだ鏡の出やすさ 0.2%"],[["mode:all","run"],"選んだ鏡の出やすさ 16.67%"],[["sample:85","run"],"選んだ鏡の出やすさ 11.4%"]],[[["run"],"使える間隔 別の記録を使う"],[["sample:85","run"],"近い分数 1/6、余り 1"],[["sample:171","run"],"近い分数 1/3、余り 8"],[["sample:256","run"],"近い分数 1/2、余り 4"]],[[["run"],"両方を同じ数で分ける組 7"],[["neighbor:8","run"],"両方を同じ数で分ける組 1"],[["neighbor:9","run"],"両方を同じ数で分ける組 3"]],[[["run"],"余りが1へ戻る最初の回 6"],[["base:4","run"],"余りが1へ戻る最初の回 3"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-build-a-period-trial-for-the-boxes.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("鏡に出た番号をそのまま使うと、裾に余りが出たね。元の決まりを調べ直したら、ちょうど分けられる数が分かったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

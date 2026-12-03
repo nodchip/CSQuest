@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyPowerModes} from '../src/workshop-verify-the-machine-in-each-power-mode.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-verify-the-machine-in-each-power-mode";
+ const trials=[[[["run"],"灯りの約束 守った、台の約束 守った"],[["option:b","run"],"灯りの約束 過ぎた"],[["option:c","run"],"台の約束 過ぎた"]],[[["run"],"一日で使う力 132.6"],[["option:b","run"],"一日で使う力 171.6"],[["work:busy","run"],"一日で使う力 215.6"],[["option:a","run"],"一日で使う力 220.6"]],[[["run"],"休む時刻の二つの条件"],[["evidence:consumption","run"],"この使い方での一日分"],[["evidence:whole","run"],"記録に入れた期間での環境への影響"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

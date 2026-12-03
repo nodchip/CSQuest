@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sha256AlgorithmStages} from '../src/workshop-follow-the-archive-mark-through-a-hash-block.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-follow-the-archive-mark-through-a-hash-block";
+ const trials=[[[["run"],"先頭の四枠 61 62 63 80"],[["text:short","run"],"いちばん後ろの長さ 16"]],[[["run"],"その組の印 61626380"],[["slot:15","run"],"その組の印 00000018"],[["slot:16","run"],"その組の印 61626380"],[["slot:17","run"],"決められた規則で増やした組 48"]],[[["run"],"一つ目の印"],[["round:64","run"],"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"],[["text:changed","run"],"a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
