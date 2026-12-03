@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopSendTheSameRequestOnceMoreTrials} from '../src/workshop-send-the-same-request-once-more.js';
@@ -29,4 +30,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-the-same-request-once-more";
+ const trials=[[[["run"],"渡した注文 0件"],[["lost:ack","run"],"渡した注文 1件"]],[[["send","hop","hop","hop","hop","hop","hop","run"],"渡した注文 1件"],[["timeout","send","hop","hop","hop","hop","hop","hop","run"],"送り手の確認 返事が届いた"]],[[["run"],"灯り 点灯"],[["job:increment","run"],"増えた荷 2箱"],[["job:key","run"],"増えた荷 1箱"]],[[["send","timeout","run"],"窓口の知らせ まだ受け渡しは確認できない"],[["send","timeout","send","run"],"送れる回数の上限に達した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
