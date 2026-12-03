@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopProtectTheLayerUnderTheSystemTrials} from '../src/workshop-protect-the-layer-under-the-system.js';
@@ -28,4 +29,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-protect-the-layer-under-the-system";
+ const trials=[[[["install","boot","inspect","run"],"起きた道具の返事 試しの仕事ができた"],[["case:base","install","boot","inspect","run"],"起きた道具の返事 問題が残った"],[["recover","install","boot","inspect","run"],"起きた道具の返事 試しの仕事ができた"]],[[["run"],"頼む先 工房を貸す係"],[["need:books","run"],"頼む先 使ってよい記録を決める係"],[["need:tools","run"],"頼む先 道具が届く棚を決める係"]],[[["run"],"他の係の頼み 通った、道具の範囲外 通った"],[["gate:checked","run"],"他の係の頼み 止めた、道具の範囲外 通った"],[["gate:open","map:limited","run"],"他の係の頼み 通った、道具の範囲外 止めた"],[["gate:checked","run"],"他の係の頼み 止めた、道具の範囲外 止めた"]],[[["run"],"全部にかかる時間 1008刻"],[["work:many","run"],"全部にかかる時間 1080刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {differentMachinesShareWork} from '../src/workshop-let-different-machines-share-the-work.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-let-different-machines-share-the-work";
+ const trials=[[[["run"],"札の答え 19、22、18、21"],[["work:four","run"],"同じ刻に四枚できた"],[["job:previous","run"],"二枚目からは直前の札の答えを待っている"],[["work:one","run"],"札の答え 2、7、8、12"]],[[["run"],"一度に通した札 一枚"],[["rig:bundle","run"],"一度に通した札 四枚"],[["job:previous","run"],"一度に通した札 一枚"]],[[["prepare","send","early","run"],"答えを待つよう止められた"],[["reuse","run"],"前の札が使っている間は止められた"],[["separate","receive","early","run"],"最初の注文 7刻に仕上がった（合計80）"]],[[["run"],"全部にかかる時間 4刻"],[["bench:silver","run"],"全部にかかる時間 7刻"],[["order:large","run"],"全部にかかる時間 9刻"],[["bench:wood","run"],"全部にかかる時間 18刻"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

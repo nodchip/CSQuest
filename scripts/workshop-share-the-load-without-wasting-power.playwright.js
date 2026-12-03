@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/受け持つ灯りを分け、使った電力を調べる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-share-the-load-without-wasting-power-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-share-the-load-without-wasting-power-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="evaluate gate loading and modeled energy for parallel work";
-   await answer([1]);await mustShow("入力数から、出力で駆動できる負荷は決まりません。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("入力数と接続先を区別し、各出力の負荷を上限内にしました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("電圧と周波数の影響を区別し、漏れ電流を別に考えました。");await check();
-   await answer([2]);await mustShow("速さ、平均電力、仕事全体のエネルギーを分けて比べました。");await check();
-   await answer([1]);await mustShow("今の候補で満たせない条件を見つけ、見直す点を伝えました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("電力と時間の両方を調べます"))throw Error('lesson missing');
+   const id="workshop-share-the-load-without-wasting-power",lesson="ファンインは入力の本数です",trials=[[[["run"],"出口にかかる重さ 8、0、0"],[["0:left","1:left","2:right","3:right","run"],"合図が届くまで 最後の灯りまで2刻"]],[[["run"],"切り替えに使う力 0.50目盛り"],[["strength:soft","run"],"切り替えに使う力 0.32目盛り"],[["pace:slow","run"],"切り替えに使う力 0.16目盛り"]],[[["run"],"使った力の合計 30目盛り"],[["team:two","run"],"使った力の合計 24目盛り"],[["team:four","run"],"使った力の合計 24目盛り"],[["work:long","team:one","run"],"使った力の合計 48目盛り"],[["team:two","run"],"使った力の合計 48目盛り"],[["team:four","run"],"使った力の合計 60目盛り"]],[[["team:two","run"],"時間が2刻足りない"],[["team:four","run"],"使った力が10目盛り多い"],[["deadline:long","team:two","run"],"期限と使える力の両方に収まった"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-share-the-load-without-wasting-power.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("分けてつないだら、門の合図で四つとも灯ったね。注文も二台で間に合って、見回りの灯りに力を残せたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

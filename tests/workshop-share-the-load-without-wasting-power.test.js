@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadWithoutWastingPower} from '../src/workshop-share-the-load-without-wasting-power.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-share-the-load-without-wasting-power";
+ const trials=[[[["run"],"出口にかかる重さ 8、0、0"],[["0:left","1:left","2:right","3:right","run"],"合図が届くまで 最後の灯りまで2刻"]],[[["run"],"切り替えに使う力 0.50目盛り"],[["strength:soft","run"],"切り替えに使う力 0.32目盛り"],[["pace:slow","run"],"切り替えに使う力 0.16目盛り"]],[[["run"],"使った力の合計 30目盛り"],[["team:two","run"],"使った力の合計 24目盛り"],[["team:four","run"],"使った力の合計 24目盛り"],[["work:long","team:one","run"],"使った力の合計 48目盛り"],[["team:two","run"],"使った力の合計 48目盛り"],[["team:four","run"],"使った力の合計 60目盛り"]],[[["team:two","run"],"時間が2刻足りない"],[["team:four","run"],"使った力が10目盛り多い"],[["deadline:long","team:two","run"],"期限と使える力の両方に収まった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
