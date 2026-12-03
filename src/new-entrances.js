@@ -1,3 +1,4 @@
+import {workshopQuestPlacements} from './workshop-regional-assignments.js';
 import {communicateAiLimitsAndSafeguards} from "./workshop-show-the-public-what-a-notice-assistant-can-do-and-where-to-challenge-it.js";
 import {assignAiProfessionalDuties} from "./workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper.js";
 import {auditAiAssistedReporting} from "./workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability.js";
@@ -18776,6 +18777,10 @@ export const newEntrances={
    scenario("異なる受け取り方にも訂正が届くか調べる",communicateAiLimitsAndSafeguards.review.choices,[communicateAiLimitsAndSafeguards.review.answer],"異なる受け取り方にも訂正が届くか調べる"),
   ]},
 };
+for (const [id, {region, person}] of workshopQuestPlacements) {
+ if (!Object.hasOwn(newEntrances, id)) throw new Error('Unknown quest in regional placement: '+id);
+ Object.assign(newEntrances[id], {region, person});
+}
 export const newEntranceIds=Object.keys(newEntrances);
 export async function loadNewEntrance(id){return {quest:newEntrances[id],operationTrials:{}};}
 export function checkNewEntrance(id,index,selection){

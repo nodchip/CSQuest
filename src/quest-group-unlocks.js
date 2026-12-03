@@ -1,3 +1,5 @@
+import {regionalWorkshopChains, workshopGroupPlacements} from './workshop-regional-assignments.js';
+
 // Each rule names a previously available group whose two completed quests
 // introduce a related group. A completed quest always preserves its group.
 export function unlockedQuestGroups(groups, plan, completed) {
@@ -219,8 +221,14 @@ function planFromChains(paths){
 
 export const questGroupPlans={
  ...Object.fromEntries(Object.entries(chains).map(([region,paths])=>[region,planFromChains(paths)])),
- city:cityGroupPlan,river:riverGroupPlan,mountain:mountainGroupPlan,harbor:harborGroupPlan
+ city:cityGroupPlan,river:riverGroupPlan,mountain:mountainGroupPlan,harbor:harborGroupPlan,
+ workshop:planFromChains(chains.workshop.map(path=>path.filter(id=>!workshopGroupPlacements[id])).filter(path=>path.length))
 };
+for (const [region, paths] of Object.entries(regionalWorkshopChains)) {
+ const added=planFromChains(paths);
+ const original=questGroupPlans[region];
+ questGroupPlans[region]={start:[...original.start,...added.start],after:{...original.after,...added.after}};
+}
 
 // `known` also preserves groups visible before upgrading an old save. The
 // first baseline is silent; later unlocks remain pending until the menu opens.
@@ -234,6 +242,22 @@ export function updateQuestGroupNotices(state, groupsByRegion, legacy=false){
   }
   state.questGroups={known,pending:{}};
   return;
+ }
+ // Keep rolled-out and unread groups when their request giver moves.
+ for (const key of ['known','pending']) {
+  const map=state.questGroups[key];
+  const original=map.workshop??[];
+  const kept=[];
+  for (const id of original) {
+   const placement=workshopGroupPlacements[id];
+   if (!placement || !groupsByRegion[placement.region]) {
+    kept.push(id);
+    continue;
+   }
+   const related=map[placement.region]??[];
+   if (!related.includes(id)) map[placement.region]=[...related,id];
+  }
+  if (map.workshop) map.workshop=kept;
  }
  for(const [region,groups] of Object.entries(groupsByRegion)){
   const known=new Set(state.questGroups.known[region]??[]);

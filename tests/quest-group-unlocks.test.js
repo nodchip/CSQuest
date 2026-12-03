@@ -2,15 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cityQuestGroups} from '../src/city-quest-groups.js';
 import {riverQuestGroups} from '../src/river-quest-groups.js';
-import {mountainQuestGroups} from '../src/mountain-quest-groups.js';
-import {harborQuestGroups} from '../src/harbor-quest-groups.js';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
-import {archiveQuestGroups} from '../src/archive-quest-groups.js';
-import {windmillQuestGroups} from '../src/windmill-quest-groups.js';
-import {valleyQuestGroups} from '../src/valley-quest-groups.js';
-import {forgeStationQuestGroups} from '../src/forge-station-quest-groups.js';
-import {towerGateQuestGroups} from '../src/tower-gate-quest-groups.js';
-import {lateRegionQuestGroups} from '../src/late-region-quest-groups.js';
+import {allQuestGroups} from '../src/quest-registry.js';
 import {cityGroupPlan,riverGroupPlan,mountainGroupPlan,harborGroupPlan,questGroupPlans,unlockedQuestGroups,updateQuestGroupNotices,validQuestGroupNotices} from '../src/quest-group-unlocks.js';
 
 const groups=cityQuestGroups([],true), ids=done=>unlockedQuestGroups(groups,cityGroupPlan,done).map(group=>group.id);
@@ -94,50 +87,46 @@ test('riverside opens related work in stages and preserves older achievements',(
  assert(ids(['river-intervalsample-inside']).includes('intervalsample'));
 });
 
-const factories={
-  workshop:(done,endgame)=>workshopQuestGroups(done,endgame,done.includes('workshop-opening')),
-  city:cityQuestGroups,river:riverQuestGroups,mountain:mountainQuestGroups,harbor:harborQuestGroups,
-  archive:archiveQuestGroups,windmill:windmillQuestGroups,valley:valleyQuestGroups,
-  ...Object.fromEntries(['forge','station'].map(region=>[region,(done,endgame)=>forgeStationQuestGroups(region,done,endgame)])),
-  ...Object.fromEntries(['sky','mist'].map(region=>[region,(done,endgame)=>towerGateQuestGroups(region,done,endgame)])),
-  ...Object.fromEntries(['tailor','guide','garden','observatory'].map(region=>[region,(done,endgame)=>lateRegionQuestGroups(region,done,endgame)]))
- };
+const allRegions=(done,endgame)=>allQuestGroups({completed:[...done],executed:done.has('workshop-opening')},endgame);
 test('plans reach every quest through existing availability rules',()=>{
- assert.deepEqual(new Set(Object.keys(factories)),new Set(Object.keys(questGroupPlans)));
- for(const [region,getGroups] of Object.entries(factories)){
+ const regions=allRegions(new Set(),true);
+ assert.deepEqual(new Set(Object.keys(regions)),new Set(Object.keys(questGroupPlans)));
+ for(const [region,all] of Object.entries(regions)){
   const plan=questGroupPlans[region];
-  const all=getGroups([],true), planned=[...plan.start,...Object.keys(plan.after)];
+  const planned=[...plan.start,...Object.keys(plan.after)];
   assert.equal(new Set(planned).size,all.length,region);
   assert.deepEqual(new Set(planned),new Set(all.map(g=>g.id)),region);
   assert(plan.start.length>=2,region);
   // A separate path can still require a quest from another path before it appears.
-  const initial=unlockedQuestGroups(all,plan,[]).filter(group=>group.available.length>0);
+  const initial=unlockedQuestGroups(allRegions(new Set(),false)[region],plan,[]).filter(group=>group.available.length>0);
   assert(initial.length<=4,`${region}: initially playable groups`);
   assert.equal(new Set(Object.values(plan.after)).size,Object.values(plan.after).length,`${region}: one new group per prerequisite`);
-  for(const source of Object.values(plan.after))assert(getGroups([],true).find(g=>g.id===source)?.quests.length>=2,`${region}: ${source}`);
-  for(const reverse of [false,true]){
-   const done=new Set();
-   for(let step=0;step<all.flatMap(g=>g.quests).length;step++){
-    const available=unlockedQuestGroups(getGroups([...done],true),plan,done).flatMap(g=>g.available).filter(id=>!done.has(id));
-    const next=reverse?available.at(-1):available[0];
-    if(!next)break;
-    done.add(next);
-   }
-   assert.deepEqual(done,new Set(all.flatMap(g=>g.quests)),`${region}: ${reverse?'reverse':'forward'}`);
+  for(const source of Object.values(plan.after))assert(all.find(g=>g.id===source)?.quests.length>=2,`${region}: ${source}`);
+ }
+ const target=new Set(Object.values(regions).flatMap(groups=>groups.flatMap(group=>group.quests)));
+ for(const reverse of [false,true]){
+  const done=new Set();
+  for(let step=0;step<target.size;step++){
+   const available=Object.entries(allRegions(done,true)).flatMap(([region,groups])=>
+    unlockedQuestGroups(groups,questGroupPlans[region],done).flatMap(group=>group.available)).filter(id=>!done.has(id));
+   const next=reverse?available.at(-1):available[0];
+   if(!next)break;
+   done.add(next);
   }
+  assert.deepEqual(done,target,reverse?'reverse':'forward');
  }
 });
 
 test('each region retains its existing pre-endgame quests',()=>{
- for(const [region,getGroups] of Object.entries(factories)){
+ for(const region of Object.keys(questGroupPlans)){
   const done=new Set();
   for(let step=0;step<100;step++){
-   const groups=getGroups([...done],false);
+   const groups=allRegions(done,false)[region];
    const next=unlockedQuestGroups(groups,questGroupPlans[region],done).flatMap(g=>g.available).find(id=>!done.has(id));
    if(!next)break;
    done.add(next);
   }
-  const stranded=getGroups([...done],false).flatMap(g=>g.available).filter(id=>!done.has(id));
+  const stranded=allRegions(done,false)[region].flatMap(g=>g.available).filter(id=>!done.has(id));
   assert.deepEqual(stranded,[],region);
  }
 });

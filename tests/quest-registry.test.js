@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {allQuestGroups, applyQuestProgress, getQuestDefinition, questAtView, questDefinitions} from '../src/quest-registry.js';
+import {newEntrances} from '../src/new-entrances.js';
+import {questGroupPlans, unlockedQuestGroups, updateQuestGroupNotices} from '../src/quest-group-unlocks.js';
+import {workshopGroupPlacements, workshopQuestPlacements} from '../src/workshop-regional-assignments.js';
 
 test('each listed dependency resolves to a single quest in its region', () => {
   const found = new Map();
@@ -44,4 +47,41 @@ test('progress updates retain the old histories and record each achievement once
   applyQuestProgress(adventure, 'world-finale', {}, true);
   assert.deepEqual(adventure.completed, ['archive-utfmessage-combine']);
   assert.equal(adventure.storyClimaxComplete, true);
+});
+
+test('relocated requests keep their IDs and have the new region and request giver', () => {
+  const adventure={completed: [], executed: true};
+  const groups=allQuestGroups(adventure,true);
+  for (const [id,{region,person}] of workshopQuestPlacements) {
+    assert.equal(getQuestDefinition(id).region,region,id);
+    assert.equal(newEntrances[id].region,region,id);
+    assert.equal(newEntrances[id].person,person,id);
+    assert.ok(groups[region].some(group=>group.quests.includes(id)),id);
+    assert.ok(!groups.workshop.some(group=>group.quests.includes(id)),id);
+  }
+  for (const [id,{region,title}] of Object.entries(workshopGroupPlacements)) {
+    assert.equal(groups[region].find(group=>group.id===id).title,title);
+  }
+});
+
+test('a restored workshop notification moves with the request and retains its status', () => {
+  const group='curriculum-git-animation';
+  const other='curriculum-ai-machine-learning';
+  const adventure={completed: [], executed: true,questGroups:{known:{workshop:[group,other]},pending:{workshop:[group]}}};
+  const groups=allQuestGroups(adventure,false);
+  updateQuestGroupNotices(adventure,groups);
+  assert.ok(adventure.questGroups.known.tailor.includes(group));
+  assert.ok(adventure.questGroups.pending.tailor.includes(group));
+  assert.ok(adventure.questGroups.known.observatory.includes(other));
+  assert.ok(!adventure.questGroups.known.workshop.includes(group));
+  assert.ok(!adventure.questGroups.pending.workshop.includes(group));
+});
+
+test('completing two observation requests opens the next group of experiments', () => {
+  const view=allQuestGroups({completed:[],executed:true},true).observatory;
+  const visible=completed=>unlockedQuestGroups(view,questGroupPlans.observatory,completed).map(group=>group.id);
+  const requests=view.find(group=>group.id==='curriculum-ai-vision').quests;
+  const advanced='curriculum-ai-machine-learning';
+  assert.ok(!visible(requests.slice(0,1)).includes(advanced));
+  assert.ok(visible(requests.slice(0,2)).includes(advanced));
 });

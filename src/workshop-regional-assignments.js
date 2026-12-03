@@ -1,0 +1,49 @@
+import {workshopQuestGroups} from './workshop-quest-groups.js';
+
+export const workshopGroupPlacements = {
+  'curriculum-ai-vision': {region:'observatory',person:'sena',title:'目や耳で拾った手掛かりを調べる'},
+  'curriculum-ai-machine-learning': {region:'observatory',person:'sena',title:'札の見本から見分け方を作る'},
+  'curriculum-ai-social-effects': {region:'city',person:'mina',title:'街の評議会で、知らせや支援の届け方を見直す'},
+  'curriculum-git-rendering': {region:'garden',person:'nagi',title:'庭の灯りと形を描く'},
+  'curriculum-git-shading': {region:'garden',person:'nagi',title:'明るさと色で、庭の見え方を変える'},
+  'curriculum-git-image': {region:'garden',person:'nagi',title:'絵と模様の見え方を調べる'},
+  'curriculum-git-animation': {region:'tailor',person:'dario',title:'祭りの人形と舞台を仕立てる'},
+  'curriculum-git-simulation': {region:'river',person:'mizuho',title:'水と風で動く模型を試す'},
+  'curriculum-git-immersion': {region:'observatory',person:'sena',title:'目印を重ねて、景色の模型を歩く'},
+  'curriculum-git-physical': {region:'forge',person:'akari',title:'灯りや手元の道具を組み立てる'},
+  'curriculum-hci-user': {region:'guide',person:'marta',title:'旅人が案内で困るところを調べる'},
+  'curriculum-hci-accessibility': {region:'guide',person:'marta',title:'別々の道具で読める案内を作る'},
+  'curriculum-hci-design': {region:'tailor',person:'dario',title:'旅人のための道具を仕立てて試す'},
+  'curriculum-hci-evaluation': {region:'guide',person:'marta',title:'旅人と一緒に案内を確かめる'},
+  'curriculum-hci-sep': {region:'guide',person:'marta',title:'旅人の暮らしと案内の仕組みを見直す'},
+  'curriculum-sec-foundations': {region:'harbor',person:'ren',title:'港の約束と運行の記録を守る'},
+  'curriculum-sec-engineering': {region:'harbor',person:'ren',title:'港の仕事を止めずに立て直す'},
+  'curriculum-sec-forensics': {region:'mist',person:'shino',title:'関所の帳面から、起きたことをたどる'},
+  'curriculum-sec-crypto': {region:'sky',person:'alto',title:'送り手を確かめ、知らせを封で守る'},
+  'curriculum-sec-governance': {region:'city',person:'mina',title:'街で記録を守る約束を相談する'},
+  'curriculum-spd-web': {region:'harbor',person:'ren',title:'港の知らせを遠くの旅人へ届ける'},
+  'curriculum-spd-embedded': {region:'windmill',person:'toma',title:'風車のそばの灯りと合図を動かす'},
+  'curriculum-spd-sep-game': {region:'city',person:'mina',title:'祭りで遊ぶ人と作る人の支度をする'},
+  'curriculum-spd-sep-interactive': {region:'guide',person:'marta',title:'案内を作る係と、知らせを確かめる窓口を決める'},
+};
+
+export const workshopQuestPlacements = new Map(
+  workshopQuestGroups([], true, true).flatMap(group => {
+    const placement = workshopGroupPlacements[group.id];
+    return placement ? group.quests.map(id => [id, placement]) : [];
+  }),
+);
+
+export const regionalWorkshopChains = {
+  city: [['curriculum-ai-social-effects', 'curriculum-sec-governance'], ['curriculum-spd-sep-game']],
+  harbor: [['curriculum-sec-foundations', 'curriculum-sec-engineering'], ['curriculum-spd-web']],
+  observatory: [['curriculum-ai-vision', 'curriculum-ai-machine-learning'], ['curriculum-git-immersion']],
+  garden: [['curriculum-git-rendering', 'curriculum-git-shading'], ['curriculum-git-image']],
+  tailor: [['curriculum-git-animation'], ['curriculum-hci-design']],
+  guide: [['curriculum-hci-user', 'curriculum-hci-evaluation'], ['curriculum-hci-accessibility', 'curriculum-hci-sep'], ['curriculum-spd-sep-interactive']],
+  forge: [['curriculum-git-physical']],
+  windmill: [['curriculum-spd-embedded']],
+  river: [['curriculum-git-simulation']],
+  sky: [['curriculum-sec-crypto']],
+  mist: [['curriculum-sec-forensics']],
+};

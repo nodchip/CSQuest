@@ -2045,7 +2045,8 @@ function setupMidQuestNavigation(region){
   const title=document.createElement('h3');title.textContent=heading.textContent;heading.replaceWith(title);event.append(title);
   let next=event.nextElementSibling;while(next&&next!==entry&&next.tagName!=='H2'&&!next.classList.contains('region-story-event')){const following=next.nextElementSibling;event.append(next);next=following;}
  }
- travelJournal(region,entry,availableGroups.flatMap(group=>group.available).filter(id=>buttons[id]));
+ const regionHasQuest=id=>Boolean(buttons[id]||newEntrances[id]?.region===region);
+ travelJournal(region,entry,availableGroups.flatMap(group=>group.available).filter(regionHasQuest));
  const panel=document.createElement('section');panel.className='scene windmill-quest-menu';panel.hidden=true;app.append(panel);
  let groupPage=0;
  function openMenu(groupId,page=groupPage){
@@ -2082,16 +2083,17 @@ function setupMidQuestNavigation(region){
    const list=panel.querySelector('.quest-nav-list');
    group.available.forEach(id=>{
     const original=buttons[id],done=id==='workshop-opening'?state.executed:state.completed.includes(id);
-    if(!original&&!done)return;
+    if(!regionHasQuest(id)&&!done)return;
     const button=document.createElement('button');button.className='quest-nav-card'+(done?' is-complete':'');button.dataset.boardQuest=id;
     const fallback=questCatalogTitle(id);
     const questTitle=id==='river'?'水辺の道を照らす':id==='city-sort'?'市場の品札を並べる':id==='city-queue'?'ギルドの荷物を届ける':original?.textContent.replace('（達成済み）','')??fallback;
-    const detail=descriptions[id]??'達成した依頼の記録です。';
+    const detail=descriptions[id]??newEntrances[id]?.goal??'達成した依頼の記録です。';
     const partial=cityRegion&&(id==='city-sort'?state.citySort.length>0&&!restoreCitySort(state.citySort).done:id==='city-queue'?state.cityQueue.length>0&&state.cityQueue.length<containerEvents.length:false);
     const title=document.createElement('strong');title.textContent=(done?'✓ ':'')+questTitle+(partial?'（続きから）':'');
     if(done)button.setAttribute('aria-label',`${questTitle}、達成済み${partial?'、途中から再開':''}。${detail}`);
     const desc=document.createElement('span');desc.textContent=detail;button.append(title,desc);
     button.onclick=()=>{
+     if(newEntrances[id]?.region===region){beginQuest(id);return;}
      if(cityRegion&&(id==='city-sort'||id==='city-queue')&&original){state.cityQuest=id;state.cityFrom='city';show('city-quest');const heading=app.querySelector('h1');heading.tabIndex=-1;heading.focus();return;}
      if(original){original.click();if(document.activeElement===document.body){const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus();}}return;}
      panel.innerHTML='';const heading=document.createElement('h1');heading.textContent=questTitle;
@@ -2108,7 +2110,7 @@ function setupMidQuestNavigation(region){
    }
    panel.querySelector('#windmill-menu-back').onclick=()=>openMenu();
   }
-  panel.querySelector('h1').tabIndex=-1;panel.querySelector('h1').focus();window.scrollTo(0,0);
+  panel.querySelector('h1').tabIndex=-1;panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
  }
  entry.querySelector('button').onclick=()=>{
   if(state.questGroups?.pending[region]?.length){state.questGroups.pending[region]=[];persist();entry.querySelector('p')?.remove();}
@@ -5562,7 +5564,7 @@ function fourResult(){
 }
 function fourFestival(){app.innerHTML=`<section class="scene"><img src="./data/art/festival-city.webp" width="1440" height="810" decoding="async" alt="灯りの飾られた広場"><h1>四つの土地の小さな祭り</h1>${dialogue('nagi','庭から花と灯りを届けたよ。')}${dialogue('sena','空の知らせも集まったわ。')}${dialogue('dario','贈り物も、みんなの願いを聞きながら仕立てたんだ。')}${dialogue('marta','道しるべがあるから、旅人も迷わず来られたわね。')}${dialogue('nono','いろんな場所のみんなと一緒に、お祝いできてうれしいね！')}<p>灯りの下で笑い声が広がります。新しい知らせを胸に、冒険はこれからも続きます。</p>${warning()}<button id="four-back" class="primary">旅に戻る</button></section>`;app.querySelector('#four-back').onclick=()=>show(state.fourFestivalFrom??'garden');}
 
-const newRegionNames={sky:'空の中継塔',mist:'霧の関所',workshop:'精霊の工房',archive:'森の文庫',mountain:'山の中継所',windmill:'風車の里',valley:'谷の記録所',forge:'星鉄の鍛冶街',station:'風待ちの駅',river:'水辺の村',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所'};
+const newRegionNames={sky:'空の中継塔',mist:'霧の関所',workshop:'精霊の工房',archive:'森の文庫',mountain:'山の中継所',windmill:'風車の里',valley:'谷の記録所',forge:'星鉄の鍛冶街',station:'風待ちの駅',river:'水辺の村',city:'灯花の街',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所',tailor:'願いをかなえる仕立て屋'};
 const newRegionTargets={workshop:'choices',archive:'mid-archive',windmill:'mid-windmill'};
 function newButtons(region){return newEntranceIds.filter(id=>newEntrances[id].region===region).map(id=>`<button data-new-quest="${id}">${newEntrances[id].title}${state.completed.includes(id)?'（達成済み）':''}</button>`).join('');}
 function beginQuest(id){

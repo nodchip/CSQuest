@@ -9,6 +9,7 @@ import {towerGateQuestGroups} from './tower-gate-quest-groups.js?v=region-naviga
 import {valleyQuestGroups} from './valley-quest-groups.js?v=region-navigation84';
 import {windmillQuestGroups} from './windmill-quest-groups.js?v=region-navigation84';
 import {workshopQuestGroups} from './workshop-quest-groups.js?v=region-navigation84';
+import {workshopGroupPlacements} from './workshop-regional-assignments.js';
 import {fourRegionIds, festivalReady, fourQuests} from './four-regions.js?v=quest-endings1';
 import {expansionQuests} from './adventure-expansion.js';
 import {forgeStationQuests} from './forge-station.js?v=wording-world1';
@@ -22,8 +23,8 @@ import {towerGateQuests} from './tower-gate.js';
 export function allQuestGroups(adventure, includeEndgame = false) {
   const done = adventure.completed;
   const endgame = includeEndgame || !!adventure.storyClimaxComplete && festivalReady(done);
-  return {
-    workshop: workshopQuestGroups(done, endgame, adventure.executed),
+  const regions = {
+    workshop: [],
     city: cityQuestGroups(done, endgame),
     river: riverQuestGroups(done, endgame),
     harbor: harborQuestGroups(done, endgame),
@@ -35,6 +36,12 @@ export function allQuestGroups(adventure, includeEndgame = false) {
     ...Object.fromEntries(['forge', 'station'].map(region => [region, forgeStationQuestGroups(region, done, endgame)])),
     ...Object.fromEntries(fourRegionIds.map(region => [region, lateRegionQuestGroups(region, done, endgame)])),
   };
+  for (const group of workshopQuestGroups(done, endgame, adventure.executed)) {
+    const placement = workshopGroupPlacements[group.id];
+    if (placement) regions[placement.region].push({...group, title: placement.title});
+    else regions.workshop.push(group);
+  }
+  return regions;
 }
 
 const firstTitles = {
