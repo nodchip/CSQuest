@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepTheHostAndEachGuestProtectedTrials} from '../src/workshop-keep-the-host-and-each-guest-protected.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-host-and-each-guest-protected";
+ const trials=[[[["run"],"当番が手入れする所 共用の土台"],[["room:separate","run"],"当番が手入れする所 台と道具を貸す仕掛け"],[["room:office","run"],"当番が手入れする所 管理と受付の通り道"]],[[["run"],"返事 注文を読めた"],[["task:edit","run"],"返事 台帳を書き替える鍵がない"],[["task:deliver","run"],"返事 荷を受け取る鍵がない"],[["key:intake","run"],"返事 荷を受け取れた"]],[[["office","run"],"管理室 開けた"],[["restrict","office","neighbor","read","run"],"管理室 開けない、隣の工房 開けない、注文の台帳 読めた"]],[[["run"],"用意した棚 動く"],[["shelf:other","run"],"隣の棚 道具を動かせない"],[["grant:both","run"],"隣の棚 道具が届いた"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

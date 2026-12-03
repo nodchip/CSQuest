@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopKeepTheHarborLightsAvailableTrials} from '../src/workshop-keep-the-harbor-lights-available.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-harbor-lights-available";
+ const trials=[[[["run"],"航海の結果 途中で消えた"],[["tower:long","run"],"航海の結果 四刻灯った"],[["start:four","run"],"航海の結果 四刻灯った"],[["tower:frequent","run"],"航海の結果 出発できなかった"]],[[["run"],"港が使えない時間 10刻"],[["plan:fast","run"],"港が使えない時間 1刻"],[["plan:prevent","run"],"次に止まるまで 24刻"],[["plan:spare","run"],"港が使えない時間 0刻、元の灯りの修理 10刻"]],[[["run"],"窓口が開いた時間 23／24時間、受けられた注文 970／1000件"],[["stop:busy","run"],"窓口が開いた時間 23／24時間、受けられた注文 910／1000件"]],[[["detect","run"],"返事 東の灯りが応えない"],[["isolate","recover","reopen","run"],"返事 港の案内を再開した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

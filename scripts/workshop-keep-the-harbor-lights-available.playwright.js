@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/灯りが消えても、港の仕事を続けられるようにする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-keep-the-harbor-lights-available-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-keep-the-harbor-lights-available-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare equally available records with different uninterrupted runs";
-   await answer([1]);await mustShow("どの順に止まったかで、中断せずに使える時間が変わります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("可用性と、中断なく使い続ける条件を別々に確認できました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("故障を減らす対策、早く戻す対策、別の処理で続ける対策を比較しました。");await check();
-   await answer([1]);await mustShow("記録を何で数えたかを確認して使い分けられました。");await check();
-   await answer([0]);await mustShow("止まった道具を見つけ、必要な仕事と記録を保つ方式を選びました。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("必要な長さを中断せず"))throw Error('lesson missing');
+   const id="workshop-keep-the-harbor-lights-available",lesson="可用性は観察期間のうちサービスを利用できた割合です",trials=[[[["run"],"航海の結果 途中で消えた"],[["tower:long","run"],"航海の結果 四刻灯った"],[["start:four","run"],"航海の結果 四刻灯った"],[["tower:frequent","run"],"航海の結果 出発できなかった"]],[[["run"],"港が使えない時間 10刻"],[["plan:fast","run"],"港が使えない時間 1刻"],[["plan:prevent","run"],"次に止まるまで 24刻"],[["plan:spare","run"],"港が使えない時間 0刻、元の灯りの修理 10刻"]],[[["run"],"窓口が開いた時間 23／24時間、受けられた注文 970／1000件"],[["stop:busy","run"],"窓口が開いた時間 23／24時間、受けられた注文 910／1000件"]],[[["detect","run"],"返事 東の灯りが応えない"],[["isolate","recover","reopen","run"],"返事 港の案内を再開した"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const initialChecks=await next.locator('li').count();
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(await next.locator('li').count()!==initialChecks-1)throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-keep-the-harbor-lights-available.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("合計で何刻灯るかだけでは、船が出ていいか分からなかったね。出発前に、必要な四刻ぶんを確かめるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
