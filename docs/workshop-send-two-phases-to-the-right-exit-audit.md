@@ -1,13 +1,16 @@
-# 二つの出口で規則を見分けられました
+# 返事の違いで光が出る出口を見分けよう
 
-CS2023 の AR-Quantum を扱う。問い合わせで得た位相を合わせ、規則を見分ける出口を選んだ。
+CS2023 の AR-Quantum を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 変換と測定を照合 | 直接 | 四つの一ビットの符号と、PythonのWalsh変換で三ビットの一定2例、平衡1例の分布を照合。平衡例は001、011、101、111が各1/4。 |
-| 干渉の役割を説明 | 代替 | 符号で返される段階と、振幅を合成して一つの判定を読み出す段階を区別する。 |
+## 検証の根拠
 
-約束を満たす固定規則。実機、一般の問い合わせの費用、自由な説明は評価しない。
+| 場面 | 操作と判定 |
+| --- | --- |
+| 二つの道 | 既存のdeutschTraceで四関数の位相と出口を比較。 |
+| 八つの道 | 三ビットの固定関数から振幅を計算し、一定と均等の出力を照合。 |
+| 読む段階 | 準備、符号付け、合成の前後の000と他の値の個数を比べる。 |
+
+約束付きの固定例。一般の量子計算の高速化や実機での実験は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [IBM Quantum Deutsch–Jozsa](https://eu-de.quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm)

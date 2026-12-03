@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,39 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-add-the-records-without-opening-their-seals"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-add-the-records-without-opening-their-seals-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-add-the-records-without-opening-their-seals-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="verify private aggregation roles and read measured encrypted-computation tradeoffs";
-   await answer([1]);await mustShow("この方法では、計算する係へ復号の鍵を渡さずに進められます。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("元の記録を開かず、同じ合計を作れる分担になりました。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("閉じたまま足し合わせ、許された係で同じ答えを出せました。");await check();
-   await answer([2]);await mustShow("実行する演算を考え、正しく復号できる余裕と記録量を調べました。");
-   await check();
-   await answer([0]);await mustShow("計算の途中と結果を公開するときに守るものを確認できました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("暗号文の容量や計算費用に加え"))throw Error('lesson missing');
+   const id="workshop-add-the-records-without-opening-their-seals",lesson="準同型暗号は復号鍵を計算する係に渡さず、暗号文に処理できます",trials=[[[["run"],"引き受けられる"],[["actor:clerk","job:combine","run"],"引き受けられる"],[["job:open","run"],"別の係に頼む"],[["actor:reader","run"],"引き受けられる"]],[[["run"],"開いた答え 13、8、8、9"],[["op:mul","run"],"開いた答え 36、12、7、0"],[["op:add","wrapping:again","run"],"開いた答え 13、8、8、9"]],[[["run"],"目盛り 45"],[["operation:add","run"],"目盛り 44"],[["operation:mul","run"],"大きさ 196721"]],[[["run"],"外へ届けるもの 13、8、8、9"],[["request:detail","run"],"届ける前に係へ確認する"],[["request:missing","run"],"届ける前に係へ確認する"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-add-the-records-without-opening-their-seals.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("包みをし直すと外の印は変わるのに、開いた数は同じなんだね。届ける前に、頼まれた答えと合っているか見ておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

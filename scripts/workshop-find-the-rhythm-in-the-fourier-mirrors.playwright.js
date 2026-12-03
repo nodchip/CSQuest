@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,58 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-find-the-rhythm-in-the-fourier-mirrors"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-find-the-rhythm-in-the-fourier-mirrors-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-find-the-rhythm-in-the-fourier-mirrors-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="trace inverse QFT and verify samples from a fixed order";
-   await answer([0]);await mustShow("変換後に測る位置と、元の振幅の位置は違います。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([1]);await mustShow("元の間隔と、測定しやすい番号の関係を比べられました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("模型のどこで逆QFTが働くかを追えました。");await check();
-   await answer([2]);await mustShow("四つの候補のうち、使える記録を選べました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("元の余りの規則で周期を確かめます"))throw Error('lesson missing');
+   const id="workshop-find-the-rhythm-in-the-fourier-mirrors",lesson="逆量子フーリエ変換の模型は、位置の振幅に複素位相を掛けて合成し、その絶対値の二乗を確率にします",trials=[[[["run"],"0（25%）、4（25%）、8（25%）、12（25%）"],[["offset:1","run"],"最初に光のある札 1、5、9、13"],[["offset:0","spacing:wide","run"],"0（37.5%）、5（23.36%）、11（23.36%）"]],[[["run"],"札を置いた番号 0、3、6、9、12、15"],[["stage:after","run"],"5番で重なった光の成分"],[["stage:record","run"],"5番に出る割合 23.36%"]],[[["run"],"調べる間隔 1"],[["number:4","run"],"使える候補"],[["number:8","run"],"重ねた結果の余り 4"],[["number:12","run"],"使える候補"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===0){
+      const canvas=p.locator('figure').filter({hasText:'十六枚の鏡に出る光の割合'}).locator('canvas');
+      const bars=await canvas.evaluate(node=>{
+       const pixels=node.getContext('2d').getImageData(0,15,node.width,node.height-45).data;
+       for(let cursor=0;cursor<pixels.length;cursor+=4){
+        if(pixels[cursor+3]&&pixels[cursor]<180&&pixels[cursor+1]<180&&pixels[cursor+2]<185)return true;
+       }
+       return false;
+      });
+      if(!bars)throw Error('observed distribution bars are missing');
+     }
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-find-the-rhythm-in-the-fourier-mirrors.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("光った鏡の番号がそのまま間隔というわけじゃなかったね。いくつかの札を元の並びで試してから、帳面に書こう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

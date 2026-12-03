@@ -1,13 +1,16 @@
-# 機密の仕事を分けて運べるようになりました
+# 人に見せない仕事を頼める台を選ぼう
 
-CS2023 の AR-Security を扱う。内部の共用と保護を把握し、確認できる設定と通常の仕事で計算台を選んだ。
+CS2023 の AR-Security を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 保護設定と業務の条件 | 直接 | 機器が更新済み、機密作業を分離、点検を記録し、p95が12 ms以下という条件をPythonで照合した。四つの架空構成で11 msの一案だけが満たす。 |
-| 更新・分離・観察の役割 | 代替 | 機種とOSの保護設定、資源の配置、通常入力の結果と性能を何で確認するか選択する。 |
+## 検証の根拠
 
-固定の運用方針と架空の通常作業の時間。実プロセッサーの内部状態や攻撃、対策の回避や再現、実機での効果・性能、安全性の証明は評価しない。
+| 場面 | 操作と判定 |
+| --- | --- |
+| 結果と内部 | 同じ合計を計算し、模型で共用資源の記録を確認する。 |
+| 選定 | 百件の完了時刻の95パーセンタイルを計算し、更新・分離・期限を同時に照合する。 |
+| 再点検 | 配置変更、混雑で変わる条件を比較する。 |
+
+防御の条件を確認する固定模型。実際の隔離、機器固有の共有資源、実機の性能は測定しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Intel Configuring Workloads for Microarchitectural and Side Channel Security](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/best-practices/securing-workloads-against-side-channel-methods.html)

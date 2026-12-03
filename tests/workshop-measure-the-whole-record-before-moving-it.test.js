@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {wholeRecordBeforeMoving} from '../src/workshop-measure-the-whole-record-before-moving-it.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-the-whole-record-before-moving-it";
+ const trials=[[[["run"],"読んだ数 23、26、29、32"],[["request:right","run"],"読んだ数 41、44"],[["request:past","run"],"札の点検 止めた"],[["request:write","run"],"札の点検 止めた"]],[[["run"],"読んだ数 44、47"],[["rule:pass","run"],"札の点検 止めた"],[["request:long","run"],"札の点検 止めた"]],[[["run"],"見えた数 35"],[["slot:10","run"],"見えた数 41"],[["pass:narrow","slot:8","run"],"見えた数 35"],[["slot:10","run"],"札の点検 止めた"],[["pass:blank","slot:8","run"],"札の点検 止めた"]],[[["run"],"今日の番号8と照合 一致"],[["pick:wrong","run"],"読んだ数 38"],[["pick:old","run"],"読んだ数 39"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

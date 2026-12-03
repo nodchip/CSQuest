@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {oneLightMarkTwoPaths} from '../src/workshop-send-one-light-mark-through-two-paths.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-one-light-mark-through-two-paths";
+ const trials=[[[["run"],"記録した回数 1"],[["trial:10","run"],"記録した回数 10"]],[[["run"],"出口1の出やすさ 100%"],[["phase:45","run"],"出口1の出やすさ 85.36%"],[["phase:90","run"],"出口1の出やすさ 50%"],[["phase:180","run"],"出口2の出やすさ 100%"]],[[["phase:90","run"],"出口1の出やすさ 50%"],[["count:1000","run"],"出口1の出やすさ 50%"],[["phase:45","run"],"出口1の出やすさ 85.36%"]],[[["run"],"出口1の出やすさ 100%"],[["mark:marked","run"],"出口2の出やすさ 50%"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

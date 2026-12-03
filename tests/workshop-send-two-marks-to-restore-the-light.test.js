@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {restoreLightTwoMarks} from '../src/workshop-send-two-marks-to-restore-the-light.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-two-marks-to-restore-the-light";
+ const trials=[[[["run"],"似かより方 0.707107"],[["work:after","run"],"似かより方 0.5"]],[[["run"],"送り手の光と照合 同じ"],[["source:one","symbol:b","run"],"送り手の光と照合 違う"],[["apply:swap","run"],"送り手の光と照合 同じ"],[["source:plus","symbol:c","apply:turn","run"],"送り手の光と照合 同じ"],[["source:minus","symbol:d","apply:both","run"],"送り手の光と照合 同じ"]],[[["run"],"送り手の光 元の光がある"],[["stage:waiting","run"],"受け手の門 二つの印を待つ"],[["stage:received","run"],"受け手の光 元の光と同じ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

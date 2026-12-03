@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pairedMarksTwoTowers} from '../src/workshop-compare-the-paired-marks-from-two-towers.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-the-paired-marks-from-two-towers";
+ const trials=[[[["run"],"同じ印が出る割合 100%"],[["view:diagonal","run"],"同じ印が出る割合 100%"],[["origin:minus","run"],"違う印が出る割合 100%"],[["view:straight","run"],"同じ印が出る割合 100%"],[["origin:swap","run"],"違う印が出る割合 100%"],[["view:diagonal","run"],"同じ印が出る割合 100%"],[["origin:swapMinus","run"],"違う印が出る割合 100%"],[["view:straight","run"],"違う印が出る割合 100%"]],[[["run"],"札だけの十六通りを比べた上限 75%"],[["bob:b","run"],"鐘が鳴る割合 100%"],[["alice:b","run"],"鐘が鳴る割合 0%"],[["bob:a","run"],"鐘が鳴る割合 100%"],[["mode:bell","run"],"四組を同じ頻度で選んだ平均 85.36%"],[["bob:b","run"],"違う印で鐘"],[["alice:a","run"],"鐘が鳴る割合 85.36%"],[["bob:a","run"],"鐘が鳴る割合 85.36%"]],[[["run"],"持ち寄って同じ印だった割合 100%"],[["left:tilted","run"],"持ち寄って同じ印だった割合 50%"],[["left:flip","run"],"持ち寄って同じ印だった割合 0%"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

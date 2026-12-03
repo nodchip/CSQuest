@@ -1,13 +1,16 @@
-# 三つのゲートで光の答えを選べました
+# 三種類の門で光が届く出口を変えよう
 
-CS2023 の AR-Quantum を扱う。三つのゲートの作用を使って振幅を順に変え、複素数でも最後の結果を確かめた。
+CS2023 の AR-Quantum を扱う。
 
-| 場面 | 操作と判定 | 根拠 |
-| --- | --- | --- |
-| 複素振幅を独立照合 | 直接 | Pythonの行列積で3/5、4i/5への各ゲートの作用、確率和と二回適用を確認。入力0のH→Z→Hは1、H→X→Hは0と照合した。 |
-| 操作順を読む | 直接 | 三種類の有限の操作列から、途中の位相と最後の測定の関係を選ぶ。 |
+## 検証の根拠
 
-三種類の理想ゲートと固定入力。任意回路を選ぶ能力、物理実装、雑音、一般の行列計算の自由記述は評価しない。
+| 場面 | 操作と判定 |
+| --- | --- |
+| 一つの門 | X、Z、Hを実部・虚部に作用させ、振幅と確率を示す。 |
+| 組立て | HH、HXH、HZHを並べ、最後の分布で照合。 |
+| 逆操作 | 各門を同じ複素状態に一度・二度作用させて比較。 |
+
+固定の一量子ビットで理想ゲートを扱う。量子機器への配線、計測や任意回路の性能は評価しない。
 
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [IBM Quantum Single Systems](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information)

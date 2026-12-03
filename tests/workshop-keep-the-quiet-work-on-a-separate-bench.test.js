@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {quietWorkSeparateBench} from '../src/workshop-keep-the-quiet-work-on-a-separate-bench.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-keep-the-quiet-work-on-a-separate-bench";
+ const trials=[[[["run"],"隣の組と同じ作業台"],[["route:private","run"],"留め具を用意する棚 両方の台が共用"]],[[["run"],"九十五件が終わった刻 8"],[["bench:renewed","run"],"注文を預けられるか 条件が揃わない"],[["bench:ready","run"],"注文を預けられるか 預けられる"],[["bench:busy","run"],"九十五件が終わった刻 13"]],[[["run"],"約束を守れる"],[["event:move","run"],"割当て 共用"],[["event:busy","run"],"予定の時間 13"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

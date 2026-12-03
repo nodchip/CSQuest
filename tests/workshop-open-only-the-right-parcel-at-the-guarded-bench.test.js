@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parcelAtGuardedBench} from '../src/workshop-open-only-the-right-parcel-at-the-guarded-bench.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-open-only-the-right-parcel-at-the-guarded-bench";
+ const trials=[[[["run"],"帳面との照合 引き受けられる"],[["report:room","run"],"帳面との照合 保留"],[["report:tool","run"],"確認した道具 青印の道具"],[["report:role","run"],"確認した係 控え係"]],[[["run"],"工房の答え 13"],[["input:type","run"],"数字でない札がある"],[["input:size","run"],"札は三枚必要"],[["input:range","run"],"0から10を超える札がある"]],[[["run"],"外へ返せるもの 13"],[["request:detail","run"],"外へ返せるもの 渡さない"],[["request:notes","run"],"外へ返せるもの 渡さない"],[["request:sum","who:visitor","run"],"外へ返せるもの 渡さない"]],[[["run"],"外へ返す答え 13"],[["weakness:desk","run"],"台の確認 保留"],[["weakness:recipe","run"],"数字でない札がある"],[["weakness:reply","run"],"外へ返す答え 渡さない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ruleHiddenInPairedTiles} from '../src/workshop-read-the-rule-hidden-in-the-paired-tiles.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-read-the-rule-hidden-in-the-paired-tiles";
+ const trials=[[[["place:1000","run"],"返事の印 1"],[["place:0100","run"],"返事の印 0"],[["place:0010","run"],"返事の印 1"],[["place:0001","run"],"返事の印 1"]],[[["run"],"一つの札に出る割合 6.25%"],[["stage:phase","run"],"一つの札に出る割合 6.25%"],[["stage:final","run"],"光が届く札 1011"]],[[["run"],"残った違いの候補数 7"],[["observe:one","run"],"残った違いの候補数 3"],[["observe:repeat","run"],"残った違いの候補数 3"],[["observe:full","run"],"違いの候補 101"],[["door:B","run"],"違いの候補 011"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

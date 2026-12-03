@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {turnGlassMeasureQubit} from '../src/workshop-turn-the-glass-to-measure-a-qubit.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-turn-the-glass-to-measure-a-qubit";
+ const trials=[[[["run"],"横に出る割合 100%"],[["light:a","run"],"横に出る割合 75%"],[["light:b","run"],"縦に出る割合 25%"]],[[["run"],"一つ目に出る割合 75%"],[["basis:diagonal","run"],"一つ目に出る割合 50%"],[["light:b","run"],"一つ目に出る割合 93.3%"],[["basis:straight","run"],"一つ目に出る割合 75%"]],[[["run"],"一つ目に出る割合 100%"],[["basis:diagonal","run"],"一つ目に出る割合 50%"],[["light:r","basis:straight","run"],"一つ目に出る割合 50%"],[["basis:circle","run"],"一つ目に出る割合 100%"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-compare-the-paired-marks-from-two-towers"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-compare-the-paired-marks-from-two-towers-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-compare-the-paired-marks-from-two-towers-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="compare Bell-state joint correlations and no-signalling marginals";
-   await answer([0]);await mustShow("Φ＋とΦ−のZの相関は同じです。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(0).click();
-   await answer([2]);await mustShow("同じ型の状態を繰り返し準備し、二通りの相関を見分けられました。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("四組の両方の結果を比べ、古典の局所的な規則と違う相関を確認しました。");await check();
-   await answer([1]);await mustShow("相関と片方だけが受け取れる情報を区別できました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("もう片方だけが見られる分布を変えて知らせを送ることはできません"))throw Error('lesson missing');
+   const id="workshop-compare-the-paired-marks-from-two-towers",lesson="四つのベル状態は双方をZまたはX基底で測った相関の組み合わせで区別できます",trials=[[[["run"],"同じ印が出る割合 100%"],[["view:diagonal","run"],"同じ印が出る割合 100%"],[["origin:minus","run"],"違う印が出る割合 100%"],[["view:straight","run"],"同じ印が出る割合 100%"],[["origin:swap","run"],"違う印が出る割合 100%"],[["view:diagonal","run"],"同じ印が出る割合 100%"],[["origin:swapMinus","run"],"違う印が出る割合 100%"],[["view:straight","run"],"違う印が出る割合 100%"]],[[["run"],"札だけの十六通りを比べた上限 75%"],[["bob:b","run"],"鐘が鳴る割合 100%"],[["alice:b","run"],"鐘が鳴る割合 0%"],[["bob:a","run"],"鐘が鳴る割合 100%"],[["mode:bell","run"],"四組を同じ頻度で選んだ平均 85.36%"],[["bob:b","run"],"違う印で鐘"],[["alice:a","run"],"鐘が鳴る割合 85.36%"],[["bob:a","run"],"鐘が鳴る割合 85.36%"]],[[["run"],"持ち寄って同じ印だった割合 100%"],[["left:tilted","run"],"持ち寄って同じ印だった割合 50%"],[["left:flip","run"],"持ち寄って同じ印だった割合 0%"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-the-paired-marks-from-two-towers.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("右の塔で出た印の割合は変わらなくても、両方そろえて見ると違ったね。向きを書いた札も一緒に送ろう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {twoPhasesRightExit} from '../src/workshop-send-two-phases-to-the-right-exit.js';
@@ -26,4 +27,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-send-two-phases-to-the-right-exit";
+ const trials=[[[["run"],"出口0と出口1の割合 100%、0%"],[["rule:B","run"],"0%、100%"],[["rule:C","run"],"0%、100%"],[["rule:D","run"],"100%、0%"]],[[["run"],"000に出る割合 100%"],[["rule:one","run"],"000に出る割合 100%"],[["rule:half","run"],"ほかに光が出る場所 001、011、101、111"]],[[["run"],"000に出る割合 12.5%"],[["stage:reversed","run"],"000に出る割合 12.5%"],[["stage:combine","run"],"光が姿を見せる出口の数 4"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

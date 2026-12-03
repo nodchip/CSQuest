@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,37 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.locator('[data-board-quest="workshop-turn-three-gates-to-guide-the-light"]');
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-turn-three-gates-to-guide-the-light-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-turn-three-gates-to-guide-the-light-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="trace X Z H gates, complex amplitudes, and interference";
-   await answer([1]);await mustShow("Xは振幅の場所を交換し、Zは1の振幅の符号を反転します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("三つのゲートが二つの振幅に行う変化を見分けられました。");await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("途中の符号の違いを、最後の測定で読み取れました。");await check();
-   await answer([1]);await mustShow("複素数を含む入力で、三つのゲートの規則と逆操作を確かめられました。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("ゲートは並べた順に作用し"))throw Error('lesson missing');
+   const id="workshop-turn-three-gates-to-guide-the-light",lesson="Xゲートは振幅を交換、Zゲートは|1⟩の振幅の符号を変え、Hゲートは和と差を作ります",trials=[[[["run"],"出た印の割合 64%、36%"],[["gate:reverse","run"],"出た印の割合 36%、64%"],[["gate:join","run"],"出た印の割合 98%、2%"]],[[["join","join","run"],"出た印の割合 100%、0%"],[["clear","join","cross","join","run"],"出た印の割合 100%、0%"],[["clear","join","reverse","join","run"],"出た印の割合 0%、100%"]],[[["run"],"出た印の割合 64%、36%"],[["count:2","run"],"はじめの光に戻ったか 戻った"],[["gate:reverse","count:1","run"],"はじめの光に戻ったか 変わった"],[["count:2","run"],"はじめの光に戻ったか 戻った"],[["gate:join","count:1","run"],"出た印の割合 50%、50%"],[["count:2","run"],"はじめの光に戻ったか 戻った"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-turn-three-gates-to-guide-the-light.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("片方の向きだけを逆にする門は、直後の出やすさを変えないことがあるね。でも次の門を通すと、出口まで入れ替わったよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
