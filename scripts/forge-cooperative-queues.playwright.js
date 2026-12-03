@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -50,7 +50,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('3 / 8'))throw Error('lost notification accepted');
    await choose([0,1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('compare-and-wait selection not restored');
-   await trial();await claim('0 人','EAGAIN','Ｂは待たずに戻り');await check();
+   await trial();await claim('0 人','もう空いたと案内された','Ｂは待たずに戻り');await check();
    await choose([0]);await trial();await claim('通知された人数は 1 人','Ｂは取れなかった');await check();
    await choose([1]);await trial();await claim('移動 118','移動 60');await check();
    await choose([2]);await trial();await claim('Ａの残りを送ります','Ｂの到着は時刻 2');await check();
@@ -61,6 +61,9 @@ async page=>{
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('協調スケジューリング'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('FUTEX_WAIT'))throw Error('the name of the real operation is missing after completion');
+   await p.locator('#success-dialog summary').click();
+   await p.getByRole('link',{name:'FUTEX_WAIT（Linux man-pages）',exact:true}).waitFor();
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

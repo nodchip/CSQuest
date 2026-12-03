@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,45 +31,47 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/渡し舟の受付の試作を組み立て、満員のときに何が必要か確かめよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const mockup=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u6e80\u54e1\u306e\u4fbf\u3067\u8a66\u3059'})});
-   const checkFull=()=>mockup.getByRole('button',{name:'\u6e80\u54e1\u306e\u4fbf\u3067\u8a66\u3059'}).click();
-   await checkFull();
-   if(await mockup.getByRole('status').textContent()!=='\u6e80\u54e1\u3067\u3059\u3002')throw Error('mockup initially includes a part never selected');
-   await mockup.getByRole('button',{name:'\u6b21\u306e\u4fbf\u306e\u8868\u793a\u3092\u7d44\u307f\u8fbc\u3080'}).focus();
-   await p.keyboard.press('Space');
-   await checkFull();
-   if(!(await mockup.getByRole('status').textContent()).includes('\u6b21\u306e\u4fbf\u306f16\u6642'))throw Error('added requirement is missing at capacity');
-   await mockup.getByRole('button',{name:'\u7a7a\u304d\u306e\u3042\u308b\u4fbf\u3067\u8a66\u3059'}).click();
-   if(!(await mockup.getByRole('status').textContent()).includes('\u7a7a\u304d\u304c1\u5e2d\u6e1b\u308a\u307e\u3057\u305f'))throw Error('adding the alternate route changed regular reservation');
-   await answer([1]);await mustShow("見た目と、必要な動作ができることを区別します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("試作は、要件に必要な動作と結果を小さく組み合わせて試します。正常と例外を確かめると、記録されていなかった必要も見つけられます。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("試作の評価は、要件が満たせたかだけでなく、新しい要件を集める手段にもなります。変更を記録して次の試作を確かめます。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("試作は、考えた要件が利用者の目的を満たすか調べ、未確認だった必要を集める道具です"))throw Error('lesson missing');
+   const id="workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement",lesson="プロトタイプは、実装前に要求と操作経路を利用者と確認する手段です",trials=[[[["run"],"予約の札を一枚受け取った"],[["boat:full","run"],"満員だと分かったが次が見えない"],[["page:next","run"],"次の便の空きを確かめられた"],[["boat:none","run"],"どこで調べ直せるか分からない"],[["page:leave","run"],"後から調べ直せると分かって帰れた"]],[[["run"],"空きがある時に予約できることだけ試した"],[["plan:all","run"],"満員でもどこに戻るかまで試した"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("次の便を見せるだけでは、その便もいっぱいの人は困ったね。今日は終えて、あとで調べ直す道も作れたよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkReservationRequirementProperties} from '../src/workshop-check-whether-reservation-requirements-are-consistent-and-testable.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-check-whether-reservation-requirements-are-consistent-and-testable";
+ const trials=[[[["run"],"残っていた一席を渡した"],[["seat:full","run"],"受ける約束と断る約束が重なった"],[["promise:fix","run"],"空きを変えず、次の便を示した"]],[[["run"],"どの時間や場所でよいか決めていない"],[["promise:time","run"],"4分後に知らせが届いた"],[["path:cut","sign:map","run"],"紙が読めるという決まりは満たしていない"],[["sign:paper","run"],"紙で別の船着き場を示した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

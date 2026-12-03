@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {userStoryOrUseCaseTradeoff} from '../src/workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case";
+ const trials=[[[["run"],"この札から始められる"],[["ask:steps","run"],"別の札も見ないと決められない"],[["note:steps","run"],"別の便を選び直す順が分かる"],[["ask:checked","note:checked","run"],"試した後の残席と、見せる便を確認できる"]],[[["run"],"古い空きで満員の便に進んでしまった"],[["ledger:fresh","run"],"次の便を見られた"],[["action:leave","run"],"申し込みはここで終わった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

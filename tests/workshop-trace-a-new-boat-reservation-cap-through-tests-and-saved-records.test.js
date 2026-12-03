@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {traceReservationRequirementChange} from '../src/workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records";
+ const trials=[[[["run"],"新しく2席受け付けた"],[["rule:ledger","run"],"2席の新しい申し込みを断った"],[["ticket:one","run"],"新しく1席受け付けた"],[["ticket:old","run"],"古い控えはそのまま読める"]],[[["run"],"札には2席とあるが申し込みを断られた"],[["plan:both","run"],"2席の札を受け取った"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,43 +31,64 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ札を一覧と索引で探し、測った時間を図にしよう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="observe";
-   const measure=p.locator('#new-reference figure').filter({has:p.getByRole('button',{name:'\u540c\u3058\u5165\u529b\u30672\u65b9\u5f0f\u3092\u6e2c\u308b'})});
-   await measure.getByRole('button',{name:'\u540c\u3058\u5165\u529b\u30672\u65b9\u5f0f\u3092\u6e2c\u308b'}).focus();
-   await p.keyboard.press('Space');
-   await p.waitForFunction(value=>[...document.querySelectorAll('#new-reference [role="status"]')].some(node=>node.textContent.includes(value)),'8\u56de\u305a\u3064\u5b8c\u4e86\u3002\u3069\u3061\u3089\u3082\u5404\u56de1024\u4ef6',{timeout:7000});
-   if(await measure.locator('table tbody tr').count()!==9)throw Error('benchmark data table does not contain eight runs and a median');
-   if(!await measure.locator('canvas').isVisible())throw Error('benchmark graph is missing');
-   const median=await measure.locator('table tbody tr').last().innerText();
-   if(!median.includes('\u4e2d\u592e\u5024')||!/\d+\.\d{3}/.test(median))throw Error('benchmark lacks measured median');
-   await answer([1]);await mustShow("仕事や件数をそろえて解釈します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("指標と測定範囲を決め、同じ仕事をしたと確認します。索引を作る時間や記憶量も別の比較項目です。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("結果は繰り返しと中央値、測定条件を併記します。軸や単位をそろえ、測っていない部分も記録します。");await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("性能を比べるには、同じ仕事ができたことを確認し、時間や件数など指標と測定範囲を決めます"))throw Error('lesson missing');
+   const id="workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work",lesson="線形探索と索引検索では、同じ入力に対して結果の一致を確かめます",trials=[[[["run"],"同じ番号の札が見つかった枚数 8枚"],[["method:index","run"],"棚または控えを見た回数 16回"],[["batch:large","run"],"同じ番号の札が見つかった枚数 16枚"],[["method:scan","run"],"渡した伝票 32枚"]],[[["run"],"場所の控えを作るために読む札 0"],[["setup:with","run"],"場所の控えを作るために読む札 128"],[["runs:eight","run"],"数えた仕事で控えを使う台が読んだ回数 256"]]];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    if(i===1){
+     const measure=p.locator('figure').filter({has:p.getByRole('button',{name:'同じ伝票で二つの台を測る'})});
+     await measure.getByRole('button').focus();
+     await p.keyboard.press('Space');
+     await measure.getByRole('status').filter({hasText:'どちらも各回1,024枚を見つけました'}).waitFor();
+     if(await measure.locator('table tbody tr').count()!==9)throw Error('benchmark is missing runs or median');
+     if(!await measure.locator('canvas').isVisible())throw Error('the measured comparison is not charted');
+     const median=await measure.locator('table tbody tr').last().innerText();
+     if(!median.includes('中央値')||!/\d+\.\d{3}/.test(median))throw Error('the measured median is missing');
+    }
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
+   await citations.locator('summary').click();
+   for(const [label,href] of [["高精度な時間計測（W3C）","https://www.w3.org/TR/hr-time/"]]){
+    const link=citations.getByRole('link',{name:label,exact:true});
+    await link.waitFor();
+    if(await link.getAttribute('href')!==href)throw Error('lesson source is missing');
+   }
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("控えで探す時は、先に札の場所を書いておく仕事があったね。どの仕事も含めて数えたか、結果に残しておこう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

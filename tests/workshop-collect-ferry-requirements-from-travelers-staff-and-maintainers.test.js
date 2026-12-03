@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {elicitFerryRequirementsFromSources} from '../src/workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers";
+ const trials=[[[["run"],"どこに座れるか聞きたい"],[["person:clerk","run"],"桟橋に並ぶ人がいる"],[["person:keeper","run"],"台帳を直す人が決まっていない"]],[[["run"],"何人が答えたか分かる"],[["method:talk","run"],"どうして桟橋に並んだか本人に聞けた"],[["method:see","run"],"人の後ろに隠れる時刻が分かった"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

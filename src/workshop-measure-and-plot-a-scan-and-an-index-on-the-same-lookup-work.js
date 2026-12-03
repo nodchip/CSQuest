@@ -12,14 +12,14 @@ export const benchmarkScanAndIndexedLookup={
 import {drawNoticeLogicTable} from './garden-notice-logic.js';
 
 export function drawLookupBenchmark(container,plot){
- drawNoticeLogicTable(container,plot);
+ if(plot)drawNoticeLogicTable(container,plot);
  const figure=document.createElement('figure');
  figure.className='garden-output-example';
  const caption=document.createElement('figcaption');
- caption.textContent='一覧と索引を各8回計測します。右に長いほど時間がかかります。表にも同じ回の値が出ます。';
+ caption.textContent='棚を端から見る台と、場所の控えを読む台を8回ずつ測れます。図が右に長いほど時間がかかりました。表にも同じ時間が出ます。';
  const action=document.createElement('button');
  action.type='button';
- action.textContent='同じ入力で2方式を測る';
+ action.textContent='同じ伝票で二つの台を測る';
  const status=document.createElement('p');
  status.setAttribute('role','status');
  const results=document.createElement('div');
@@ -56,7 +56,7 @@ export function drawLookupBenchmark(container,plot){
   if(running)return;
   running=true;
   action.setAttribute('aria-disabled','true');
-  status.textContent='検索を測っています。';
+ status.textContent='札を探す時間を測っています。';
   results.replaceChildren();
   canvas.hidden=true;
   try{
@@ -84,10 +84,10 @@ export function drawLookupBenchmark(container,plot){
    plotRuns(values);
    const rows=values.map(([scan,indexed],i)=>[String(i+1),scan.toFixed(3),indexed.toFixed(3)]);
    rows.push(['中央値',...work.map((_,i)=>meanOfMiddle(values.map(row=>row[i])).toFixed(3))]);
-   drawNoticeLogicTable(results,{caption:'各回の検索時間。図は各回の上が一覧、下が索引。',columns:['回','一覧（ms）','索引（ms）'],rows});
-   status.textContent='8回ずつ完了。どちらも各回1024件を見つけました。索引の準備時間は含めていません。';
+   drawNoticeLogicTable(results,{caption:'札を探す時間。図は各回の上が棚、下が場所の控え。',columns:['回','棚（ミリ秒）','場所の控え（ミリ秒）'],rows});
+   status.textContent='8回ずつ測り、どちらも各回1,024枚を見つけました。場所の控えを作る時間は別です。';
   }catch{
-   status.textContent='計測を完了できませんでした。上の記録から条件を確認できます。';
+   status.textContent='時間を測れませんでした。表で、札を読んだ回数は確認できます。';
   }finally{
    running=false;
    action.removeAttribute('aria-disabled');

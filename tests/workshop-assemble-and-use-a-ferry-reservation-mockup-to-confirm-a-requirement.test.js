@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prototypeFerrySeatsForRequirements} from '../src/workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement";
+ const trials=[[[["run"],"予約の札を一枚受け取った"],[["boat:full","run"],"満員だと分かったが次が見えない"],[["page:next","run"],"次の便の空きを確かめられた"],[["boat:none","run"],"どこで調べ直せるか分からない"],[["page:leave","run"],"後から調べ直せると分かって帰れた"]],[[["run"],"空きがある時に予約できることだけ試した"],[["plan:all","run"],"満員でもどこに戻るかまで試した"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

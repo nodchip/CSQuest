@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {benchmarkScanAndIndexedLookup} from '../src/workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work";
+ const trials=[[[["run"],"同じ番号の札が見つかった枚数 8枚"],[["method:index","run"],"棚または控えを見た回数 16回"],[["batch:large","run"],"同じ番号の札が見つかった枚数 16枚"],[["method:scan","run"],"渡した伝票 32枚"]],[[["run"],"場所の控えを作るために読む札 0"],[["setup:with","run"],"場所の控えを作るために読む札 128"],[["runs:eight","run"],"数えた仕事で控えを使う台が読んだ回数 256"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });

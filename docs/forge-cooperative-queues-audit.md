@@ -9,6 +9,8 @@
 
 代替評価では、四つの新しい場面で制約に合う順を選んで結果を確かめる。任意の問題への適用や自由な説明は評価外。装置・回線・受付の処理時間は固定し、回線の各札は等長とする。待機と起床は具体的な割込み順に絞り、実際の Linux の実行、低レベルのメモリ順序、あらゆる割込み順に対する排他の証明は評価外。
 
+道具の札を読み、鐘を待つ場面として表示する。Linux の操作名と戻り値の意味、一次資料は達成後に確認できる。
+
 - 出典は [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)、[Python asyncio のタスクと協調型スケジューリング](https://docs.python.org/3/library/asyncio-task.html#task-object)、[Linux futex](https://man7.org/linux/man-pages/man2/futex.2.html)、[FUTEX_WAIT](https://man7.org/linux/man-pages/man2/FUTEX_WAIT.2const.html) と [FUTEX_WAKE](https://man7.org/linux/man-pages/man2/FUTEX_WAKE.2const.html)。
 - `tests/forge-cooperative-queues.test.js` は時刻、取りこぼしと再取得の４通り、ディスクの移動、送信順、担当と前後関係、受付の順と時刻、誤選択を検査した。
 - 2026-11-27、ローカルの Edge で幅213・390・1200pxを確認した。途中で譲らない操作、通知を取りこぼす操作、乙を待たせすぎる規則を差し戻し、全８段階を進めた。キーボードでの試行、待ち方の選択の途中保存、達成ダイアログと結末絵、達成後の再開を検査した。 `scripts/forge-cooperative-queues.playwright.js`

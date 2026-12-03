@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prioritizeEarlyRequirementRiskReduction} from '../src/workshop-schedule-early-tests-for-the-riskiest-route-requirements.js';
@@ -25,4 +26,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-schedule-early-tests-for-the-riskiest-route-requirements";
+ const trials=[[[["weather","run"],"門が閉まった日にどうなるか未確認"],[["origin","paint","weather","run"],"絵を仕上げてから前の案内が危ないと分かった"],[["reset","origin","weather","paint","deliver","run"],"広場で受け付けまで試せた"]],[[["run"],"閉まった西門へ向かった"],[["plan:time","run"],"西門には向かわなかった"],[["record:fresh","run"],"西門は閉鎖。東門へ"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
