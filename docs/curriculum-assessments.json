@@ -269,7 +269,7 @@
       }
     },
     "OS-Memory:トピック:KA Core:1": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-os-memory-address.md",
       "row_sha256": "e601e220e218c8de8c529eae13d085c91b9eaebae03478f8126b8b0d2c5706ee",
@@ -279,11 +279,12 @@
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
         "src/workshop-find-where-each-page-is-kept.js": "1a2c3771d2f561aa08fa85fdbac1da9a09d3a40f3f6a57447548c3eb76670efc",
-        "tests/workshop-find-where-each-page-is-kept.test.js": "57128acd0a180f9cc952cf584c446112354b151963e56f4c4fd8574bb2e9f216"
+        "tests/workshop-find-where-each-page-is-kept.test.js": "ba1d82deacb346ebb588548519250120b30037912859f1f536ebe8a2b0763757",
+        "src/workshop-page-shelves.js": "b01c246996572d1d9efcfe2cad7a2ee3e7d77bf09dc81c54c56a30205bc4dc59"
       }
     },
     "OS-Memory:トピック:KA Core:3": {
-      "date": "2026-11-28",
+      "date": "2026-12-03",
       "status": "検証済み",
       "document": "docs/curriculum-assessment-os-memory-address.md",
       "row_sha256": "896abc004f86bc69c0454c1d038c921e49dd6cd76355aa37527a94b4ba7eeb68",
@@ -293,7 +294,8 @@
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
         "src/workshop-find-where-each-page-is-kept.js": "1a2c3771d2f561aa08fa85fdbac1da9a09d3a40f3f6a57447548c3eb76670efc",
-        "tests/workshop-find-where-each-page-is-kept.test.js": "57128acd0a180f9cc952cf584c446112354b151963e56f4c4fd8574bb2e9f216"
+        "tests/workshop-find-where-each-page-is-kept.test.js": "ba1d82deacb346ebb588548519250120b30037912859f1f536ebe8a2b0763757",
+        "src/workshop-page-shelves.js": "b01c246996572d1d9efcfe2cad7a2ee3e7d77bf09dc81c54c56a30205bc4dc59"
       }
     },
     "AL-SEP:トピック:KA Core:8": {

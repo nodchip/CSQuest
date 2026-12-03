@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopFindWhereEachPageIsKeptTrials} from '../src/workshop-find-where-each-page-is-kept.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-find-where-each-page-is-kept";
+ const trials=[[[["run"],"棚の通し番号 803"],[["place:302","run"],"棚の通し番号 814"],[["person:west","place:291","run"],"棚の通し番号 1315"]],[[["a-write","b-read","b-write","a-read","run"],"西が読んだ数 0"],[["shared","a-write","b-read","b-write","a-read","run"],"東が読んだ数 3"]],[[["write1","write2","run"],"二枚目の数 1"],[["seal","write1","write2","read2","run"],"二枚目の返事 読めるが書けない"]],[[["read","run"],"置き場所 棚の案内で調べた"],[["read","run"],"中身 控えを使った"],[["clear","read","run"],"中身 棚から読み直した"],[["missing","read","run"],"中身 まだ棚にない"],[["seal","write","run"],"中身 書く許しがない"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
