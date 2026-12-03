@@ -97,12 +97,9 @@ import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
-import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
-import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
-import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
@@ -5862,12 +5859,6 @@ const operationTrials={
  'sep-guide-identity-registration-access':{button:'guide-identity-registration-trial',label:'アクセシビリティと包摂を見分ける',success:'会場や道具を使えるかと、活動の中で意見が届くかを別に確かめられました。',run:guideIdentityRegistrationTrials.access.run,reference:guideIdentityRegistrationTrials.access.reference,draw:drawNoticeLogicTable},
  'sep-guide-identity-registration-release':{button:'guide-identity-registration-trial',label:'次の集いで確かめることを決める',success:'参加する人と、受付で困った時に変えられる手段を確かめることになりました。',run:guideIdentityRegistrationTrials.release.run,reference:guideIdentityRegistrationTrials.release.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-attention-consent-attention':{button:'guide-attention-consent-trial',label:'掲示と広告の役割を調べる',success:'急ぐ知らせと、広告を分けて並べる理由を確認しました。',run:guideAttentionConsentTrials.attention.run},
- 'sep-guide-attention-consent-purpose':{button:'guide-attention-consent-trial',label:'目的ごとに使う記録を確かめる',success:'目的ごとに、どんな記録が要るかを決められました。',run:guideAttentionConsentTrials.purpose.run,reference:guideAttentionConsentTrials.purpose.reference,draw:drawNoticeLogicTable},
- 'sep-guide-attention-consent-terms':{button:'guide-attention-consent-trial',label:'分かりやすい条件を選ぶ',success:'住民が理由を知ってから選べる説明になりました。',run:guideAttentionConsentTrials.terms.run,reference:guideAttentionConsentTrials.terms.reference,draw:drawNoticeLogicTable},
- 'sep-guide-attention-consent-measure':{button:'guide-attention-consent-trial',label:'試した結果を読み比べる',success:'希望や理解を確かめるためには、許可の件数以外の記録も必要だと分かりました。',run:guideAttentionConsentTrials.measure.run,reference:guideAttentionConsentTrials.measure.reference,draw:drawNoticeLogicTable},
- 'sep-guide-attention-consent-withdraw':{button:'guide-attention-consent-trial',label:'後から選び直せる条件を決める',success:'必要な知らせを保ち、広告用の記録は別に見直せるようになりました。',run:guideAttentionConsentTrials.withdraw.run,reference:guideAttentionConsentTrials.withdraw.reference,draw:drawNoticeLogicTable},
- 'sep-guide-attention-consent-review':{button:'guide-attention-consent-trial',label:'町の掲示を見直す案を決める',success:'知らせを使うことと、広告用の記録を許可することを分けて確認できました。',run:guideAttentionConsentTrials.review.run,reference:guideAttentionConsentTrials.review.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-workforce-access-capacity':{button:'guide-workforce-access-trial',label:'今日確かめられる件数を数える',success:'今日確かめる件数と、次の日に残る件数を調べられました。',run:guideWorkforceAccessTrials.capacity.run,reference:guideWorkforceAccessTrials.capacity.reference,draw:drawNoticeLogicTable},
  'sep-guide-workforce-access-skills':{button:'guide-workforce-access-trial',label:'技能と品質を見直す',success:'職人を育てる時間や、確認をどう分担するかを見直せました。',run:guideWorkforceAccessTrials.skills.run,reference:guideWorkforceAccessTrials.skills.reference,draw:drawNoticeLogicTable},
@@ -5876,12 +5867,6 @@ const operationTrials={
  'sep-guide-workforce-access-roles':{button:'guide-workforce-access-trial',label:'作る人と使う人の仕事を調べる',success:'訂正につながる連絡方法を残し、誰が案内を確認するか決められました。',run:guideWorkforceAccessTrials.roles.run,reference:guideWorkforceAccessTrials.roles.reference,draw:drawNoticeLogicTable},
  'sep-guide-workforce-access-plan':{button:'guide-workforce-access-trial',label:'町の試し方を決める',success:'確認と学び直しに時間を取り、住民が複数の経路を使える形で試せるようになりました。',run:guideWorkforceAccessTrials.plan.run,reference:guideWorkforceAccessTrials.plan.reference,draw:drawNoticeLogicTable},
 
- 'sep-guide-message-market-reach':{button:'guide-message-market-trial',label:'送り届けられる相手を数える',success:'町全体とダンが連絡できる相手を、それぞれ確かめました。',run:guideMessageMarketTrials.reach.run,reference:guideMessageMarketTrials.reach.reference,draw:drawNoticeLogicTable},
- 'sep-guide-message-market-network':{button:'guide-message-market-trial',label:'共通の配達方法を調べる',success:'使う網を選んでも連絡を続けられる方法が見つかりました。',run:guideMessageMarketTrials.network.run,reference:guideMessageMarketTrials.network.reference,draw:drawNoticeLogicTable},
- 'sep-guide-message-market-market':{button:'guide-message-market-trial',label:'町の配達条件を比べる',success:'配達の条件と、町の端まで届ける費用を並べられました。',run:guideMessageMarketTrials.market.run,reference:guideMessageMarketTrials.market.reference,draw:drawNoticeLogicTable},
- 'sep-guide-message-market-concentration':{button:'guide-message-market-trial',label:'利用先を変える条件を調べる',success:'使う網を変える時にかかる手間や費用を調べました。',run:guideMessageMarketTrials.concentration.run},
- 'sep-guide-message-market-knowledge':{button:'guide-message-market-trial',label:'案内と広告の利益を比べる',success:'地図の手入れと広告が、違う理由で続けられることを確かめました。',run:guideMessageMarketTrials.knowledge.run,reference:guideMessageMarketTrials.knowledge.reference,draw:drawNoticeLogicTable},
- 'sep-guide-message-market-council':{button:'guide-message-market-trial',label:'町へ配達の提案を出す',success:'町の人が配達の条件を確認しながら、複数の網を使えるようになりました。',run:guideMessageMarketTrials.council.run,reference:guideMessageMarketTrials.council.reference,draw:drawNoticeLogicTable},
 
 
 
@@ -5920,13 +5905,6 @@ const operationTrials={
  'archive-calculation-instruments-theory':{button:'archive-calculation-instruments-trial',label:'計算の理論が調べたことを選ぶ',success:'理論ごとの問いと、装置を作る仕事を分けられました',run:archiveCalculationInstrumentsTrials.theory.run,reference:archiveCalculationInstrumentsTrials.theory.reference,draw:drawNoticeLogicTable},
  'archive-calculation-instruments-relays':{button:'archive-calculation-instruments-trial',label:'リレーが電気と機械を組み合わせる点を調べる',success:'切り替えを行う部品で装置を比べられました',run:archiveCalculationInstrumentsTrials.relays.run},
 
- 'sep-guide-network-access-use':{button:'guide-network-access-trial',label:'利用の推計と地域の違いを読む',success:'集計で分かることと住民ごとの事情を区別できました',run:guideNetworkAccessTrials.use.run,reference:guideNetworkAccessTrials.use.reference,draw:drawNoticeLogicTable},
- 'sep-guide-network-access-barriers':{button:'guide-network-access-trial',label:'回線だけでは分からない使いにくさを調べる',success:'人や地域によって条件が重なることを確かめられました',run:guideNetworkAccessTrials.barriers.run},
- 'sep-guide-network-access-opportunities':{button:'guide-network-access-trial',label:'接続が暮らしの機会に関わることを調べる',success:'地域をまたいでどんな機会が変わるかを比べられました',run:guideNetworkAccessTrials.opportunities.run,reference:guideNetworkAccessTrials.opportunities.reference,draw:drawNoticeLogicTable},
- 'sep-guide-network-access-control':{button:'guide-network-access-trial',label:'接続、記録、計算を管理する仕事を比べる',success:'サービスが広がるときにどこへ管理が集まるかを考えられました',run:guideNetworkAccessTrials.control.run,reference:guideNetworkAccessTrials.control.reference,draw:drawNoticeLogicTable},
- 'sep-guide-network-access-resilience':{button:'guide-network-access-trial',label:'サービスを移す条件と、止まった時の手段を調べる',success:'記録を保ち、別の手段で知らせを続ける条件を選べました',run:guideNetworkAccessTrials.resilience.run,reference:guideNetworkAccessTrials.resilience.reference,draw:drawNoticeLogicTable},
- 'sep-guide-network-access-rights':{button:'guide-network-access-trial',label:'接続が情報と参加の権利に関わる理由を考える',success:'つながることが権利を行使する機会に関わると確かめられました',run:guideNetworkAccessTrials.rights.run},
- 'sep-guide-network-access-commitment':{button:'guide-network-access-trial',label:'つながりにくい人にも選べる手段を用意する',success:'知らせを受け取り、返事を届ける方法を確保できました',run:guideNetworkAccessTrials.commitment.run,reference:guideNetworkAccessTrials.commitment.reference,draw:drawNoticeLogicTable},
 
  'sep-guide-civic-review-communication':{button:'guide-civic-review-trial',label:'誰が何を伝えるかを確かめる',success:'公の知らせ、相談、本人の手続を分けて選べました',run:guideCivicReviewTrials.communication.run,reference:guideCivicReviewTrials.communication.reference,draw:drawNoticeLogicTable},
  'sep-guide-civic-review-service':{button:'guide-civic-review-trial',label:'現地で申込みにかかる手順と条件を調べる',success:'住民の事情と、支援を受ける目的に合う条件を見つけられました',run:guideCivicReviewTrials.service.run,reference:guideCivicReviewTrials.service.reference,draw:drawNoticeLogicTable},

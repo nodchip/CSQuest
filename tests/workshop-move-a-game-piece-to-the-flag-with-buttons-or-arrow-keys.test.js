@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eventDrivenFlagGame} from '../src/workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
-import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {allQuestGroups} from '../src/quest-registry.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
 test('各場面の根拠と選択結果を照合する',()=>{
@@ -14,9 +14,10 @@ test('各場面の根拠と選択結果を照合する',()=>{
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys';
- const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='curriculum-git-interaction')?.available.includes(id)??false;
- assert.equal(visible(["workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task"]),false);
- assert.equal(visible(["workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles"]),true);
+ const visible=endgame=>unlockedQuestGroups(allQuestGroups({completed:[],executed:true},endgame).tailor,questGroupPlans.tailor,[])
+  .find(group=>group.id==='curriculum-git-interaction')?.available.includes(id)??false;
+ assert.equal(visible(false),false);
+ assert.equal(visible(true),true);
  assert.equal(newEntrances[id].scenarios.length,2);
  Object.values(eventDrivenFlagGame).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

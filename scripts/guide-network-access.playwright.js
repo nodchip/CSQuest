@@ -28,39 +28,76 @@ async page=>{
     }
     throw Error('guide-network-access group missing');
    };
-   const quest=p.getByRole('button',{name:/遠い地区にも町の知らせを届ける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-network-access-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-network-access overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-network-access-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='read access data';
-   await answer([1]);await mustShow('すべてを合わせた26ポイントを各地に当てはめられません');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('aggregate treated as universal');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('estimating choice not saved');
-   await trial();await mustShow('受け取った人の割合');
-   const figures=report.getByRole('table',{name:'旅の知らせを受け取った人の控え'});
-   if((await figures.getByRole('row').nth(1).getByRole('cell').allInnerTexts()).join(',')!=='82％,56％,26')throw Error('story figures differ');
-   await check();
-   await answer([1]);await mustShow('費用、技能');await check();
-   await answer([2]);await mustShow('学習や支援');await check();
-   stage='governance and access rights';
-   await answer([0]);await mustShow('作業台を貸す工房');await check();
-   await answer([1]);await mustShow('実際に移せる範囲');await check();
-   await answer([2]);await mustShow('意見を届けられない');await check();
-   await answer([0]);await mustShow('意見を出せる人');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('デジタル格差'))throw Error('lesson missing');
-   if(!(await p.locator('#success-dialog').innerText()).includes('85％、農村部で58％'))throw Error('reference figures missing');
+   const id="guide-network-access",lesson="デジタル格差",trials=[
+    [
+     [["run"],"控えに載った町の割合 82％、控えに載った村の割合 56％、町から村を引いた差 26ポイント"],
+     [["sample:winter","run"],"町から村を引いた差 27ポイント"],
+     [["sample:ferry","run"],"町から村を引いた差 6ポイント"],
+    ],
+    [
+     [["run"],"相談を申し込めた人 エダ、申し込めなかった人 シキ・ナズ・カノ"],
+     [["scheme:help","run"],"相談を申し込めた人 エダ・シキ・ナズ、申し込めなかった人 カノ"],
+     [["scheme:full","run"],"相談を申し込めた人 エダ・シキ・ナズ・カノ、申し込めなかった人 なし"],
+    ],
+    [
+     [["run"],"学び舎に申し込むエダとナズ 1人、支援の窓口に相談するシキ 窓口へ行けなかった"],
+     [["scheme:help","run"],"学び舎に申し込むエダとナズ 2人、支援の窓口に相談するシキ 届いた"],
+     [["scheme:full","run"],"町へ意見を託すカノ 託せた"],
+    ],
+    [
+     [["run"],"遠くから使う写し台を貸す 貸し台の工房、実際にある相談先 3か所"],
+     [["organizers:bundled","run"],"遠くから使う写し台を貸す 伝令組合、実際にある相談先 1か所"],
+    ],
+    [
+     [["run"],"別の伝令へ渡せた控え 0、町の木の掲示 閉鎖を読めない"],
+     [["record:shared","run"],"別の伝令へ渡せた控え 4、町の木の掲示 閉鎖を読めない"],
+     [["board:onsite","run"],"町の木の掲示 閉鎖を読める、町の窓口に来られない人への知らせ 別の伝令から届く"],
+    ],
+    [
+     [["run"],"村で町の知らせを読む 読めない、村から町へ意見を届ける 届かない"],
+     [["route:news","run"],"村で町の知らせを読む 読める、村から町へ意見を届ける 届かない"],
+     [["route:reply","run"],"村で町の知らせを読む 読める、村から町へ意見を届ける 届けられる"],
+    ],
+    [
+     [["run"],"町の知らせを読めた人 1人、事情に合わせて意見を送れた人 1人"],
+     [["scheme:desk","run"],"町の知らせを読めた人 4人、事情に合わせて意見を送れた人 3人"],
+     [["scheme:private","run"],"町の知らせを読めた人 4人、事情に合わせて意見を送れた人 4人、まだ意見を届けられない人 なし"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

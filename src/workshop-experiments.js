@@ -98,6 +98,9 @@ import {observatoryFitPlay} from './observatory-fit-play.js';
 import {observatoryLightPlay} from './observatory-light-play.js';
 import {observatoryOrbitPlay} from './observatory-orbit-play.js';
 import {observatoryGradientPlay} from './observatory-gradient-play.js';
+import {guideAccessRoutesPlay} from './guide-access-routes-play.js';
+import {guideMessageMarketPlay} from './guide-message-market-play.js';
+import {guideNoticeChoicePlay} from './guide-notice-choice-play.js';
 import {guideEcoPlay} from './guide-eco-play.js';
 import {gardenProjectionPlay} from './garden-projection-play.js';
 import {guideStudyPlanPlay} from './guide-study-plan-play.js';
@@ -1077,6 +1080,9 @@ const experiments = {
   ...guideStudyPlanPlay,
   ...gardenProjectionPlay,
   ...guideEcoPlay,
+  ...guideNoticeChoicePlay,
+  ...guideMessageMarketPlay,
+  ...guideAccessRoutesPlay,
   ...observatoryGradientPlay,
   ...observatoryOrbitPlay,
   ...observatoryLightPlay,

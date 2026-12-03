@@ -46,7 +46,7 @@ function routeEvent(state,action) {
 }
 const sensor = playEvents([
   {
-    prompt:'工房が暗くなると道の灯りを点けます。まず40より小さいと点け、60を超えると消す決まりで、値50が来る前に灯りが点いている場合と消えている場合を比べよう。そのあと、境目を50だけにして、49と51でどうなるか試そう。',
+    prompt:'店先が暗くなると道の灯りを点けます。まず40より小さいと点け、60を超えると消す決まりで、値50が来る前に灯りが点いている場合と消えている場合を比べよう。そのあと、境目を50だけにして、49と51でどうなるか試そう。',
     controls:{...readingButtons,range:'40と60を境目にする',single:'50だけを境目にする'},
     start:()=>({rule:'range',lit:false,value:null,note:'光の知らせを待っています。'}),
     send:measureLight,

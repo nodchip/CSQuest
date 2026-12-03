@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guideLanternLifecycle} from '../src/workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js';
 import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
-import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {allQuestGroups} from '../src/quest-registry.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
 test('各場面の根拠と選択結果を照合する',()=>{
@@ -14,9 +14,10 @@ test('各場面の根拠と選択結果を照合する',()=>{
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
  const id='workshop-include-repair-and-disposal-when-choosing-a-guide-lantern';
- const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='curriculum-hci-accountability')?.available.includes(id)??false;
- assert.equal(visible(["workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures"]),false);
- assert.equal(visible(["workshop-test-a-conflicting-edit-in-a-shared-route-ledger"]),true);
+ const visible=endgame=>unlockedQuestGroups(allQuestGroups({completed:[],executed:true},endgame).guide,questGroupPlans.guide,[])
+  .find(group=>group.id==='curriculum-hci-accountability')?.available.includes(id)??false;
+ assert.equal(visible(false),false);
+ assert.equal(visible(true),true);
  assert.equal(newEntrances[id].scenarios.length,2);
  Object.values(guideLanternLifecycle).forEach((trial,i)=>{
   const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];

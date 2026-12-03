@@ -68,7 +68,7 @@ function shiftCount(outcome,repeat) {
     (group[outcome]==='first'||(group[outcome]==='second'&&repeat==='repeat')?group.count:0),0);
 }
 const rest=changingConditions([
-  measurement('工房の見習いが、手を止めた頃に休憩を知らせる札を作りました。違う書き方の札で「続ける」を押すと、何が起きるか試してみましょう。',[
+  measurement('案内所の係が、仕事の合間に休憩を知らせる札を作りました。違う書き方の札で「続ける」を押すと、何が起きるか試してみましょう。',[
     notice,['action','札で選ぶこと',{continue:'仕事を続ける',rest:'今は休む'}],
   ],readRestNotice,[{notice:'clear',action:'continue'},{notice:'bundled',action:'continue'},
     {notice:'forced',action:'continue'},{notice:'forced',action:'rest'}],settings=>

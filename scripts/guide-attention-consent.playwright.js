@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,35 +28,71 @@ async page=>{
     }
     throw Error('guide-attention-consent group missing');
    };
-   const quest=p.getByRole('button',{name:/町の掲示で何を記録するか選べるようにする/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-attention-consent-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-attention-consent overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-attention-consent-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='distinguish types of evidence';
-   await answer([1]);await mustShow('違う理由');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect attention claim accepted');
-   await choice(1).click();await answer([0]);await mustShow('見つけるまでの時間');await check();
-   await answer([1]);await mustShow('保管する期間');
-   if(await report.getByRole('table',{name:'掲示を出すために使う情報'}).getByRole('rowheader').count()!==4)throw Error('purpose rows missing');
-   await check();
-   await choice(2).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('目的ごとに選び');await check();
-   await answer([0]);await mustShow('28人と81人');await check();
-   await answer([1]);await mustShow('今後の収集を止める');await check();
-   await answer([2]);await mustShow('別の欄');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('別に選べます'))throw Error('lesson missing');
+   const id="guide-attention-consent",lesson="データ最小化",trials=[
+    [
+     [["run"],"閉鎖を見つけるまでに読む札 4枚、見つける前に見えた店の枠 3、掲示板にある店の枠 3"],
+     [["layout:safety","run"],"閉鎖を見つけるまでに読む札 1枚、見つける前に見えた店の枠 0、掲示板にある店の枠 3"],
+    ],
+    [
+     [["run"],"目的に要らない控え 届け先・知らせたい橋・店の札を見た控え"],
+     [["record:needed","run"],"渡してほしい控え なし、目的に要らない控え なし"],
+     [["task:delivery","run"],"渡してほしい控え 届け先・知らせたい橋、目的に要らない控え なし"],
+     [["task:ads","run"],"渡してほしい控え 店の札を見た控え、目的に要らない控え なし"],
+    ],
+    [
+     [["run"],"閉鎖の知らせ 届く、店を見た控え 記録が始まる"],
+     [["layout:separated","run"],"店を見た控え 集めない、配信だけのつもりで申し込めたか 配信だけが始まった"],
+     [["layout:preset","run"],"店を見た控え 記録が始まる、配信だけのつもりで申し込めたか 店の控えも残った"],
+    ],
+    [
+     [["run"],"橋の掲示を読めた人 100、配信を選んだ人 70、店の控えを許可した人 70、控えの用途を説明できた人 28"],
+     [["layout:separated","run"],"橋の掲示を読めた人 100、配信を選んだ人 72、店の控えを許可した人 26、控えの用途を説明できた人 81"],
+    ],
+    [
+     [["run"],"希望していた配信 止まる、新しく店を見た控え 残さない、期限を迎えた控え 帳面に残った"],
+     [["stop:ads","run"],"希望していた配信 届く、新しく店を見た控え 残さない、期限を迎えた控え 帳面に残った"],
+     [["previous:remove","run"],"希望していた配信 届く、新しく店を見た控え 残さない、期限を迎えた控え 帳面から外れた"],
+    ],
+    [
+     [["run"],"橋の知らせだけ申し込めるか 店の控えも残る"],
+     [["safety","split","run"],"閉鎖を見つけるまでに読む札 １枚、掲示板にある店の枠 3、橋の知らせだけ申し込めるか 申し込める、店の控えだけを止められるか 配信まで止まる"],
+     [["stop","run"],"店の控えだけを止められるか 止められる"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

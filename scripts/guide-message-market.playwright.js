@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,35 +28,72 @@ async page=>{
     }
     throw Error('guide-message-market group missing');
    };
-   const quest=p.getByRole('button',{name:/町の伝令網をどう支えるか考える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#guide-message-market-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-message-market overflow '+await p.locator('#new-step').innerText());
-   };
-   const report=p.locator('#guide-message-market-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='count contacts';
-   await answer([1]);await mustShow('増えるとは限りません');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect count accepted');
-   await choice(1).click();await answer([0]);await mustShow('ダンの相手は三人');
-   if(await report.getByRole('table',{name:'四人が使う網を変えたときの連絡先'}).getByRole('rowheader').count()!==4)throw Error('contact rows missing');
-   await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('ネットワーク効果');await check();
-   await answer([2]);await mustShow('新たに参加する負担');await check();
-   await answer([0]);await mustShow('切り替える費用');await check();
-   await answer([1]);await mustShow('誘因');await check();
-   await answer([2]);await mustShow('誰が費用を負担');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('共通の配達方法'))throw Error('lesson missing');
+   const id="guide-message-market",lesson="ネットワーク外部性",trials=[
+    [
+     [["run"],"町でやり取りできる組 2組、ダンが連絡できる相手 1人"],
+     [["groups:big","run"],"町でやり取りできる組 3組、ダンが連絡できる相手 0人"],
+     [["groups:split","bridge:on","run"],"町でやり取りできる組 6組、ダンが連絡できる相手 3人"],
+    ],
+    [
+     [["run"],"ダンの相手 1人、今週ダンが払う銅貨 2、元から使っていた青の網 選べる"],
+     [["method:move","run"],"ダンの相手 3人、今週ダンが払う銅貨 4、元から使っていた青の網 二人とも移った"],
+     [["method:connect","run"],"ダンの相手 3人、今週ダンが払う銅貨 3、元から使っていた青の網 選べる"],
+    ],
+    [
+     [["run"],"広場で選べる網 3つ、坂に届けられる網 1つ、町が負担する銅貨 0"],
+     [["policy:minimum","run"],"広場で選べる網 2つ、坂に届けられる網 2つ、町が負担する銅貨 0"],
+     [["aid:2","run"],"広場で選べる網 3つ、坂に届けられる網 3つ、町が負担する銅貨 6"],
+    ],
+    [
+     [["run"],"写し直す連絡先 0件、変更にかかる銅貨 2、網を選んだ後で連絡できる人数 3"],
+     [["book:locked","run"],"写し直す連絡先 2件、変更にかかる銅貨 4、網を選んだ後で連絡できる人数 3"],
+     [["book:kept","bridge:closed","run"],"写し直す連絡先 0件、変更にかかる銅貨 2、網を選んだ後で連絡できる人数 1"],
+    ],
+    [
+     [["run"],"地図で直せた間違い 1か所、急ぐ旅人が読める道 1本、広告を並べた枠 6枠"],
+     [["hours:2","run"],"地図で直せた間違い 2か所、急ぐ旅人が読める道 2本、広告を並べた枠 4枠"],
+     [["hours:3","run"],"地図で直せた間違い 3か所、急ぐ旅人が読める道 3本、広告を並べた枠 2枠"],
+    ],
+    [
+     [["run"],"青の網も選べるか 選べる、ダンが払う銅貨 2、町に渡せる案か 条件が残っている"],
+     [["method:move","run"],"青の網も選べるか 誰も使わない、ダンが払う銅貨 4、町に渡せる案か 条件が残っている"],
+     [["method:connect","run"],"青の網も選べるか 選べる、ダンが払う銅貨 3、町に渡せる案か 条件を満たした"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

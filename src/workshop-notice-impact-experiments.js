@@ -36,7 +36,7 @@ const travelers={
   cargo:{glare:false,hands:1,remote:false},
   rain:{glare:false,hands:1,remote:true},
 };
-const cases=['weather','案内を見る場面',{desk:'工房の机に置く',sunlight:'光が映る道で開く',cargo:'片手に荷を持って開く',rain:'雨で工房とつながらない'}];
+const cases=['weather','案内を見る場面',{desk:'案内所の机に置く',sunlight:'光が映る道で開く',cargo:'片手に荷を持って開く',rain:'雨で案内所とつながらない'}];
 function findRoute({weather,design,copy}){
   const person=travelers[weather];
   const usesPaper=person.remote&&copy==='paper';
@@ -49,17 +49,17 @@ function routePicture(settings){
   return colorGrid([gold,canRead?green:red,canChoose?green:red],3,'左は出発、中央は案内を読むところ、右は迂回路を選ぶところ。',27);
 }
 const maps=changingConditions([
-  measurement('工房で地図を開くと、すぐ迂回路が分かりました。道路に出ると光が映り、片手で荷を持つ人は二つの札を同時に押せません。読みやすさと押し方を変え、初めから道を選ぶところまで試しましょう。',
+  measurement('案内所で地図を開くと、すぐ迂回路が分かりました。道路に出ると光が映り、片手で荷を持つ人は二つの札を同時に押せません。読みやすさと押し方を変え、初めから道を選ぶところまで試しましょう。',
     [cases,routeOptions],settings=>{
       const {canRead,canChoose}=findRoute(settings);
       return [['閉鎖と迂回が読めたか',canRead?'読めた':'読めなかった'],
         ['利用できる迂回路を選べたか',canChoose?'選べた':'選べなかった']];
     },[{weather:'desk',design:'first'},{weather:'sunlight',design:'first'},{weather:'sunlight',design:'readable'},
       {weather:'cargo',design:'readable'},{weather:'cargo',design:'simple'}],routePicture),
-  measurement('地図が読みやすくなり、片手でも選べるようになりました。今度は工房との連絡が切れる雨の日に試します。分かれ道に残した紙にも同じ迂回路があれば、旅人は道を選べるでしょうか。',
+  measurement('地図が読みやすくなり、片手でも選べるようになりました。今度は案内所との連絡が切れる雨の日に試します。分かれ道に残した紙にも同じ迂回路があれば、旅人は道を選べるでしょうか。',
     [cases,['copy','分かれ道に置くもの',{none:'紙は置かない',paper:'同じ迂回路を載せた紙'}]],settings=>{
       const {canRead,canChoose}=findRoute({...settings,design:'simple'});
-      return [['旅人がその場で読めた案内',canRead?settings.weather==='rain'?'分かれ道の紙':'工房からの地図':'開ける案内がなかった'],
+      return [['旅人がその場で読めた案内',canRead?settings.weather==='rain'?'分かれ道の紙':'案内所からの地図':'開ける案内がなかった'],
         ['最初から迂回路を選べたか',canChoose?'選べた':'選べなかった']];
     },[{weather:'cargo',copy:'none'},{weather:'rain',copy:'none'},{weather:'rain',copy:'paper'}]),
 ]);

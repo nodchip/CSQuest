@@ -23,7 +23,7 @@ test('workshop-check-who-can-use-the-guilds-new-trail-map compares the observed 
   const id='workshop-check-who-can-use-the-guilds-new-trail-map';
   const scenes=[
     [[["weather:desk","design:first","run"],"読めた、利用できる迂回路を選べたか 選べた"],[["weather:sunlight","run"],"閉鎖と迂回が読めたか 読めなかった"],[["design:readable","run"],"利用できる迂回路を選べたか 選べた"],[["weather:cargo","run"],"読めた、利用できる迂回路を選べたか 選べなかった"],[["design:simple","run"],"利用できる迂回路を選べたか 選べた"]],
-    [[["weather:cargo","copy:none","run"],"旅人がその場で読めた案内 工房からの地図"],[["weather:rain","run"],"開ける案内がなかった"],[["copy:paper","run"],"分かれ道の紙、最初から迂回路を選べたか 選べた"]]
+    [[["weather:cargo","copy:none","run"],"旅人がその場で読めた案内 案内所からの地図"],[["weather:rain","run"],"開ける案内がなかった"],[["copy:paper","run"],"分かれ道の紙、最初から迂回路を選べたか 選べた"]]
   ];
   for(const [stage,scene] of scenes.entries()){
     const actions=[];

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -45,13 +45,16 @@ async page=>{
    await quest.click();
    stage='compare names and compatibility';
    await answer([0]);await mustShow('意味を確かめやすく');await check();
-   await answer([0]);await mustShow('動作や情報の表し方');await check();
+   await answer([0]);await mustShow('旗に書く値や役目');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('flag change incorrectly accepted');
-   await choice(0).click();await answer([1]);await mustShow('動作は変わりません');
+   await choice(0).click();await answer([1]);await mustShow('旗の値とやり取りの手順は同じ');
    if(await report.getByRole('table',{name:'同じ旗の値で、役割の呼び方を見比べる'}).getByRole('rowheader').count()!==2)throw Error('terminology rows missing');await check();
+   await answer([0]);await mustShow('古い呼び方で検索できるか');await check();
+   if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('lost the migration case');
+   await choice(0).click();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
-   await trial();await mustShow('両方で同じ役割');await check();
+   await trial();await mustShow('二つの呼び名で同じ役');await check();
    await answer([0]);await mustShow('守秘');await check();
    await answer([1]);await mustShow('互換性');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('以前の資料からも同じ役割'))throw Error('lesson missing');
