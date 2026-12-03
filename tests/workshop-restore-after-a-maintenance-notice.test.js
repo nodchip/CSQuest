@@ -1,3 +1,4 @@
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from '../src/workshop-restore-after-a-maintenance-notice.js';
@@ -27,4 +28,19 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
    assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
   }
  });
+});
+
+test('trial results determine advancement',()=>{
+ const id="workshop-restore-after-a-maintenance-notice";
+ const trials=[[[["run"],"見つかった道具 記録棚の台を使用中"],[["notice:print","run"],"照合 この窓口では使っていない"],[["shop:print","run"],"見つかった道具 印刷の受付を使用中"]],[[["run"],"注文の受付 休止"],[["route:print","run"],"印刷 休止"],[["route:start","run"],"起動 休止"]],[[["old","run"],"最近の注文 見つからない"],[["bad","run"],"控えの状態 読めない"],[["good","run"],"最近の注文 見つかった"]],[[["isolate","install","open","run"],"修理した道具 まだ動かしていない"],[["activate","restore","open","run"],"見本の注文 まだ試していない"],[["inspect","probe","open","run"],"受付 再開"]]];
+ for(const [stage,comparisons] of trials.entries()){
+  const actions=[];
+  assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
+  for(const [i,[trial,expected]] of comparisons.entries()){
+   actions.push(...trial);
+   const view=replayWorkshopExperiment(id,stage,actions);
+   assert.ok(view.observations.at(-1).includes(expected),view.observations.at(-1));
+   assert.equal(view.done,i===comparisons.length-1);
+  }
+ }
 });
