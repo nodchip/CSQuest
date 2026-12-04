@@ -511,6 +511,13 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
   padding: 0;
 }
 #success-dialog.adventure-modal .speech:first-of-type { margin-block-start: .5rem; }
+.quest-success-actions {
+  position: sticky;
+  inset-block-end: 0;
+  background: #fffef8;
+  padding-block: .3rem;
+}
+:root[data-contrast=high] .quest-success-actions { background: #fff; }
 .adventure-modal > :is(section, .speech) { margin-block: .55rem; }
 .adventure-modal > section :is(h3,p) { margin-block: .45rem; }
 

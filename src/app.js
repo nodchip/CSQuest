@@ -5193,31 +5193,96 @@ function radixParcelLab(kind){
 function mergeRunsLab(kind){
  const key={first:'mergeRunsFirstHistory',second:'mergeRunsSecondHistory',compare:'mergeRunsCompareHistory'}[kind],id=`city-mergeruns-${kind}`,title={first:'品札の列を合わせる',second:'同じ重さの札を合わせる',compare:'二つの併合を比べる'}[kind],history=state[key]??[],p=replayMergeRuns(kind,history),s=p.state;
  const fmt=items=>items.length?items.map(x=>`${x.value}${x.id}`).join(' → '):'空';
+ const exampleReasons={
+  first:'合わせる前の左右はそれぞれ小さい順なので、先頭の小さい方を取れば残った札より重くなりません。重さ3で並んだAとCは、左のAを先に取ったので元の順を保ちました。',
+  second:'重さ1も重さ2も左右の列にあります。同じ重さでは先にあった左の札を取るので、BはDより前、AはCより前のままです。',
+  compare:'左右が同じ重さのとき、元の列では左の札が先にありました。左の札を先に取るたびに、一組目のAとCの順も、二組目のBとDやAとCの順も保たれます。',
+ };
  const results=p.results.map(r=>`${r.mode==='first'?'一組目':'二組目'}：${fmt(r.items)}`).join(' / ');
  let body='';
  if(p.mode){
   const initial=p.mode==='first'?'3A → 1B → 3C → 2D':'2A → 1B → 2C → 1D';
   body=`<p>元の並び：${initial}</p><p>現在の列：${s.runs.map(run=>`［${fmt(run)}］`).join(' ')}</p>`;
-  if(s.done)body+=`<p>合わせた結果：${fmt(s.runs[0])}</p><button data-mergeruns-action="next">結果を確かめる</button>`;
+  if(s.done)body+=`<p>合わせた結果：${fmt(s.runs[0])}</p><div class="task-review"><p id="mergeruns-round-reason">${exampleReasons[p.mode]}</p><button data-mergeruns-action="next" class="primary" aria-describedby="mergeruns-round-reason">${kind==='compare'&&p.scene===0?'次の場面へ':'合わせた結果を確認する'}</button></div>`;
   else body+=`<p>左の列の残り：${fmt(s.runs[s.pair].slice(s.left))}</p><p>右の列の残り：${fmt(s.runs[s.pair+1].slice(s.right))}</p><p>今合わせている列：${fmt(s.merged)}</p><p>この段階ですでに合わせた列：${s.next.length?s.next.map(run=>`［${fmt(run)}］`).join(' '):'なし'}</p><div class="actions"><button data-mergeruns-action="pick:right">右の先頭を選ぶ</button><button data-mergeruns-action="pick:left">左の先頭を選ぶ</button></div><button data-mergeruns-action="reset">この組を最初から</button>`;
  }else if(!p.done)body=`<p>${results}</p><p>同じ重さの札の順序はどうなりましたか？</p><div class="actions"><button data-mergeruns-action="answer:arbitrary">元の順序と必ず逆になる</button><button data-mergeruns-action="answer:stable">元の順序が保たれた</button></div>`;
- if(p.done)body=`<p>${results}</p><p>同じ重さでは左の先頭を先に選び、元の並び順を保ちました。</p><button id="mergeruns-restart">もう一度試す</button>`;
+ if(p.done)body=`<p>${results}</p><button id="mergeruns-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara','品札を小さな列に分けたわ。順に合わせるのを手伝ってね。')}`,goal:`${kind==='compare'?'二組を合わせ、同じ重さの札の順序を比べる':'すべての札を小さい順に合わせる'}`,briefing:`<p>数字は重さ、英字は札を見分ける印です。最初は一枚ずつの列に分かれています。隣り合う二列の先頭を比べ、小さい方を選びます。同じ重さなら、元の並びで先だった左の先頭を選びます。片方が空になると残りは自動でつながります。できた列を繰り返し合わせます。</p>`,body:`${body}<p id="mergeruns-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.mode&&!s.done?s.message:'結果を確かめましょう。'}</p>${warning()}<p><button id="mergeruns-back">灯花の街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"mergeruns-success",title:`${title}`,lesson:"整列済みの列を併合するときは、残りの各列の先頭を比べて次の要素を選びます。値が同じときの選び方で、元の前後関係を保てるかが決まります。",body:`<p>${results}。同じ重さの札の元の順序も保たれました。</p>${dialogue('sara','品札の列を合わせてくれてありがとう！')}<button id="mergeruns-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayMergeRuns(kind,next);if(!v){const status=app.querySelector('#mergeruns-status');status.textContent=action.startsWith('pick:')?'二列の先頭を比べ、小さい方を選びましょう。同じ重さなら左を選びます。':'それぞれの結果で、同じ重さの札の順序を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);mergeRunsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#mergeruns-status').focus({preventScroll:true});};
+ const status=app.querySelector('#mergeruns-status');
+ if(p.done)addInlineCompletionReview(exampleReasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],v=replayMergeRuns(kind,next);
+  if(!v){
+   if(action==='answer:arbitrary')status.textContent='一組目では重さ3のAがCより先です。二組目でも重さ1のBがDより先です。どちらも元の並びを見れば同じ順だと確かめられます。';
+   else {
+    const left=s.runs[s.pair][s.left],right=s.runs[s.pair+1][s.right];
+    const picked=action==='pick:left'?left:right,other=picked===left?right:left;
+    status.textContent=left.value===right.value?`左の${fmt([left])}は右の${fmt([right])}より先に届きました。右を先に取ると、同じ重さの札の順が逆になります。`:`${fmt([picked])}を先に取ると、軽い${fmt([other])}が重い札の後ろに並びます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);mergeRunsLab(kind);
+  if(v.done)focusCompletionReview();
+  else {
+   const review=app.querySelector('[data-mergeruns-action="next"]');
+   if(review)focusCompletionReview(review);
+   else app.querySelector('#mergeruns-status').focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-mergeruns-action]').forEach(b=>b.onclick=()=>act(b.dataset.mergerunsAction));app.querySelector('#mergeruns-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();mergeRunsLab(kind);});app.querySelector('#mergeruns-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#mergeruns-back').onclick=()=>show('city');
 }
 function sortingLab(kind){
  const key={insertion:'sortingInsertionHistory',selection:'sortingSelectionHistory',compare:'sortingCompareHistory'}[kind],id=`city-sorting-${kind}`,title={insertion:'札を挿し入れて並べる',selection:'小さい札を選んで並べる',compare:'二つの並べ方を比べる'}[kind],history=state[key]??[],p=replaySorting(kind,history),cases=sortingCases[kind],task=cases[p.scene],methodName=m=>m==='insertion'?'挿入して並べる（挿入ソート）':'最小を選んで並べる（選択ソート）';
  const summary=p.results.map((r,i)=>`${i+1}組目（${methodName(r.method)}、最初 ${cases[i].cards.map(c=>c.id).join('・')}）：結果 ${r.order.join('・')}、値を比べた回数 ${r.comparisons} 回。`).join(' ');
+ const roundReason=(index,result)=>{
+  const {cards,method}=cases[index],same=cards.some(c=>c.id==='2A');
+  if(same&&method==='insertion')return '同じ値の2Aと2Bは交換しません。1だけを隣と交換しながら左に動かしたので、2Aと2Bは元と同じ順です。';
+  if(same)return '最初に最小の1と先頭の2Aを交換したので、2Aが2Bより後ろへ移りました。小さい順に並んでも、同じ値の前後が変わります。';
+  if(cards[0].value===1)return method==='insertion'?'左の札が小さければ、その場で次の札へ進めます。すでに並んでいたので隣同士を比べるだけで済みました。':'すでに並んでいても、未整理の先頭が最小かどうか、残りの札を比べるまで分かりません。そのため交換はなくても3回比べます。';
+  return method==='insertion'?`1と2を順に左の列へ入れました。札を1枚入れるたびに左が小さい順になるため、${result.order.join('、')}の並びになります。`:`残りから一番小さい札を先頭へ置き、その位置を確定しました。残りに同じ規則を使うので、${result.order.join('、')}の並びになります。`;
+ };
  const intro='札の数字だけを小さい順に並べます。2A と 2B は同じ値2の別の札です。数えるのは札の値同士を比べた回数で、交換回数や実際の時間ではありません。';
- let body;if(!task)body=`<h3>すべての組を並べました</h3><p>${summary}</p><p>${kind==='compare'?'この例では、挿入する方法は同じ値の A と B の順を保ち、最小を選ぶ方法では先頭との交換で順が変わりました。同じ値の相対順を保つ性質を安定性と呼びます。この模型では、挿入する方法の比較回数は札の並びで変わります。この少数例だけでは一般の実行時間を証明できません。':'札の比較と操作を順に確かめました。別の組でも同じ規則を使えます。'}</p><p id="sorting-status" role="status" tabindex="-1">目標を達成しました！</p><button id="sorting-restart">もう一度試す</button>`;
+ let body;if(!task)body=`<h3>すべての組を並べました</h3><p>${summary}</p><p id="sorting-status" role="status" tabindex="-1">目標を達成しました！</p><button id="sorting-restart">もう一度試す</button>`;
  else{
   const insert=task.method==='insertion',rule=insert?'左側に並んだ札へ次の札を挿し入れます。直前の札が大きい間は隣同士を交換し、同じか小さければ止めて次の札に進みます。左端に届いたら次の札です。':'未整理の部分から最小の札を探します。候補と右側の札を順に比べ、より小さければ候補を替えます。同じ値なら前の候補を保ちます。最後まで比べたら未整理の先頭と最小の札を交換し、先頭が最小ならそのままにします。';
   const view=insert?`比べる札：${p.cards[p.pos-1].id} と ${p.cards[p.pos].id}。`:`未整理の先頭：${p.cards[p.i].id}、最小候補：${p.cards[p.min].id}${p.phase==='compare'?`、次に比べる札：${p.cards[p.j].id}`:''}。`;
-  body=`<h3>${p.scene+1}組目：${methodName(task.method)}</h3><p>${rule}</p><p>左からの並び：${p.cards.map(c=>c.id).join(' → ')}。</p><p>${view}</p><p>この組で値を比べた回数：${p.comparisons}。</p><p id="sorting-status" role="status" tabindex="-1">${p.last||'示された札を比べましょう。'}</p>${p.phase==='compare'?'<p><button id="sorting-compare-action" class="primary">示された札を比べる</button></p>':`<p>${insert?'左の札が大きければ交換し、同じか小さければそのままにします。':'未整理の先頭と最小候補を確かめ、必要なら交換します。'}</p><div class="actions"><button data-sorting-action="keep">そのままにする</button><button data-sorting-action="swap">札を交換する</button></div>`}<p>${summary}</p>`;
+  body=`<h3>${p.scene+1}組目：${methodName(task.method)}</h3><p>${rule}</p><p id="sorting-order">左からの並び：${p.cards.map(c=>c.id).join(' → ')}。</p><p>${view}</p><p>この組で値を比べた回数：${p.comparisons}。</p><p id="sorting-status" role="status" tabindex="-1">${p.last||'示された札を比べましょう。'}</p>${p.phase==='compare'?'<p><button id="sorting-compare-action" class="primary">示された札を比べる</button></p>':`<p>${insert?'左の札が大きければ交換し、同じか小さければそのままにします。':'未整理の先頭と最小候補を確かめ、必要なら交換します。'}</p><div class="actions"><button data-sorting-action="keep">そのままにする</button><button data-sorting-action="swap">札を交換する</button></div>`}<p>${summary}</p>`;
  }
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara','品札を並べる手順を一緒に確かめてくれる？')}`,goal:`${cases.length}組の品札を並べる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${intro}</p>${body}${history.length&&!p.done?'<button id="sorting-undo">一つ前に戻す</button>':''}${warning()}<p><button id="sorting-back">市場へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"sorting-success",title:`${title}`,lesson:"整列は決められた比較規則に従って並べ直す操作です。同じ結果を作る場合でも、比べる順や入れ替える手順は方法によって変わります。",body:`${kind==='compare'?'<p>この例では同じ値の札の順が、挿入ソートは A → B、選択ソートは B → A でした。並び済みの札はそれぞれ2回、3回比べました。</p>':''}${dialogue('sara','品札を一緒に並べてくれてありがとう！')}<button id="sorting-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replaySorting(kind,next);if(!v){const status=app.querySelector('#sorting-status');status.textContent=task.method==='insertion'?'直前の札が大きいか、同じか小さいかを確かめましょう。':'未整理の先頭と最小候補が同じ札か確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},v.done);sortingLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#sorting-status');status.textContent=v.last;status.focus({preventScroll:true});}};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara','品札を並べる手順を一緒に確かめてくれる？')}`,goal:`${cases.length}組の品札を並べる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${intro}</p>${body}${history.length&&!p.done?'<button id="sorting-undo">一つ前に戻す</button>':''}${warning()}<p><button id="sorting-back">市場へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"sorting-success",title:`${title}`,lesson:"整列は決められた比較規則に従って並べ直す操作です。同じ値の相対順を保つ性質を安定性と呼びます。この模型では札の初期順によって挿入ソートの比較回数が変わります。少数の札を使った比較だけでは、一般の実行時間は証明できません。",body:`${kind==='compare'?'<p>この例では同じ値の札の順が、挿入ソートは A → B、選択ソートは B → A でした。並び済みの札はそれぞれ2回、3回比べました。</p>':''}${dialogue('sara','品札を一緒に並べてくれてありがとう！')}<div class="quest-success-actions"><button id="sorting-finish" class="primary">結果を見る</button></div>`})}`:''}`});
+ const status=app.querySelector('#sorting-status');
+ if(p.done)addInlineCompletionReview(kind==='compare'?
+  '挿入するときは同じ値を交換しないので、2Aと2Bの順を保てます。最小を選ぶ方法で1と先頭を交換すると2Aは2Bより後ろになります。':roundReason(p.scene-1,p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],v=replaySorting(kind,next);
+  if(!v){
+   if(task.method==='insertion'){
+    const left=p.cards[p.pos-1],right=p.cards[p.pos];
+    status.textContent=action==='keep'?`${left.id}の方が${right.id}より大きいので、このままだと左から小さい順に並びません。`:
+     left.value===right.value?`${left.id}と${right.id}はどちらも値が${left.value}です。交換すると小さい順は同じでも、元の前後が逆になります。`:
+     `${left.id}より${right.id}の方が大きいので、交換すると大きい札が左へ来ます。`;
+   }else{
+    const head=p.cards[p.i],smallest=p.cards[p.min];
+    status.textContent=action==='keep'?`${smallest.id}の方が${head.id}より小さいので、先頭を変えないとその位置に最小の札が置かれません。`:
+     `先頭の${head.id}がすでに最小です。入れ替える相手は同じ札なので、そのまま先頭を確定できます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);sortingLab(kind);
+   if(v.done)focusCompletionReview();
+   else app.querySelector('#sorting-status').focus({preventScroll:true});
+  };
+  if(v.scene>p.scene&&!v.done){
+   app.querySelectorAll('[data-sorting-action],#sorting-undo').forEach(button=>button.disabled=true);
+   const result=v.results.at(-1);
+   app.querySelector('#sorting-order').textContent=`左からの並び：${result.order.join(' → ')}。`;
+   const nextButton=addInlineQuestReview({reason:roundReason(p.scene,result),anchor:status,
+    label:'次の場面へ',advance});
+   nextButton.id='sorting-next';
+   status.textContent='この組の札が並びました。';
+   focusCompletionReview(nextButton);
+  }else advance();
+ };
  app.querySelector('#sorting-compare-action')?.addEventListener('click',()=>act('compare'));app.querySelectorAll('[data-sorting-action]').forEach(b=>b.onclick=()=>act(b.dataset.sortingAction));app.querySelector('#sorting-undo')?.addEventListener('click',()=>{state[key]=history.slice(0,-1);recordQuestProgress();sortingLab(kind);app.querySelector('#sorting-status').focus({preventScroll:true});});app.querySelector('#sorting-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();sortingLab(kind);app.querySelector('#sorting-status').focus();});app.querySelector('#sorting-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#sorting-back').onclick=()=>show('city-market');
 }
 function avlBranchesLab(kind){
