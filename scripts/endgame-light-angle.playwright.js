@@ -1,7 +1,7 @@
 async page=>{
   const results=[];
   for(const width of [390,1280]){
-    const context=await page.context().browser().newContext({viewport:{width,height:850}});
+    const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
     const p=await context.newPage();
     const errors=[];
     p.on('pageerror',error=>errors.push(String(error)));
@@ -23,7 +23,7 @@ async page=>{
       await p.locator('#continue').click();
       const openGroup=async()=>{
         await p.locator('#garden-open-quests').click();
-        const group=p.getByRole('button',{name:/光の矢印と向きを調べる/});
+        const group=p.getByRole('button',{name:/^光の矢印と向きを調べる/});
         while(!await group.count()){
           await p.getByRole('button',{name:'次の種類 →'}).click();
         }
@@ -36,7 +36,9 @@ async page=>{
       await p.getByRole('button',{name:/反対向きの光を探す/}).click();
       for(const action of ['ray:shadow','dot:-5','angle:greater']){
         await p.locator(`[data-lightdot-action="${action}"]`).click();
+        if(await p.locator('#lightdot-next').count())await p.keyboard.press('Enter');
       }
+      await p.locator('#open-result').click();
       await p.locator('#lightdot-finish').click();
       await p.locator('#lightdot-back').click();
       await openGroup();
@@ -49,21 +51,27 @@ async page=>{
       }
       await action('dot:6').focus();
       await p.keyboard.press('Enter');
+      await p.locator('#inline-quest-reason').waitFor();
+      await p.keyboard.press('Enter');
       await p.reload();
       await p.locator('#continue').click();
       await action('length:6,5').click();
-      if(!await p.getByText('光Aと光Bのそれぞれで、成分の二乗を足して平方根を取りましょう。',{exact:true}).isVisible()){
+      if(!(await p.locator('#lightangle-feedback').innerText()).includes('それぞれの平方根')){
         throw Error('length feedback missing after resume');
       }
       await action('length:9,5').click();
+      await p.keyboard.press('Enter');
       await p.getByText('候補の余弦を調べる',{exact:true}).click();
       if(!await p.getByText('26.6° の余弦は約 0.894',{exact:true}).isVisible())throw Error('cosine reference missing');
       for(const value of ['angle:26.6','dot:-2','length:4,2','angle:135.0','dot:0','length:9,2','angle:90.0',
         'dot:18','length:9,36','angle:0.0','dot:-18','length:9,36','angle:180.0',
         'dot:0','length:0,14','angle:undefined']){
         await action(value).click();
+        if(await p.locator('#lightangle-next').count())await p.keyboard.press('Enter');
       }
       stage='completion';
+      await p.locator('#inline-quest-reason').waitFor();
+      await p.locator('#open-result').click();
       const dialog=p.locator('#success-dialog[open]');
       if(!await dialog.isVisible())throw Error('completion dialog missing');
       await dialog.getByRole('button',{name:'結果を見る'}).click();

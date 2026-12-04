@@ -320,7 +320,7 @@ import {starvationLowPriority} from './starvation.js';
 import {replayWarningPrior} from './endgame-warning-prior.js';
 import {replayLightDot} from './endgame-light-dot.js';
 import {lightAngleAnswer,lightAngleCases,replayLightAngle} from './endgame-light-angle.js';
-import {anchor as lightDotAnchor,rays as lightDotRays} from './vectors.js';
+import {anchor as lightDotAnchor,rays as lightDotRays,dot as lightDotValue} from './vectors.js';
 import {baseRateTable} from './base-rate.js';
 import {primCases} from './prim-tree.js';
 import {ledgerRows,changedRows,splitTables} from './decomposition.js';
@@ -5721,7 +5721,21 @@ function svdJourneyLab(kind){
  const result=kind==='turn'?'回す鏡の特異値は2・1です。':kind==='flat'?'潰す鏡の特異値は1・0で、北は零に映ります。':'鏡が長さを変える倍率は、AᵀA で同じ線に残る向きの倍率から、0以上の平方根を取ると求まります。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('nagi','鏡に映る光の伸びを調べましょう。')}`,goal:`${kind==='compare'?'鏡が向きごとにどれだけ長さを変えるか調べる':'三つの単位方向を試し最大・最小の倍率を選ぶ'}`,briefing:`<p>長さ1の矢印 v を実数行列 A で映します。特異値分解 A=UΣVᵀ は、入力方向 V、非負の倍率 Σ、出力方向 U に分ける方法です。表示する小数は小数第3位に丸めています。</p><p>固定された2×2の鏡です。一般の行列の分解、実装、複雑なデータへの応用は評価しません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="svdjourney-restart">もう一度試す</button>`:'<button data-svdjourney-action="reset">最初から</button>'}<p id="svdjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'映した矢印の長さと上下界を確かめましょう。'}</p>${warning()}<p><button id="svdjourney-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"svdjourney-success",title:`${titles[kind]}`,lesson:"特異値は線形変換が長さをどれだけ伸縮するかを表します。非負の特異値の二乗は、変換の行列を A としたときの AᵀA の固有値です。",body:`<p>${result}</p>${dialogue('nagi','鏡を調べてくれてありがとう！')}<button id="svdjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-svdjourney-action]:not(:disabled):not([data-svdjourney-action="reset"])')??app.querySelector('#svdjourney-status');
- const act=choice=>{const next=advanceSvdJourney(kind,history,choice),v=next&&replaySvdJourney(kind,next);if(!v){const status=app.querySelector('#svdjourney-status');status.textContent='映した矢印の長さと、表 AᵀA が示す倍率を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);svdJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#svdjourney-status');
+ const reason=kind==='turn'?'長さ1で東に向かう矢印は、北へ向きが変わって長さ2になりました。北に向かう矢印は西へ向きが変わっても長さ1です。間の角度では、長さの二乗が1と4の間なので、倍率の端は2と1です。':kind==='flat'?
+  '横の成分だけが残る鏡です。東の長さ1は全部残り、横の成分がない北は長さ0になります。途中の向きには横の成分が一部だけあるので、長さは0から1の間です。':
+  'AᵀAで分かるのは長さの二乗の倍率です。例えば4倍と1倍なら、長さは平方根をとった2倍と1倍です。向きが回る鏡でも、この方法で伸び方を比べられます。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceSvdJourney(kind,history,choice),value=next&&replaySvdJourney(kind,next);
+  if(!value){
+   const detail=choice==='answer:eigen'?'回す鏡では、東の矢印が北に映ります。元と同じ向きに残る倍率だけを探すと、東が2倍の長さになることを拾えません。':
+    choice.startsWith('answer:')&&kind!=='compare'?`選んだ${choice.slice(7).replace(',', 'と')}では、東と北に映したときの長さの両端を表せません。`:'';
+   status.textContent=`${detail} ${reason}`.trim();status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);svdJourneyLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-svdjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.svdjourneyAction));app.querySelector('#svdjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();svdJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#svdjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#svdjourney-status').focus({preventScroll:true});});app.querySelector('#svdjourney-back').onclick=()=>show('garden');
 }
 function spanJourneyLab(kind){
@@ -5731,7 +5745,29 @@ function spanJourneyLab(kind){
  const result=kind==='basis'?'東と北の組は一次独立で、この目印に届きます。':kind==='repeat'?'2本は一次従属で、同じ目印を2通りに表せます。':'2本の和は常に座標が等しいため (1,0) には届きません。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('nagi','二本の光を合わせて目印を探しましょう。')}`,goal:`${kind==='basis'?'目印に届く組を見つけ、独立性を調べる':kind==='repeat'?'目印に届く2通りと独立性を調べる':'2通りを試し、届かない理由と独立性を調べる'}`,briefing:`<p>二本の矢印 u,v を a,b 倍して足すと a u + b v になります。a,b をどんな実数にも替えられるとき、届く場所すべてが、この二本で作れる範囲です。ここでは表示された組だけを試します。</p><p>二本が互いの倍で表せなければ、a u + b v=0 になるのは a=b=0 のときだけです。表示された組を使って確かめましょう。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="spanjourney-restart">もう一度試す</button>`:'<button data-spanjourney-action="reset">最初から</button>'}<p id="spanjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'係数と各座標を確かめましょう。'}</p>${warning()}<p><button id="spanjourney-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"spanjourney-success",title:`${titles[kind]}`,lesson:"ベクトルの線形結合で届く点の集合が張る空間です。一方が他方の倍になっているなど、他のベクトルで表せるものがあれば、その組は線形独立ではありません。",body:`<p>${result}</p>${dialogue('nagi','光を調べてくれてありがとう！')}<button id="spanjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-spanjourney-action]:not(:disabled):not([data-spanjourney-action="reset"])')??app.querySelector('#spanjourney-status');
- const act=choice=>{const next=advanceSpanJourney(kind,history,choice),v=next&&replaySpanJourney(kind,next);if(!v){const status=app.querySelector('#spanjourney-status');status.textContent='係数と各座標、独立性の条件を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);spanJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#spanjourney-status');
+ const outside='二本とも横と縦の成分が等しく、何倍して足しても結果の横と縦は同じになります。横1・縦0の目印は、係数を変えても届きません。';
+ const reason=kind==='basis'?'東の矢印は横だけ、北の矢印は縦だけを動かします。横2、縦1は東を2倍、北を1倍にすると届き、両方を0にするには両方の係数を0にするしかありません。':kind==='repeat'?
+  '2本目は1本目を2倍した矢印です。1本目を2つ使っても、2本目を1つ使っても同じ(2,2)に着きます。二本は同じ方向を重ねているので、別々の方向を作れません。':
+  `${outside} 2本目が1本目の2倍なので、係数2と−1を選べば、どちらも0でなくても二本が打ち消し合います。`;
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceSpanJourney(kind,history,choice),value=next&&replaySpanJourney(kind,next);
+  if(!value){
+   status.textContent=choice.startsWith('reason:')?outside:reason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);spanJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(choice==='reason:equal'){
+   status.textContent='';
+   app.querySelectorAll('[data-spanjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:outside,anchor:status,label:'二本の関係を考える',advance});
+   button.id='spanjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-spanjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.spanjourneyAction));app.querySelector('#spanjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();spanJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#spanjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#spanjourney-status').focus({preventScroll:true});});app.querySelector('#spanjourney-back').onclick=()=>show('garden');
 }
 function eigenJourneyLab(kind){
@@ -5743,7 +5779,32 @@ function eigenJourneyLab(kind){
  const result=kind==='rotate'?'長さが0でない矢印は、90度回すと元の線に直角な向きになります。':kind==='flatten'?'北 (0,1) は長さのある矢印ですが、この鏡に映すと長さ0になります。':'東は2倍、北は1倍ですが、北東は自分の定数倍にはなりません。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('nagi','鏡に映る光の矢印を調べましょう。')}`,goal:`${kind==='rotate'?'絵を回したとき、矢印の向きがどう変わるか調べる':'絵を変形させて、向きが変わらない矢印を探す'}`,briefing:`<p>長さが0でない矢印 v を、鏡 A に通します。元の線に残るなら A v = λ v と書けます。倍率 λ が負なら逆向きに伸び、0なら長さ0になります。初めから長さ0の矢印は候補に入れません。</p><p>下に描いた鏡と、実数で書ける平面の矢印を調べます。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="eigenjourney-restart">もう一度試す</button>`:'<button data-eigenjourney-action="reset">最初から</button>'}<p id="eigenjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'鏡の変換と元の矢印の定数倍を確かめましょう。'}</p>${warning()}<p><button id="eigenjourney-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"eigenjourney-success",title:`${titles[kind]}`,lesson:"線形変換をかけても同じ直線上にある0でないベクトルを固有ベクトルと呼び、その倍率を固有値と呼びます。変換によっては、実数の範囲でそのような方向はありません。",body:`<p>${result}</p>${dialogue('nagi','鏡を調べてくれてありがとう！')}<button id="eigenjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-eigenjourney-action]:not(:disabled):not([data-eigenjourney-action="reset"])')??app.querySelector('#eigenjourney-status');
- const act=choice=>{const next=advanceEigenJourney(kind,history,choice),v=next&&replayEigenJourney(kind,next);if(!v){const status=app.querySelector('#eigenjourney-status');status.textContent='零かどうかと、変換後が元の矢印の定数倍かを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);eigenJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#eigenjourney-status');
+ const reasonFor=key=>{
+  if(kind==='rotate')return '90度回すと、長さがある矢印は長さを保ったまま元の線に直角になります。非零の矢印が元の線と直角な線の両方に重なることはありません。';
+  if(key==='zero')return '最初から長さ0なら、何倍しても同じ0になり、向きや倍率を区別できません。このため最初から0の矢印は候補に入れません。';
+  const output=p.outputs[key];
+  if(key==='diagonal')return `北東(1,1)は(${output.join(',')})に変わりました。横と縦の変わり方が異なるので、北東を一つの倍率で伸ばした矢印にはなりません。`;
+  if(key==='y'&&kind==='flatten')return '北(0,1)には横の成分がなく、この鏡は縦の成分を消します。長さがあった北の矢印が(0,0)になったので、倍率は0です。';
+  const scale=output[key==='x'?0:1];
+  return `${names[key]}は(${output.join(',')})に変わりました。元の線に沿ったまま、元の長さ1が${scale}になったので倍率は${scale}です。`;
+ };
+ if(p.done)addInlineCompletionReview(reasonFor(p.answered.at(-1)),status);
+ const act=choice=>{
+  const next=advanceEigenJourney(kind,history,choice),value=next&&replayEigenJourney(kind,next);
+  const reason=choice.startsWith('answer:')?reasonFor(p.current):'';
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);eigenJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(reason&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-eigenjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の矢印へ',advance});
+   button.id='eigenjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-eigenjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.eigenjourneyAction));app.querySelector('#eigenjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();eigenJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#eigenjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#eigenjourney-status').focus({preventScroll:true});});app.querySelector('#eigenjourney-back').onclick=()=>show('garden');
 }
 function lightDotLab(kind){
@@ -5753,7 +5814,30 @@ function lightDotLab(kind){
  if(!p.done)body+='<button data-lightdot-action="reset">この例を最初から</button>';
  if(p.done)body=`<p>基準 ${fmt(lightDotAnchor)}、${lightDotRays[p.ray].name} ${fmt(lightDotRays[p.ray].vector)} の内積は ${p.value}。${kind==='positive'?'正なので角度は90°より小さいです。':kind==='zero'?'0なので直角です。':'負なので角度は90°より大きく、この例では180°の反対向きです。'}</p><button id="lightdot-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','庭の二つの光の向きを、矢印で比べてみよう。')}`,goal:`${goal}を選び、内積を求める`,body:`<p>基準の矢印は ${fmt(lightDotAnchor)}。2次元の内積は、横どうしの積と縦どうしの積を足します。この例の矢印はすべて非零です。非零の矢印どうしなら、内積が正・0・負のとき角度はそれぞれ90°より小さい・90°・90°より大きいです。長さが0の矢印には向きがないので、角度は決めません。</p>${body}<p id="lightdot-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'向きと内積を確かめましょう。'}</p>${warning()}<p><button id="lightdot-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lightdot-success",title:`${title}`,lesson:"内積は対応する成分どうしを掛けて足した値です。ベクトルの成分から、二つの向きがどれだけそろっているかを調べるのに使えます。",body:`<p>${lightDotRays[p.ray].name} ${fmt(lightDotRays[p.ray].vector)} の内積は ${p.value}。${kind==='negative'?'この例では180°の反対向きです。':kind==='zero'?'直角です。':'角度は90°より小さいです。'}</p>${dialogue('nagi','光の向きを確かめてくれてありがとう！')}<button id="lightdot-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-lightdot-action]')??app.querySelector('#lightdot-status');const act=action=>{const v=replayLightDot(kind,[...history,action]);if(!v){const status=app.querySelector('#lightdot-status');status.textContent='各成分の積を足した内積の符号と、二つの非零の矢印の向きを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);lightDotLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};app.querySelectorAll('[data-lightdot-action]').forEach(b=>b.onclick=()=>act(b.dataset.lightdotAction));app.querySelector('#lightdot-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();lightDotLab(kind);first().focus({preventScroll:true});});app.querySelector('#lightdot-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#lightdot-status').focus({preventScroll:true});});app.querySelector('#lightdot-back').onclick=()=>show('garden');
+ const first=()=>app.querySelector('[data-lightdot-action]')??app.querySelector('#lightdot-status');
+ const status=app.querySelector('#lightdot-status');
+ const explain=key=>{
+  const ray=lightDotRays[key],value=lightDotValue(lightDotAnchor,ray.vector);
+  const [x,y]=ray.vector;
+  return `${ray.name}の横は${x}、縦は${y}です。横と縦を対応させて2×(${x})＋1×(${y})を計算すると、内積は${value}です。${value===0?'0なので基準と直角です。':value<0?'負なので角度は90°より大きくなります。この例では基準を−1倍した矢印で、180°です。':'正なので角度は90°より小さくなります。'}`;
+ };
+ if(p.done)addInlineCompletionReview(explain(p.ray),status);
+ const act=action=>{
+  const next=[...history,action],value=replayLightDot(kind,next),rayKey=p.ray??(action.startsWith('ray:')?action.slice(4):null);
+  if(!value){status.textContent=explain(rayKey);status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);lightDotLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action!=='reset'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-lightdot-action]').forEach(button=>{button.disabled=true;});
+   const reason=p.phase===0?`${lightDotRays[value.ray].name}を選びました。基準と角度を比べるため、次に横と縦の成分どうしを掛けて足します。`:explain(rayKey);
+   const button=addInlineQuestReview({reason,anchor:status,label:p.phase===0?'内積を求める':'角度を考える',advance});
+   button.id='lightdot-next';focusCompletionReview(button);
+  }else advance();
+ };
+ app.querySelectorAll('[data-lightdot-action]').forEach(b=>b.onclick=()=>act(b.dataset.lightdotAction));app.querySelector('#lightdot-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();lightDotLab(kind);first().focus({preventScroll:true});});app.querySelector('#lightdot-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#lightdot-status').focus({preventScroll:true});});app.querySelector('#lightdot-back').onclick=()=>show('garden');
 }
 function lightAngleLab(){
   const id='garden-lightdot-angle',title='光の角度を計算する';
@@ -5788,27 +5872,33 @@ function lightAngleLab(){
   }
   const review=results.length?`<details${progress.done?' open':''}><summary>計算した角度を振り返る</summary><ol>${results.join('')}</ol></details>`:'';
   const success=progress.done?`${questSuccessDialog({headingId:"lightangle-success",title:`${title}`,lesson:'内積を二つのベクトルの長さの積で割ると、なす角の余弦が得られます。同じ次元の零でない実ベクトルなら、成分の数が増えても計算方法は同じです。',body:`${dialogue('nagi','光がどれくらい開いているか分かったよ。ありがとう！')}<button id="lightangle-finish" class="primary">結果を見る</button>`})}`:'';
-  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','花壇に光を届けるため、二つの向きが何度離れているか確かめよう。')}`,goal:`内積と長さから角度を求める`,body:`<p>${progress.scene} / ${lightAngleCases.length} 組を確認</p><p>長さは、成分の二乗を足して平方根を取ります。角度 θ は、内積と二つの長さから求めた余弦を cos⁻¹ で度に戻し、小数第1位まで示します。光の長さが0なら、向きがないので角度は定まりません。</p>${activity}<p id="lightangle-feedback" tabindex="-1"></p>${review}${warning()}<p><button id="lightangle-back">庭園へ戻る</button></p>`,after:`${success}`});
+  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','花壇に光を届けるため、二つの向きが何度離れているか確かめよう。')}`,goal:`内積と長さから角度を求める`,body:`<p>${progress.scene} / ${lightAngleCases.length} 組を確認</p><p>長さは、成分の二乗を足して平方根を取ります。角度 θ は、内積と二つの長さから求めた余弦を cos⁻¹ で度に戻し、小数第1位まで示します。光の長さが0なら、向きがないので角度は定まりません。</p>${activity}<p id="lightangle-feedback" role="status" tabindex="-1"></p>${review}${warning()}<p><button id="lightangle-back">庭園へ戻る</button></p>`,after:`${success}`});
   const focusStep=()=>app.querySelector('#lightangle-step').focus();
+  const feedback=app.querySelector('#lightangle-feedback');
+  const reasonFor=(example,step)=>{
+    const answer=lightAngleAnswer(example);
+    if(step==='dot')return `対応する成分を掛けると${example.a.map((component,i)=>`${component}×(${example.b[i]})`).join('、')}です。これらを足すと${answer.dot}になります。`;
+    if(step==='length')return `光Aは${example.a.map(x=>`(${x})²`).join('＋')}＝${answer.squaredLengths[0]}、光Bは${example.b.map(x=>`(${x})²`).join('＋')}＝${answer.squaredLengths[1]}です。それぞれの平方根が矢印の長さです。`;
+    if(answer.angle==='undefined')return '光Aの長さは0で、向きがありません。長さの積が0になるので、内積を割って角度を出すこともできません。';
+    const cosine=answer.dot/Math.sqrt(answer.squaredLengths[0]*answer.squaredLengths[1]);
+    return `内積${answer.dot}を二つの長さの積${lengthProduct(answer)}で割ると、余弦は約${cosine.toFixed(3)}です。この余弦をもつ0°から180°の角度は${formatAngle(answer.angle)}になります。`;
+  };
+  if(progress.done)addInlineCompletionReview(reasonFor(lightAngleCases.at(-1),'angle'),feedback);
   for(const button of app.querySelectorAll('[data-lightangle-action]')){
     button.onclick=()=>{
-      const next=[...history,button.dataset.lightangleAction];
-      const updated=replayLightAngle(next);
-      if(!updated){
-        const feedback=app.querySelector('#lightangle-feedback');
-        feedback.textContent={
-          dot:'成分を同じ位置どうしで掛け、全部足してみましょう。',
-          length:'光Aと光Bのそれぞれで、成分の二乗を足して平方根を取りましょう。',
-          angle:'内積と長さから求めた余弦を、0°から180°の角度に戻してみましょう。長さが0の場合も考えましょう。',
-        }[progress.step];
-        feedback.focus();
-        return;
+      const next=[...history,button.dataset.lightangleAction],updated=replayLightAngle(next),reason=reasonFor(task,progress.step);
+      if(!updated){feedback.textContent=reason;feedback.focus({preventScroll:true});return;}
+      const advance=()=>{
+        recordQuestProgress(id,{lightAngleHistory:next},updated.done);lightAngleLab();
+        if(updated.done)focusCompletionReview();else focusStep();
+      };
+      if(updated.done)advance();else{
+        feedback.textContent='';
+        app.querySelectorAll('[data-lightangle-action]').forEach(control=>{control.disabled=true;});
+        const label=updated.step==='length'?'長さを求める':updated.step==='angle'?'角度を求める':'次の光へ';
+        const nextButton=addInlineQuestReview({reason,anchor:feedback,label,advance});
+        nextButton.id='lightangle-next';focusCompletionReview(nextButton);
       }
-
-      recordQuestProgress(id,{lightAngleHistory:next},updated.done);
-      lightAngleLab();
-      if(updated.done)showAdventureModal(app.querySelector('#success-dialog'));
-      else focusStep();
     };
   }
   app.querySelector('#lightangle-restart')?.addEventListener('click',()=>{
@@ -5854,7 +5944,36 @@ function rayProjectionLab(kind){
  else if(!p.done)body=`<p>${p.results.map(r=>`${r.id==='axis'?'横':'斜め'}の道：点 ${fmt(r.point)}、残差 ${fmt(r.residual)}、内積 ${r.dot}`).join('。')}</p><p>二つの橋に共通することは？</p><div class="actions"><button data-rayprojection-action="answer:parallel">残差は道と平行</button><button data-rayprojection-action="answer:perpendicular">残差は道と直角</button></div>`;
  if(p.done)body=`<p>${p.results.map(r=>`${r.id==='axis'?'横':'斜め'}の道：点 ${fmt(r.point)}、残差 ${fmt(r.residual)}、内積 ${r.dot}`).join('。')}</p><p>この二例では最も近い点への残差が道と直角です。横の道では長さの二乗は 4+(3−2t)²、斜めの道では 2+2(t−2)² なので、候補以外の実数 t を含めても、選んだ点で最小になります。</p><button id="rayprojection-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','印から光の道へ、短い橋をかけたいんだ。')}`,goal:`${kind==='compare'?'二つの道で最も近い点を選び、残差を比べる':'道上の候補を比べ、最も近い点を選ぶ'}`,briefing:`<p>この模型では、原点から伸びる方向を両向きに延ばした直線を道とし、表示した t の候補を比べます。</p>`,body:`<details><summary>候補以外も含めた最短の理由を見る</summary><p>横の道での長さの二乗は 4+(3−2t)²、斜めの道では 2+2(t−2)² です。二乗は0以上なので、それぞれ t=1.5、t=2 で全実数の中でも最小になります。その点の残差と道の方向の内積は0で、残差は道と直角です。</p></details>${body}<p id="rayprojection-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'候補の点と橋の長さを確かめましょう。'}</p>${warning()}<p><button id="rayprojection-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"rayprojection-success",title:`${title}`,lesson:"直線への直交射影は、もとの点から最も近い直線上の点を求めます。もとの点と射影先との差は直線の方向と直交します。",body:`<p>${p.results.map(r=>`点 ${fmt(r.point)}、残差 ${fmt(r.residual)}、長さの二乗 ${r.error}、内積 ${r.dot}`).join('。')}。残差は道の方向に直角です。</p>${dialogue('nagi','短い橋を見つけてくれてありがとう！')}<button id="rayprojection-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayRayProjection(kind,[...history,action]);if(!v){const status=app.querySelector('#rayprojection-status');status.textContent=action.startsWith('choose:')?'候補を2つ以上調べ、ほかにも短い橋がないか確かめてから選びましょう。':'残差と道の方向の内積を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);rayProjectionLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#rayprojection-status').focus({preventScroll:true});};
+ const status=app.querySelector('#rayprojection-status');
+ const reasonFor=mode=>{
+  const best=orthogonalCases[mode].best,bridge=orthogonalResult(mode,best);
+  return `t=${best}で橋の先は${fmt(bridge.point)}、長さの二乗は${bridge.error}です。${mode==='axis'?'4＋(3−2t)²の後ろの項':'2＋2(t−2)²の後ろの項'}が0になり、そこからどちらへずれても長くなります。`;
+ };
+ const comparison='最も短い橋を選ぶと、横の道でも斜めの道でも、橋の向きと道の向きの内積が0になります。この二例では、直角に渡すと道沿いに余分な距離を進まずに済みます。';
+ if(p.done)addInlineCompletionReview(kind==='compare'?comparison:reasonFor(kind),status);
+ const act=action=>{
+  const next=[...history,action],value=replayRayProjection(kind,next);
+  if(!value){
+   if(!p.current)status.textContent=comparison;
+   else{
+    const selected=Number(action.split(':')[1]),bridge=orthogonalResult(p.current,selected),best=orthogonalCases[p.current].best;
+    status.textContent=p.trials.length<2?'橋を一つだけ見ても長さを比べられません。候補を二つ以上調べると、どちらが短いか分かります。':!p.trials.includes(best)?`まだt=${best}の橋を試していません。長さを比べると、選んだ橋より短い候補があるか確かめられます。`:
+     `t=${selected}の長さの二乗は${bridge.error}です。 ${reasonFor(p.current)}`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);rayProjectionLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#rayprojection-status').focus({preventScroll:true});
+  };
+  if(action.startsWith('choose:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-rayprojection-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasonFor(p.current),anchor:status,label:value.current?'もう一方の道へ':'二つの橋を比べる',advance});
+   button.id='rayprojection-next';focusCompletionReview(button);
+  }else advance();
+ };
+
  app.querySelectorAll('[data-rayprojection-action]').forEach(b=>b.onclick=()=>act(b.dataset.rayprojectionAction));app.querySelector('#rayprojection-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();rayProjectionLab(kind);});app.querySelector('#rayprojection-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#rayprojection-back').onclick=()=>show('garden');
 }
 function moduloWheelLab(kind){
