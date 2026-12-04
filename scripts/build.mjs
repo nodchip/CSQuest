@@ -22,7 +22,7 @@ for(const file of await readdir(`${out}/data/art`,{withFileTypes:true})){
 
 const {entries,plugin}=lessonBundles(await readFile('src/app.js','utf8'),await readFile('src/new-entrances.js','utf8'),newEntrances);
 const {metafile}=await build({
-  entryPoints:[{in:'src/app.js',out:'app'},...entries],
+  entryPoints:[{in:'src/startup.js',out:'app'},...entries],
   outdir:out,
   bundle:true,
   format:'esm',
@@ -38,7 +38,7 @@ const {metafile}=await build({
   logLevel:'warning',
 });
 const outputs=Object.entries(metafile.outputs);
-const appEntry=outputs.find(([,meta])=>meta.entryPoint==='src/app.js')?.[0];
+const appEntry=outputs.find(([,meta])=>meta.entryPoint==='src/startup.js')?.[0];
 const outputName=file=>relative(out,file).replaceAll('\\','/');
 const lessonFiles=Object.fromEntries(outputs.filter(([,meta])=>meta.entryPoint?.startsWith('lesson:')||meta.entryPoint?.startsWith('view:'))
   .map(([file,meta])=>[meta.entryPoint.replace(/^lesson:/,''),outputName(file)]));
@@ -84,7 +84,7 @@ const cssUrl=`style.css?v=${version(await readFile('style.css'))}`;
 const adventureCssUrl=`./src/adventure.css?v=${version(await readFile('src/adventure.css'))}`;
 for(const name of ['index.html','sources.html','debug-gathering.html']){
   const html=(await readFile(name,'utf8'))
-    .replace('src="./src/app.js"',`src="${scriptUrl}"`)
+    .replace('src="./src/startup.js"',`src="${scriptUrl}"`)
     .replace('href="style.css"',`href="${cssUrl}"`)
     .replace('href="./src/adventure.css"',`href="${adventureCssUrl}"`);
   await writeFile(`${out}/${name}`,html);

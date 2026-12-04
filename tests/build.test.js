@@ -13,6 +13,8 @@ test('production separates the adventure entry, lessons, and later views',async(
   assert.match(html,/href="\.\/src\/adventure\.css\?v=[a-f0-9]+"/);
   assert.match(html,/id="app"/);
   const app=await readFile(`dist/${entry}`,'utf8');
+  assert.match(app,/import\("\.\/chunks\//);
+  assert.ok(Buffer.byteLength(app)<25_000,'The title entry should stay small');
   const manifest=JSON.parse(await readFile('dist/lesson-modules.json','utf8'));
   assert.deepEqual(Object.keys(manifest).filter(key=>!key.startsWith('view:')).sort(),[...newEntranceIds].sort());
   const lesson=manifest['workshop-steps'];
@@ -31,7 +33,7 @@ test('production separates the adventure entry, lessons, and later views',async(
   assert.ok(!app.includes(intro) && !app.includes(connection));
   assert.match(await readFile(`dist/${view}`,'utf8'),/掲示板の相談/);
   await assert.rejects(access('dist/app.js'),{code:'ENOENT'});
-  assert.ok((await readFile('dist/src/app.js','utf8')).includes('csquest-workshop-journey-story-v2'));
+  assert.ok((await readFile('dist/src/adventure-title.js','utf8')).includes('csquest-workshop-journey-story-v2'));
   await assert.rejects(access('dist/workshop-preview.html'),{code:'ENOENT'});
   await assert.rejects(access('dist/workshop.js'),{code:'ENOENT'});
   assert.match(await readFile('dist/sources.html','utf8'),/style\.css\?v=/);

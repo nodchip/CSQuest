@@ -206,7 +206,9 @@ import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
 import {combinationPairs,replayHerbCombinations,advanceHerbCombinations} from './endgame-herb-combinations.js';
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias} from './endgame-sampling-bias.js';
 import {createQuestCatalog, openQuestBoard} from './quest-board.js';
-import {playSound, prepareSound, setSoundEnabled} from './adventure-sound.js';
+import {playSound, prepareSound} from './adventure-sound.js';
+import {adventureSaveKey,renderTitle} from './adventure-title.js';
+import {applySettings,mountSettings,settings} from './adventure-settings.js';
 import {openAdventureRecord} from './adventure-record.js';
 import {adventureCompanions, adventurePlan} from './adventure-plan.js';
 import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView} from './quest-registry.js';
@@ -465,13 +467,8 @@ titleReturn.id='title-return';
 titleReturn.type='button';
 titleReturn.textContent='タイトルへ戻る';
 titleReturn.hidden=true;
-const settingsButton=document.createElement('button');
-settingsButton.id='settings';
-settingsButton.type='button';
-settingsButton.textContent='設定';
-settingsButton.setAttribute('aria-haspopup','dialog');
-settingsButton.onclick=openSettings;
-headerActions.append(titleReturn,settingsButton);
+headerActions.prepend(titleReturn);
+mountSettings();
 titleReturn.onclick=()=>{
   if(error&&!window.confirm('このタブの進行を保存できていません。タイトルへ戻りますか？'))return;
   title();
@@ -481,7 +478,7 @@ titleReturn.onclick=()=>{
 const level=levels.find(item=>item.id==='sequence');
 const forestLevel={cols:2,rows:2,start:[0,0],direction:1,goal:[1,1],walls:[[0,1]],available:['forward','right'],max:4};
 const debugGathering=GATHERING_DEBUG_ENABLED&&new URLSearchParams(location.search).get('debug')==='gathering';
-const saveKey=debugGathering?'csquest-debug-gathering-v1':'csquest-workshop-journey-story-v2',settingsKey='csquest-workshop-preview-settings-v1';
+const saveKey=debugGathering?'csquest-debug-gathering-v1':adventureSaveKey;
 if(debugGathering){
  const header=document.querySelector('header'),reset=document.createElement('button'),link=document.createElement('a'),status=document.createElement('span');
  reset.type='button';reset.textContent='デバッグ記録をあと１件の状態に戻す';status.setAttribute('role','status');
@@ -489,7 +486,7 @@ if(debugGathering){
  link.href=location.pathname;link.textContent='デバッグを終了して通常の冒険へ';header.append(reset,link,status);
  new MutationObserver(()=>{for(const dialog of document.querySelectorAll('dialog[open]'))if(!dialog.querySelector('[data-debug-reset]')){const button=document.createElement('button');button.type='button';button.dataset.debugReset='';button.textContent=reset.textContent;button.onclick=reset.onclick;dialog.append(button);}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
 }
-let state=null,saveProtected=false,settingsProtected=false,settings={size:'normal',contrast:'normal',motion:'system',sound:true},lastSaved=null,saveConflict=false;
+let state=null,saveProtected=false,lastSaved=null,saveConflict=false;
 const travelOrigins=[...fourRegionIds,'four-result','four-festival','choices','talk','river','city','harbor','harbor-result','mid-archive','mid-windmill','mid-result','mid-bridge','mountain','mountain-result','mountain-ending','mountain-crossing','valley','valley-ending','expansion-result','sky','mist','tower-gate-result','tower-gate-ending','forge','station','forge-station-result','forge-station-ending'];
 const labSelection={statistics:null,requirements:null};
 let animatedPlace=null;
@@ -1070,19 +1067,6 @@ try{
     }
   }
 }catch{state=null;saveProtected=true;}
-try{
-  const raw=localStorage.getItem(settingsKey);
-  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on',sound:value.sound!==false};}
-}catch{settingsProtected=true;}
-function applySettings(){
- const root=document.documentElement;
- root.dataset.size=settings.size;root.dataset.contrast=settings.contrast;root.dataset.motion=settings.motion;
- setSoundEnabled(settings.sound);
-}
-function saveSettings(){
- applySettings();
- if(!settingsProtected)try{localStorage.setItem(settingsKey,JSON.stringify(settings));}catch{settingsProtected=true;}
-}
 function soundMilestones(){
  const groups=Object.values(state?.questGroups?.pending??{}).reduce((total,items)=>total+items.length,0);
  return {
@@ -1288,42 +1272,15 @@ function dialogue(id,line){
  return `<div class="speech"><span class="portrait ${id}" role="img" aria-label="${who}の顔"></span><p class="dialogue"><strong>${who}</strong><br>${speech}</p></div>`;
 }
 function title(){
-  animatedPlace=null;
-  delete app.dataset.activeQuest;
-  titleReturn.hidden=true;
-  document.documentElement.dataset.region='workshop';
-  adventureHeader.querySelector('small').textContent='はじまりの工房';
-  app.innerHTML=`<section class="scene title-screen"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" fetchpriority="high" alt="森のそばの精霊の工房"><h1>CS QUEST<span class="title-subtitle">～はじまりの工房～</span></h1><p>森の工房から、精霊とともに各地を巡る冒険へ。<br>依頼を解決しながら、情報科学の考え方を学びます。</p>${warning()}<div class="actions"><button class="${state?'':'primary'}" id="new">冒険を始める</button><button id="continue" ${state?'':'disabled'}>続きから</button></div><details><summary>このゲームについて</summary><p>学習内容は、情報科学のカリキュラム指針 <a href="https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm">Computer Science Curricula 2023</a> の全17分野を扱います。</p><p>風景や人物のイラストは、CS QUEST のために画像生成ツールを使って制作しました。</p></details></section>`;
-  app.querySelector('#new').onclick=()=>{if(state&&!window.confirm('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();};
-  app.querySelector('#continue').onclick=()=>{render();focusNewView();};
+ animatedPlace=null;
+ delete app.dataset.activeQuest;
+ titleReturn.hidden=true;
+ document.documentElement.dataset.region='workshop';
+ adventureHeader.querySelector('small').textContent='はじまりの工房';
+ renderTitle(app,{hasSave:!!state,warning:error,start:startNewAdventure,resume:resumeAdventure});
 }
-function openSettings(){
- const dialog=document.createElement('dialog');
- dialog.className='adventure-board settings-dialog';
- dialog.setAttribute('aria-labelledby','settings-heading');
- dialog.innerHTML=`
-  <h1 id="settings-heading">設定</h1>
-  <div class="settings-fields">
-   <label class="settings-sound"><input type="checkbox" id="settings-sound" autofocus> 効果音を鳴らす</label>
-   <label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
-   <label>コントラスト <select id="contrast"><option value="normal">標準</option><option value="high">強め</option></select></label>
-   <label>画面の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label>
-  </div>
-  <p role="status">${settingsProtected?'設定を保存できません。':''}</p>
-  <form method="dialog"><button class="primary">設定を閉じる</button></form>`;
- const sound=dialog.querySelector('#settings-sound'),size=dialog.querySelector('#size');
- const contrast=dialog.querySelector('#contrast'),motion=dialog.querySelector('#motion');
- sound.checked=settings.sound;size.value=settings.size;contrast.value=settings.contrast;motion.value=settings.motion;
- dialog.addEventListener('change',event=>{
-  settings={...settings,sound:sound.checked,size:size.value,contrast:contrast.value,motion:motion.value};
-  saveSettings();
-  dialog.querySelector('[role=status]').textContent=settingsProtected?'設定を保存できません。':'';
-  if(event.target===sound&&sound.checked)prepareSound()?.then(()=>playSound('select'));
- });
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});
- document.body.append(dialog);
- dialog.showModal();
-}
+function startNewAdventure(){if(state&&!window.confirm('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();}
+function resumeAdventure(){render();focusNewView();}
 function world(){
   app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" alt="森のそばにたたずむ精霊の工房"><h1>灯りが消えた工房</h1><p>日が暮れると、森の工房は灯りをともします。旅人が暗い森で道に迷わないようにするためです。</p><p>今夜は窓が真っ暗です。扉のそばで、光の精霊があなたを呼んでいます。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></section>`;
   app.querySelector('#next').onclick=()=>show('introduction');
@@ -7276,4 +7233,12 @@ function renderView(){
   if(!state){title();return;}if(fourRegionIds.includes(state.place))fourRegion(state.place);else if(state.place==='four-festival')fourFestival();else if(state.place==='world')world();else if(state.place==='introduction')introduction();else if(state.place==='outside')forestEncounter();else if(state.place==='encounter')encounter();else if(state.place==='travel')travel();else if(state.place==='river')river();else if(state.place==='city')city();else if(state.place==='city-guild'||state.place==='city-market')cityPerson(state.place);else if(state.place==='city-festival')cityFestival();else if(state.place==='harbor')harbor();else if(state.place==='mid-archive')midRegion('archive');else if(state.place==='mid-windmill')midRegion('windmill');else if(state.place==='mid-bridge')midBridge();else if(state.place==='mountain')mountainRegion();else if(state.place==='mountain-ending')mountainEnding();else if(state.place==='mountain-crossing')mountainCrossing();else if(state.place==='forge'||state.place==='station')forgeStationRegion(state.place);else if(state.place==='forge-station-ending')forgeStationEnding();else if(state.place==='sky'||state.place==='mist')towerGateRegion(state.place);else if(state.place==='tower-gate-ending')towerGateEnding();else if(state.place==='valley')valleyRegion();else if(state.place==='valley-ending')valleyEnding();else choices();
   finaleNotice();
 }
-applySettings();if(saveProtected)error='以前の冒険の記録を読み込めませんでした。元の記録はそのまま残しています。';if(debugGathering&&location.hash==='#debug-resume'&&state){history.replaceState(null,'',location.pathname+location.search);render();}else title();
+applySettings();if(saveProtected)error='以前の冒険の記録を読み込めませんでした。元の記録はそのまま残しています。';
+export function enterAdventure(action){
+ if(action==='start'){startNewAdventure();return;}
+ if(action==='resume'){resumeAdventure();return;}
+ if(debugGathering&&location.hash==='#debug-resume'&&state){
+  history.replaceState(null,'',location.pathname+location.search);
+  render();
+ }else title();
+}

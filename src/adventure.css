@@ -439,3 +439,19 @@ button[data-experiment-action] { min-block-size: 44px; min-inline-size: 44px; }
 
 #experiment-timetable{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-block:.65rem}
 csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-inline-size:100%;font:inherit}
+.title-screen {
+  display: grid;
+  gap: clamp(.65rem, 2vw, 1.4rem);
+  align-items: center;
+}
+.title-screen > img {
+  block-size: auto;
+  max-block-size: min(35svh, 20rem);
+}
+.title-content { min-inline-size: 0; }
+.title-content h1 { margin-block: 0 .5rem; }
+.title-content > p { margin-block: .45rem .85rem; }
+.title-content > .actions { gap: .5rem; }
+@media (min-width: 760px) {
+  .title-screen { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
