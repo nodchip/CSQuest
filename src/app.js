@@ -205,8 +205,8 @@ import {leftJoinRows,leftJoinResults,replayLeftJoin,advanceLeftJoin} from './end
 import {replayRingParcels,advanceRingParcels} from './endgame-ring-parcels.js';
 import {lampStates,truthForLampNegation,replayLampNegation,advanceLampNegation} from './endgame-lamp-negation.js';
 import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
-import {combinationPairs,replayHerbCombinations,advanceHerbCombinations} from './endgame-herb-combinations.js';
-import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias} from './endgame-sampling-bias.js';
+import {combinationPairs,replayHerbCombinations,advanceHerbCombinations,herbCombinationReason} from './endgame-herb-combinations.js';
+import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias,samplingBiasReason} from './endgame-sampling-bias.js';
 import {createQuestCatalog, openQuestBoard} from './quest-board.js';
 import {playSound, prepareSound} from './adventure-sound.js';
 import {adventureSaveKey,renderTitle} from './adventure-title.js';
@@ -337,7 +337,7 @@ import {independenceDraws,independenceTotals,replayEventIndependence} from './en
 import {barrierCaseCorrect} from './barrier.js';
 import {orthogonalCases,orthogonalResult} from './orthogonal-projection.js';
 import {adjacencyNodes as routeAdjNodes,adjacencyCases as routeAdjCases,routeAdjacencyQueries,replayAdjacencyRoute} from './endgame-adjacency-route.js';
-import {replayIntervalSamples,advanceIntervalSamples} from './endgame-interval-samples.js';
+import {replayIntervalSamples,advanceIntervalSamples,intervalSampleReason} from './endgame-interval-samples.js';
 import {confidenceInterval} from './confidence-interval.js';
 import {replayCacheWays,advanceCacheWays} from './endgame-cache-ways.js';
 import {assocCurrent,assocModes} from './cache-associativity.js';
@@ -4748,7 +4748,16 @@ function herbCombinationsLab(kind){
  if(kind==='triangle')body=p.done?'<p>3＋3＝6。Dを含む3組と含まない3組は重ならず、すべての組を合わせられます。</p>':'<p>薬草を2種類選ぶ方法を、Dが入る場合と入らない場合に分けましょう。</p><ul><li>Dが入る組は、A・B・Cからもう1種類を選びます。3通りあります。</li><li>Dが入らない組は、A・B・Cから2種類を選びます。これも3通りです。</li></ul><p>数の三角形でも、上の段の「1・3・3・1」から、次の段の「1・4・？・4・1」を作ります。？に入る数はいくつですか？</p><div class="actions"><button data-herbcomb-action="answer:3">3</button><button data-herbcomb-action="answer:6">6</button><button data-herbcomb-action="answer:9">9</button></div>';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('mizuho','薬草の組み合わせを数えてみよう。')}`,goal:`${kind==='list'?'4種類から2種類の組を集める':kind==='sort'?'Dを含む組と含まない組に分ける':'組の数と三角形をつなぐ'}`,briefing:`<p>薬草A・B・C・Dから、違う2種類を選びます。Aを先に選んでもBを先に選んでも、AとBは同じ組です。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="herbcomb-restart">もう一度試す</button>':'<button data-herbcomb-action="reset">最初から</button>'}<p id="herbcomb-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'薬草の組とDの有無を確かめましょう。'}</p>${warning()}<p><button id="herbcomb-back">水辺の村へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"herbcomb-success",title:`${titles[kind]}`,lesson:"順番を区別しない組は、特定の要素を含む組と含まない組に分けて数えられます。この数え方を繰り返すとパスカルの三角形の規則になります。",body:`<p>${kind==='list'?'組はAB・AC・AD・BC・BD・CDの6通りです。':kind==='sort'?'Dを含む3組と含まない3組に分かれます。':'両上の3＋3＝6が4種類から2種類を選ぶ数です。'}</p>${dialogue('mizuho','組み合わせを調べてくれてありがとう！')}<button id="herbcomb-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-herbcomb-action]:not(:disabled):not([data-herbcomb-action="reset"])')??app.querySelector('#herbcomb-status');
- const act=action=>{const next=advanceHerbCombinations(kind,history,action),v=next&&replayHerbCombinations(kind,next);if(!v){const status=app.querySelector('#herbcomb-status');status.textContent='組にDが入っているか、組の数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);herbCombinationsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#herbcomb-status');
+ if(p.done)addInlineCompletionReview(herbCombinationReason(kind,p),status);
+ const act=action=>{
+  const next=advanceHerbCombinations(kind,history,action),v=next&&replayHerbCombinations(kind,next);
+  if(!v){status.textContent=herbCombinationReason(kind,p,action);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  herbCombinationsLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-herbcomb-action]').forEach(b=>b.onclick=()=>act(b.dataset.herbcombAction));app.querySelector('#herbcomb-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();herbCombinationsLab(kind);first().focus({preventScroll:true});});app.querySelector('#herbcomb-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#herbcomb-status').focus({preventScroll:true});});app.querySelector('#herbcomb-back').onclick=()=>show('river');
 }
 
@@ -4760,7 +4769,16 @@ function samplingBiasLab(kind){
  if(kind==='compare')body=p.done?'<p>手前固定では平均2、全6組から等確率で選ぶ手順の平均は4です。個々の組の平均は2・4・6と異なります。</p>':'<p>同じ方法で何度も選んだとき、結果は平均するとどうなりますか？ 畑の4本の平均は4です。</p><div class="actions"><button data-samplingbias-action="answer:single">1組が4なら、何度繰り返しても平均は4になる</button><button data-samplingbias-action="answer:method">いつも手前の2本なら2。どの組も同じ確率で選ぶなら平均4</button><button data-samplingbias-action="answer:always">どの組も同じ確率で選ぶと、どの1組も4になる</button></div>';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('mizuho','薬草の選び方で結果がどう変わるか確かめよう。')}`,goal:`${kind==='near'?'手前の2本の平均を調べる':kind==='pairs'?'6組すべての平均を比べる':'1組の結果と選び方全体を区別する'}`,briefing:`<p>畑には薬草が4本あります。</p><ul><li>手前のAとBは、どちらも長さ2。</li><li>奥のCとDは、どちらも長さ6。</li></ul><p>いつも手前の2本を選ぶ方法と、違う2本をどの組も同じ確率で選ぶ方法を比べます。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="samplingbias-restart">もう一度試す</button>':'<button data-samplingbias-action="reset">最初から</button>'}<p id="samplingbias-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'薬草の選び方と平均を確かめましょう。'}</p>${warning()}<p><button id="samplingbias-back">水辺の村へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"samplingbias-success",title:`${titles[kind]}`,lesson:"調べやすい場所だけから標本を選ぶと、全体を代表しないことがあります。選ばれる組とその平均を比べると、選び方が結果に与える影響を確かめられます。",body:`<p>${kind==='near'?'手前の2本の平均は2です。':kind==='pairs'?'6組の平均は2・4・4・4・4・6で、その平均は4です。':'1組の偶然の結果と手順全体を区別できました。'}</p>${dialogue('mizuho','選び方を調べてくれてありがとう！')}<button id="samplingbias-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-samplingbias-action]:not(:disabled):not([data-samplingbias-action="reset"])')??app.querySelector('#samplingbias-status');
- const act=action=>{const next=advanceSamplingBias(kind,history,action),v=next&&replaySamplingBias(kind,next);if(!v){const status=app.querySelector('#samplingbias-status');status.textContent='薬草の組と、それぞれの平均をもう一度確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);samplingBiasLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#samplingbias-status');
+ if(p.done)addInlineCompletionReview(samplingBiasReason(kind,p),status);
+ const act=action=>{
+  const next=advanceSamplingBias(kind,history,action),v=next&&replaySamplingBias(kind,next);
+  if(!v){status.textContent=samplingBiasReason(kind,p,action);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  samplingBiasLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-samplingbias-action]').forEach(b=>b.onclick=()=>act(b.dataset.samplingbiasAction));app.querySelector('#samplingbias-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();samplingBiasLab(kind);first().focus({preventScroll:true});});app.querySelector('#samplingbias-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#samplingbias-status').focus({preventScroll:true});});app.querySelector('#samplingbias-back').onclick=()=>show('river');
 }
 
@@ -4768,7 +4786,17 @@ function intervalSampleLab(kind){
  const key={inside:'intervalSampleInsideHistory',outside:'intervalSampleOutsideHistory',coverage:'intervalSampleCoverageHistory'}[kind],id=`river-intervalsample-${kind}`,title={inside:'二本の長さから区間を作る',outside:'別の二本で区間を作る',coverage:'すべての標本で区間を比べる'}[kind],history=state[key]??[],p=replayIntervalSamples(kind,history),vals=[3,4,5,6];let body='';
  if(kind==='coverage'){body=`<p>最初と次でどの薬草を選んだかを分けて調べます。調査済み ${p.seen.length} / 16。4.5が入った区間は${p.covered}個です。</p><div class="interval-sample-choices">${vals.map((x,a)=>`<fieldset><legend>最初に長さ${x}を選んだとき</legend><div class="actions">${vals.map((y,b)=>`<button data-intervalsample-action="probe:${a}:${b}" ${p.seen.includes(`${a}:${b}`)||p.done?'disabled':''}>次は長さ${y}</button>`).join('')}</div></fieldset>`).join('')}</div><ul>${p.seen.map(k=>{const [a,b]=k.split(':').map(Number),v=confidenceInterval(4.5,a,b,0.5);return `<li>${vals[a]} → ${vals[b]}：${v.low}〜${v.high}、${v.contains?'含む':'含まない'}</li>`;}).join('')}</ul>${!p.done&&p.seen.length===16?'<p>16通りのうち、母平均を含む区間は何個ですか？</p><div class="actions"><button data-intervalsample-action="answer:8">8個</button><button data-intervalsample-action="answer:10">10個</button><button data-intervalsample-action="answer:16">16個</button></div>':''}`;}else body=p.sampled?`<p>選んだ標本：${p.sample.x} と ${p.sample.y}。標本平均 ${p.sample.mean}、区間 ${p.sample.low}〜${p.sample.high}。</p>${!p.done?'<p>この区間に母平均 4.5 は入りますか？</p><div class="actions"><button data-intervalsample-action="answer:outside">入らない</button><button data-intervalsample-action="answer:inside">入る</button></div>':''}`:`<p>今回は ${kind==='inside'?'3と6':'3と3'} の順に選んだ例を調べます。</p><button data-intervalsample-action="sample">標本から区間を作る</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('mizuho','薬草を選び直すと、区間がどう変わるか見てみよう。')}`,goal:`${kind==='coverage'?'全16通りで母平均を含む区間を数える':'選んだ標本の区間が母平均を含むか調べる'}`,briefing:`<p>畑の薬草の長さは3・4・5・6で、全体の平均は4.5です。4本の中から同じ確率で1本選び、戻して、もう1本選びます。</p><ol><li>選んだ2本の平均を求めます。</li><li>その平均から0.5を引いた数と、0.5を足した数を両端にします。</li><li>両端を含む範囲に、畑全体の平均4.5が入るか確かめます。</li></ol>`,body:`${body}${p.done?`<p>${kind==='coverage'?'16通り中10通りが含み、被覆率は10／16＝62.5%です。':p.sample.contains?'この区間は母平均を含みます。':'この区間は母平均を含みません。'}</p><button id="intervalsample-restart">もう一度試す</button>`:'<button data-intervalsample-action="reset">最初から</button>'}<p id="intervalsample-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'標本と区間の端を確かめましょう。'}</p>${warning()}<p><button id="intervalsample-back">水辺の村へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"intervalsample-success",title:`${title}`,lesson:"信頼区間の被覆率は、同じ手順で標本を繰り返し取り、得られた区間に母平均が含まれる割合です。すでに選んだ区間では、母平均が入るかどうかは決まっています。今回の範囲は被覆率を確かめる模型です。実際の信頼区間の作り方は、標本数や分布の仮定で変わります。",body:`<p>${kind==='coverage'?'16通り中10通りが母平均を含みます。':p.sample.contains?'この区間は母平均を含みます。':'この区間は母平均を含みません。'}</p>${dialogue('mizuho','標本の区間を調べてくれてありがとう！')}<button id="intervalsample-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-intervalsample-action]:not(:disabled):not([data-intervalsample-action="reset"])')??app.querySelector('#intervalsample-status');const act=action=>{const next=advanceIntervalSamples(kind,history,action),v=next&&replayIntervalSamples(kind,next);if(!v){const status=app.querySelector('#intervalsample-status');status.textContent='区間の端と 4.5、または調べた16通りを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);intervalSampleLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#intervalsample-status');
+ if(p.done)addInlineCompletionReview(intervalSampleReason(kind,p),status);
+ const first=()=>app.querySelector('[data-intervalsample-action]:not(:disabled):not([data-intervalsample-action="reset"])')??app.querySelector('#intervalsample-status');
+ const act=action=>{
+  const next=advanceIntervalSamples(kind,history,action),v=next&&replayIntervalSamples(kind,next);
+  if(!v){status.textContent=intervalSampleReason(kind,p,action);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  intervalSampleLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-intervalsample-action]').forEach(b=>b.onclick=()=>act(b.dataset.intervalsampleAction));app.querySelector('#intervalsample-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();intervalSampleLab(kind);first().focus({preventScroll:true});});app.querySelector('#intervalsample-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#intervalsample-status').focus({preventScroll:true});});app.querySelector('#intervalsample-back').onclick=()=>show('river');
 }
 function functionalLab(kind){

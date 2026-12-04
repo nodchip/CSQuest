@@ -22,6 +22,9 @@ import {scopeLightDecisionReason,scopeLightProgramQuestions,scopeLightScenes} fr
 import {refactorDecisionReason,replayRefactor} from '../src/endgame-refactor.js';
 import {branchCases,typeBranchReason,typeCases,tryTypeCards} from '../src/endgame-types.js';
 import {functionalDecisionReason,replayFunctional} from '../src/endgame-functional.js';
+import {herbCombinationReason,replayHerbCombinations} from '../src/endgame-herb-combinations.js';
+import {samplingBiasReason,replaySamplingBias} from '../src/endgame-sampling-bias.js';
+import {intervalSampleReason,replayIntervalSamples} from '../src/endgame-interval-samples.js';
 import {recursionAttemptReason,recursionSceneReason,replayRecursion} from '../src/endgame-recursion.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
@@ -186,6 +189,27 @@ test('数札の操作は、順を変えたときに残る余分な札を示す',
  assert.match(functionalDecisionReason('pipeline',wrong,'check',false),/元は1だった札も2/u);
  const correct=replayFunctional('pipeline',['op:filter','op:inc','op:sum']);
  assert.match(functionalDecisionReason('pipeline',correct,'check',true),/3、2.*4、3.*合計は7/u);
+});
+
+test('薬草の組を数える理由は、同じ組と二つの分け方を区別する',()=>{
+ assert.match(herbCombinationReason('sort',replayHerbCombinations('sort',[]),'sort:0:with'),/ABにあるのはAとB/u);
+ const listed=replayHerbCombinations('list',[...Array.from({length:6},(_,i)=>`pair:${i}`),'answer:6']);
+ assert.match(herbCombinationReason('list',listed),/AB・AC・AD・BC・BD・CDの6通り/u);
+});
+
+test('選び方の理由は、一組の値と全ての組の平均を区別する',()=>{
+ const near=replaySamplingBias('near',['pick:0']);
+ assert.match(samplingBiasReason('near',near,'answer:4'),/畑全体の平均/u);
+ assert.match(samplingBiasReason('compare',replaySamplingBias('compare',['answer:method'])),/2と6の組を一つずつ.*平均は4/u);
+});
+
+test('母平均との比較は両端を含み、一回の標本と16通りを分けて説明する',()=>{
+ const outside=replayIntervalSamples('outside',['sample']);
+ assert.match(intervalSampleReason('outside',outside,'answer:inside'),/上の端は3.5.*4.5.*区間の外/u);
+ const probes=Array.from({length:16},(_,i)=>`probe:${Math.floor(i/4)}:${i%4}`);
+ const coverage=replayIntervalSamples('coverage',[...probes,'answer:10']);
+ assert.equal(coverage.covered,10);
+ assert.match(intervalSampleReason('coverage',coverage),/3通り、4通り、3通り.*16通り中10通り/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
