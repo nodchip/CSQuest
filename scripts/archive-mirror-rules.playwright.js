@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [213,390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -36,7 +36,7 @@ async page=>{
    };
    await resume();await open();await quest.click();
    await choose([2]);await trial.focus();await p.keyboard.press('Space');
-   if(!(await report.innerText()).includes('空の列は P/P の文法で通る。'))throw Error('wrong start empty-word witness missing');
+   if(!(await report.innerText()).includes('選んだ札が P/P のとき、空の列は門を通る。'))throw Error('wrong start empty-word witness missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await choose([2,0]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('門の始まりと終わりを試す'))throw Error('accepted without trial');

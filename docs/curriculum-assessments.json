@@ -103,8 +103,8 @@
         "tests/nosql-models.test.js": "fc3f361374eb38c9c7e72441e6af645d5c56cc34db8de75b790a46cce07a3aa8",
         "tests/data-formats.test.js": "6dfb0e7aff5e5fabe75c6e597c3aa0aa77a778446aaa828a829cfd8308e1fbf5",
         "tests/document-schema.test.js": "ea509eaf8c66ab1d5d05dc2ac8bc9d54b39d561048848686c3fab83ac0689d03",
-        "src/valley-document-model.js": "4023a998b7b9ecf8af61001d4fbe2d33bfdc3f70a14f4a453679234e2d745e91",
-        "tests/valley-document-model.test.js": "70fdae9dcda26aca24d1ef70e5edc6cbe2af4332aa7c39dd40ab0be67363b916"
+        "src/valley-document-model.js": "f612c6ae66c9efcfc2f6e0b88b87a7677c14d2d9818778f9ff2134ceba0860e1",
+        "tests/valley-document-model.test.js": "2991f53faff1b909e23be8cd3f1f8f129a51d9b7c79af3232ff31a4f32249c44"
       }
     },
     "NC-Mobility:トピック:KA Core:3": {

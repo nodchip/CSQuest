@@ -71,9 +71,9 @@ const splitOptions=[
  {left:startPair,right:[pair(R,R),startPair]},
 ];
 export const mirrorStartCards=[
- 'P/R を選ぶ。P で読み始め、R で読み終えたときに山札を元の深さに戻す',
- 'P/M を選ぶ。区切り # を読むところで終える',
- 'P/P を選ぶ。印を積む場所へ戻って終える',
+ 'P/R：入口Pで読み始め、出口Rで読み終えたときに山札を元の枚数に戻す',
+ 'P/M：入口Pで読み始め、区切りの部屋Mで読み終えたときに山札を元の枚数に戻す',
+ 'P/P：入口Pで読み始め、入口Pで読み終えたときに山札を元の枚数に戻す',
 ];
 export const mirrorPairCards=pairOptions.map(ruleText);
 export const mirrorSplitCards=splitOptions.map(ruleText);
@@ -91,7 +91,7 @@ const verdict=value=>value?'通る':'通らない';
 export function runMirrorStart(choice){
  const start=[startPair,pair(P,M),pair(P,P)][choice[0]];
  if(!start)return {ok:false,lines:['入口から出口までを表す札を一つ選びましょう。']};
- return {ok:exact(choice,[0]),lines:['','#','ab#ba'].map(word=>named(word)+'は '+start+' の文法で'+verdict(mirrorGrammarAccepts(word,{start}))+'。')};
+ return {ok:exact(choice,[0]),lines:['','#','ab#ba'].map(word=>'選んだ札が '+start+' のとき、'+named(word)+'は門を'+verdict(mirrorGrammarAccepts(word,{start}))+'。')};
 }
 
 export function runMirrorPairs(choice){

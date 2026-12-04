@@ -52,3 +52,12 @@ test('all eight stages accept exactly the validated option and reject double sel
  }
  assert.equal(stages.length,8);
 });
+
+
+test('the text and trial agree on what happens to the letter for B',()=>{
+ const id='forge-cooperative-queues',q=newEntrances[id],scene=q.scenarios[5];
+ assert.equal(q.choiceLabels?.[5],undefined);
+ assert.match(scene.choices[1],/Bの札は次の便に回す/);
+ assert.match(cooperativeTrials.network.run([1]).lines[0],/Bの札が届きません/);
+ assert.match(q.choiceFeedback[5][1],/Bは次の便を待ちます/);
+});

@@ -47,9 +47,9 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([2]);await p.locator('#forge-virtual-workbenches-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('番地 414','番地 1438','番地 1950');await check();
+   await claim('番地は414','番地は1438','番地は1950');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('guest and host physical addresses treated as equal');
-   await choose([2,1]);await trial();await claim('頁内 158','ゲスト内の物理番地');await check();
+   await choose([2,1]);await trial();await claim('先頭から158バイト','手元の案内表');await check();
    await choose([2]);await trial();await claim('書込みは許可されません','OS が内容を用意');await check();
    await choose([1,3,0,2,4]);await trial();await claim('準備が済んでいない');await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 6'))throw Error('instruction resumed before the page table changed');

@@ -4,13 +4,14 @@ import {newEntrances} from '../src/new-entrances.js';
 import {fourQuests} from '../src/four-regions.js';
 import {runArchiveStyleTrial} from '../src/archive-style-trial.js';
 import {runGateLedgerPolicy} from '../src/gate-ledger-policy.js';
+import {runDataKinds,runNestedSchema} from '../src/valley-document-model.js';
 import {runHarborBoardTrial,runHarborFormatTrial} from '../src/harbor-board-trial.js';
 import {runWorkshopBuildTrial,runWorkshopDebuggerTrial} from '../src/workshop-build-trial.js';
 import {runWorkshopContractTrial} from '../src/workshop-contract-trial.js';
 import {workshopFunctionCards} from '../src/workshop-function-trial.js';
 import {runWorkshopBoundaryTests,runWorkshopStateTests} from '../src/workshop-gate-tests.js';
 
-const discouragedLogText=/。期待は|期待値[:：]|確認結果[:：].*不一致|\bNaN\b/u;
+const discouragedLogText=/。期待は|期待値[:：]|確認結果[:：].*不一致|\bNaN\b|JSON Schema\s+[\[{]/u;
 
 test('quest headings and introductions follow the game’s Japanese notation',()=>{
  const fields=['title','goal','intro','briefing','resultTitle','resultThanks'];
@@ -54,7 +55,7 @@ test('revised trials describe what happened without raw test output',()=>{
   runArchiveStyleTrial([3,4,5]),runGateLedgerPolicy([1,3,5,7]),
   runHarborBoardTrial([1,3]),runHarborFormatTrial([1,3,4]),
   runWorkshopBuildTrial('build',[0,1,2,3]),runWorkshopDebuggerTrial([1,2,3,4]),
-  runWorkshopContractTrial([0,2,4,7]),
+  runWorkshopContractTrial([0,2,4,7]),runDataKinds([0]),runNestedSchema([0,1,2,3]),
   runWorkshopBoundaryTests([0,1,3,4,6,7]),runWorkshopStateTests([0,1]),
  ];
  for(const {lines} of revisedTrials){

@@ -110,7 +110,7 @@ export const cooperativeTrials={
    '非同期で待てる装置なら、Aだけを中断してBを動かせます。装置の通知を受けたら、Aを実行できる仕事に戻します。',
   ];
  }),
- wait:trial(['最初に読んだ値だけを信じて待ち始める','現在の値が1なら待つという操作を、比べるところまで含めて一度に頼む','値が0に変わってから待ち始める'],1,index=>{
+ wait:trial(['最初に読んだ「1」を頼りに、次の鐘が鳴るまで待つ','札を読み直し、今も「1」ならそのまま待つように、一度に頼む','札が「0」になってから次の鐘を待つ'],1,index=>{
   const result=futexTrace({releasedBeforeWait:true,compare:index===1});
   return [
    'Aが道具を置いてからBが待とうとしました。鐘を聞いたのは '+result.wakeCount+' 人。Bは「'+(result.acquired?'もう空いたと案内された':'鐘を待つことにした')+'」。',
@@ -135,7 +135,7 @@ export const cooperativeTrials={
    'これは位置を移動して読む装置の模型です。別の依頼が次々に来るときは、遠い依頼を待たせ続けない仕組みも検討します。',
   ];
  }),
- network:trial(['荷物札が並んだ順に送る','Aの札だけ送る','宛先AとBの待ち列から交互に1枚ずつ送る'],2,index=>{
+ network:trial(['並んでいる順に、Aの4枚を送ってからBの1枚を送る','Aの札だけを送り、Bの札は次の便に回す','AとBに1枚ずつ送り、次にAの残りを送る'],2,index=>{
   const result=dispatchPackets(index===2);
   return [
    index===1?'Bの札が届きません。':'送る順は '+result.sent.join(' → ')+'。Bの到着は時刻 '+result.firstB+' です。',
@@ -151,7 +151,7 @@ export const cooperativeTrials={
    'Aに3刻、続くBに2刻かかるので、時刻5より早くは終わりません。Cを並行して進めれば、この時刻に間に合います。',
   ];
  }),
- counter:trial(['いつも先に来た人から案内する','いつも期限のある人を先に案内する','期限のある人を先にし、3刻以上待った一般の人がいればその人から案内する'],2,index=>{
+ counter:trial(['案内の種類を問わず、到着した順に呼ぶ','期限のある人を先に呼ぶ。期限のある人がいなければ、ふつうの案内を行う','期限のある人を先に呼ぶ。ただし、3刻以上待った人がいれば、その人を次に呼ぶ'],2,index=>{
   const result=counterTimeline(index);
   return [
    result.map(({name,finish})=>name+'は時刻 '+finish+' に終了').join('。')+'。',
