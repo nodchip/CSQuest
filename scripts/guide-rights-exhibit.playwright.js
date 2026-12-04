@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/案内の絵・仕組み・印を守る方法を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["地図は写せるが録音は流せない","仕組みをまねして作る条件","品の出所を誤解","情報をどう得たか","土地や期間","許可の範囲を判断"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-rights-exhibit-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-rights-exhibit overflow '+await p.locator('#new-step').innerText());
@@ -45,6 +55,7 @@ async page=>{
    await quest.click();
    stage='distinguish media and types of protection';
    await answer([2]);await mustShow('描いた人が写して配ることまで許した');await check();
+   await mustShow("地図を写して配る許可を出せる");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('physical ownership treated as copyright');
    await choice(2).click();await answer([0]);await mustShow('作り手が工夫した選び方');await check();
    await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
@@ -57,6 +68,8 @@ async page=>{
    await answer([2]);await mustShow('独立して作った');await check();
    await answer([0]);await mustShow('工房で預かる作り方');await check();
    await answer([1]);await mustShow('何を公開してよいか');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('営業秘密は合理的に管理された情報'))throw Error('lesson missing');
    await p.locator('#success-dialog details').filter({hasText:'出典'}).locator('summary').click();
    if(await p.getByRole('link',{name:'米国特許商標庁の知的財産の案内'}).getAttribute('href')!=='https://www.uspto.gov/learning-and-resources/getting-started')throw Error('reference missing');

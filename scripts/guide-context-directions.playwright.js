@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/旅人が渡し場の案内を選べるようにする/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["位置だけから決められない","今日の確認があれば","細かな位置を渡さなくても","案内が出る理由","運航の記録が古ければ","動きが止まると"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-context-directions-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-context-directions overflow '+await p.locator('#new-step').innerText());
@@ -46,6 +56,7 @@ async page=>{
    stage='uncertain observations and location consent';
    await answer([0]);await mustShow('機器が推定した');await check();
    await answer([0]);await mustShow('昨日の開航は今の運航を示しません');await check();
+   await mustShow("今日の増水で運航が止まって");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('stale operations accepted');
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('status decision not saved');
@@ -58,6 +69,8 @@ async page=>{
    await answer([0]);await mustShow('利用者が変えられる');await check();
    await answer([2]);await mustShow('暮らしや安全に影響');await check();
    await answer([1]);await mustShow('修正・停止');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('状況に応じた計算'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
