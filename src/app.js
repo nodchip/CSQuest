@@ -2278,7 +2278,28 @@ function twoPhaseJourneyLab(kind){
  const result=kind==='crash'?'両係は準備済みのまま決定を待ち、復旧後の確定を受け取りました。':kind==='reject'?'Bの拒否により取消しが記録され、両係へ届きました。':'決定を知らない準備済みの係は、自分だけでは確定せず待ちます。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','二つの村へ同じ決定を届けましょう。')}`,goal:`${kind==='crash'?'準備後に調整役が停止し、待機と復旧後の確定を調べる':kind==='reject'?'準備の拒否から取消しを両係へ届ける':'二つの取引を比べる'}`,briefing:`<p>調整役はAとBに準備を頼み、両方の回答を受け取ります。この模型では両方が準備完了なら確定、どちらかが拒否なら取消しを記録し、決定を各係に別々に届けます。決定の記録と配送は別です。</p><p>停止の例では両係が準備完了した後、決定記録の前に調整役が停止します。準備の記録と回答は残り、復旧するまでAは決定を待ちます。拒否の例ではBが拒否します。これらは固定模型の前提で、実システムのすべての障害や復旧、常に進行できることを証明しません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="twophasejourney-restart">もう一度試す</button>`:'<button data-twophasejourney-action="reset">最初から</button>'}<p id="twophasejourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'準備・決定・配送の順を確かめましょう。'}</p>${warning()}<p><button id="twophasejourney-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"twophasejourney-success",title:`${titles[kind]}`,lesson:"二相コミットでは、参加者に準備できるかを尋ねてから、確定か取消しを決めます。準備済みでも決定を受け取っていない参加者は、この模型では待機します。",body:`<p>${result}</p>${dialogue('yuno','決定を届けてくれてありがとう！')}<button id="twophasejourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>[...app.querySelectorAll('[data-twophasejourney-action]:not(:disabled):not([data-twophasejourney-action="reset"])')].find(b=>advanceTwoPhaseJourney(kind,state[key]??[],b.dataset.twophasejourneyAction))??app.querySelector('#twophasejourney-status');
- const act=choice=>{const next=advanceTwoPhaseJourney(kind,history,choice),v=next&&replayTwoPhaseJourney(kind,next);if(!v){const status=app.querySelector('#twophasejourney-status');status.textContent='準備の回答、停止中の待機、記録と配送の順を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);twoPhaseJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#twophasejourney-status');
+ const reason=kind==='crash'?
+  'AもBも準備完了と答えていたので、復旧した調整役は残っていた回答から確定を記録できました。決定をそれぞれに届けた時点で、両方の台帳が確定しました。':kind==='reject'?
+  'Bが準備を拒んだので、Aの準備が済んでいても確定できません。両方に取消しを届けると、片方だけが取引を確定する事態を防げます。':
+  '準備完了は、その係が受け入れられるという返事です。相手が拒んだ場合は取引全体が取り消されるので、Aは決定が届くまで台帳を確定できません。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceTwoPhaseJourney(kind,history,choice),value=next&&replayTwoPhaseJourney(kind,next);
+  if(!value){
+   const unanswered=trial&&Object.keys(trial.votes).filter(key=>trial.votes[key]==='未回答').join('と');
+   if(choice==='answer:commit')status.textContent='Aだけで確定すると、Bが拒んで取消しが決まった場合に、Aの台帳にだけ変更が残ります。';
+   else if(choice==='decide')status.textContent=!trial.up?'停止中は決定を書き込めません。復旧すると保存された回答を読めます。':trial.decision?`すでに「${trial.decision}」が記録されています。この決定を両方に届けます。`:unanswered?`${unanswered}の返事がまだありません。拒まれる可能性が残っている間は、確定を決められません。`:'この試行では調整役が止まったときに、Aが決定を受け取れず待つことを確かめます。';
+   else if(choice.startsWith('deliver'))status.textContent=!trial.decision?'まだ確定か取消しかを記録していないため、届ける決定がありません。':`${choice.at(-1)}には「${trial.decision}」がすでに届いています。`;
+   else if(choice==='crash')status.textContent=unanswered?`${unanswered}がまだ準備完了と答えていません。この場面では両方が準備済みになった後の停止を調べます。`:'この試行で調整役が停止するのは、両方の準備が終わり、決定を記録する前です。';
+   else if(choice==='wait')status.textContent=trial.up?'調整役は動いています。停止したときにAだけで確定できるか試します。':'Aはまだ決定を受け取れず、すでに待っています。';
+   else if(choice==='recover')status.textContent=trial.up?'調整役は停止していません。':'復旧する前に、決定を知らないAがその場で確定できるかを試します。';
+   else status.textContent=!trial.up?'調整役が停止しているため、新しい準備の依頼を送れません。':`${choice.at(-1)}の回答はすでに残っています。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);twoPhaseJourneyLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-twophasejourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.twophasejourneyAction));app.querySelector('#twophasejourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();twoPhaseJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#twophasejourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#twophasejourney-status').focus({preventScroll:true});});app.querySelector('#twophasejourney-back').onclick=()=>show('valley');
 }
 function distributedJourneyLab(kind){
@@ -2289,7 +2310,32 @@ function distributedJourneyLab(kind){
  const result=kind==='all'?'薬草6行を送り、注文3行を結びました。':kind==='semi'?'番号2個と薬草2行を送り、注文3行を結びました。':'結果は同じ3行で、この例の伝令は全行6単位、絞込み4単位です。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','二つの村の台帳を結びましょう。')}`,goal:`${kind==='compare'?'届け方と伝令の数を比べる':'注文の各行に薬草を結ぶ'}`,briefing:`<p>西の村から注文が来ました。東の村の薬草台帳と照らし合わせ、各注文に薬草の名前を添えます。</p><ul><li>東の村の薬草台帳には、番号1〜6の6行があります。</li><li>西の村の注文1と注文2は薬草1、注文3は薬草4です。</li><li>同じ薬草でも、注文1と注文2は別の注文です。</li></ul><p>注文の薬草番号と、東の村の台帳の番号を照らし合わせます。</p><p>村の間で送る薬草番号1つと、送る台帳の1行を、それぞれ1件と数えます。東から西へ送った分と、西から東に送った分の合計を比べましょう。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="distributedjourney-restart">もう一度試す</button>`:'<button data-distributedjourney-action="reset">最初から</button>'}<p id="distributedjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'注文の行と送る記録を確かめましょう。'}</p>${warning()}<p><button id="distributedjourney-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"distributedjourney-success",title:`${titles[kind]}`,lesson:"分散した表を結合するとき、結合に必要な番号を先に送って相手の行を絞ると、同じ結果を得るための通信量を減らせる場合があります。",body:`<p>${result}</p>${dialogue('yuno','記録を届けてくれてありがとう！')}<button id="distributedjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-distributedjourney-action]:not(:disabled):not([data-distributedjourney-action="reset"])')??app.querySelector('#distributedjourney-status');
- const act=choice=>{const next=advanceDistributedJourney(kind,history,choice),v=next&&replayDistributedJourney(kind,next);if(!v){const status=app.querySelector('#distributedjourney-status');status.textContent='注文の各行と、今の段階で送る記録を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);distributedJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#distributedjourney-status');
+ const ordersReason='注文1と注文2にはそれぞれ薬草1が付き、注文3には薬草4が付きます。薬草番号が同じ注文も別々の行なので、結果は3行です。';
+ const reason=kind==='all'?
+  '東の台帳6行を全部送ったので、西だけで三つの注文を照合できました。注文に出ない薬草も届く分、村の間で送る件数は6件になります。':kind==='semi'?
+  '西から注文番号1と4を送ると、東が必要な薬草2行だけを返せます。薬草1は西で注文1と注文2の両方に結び付くため、送るのは計4件でも結果は3行です。':
+  '番号1と4を先に送れば、東から返す台帳を2行に減らせます。往復で2件＋2件の4件を送り、全行を送る6件より2件少なく同じ3行を作れます。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceDistributedJourney(kind,history,choice),value=next&&replayDistributedJourney(kind,next);
+  if(!value){
+   if(choice==='guess2')status.textContent='薬草番号は1と4の2種類ですが、薬草1を頼んだ注文が2行あります。番号ごとに1行と数えると、どちらかの注文が消えます。';
+   else if(choice==='guess6')status.textContent='6行は東の薬草台帳の件数です。注文にない薬草2、3、5、6には対応する注文がないので、結果には現れません。';
+   else status.textContent='東の台帳を全部送ると6行届きますが、使うのは薬草1と4だけです。番号を先に知らせれば、不要な4行を送らずに済みます。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);distributedJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(choice==='guess3'){
+   status.textContent='';
+   app.querySelectorAll('[data-distributedjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:ordersReason,anchor:status,label:'次の場面へ',advance});
+   button.id='distributedjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-distributedjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.distributedjourneyAction));app.querySelector('#distributedjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();distributedJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#distributedjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#distributedjourney-status').focus({preventScroll:true});});app.querySelector('#distributedjourney-back').onclick=()=>show('valley');
 }
 function quorumJourneyLab(kind){
@@ -2301,7 +2347,33 @@ function quorumJourneyLab(kind){
  const result=kind==='overlap'?'選んだ2組は重なり、新しい版2の在庫3を読みました。':kind==='single'?'書込み先と別の写しから古い版1の在庫4を読みました。':'3か所中2か所ずつなら必ず重なります。1か所ずつでは重ならない組があります。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','三つの写しを調べましょう。')}`,goal:`${kind==='compare'?'重なりを比べる':kind==='overlap'?'2か所に書き2か所から読む':'1か所に書き古い写しを読む'}`,briefing:`<p>同じ台帳の写しをA、B、Cに置きます。</p><ul><li>最初はすべて第1版で、在庫は4です。</li><li>在庫が3になったので、選んだ写しを第2版にします。</li><li>書き終えたら、選んだ写しを読みます。いちばん新しい版の在庫を使います。</li></ul><p>どの写しを書き換え、どの写しを読むと新しい在庫が分かるでしょうか。</p><p>更新は1回です。ほかの係の書き込みや故障は起きません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="quorumjourney-restart">もう一度試す</button>`:'<button data-quorumjourney-action="reset">最初から</button>'}<p id="quorumjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'書込み先と読取り先の重なりを確かめましょう。'}</p>${warning()}<p><button id="quorumjourney-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"quorumjourney-success",title:`${titles[kind]}`,lesson:"写しのある場所のうち、書き込み先と読み取り先が必ず重なる数を選ぶのがクォーラムの考え方です。この模型では3か所からそれぞれ2か所を選ぶと必ず重なります。",body:`<p>${result}</p>${dialogue('yuno','写しを調べてくれてありがとう！')}<button id="quorumjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-quorumjourney-action]:not(:disabled):not([data-quorumjourney-action="reset"])')??app.querySelector('#quorumjourney-status');
- const act=choice=>{const next=advanceQuorumJourney(kind,history,choice),v=next&&replayQuorumJourney(kind,next);if(!v){const status=app.querySelector('#quorumjourney-status');status.textContent='選んだ写しの版と重なりを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);quorumJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#quorumjourney-status');
+ const lastRead=trial?.history.at(-1);
+ const readReason=(nodes,versions)=>{
+  const overlap=nodes.filter(node=>versions[node]===2);
+  return overlap.length?`${overlap.join('と')}に書いた第2版が読み取り先に含まれます。最も新しい第2版の在庫は3です。`:
+   `${nodes.join('と')}は書き換えていないので、第1版の在庫4が返ります。更新先を一つも読まないと、新しい在庫3は見えません。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?
+  '3か所のうち2か所を書き換えると、古いままの場所は1か所だけです。どの2か所を選んで読んでも少なくとも1か所は新しく、在庫3が見つかります。':readReason(lastRead[1],trial.versions),status);
+ const act=choice=>{
+  const next=advanceQuorumJourney(kind,history,choice),value=next&&replayQuorumJourney(kind,next);
+  const [,set]=choice.split(':');
+  if(!value){
+   status.textContent=kind==='compare'?'Aだけを書き換えてBだけを読むと、読み取る場所と書き換えた場所が重なりません。Bには古い在庫4が残ります。':readReason([...set],trial.versions);
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);quorumJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(!value.done&&choice.startsWith('read:')){
+   status.textContent='';
+   app.querySelectorAll('[data-quorumjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:`${readReason([...set],trial.versions)} 古い在庫を読むには、まだ更新していない写しを選びます。`,anchor:status,label:'次の読み取りへ',advance});
+   button.id='quorumjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-quorumjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.quorumjourneyAction));app.querySelector('#quorumjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();quorumJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#quorumjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#quorumjourney-status').focus({preventScroll:true});});app.querySelector('#quorumjourney-back').onclick=()=>show('valley');
 }
 function shardJourneyLab(kind){
