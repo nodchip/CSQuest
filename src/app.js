@@ -3305,10 +3305,39 @@ function energyWindowLab(kind){
 function utf8MessageLab(kind){
  const id=`archive-utfmessage-${kind}`,{historyKey:key,title}=getQuestDefinition(id),history=state[key]??[],p=replayUtf8Message(kind,history),cases=utf8MessageCases[kind],task=cases[p.scene],summary=p.results.map(r=>`${r.text}：${r.bytes.join(' ')}（${r.bytes.length}バイト）`).join('、');
  let body='';if(p.done)body=`<p>${summary}。</p><p>${kind==='combine'?'バイト数は同じですが、文字の順に合わせてバイトの並びは変わります。':'対応表のバイトを順番に並べました。'}</p><button id="utfmessage-restart">もう一度試す</button>`;
- else if(!task)body=`<p>${summary}。</p>${p.verdicts.length?'<p>二つのバイトの並びは同じですか？</p><div class="actions"><button data-utfmessage-action="answer:same">同じ</button><button data-utfmessage-action="answer:different">異なる</button></div>':'<p>二つのバイト数は同じですか？</p><div class="actions"><button data-utfmessage-action="answer:differentLength">異なる</button><button data-utfmessage-action="answer:sameLength">同じ</button></div>'}`;
- else body=`<p>伝言：${task.text}。できたバイト：${p.bytes.join(' ')||'まだなし'}（${p.bytes.length} / ${task.bytes.length}）。</p><p>対応表に従い、次のバイトを選びましょう。</p><div class="actions">${['E3','41','82','81','80'].map(b=>`<button data-utfmessage-action="byte:${b}">${b}</button>`).join('')}</div><div class="actions"><button data-utfmessage-action="check">この伝言を確かめる</button><button data-utfmessage-action="undo">一つ戻す</button><button data-utfmessage-action="reset">この伝言を最初から</button></div>`;
+ else if(!task)body=`<p>${summary}。</p>${p.verdicts.length?'<p>「Aあ」と「あA」のバイトを左から見比べます。並びは同じですか？</p><div class="actions"><button data-utfmessage-action="answer:same">同じ</button><button data-utfmessage-action="answer:different">異なる</button></div>':'<p>「Aあ」と「あA」は、どちらもAとあが1文字ずつあります。伝言全体のバイト数は同じですか？</p><div class="actions"><button data-utfmessage-action="answer:differentLength">異なる</button><button data-utfmessage-action="answer:sameLength">同じ</button></div>'}`;
+ else body=`<p>伝言：${task.text}。できたバイト：${p.bytes.join(' ')||'まだなし'}（${p.bytes.length} / ${task.bytes.length}）。</p><p>伝言の左の文字から、表にあるバイトを順に選びましょう。すべて選んだら「この伝言を確かめる」を押してください。</p><div class="actions">${['E3','41','82','81','80'].map(b=>`<button data-utfmessage-action="byte:${b}">${b}</button>`).join('')}</div><div class="actions"><button data-utfmessage-action="check">この伝言を確かめる</button><button data-utfmessage-action="undo">一つ戻す</button><button data-utfmessage-action="reset">この伝言を最初から</button></div>`;
  app.innerHTML=questActivityLayout({id,speech:dialogue('aoi','遠くへ伝言を届けたいんです。文字を札の印に直して、相手が同じ伝言を読めるようにしてくれませんか？'),goal:undefined,briefing:`<p>UTF-8では、文字を1つ以上のバイトで表します。この画面は16進数2桁を1バイトとして表示します。</p><ul><li>A（U+0041）：41の1バイト</li><li>あ（U+3042）：E3、81、82の3バイト</li></ul><p>この違いも確かめましょう。</p><p>文字列は、文字ごとのバイトを文字の順につなぎます。この2文字に限った対応表です。</p>`,body:`${body}${summary?`<p>確かめた伝言：${summary}。</p>`:''}<p id="utfmessage-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'対応表とバイトの順番を確かめましょう。'}</p><p>見た目の文字数、符号位置の数、バイト数はいつも同じとは限りません。この模型は2文字の例です。</p>${warning()}<p><button id="utfmessage-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({id,headingId:'utfmessage-success',lesson:'UTF-8では、文字の符号位置を1つ以上のバイトで表します。文字の順にバイトをつなぎます。見た目の文字数とバイト数は同じとは限りません。',body:`<p>${summary}。</p>${dialogue('aoi','伝言を届ける準備ができたよ。ありがとう！')}<button id="utfmessage-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayUtf8Message(kind,next);if(!value){const status=app.querySelector('#utfmessage-status');status.textContent='文字の対応表と、バイトの順番と長さを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);utf8MessageLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#utfmessage-status').focus({preventScroll:true});};
+ const status=app.querySelector('#utfmessage-status');
+ const lengthReason='Aは1バイト、あは3バイトです。順番に関わらず1と3を足すので、どちらの伝言も4バイトです。';
+ const reason=kind==='combine'
+  ?'「Aあ」はAの41から始まり、「あA」はあのE3から始まります。バイトの数は同じでも、文字の順が変われば並びは変わります。'
+  :kind==='ascii'
+   ?'この表でAに割り当てられたバイトは41だけです。E3は「あ」の最初のバイトで、Aを表すときには使いません。'
+   :'表で「あ」に割り当てられた3バイトをE3、81、82の順につなぎました。途中で止めると「あ」を1文字分そろえられません。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayUtf8Message(kind,next);
+  if(!value){
+   const remaining=task?task.bytes.length-p.bytes.length:0;
+   if(action==='check')status.textContent=`この伝言に必要なバイトがあと${remaining}個あります。表の順に選んでから、もう一度確かめてください。`;
+   else if(action==='undo')status.textContent='まだバイトを選んでいないので、戻す操作はありません。';
+   else if(action.startsWith('byte:'))status.textContent=remaining
+    ?`${action.slice(5)}はこの位置に入りません。「${task.text}」の${p.bytes.length+1}番目のバイトは表の順で${task.bytes[p.bytes.length]}です。`
+    :'伝言に必要なバイトはそろっています。このまま伝言を確かめてください。';
+   else status.textContent=p.verdicts.length
+    ?'「Aあ」の先頭は41、「あA」の先頭はE3です。最初のバイトから違うので、並びは同じではありません。'
+    :'「Aあ」も「あA」も、表で1バイトのAと3バイトのあを1回ずつ使います。順番を変えても、合計は4バイトのままです。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{recordQuestProgress(id,{[key]:next},value.done);utf8MessageLab(kind);if(value.done)focusCompletionReview();else app.querySelector('#utfmessage-status').focus({preventScroll:true});};
+  if(action==='answer:sameLength'){
+   app.querySelectorAll('[data-utfmessage-action]').forEach(button=>{button.disabled=true;});
+   const review=addInlineQuestReview({reason:lengthReason,anchor:status,label:'次の場面へ',advance});
+   focusCompletionReview(review);return;
+  }
+  advance();
+ };
  app.querySelectorAll('[data-utfmessage-action]').forEach(b=>b.onclick=()=>act(b.dataset.utfmessageAction));app.querySelector('#utfmessage-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();utf8MessageLab(kind);app.querySelector('#utfmessage-status').focus({preventScroll:true});});app.querySelector('#utfmessage-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#utfmessage-back').onclick=()=>show('mid-archive');
 }
 function prefixMessageLab(kind){
@@ -4967,16 +4996,81 @@ function bstdLab(kind){
  else if(s.stage==='successor')body=`<p>取り除く札：${p.target}。左右両方に枝があるので、この例では右の部分木で最も小さい札の番号を写します。その札を選びましょう。</p><div class="actions">${Object.keys(s.nodes).map(n=>`<button data-bstd-action="node:${n}">番号${n}</button>`).join('')}</div>`;
  else if(s.stage==='copy')body=`<p>取り除く札：${p.target}。右部分木で最も小さい番号${s.chosen}を選びました。</p><button data-bstd-action="copy">番号${s.chosen}を元の場所へ写す</button>`;
  else body=`<p>取り除く札：${p.target}。${kind==='two'?`元の場所に番号を写したため、一時的に番号${s.nodes[s.chosen].key}が二つあります。右側の元の札を取り除きます。`:''}取り除く場所の子を確認し、残す枝を選びましょう。</p><div class="actions"><button data-bstd-action="retain:none">子がないので空にする</button>${Object.keys(s.nodes).map(n=>`<button data-bstd-action="retain:${n}">番号${n}の枝をつなぐ</button>`).join('')}</div>`;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','番号の札を取り除いて、残る枝を守ってね。')}`,goal:`番号${p.target}を取り除き、残る札と枝を保つ`,briefing:`<p>どの札から見ても、左の枝の先には小さい番号、右の枝の先には大きい番号が並びます。同じ番号はありません。ほかの札を残せるよう、枝をつなぎ直してから札を外しましょう。</p>`,body:`<h3>いまの番号棚</h3>${tree(s.root)}${body}<p id="bstd-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'番号と枝を確認しましょう。'}</p><p>この模型はこの見本の枝のつなぎ方を試します。枝の高さをそろえる作業はありません。</p>${warning()}<p><button id="bstd-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"bstd-success",title:`${title}`,lesson:"二分探索木から子が二つある節を取り除くとき、隣の順序にある値を使ってつなぎ直すと、左が小さく右が大きいという規則を保てます。",body:`<p>番号${p.target}を取り除き、残る札をつなぎました。</p>${dialogue('aoi','残る枝を守ってくれてありがとう！')}<button id="bstd-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayBstDelete(kind,next);if(!value){const status=app.querySelector('#bstd-status');status.textContent='取り除く札と右部分木の最小の札、残す子を確認しましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);bstdLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#bstd-status').focus({preventScroll:true});};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','番号の札を取り除いて、残る枝を守ってね。')}`,goal:`番号${p.target}を取り除き、残る札と枝を保つ`,briefing:`<p>どの札から見ても、左の枝の先には小さい番号、右の枝の先には大きい番号が並びます。最初は同じ番号がありません。札を外すとき、子がなければ枝を空にし、子が1つならその枝を親につなぎます。子が2つなら、右の枝でいちばん小さい番号を写してから、写し元の札を外します。</p>`,body:`<h3>いまの番号棚</h3>${tree(s.root)}${body}<p id="bstd-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'番号と枝を確認しましょう。'}</p><p>この模型はこの見本の枝のつなぎ方を試します。枝の高さをそろえる作業はありません。</p>${warning()}<p><button id="bstd-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"bstd-success",title:`${title}`,lesson:"二分探索木から子が二つある節を取り除くとき、隣の順序にある値を使ってつなぎ直すと、左が小さく右が大きいという規則を保てます。",body:`<p>番号${p.target}を取り除き、残る札をつなぎました。</p>${dialogue('aoi','残る枝を守ってくれてありがとう！')}<button id="bstd-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#bstd-status');
+ const reasons={
+  leaf:'番号2には子がないので、番号4の左を空にしても他の札まで消えることはありません。',
+  single:'番号9の子は9.5だけです。9.5は番号10より小さいので、10の左につなげば札を失わず、大小の順も保てます。',
+  two:'番号9は左の枝にあるすべての番号より大きく、右の枝に残るすべての番号より小さい数です。番号8の位置に9を写し、写し元の子9.5を10の左につなぐと、同じ番号を残さず順序を保てます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayBstDelete(kind,next);
+  if(!value){
+   const selected=action.split(':')[1];
+   if(s.stage==='target')status.textContent=`番号${selected}を外すと残すはずの札がなくなります。取り除くよう頼まれた番号は${p.target}です。`;
+   else if(s.stage==='successor')status.textContent=Number(selected)<=p.target
+    ?`番号${selected}は${p.target}より大きい札ではないので、右の枝から選ぶ候補に入りません。`
+    :`番号${selected}を写すと、それより小さい番号9が右の枝に残ってしまいます。右の枝では12から左へ10、9とたどると最小の番号に着きます。`;
+   else if(s.stage==='detach'){
+    const node=s.nodes[s.chosen],child=node.left??node.right;
+    status.textContent=child===null
+     ?`この札に子はありません。番号${selected}の枝までつなぐと、外す札とは別の場所の枝を動かしてしまいます。`
+     :selected==='none'
+      ?`ここを空にすると、番号${child}の札にたどり着けなくなります。その枝を残してください。`
+      :`番号${selected}は、外す札の子ではありません。番号${child}をつながないと、その札にたどり着けなくなります。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{recordQuestProgress(id,{[key]:next},value.done);bstdLab(kind);if(value.done)focusCompletionReview();else app.querySelector('#bstd-status').focus({preventScroll:true});};
+  if(s.stage==='successor'){
+   app.querySelectorAll('[data-bstd-action]').forEach(button=>{button.disabled=true;});
+   const review=addInlineQuestReview({reason:'右の枝を12から左へ10、さらに左へ9と進むと、もう左の枝はありません。右の枝で9より小さい番号はないので、9を写しても右にそれより小さい札が残りません。',anchor:status,label:'次の場面へ',advance});
+   focusCompletionReview(review);return;
+  }
+  advance();
+ };
  app.querySelectorAll('[data-bstd-action]').forEach(b=>b.onclick=()=>act(b.dataset.bstdAction));app.querySelector('#bstd-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();bstdLab(kind);app.querySelector('#bstd-status').focus({preventScroll:true});});app.querySelector('#bstd-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#bstd-back').onclick=()=>show('mid-archive');
 }
 function treeLab(kind){
  const key={search:'treeSearchHistory',insert:'treeInsertHistory',compare:'treeCompareHistory'}[kind],id=`archive-tree-${kind}`,title={search:'枝をたどって探す',insert:'枝に番号を入れる',compare:'木の形と探す回数'}[kind],history=state[key]??[],p=replayTree(kind,history),cases=treeCases[kind],task=cases[Math.min(p.scene,cases.length-1)],numbers=Object.keys(p.nodes.items).map(Number).sort((a,b)=>a-b),last=p.path.at(-1),summary=p.results.map(r=>`番号${r.target}・${r.tree==='chain'?'一方向の木':r.tree==='balanced'?'枝分かれした木':'作成中の木'}：${r.path.length}回、${r.found?(kind==='insert'?'挿入':'発見'):'不在'}。`).join(' ');
  const tree=p.nodes.root===null?'<p>木は空です。</p>':`<p>根：${p.nodes.root}。</p><ul>${numbers.map(n=>`<li>番号${n}：左 ${p.nodes.items[n].left??'空'}、右 ${p.nodes.items[n].right??'空'}</li>`).join('')}</ul>`;
  const guidance=p.finished?'この場面の探索を終えました。':last===undefined?'根から始めます。':last===task.target?'目標の番号と一致しました。':`直前は番号${last}。目標はそれより${task.target<last?'小さいので左':'大きいので右'}の枝です。`;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','枝分かれした番号棚を一緒に調べてくれる？')}`,goal:`${cases.length}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>どの札から見ても、左の枝の先はその札より小さい番号、右の枝の先は大きい番号です。同じ番号はありません。根から番号を比べて進み、空の枝まで来たら${kind==='insert'?'そこへ新しい番号を入れます':'番号はありません'}。</p>${p.done?'':`<h3>${p.scene+1}つ目：番号${task.target}を${kind==='insert'?'入れる':'探す'}</h3>${task.tree?`<p>棚の形：${task.tree==='chain'?'一方向の木':'枝分かれした木'}。</p>`:''}${tree}<p>${guidance}</p><p>比べた順：${p.path.length?p.path.join(' → '):'まだありません'}。比較：${p.path.length}回。</p>${p.finished?`<p>${kind==='insert'?'番号を入れました。':p.found?'番号を見つけました。':'空の枝に到達し、番号がないことを確かめました。'}</p><button data-tree-action="next" class="primary">${p.scene+1===cases.length?'結果をまとめる':'次へ進む'}</button>`:`<div class="actions">${numbers.map(n=>`<button data-tree-action="visit:${n}">番号${n}を調べる</button>`).join('')}<button data-tree-action="${kind==='insert'?'insert':'empty'}">${kind==='insert'?'空の枝に番号を入れる':'空の枝で不在と確かめる'}</button></div>`}`}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="tree-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'次に調べる場所を選びましょう。'}</p>${p.done?'<p>木の形で比較回数が変わります。この例だけで一般的な計算量は証明できません。</p><button id="tree-restart">もう一度試す</button>':''}${warning()}<p><button id="tree-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"tree-success",title:`${title}`,lesson:"二分探索木では、根から始めて、値が小さければ左、大きければ右をたどります。節を追加しても、この大小関係を保てば同じ方法で探せます。",body:`<p>${summary}</p>${dialogue('aoi','番号棚を整理してくれてありがとう！')}<button id="tree-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayTree(kind,next);if(!value){const status=app.querySelector('#tree-status');status.textContent='根から始め、比べた番号より小さければ左、大きければ右の枝を確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);treeLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#tree-status');status.textContent=action==='next'?'次の場面を試しましょう。':value.finished?'この場面を確かめました。':'次の枝を確かめましょう。';status.focus({preventScroll:true});}};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','枝分かれした番号棚を一緒に調べてくれる？')}`,goal:`${cases.length}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>どの札から見ても、左の枝の先はその札より小さい番号、右の枝の先は大きい番号です。同じ番号はありません。根から番号を比べて進み、空の枝まで来たら${kind==='insert'?'そこへ新しい番号を入れます':'番号はありません'}。</p>${p.done?'':`<h3>${p.scene+1}つ目：番号${task.target}を${kind==='insert'?'入れる':'探す'}</h3>${task.tree?`<p>棚の形：${task.tree==='chain'?'一方向の木':'枝分かれした木'}。</p>`:''}${tree}<p>${guidance}</p><p>比べた順：${p.path.length?p.path.join(' → '):'まだありません'}。比較：${p.path.length}回。</p>${p.finished?'':`<div class="actions">${numbers.map(n=>`<button data-tree-action="visit:${n}">番号${n}を調べる</button>`).join('')}<button data-tree-action="${kind==='insert'?'insert':'empty'}">${kind==='insert'?'空の枝に番号を入れる':'空の枝で不在と確かめる'}</button></div>`}`}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="tree-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'次に調べる場所を選びましょう。'}</p>${p.done?'<p>木の形で比較回数が変わります。この例だけで一般的な計算量は証明できません。</p><button id="tree-restart">もう一度試す</button>':''}${warning()}<p><button id="tree-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"tree-success",title:`${title}`,lesson:"二分探索木では、根から始めて、値が小さければ左、大きければ右をたどります。節を追加しても、この大小関係を保てば同じ方法で探せます。",body:`<p>${summary}</p>${dialogue('aoi','番号棚を整理してくれてありがとう！')}<button id="tree-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#tree-status');
+ const direction=task.target<last?'左':'右';
+ const comparison=last===undefined?'':`${task.target}は${last}より${direction==='左'?'小さい':'大きい'}ので、${last}の${direction}を見ます。`;
+ const emptyReason=last===undefined?'棚が空なので、どの枝にも札がありません。':`${comparison}その枝に札がありません。`;
+ if(p.done){
+  const reason=kind==='compare'
+   ?'枝分かれした棚では、大小を比べるたびに片方の枝を調べずに済み、7と8のどちらも3回で確かめました。一方向の棚では右の枝を最後までたどるので7回かかりました。'
+   :kind==='insert'
+    ?'4を根に置き、2は4の左、6は右につなぎました。3は4より小さく2より大きいので、2の右につなぐと4より小さい番号は左、2より大きい番号は右という両方の約束を守れます。'
+    :'3を探すときは4の左、2の右をたどると3に着きます。8は4、6、7より大きく、7の右が空なので、調べなかった左の枝にも8はありません。';
+  addInlineCompletionReview(reason,status);
+ }else if(p.finished){
+  const reason=kind==='insert'
+   ?`${emptyReason}${task.target}をここに入れると、これまで比べた番号との大小関係を守れます。`
+   :p.found
+    ?`${p.path.join(' → ')}の順に比べ、探していた番号${task.target}に着きました。大小を比べて、目当てが入る可能性のある枝だけをたどりました。`
+    :`${emptyReason}大小の約束を守った棚なので、これまで通らなかった枝にも${task.target}はありません。`;
+  const button=document.createElement('button');
+  button.dataset.treeAction='next';
+  addInlineQuestReview({reason,anchor:status,label:p.scene+1===cases.length?'結果をまとめる':'次の場面へ',advance:()=>act('next'),button});
+ }
+ function act(action){
+  const next=[...history,action],value=replayTree(kind,next);
+  if(!value){
+   if(p.current===null)status.textContent=`${emptyReason}${kind==='insert'?'空いた場所に新しい札を入れましょう。':'番号がないと確かめられます。'}`;
+   else if(last===undefined)status.textContent=`番号${p.current}が根です。別の札から調べると、探している番号が別の枝にあっても見落としてしまいます。`;
+   else status.textContent=`${comparison}別の枝には${task.target}を入れられないので、次は番号${p.current}を調べましょう。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);treeLab(kind);
+  if(value.done)focusCompletionReview();
+  else if(value.finished)focusCompletionReview(app.querySelector('[data-tree-action="next"]'));
+  else app.querySelector('#tree-status').focus({preventScroll:true});
+ }
  app.querySelectorAll('[data-tree-action]').forEach(button=>button.onclick=()=>act(button.dataset.treeAction));app.querySelector('#tree-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();treeLab(kind);app.querySelector('#tree-status').focus();});app.querySelector('#tree-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#tree-back').onclick=()=>show('mid-archive');
 }
 function colorLab(kind){
