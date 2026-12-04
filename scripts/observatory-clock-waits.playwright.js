@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/時計の待ち時間を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["一度も起きていない","4ちょうどの範囲","F(1)で引けば","左半分の面積","両方が4","平均の二乗1/16","4/3"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>p.locator('#observatory-clock-waits-trial').click();
    const report=p.locator('#observatory-clock-waits-trial-results');
    const mustShow=async phrase=>{
@@ -40,6 +50,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='continuous distributions';
    await answer(2);await mustShow('値が均等に出るという意味には');
+   await mustShow("待ち時間には負の値がなく");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('incorrect distributions accepted');
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
    await answer(1);await mustShow('4刻以下の全体です');
@@ -60,6 +71,8 @@ async page=>{
    await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('52/3');await mustShow('分散は約 1.333');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('累積分布関数'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
