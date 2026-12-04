@@ -6736,7 +6736,54 @@ function ethicsLab(kind){
   const c=decisionCases[index];body=`${intro}<p>${c.context}</p><p>二つの案には、それぞれ利点と残る不利益があります。どちらかを選び、その案に対応する理由と不利益を組み合わせましょう。この二択で倫理的な唯一の正解を決めるわけではありません。</p>${p.done?'<p>二つの場面で案と残る影響を考えました。</p>':`<fieldset><legend>案を選ぶ</legend><div class="actions">${['none','counter'].map(x=>`<button data-ethics-action="plan:${x}" aria-pressed="${p.plan===x}">${c.plans[x].label}</button>`).join('')}</div></fieldset><fieldset><legend>選んだ案の理由を選ぶ</legend><div class="actions">${['counter','none'].map(x=>`<button data-ethics-action="reason:${x}" aria-pressed="${p.reason===x}">${c.plans[x].reason}</button>`).join('')}</div></fieldset><fieldset><legend>選んだ案に残る不利益を選ぶ</legend><div class="actions">${['none','counter'].map(x=>`<button data-ethics-action="risk:${x}" aria-pressed="${p.risk===x}">${c.plans[x].risk}</button>`).join('')}</div></fieldset><p>案を変えると理由と不利益の選択をやり直します。</p><button data-ethics-action="check" class="primary">組み合わせを確かめる</button>`}<p>実際に決める際は、関係者と話し、他の情報との照合や運営上の影響を確かめる必要があります。</p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta','旅人も予約した人も安心できる案内を、一緒に考えましょう。')}`,goal:`${kind==='impact'?'二つの案の影響を調べる':kind==='questions'?'二つの案で確認することを選ぶ':'二つの案内の相談を考える'}`,body:`<p>進み具合：${p.scene} / 2</p>${body}<p id="ethics-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="ethics-restart">もう一度試す</button>':'<button data-ethics-action="reset">この場面を最初から</button>'}${warning()}<p><button id="ethics-back">${fourRegions.guide.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"ethics-success",title:`${title}`,lesson:"情報システムを設計するときは、案ごとに利益や負担を受ける人を確かめます。当事者に質問し、記録から分かることと、確認が必要なことを分けました。",body:`${dialogue('marta','いろいろな人への影響を考えてくれてありがとう。')}<button id="ethics-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayEthics(kind,next);if(!value){const status=app.querySelector('#ethics-status');status.textContent=kind==='impact'?'だれが何を見られるか、別の情報との組み合わせも確かめましょう。':kind==='questions'?'本人の希望と、見る人が持つ他の情報を確かめることを考えましょう。':'選んだ案が何を可能にし、どんな不利益が残るかを比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);ethicsLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#ethics-status');status.textContent=action==='check'?'次の場面を考えましょう。':action==='reset'?'この場面を最初に戻しました。':'選択を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#ethics-status');
+ const reasonFor={
+  impact:[
+   '案内板を誰でも読めるので、予約人数を知りたい旅人だけでなく、通りがかった人にも予約者の名前が見えます。',
+   '掲示の人数は1人です。その村の対象者を別の情報で知っていれば、掲示に名前がなくても、その人の予約だと推測できます。'
+  ],
+  questions:[
+   '本人が出してよいと思う範囲と、見る人がすでに知り得ることを聞きます。本人が名前を出さなくてよいと考えていても、村の情報から名前が分かるかもしれません。',
+   '30人と分かっても、目的や範囲、以前の掲示や噂と組み合わせたときに何が分かるかは決まりません。誰に何のために知らせるかと、範囲や他の情報を両方聞きます。'
+  ],
+ };
+ const decisionReason=plan=>{
+  const row=decisionCases[index].plans[plan];
+  return `「${row.label}」案では、${row.reason}。一方で、${row.risk}。`;
+ };
+ const reason=kind==='decision'?p.plan?decisionReason(p.plan):'まず、掲示する案と見合わせる案のどちらを調べるか選びます。':reasonFor[kind][index];
+ if(p.done){
+  const plan=history.findLast(action=>action.startsWith('plan:'))?.split(':')[1];
+  addInlineCompletionReview(kind==='decision'?decisionReason(plan):reason,status);
+ }
+ const act=action=>{
+  const next=[...history,action],value=replayEthics(kind,next);
+  if(!value){
+   if(kind==='decision'){
+    const data=decisionCases[index].plans;
+    const why=p.plan&&p.reason!==p.plan?(p.reason?`選んだ理由は「${data[p.reason].label}」案の利点です。`:'選んだ案に当てはまる理由がまだ選ばれていません。'):'';
+    const risk=p.plan&&p.risk!==p.plan?(p.risk?`選んだ不利益は「${data[p.risk].label}」案に残るものです。`:'選んだ案の不利益をまだ選んでいません。'):'';
+    status.textContent=why+risk+reason;
+   }else{
+    const item=(kind==='impact'?impactCases:questionCases)[index];
+    const missing=item.required.filter(key=>!p.selected.includes(key)).map(key=>`「${item.options[key]}」`).join('と');
+    const extra=p.selected.includes('c')?`「${item.options.c}」を選びましたが、この場面の条件ではそうは言えません。`:'';
+    status.textContent=extra+reason+(missing?` まだ選んでいない項目は ${missing} です。`:'');
+   }
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);ethicsLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#ethics-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-ethics-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-ethics-action]').forEach(button=>button.onclick=()=>act(button.dataset.ethicsAction));app.querySelector('#ethics-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();ethicsLab(kind);app.querySelector('#ethics-status').focus({preventScroll:true});});app.querySelector('#ethics-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#ethics-back').onclick=()=>show('guide');
 }
 function versionLab(kind){
@@ -9286,7 +9333,52 @@ function requirementsLab(kind){
   else{const task=requirementsAccessCases[p.scene-1];body=`<h3>合意した約束を試す：${p.scene} / ${requirementsAccessCases.length}</h3><p>時刻表は誰でも見られ、予約は本人だけが見られます。</p><p>${task.viewer}は「${task.record}」を見られますか？</p><div class="actions"><button data-requirements-action="choose:deny" aria-pressed="${p.choice===false}">見られない</button><button data-requirements-action="choose:allow" aria-pressed="${p.choice===true}">見られる</button></div>`;}
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta','旅人に使いやすい掲示板を作りたいの。一緒に話を聞いてくれる？')}`,goal:`${kind==='interview'?'6つの発言を整理する':kind==='story'?'二人の話を組み立てる':'質問して合意を試す'}`,body:`<p>${kind==='interview'?'配置済み':'進み具合'}：${progress}${kind==='interview'&&!p.done?'（内容は「確かめる」で確認）':''}</p><p>${intro}</p>${body}<p id="requirements-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作してから確かめましょう。'}</p>${p.done?'<button id="requirements-restart">もう一度試す</button>':`<p><button id="requirements-check" class="primary">${kind==='agreement'&&p.scene===0?'答えを聞いて約束を確かめる':'確かめる'}</button></p>`}${warning()}<p><button id="requirements-back">${fourRegions.guide.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"requirements-success",title:`${title}`,lesson:"要求をまとめるときは、使う人の目的と制約を聞き、実際の使い方から確認できる条件を定めます。疑わしい点は質問し、関係者に確かめます。",body:`${dialogue('marta','旅人の声を大切に考えてくれて、ありがとう！')}<button id="requirements-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayRequirements(kind,next);if(!v){const status=app.querySelector('#requirements-status');status.textContent=kind==='interview'?'できること、使う条件、具体的な基準を聞きたい発言を比べましょう。':kind==='story'?'本人の話した立場・したいこと・理由を確かめましょう。':p.scene===0?'どんな情報か、だれが見られるかの両方をたずねましょう。':'時刻表と本人の予約について、合意した約束を確かめましょう。';status.focus();return;}state[key]=next;labSelection.requirements=null;recordQuestProgress(id,{},v.done);requirementsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='check'){const status=app.querySelector('#requirements-status');status.textContent=kind==='agreement'&&v.scene===1?'二つの質問の答えを聞きました。約束を試しましょう。':'確かめました。次の場面に進みましょう。';status.focus();}else if(action.startsWith('question:')){const status=app.querySelector('#requirements-status');status.textContent=action==='question:records'?'時刻表と、一人ずつの予約があります。':'時刻表は誰でも、予約は本人だけが見られます。';status.focus({preventScroll:true});}else{const focus=[...app.querySelectorAll('[data-requirements-action]')].find(b=>b.dataset.requirementsAction===action);focus?.focus({preventScroll:true});}};
+ const status=app.querySelector('#requirements-status');
+ const cardReasons={
+  size:'文字を大きくする操作を掲示板に増やす希望です。',
+  fast:'何を始めてから何秒なら早いと感じるか、まだ決まっていません。',
+  find:'行き先を手がかりに乗り場を探す機能の希望です。',
+  time:'希望を満たしたか、表示までの時間で判断する条件です。',
+  private:'見ることができるのは誰かを、これから確かめる発言です。',
+  keyboard:'マウスなしでも使えるという、操作時の条件です。',
+ };
+ const accessReason=task=>task.record==='時刻表'?`時刻表は誰でも読めると決めたので、${task.viewer}も読めます。`:
+  task.allowed?`${task.record}の持ち主は${task.viewer}です。本人の確認ができたので、自分の予約を読めます。`:
+   `${task.viewer}は「${task.record}」の持ち主と違います。時刻表は公開しても、個別の予約は本人にだけ見せます。`;
+ const agreement='何を公開するかと、誰が読めるかを別に聞きました。時刻表は誰でも、個別の予約は本人だけと決めれば、二人の希望を両方満たせます。';
+ const storyReason=task=>`立場は「${task.speaker}」、したいことは「${task.need}」です。本人が挙げた理由「${task.reason}」と組にすると、使う人と目的を取り違えず、何を用意すべきか判断できます。`;
+ if(p.done)addInlineCompletionReview(kind==='story'?storyReason(stories.at(-1)):kind==='agreement'?accessReason(requirementsAccessCases.at(-1)):
+  '「早く」や「誰が見られるか」は基準や対象が決まっていません。希望の発言を、必要な機能、満たす条件、追加で聞く質問に分けると、曖昧なまま約束することを避けられます。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayRequirements(kind,next);
+  if(!value){
+   if(kind==='interview'){
+    const incorrect=interviewCards.find(card=>p.placed[card.id]!==card.group);
+    status.textContent=`「${incorrect.text}」は ${p.placed[incorrect.id]?`「${labels[p.placed[incorrect.id]]}」の棚にあります`:'まだ棚にありません'}。${cardReasons[incorrect.id]}`;
+   }else if(kind==='story'){
+    const item=stories[p.scene];
+    const fields={speaker:'立場',need:'したいこと',reason:'理由'};
+    status.textContent=Object.keys(fields).flatMap(key=>p[key]===item[key]?[]:[
+     `${fields[key]}は ${p[key]?`「${p[key]}」を選びました`:'まだ選ばれていません'}。本人の言葉には「${item[key]}」とあります。`]).join(' ');
+   }else if(p.scene===0)status.textContent=p.questions.includes('records')?'情報の種類は分かりました。次は、時刻表と個別の予約をそれぞれ誰が見られるか聞きます。':
+    '個別の希望を比べるには、見せるものが時刻表か予約かを先に聞く必要があります。';
+   else status.textContent=accessReason(requirementsAccessCases[p.scene-1]);
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   state[key]=next;labSelection.requirements=null;recordQuestProgress(id,{},value.done);requirementsLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='check'||action.startsWith('question:'))app.querySelector('#requirements-status').focus({preventScroll:true});
+   else [...app.querySelectorAll('[data-requirements-action]')].find(button=>button.dataset.requirementsAction===action)?.focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-requirements-action],#requirements-check').forEach(button=>button.disabled=true);
+   const reason=kind==='story'?storyReason(stories[p.scene]):p.scene===0?agreement:accessReason(requirementsAccessCases[p.scene-1]);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-requirements-pick]').forEach(b=>b.onclick=()=>{labSelection.requirements=b.dataset.requirementsPick;requirementsLab(kind);app.querySelector(`[data-requirements-pick="${labSelection.requirements}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-requirements-place]').forEach(b=>b.onclick=()=>{if(labSelection.requirements===null){const status=app.querySelector('#requirements-status');status.textContent='先に発言札を選びましょう。';status.focus();return;}act(`place:${labSelection.requirements}:${b.dataset.requirementsPlace}`);app.querySelector(`[data-requirements-place="${b.dataset.requirementsPlace}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-requirements-action]').forEach(b=>b.onclick=()=>act(b.dataset.requirementsAction));app.querySelector('#requirements-check')?.addEventListener('click',()=>act('check'));app.querySelector('#requirements-restart')?.addEventListener('click',()=>{state[key]=[];labSelection.requirements=null;recordQuestProgress();requirementsLab(kind);app.querySelector('#requirements-status').focus();});app.querySelector('#requirements-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#requirements-back').onclick=()=>{labSelection.requirements=null;show('guide');};
 }
 function varianceLab(kind){
@@ -10110,14 +10202,70 @@ function textContrastLab(kind){
  else if(!p.done)body=`<p>${summary}。</p><p>4.4781 対 1 を 4.5 対 1 として判定してもよいでしょうか？</p><div class="actions"><button data-textcontrast-action="answer:rounded">丸めた値で判定してよい</button><button data-textcontrast-action="answer:unrounded">丸める前の値で判定する</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>比は丸める前に判定します。条件を満たすことだけで、すべての人に読みやすいとは限りません。</p><button id="textcontrast-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta','旅人が案内板を読みやすいように、一緒に確かめましょう。')}`,goal:`${kind==='compare'?'同じ色の文字の大きさと判定を比べる':'文字と背景の比を条件と比べる'}`,briefing:`<p>白い背景に案内文を載せます。WCAG 2.2では、文字と背景の明るさの比に下限があります。</p><ul><li>普通の文字：4.5対1以上。この練習では12 ptです。</li><li>大きな文字：3対1以上。18 pt以上か、太字なら14 pt以上です。この練習では18 ptを使います。</li></ul><p>比は丸めずに判定します。ロゴや装飾などには例外があります。この練習で確かめるのは、案内文の明るさの比だけです。</p>`,body:`${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="textcontrast-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'比と文字の大きさを確かめましょう。'}</p>${warning()}<p><button id="textcontrast-back">案内所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"textcontrast-success",title:`${title}`,lesson:"文字の読みやすさを確かめる一つの目安が、文字色と背景色のコントラスト比です。適用する基準値は、文字の大きさや太さによって変わります。",body:`<p>${summary}。</p>${dialogue('marta','文字と背景の差を確かめてくれてありがとう！')}<button id="textcontrast-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayTextContrast(kind,[...history,action]);if(!v){const status=app.querySelector('#textcontrast-status');status.textContent='文字の大きさに対応する条件と、丸める前の比を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);textContrastLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#textcontrast-status').focus({preventScroll:true});};
+ const status=app.querySelector('#textcontrast-status');
+ const compare='普通の文字の下限は4.5対1です。比は4.4781対1で、丸めると4.5に見えても下限を下回るので、条件を満たしません。';
+ const explain=sample=>{
+  const ratio=contrastOnWhite(sample.color),threshold=sample.large?3:4.5;
+  return `${sample.large?'大きな文字':'普通の文字'}は ${threshold} 対1以上が必要です。比は ${ratio.toFixed(4)} 対1で、下限${ratio>=threshold?'以上':'より小さい値'}なので、条件を${ratio>=threshold?'満たします':'満たしません'}。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?compare:explain(scenes.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayTextContrast(kind,next),reason=item?explain(item):compare;
+  if(!value){
+   status.textContent=reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  if(value.done){
+   recordQuestProgress(id,{[key]:next},true);textContrastLab(kind);focusCompletionReview();
+   return;
+  }
+  status.textContent='';
+  app.querySelectorAll('[data-textcontrast-action]').forEach(button=>button.disabled=true);
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},false);textContrastLab(kind);app.querySelector('#textcontrast-status').focus({preventScroll:true});
+  };
+  focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+ };
  app.querySelectorAll('[data-textcontrast-action]').forEach(b=>b.onclick=()=>act(b.dataset.textcontrastAction));app.querySelector('#textcontrast-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();textContrastLab(kind);});app.querySelector('#textcontrast-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#textcontrast-back').onclick=()=>show('guide');
 }
 function dialogRouteLab(kind){
  const key={entry:'dialogRouteEntryHistory',cycle:'dialogRouteCycleHistory',fallback:'dialogRouteFallbackHistory'}[kind],id=`guide-dialogroute-${kind}`,title={entry:'窓を開いた位置を選ぶ',cycle:'窓の中を巡って戻る',fallback:'元のボタンがない時に戻る'}[kind],history=state[key]??[],p=replayDialogRoute(kind,history),states={entry:['掲示の「確認窓を開く」','窓を開いた直後：位置を設計中','窓内の「確認」'],cycle:['掲示の「確認窓を開く」','窓を開いた直後：位置を設計中','窓内の「確認」','窓内の「閉じる」','窓内の「確認」','窓内の「閉じる」','窓を閉じた後：戻り先を選択中','掲示の「確認窓を開く」'],fallback:['掲示の「確認窓を開く」','窓を開いた直後：位置を設計中','窓内の「確認」','窓内の「確認」：掲示が更新され元のボタンは消えた','窓を閉じた後：戻り先を選択中','更新後の掲示の見出し']},stateLabel=states[kind][p.step];
  let body='';if(!p.done){if(p.step===0)body='<button data-dialogroute-action="open">確認窓を開く</button>';else if(p.step===1)body='<p>この短い確認窓では、開いた直後の位置をどこに置きますか？</p><div class="actions"><button data-dialogroute-action="focus:outside">窓の外の掲示</button><button data-dialogroute-action="focus:confirm">窓内の確認</button></div>';else if(kind==='cycle'&&p.step>=2&&p.step<=4)body=`<p>窓には「確認」と「閉じる」がこの順にあります。${p.step===4?'Shift+Tab で前へ戻りましょう。':'Tab で次へ進みましょう。'}</p><div class="actions"><button data-dialogroute-action="tab">Tab を送る</button><button data-dialogroute-action="shift-tab">Shift+Tab を送る</button></div>`;else if(kind==='fallback'&&p.step===2)body='<button data-dialogroute-action="remove">掲示を更新して元のボタンを消す</button>';else if(kind==='cycle'&&p.step===5||kind==='fallback'&&p.step===3)body='<button data-dialogroute-action="escape">Escape で窓を閉じる</button>';else body='<p>次に作業を続けるため、操作位置をどこへ戻しますか？</p><div class="actions"><button data-dialogroute-action="return:opener">元のボタンへ</button><button data-dialogroute-action="return:heading">更新後の掲示の見出しへ</button></div>';}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta','確認窓の操作位置を、旅人と一緒に考えましょう。')}`,goal:`${kind==='entry'?'窓を開いた後、窓内の操作へ位置を移す':kind==='cycle'?'Tab と Shift+Tab で窓内を巡り、閉じて元へ戻る':'元のボタンが消えた後、作業を続けられる場所へ戻る'}`,briefing:`<p>確認窓を開いたときに、キーで操作する場所を選びます。下のボタンで模型にキーを送れます。実際のTabキーを押すと、このページの操作位置が移ります。</p><p>模型を開いた直後は、場所を選ぶまで「設計中」と表示します。この短い確認窓では「確認」に移します。別の窓では内容や操作に応じて、最初の場所を選びます。</p><p>窓の中には「確認」と「閉じる」があります。</p><ul><li>Tabは次へ、Shift+Tabは前へ進みます。端まで進むと、窓の中の反対側に戻ります。</li><li>Escapeで閉じると、開くときに使ったボタンへ戻ります。</li><li>そのボタンがなくなったら、作業を続けられる更新後の見出しへ移ります。</li></ul><p>これは練習用の戻り先です。実際は作業の流れに合わせて選びます。</p><p>この見本で確かめるのは操作位置の動きです。実際にどの閲覧の道具や支援の道具で使えるかは、別に試します。</p>`,body:`<p>模型の操作位置：${stateLabel}。</p>${p.done?`<p>${kind==='entry'?'窓の中から操作を始められます。':kind==='cycle'?'両方向の移動を試し、元のボタンへ戻りました。':'元のボタンがないため、更新後の見出しへ移しました。'}</p><button id="dialogroute-restart">もう一度試す</button>`:body}${p.done?'':'<button data-dialogroute-action="reset">最初から</button>'}<p id="dialogroute-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'模型の操作位置を確かめましょう。'}</p>${warning()}<p><button id="dialogroute-back">旅の案内所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"dialogroute-success",title:`${title}`,lesson:"モーダルを開くときは操作の焦点を窓の中へ移し、開いている間は窓の中で操作できるようにします。閉じるときは元のボタンか、作業を続けられる場所へ焦点を戻します。WCAGへの適合を確かめるときは、この模型のほかに実際のブラウザーや支援技術で操作を検証します。",body:`<p>確認窓の操作位置を確かめました。</p>${dialogue('marta','操作の流れを調べてくれてありがとう！')}<button id="dialogroute-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-dialogroute-action]:not([data-dialogroute-action="reset"])')??app.querySelector('#dialogroute-status');const act=action=>{const next=advanceDialogRoute(kind,history,action),v=next&&replayDialogRoute(kind,next);if(!v){const status=app.querySelector('#dialogroute-status');status.textContent='窓の中の位置、操作する方向、戻った後の作業を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);dialogRouteLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-dialogroute-action]:not([data-dialogroute-action="reset"])')??app.querySelector('#dialogroute-status');
+ const status=app.querySelector('#dialogroute-status');
+ const finalReasons={
+  entry:'開いた窓の中で確認を選んでおくと、開いた直後からキーボードでその操作ができます。外に位置を置くと、窓の内容と現在の操作場所が離れます。',
+  cycle:'元の「確認窓を開く」ボタンが残っているので、閉じると同じ場所から操作を続けられます。窓の中で Tab と Shift+Tab を使うと、端まで進んでも外へ出ません。',
+  fallback:'元のボタンは掲示の更新で消えたため、そこには戻れません。更新された掲示の見出しに戻ると、何が変わったかを読んでから続けられます。',
+ };
+ if(p.done)addInlineCompletionReview(finalReasons[kind],status);
+ const reasonFor=()=>{
+  if(p.step===1)return finalReasons.entry;
+  if(kind==='cycle'&&p.step===2)return 'いま「確認」にいます。Tabは次へ進むので、その後ろの「閉じる」へ移ります。';
+  if(kind==='cycle'&&p.step===3)return '「閉じる」は最後の操作です。Tabで次へ進むと、窓の外に出ず、先頭の「確認」へ戻ります。';
+  if(kind==='cycle'&&p.step===4)return '「確認」は最初の操作です。Shift+Tabで前へ進むと、窓の中の最後の「閉じる」に戻ります。';
+  return finalReasons[kind];
+ };
+ const act=action=>{
+  const next=advanceDialogRoute(kind,history,action),value=next&&replayDialogRoute(kind,next);
+  const reason=reasonFor();
+  if(!value){
+   status.textContent=reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);dialogRouteLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(['focus:confirm','tab','shift-tab'].includes(action)&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-dialogroute-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の操作へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-dialogroute-action]').forEach(b=>b.onclick=()=>act(b.dataset.dialogrouteAction));app.querySelector('#dialogroute-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();dialogRouteLab(kind);first().focus({preventScroll:true});});app.querySelector('#dialogroute-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#dialogroute-status').focus({preventScroll:true});});app.querySelector('#dialogroute-back').onclick=()=>show('guide');
 }
 function studyReviewLab(kind){
@@ -10130,14 +10278,80 @@ function studyReviewLab(kind){
  else if(kind==='review'){const shift=p.step%reviewSteps.length,order=[...reviewSteps.slice(shift),...reviewSteps.slice(0,shift)];body=`<p>進み具合：${p.step} / ${reviewSteps.length}</p><p>${stages[p.step]}</p><div class="actions">${order.map(x=>`<button data-study-action="${x}">${labels[x]}</button>`).join('')}</div>`;}
  else {const options=studyOptions[kind];body=`<p>${kind==='explain'?'説明に含める項目を選びます。参加を強制する文言は含めません。':'調査記録を守る計画に含める項目を選びます。個別の記録は公開しません。'}</p><div class="actions">${options.map(([x,label])=>`<button data-study-action="toggle:${x}" aria-pressed="${p.selected.includes(x)}">${label}</button>`).join('')}</div><p>選択中：${p.selected.length}件。もう一度押すと外せます。</p><button data-study-action="check" class="primary">確かめる</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta','旅人に安心して参加してもらえるよう、準備を確かめましょう。')}`,goal:`${kind==='review'?'窓口の指摘を直し、承認後に募集する':kind==='explain'?'参加者への説明を整える':'記録を保護する計画を整える'}`,body:`<p>${situation}</p><p>${distinction}</p>${body}<p id="study-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'計画を見て選びましょう。'}</p>${warning()}<p><button id="study-back">旅人の案内所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"study-success",title:`${title}`,lesson:"利用者を対象に調べるときは、参加者への説明、参加の意思、記録の保護を事前に計画します。審査で指摘された点は、募集前に計画へ反映します。",body:`<p>${kind==='review'?'架空の窓口の承認通知を確認してから募集しました。':'架空の調査に必要な準備を整えました。'}</p>${dialogue('marta','準備を一緒に考えてくれてありがとう。')}<button id="study-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayStudyReview(kind,next);if(!value){const status=app.querySelector('#study-status');status.textContent=kind==='review'?`今の窓口の指示を確かめましょう。次は「${labels[reviewSteps[p.step]]}」です。`:kind==='explain'?'目的や手順、記録、自由な参加と中止、負担、連絡先を確かめましょう。':'公開せず、閲覧者と保存期間、対応表の保護を考えましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);studyReviewLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#study-status');status.textContent=kind==='review'?`${labels[action]}。`: '選択を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#study-status');
+ const reviewReasons=[
+  '募集の前に計画と案内を出すと、記録の扱いと参加者への説明を窓口がたしかめられます。',
+  '窓口は公開する範囲を指摘しました。個別の記録を公開すると発言した人が分かるおそれがあるので、見られる人と保管期間も限ります。',
+  '前に出した計画には、公開の取りやめや保管期間が入っていません。修正した計画と募集案内を提出すれば、変更を審査できます。',
+  '計画を送り直すだけでは承認されたか分かりません。承認の通知を確認すると、募集を始められるか判断できます。',
+  '直した計画と募集案内が承認されました。案内を読んだ人が参加するかどうかは、承認とは別に本人が決めます。',
+ ];
+ const itemReasons={
+  purpose:'目的や操作が分からなければ、参加すると何をするか判断できません。',
+  voluntary:'参加を断っても案内を使えると伝えると、参加するかどうかを自分で決められます。',
+  record:'何を記録して誰が読むか分かれば、情報の扱いを知ってから参加を決められます。',
+  withdraw:'途中でやめる方法が分かれば、負担を感じた時点で中止できます。',
+  risk:'予想される負担を先に伝えると、事情に照らして参加するか判断できます。',
+  contact:'質問先が分かれば、内容が曖昧なまま参加する必要がありません。',
+  limit:'見る人を限ると、調査に関係のない人が発言を知る機会を減らせます。',
+  duration:'消去の時期と方法を決めると、調査が終わった後まで記録が残り続けることを防げます。',
+  separate:'記録に番号しかなくても、名前との表が読めれば発言を本人と結びつけられます。表を別に守ります。',
+ };
+ const doneReason=kind==='review'?reviewReasons.at(-1):kind==='explain'?
+  'することや記録の範囲、負担を先に伝えると、参加者は自分で参加を決められます。質問先とやめる方法が分かれば、途中でも判断を変えられます。':
+  '読む範囲と保管期間を限ると、不要な共有や保管を減らせます。対応表は番号から名前が分かるので、記録と別に守ります。';
+ if(p.done)addInlineCompletionReview(doneReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayStudyReview(kind,next);
+  if(!value){
+   if(kind==='review')status.textContent=`「${labels[action]}」を選びました。${reviewReasons[p.step]}`;
+   else{
+    const unwanted=kind==='explain'?'force':'public';
+    const fail=kind==='explain'?'「断れない」と書くと、参加するかを本人が自由に選べません。':'個別の記録を公開すると、他の情報から発言の主が推測されることがあります。';
+    status.textContent=(p.selected.includes(unwanted)?fail+' ':'')+studyOptions[kind].flatMap(([key,label])=>key===unwanted||p.selected.includes(key)?[]:[`「${label}」がありません。${itemReasons[key]}`]).join(' ');
+   }
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);studyReviewLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#study-status').focus({preventScroll:true});
+  };
+  if(kind==='review'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-study-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:reviewReasons[p.step],anchor:status,label:'次の手続きへ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-study-action]').forEach(b=>b.onclick=()=>act(b.dataset.studyAction));app.querySelector('#study-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();studyReviewLab(kind);app.querySelector('#study-status').focus({preventScroll:true});});app.querySelector('#study-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#study-back').onclick=()=>show('guide');
 }
 function privacyLab(kind){
  const key=kind==='collection'?'privacyCollectionHistory':kind==='identity'?'privacyIdentityHistory':'privacySafeguardsHistory',id=kind==='collection'?'guide-privacy-collection':kind==='identity'?'guide-privacy-identity':'guide-privacy-safeguards',title=kind==='collection'?'薬草の受取帳を整える':kind==='identity'?'番号の札を確かめる':'受取帳の公開を考える';
  const history=state[key]??[],p=replayPrivacy(kind,history),cases=privacyCases[kind],scene=cases[p.scene],selected=scene?.options.indexOf(p.choice)??-1;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta','旅人の記録を大切に扱いたいの。一緒に確かめてくれる？')}`,goal:`${kind==='safeguards'?'窓口と集計で記録を守る':'旅人の記録の扱いを考える'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p>${scene?`<h3 id="privacy-step" tabindex="-1">${p.scene+1}つ目の場面</h3><p>${scene.prompt}</p><p id="privacy-status" role="status" tabindex="-1">${selected>=0?scene.effects[selected]:'選んでから確かめましょう。'}</p><div class="actions">${scene.options.map((v,i)=>`<button data-privacy-choice="${v}" aria-pressed="${p.choice===v}">${scene.labels[i]}</button>`).join('')}</div><p><button id="privacy-check" class="primary">確かめる</button></p>`:`<h3 id="privacy-step" tabindex="-1">記録の扱いを確かめた結果</h3><p>${kind==='collection'?'目的に必要な情報を選び、見られる人と保存する期間も考えました。必要性や本人の希望は状況により異なります。':kind==='identity'?'仮名なら名前を直接明かさずに同じ人の記録を結びつけられます。対応表などで本人が分かる場合もあります。匿名性は、使える他の情報を含めて本人を識別できるかで考えます。':'窓口は役割ごとに閲覧できる情報を限ります。集計用の保管庫（データウェアハウス）には、目的に必要な合計だけを送ります。公開するときは、少人数の集計や他の情報との組み合わせで本人が推測されないかを確かめます。'}</p><p id="privacy-status" role="status" tabindex="-1">目標を達成しました！</p><button id="privacy-restart">もう一度試す</button>`}${warning()}<p><button id="privacy-back">${fourRegions.guide.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"privacy-success",title:`${title}`,lesson:"記録の目的を決めて必要な情報だけを集め、使える人を限ります。集計して公表するときも、少ない人数の区分から個人が分かることがあります。",body:`${dialogue('marta','旅人の記録について考えてくれて、ありがとう！')}<button id="privacy-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayPrivacy(kind,next);if(!value){const status=app.querySelector('#privacy-status');status.textContent=selected>=0?scene.effects[selected]+' 選び直しましょう。':'選んでから確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);privacyLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='test')app.querySelector('#privacy-step').focus();else app.querySelector(`[data-privacy-choice="${value.choice}"]`).focus();};
+ const status=app.querySelector('#privacy-status');
+ const final=cases.at(-1);
+ if(p.done)addInlineCompletionReview(final.effects[final.options.indexOf(final.answer)],status);
+ const act=action=>{
+  const next=[...history,action],value=replayPrivacy(kind,next);
+  if(!value){
+   status.textContent=selected>=0?scene.effects[selected]:'まだ案を選んでいません。どの情報を受け渡す案か、一つ選んでください。';
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);privacyLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='test')app.querySelector('#privacy-step').focus({preventScroll:true});
+   else app.querySelector(`[data-privacy-choice="${value.choice}"]`).focus({preventScroll:true});
+  };
+  if(action==='test'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-privacy-choice],#privacy-check').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:scene.effects[selected],anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-privacy-choice]').forEach(b=>b.onclick=()=>act(`choose:${b.dataset.privacyChoice}`));app.querySelector('#privacy-check')?.addEventListener('click',()=>act('test'));app.querySelector('#privacy-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();privacyLab(kind);app.querySelector('#privacy-status').focus();});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',()=>app.querySelector('#privacy-step').focus());app.querySelector('#privacy-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#privacy-back').onclick=()=>show('guide');
 }
 function conflictLab(){
@@ -10338,7 +10552,37 @@ function regressionLab(){
  else body='<p>4個が使えるようになったのは予定された変更です。一方、これまで受け付けていた3個を新しい仕様でも受け付けるべきなのに拒否したのは、変更で既存の動作が壊れた例です。そのような問題を見つけるため、変更後に以前の振る舞いを確かめることを回帰テストと呼びます。試した例の合格だけで、すべての入力の正しさは証明できません。</p>';
  const previous=p.results.map(r=>r.scene===0?'4個：以前は受付せず、試作品は受付。予定された変更。':r.scene===1?'3個：以前は受付、試作品は受付せず。維持すべき動作の崩れ。':'直した道具：0・3・4・5個を試し、いずれも新仕様に一致。');
  app.innerHTML=questActivityLayout({title:`袋の約束を変えた後で`,speech:`${dialogue('dario','もっと荷物を預かれるよう道具を変えたんだ。前に使えた数も大丈夫か調べよう。')}`,goal:`変更前後を比べ、直した道具を試す`,body:`<p>進み具合：${p.scene} / 3</p><p id="regression-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'道具に札を入れて確かめましょう。'}</p>${previous.length?`<h3>これまでの結果</h3><ul>${previous.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${body}${p.done?'<button id="regression-restart">もう一度試す</button>':''}${warning()}<p><button id="regression-back">${fourRegions.tailor.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"regression-success",title:`袋の約束を変えた後で`,lesson:"回帰テストは、変更後も従来の機能が期待した動作をするかを調べます。直した場面に加え、変更の影響を受けうる場面も試します。",body:`<p>0・3・4・5個を試し、新しい仕様と比べました。</p>${dialogue('dario','以前の使い方も確かめられたよ。ありがとう。')}${dialogue('nono','変えたところだけじゃなく、前の使い方も試すんだね。')}<button id="regression-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRegression(next);if(!value){const status=app.querySelector('#regression-status');status.textContent=p.scene===2?'0・3・4・5個を試し、試した範囲を考えましょう。':`両方の道具で${p.scene===0?4:3}個を試し、新しい仕様と比べましょう。`;status.focus();return;}recordQuestProgress('tailor-regression',{regressionHistory:next},value.done);regressionLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#regression-status');if(action.startsWith('try:')){const [,version,n]=action.split(':');status.textContent=`${versions[version]}に${n}個：${acceptance(regressionDevice(version,Number(n)))}。`;}else status.textContent='確かめられました。次の場面へ進みましょう。';status.focus();}};
+ const status=app.querySelector('#regression-status');
+ const reasons=[
+  '4個は以前の上限3を超えますが、新しい上限4には収まります。試作品が4個を受け付けたのは、決めていた仕様の変更です。',
+  '3個は以前の上限3にも、新しい上限4にも収まります。試作品では3個を拒んだので、維持するはずの以前の動作が壊れています。',
+  '修理後は、上下の境目を含む0・3・4・5個で新しい仕様に合いました。この4通りでしか試していないので、例えば小数や別の入力でも正しいとは言えません。',
+ ];
+ if(p.done)addInlineCompletionReview(reasons.at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replayRegression(next),[,version,n]=action.split(':');
+  if(!value){
+   const required=p.scene===2?[0,3,4,5].map(n=>['fixed',n]):['old','changed'].map(version=>[version,p.scene===0?4:3]);
+   const missing=required.filter(([version,n])=>!p.trials.some(trial=>trial.version===version&&trial.n===n));
+   status.textContent=missing.length?`まだ ${missing.map(([version,n])=>`${versions[version]}の${n}個`).join('、')}を試していません。表示された結果をそろえてから、元の仕様と新しい仕様を比べます。`:reasons[p.scene];
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress('tailor-regression',{regressionHistory:next},value.done);regressionLab();
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#regression-status');
+    if(action.startsWith('try:'))current.textContent=`${versions[version]}に${n}個：${acceptance(regressionDevice(version,Number(n)))}。`;
+    current.focus({preventScroll:true});
+   }
+  };
+  if(action.startsWith('answer:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-regression]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:reasons[p.scene],anchor:status,label:'次の試し方へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-regression]').forEach(b=>b.onclick=()=>act(b.dataset.regression));app.querySelector('#regression-restart')?.addEventListener('click',()=>{state.regressionHistory=[];recordQuestProgress();regressionLab();app.querySelector('#regression-status').focus();});app.querySelector('#regression-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#regression-back').onclick=()=>show('tailor');
 }
 function validationLab(validation){
@@ -10356,7 +10600,40 @@ function validationLab(validation){
  const total=validation?validationCases.length:boundaryCases.length,answerNames={'spec-only':'仕様には合うが希望には合わない',neither:'どちらにも合わない',both:'どちらにも合う'};
  const summaries=validation?p.results.map((answer,i)=>{const t=validationCases[i];return `${i+1}台目：希望1〜${t.need}、仕様1〜${t.spec}、道具1〜${t.device}個を受付。${answerNames[answer]}。`;}):p.results.map((r,i)=>`${i+1}台目：${r.n}個は仕様が${acceptance(r.expected)}、道具が${acceptance(r.actual)}。`);
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('dario',validation?'旅人が望むことと、道具に書かれた約束を比べてみよう。':'袋を預かる道具の動きを調べてくれるかい？')}`,goal:`${validation?'三つの道具を試し、仕様と希望を比べる':'二台の道具の不一致を見つける'}`,body:`<p>進み具合：${p.scene} / ${total}</p><p id="validation-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'道具を試して確かめましょう。'}</p>${summaries.length?`<h3>これまでの結果</h3><ul>${summaries.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}${body}${p.done?'<button id="validation-restart">もう一度試す</button>':''}${warning()}<p><button id="validation-back">${fourRegions.tailor.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"validation-success",title:`${title}`,lesson:"検証は仕様に沿って作られたかを調べ、妥当性確認は使い手の目的に合うかを調べます。仕様どおりでも、使い手が必要とする条件を見落としていることがあります。",body:`<p>最後の結果：${summaries.at(-1)}</p>${dialogue('dario','道具を丁寧に調べてくれてありがとう。')}${dialogue('nono','使う人のことと、道具の動きの両方が大切だね。')}<button id="validation-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=validation?replayValidation(next):replayBoundary(next);if(!value){const status=app.querySelector('#validation-status');status.textContent=validation?p.trials.length<4?'1〜4個の札をそれぞれ試しましょう。':'仕様と希望を、それぞれ道具の結果と比べましょう。':'その札の仕様と道具の結果は一致しています。違う札を探しましょう。';status.focus();return;}recordQuestProgress(place,{[key]:next},value.done);validationLab(validation);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#validation-status');if(action.startsWith('try:')){const n=Number(action.slice(4));status.textContent=`${n}個を試しました。道具は${acceptance(validation?n<=validationCases[p.scene].device:boundaryDevice(boundaryCases[p.scene].fault,n))}。`;}else status.textContent='確かめられました。次の道具を調べましょう。';status.focus();}};
+ const status=app.querySelector('#validation-status');
+ const designReason=task=>{
+  const difference=(wanted,label)=>task.device===wanted?`道具の受付範囲は ${label} の上限 ${wanted} 個と合います。`:
+   `${Math.min(task.device,wanted)+1}個の札で、道具は「${acceptance(task.device>wanted)}」、${label}は「${acceptance(wanted>task.device)}」です。`;
+  return difference(task.spec,'仕様')+' '+difference(task.need,'使う人の希望');
+ };
+ const boundaryReason=trial=>`${trial.n}個は仕様では「${acceptance(trial.expected)}」、道具では「${acceptance(trial.actual)}」でした。受付の境目が仕様と違うので、この札で問題を確認できます。`;
+ if(p.done)addInlineCompletionReview(validation?designReason(validationCases.at(-1)):boundaryReason(p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=validation?replayValidation(next):replayBoundary(next),[type,picked]=action.split(':'),n=Number(picked);
+  if(!value){
+   const missing=validation?[1,2,3,4].filter(n=>!p.trials.includes(n)):[];
+   status.textContent=validation?(missing.length?`${missing.join('、')}個の札をまだ試していません。1〜4個の結果がそろうと、仕様と希望の両方に合うか判断できます。`:
+    `「${answerNames[picked]}」を選びました。${designReason(validationCases[p.scene])}`):
+    `${n}個は仕様も道具も「${acceptance(expectedAcceptance(n))}」なので、この札には不一致がありません。`;
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(place,{[key]:next},value.done);validationLab(validation);
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#validation-status');
+    if(type==='try')current.textContent=`${n}個を試しました。道具は${acceptance(validation?n<=validationCases[p.scene].device:boundaryDevice(boundaryCases[p.scene].fault,n))}。`;
+    current.focus({preventScroll:true});
+   }
+  };
+  if(type!=='try'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-validation]').forEach(button=>button.disabled=true);
+   const reason=validation?designReason(validationCases[p.scene]):boundaryReason(value.results.at(-1));
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の道具へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-validation]').forEach(b=>b.onclick=()=>act(b.dataset.validation));app.querySelector('#validation-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();validationLab(validation);app.querySelector('#validation-status').focus();});app.querySelector('#validation-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#validation-back').onclick=()=>show('tailor');
 }
 function rendezvousLab(kind){
@@ -10790,7 +11067,47 @@ function guideLab(accessible){
   else {const name=p.scene===2?(p.choice==='destination'?'水辺の村へ':'ボタン'):'旅先へ',text=p.scene===2?'✦':'旅先へ',style=p.scene===1&&p.choice==='hidden'?' style="outline:none;box-shadow:none"':'';preview=`<button id="guide-preview" aria-label="${name}"${style}>${text}</button>${p.scene===2?`<p>読み上げの名前：${name}</p>`:''}`;}
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('marta',accessible?'いろいろな旅人に使える案内を考えたいの。模型で試してみましょう。':'旅人が迷わない案内を作りたいの。調べ方も一緒に考えてね。')}`,goal:`${accessible?'三つの場面を確かめる':'案内を調べる目的と方法を選ぶ'}`,body:`<p>進み具合：${p.scene} / ${scenes.length}</p>${scene?`<h3 id="guide-step" tabindex="-1">${scene.title??`${p.scene+1}つ目の場面`}</h3>${!accessible&&p.scene>0?`<p>${scenes[p.scene-1].review}</p>`:''}<p>${scene.prompt}</p><p id="guide-status" role="status" tabindex="-1">選んでから確かめましょう。</p><div class="actions">${scene.options.map(([value,label])=>`<button data-guide-choice="${value}" aria-pressed="${p.choice===value}">${label}</button>`).join('')}</div>${accessible&&p.choice?`<h4>案内の模型</h4><p>Tab キーで選び、Enter キーで使えるか試せます。</p>${preview}<p id="guide-preview-status" role="status"></p>`:''}<p><button id="guide-check" class="primary">確かめる</button></p>`:`<h3 id="guide-step" tabindex="-1">${accessible?'三つの場面を確かめました':'評価方法を選んだ結果'}</h3><p>${accessible?'キーボード操作、選択位置の見やすさ、読み上げの名前に配慮した案内を考えました。表示される名前は模型であり、実際の読み上げの確認ではありません。この模型だけで、すべての人に使えることや規格への適合は判断できません。':'改善点を探す評価を形成的評価、定めた目標の達成度を判定する評価を総括的評価と呼びます。どちらかは時期だけでなく目的で決まります。今回の旅人は物語上の例で、すべての利用者を代表するものではありません。'}</p>${accessible?'':`<ol>${scenes.map(item=>`<li>${item.review}</li>`).join('')}</ol>`}<p id="guide-status" role="status" tabindex="-1">目標を達成しました！</p><button id="guide-restart">もう一度試す</button>`}${warning()}<p><button id="guide-back">${fourRegions.guide.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"guide-success",title:`${title}`,lesson:"案内を評価するときは、使う人が達成したい作業を決め、実際にどの案内をたどって進むかを確かめます。利用する場面や操作の仕方によって、必要な手がかりは変わります。",body:`${dialogue('marta','旅人のことを一緒に考えてくれて、ありがとう！')}${dialogue('nono','案内を使う人のことを考えるのは大切なんだね。')}<button id="guide-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replay(next);if(!value){const status=app.querySelector('#guide-status');status.textContent=accessible?'旅人の操作や読み上げを思い出して選び直しましょう。':'調べる目的を思い出して選び直しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);guideLab(accessible);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='test'&&!accessible)app.querySelector('#guide-step').focus();else if(action==='test'){const status=app.querySelector('#guide-status');status.textContent='次の場面を確かめましょう。';status.focus();}else app.querySelector(`[data-guide-choice="${value.choice}"]`).focus();};
+ const status=app.querySelector('#guide-status');
+ const accessReasons=[
+  '絵だけの飾りには Tab で移動できず、Enter で案内を使えません。実際に動くボタンなら、キーボードだけで案内を開けます。',
+  '二つ以上の操作があると、枠がなければいま選んでいる場所が見えません。選択位置を枠で示すと、Enterを押したときにどれが動くか分かります。',
+  '星印に「ボタン」とだけ付けると、操作できても行き先が分かりません。「水辺の村へ」と読み上げれば、移動する先を選ぶ前に知ることができます。',
+ ];
+ const usabilityMistakes={
+  vague:'「進む」だけでは、次に進む先が村か別の案内かを選ぶ前に判断できません。',
+  vote:'色の人気は分かりますが、どこで迷い、何の情報が必要だったかは聞けません。',
+  timed:'完成品を測るのは、案内を作った後の調査です。今の段階では、必要な情報が決まっていません。',
+  'count-only':'時間を超えた人数だけでは、どの目印のどんな読み違いで迷ったかが分かりません。',
+  staff:'担当者の好みでは、旅人がどの目印をどう読んだかは分かりません。',
+  help:'途中で教えると、助けなしで入口を見つけられた人数を測れません。',
+  feedback:'見た目の感想からは、2分以内に助けなしで到着した人数を数えられません。',
+  met:'7人は半数を超えますが、今回の合格基準は8人以上です。',
+  'all-users':'到着できた7人もいます。この試行で見ていない旅人については判断できません。',
+ };
+ const purposeMistakes=['','達成人数だけを判定しても、どこで迷って何を直せばよいかは分かりません。',
+  '迷った理由を観察しても、あらかじめ定めた目標に何人が届いたかは判定できません。'];
+ const reasonFor=i=>accessible?accessReasons[i]:scenes[i].review;
+ if(p.done)addInlineCompletionReview(reasonFor(scenes.length-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replay(next);
+  if(!value){
+   status.textContent=p.choice===null?'先に案内の候補を一つ選んで、どんな違いがあるか確かめます。':
+    accessible?reasonFor(p.scene):`${usabilityMistakes[p.choice]??purposeMistakes[p.scene]} ${reasonFor(p.scene)}`.trim();
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);guideLab(accessible);
+   if(value.done)focusCompletionReview();
+   else if(action==='test')app.querySelector('#guide-step').focus({preventScroll:true});
+   else app.querySelector(`[data-guide-choice="${value.choice}"]`).focus({preventScroll:true});
+  };
+  if(action==='test'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-guide-choice],#guide-check').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:reasonFor(p.scene),anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-guide-choice]').forEach(b=>b.onclick=()=>act(`choose:${b.dataset.guideChoice}`));app.querySelector('#guide-check')?.addEventListener('click',()=>act('test'));app.querySelector('#guide-preview')?.addEventListener('click',()=>{app.querySelector('#guide-preview-status').textContent='案内を使えました。';});app.querySelector('#guide-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();guideLab(accessible);app.querySelector('#guide-status').focus();});const dialog=app.querySelector('#success-dialog');if(!accessible)dialog?.addEventListener('close',()=>app.querySelector('#guide-step').focus());app.querySelector('#guide-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#guide-back').onclick=()=>show('guide');
 }
 function fourActivity(id,scenario,selected){

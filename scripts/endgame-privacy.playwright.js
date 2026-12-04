@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(6000);let stage='fixture';
+ for(const width of [213,390,1280]){
+  const c=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(6000);let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);
    const fixture=await p.evaluate(async()=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place:'guide',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};});
@@ -20,15 +20,16 @@ async page=>{
    const safeguards=p.getByRole('button',{name:/受取帳の公開を考える/});
    await open();
    if(await safeguards.count())throw Error('advanced opened early');
-   const choose=async value=>{await p.locator(`[data-privacy-choice="${value}"]`).click();await p.locator('#privacy-check').click();};
-   stage='collection';await collection.click();await choose('address');if(!(await p.locator('#privacy-status').innerText()).includes('選び直し'))throw Error('wrong answer guidance missing');await choose('ticket');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('2つ目の場面'))throw Error('progress not restored');await choose('count');await choose('restricted');if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#privacy-finish').click();await p.locator('#privacy-back').click();await open();if(await safeguards.count())throw Error('advanced opened after one');await collection.click();await p.locator('#privacy-restart').click();await choose('ticket');await choose('count');await choose('restricted');await p.locator('#privacy-finish').click();await p.locator('#privacy-back').click();await open();if(await safeguards.count())throw Error('replay incorrectly opened advanced');
+   const advance=async()=>{const button=p.locator('.task-review button');if(await button.count()){if(!(await p.locator('#inline-quest-reason').innerText()).includes('。'))throw Error('missing explanation');await p.keyboard.press('Enter');}};
+   const choose=async value=>{await p.locator(`[data-privacy-choice="${value}"]`).click();await p.locator('#privacy-check').click();await advance();};
+   stage='collection';await collection.click();await choose('address');if(!(await p.locator('#privacy-status').innerText()).includes('受け取りには使わない住所'))throw Error('wrong answer guidance missing');await choose('ticket');await p.reload();await p.locator('#continue').click();if(!(await p.getByRole('heading',{name:/2つ目の場面/}).innerText()).includes('2つ目の場面'))throw Error('progress not restored');await choose('count');await choose('restricted');if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#privacy-finish').click();await p.locator('#privacy-back').click();await open();if(await safeguards.count())throw Error('advanced opened after one');await collection.click();await p.locator('#privacy-restart').click();await choose('ticket');await choose('count');await choose('restricted');await p.locator('#privacy-finish').click();await p.locator('#privacy-back').click();await open();if(await safeguards.count())throw Error('replay incorrectly opened advanced');
    stage='identity';await identity.click();await choose('anonymous');if(!(await p.locator('#privacy-status').innerText()).includes('対応表'))throw Error('linkability feedback missing');await choose('pseudonym');await choose('safe');if(!(await p.locator('#privacy-status').innerText()).includes('別の情報'))throw Error('inference feedback missing');await choose('infer');await choose('assumption');if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#privacy-finish').click();if(!(await p.locator('body').innerText()).includes('他の情報'))throw Error('limits missing');await p.locator('#privacy-back').click();await open();if(!await safeguards.isVisible())throw Error('advanced not opened');
    stage='safeguards';
    await safeguards.click();
    const status=p.locator('#privacy-status'),heading=p.locator('#privacy-step');
    const assertFocused=async target=>p.waitForFunction(e=>e===document.activeElement,await target.elementHandle(),{timeout:2000});
    await choose('public');
-   if(!(await status.innerText()).includes('選び直し'))throw Error('safeguards guidance missing');
+   if(!(await status.innerText()).includes('番号と名前を結びつけられます'))throw Error('safeguards guidance missing');
    for(const v of ['private','combine','risk'])await choose(v);
    await assertFocused(heading);
    await choose('locks-only');
@@ -36,13 +37,13 @@ async page=>{
    if(!(await status.innerText()).includes('閲覧範囲'))throw Error('role feedback missing');
    await p.locator('[data-privacy-choice="roles"]').focus();
    await p.keyboard.press('Enter');
-   await p.locator('#privacy-check').click();
+   await p.locator('#privacy-check').click();await advance();
    await assertFocused(heading);
    await p.locator('[data-privacy-choice="totals"]').click();
    await p.reload();
    await p.locator('#continue').click();
    if(await p.locator('[data-privacy-choice="totals"]').getAttribute('aria-pressed')!=='true')throw Error('warehouse choice not saved');
-   await p.locator('#privacy-check').click();
+   await p.locator('#privacy-check').click();await advance();
    await choose('redact-only');
    await assertFocused(status);
    await choose('review');
