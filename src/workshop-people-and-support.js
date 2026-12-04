@@ -60,7 +60,7 @@ const duty=measurement('下書きを用意する台について、頼む係と�
     return [['その係が行うこと',verdict]];
   },[{role:'ask',issue:'source'},{role:'makers',issue:'source'},{role:'release',issue:'source'},{role:'release',issue:'public'}]);
 const correctNotice=measurement('元の帳面は朝の鐘、台の下書きは昼の鐘でした。頼む人だけで直した場合、作る人にも渡した場合、公開前に二人で確認した場合を見よう。',
-  [['review','その場で調べる係',{only:'頼む人がこの便だけ直す',both:'作る係も、同じ違いが出る条件を調べる',hold:'係が確認を揃えるまで、公開しない'}]],({review})=>{
+  [['review','その場で調べる係',{only:'頼む人がこの便だけ直す',both:'作る係も、同じ違いが出る条件を調べる',hold:'係が確認をそろえるまで、公開しない'}]],({review})=>{
     return [['この知らせ',review==='only'?'朝の鐘に直した':review==='both'?'朝の鐘に直し、原因を元の帳面と照合':'確認できるまで留めた'],
       ['別の知らせで起きるか',review==='only'?'同じ間違いが出るかまだ分からない':'似た帳面に替えて調べる']];
   },[{review:'only'},{review:'both'},{review:'hold'}]);
@@ -70,7 +70,7 @@ const guildNotice=measurement('広間で、知らせの下書きを台が助け�
     return [['旅人ができること',post==='bare'?'どの時刻を使うか分からない':post==='example'?'正式な掲示を探して確かめられる':'正式な掲示を確かめ、違いは係の窓口へ知らせられる']];
   },[{post:'bare'},{post:'example'},{post:'route'}]);
 const receiveAnswer=measurement('旅人から、渡し舟の時刻が古いという便が来ました。係が同じ広間だけを直す場合と、読み方の違う知らせも直す場合で、誰まで届くか試そう。',
-  [['correction','直したあとにすること',{once:'広間の今の札だけ直す',version:'新しい日付を付けて、係が便に返事をする',readable:'日付と返事を揃え、読み聞かせの案内も直す'}],
+  [['correction','直したあとにすること',{once:'広間の今の札だけ直す',version:'新しい日付を付けて、係が便に返事をする',readable:'日付と返事をそろえ、読み聞かせの案内も直す'}],
    ['reader','知らせを受け取る人',{page:'広間で札を読む人',voice:'窓口で聞いて確かめる人'}]],({correction,reader})=>{
     const known=reader==='page'||correction==='readable';
     return [['新しい時刻を確認できたか',known?'朝の鐘と確認できた':'窓口ではまだ古い時刻が聞こえた'],

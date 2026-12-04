@@ -39,11 +39,11 @@ const markers = changingConditions([
         ['合わせた記録',front!==side?(delta===null?'刻も違い、横の絵では印がかくれている':'刻が違う。高さの差 '+pretty(Math.abs(delta))):
           depth===null?'奥行きは未測定':'横 '+pretty(across)+'、奥行き '+pretty(depth)+'、高さ '+pretty(height)]];
     },[{front:2,side:1},{front:2,side:2},{front:3,side:3}],({front,side})=>markerPicture(front,side)),
-  measurement('最初に物差しを写すと、横から見る絵では舞台の０が0.2、舞台の１が2.2に写りました。この目盛りを直す前と後で、２枚目の奥行きを比べよう。３枚目では衝立が印をかくしています。',
+  measurement('最初に物差しを写すと、横から見る絵では舞台の0が0.2、舞台の1が2.2に写りました。この目盛りを直す前と後で、2枚目の奥行きを比べよう。3枚目では衝立が印をかくしています。',
     [sideFrame,ruler],({side,ruler})=>{
       const {depth}=capture(side,side,ruler);
       return [['奥行き',depth===null?'未測定':pretty(depth)+'目盛り'],
-        ['帳面の扱い',depth===null?'かくれていたと記す':ruler==='raw'?'絵の０と１を舞台に合わせ直す':'舞台の目盛りに直して記す']];
+        ['帳面の扱い',depth===null?'かくれていたと記す':ruler==='raw'?'絵の0と1を舞台に合わせ直す':'舞台の目盛りに直して記す']];
     },[{side:2,ruler:'raw'},{side:2,ruler:'matched'},{side:3,ruler:'matched'}],
     ({side,ruler})=>markerPicture(side,side,ruler)),
 ]);
@@ -93,7 +93,7 @@ const show = changingConditions([
 ]);
 
 const stages = [['動きを拾う',3],['動きを景色に反映',5],['景色を描く',4],['窓が光るまで待つ',7]];
-const pace = ['rate','窓が景色を取り替える速さ',{60:'１秒に60枚',90:'１秒に90枚',120:'１秒に120枚'}];
+const pace = ['rate','窓が景色を取り替える速さ',{60:'1秒に60枚',90:'1秒に90枚',120:'1秒に120枚'}];
 function timeline(rate) {
   return picture('上段は動きから窓が光るまで。下段は絵一枚分の間隔',ctx=>{
     const colors=['#205e52','#996121','#554177','#703c29'];
@@ -110,7 +110,7 @@ function timeline(rate) {
   });
 }
 const detail = ['detail','遠くの塔の描き方',{full:'細かい石も描く',reduced:'輪郭を残して石を省く'}];
-const moment = ['moment','頭を動かす時刻',{0:'窓の取り替えと同時',3:'取り替えから３目盛り後',6:'取り替えから６目盛り後'}];
+const moment = ['moment','頭を動かす時刻',{0:'窓の取り替えと同時',3:'取り替えから3目盛り後',6:'取り替えから6目盛り後'}];
 function timing(detail,moment) {
   const draw=detail==='full'?4:1, frame=1000/90;
   const ready=Number(moment)+3+5+draw;
@@ -133,12 +133,12 @@ function towers(detail) {
   });
 }
 const windowScene = changingConditions([
-  measurement('１秒を千に分けた時計で、振り向いてから幻が光るまで、四つの区間を測ります。窓を取り替える速さを選び、一枚と次の一枚の間の目盛りと、四つを合わせた長さを比べよう。まず四つの測った値は同じまま試します。',
+  measurement('1秒を千に分けた時計で、振り向いてから幻が光るまで、四つの区間を測ります。窓を取り替える速さを選び、一枚と次の一枚の間の目盛りと、四つを合わせた長さを比べよう。まず四つの測った値は同じまま試します。',
     [pace],({rate})=>[...stages.map(([name,value])=>[name,value+'目盛り']),
       ['動いてから光るまで',stages.reduce((sum,[,value])=>sum+value,0)+'目盛り'],
       ['絵一枚分の間隔',pretty(1000/Number(rate))+'目盛り']],
     [{rate:60},{rate:90},{rate:120}],({rate})=>timeline(rate)),
-  measurement('窓は１秒に90枚の絵を出します。描き終えた絵は、次の取り替えまで待ちます。遠くの塔の石を省き、同時に振り向いた場合と、少し遅れて振り向いた場合を比べよう。近くの塔は細かいままです。',
+  measurement('窓は1秒に90枚の絵を出します。描き終えた絵は、次の取り替えまで待ちます。遠くの塔の石を省き、同時に振り向いた場合と、少し遅れて振り向いた場合を比べよう。近くの塔は細かいままです。',
     [detail,moment],({detail,moment})=>{const {draw,delay,wait}=timing(detail,moment);return [
       ['景色を描く',draw+'目盛り'],['次に窓が取り替わるまで待つ',pretty(wait)+'目盛り'],
       ['動いてから光るまで',pretty(delay)+'目盛り'],['遠くの塔',detail==='full'?'石まで描いた':'石を省いた']];},

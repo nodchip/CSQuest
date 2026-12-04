@@ -1,6 +1,6 @@
 export const polarCircleLevel={id:'ruin-polar-circle',number:'478',kind:'polar-circle',name:'円環の灯りを巡る',tag:'媒介変数と極座標',title:'角度で灯りの位置を探そう',story:'遺跡の円環に沿って、光の珠が灯りをともします。角度を手がかりに、それぞれの位置を見つけましょう。'};
-export const polarAngles={zero:{name:'０',quarters:0,point:'east'},quarter:{name:'π / ２',quarters:1,point:'north'},half:{name:'π',quarters:2,point:'west'},three:{name:'３π / ２',quarters:3,point:'south'},full:{name:'２π',quarters:4,point:'east'}};
-export const polarPoints={east:{name:'(２, ０)',x:2,y:0},north:{name:'(０, ２)',x:0,y:2},west:{name:'(−２, ０)',x:-2,y:0},south:{name:'(０, −２)',x:0,y:-2}};
+export const polarAngles={zero:{name:'0',quarters:0,point:'east'},quarter:{name:'π / 2',quarters:1,point:'north'},half:{name:'π',quarters:2,point:'west'},three:{name:'3π / 2',quarters:3,point:'south'},full:{name:'2π',quarters:4,point:'east'}};
+export const polarPoints={east:{name:'(2, 0)',x:2,y:0},north:{name:'(0, 2)',x:0,y:2},west:{name:'(−2, 0)',x:-2,y:0},south:{name:'(0, −2)',x:0,y:-2}};
 export function createPolarCircle(){return {selected:'zero',guess:null,visited:[],answer:null,checked:false};}
 export function submitPolarCircle(s){if(!Object.hasOwn(polarAngles,s.selected)||!Object.hasOwn(polarPoints,s.guess))throw new RangeError('位置を選びましょう。');if(s.guess!==polarAngles[s.selected].point)throw new RangeError('右向きから反時計回りに回る角度を確かめましょう。');return {...s,visited:[...new Set([...s.visited,s.selected])],checked:false};}
 export function polarCircleComplete(s){return Object.keys(polarAngles).every(id=>s.visited.includes(id))&&s.answer==='period'&&s.checked;}

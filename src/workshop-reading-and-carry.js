@@ -14,31 +14,31 @@ function stages(scenes){
 }
 const program=['load','jump','add','store','halt'];
 const ins=step=>instructionExecute(program,3,step);
-const actionByCode=new Map(Object.values(instructionCards).map(c=>[c.code,c.label.replace('封印','箱の数')]));
+const actionByCode=new Map(Object.values(instructionCards).map(c=>[c.code,c.label.replace('封印','12番の黒板')]));
 const computer=stages([
-  condition(measurement('十二番の箱の数に2を足します。答えを途中の控えに置くだけの場合と、箱へ戻す指示までつないだ場合を試そう。',
-    [['route','答えの行き先',{hold:'途中の控えまでつなぐ',store:'箱へ書き戻す指示までつなぐ'}]],({route})=>{
+  condition(measurement('12番の黒板に書いてある3に、2を足します。答えを途中の控えに置く場合と、黒板に書き戻す場合を比べましょう。',
+    [['route','答えの行き先',{hold:'途中の控えまでつなぐ',store:'黒板に書き戻す指示までつなぐ'}]],({route})=>{
       const result=ins(route==='hold'?3:4);
-      return [['途中の控え',result.acc],['箱に残った数',result.value]];
+      return [['途中の控え',result.acc],['黒板の数',result.value]];
     },[{route:'hold'},{route:'store'}])),
   event({
-    prompt:'箱の数を読むところから、仕掛けを一手ずつ進めます。計算が済んだときと、箱へ書いたときの数を見比べてね。',
-    controls:{advance:'次の指示を一枚進める',reset:'仕掛けを初めに戻す'},
+    prompt:'黒板を読むところから、計算機の指示を1つずつ進めます。計算が済んだときと答えを書き戻したときに、黒板に何と書いてあるか比べましょう。',
+    controls:{advance:'次の指示を実行する',reset:'計算機を最初に戻す'},
     start:()=>({steps:0}),
     send(s,a){
-      if(a==='reset')return {steps:0,note:'十二番の箱を3へ戻した。'};
-      if(ins(s.steps).status==='halt')return {...s,note:'仕掛けは止まっている。'};
-      return {steps:s.steps+1,note:'指示を一枚進めた。'};
+      if(a==='reset')return {steps:0,note:'12番の黒板に3を書き戻しました。'};
+      if(ins(s.steps).status==='halt')return {...s,note:'計算機は止まっています。'};
+      return {steps:s.steps+1,note:'指示を1つ進めました。'};
     },
     read:s=>{
       const state=ins(s.steps);
-      return [['した仕事',state.last?actionByCode.get(state.last.opcode):'まだ動かしていない'],
-        ['次の札',state.status==='halt'?'止まった':state.pc+'番'],['途中の数',state.acc],['箱の数',state.value]];
+      return [['実行した指示',state.last?actionByCode.get(state.last.opcode):'まだ動かしていない'],
+        ['次の指示',state.status==='halt'?'止まった':state.pc+'番'],['途中の数',state.acc],['黒板の数',state.value]];
     },
     checks:{
-      '箱の3を途中の控えへ読む':s=>s.steps===1,
+      '黒板から3を読んで途中の控えに置く':s=>s.steps===1,
       '途中の数だけ5にする':s=>s.steps===3,
-      '書き戻してから仕掛けを止める':s=>ins(s.steps).status==='halt'&&ins(s.steps).value===5,
+      '黒板に書き戻してから計算機を止める':s=>ins(s.steps).status==='halt'&&ins(s.steps).value===5,
     },
   }),
   event({

@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-join-the-light-pairs-between-three-towers.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("東に中央の便が届かなければ、どの門を使うか分からなかったね。次も左右の光が揃ってから読もう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("東に中央の便が届かなければ、どの門を使うか分からなかったね。次も左右の光がそろってから読もう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -1,6 +1,6 @@
 export const hlsScheduleLevel={id:'workshop-hls-schedule',number:'925',kind:'hls-schedule',name:'二つの積を鍛える',tag:'高位合成と演算器',title:'演算器と刻を組み合わせる',story:'鍛冶場に二つの積を足す依頼が届きました。演算器の数に合わせて、処理を刻に割り当てましょう。'};
-export const hlsScheduleModes={one:{name:'乗算器１台',count:1,target:3},two:{name:'乗算器２台',count:2,target:2}};
-export const hlsScheduleOps={left:'左の積：２×３',right:'右の積：４×５',sum:'二つの積を足す'};
+export const hlsScheduleModes={one:{name:'乗算器1台',count:1,target:3},two:{name:'乗算器2台',count:2,target:2}};
+export const hlsScheduleOps={left:'左の積：2×3',right:'右の積：4×5',sum:'二つの積を足す'};
 export function hlsScheduleState(mode,history){
  if(!Object.hasOwn(hlsScheduleModes,mode)||!Array.isArray(history)||history.length>6)throw new RangeError('記録が不正です。');
  const completed={},queue=[],cycles=[];

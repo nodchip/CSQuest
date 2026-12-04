@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=colorHistogramStretch;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.distribution.run([trials.distribution.answer].flat()).plot.rows.map(r=>r[2]),["各１","各１","場所は使わない"]);
+ assert.deepEqual(trials.distribution.run([trials.distribution.answer].flat()).plot.rows.map(r=>r[2]),["各1","各1","場所は使わない"]);
  assert.deepEqual(trials.stretch.run([trials.stretch.answer].flat()).plot.rows.map(r=>r[2]),["0に対応させる","255に対応させる","（値−8）÷（200−8）×255"]);
 });
 

@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=measureAndAlertOnFailureWindows;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["7.5％だが試行100未満","2％で閾値超過の１窓","3％で閾値超過の２窓目"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["7.5％だが試行100未満","2％で閾値超過の1窓","3％で閾値超過の2窓目"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["通信、入力、処理、不明な結果のどれかを確認","何の時刻・指標・期間かを知らせ、誰が調べるか決める","異常が終わったか、記録が欠けて判定できないかを分ける"]);
 });
 

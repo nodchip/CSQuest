@@ -8,7 +8,7 @@ export function eventBatchReplay(mode,history){
   if(action==='receive'&&s.events<6){const tower=eventBatchSequence[s.events++];if(mode==='shared'){s.shared++;s.writes++;}else s.local[tower]++;s.last=`${tower==='A'?'甲':'乙'}の塔に知らせが届きました。`;}
   else if(mode==='local'&&['flush:A','flush:B'].includes(action)){const tower=action.at(-1);if(!s.local[tower])throw new RangeError('その塔に未集約の小計はありません。');s.shared+=s.local[tower];s.local[tower]=0;s.writes++;s.last=`${tower==='A'?'甲':'乙'}の小計を共通帳面に加えました。`;}
   else if(action==='read'&&(s.events===3||s.events===6)){if(s.events===3)s.mid=s.shared;else s.final=s.shared;s.last=`共通帳面は ${s.shared} 件です。`;}
-  else throw new RangeError('知らせを受け取るか、３件目・６件目で帳面を読みましょう。');
+  else throw new RangeError('知らせを受け取るか、3件目・6件目で帳面を読みましょう。');
  }
  return s;
 }

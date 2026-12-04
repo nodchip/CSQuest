@@ -1,5 +1,5 @@
 export const historyQuestLevel={id:'archive-computing-history',number:'363',kind:'computing-history',name:'時代をつなぐ記録',tag:'計算と AI の歴史',title:'古い記録をつなごう',story:'鑑定士の書庫で、計算と人工知能の歴史を記した巻物が混ざりました。時代をたどり、機械を支えた人々の仕事も確かめましょう。'};
-export const historyRecords={lovelace:{year:1843,name:'解析機関の注記',detail:'エイダ・ラブレスは、バベッジの解析機関についての論文を翻訳し、計算手順を含む注記を加えた。',source:'https://www.computerhistory.org/babbage/adalovelace'},eniac:{year:1945,name:'ENIAC の計算を準備',detail:'ジーン・ジェニングス・バーティクら６人の女性が、ENIAC の計算を準備し、操作・プログラムの方法を発展させた。',source:'https://womenshistory.si.edu/human-computer-project'},web:{year:1989,name:'Web の提案',detail:'CERN のティム・バーナーズ＝リーが、研究者間の情報共有のための仕組みを提案した。',source:'https://home.cern/science/computing/the-birth-of-the-web'}};
+export const historyRecords={lovelace:{year:1843,name:'解析機関の注記',detail:'エイダ・ラブレスは、バベッジの解析機関についての論文を翻訳し、計算手順を含む注記を加えた。',source:'https://www.computerhistory.org/babbage/adalovelace'},eniac:{year:1945,name:'ENIAC の計算を準備',detail:'ジーン・ジェニングス・バーティクら6人の女性が、ENIAC の計算を準備し、操作・プログラムの方法を発展させた。',source:'https://womenshistory.si.edu/human-computer-project'},web:{year:1989,name:'Web の提案',detail:'CERN のティム・バーナーズ＝リーが、研究者間の情報共有のための仕組みを提案した。',source:'https://home.cern/science/computing/the-birth-of-the-web'}};
 export const historySequence=['lovelace','eniac','web'];
 export const aiHistoryRecords={
  dartmouth:{year:1955,name:'AI 夏期研究計画の提案',detail:'マッカーシーらが、翌夏に人工知能を研究する計画を提案しました。1955年は提案の年で、集まりは1956年です。',source:'https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html'},
@@ -11,7 +11,7 @@ export const aiHistorySequence=['dartmouth','r1','imagenet','transformer'];
 export const architectureHistoryRecords={
  eniac:{year:1946,name:'真空管を使う ENIAC',detail:'ENIAC は真空管を使った電子計算機で、1946年に公開されました。',source:'https://www.computerhistory.org/tdih/may/17/'},
  mainframe:{year:1964,name:'System/360 の互換性',detail:'IBM は共通のアーキテクチャーを持つメインフレームの製品群を発表し、異なる機種間の互換性を重視しました。',source:'https://www.ibm.com/history/system-360'},
- microprocessor:{year:1985,name:'多数のトランジスターを集積',detail:'Intel 386 は１個のマイクロプロセッサーに約27万５千個のトランジスターを集積しました。集積度の高い回路の一例です。',source:'https://timeline.intel.com/1985/raising-the-bar-with-the-386'},
+ microprocessor:{year:1985,name:'多数のトランジスターを集積',detail:'Intel 386 は1個のマイクロプロセッサーに約27万5千個のトランジスターを集積しました。集積度の高い回路の一例です。',source:'https://timeline.intel.com/1985/raising-the-bar-with-the-386'},
  warehouse:{year:2009,name:'倉庫規模の計算機という設計',detail:'Barroso と Hölzle は、多数のサーバーとソフトウェアが協調するデータセンターを、一つの大規模な計算機として設計する考えを紹介しました。',source:'https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines/'}
 };
 export const architectureHistorySequence=['eniac','mainframe','microprocessor','warehouse'];

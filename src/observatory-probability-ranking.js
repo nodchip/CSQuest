@@ -6,8 +6,8 @@ import {rocRanking} from './roc-curve.js';
 
 export const rankingOddsCards=[
  '花弁の長さと幅から、係数を使って合計点を求める',
- '合計点はそのまま確率なので、０未満や１より大きい値も確率になる',
- '点が０なら、ヴァージニカである確率は 0.5 になる',
+ '合計点はそのまま確率なので、0未満や1より大きい値も確率になる',
+ '点が0なら、ヴァージニカである確率は 0.5 になる',
  '点が高いほど、ヴァージニカである確率は高くなる',
 ];
 export const rankingTrainCards=[
@@ -69,18 +69,18 @@ export function runRankingOdds(choice){
   '点 z は、切片に、測定値とそれぞれの係数を掛けた値を足したものです。',
   ...points.map(point=>{
    const odds=Math.exp(point),p=odds/(1+odds);
-   return '点 '+fixed(point)+'。ヴァージニカとそれ以外の見込みの比は '+fixed(odds)+' 対１。ヴァージニカの確率は '+percent(p)+'。';
+   return '点 '+fixed(point)+'。ヴァージニカとそれ以外の見込みの比は '+fixed(odds)+' 対1。ヴァージニカの確率は '+percent(p)+'。';
   }),
-  'この点は見込みの比（オッズ）の自然対数です。シグモイド関数 1 ÷ (1 ＋ e⁻ᶻ) で、０から１の間の値にします。',
+  'この点は見込みの比（オッズ）の自然対数です。シグモイド関数 1 ÷ (1 ＋ e⁻ᶻ) で、0から1の間の値にします。',
  ]};
 }
 
 export function runRankingTrain(choice){
  const answer=[1,3,2,0],trace=logisticWorkshopTrace('mixed',0,3),first=trace[0];
  return {ok:choice.length===answer.length&&answer.every((index,step)=>choice[step]===index),lines:[
-  '４枚の手本で、係数も切片も０なら、最初の確率はどれも 0.5 です。',
+  '4枚の手本で、係数も切片も0なら、最初の確率はどれも 0.5 です。',
   '正しい種類に割り当てた確率の自然対数にマイナスを付けた値を平均します。これが対数損失です。',
-  '係数の勾配は、ヴァージニカの確率から正解の値（０か１）を引き、入力を掛けた値の平均です。最初は '+fixed(first.dw)+'。切片の勾配は '+fixed(first.db)+'。',
+  '係数の勾配は、ヴァージニカの確率から正解の値（0か1）を引き、入力を掛けた値の平均です。最初は '+fixed(first.dw)+'。切片の勾配は '+fixed(first.db)+'。',
   ...trace.map(({step,w,b,logLoss})=>step+'回更新後。係数 '+fixed(w)+'、切片 '+fixed(b)+'、対数損失 '+fixed(logLoss)+'。'),
   'この例では学習率を 0.5 とし、今の係数・切片から勾配に学習率を掛けた分を引いて、繰り返します。',
  ]};
@@ -110,10 +110,10 @@ export function runRankingThresholds(choice){
 export function runRankingRoc(choice){
  const {rows}=irisCalibrationResult('test',1),{points,auc}=rankingCurve(rows);
  return {ok:exact(choice,[0,2,3]),plot:points,lines:[
-  'しきい値を最大の点より上にすると、何も拾わないので両方０％です。下げると確率が同じ花は一緒に拾います。',
+  'しきい値を最大の点より上にすると、何も拾わないので両方0％です。下げると確率が同じ花は一緒に拾います。',
   ...points.slice(1).map(({threshold,tpr,fpr})=>'しきい値 '+threshold.toFixed(5)+'。誤って拾う割合 '+percent(fpr)+'、正しく拾う割合 '+percent(tpr)+'。'),
   '曲線の下の面積（AUC）は '+fixed(auc)+'。この20件ではヴァージニカ10件の確率が、ほかの花10件の確率よりすべて高くなりました。',
-  '別の小さな例で、陽性の点が９と５、陰性が５と１なら、４組の比較のうち３勝と１同点。AUC は '+fixed(rocRanking('tied').auc)+' です。',
+  '別の小さな例で、陽性の点が9と5、陰性が5と1なら、4組の比較のうち3勝と1同点。AUC は '+fixed(rocRanking('tied').auc)+' です。',
  ]};
 }
 

@@ -25,7 +25,7 @@ const lookup=playEvents([{
   },
   read:s=>{
     const {process,hits,misses,last}=tlbSwitchState(s.mode,s.stage);
-    return [['今の職人',process==='Ｐ'?'東の職人':'西の職人'],['控えを使えた回数',hits+'回'],
+    return [['今の職人',process==='P'?'東の職人':'西の職人'],['控えを使えた回数',hits+'回'],
       ['控えを調べ直した回数',misses+'回'],['最後に使った棚',last?last.frame+'番の棚':'まだ読んでいない']];
   },
   checks:{'交代のたびに消して最後まで進める':s=>s.mode==='flush'&&s.stage===5,

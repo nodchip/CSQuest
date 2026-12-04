@@ -1,4 +1,4 @@
-export const pairedBenchmarkLevel={id:'forge-paired-benchmark',number:'1054',kind:'paired-benchmark',name:'速さを比べる五つの試行',tag:'対応のある測定と信頼区間',title:'二つの運搬具を比べる',story:'工房の仲間が２つの運搬具の所要時間を比べています。対になる記録を集め、速さの差と不確かさを調べましょう。'};
+export const pairedBenchmarkLevel={id:'forge-paired-benchmark',number:'1054',kind:'paired-benchmark',name:'速さを比べる五つの試行',tag:'対応のある測定と信頼区間',title:'二つの運搬具を比べる',story:'工房の仲間が2つの運搬具の所要時間を比べています。対になる記録を集め、速さの差と不確かさを調べましょう。'};
 // Illustrative data, not timings sampled from a real system.
 export const pairedGroups={steady:{name:'ばらつきの小さい記録',a:[12,14,11,13,15],b:[9,10,9,10,12]},variable:{name:'ばらつきの大きい記録',a:[12,14,11,13,15],b:[10,11,12,10,13]}};
 const critical={2:12.7062047364,3:4.3026527297,4:3.1824463053,5:2.7764451052};

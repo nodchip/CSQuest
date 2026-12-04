@@ -37,7 +37,7 @@ const contributors=measurement('町の人が直し方を提案してくれまし
  [{process:'leave'},{process:'review'},{process:'inspect'}]);
 
 const counts={plans:[true,false,false],parts:[true,true,false],workbench:[true,true,true]};
-const repair=measurement('見習いが、水時計の針を取り替えて、正しい時刻に鐘が鳴るか確かめます。作り方、交換部品、試す道具の三つを揃えよう。',
+const repair=measurement('見習いが、水時計の針を取り替えて、正しい時刻に鐘が鳴るか確かめます。作り方、交換部品、試す道具の三つをそろえよう。',
  [['kit','工房の手元に届く物',{plans:'作り方の巻物',parts:'巻物と交換部品',workbench:'巻物、交換部品と試す道具'}]],
  ({kit})=>{
   const [plan,part,test]=counts[kit];

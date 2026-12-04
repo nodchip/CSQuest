@@ -24,17 +24,17 @@ const plaques={
  untested:['工房と部品の印は合ったが、動きを試した控えがない','approved','blue','plan2',false],
  earlier:['部品の印は同じだが、前の作り方で準備した控え','approved','blue','plan1',true],
 };
-const receive = measurement('港に部品が五つの袋で届きました。作った工房、袋の印、注文した作り方、実際に試した控えが揃うか一つずつ確かめよう。',
+const receive = measurement('港に部品が五つの袋で届きました。作った工房、袋の印、注文した作り方、実際に試した控えがそろうか一つずつ確かめよう。',
  [['part','受け取った部品の控え',Object.fromEntries(Object.entries(plaques).map(([key,[label]])=>[key,label]))]],
  ({part})=>{
   const [,maker,mark,order,checked]=plaques[part];
   const provenance=maker==='approved'&&mark==='blue'&&order==='plan2';
-  return [['どこの仕事か照合できるか',provenance?'注文した作り方と、頼んだ工房・部品の印が揃った':
+  return [['どこの仕事か照合できるか',provenance?'注文した作り方と、頼んだ工房・部品の印がそろった':
     maker!=='approved'?'頼んだ工房の控えではない':mark!=='blue'?'手紙にある印と、届いた部品の印が違う':'注文とは違う前の作り方'],
    ['窓口の約束どおり動くか',provenance&&checked?'同じ部品を試した控えを読める':'試した証拠を追加で確かめる']];
  },Object.keys(plaques).map(part=>({part})));
 const startup = measurement('新しい部品を入れた台が、朝に動き始めます。前の台から受け継いだ印で次の部品を確かめ、違っていたときは別に残した台を使う手順を試そう。',
- [['check','起こした時の照合',{match:'初めの印、次の部品の印、置いた鍵が揃った',wrong:'次の部品の印が合わない'}],
+ [['check','起こした時の照合',{match:'初めの印、次の部品の印、置いた鍵がそろった',wrong:'次の部品の印が合わない'}],
   ['room','別の作業机を置くところ',{share:'同じ台の仕切りの内側',away:'元の台と別の部屋'}]],
  ({check,room})=>[
   ['起動の結果',check==='match'?'確認した次の台へ進む':'次へ進まず、確認した予備の台に切り替える'],

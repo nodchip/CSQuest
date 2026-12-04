@@ -1,5 +1,5 @@
 export const categoryEncodingLevel={id:'workshop-category-encoding',number:'621',kind:'category-encoding',name:'色の札と灯り',tag:'カテゴリの符号化',title:'色の記録を灯りに変えよう',story:'精霊の鑑定装置は数字しか読めません。色の札を、意味が伝わる灯りの列に変えましょう。'};
-export const encodingModes={zero:'３灯：未登録と欠損は消灯',reserved:'５灯：未登録と欠損を分ける'};
+export const encodingModes={zero:'3灯：未登録と欠損は消灯',reserved:'5灯：未登録と欠損を分ける'};
 export const encodingRows={red:'赤',blue:'青',green:'緑',purple:'紫（未登録）',missing:'色が欠損'};
 export const encodingColumns=['赤','青','緑','未登録','欠損'];
 export function encodeCategory(mode,row){

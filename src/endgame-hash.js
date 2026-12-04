@@ -28,13 +28,13 @@ export function replayHash(kind,history){
   if(scene>=2)return null;
   if(phase==='delete'){
    if(action!==(scene===0?'delete:empty':'delete:mark'))return null;
-   slots[2]=scene===0?null:'deleted';phase='probe';probes=0;last=scene===0?'番号４の棚を空にしました。':'番号４の棚に削除済みの印を残しました。';continue;
+   slots[2]=scene===0?null:'deleted';phase='probe';probes=0;last=scene===0?'番号4の棚を空にしました。':'番号4の棚に削除済みの印を残しました。';continue;
   }
   if(phase==='probe'){
    const expected=(1+probes)%3;if(action!==`probe:${expected}`)return null;
    const slot=slots[expected];probes++;
-   if(slot===7){last=`棚${expected}で番号７を見つけました。`;results.push({found:true,probes});phase='ack';}
-   else if(slot===null||probes===3){last=slot===null?'空の棚で探索を止め、番号７は見つかりませんでした。':'一周して番号７は見つかりませんでした。';results.push({found:false,probes});phase='ack';}
+   if(slot===7){last=`棚${expected}で番号7を見つけました。`;results.push({found:true,probes});phase='ack';}
+   else if(slot===null||probes===3){last=slot===null?'空の棚で探索を止め、番号7は見つかりませんでした。':'一周して番号7は見つかりませんでした。';results.push({found:false,probes});phase='ack';}
    else last=slot==='deleted'?'削除済みの印なので次の棚へ進みます。':`棚${expected}には番号${slot}があるので次へ進みます。`;
    continue;
   }

@@ -1,6 +1,6 @@
 export const hashDirectoryLevel={id:'archive-hash-directory',number:'663',kind:'hash-directory',name:'増える桶と案内表',tag:'拡張可能ハッシュ索引',title:'散らばる薬草札を探そう',story:'書庫の札を番号の印から桶へ振り分けます。桶がいっぱいになったら案内表を広げ、等しい番号と範囲を探してみましょう。'};
 export const hashKeys=[0,1,2,3,4,8];
-export const hashQueries={four:{name:'４を探す',kind:'point',lo:4,hi:4},eight:{name:'８を探す',kind:'point',lo:8,hi:8},range:{name:'１から４を探す',kind:'range',lo:1,hi:4}};
+export const hashQueries={four:{name:'4を探す',kind:'point',lo:4,hi:4},eight:{name:'8を探す',kind:'point',lo:8,hi:8},range:{name:'1から4を探す',kind:'range',lo:1,hi:4}};
 export function createHashDirectory(){return {depth:1,directory:[1,2],nextId:3,buckets:{1:{id:1,depth:1,keys:[]},2:{id:2,depth:1,keys:[]}}};}
 const copyHash=t=>({depth:t.depth,directory:[...t.directory],nextId:t.nextId,buckets:Object.fromEntries(Object.entries(t.buckets).map(([id,b])=>[id,{...b,keys:[...b.keys]}]))});
 const slot=(key,depth)=>key&((1<<depth)-1);
@@ -31,7 +31,7 @@ export function hashDirectoryAct(s,action){
  else if(action==='run'&&s.inserted.length===hashKeys.length){const result=findHashDirectory(s.tree,s.query);n.results[s.query]=result;n.trace=result.trace;message=`見つかった札：${result.found.join('・')}。桶 ${result.buckets.join('・')} を読みました。`;}
  else if(['answer:tradeoff','answer:range','answer:duplicate'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}
  else if(action==='check'){n.checked=true;message='案内表と探索の記録を確認しました。';}
- else return {ok:false,message:'６枚の札を追加してから探索しましょう。'};
+ else return {ok:false,message:'6枚の札を追加してから探索しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }
 export function restoreHashQuest(saved){if(!saved||!Array.isArray(saved.history)||saved.history.length>128)throw new RangeError('途中記録が不正です。');let s=createHashDirectoryQuest();for(const a of saved.history){if(typeof a!=='string')throw new RangeError('途中記録が不正です。');const r=hashDirectoryAct(s,a);if(!r.ok)throw new RangeError('途中記録が不正です。');s=r.state;}return s;}

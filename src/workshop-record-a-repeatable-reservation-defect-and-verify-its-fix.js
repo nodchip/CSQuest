@@ -27,7 +27,7 @@ export function drawReservationDefectTracker(container,plot){
   ['報告を登録','報告済み。版Aで時刻のない予約を開くと表示されない。'],
   ['旧記録で再現','再現済み。新規の予約は表示でき、時刻のない予約で失敗しました。'],
   ['修正した版を記録','修正済み。版Bの変更を記録しました。これから再試験します。'],
-  ['再試験して確認','検証済み。版Bの旧記録・新規・満員の３条件を確認しました。']
+  ['再試験して確認','検証済み。版Bの旧記録・新規・満員の3条件を確認しました。']
  ];
  for(const [i,[label,message]] of phases.entries()){
   const button=document.createElement('button');

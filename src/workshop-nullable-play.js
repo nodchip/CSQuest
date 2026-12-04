@@ -25,8 +25,8 @@ const correctness=measurement('灯がある時だけ「はい」と答える約�
   return [['台に灯がない時の返事',row[1]==='true'?'はい':'いいえ'],['台に灯がある時だけ「はい」か',row[2]]];
  },[{method:'safe'},{method:'bad'}]);
 
-const oil=measurement('最後に、灯がない台と、油が０か２の灯を置いた台を用意します。二人の係の返事で、実際に量を読めるか試そう。',
- [['case','台に置いたもの',{empty:'灯を置いていない台',dry:'油が０の灯',filled:'油が２の灯'}]],
+const oil=measurement('最後に、灯がない台と、油が0か2の灯を置いた台を用意します。二人の係の返事で、実際に量を読めるか試そう。',
+ [['case','台に置いたもの',{empty:'灯を置いていない台',dry:'油が0の灯',filled:'油が2の灯'}]],
  ({case:kind})=>{
   const index={empty:0,dry:1,filled:2}[kind];
   const [,safe,other]=checkedTable(workshopNullableLanternsTrials.runtime,0)[index];

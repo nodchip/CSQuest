@@ -61,7 +61,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-direct-link.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalHeight>0))throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();

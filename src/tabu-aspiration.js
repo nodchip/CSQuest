@@ -9,10 +9,10 @@ export function aspirationAct(state, action) {
   else if (action.startsWith('case:') && Object.hasOwn(aspirationCases, action.slice(5))) { next.situation = action.slice(5); message = '状況を選びました。'; }
   else if (action === 'choose:override' || action === 'choose:retain') {
     const override = next.mode === 'aspire' && aspirationCases[next.situation] > 8;
-    if ((action === 'choose:override') !== override) return {ok: false, message: '方式と、禁止された候補の値を最良値８と比べてみましょう。'};
+    if ((action === 'choose:override') !== override) return {ok: false, message: '方式と、禁止された候補の値を最良値8と比べてみましょう。'};
     const key = `${next.mode}:${next.situation}`;
     if (!next.seen.includes(key)) next.seen.push(key);
-    message = override ? '正解。例外で禁止を解除し、見晴らし10の候補へ進みます。' : '正解。禁止を保ち、許される見晴らし６の候補へ進みます。';
+    message = override ? '正解。例外で禁止を解除し、見晴らし10の候補へ進みます。' : '正解。禁止を保ち、許される見晴らし6の候補へ進みます。';
   } else return {ok: false, message: '操作を確認してください。'};
   next.history.push(action);
   return {ok: true, state: next, message};

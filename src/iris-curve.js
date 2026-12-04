@@ -2,7 +2,7 @@ import {irisPartition, irisFit, irisPredict} from './iris-learning.js';
 
 export const irisCurveLevel={id:'archive-iris-curve',number:'618',kind:'iris-curve',name:'花の学習曲線',tag:'学習曲線と汎化',title:'手本を増やして花を見分けよう',story:'書庫の精霊は、手本の数と選び方が鑑定にどう影響するか調べています。'};
 export const irisCurveSizes=[4,8,16,32,60];
-export const irisCurveMethods={threshold:'長さの境界',nearest:'長さと幅の１近傍'};
+export const irisCurveMethods={threshold:'長さの境界',nearest:'長さと幅の1近傍'};
 export function irisCurveSubset(order,size){
  if(!['front','back'].includes(order)||!irisCurveSizes.includes(size))throw new RangeError('手本の選び方が不正です。');
  const train=irisPartition().train;

@@ -34,7 +34,7 @@ export const closureCards=['村名','村番号・村名','村番号・薬草・�
 const keyCandidates=[V|H,R|Q,V,R,V|H|N];
 export const parcelKeyCards=keyCandidates.map(show);
 export const referenceCards=[
- '村番号は、別の表を参照するので配達台帳でも１行を特定できる',
+ '村番号は、別の表を参照するので配達台帳でも1行を特定できる',
  '村番号は、村の表を参照する。同じ村には薬草ごとの複数の配達札を作れる',
  '村番号は、配達台帳で重複するため村の表を参照できない',
 ];
@@ -69,7 +69,7 @@ export function inspectParcelCover(rules){
  return {witness,hasDuplicateLeft,hasExtraneous,canonical:witness===undefined&&!hasDuplicateLeft&&!hasExtraneous};
 }
 
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 
 export function runParcelCounterexample(choice){
  if(choice.length!==1)return needOne;
@@ -77,7 +77,7 @@ export function runParcelCounterexample(choice){
  return {ok:sameTown&&!sameTownName,lines:[
   counterexampleCards[index],
   '村番号は'+(sameTown?'同じ':'異なる')+'、村名は'+(sameTownName?'同じ':'異なる')+'値です。',
-  '村番号が同じなのに村名が異なる２行があれば、村番号 → 村名 に違反します。今の行がすべて一致しても、それだけで将来のすべての行に成り立つとは判断できません。',
+  '村番号が同じなのに村名が異なる2行があれば、村番号 → 村名 に違反します。今の行がすべて一致しても、それだけで将来のすべての行に成り立つとは判断できません。',
  ]};
 }
 
@@ -111,7 +111,7 @@ export function runParcelKeys(choice){
  return {ok:required.length===candidates.length&&candidates.every(mask=>required.includes(mask)),lines:[
   ...required.map(mask=>show(mask)+' の閉包は '+show(parcelClosure(mask))+'。'+parcelKeyType(mask)+'。'),
   'すべての列が決まる組がスーパーキーです。さらにどの列を除いても全列が決まらなくなる組が候補キーです。',
-  '札番号だけで全列が決まります。村番号だけでは薬草が決まらず、薬草だけでは村番号が決まりません。２つを合わせると札番号が決まります。',
+  '札番号だけで全列が決まります。村番号だけでは薬草が決まらず、薬草だけでは村番号が決まりません。2つを合わせると札番号が決まります。',
  ]};
 }
 

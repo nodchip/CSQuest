@@ -1,6 +1,6 @@
 export const serialLevel={id:'ledger-order',number:'39',kind:'serial',name:'二人の仕事と台帳の順番',tag:'直列化可能性',title:'交互に進む仕事を比べよう',story:'二人の書記が台帳に印を加えます。交互に作業しても、順番に仕事を終えた場合と矛盾しないか調べましょう。'};
 export const serialModes={shared:'同じ台帳',separate:'別々の台帳'};
-export const serialAnswers={a:'Ａを先に終える順番',b:'Ｂを先に終える順番',either:'どちらの順番でもよい',neither:'どちらの順番とも一致しない'};
+export const serialAnswers={a:'Aを先に終える順番',b:'Bを先に終える順番',either:'どちらの順番でもよい',neither:'どちらの順番とも一致しない'};
 export function serialRun(mode,history){
   if(!Object.hasOwn(serialModes,mode)||!Array.isArray(history)||history.length>4||history.some(id=>id!=='A'&&id!=='B'))throw new RangeError('試行が不正です。');
   const workers={A:{stage:0,local:null},B:{stage:0,local:null}},values={X:0,Y:0},operations=[];

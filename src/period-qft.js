@@ -1,7 +1,7 @@
 import {orderExperiment,orderSample} from './quantum-order.js';
 export const periodQftLevel={id:'castle-period-qft',number:'1222',kind:'period-qft',name:'周期を映す十六の鏡',tag:'量子フーリエ変換と周期探索',title:'周期の光を測定の山に変えよう',story:'十五の封印を調べるため、十六の鏡に並ぶ光を変換します。周期の異なる二つの紋章を比べ、測定の手がかりを探しましょう。'};
 export const periodQftBases=[2,4];
-export const periodQftChoices={four:'０・４・８・12',eight:'０・８',zero:'０だけ'};
+export const periodQftChoices={four:'0・4・8・12',eight:'0・8',zero:'0だけ'};
 export function periodQftState(base,offset){
  if(!periodQftBases.includes(base))throw new RangeError('紋章が不正です。');
  const e=orderExperiment(base);if(!Number.isInteger(offset)||offset<0||offset>=e.order)throw new RangeError('測定結果が不正です。');

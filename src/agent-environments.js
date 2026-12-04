@@ -4,9 +4,9 @@ export const agentDimensions={observation:{label:'人形からの観測',options
 export const agentExpected={still:{observation:'full',transition:'deterministic',agents:'single',time:'static',state:'discrete'},fog:{observation:'partial',transition:'stochastic',agents:'multiple',time:'dynamic',state:'discrete'},river:{observation:'full',transition:'deterministic',agents:'single',time:'dynamic',state:'continuous'}};
 export function agentEnvironmentTrial(scene,guard,kind){
  if(!Object.hasOwn(agentScenes,scene)||![1,2].includes(guard)||!['calm','gust','wait'].includes(kind))throw new RangeError('環境か試行が不正です。');
- if(scene==='still')return {observation:'位置０、目的地２',beforeGuard:null,afterGuard:null,player:kind==='wait'?0:1};
- if(scene==='river')return {observation:'位置０、川の模型と経過時間が見える',beforeGuard:null,afterGuard:null,player:kind==='calm'?0.25:kind==='gust'?0.5:1};
- return {observation:'位置０、目的地２、番人の位置は見えない',beforeGuard:guard,afterGuard:guard===1?2:1,player:kind==='calm'?1:0};
+ if(scene==='still')return {observation:'位置0、目的地2',beforeGuard:null,afterGuard:null,player:kind==='wait'?0:1};
+ if(scene==='river')return {observation:'位置0、川の模型と経過時間が見える',beforeGuard:null,afterGuard:null,player:kind==='calm'?0.25:kind==='gust'?0.5:1};
+ return {observation:'位置0、目的地2、番人の位置は見えない',beforeGuard:guard,afterGuard:guard===1?2:1,player:kind==='calm'?1:0};
 }
 export function createAgentEnvironments(){return {scene:'still',guard:1,logs:{},choices:{still:{},fog:{},river:{}},solved:[],report:null,history:[]};}
 export function agentEnvironmentsAct(s,action){
@@ -27,7 +27,7 @@ export function agentEnvironmentsAct(s,action){
   const required=s.scene==='still'?['still:step','still:wait']:s.scene==='fog'?['fog:1:calm','fog:1:gust','fog:2:calm','fog:1:wait']:['river:calm','river:gust','river:wait'];
   if(!required.every(k=>Object.hasOwn(s.logs,k)))return {ok:false,message:'指定された実験を先に記録しましょう。'};
   const correct=Object.entries(agentExpected[s.scene]).every(([k,v])=>s.choices[s.scene][k]===v);
-  if(correct&&!n.solved.includes(s.scene))n.solved.push(s.scene);if(!correct)n.solved=n.solved.filter(scene=>scene!==s.scene);n.report={type:'check',correct};message=correct?'この模型の５つの特性を整理できました。':'観測、結果、番人、待ち時間と状態の区切りを見直しましょう。';
+  if(correct&&!n.solved.includes(s.scene))n.solved.push(s.scene);if(!correct)n.solved=n.solved.filter(scene=>scene!==s.scene);n.report={type:'check',correct};message=correct?'この模型の5つの特性を整理できました。':'観測、結果、番人、待ち時間と状態の区切りを見直しましょう。';
  }
  else return {ok:false,message:'環境の操作を確認しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};

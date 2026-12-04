@@ -1,7 +1,7 @@
 export const machineLevel={id:'instruction-engine',number:'73',kind:'machine',name:'命令を読む魔導機関',tag:'命令の取出し・解読・実行',title:'機関の中をたどろう',story:'魔導機関は一つの記憶から命令と数を読みます。命令を一つずつ取り出し、意味を解いて実行しましょう。'};
 export const machineProgram=[{op:'LOAD',arg:6},{op:'JZ',arg:4},{op:'ADD',arg:7},{op:'STORE',arg:6},{op:'HALT',arg:null}];
-export const machineCases={zero:{name:'入力０',input:0},three:{name:'入力３',input:3}};
-export const machineOps={LOAD:'記憶から読み込む',JZ:'０なら指定位置へ進む',ADD:'記憶の値を足す',STORE:'記憶へ書き戻す',HALT:'停止する'};
+export const machineCases={zero:{name:'入力0',input:0},three:{name:'入力3',input:3}};
+export const machineOps={LOAD:'記憶から読み込む',JZ:'0なら指定位置へ進む',ADD:'記憶の値を足す',STORE:'記憶へ書き戻す',HALT:'停止する'};
 export function createMachine(id){if(!Object.hasOwn(machineCases,id))throw new RangeError('未知の入力です。');return {id,cells:[...machineProgram.map(x=>({...x})),null,machineCases[id].input,2],pc:0,reg:0,ir:null,phase:'fetch',history:[],message:'命令位置の示す場所から命令を取り出しましょう。'};}
 function expectedEffect(state){const instruction=state.ir;if(instruction.op==='LOAD')return state.cells[instruction.arg];if(instruction.op==='JZ')return state.reg===0?instruction.arg:state.pc;if(instruction.op==='ADD')return state.reg+state.cells[instruction.arg];if(instruction.op==='STORE')return state.reg;return 'stop';}
 export function machineStep(state,action){

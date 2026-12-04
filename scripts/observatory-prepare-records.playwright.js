@@ -42,7 +42,7 @@ async page=>{
    if(!(await report.innerText()).includes('高さ 190。最小値と最大値で変換すると 1.5'))throw Error('out-of-range normalization missing');
    await check();
    await choose([0,1,3]);await trial.click();
-   if(!(await report.innerText()).includes('北の４件では、補完だけで 3 件、欠損の印も使う規則で 4 件正解'))throw Error('missing-indicator contrast missing');
+   if(!(await report.innerText()).includes('北の4件では、補完だけで 3 件、欠損の印も使う規則で 4 件正解'))throw Error('missing-indicator contrast missing');
    await check();
    await choose([0,2]);await trial.click();
    const colors=await report.innerText();

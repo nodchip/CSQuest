@@ -16,12 +16,12 @@ export function quantumJourneyAct(s,action){
  if(action.startsWith('move:')){
   const dest=action.slice(5);if(!quantumNeighbors(s.place).includes(dest))return {ok:false,message:'つながる道を選びましょう。'};
   if(dest==='lab'&&!s.ready)return {ok:false,message:'先に結びの間で水晶の組を作りましょう。'};
-  if(dest==='tower'&&!s.sealed)return {ok:false,message:'先に写しの間で４種類を試し、結論を確かめましょう。'};
+  if(dest==='tower'&&!s.sealed)return {ok:false,message:'先に写しの間で4種類を試し、結論を確かめましょう。'};
   if(dest==='beacon'&&!s.lit)return {ok:false,message:'伝言を届け、塔の水晶を修正しましょう。'};
   n.place=dest;if(dest==='beacon'){n.status='won';message='谷の灯火が戻りました！';}else message=`${quantumPlaces[dest]}に進みました。`;
  }
  else if(s.place==='gate'&&['add:ha','add:ab'].includes(action)){
-  if(s.gates.length>=4)return {ok:false,message:'門は４枚までです。並びを空にして試しましょう。'};
+  if(s.gates.length>=4)return {ok:false,message:'門は4枚までです。並びを空にして試しましょう。'};
   n.gates.push(action.slice(4));n.ready=false;n.sealed=false;n.lit=false;message='門を最後に置きました。';
  }
  else if(s.place==='gate'&&action==='clear'){n.gates=[];n.ready=false;n.sealed=false;n.lit=false;message='門の並びを空にしました。';}
@@ -32,15 +32,15 @@ export function quantumJourneyAct(s,action){
  else if(s.place==='lab'&&action.startsWith('input:')&&Object.hasOwn(teleportInputs,action.slice(6))){n.input=action.slice(6);n.cloneReport=null;message='試す状態を選びました。';}
  else if(s.place==='lab'&&action==='trial'){
   n.cloneReport=cloneTrial(s.input);if(!n.seen.includes(s.input))n.seen.push(s.input);n.sealed=false;n.lit=false;
-  message=n.cloneReport.fidelity>1-1e-9?'この入力は２つの同じ状態になりました。':'この入力は２つの同じ状態にはなりません。';
+  message=n.cloneReport.fidelity>1-1e-9?'この入力は2つの同じ状態になりました。':'この入力は2つの同じ状態にはなりません。';
  }
  else if(s.place==='lab'&&['answer:no','answer:yes'].includes(action)){n.answer=action.slice(7);n.sealed=false;n.lit=false;message='結論を選びました。';}
  else if(s.place==='lab'&&action==='seal'){
-  if(!Object.keys(teleportInputs).every(k=>s.seen.includes(k)))return {ok:false,message:'４種類の入力を試してから結論を確かめましょう。'};
+  if(!Object.keys(teleportInputs).every(k=>s.seen.includes(k)))return {ok:false,message:'4種類の入力を試してから結論を確かめましょう。'};
   n.sealed=s.answer==='no';message=n.sealed?'決まった入力での成功は、未知の任意の状態を複製できる証拠にはなりません。伝言の塔へ進めます。':'重ね合わせを試した結果を見直しましょう。';
  }
  else if(s.place==='tower'&&action==='measure'&&s.phase==='ready'){n.phase='measured';message='送り手の測定結果は Q=1、A=0 でした。この例の結果の確率は 1/4 です。';}
- else if(s.place==='tower'&&action==='send'&&s.phase==='measured'){n.phase='delivered';message='Q=1、A=0 の２ビットが受け手に届きました。';}
+ else if(s.place==='tower'&&action==='send'&&s.phase==='measured'){n.phase='delivered';message='Q=1、A=0 の2ビットが受け手に届きました。';}
  else if(s.place==='tower'&&s.phase==='delivered'&&(action==='x'||action==='z')){n[action]=!s[action];n.transferReport=null;n.lit=false;message='受け手の修正を切り替えました。';}
  else if(s.place==='tower'&&s.phase==='delivered'&&action==='transfer'){
   const after=teleportCorrect(teleportBranch('plus','10').before,s.x,s.z),same=teleportSame(after,teleportInputs.plus.vector);n.transferReport={after,same};n.lit=same&&!s.x&&s.z;

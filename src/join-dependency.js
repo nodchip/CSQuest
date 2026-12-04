@@ -1,4 +1,4 @@
-export const joinDependencyLevel={id:'village-join-dependency',number:'468',kind:'join-dependency',name:'三つの印の約束',tag:'結合従属性と第５正規形',title:'三つの台帳を結び直そう',story:'薬師と商人と村の三者を記す台帳に、三つの二者関係の約束があります。分けた台帳から正しく復元しましょう。'};
+export const joinDependencyLevel={id:'village-join-dependency',number:'468',kind:'join-dependency',name:'三つの印の約束',tag:'結合従属性と第5正規形',title:'三つの台帳を結び直そう',story:'薬師と商人と村の三者を記す台帳に、三つの二者関係の約束があります。分けた台帳から正しく復元しましょう。'};
 export const joinPlans={abac:{name:'薬師・商人 と 薬師・村',pairs:[[0,1],[0,2]]},abbc:{name:'薬師・商人 と 商人・村',pairs:[[0,1],[1,2]]},acbc:{name:'薬師・村 と 商人・村',pairs:[[0,2],[1,2]]},all:{name:'三つの二者関係すべて',pairs:[[0,1],[0,2],[1,2]]}};
 export const joinOriginal=23;
 export function joinProjection(mask,id){if(!Number.isInteger(mask)||mask<0||mask>255||!Object.hasOwn(joinPlans,id))throw new RangeError('台帳または分解方法が不正です。');const rows=Array.from({length:8},(_,i)=>[(i>>2)&1,(i>>1)&1,i&1]);let joined=0;for(let i=0;i<8;i++)if(joinPlans[id].pairs.every(([a,b])=>rows.some((r,j)=>(mask&(1<<j))&&r[a]===rows[i][a]&&r[b]===rows[i][b])))joined|=1<<i;return joined;}

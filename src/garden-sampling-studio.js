@@ -46,7 +46,7 @@ export function quantizedSamples(){
  return [.2,.8,1,3.99,4.2].map(value=>({value,...quantizeReading(value)}));
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>choice.length===1?
   {ok:choice[0]===answer,...describe(choice[0])}:singleSelection};
@@ -75,44 +75,44 @@ export const samplingTrials={
   return {lines:[
    '選んだ方法では '+cells.filter(Boolean).length+' マスを塗ります。三角形の辺を使うと、中心が内側にあるのは '+centerPixels().length+' マスです。',
    '辺の向きに対する標本点の位置を計算すると、三辺とも内側かを判定できます。頂点を逆順で渡したら、内側を示す向きも変わります。',
-  ],plot:rasterPreview(cells,5,'５ × ５のマスに映した三角の印。塗ったマス '+cells.filter(Boolean).length+' 個。')};
+  ],plot:rasterPreview(cells,5,'5 × 5のマスに映した三角の印。塗ったマス '+cells.filter(Boolean).length+' 個。')};
  }),
  shared:trial(['共有の辺にある点は、どちらの三角も塗る','向きをそろえたあと、上側・左側の辺にある点だけを含める取り決めを使う','共有の辺にある点は、どちらの三角からも外す'],1,index=>{
   const counts=sharedCoverage(['both','top-left','none'][index]);
   return {lines:[
    '左上・右上・左下・右下の中心を塗る回数は '+counts.join('・')+' です。右上と左下の中心が、斜めの共有の辺にあります。',
-   '隣り合う三角が同じ取り決めを使うと、共有の辺を１回だけ塗れます。両方で塗れば重なり、両方から外せば穴になります。',
-  ],plot:rasterPreview(counts.map(count=>count/2),2,'白は０回、薄い色は１回、濃い色は２回。')};
+   '隣り合う三角が同じ取り決めを使うと、共有の辺を1回だけ塗れます。両方で塗れば重なり、両方から外せば穴になります。',
+  ],plot:rasterPreview(counts.map(count=>count/2),2,'白は0回、薄い色は1回、濃い色は2回。')};
  }),
- edge:trial(['中心が外なので、そのマスを白にする','１つでも内側なら、そのマスを全部塗る','４点を読み、入っていた１点分だけ元の色を混ぜる'],2,index=>{
+ edge:trial(['中心が外なので、そのマスを白にする','1つでも内側なら、そのマスを全部塗る','4点を読み、入っていた1点分だけ元の色を混ぜる'],2,index=>{
   const cells=captureGrid(5,index===2);
   if(index===1)cells[4]=1;
   return {lines:[
-   '端のマスの中心は外です。４点のうち中に入ったのは '+edgeSamples().length+' 点で、選んだ塗り方の値は '+(100*cells[4])+' % です。',
+   '端のマスの中心は外です。4点のうち中に入ったのは '+edgeSamples().length+' 点で、選んだ塗り方の値は '+(100*cells[4])+' % です。',
    '複数点が内側にある割合で色を混ぜると、境界が全部明るいか暗いかで飛び変わる段を減らせます。形の一部の細部は標本点から外れる場合があります。',
   ],plot:rasterPreview(cells,5,'上端の右端は '+(100*cells[4])+' % 塗られた見本。')};
  }),
- resolution:trial(['５ × ５の元画像をより大きな窓で引き伸ばす','三角の位置は同じまま、縦横に２倍の標本の点を置いて描く','紙に置く絵は同じなので、画像の画素を減らす'],1,index=>{
+ resolution:trial(['5 × 5の元画像をより大きな窓で引き伸ばす','三角の位置は同じまま、縦横に2倍の標本の点を置いて描く','紙に置く絵は同じなので、画像の画素を減らす'],1,index=>{
   const size=index===1?10:index===2?3:5,cells=captureGrid(size,false);
   return {lines:[
    '選んだ標本は '+size+' × '+size+' で '+cells.length+' 画素。画素が細かい方では、同じ三角の辺をより細かい間隔で調べます。',
-   '５ × ５なら25画素、10 × 10なら100画素。全体を引き伸ばしただけでもとの標本点の間隔を復元することはできません。',
+   '5 × 5なら25画素、10 × 10なら100画素。全体を引き伸ばしただけでもとの標本点の間隔を復元することはできません。',
   ],plot:rasterPreview(cells,size,'縦横 '+size+' 個の画素にした三角の見本。')};
  }),
  hidden:trial(['同じ値が並ぶので、二つの灯は必ず同じ速さで変化する','同じ値が並んでも、値を測っていない間に違う動きをすることがある','同じ値が並ぶのは、明るさが設定の範囲を超えたからだ'],1,index=>{
   const {slow,fast}=lampSamples(4);
   return {lines:[
-   '１ Hz の灯は '+slow.join('・')+'。５ Hz の灯は '+fast.join('・')+'。',
-   '記録の位置だけを見ると二つは同じです。５ Hz の灯は時刻の間でも変化し、１ Hz の灯のように見えます。',
+   '1 Hz の灯は '+slow.join('・')+'。5 Hz の灯は '+fast.join('・')+'。',
+   '記録の位置だけを見ると二つは同じです。5 Hz の灯は時刻の間でも変化し、1 Hz の灯のように見えます。',
    ['値が一致するのは、測った時刻に限ります。','この記録だけから、元の速さを一つに決められません。','明るさを丸める前の値を使っても、選んだ時刻では区別できません。'][index],
   ]};
  }),
- alias:trial(['毎秒４回測る','毎秒８回測る','毎秒12回測る'],2,index=>{
+ alias:trial(['毎秒4回測る','毎秒8回測る','毎秒12回測る'],2,index=>{
   const rate=[4,8,12][index];
   const {slow,fast}=lampSamples(rate);
   return {lines:[
-   '１ Hz の灯は '+slow.join('・')+'。５ Hz の灯は '+fast.join('・')+'。',
-   '毎秒４回だと、元の速さが違う二つの灯をどちらも 5・10・5・0 と記録します。',
+   '1 Hz の灯は '+slow.join('・')+'。5 Hz の灯は '+fast.join('・')+'。',
+   '毎秒4回だと、元の速さが違う二つの灯をどちらも 5・10・5・0 と記録します。',
    rate>10?'毎秒'+rate+'回なら、速い灯が変わる回数の二倍を上回ります。':'毎秒'+rate+'回では、速い灯が変わる回数の二倍を上回りません。',
   ]};
  }),

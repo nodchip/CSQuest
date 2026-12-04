@@ -1,6 +1,6 @@
 export const dvfsLevel={id:'forge-dvfs-workshop',number:'1039',kind:'dvfs-workshop',name:'時計と魔力の釣り合い',tag:'電圧・周波数とエネルギー',title:'期限に間に合う調整を選ぶ',story:'工房の計算装置は仕事ごとに速さと電圧を変えられます。期限を守りながら魔力の消費を比べましょう。'};
 export const dvfsPoints={low:{name:'低速',f:1,v:1},mid:{name:'中速',f:2,v:1.2},high:{name:'高速',f:3,v:1.4}};
-export const dvfsCases={lowLoose:{name:'基礎電力が小さく期限６秒',base:.4,deadline:6},lowTight:{name:'基礎電力が小さく期限３秒',base:.4,deadline:3},highLoose:{name:'基礎電力が大きく期限６秒',base:4.5,deadline:6},highTight:{name:'基礎電力が大きく期限３秒',base:4.5,deadline:3}};
+export const dvfsCases={lowLoose:{name:'基礎電力が小さく期限6秒',base:.4,deadline:6},lowTight:{name:'基礎電力が小さく期限3秒',base:.4,deadline:3},highLoose:{name:'基礎電力が大きく期限6秒',base:4.5,deadline:6},highTight:{name:'基礎電力が大きく期限3秒',base:4.5,deadline:3}};
 export function dvfsCompute(caseId,pointId){const c=dvfsCases[caseId],p=dvfsPoints[pointId];if(!c||!p)throw new RangeError('条件が不正です。');const duration=6/p.f,dynamic=p.v*p.v*p.f,power=dynamic+c.base,energy=power*duration;return {duration,dynamic,power,energy,feasible:duration<=c.deadline};}
 export function dvfsBest(caseId){const entries=Object.keys(dvfsPoints).map(k=>[k,dvfsCompute(caseId,k)]).filter(([,v])=>v.feasible),min=Math.min(...entries.map(([,v])=>v.energy));return entries.filter(([,v])=>Math.abs(v.energy-min)<1e-9).map(([k])=>k);}
 export function dvfsCreate(){return {case:'lowLoose',point:'low',runs:Object.fromEntries(Object.keys(dvfsCases).map(k=>[k,{seen:[],answer:null,checked:false}])),reflection:null};}

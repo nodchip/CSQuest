@@ -42,7 +42,7 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='Taylor coefficients and errors';
-   await answer(2);await mustShow('二階導関数の値を２で割る');
+   await answer(2);await mustShow('二階導関数の値を2で割る');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong coefficient advanced');
    await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
    await answer(2);await mustShow('中心を離れたところの値は一般に近似');
@@ -56,13 +56,13 @@ async page=>{
    await answer(0);await mustShow('0.00020899');
    await choice(0).click();await answer(2);
    stage='sine, center and convergence';
-   await answer(2);await mustShow('符号と０になる次数');
+   await answer(2);await mustShow('符号と0になる次数');
    await choice(2).click();await choice(0).click();await trial();await mustShow('0.479427');await check();
    await answer(0);await mustShow('新しい中心 x=1');
    await choice(0).click();await answer(1);
    await answer(1);await mustShow('部分和は 1/2 に近づいていません');
    await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('収束半径は１で、両端は含みません');await check();
+   await mustShow('収束半径は1で、両端は含みません');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('テイラー多項式'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

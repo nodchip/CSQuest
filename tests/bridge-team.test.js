@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {bridgeAgendaOrder,bridgePeople,bridgeRoles,createBridgeTeam,bridgeTeamReview,bridgeTeamComplete,restoreBridgeTeam} from '../src/bridge-team.js';
 
 function prepared(){const s=createBridgeTeam();s.agenda=[...bridgeAgendaOrder];s.heard=Object.keys(bridgePeople);s.schedule='late';s.alternative='boat';s.roles={safety:'engineer',notice:'courier',ferry:'operator'};return s;}
-test('時間帯と代替手段の４通りで当事者の制約を区別する',()=>{
+test('時間帯と代替手段の4通りで当事者の制約を区別する',()=>{
  for(const schedule of ['early','late'])for(const alternative of ['none','boat']){const s=prepared();s.schedule=schedule;s.alternative=alternative;const r=bridgeTeamReview(s);assert.equal(r.issues.includes('courier'),schedule==='early');assert.equal(r.issues.includes('resident'),schedule==='late'&&alternative==='none');assert.equal(r.ready,schedule==='late'&&alternative==='boat');}
 });
 test('役割の全64通りと会議の順序・聞き取りを検査する',()=>{

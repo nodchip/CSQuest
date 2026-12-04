@@ -1,5 +1,5 @@
 export const multiprocessorRolesLevel={id:'forge-multiprocessor-roles',number:'626',kind:'multiprocessor-roles',name:'二人の炉番と仕事の指揮',tag:'対称・非対称マルチプロセッシング',title:'炉番の役割を決めよう',story:'二人の炉番で依頼を進めます。片方が指揮する方法と、二人が対等に仕事を選ぶ方法を比べましょう。'};
-export const multiCases={small:{name:'１つの仕事',jobs:1,masterAvailable:true},large:{name:'２つの仕事',jobs:2,masterAvailable:true},failure:{name:'２つの仕事・１番が故障',jobs:2,masterAvailable:false}};
+export const multiCases={small:{name:'1つの仕事',jobs:1,masterAvailable:true},large:{name:'2つの仕事',jobs:2,masterAvailable:true},failure:{name:'2つの仕事・1番が故障',jobs:2,masterAvailable:false}};
 export const multiModes={asymmetric:'固定の指揮役（非対称）',symmetric:'対等な炉番（対称）'};
 export function multiSchedule(id,mode){
  const c=multiCases[id];if(!c||!Object.hasOwn(multiModes,mode))throw new RangeError('場面か方式が不正です。');

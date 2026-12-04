@@ -1,5 +1,5 @@
 import {bezierAt} from './bezier.js';
-export const polynomialBasesLevel={id:'ruin-polynomial-bases',number:'1165',kind:'polynomial-bases',name:'曲線を表す三つの札',tag:'多項式の基底とベジェ曲線',title:'同じ曲線を二つの基底で表す',story:'光の橋の設計図は、同じ曲線を異なる３枚の札で記録できます。札を選び、目標の曲線と一致させましょう。'};
+export const polynomialBasesLevel={id:'ruin-polynomial-bases',number:'1165',kind:'polynomial-bases',name:'曲線を表す三つの札',tag:'多項式の基底とベジェ曲線',title:'同じ曲線を二つの基底で表す',story:'光の橋の設計図は、同じ曲線を異なる3枚の札で記録できます。札を選び、目標の曲線と一致させましょう。'};
 export const pbCases={arch:{name:'光の弧',target:[0,4,-4],bernstein:[0,2,0]},rise:{name:'昇る光',target:[1,2,1],bernstein:[1,2,4]},fall:{name:'降りる光',target:[2,-4,2],bernstein:[2,0,0]}};
 export const pbValues=[0,1,2,3,4],pbTimes=[0,0.25,0.5,0.75,1];
 export function pbPower(b){if(!Array.isArray(b)||b.length!==3||b.some(v=>!Number.isFinite(v)))throw new RangeError('係数が不正です');return [b[0],2*(b[1]-b[0]),b[0]-2*b[1]+b[2]];}

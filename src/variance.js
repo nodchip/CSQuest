@@ -1,4 +1,4 @@
-export const varianceLevel={id:'treasure-variance',number:'84',kind:'variance',name:'ばらつく宝箱の設計',tag:'期待値と分散',title:'同じ平均の宝箱を作ろう',story:'ギルドは４枚の札を持つ宝箱を作ります。１枚ずつ等しい確率で選ばれる札の値を変え、同じ平均で異なるばらつきを作りましょう。'};
+export const varianceLevel={id:'treasure-variance',number:'84',kind:'variance',name:'ばらつく宝箱の設計',tag:'期待値と分散',title:'同じ平均の宝箱を作ろう',story:'ギルドは4枚の札を持つ宝箱を作ります。1枚ずつ等しい確率で選ばれる札の値を変え、同じ平均で異なるばらつきを作りましょう。'};
 export const varianceCases={steady:{name:'確かな箱',variance:0},mixed:{name:'ほどよく広がる箱',variance:5},extreme:{name:'大きく広がる箱',variance:9}};
 export function varianceStats(values){
   if(!Array.isArray(values)||values.length!==4||values.some(x=>!Number.isInteger(x)||x<0||x>6))throw new RangeError('札の値が不正です。');

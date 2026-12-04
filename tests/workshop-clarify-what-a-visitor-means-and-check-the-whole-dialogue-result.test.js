@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=archiveNaturalLanguageDialog;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.intent.run([trials.intent.answer].flat()).plot.rows.map(r=>r[2]),["題名が似た２冊のうちどちらか","前の会話が途切れ、どの本か不明","どちらも目的に合う"]);
+ assert.deepEqual(trials.intent.run([trials.intent.answer].flat()).plot.rows.map(r=>r[2]),["題名が似た2冊のうちどちらか","前の会話が途切れ、どの本か不明","どちらも目的に合う"]);
  assert.deepEqual(trials.score.run([trials.score.answer].flat()).plot.rows.map(r=>r[2]),["合った","合った","違う","合った","合った"]);
 });
 

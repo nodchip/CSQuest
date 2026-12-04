@@ -1,5 +1,5 @@
-export const sustainUseLevel={id:'workshop-sustain-use',number:'802',kind:'sustain-use',name:'工房の仕事が増えたら',tag:'利用量と環境負荷',title:'効率と利用量を一緒に考えよう',story:'工房が新しい装置を検討しています。１回の負荷だけでなく、利用回数と作る負荷も見比べましょう。'};
-export const sustainUseRates={same:{name:'年４回',count:4},double:{name:'年８回',count:8},triple:{name:'年12回',count:12}};
+export const sustainUseLevel={id:'workshop-sustain-use',number:'802',kind:'sustain-use',name:'工房の仕事が増えたら',tag:'利用量と環境負荷',title:'効率と利用量を一緒に考えよう',story:'工房が新しい装置を検討しています。1回の負荷だけでなく、利用回数と作る負荷も見比べましょう。'};
+export const sustainUseRates={same:{name:'年4回',count:4},double:{name:'年8回',count:8},triple:{name:'年12回',count:12}};
 export const sustainUseScopes={operation:'使用時だけ',increment:'製造と使用時'};
 export function sustainUseMeasure(rate,scope){if(!Object.hasOwn(sustainUseRates,rate)||!Object.hasOwn(sustainUseScopes,scope))throw new RangeError('条件が不正です');const oldUse=6*4*5,newUse=3*sustainUseRates[rate].count*5,manufacture=scope==='increment'?12:0,newTotal=newUse+manufacture;return {oldUse,newUse,manufacture,oldTotal:oldUse,newTotal,comparison:newTotal<oldUse?'less':newTotal===oldUse?'equal':'more'};}
 export function sustainUseCreate(){return {rate:'same',scope:'operation',trials:Object.fromEntries(Object.keys(sustainUseRates).flatMap(r=>Object.keys(sustainUseScopes).map(s=>[`${r}:${s}`,{guess:null,checked:false}] ))),answer:null};}

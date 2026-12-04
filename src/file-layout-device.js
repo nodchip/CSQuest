@@ -1,6 +1,6 @@
-export const fileLayoutLevel={id:'archive-file-layout-device',number:'976',kind:'file-layout-device',name:'散らばった書庫の巻物',tag:'ファイル配置・装置・局所性',title:'巻物の並びと装置を比べる',story:'鑑定士は４枚からなる巻物を読みます。書庫の配置と記録装置を変え、順番に読む費用を比べましょう。'};
+export const fileLayoutLevel={id:'archive-file-layout-device',number:'976',kind:'file-layout-device',name:'散らばった書庫の巻物',tag:'ファイル配置・装置・局所性',title:'巻物の並びと装置を比べる',story:'鑑定士は4枚からなる巻物を読みます。書庫の配置と記録装置を変え、順番に読む費用を比べましょう。'};
 export const fileLayouts={compact:{name:'連続配置',positions:[0,1,2,3]},scattered:{name:'分散配置',positions:[0,9,2,8]}};
-export const fileDevices={disk:'移動費用のある円盤',flash:'移動費用を０とする水晶'};
+export const fileDevices={disk:'移動費用のある円盤',flash:'移動費用を0とする水晶'};
 export const fileLayoutCases=Object.keys(fileDevices).flatMap(d=>Object.keys(fileLayouts).map(l=>`${d}:${l}`));
 export function fileLayoutTrace(key,order){const [device,layout,...rest]=key.split(':');if(!Object.hasOwn(fileDevices,device)||!Object.hasOwn(fileLayouts,layout)||rest.length||!Array.isArray(order)||order.length>4)throw new RangeError('読取り条件が不正です。');const expected=fileLayouts[layout].positions;let head=0,cost=0;const steps=[];for(const [i,pos] of order.entries()){if(pos!==expected[i])throw new RangeError('巻物の順序が不正です。');const distance=Math.abs(pos-head),increment=1+(device==='disk'?distance:0);cost+=increment;steps.push({pos,distance,increment,cost});head=pos;}return {head,cost,steps};}
 export function fileLayoutCreate(){return {selected:'disk:compact',trials:Object.fromEntries(fileLayoutCases.map(k=>[k,{order:[],guess:null,checked:false}])),reflection:null};}

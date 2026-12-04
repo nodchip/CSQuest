@@ -1,9 +1,9 @@
 export const invariantInputs=[['赤','青','赤'],[]];
 export const proofCards=[
- '初めは i=0、c=0。先頭０枚の赤も０枚です。',
- 'i＜n なら i を１増やしても i≤n。次が赤なら c も１増やすので、先頭 i 枚の赤を数えています。',
+ '初めは i=0、c=0。先頭0枚の赤も0枚です。',
+ 'i＜n なら i を1増やしても i≤n。次が赤なら c も1増やすので、先頭 i 枚の赤を数えています。',
  'i=n で止まるので、c はすべての札に含まれる赤の数です。',
- '残り n−i は整数で０以上。繰り返す前は正で、毎回１減るため、いつか終了します。'
+ '残り n−i は整数で0以上。繰り返す前は正で、毎回1減るため、いつか終了します。'
 ];
 export function replayInvariant(kind,history){
  if(!['trace','proof','compare'].includes(kind)||!Array.isArray(history))return null;

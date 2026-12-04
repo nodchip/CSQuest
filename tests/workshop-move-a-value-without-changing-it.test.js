@@ -32,7 +32,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-move-a-value-without-changing-it";
- const trials=[[[["run"],"束ねた数を書く印 10110101"],[["group:b10","run"],"合計 181"],[["group:b16","run"],"束ねた数を書く印 B5"]],[[["run"],"長い帯から読んだ数 210、読み比べた結果 違う数"],[["fill:lit","run"],"長い帯から読んだ数 −46、読み比べた結果 同じ数"],[["sign:none","run"],"長い帯から読んだ数 65490、読み比べた結果 違う数"],[["fill:dark","run"],"長い帯から読んだ数 210、読み比べた結果 同じ数"]],[[["run"],"読み比べた結果 高さが変わった"],[["copy:decode","run"],"長い帯の印 40500000"],[["copy:count","run"],"端数があるためそのまま書けない"]],[[["run"],"写した結果 4"],[["method:trunc","run"],"写した結果 3"],[["value:large","method:small","run"],"帯の端を越え、書けなかった"],[["method:wide","run"],"写した結果 13.25"]]];
+ const trials=[[[["run"],"束ねた数を書く印 10110101"],[["group:b10","run"],"合計 181"],[["group:b16","run"],"束ねた数を書く印 B5"]],[[["run"],"長い帯から読んだ数 210、読み比べた結果 違う数"],[["fill:lit","run"],"長い帯から読んだ数 −46、読み比べた結果 同じ数"],[["sign:none","run"],"長い帯から読んだ数 65490、読み比べた結果 違う数"],[["fill:dark","run"],"長い帯から読んだ数 210、読み比べた結果 同じ数"]],[[["run"],"読み比べた結果 高さが変わった"],[["copy:decode","run"],"長い帯の印 40500000"],[["copy:count","run"],"小数部があるので、整数だけの札には書けません"]],[[["run"],"写した結果 4"],[["method:trunc","run"],"写した結果 3"],[["value:large","method:small","run"],"帯の端を越え、書けなかった"],[["method:wide","run"],"写した結果 13.25"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

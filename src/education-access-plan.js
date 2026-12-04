@@ -1,7 +1,7 @@
 export const educationAccessLevel={id:'guild-education-access-plan',number:'1318',kind:'education-access-plan',name:'学び舎への三つの道',tag:'包摂・制約・施策の評価',title:'村の声をもとに参加方法を整えよう',story:'依頼1317の後、学び舎が丘の地域の希望者に相談しました。限られた予算で、案内・時間・移動の支援を組み合わせてみましょう。'};
 export const educationAccessActions={notice:{name:'案内を届ける',cost:2},schedule:{name:'別の時間帯を用意する',cost:2},transport:{name:'移動の支援を用意する',cost:2}};
 // Fictional, explicitly stated conditions; satisfying them makes an option available, not an enrolment prediction.
-export const educationAccessPeople=[{name:'旅人１',needs:['notice']},{name:'旅人２',needs:['notice']},{name:'旅人３',needs:['schedule']},{name:'旅人４',needs:['transport']},{name:'旅人５',needs:['notice','schedule']},{name:'旅人６',needs:['schedule','transport']}];
+export const educationAccessPeople=[{name:'旅人1',needs:['notice']},{name:'旅人2',needs:['notice']},{name:'旅人3',needs:['schedule']},{name:'旅人4',needs:['transport']},{name:'旅人5',needs:['notice','schedule']},{name:'旅人6',needs:['schedule','transport']}];
 export function educationAccessResult(selected){if(!Array.isArray(selected)||new Set(selected).size!==selected.length||selected.some(k=>!Object.hasOwn(educationAccessActions,k)))throw new RangeError('施策の記録が不正です。');const cost=selected.reduce((n,k)=>n+educationAccessActions[k].cost,0),available=educationAccessPeople.filter(p=>p.needs.every(k=>selected.includes(k))).map(p=>p.name);return {cost,available,withinBudget:cost<=4};}
 export function educationAccessCreate(){return {selected:[],observed:[],checked:false,reflection:null,reflected:false};}
 export function educationAccessKey(selected){return [...selected].sort().join('+');}

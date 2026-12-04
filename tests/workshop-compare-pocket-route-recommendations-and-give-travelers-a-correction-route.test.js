@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=compareMobileAiFairness;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["５／100件","６／20件","地図の更新日、道の通行条件と試験の対象"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["5／100件","6／20件","地図の更新日、道の通行条件と試験の対象"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["いま確認できない理由と地図の更新時点","確認済みの道を手で探せる","誤りを係へ送り、確認した変更を案内へ戻す"]);
 });
 

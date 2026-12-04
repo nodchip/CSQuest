@@ -1,4 +1,4 @@
-export const hashResizeLevel={id:'archive-hash-resize-workshop',number:'1342',kind:'hash-resize-workshop',name:'大きくなった書庫の棚',tag:'ハッシュ表・線形探索・再ハッシュ',title:'棚を広げた後も札を探そう',story:'３つの棚が混み合った書庫を７つの棚に広げます。古い札をそのまま置く方法と、棚番号を計算し直す方法を比べましょう。'};
+export const hashResizeLevel={id:'archive-hash-resize-workshop',number:'1342',kind:'hash-resize-workshop',name:'大きくなった書庫の棚',tag:'ハッシュ表・線形探索・再ハッシュ',title:'棚を広げた後も札を探そう',story:'3つの棚が混み合った書庫を7つの棚に広げます。古い札をそのまま置く方法と、棚番号を計算し直す方法を比べましょう。'};
 export const hashResizeModes={copy:'元の番号の棚にそのまま置く',rehash:'新しい棚数で計算し直す'};
 export const hashResizeKeys=[4,7];
 function insert(table,key){for(let i=0;i<table.length;i++){const slot=(key%table.length+i)%table.length;if(table[slot]===null){table[slot]=key;return slot;}}throw new RangeError('空き棚がありません。');}

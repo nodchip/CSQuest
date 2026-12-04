@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates",lesson="非同期処理の検証では順序の逆転、重複、欠落、タイムアウトを個別に再現します",trials=[[[["a","b","run"],"届いた順 桟橋の控え → 窓口の控え"],[["reset","b","a","run"],"届いた順 窓口の控え → 桟橋の控え"],[["reset","a","a","b","run"],"出した印 1枚"],[["reset","a","wait","run"],"時間までに控えが揃わず、未確認"]],[[["complete","run"],"確認した番号"],[["double","run"],"同じ番号だったこと"],[["missing","run"],"どちらが届かず、いつまで待ったか"]]];
+   const id="workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates",lesson="非同期処理の検証では順序の逆転、重複、欠落、タイムアウトを個別に再現します",trials=[[[["a","b","run"],"届いた順 桟橋の控え → 窓口の控え"],[["reset","b","a","run"],"届いた順 窓口の控え → 桟橋の控え"],[["reset","a","a","b","run"],"出した印 1枚"],[["reset","a","wait","run"],"時間までに控えがそろわず、未確認"]],[[["complete","run"],"確認した番号"],[["double","run"],"同じ番号だったこと"],[["missing","run"],"どちらが届かず、いつまで待ったか"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

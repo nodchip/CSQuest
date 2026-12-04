@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=interactiveSurveyPlot;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["４","10","２"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["4","10","2"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["回数か％か。棒に対応する港と数値が分かる","棒の始まる位置と使う尺度を確認","表からも元の値や割合を読める"]);
 });
 

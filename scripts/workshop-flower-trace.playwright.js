@@ -26,7 +26,7 @@ async page=>{
    await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('partial order not restored');
    await answer([0,3]);
-   if(!(await p.locator('#new-status').innerText()).includes('３番、４番、５番'))throw Error('invalid order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('3番、4番、5番'))throw Error('invalid order accepted');
    for(const index of [0,3])await choice(index).click();
    await answer([3,0]);
    for(const indices of [[1],[3,0,2],[2]])await answer(indices);

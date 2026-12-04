@@ -15,15 +15,15 @@ export const pageRoomCards=[
  'スロット一覧を捨て、P3 の索引に新しい位置を直接書き直す',
 ];
 export const heapPageCards=[
- '一番目のページに５番を入れ、次は番号順で調べる',
- '空きのある二番目に５番を入れ、８番を消して空いた所に９番を入れる。最後に全ページで３番を探す',
- '３番は三番目のページにあるはずなので、空きや他のページを調べない',
+ '一番目のページに5番を入れ、次は番号順で調べる',
+ '空きのある二番目に5番を入れ、8番を消して空いた所に9番を入れる。最後に全ページで3番を探す',
+ '3番は三番目のページにあるはずなので、空きや他のページを調べない',
 ];
 export const bufferMoveCards=[
- '３頁目を空いた枠へ読み込む',
- 'まだ使っている１頁目を外す',
- '変更がある２頁目を保存先に書き戻す',
- '２頁目を外して枠を空ける',
+ '3頁目を空いた枠へ読み込む',
+ 'まだ使っている1頁目を外す',
+ '変更がある2頁目を保存先に書き戻す',
+ '2頁目を外して枠を空ける',
 ];
 const bufferMoves=['load3','evict1','write2','evict2'];
 export const bufferPolicyCards=[
@@ -101,10 +101,10 @@ export function bufferEviction(index){
   frames:evicted?[...frames.filter(frame=>frame!==chosen).map(frame=>frame.id),'D']:frames.map(frame=>frame.id)};
 }
 
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 export function runPageParts(choice){
  return {ok:choice.length===3&&[0,1,3].every(index=>choice.includes(index)),lines:[
-  '１頁は '+capacity+' バイト。頁の先頭の管理欄 '+headerBytes+' バイト、スロット１個 '+slotBytes+' バイトを使う模型です。',
+  '1頁は '+capacity+' バイト。頁の先頭の管理欄 '+headerBytes+' バイト、スロット1個 '+slotBytes+' バイトを使う模型です。',
   ...firstPage.map(({id,size,offset},i)=>'スロット '+(i+1)+' → '+id+' の位置 '+offset+'、長さ '+size+' バイト。'),
   'この配置では、索引からページ番号とスロット番号を使って行にたどり着きます。行を移動した場合はスロットの位置を更新します。',
  ]};
@@ -116,8 +116,8 @@ export function runPageRoom(choice){
  return {ok:trial.inserted,lines:[
   'P2 を外すと空きは合計 '+trial.deleted.total+' バイトですが、連続した空きは '+trial.deleted.continuous+' バイトです。',
   '選んだ手順で、追加前の連続した空きは '+trial.before.continuous+' バイト。'+
-   (trial.inserted?'P4（18バイト）をスロット２に入れました。空きは '+trial.after.continuous+' バイト。':'P4（18バイト）を追加できません。'),
-  'P3 の位置は '+trial.slots[2].offset+'、スロット３はそのままです。ページ番号とスロット３で参照を続けられます。',
+   (trial.inserted?'P4（18バイト）をスロット2に入れました。空きは '+trial.after.continuous+' バイト。':'P4（18バイト）を追加できません。'),
+  'P3 の位置は '+trial.slots[2].offset+'、スロット3はそのままです。ページ番号とスロット3で参照を続けられます。',
   ...(index===2?['スロットの一覧を外すと、ページ番号とスロット番号で参照できなくなります。']:[]),
  ]};
 }
@@ -126,12 +126,12 @@ export function runHeapPage(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice;
  const moves=[{type:'insert',page:1},{type:'delete',page:0},{type:'insert',page:0}];
- if(index===0)return {ok:false,lines:['一番目の頁には８番と２番があり、空きがないので、５番を追加できません。']};
- if(index===2)return {ok:false,lines:['３番は今回たまたま三番目で見つかります。番号順の決まりがないので、一般には一頁だけを読んでも全件を見つけたか分かりません。']};
+ if(index===0)return {ok:false,lines:['一番目の頁には8番と2番があり、空きがないので、5番を追加できません。']};
+ if(index===2)return {ok:false,lines:['3番は今回たまたま三番目で見つかります。番号順の決まりがないので、一般には一頁だけを読んでも全件を見つけたか分かりません。']};
  const trial=heapFileState([...moves,...[0,1,2].map(page=>({type:'scan',page}))]);
  return {ok:trial.stage===4,lines:[
   '追加と削除のあとの配置　'+trial.pages.map((page,i)=>(i+1)+'頁 ［'+page.join('・')+'］').join(' ／ ')+'。',
-  '読んだ頁　'+trial.scanned.map(page=>page+1).join('・')+'。３番は '+(trial.found[0].page+1)+' 頁目で見つかりました。',
+  '読んだ頁　'+trial.scanned.map(page=>page+1).join('・')+'。3番は '+(trial.found[0].page+1)+' 頁目で見つかりました。',
   '空きに書き足す台帳では、番号順に並べる決まりがありません。空きがある頁に追加し、目録がなければ条件に合う行を全頁から探します。',
  ]};
 }
@@ -148,7 +148,7 @@ export function runBufferPolicy(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice,trial=bufferEviction(index);
  return {ok:index===1,lines:[
-  'A を使っていた２組のうち、１組だけが使用を終えました。A を使う残りの組は '+trial.remainingPins+' です。',
+  'A を使っていた2組のうち、1組だけが使用を終えました。A を使う残りの組は '+trial.remainingPins+' です。',
   trial.evicted?trial.evicted+' を外し、D を読み込みました。'+(trial.writeback?'外す前に変更を保存先に書き戻しました。':'書き戻しは不要でした。'):
    'A はまだ使用中なので外せず、D を読み込めません。',
   '枠にある頁　'+trial.frames.join('・')+'。LRU は、外せる頁の中で最も長く使っていない頁を選びます。',
@@ -161,8 +161,8 @@ export function runStorageChoice(choice){
  const exact=compareLedgerAccess('hash',7),range=compareLedgerAccess('tree',5,9),heap=compareLedgerAccess('heap',5,9),hashRange=compareLedgerAccess('hash',5,9),wide=compareLedgerAccess('tree',2,25);
  return {ok:choice[0]===0,lines:[
   '番号順に整える必要がない台帳なら、空いている頁から記録を足せます。',
-  'この模型で７番に一致する行をハッシュ索引で取ると、索引 '+exact.index+' 頁と本体 '+exact.data+' 頁を読みます。',
-  '５〜９の範囲を木の索引で探すと、索引 '+range.index+' 頁・本体 '+range.data+' 頁を読んで '+range.rows.join('・')+' を返します。',
+  'この模型で7番に一致する行をハッシュ索引で取ると、索引 '+exact.index+' 頁と本体 '+exact.data+' 頁を読みます。',
+  '5〜9の範囲を木の索引で探すと、索引 '+range.index+' 頁・本体 '+range.data+' 頁を読んで '+range.rows.join('・')+' を返します。',
   'ハッシュ索引で範囲は直接引けないため、模型では全走査に戻り、本体 '+hashRange.data+' 頁を読みました。',
   '全ての番号を返す広い範囲では、木を経由すると '+(wide.index+wide.data)+' 頁、全走査では '+heap.data+' 頁です。読む範囲によっては索引を経由する方が手間が増えます。',
  ]};

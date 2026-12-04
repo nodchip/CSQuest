@@ -1,4 +1,4 @@
-export const predicateQuantifierLevel={id:'ruins-predicate-quantifiers',number:'1235',kind:'predicate-quantifiers',name:'精霊と性質の４枚の札',tag:'一階と二階の量化',title:'誰を探すか、どんな性質を探すか',story:'二人の精霊アオとビオが門を守ります。精霊を選ぶ問いと、性質そのものを選ぶ問いを比べましょう。'};
+export const predicateQuantifierLevel={id:'ruins-predicate-quantifiers',number:'1235',kind:'predicate-quantifiers',name:'精霊と性質の4枚の札',tag:'一階と二階の量化',title:'誰を探すか、どんな性質を探すか',story:'二人の精霊アオとビオが門を守ります。精霊を選ぶ問いと、性質そのものを選ぶ問いを比べましょう。'};
 export const predicatePeople={A:'アオ',B:'ビオ'};
 export const predicateStatements={someBlue:{text:'青い灯りを持つ精霊がいる',answer:true,kind:'individual'},allBlue:{text:'すべての精霊が青い灯りを持つ',answer:false,kind:'individual'},separate:{text:'アオには当てはまり、ビオには当てはまらない性質がある',answer:true,kind:'predicate'},same:{text:'どの性質もアオとビオに同じように当てはまる',answer:false,kind:'predicate'},someAll:{text:'すべての精霊に当てはまる性質がある',answer:true,kind:'predicate'},allSome:{text:'どの性質にも、それが当てはまる精霊がいる',answer:false,kind:'predicate'}};
 export function predicateMask(mask){if(!Number.isInteger(mask)||mask<0||mask>3)throw new RangeError('性質の札が不正です。');const a=!!(mask&1),b=!!(mask&2);return {a,b,separate:a&&!b,same:a===b,all:a&&b,some:a||b};}

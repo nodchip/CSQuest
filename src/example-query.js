@@ -2,9 +2,9 @@ export const exampleQueryLevel={id:'village-example-query',number:'1295',kind:'e
 export const exampleRows=[{person:'アオ',village:'east',count:3},{person:'ベニ',village:'east',count:1},{person:'シロ',village:'west',count:4},{person:'クロ',village:'west',count:2}];
 export const exampleDays={first:{name:'最初の日',rows:exampleRows},later:{name:'別の日',rows:[...exampleRows,{person:'キイ',village:'west',count:1}]}};
 export const exampleVillages={all:'すべての村',east:'東の村',west:'西の村'};
-export const exampleMinimums={'0':'０束以上','2':'２束以上','4':'４束以上'};
+export const exampleMinimums={'0':'0束以上','2':'2束以上','4':'4束以上'};
 export const exampleOutputs={person:'名前',village:'村（重複なし）'};
-export const exampleTasks={east:{name:'東の村の配達',goal:'東の村で２束以上を届けた人の名前を探す。',village:'east',minimum:'2',output:'person'},large:{name:'多くの薬草が届いた村',goal:'４束以上の配達が少なくとも１件ある村を、重複なく探す。',village:'all',minimum:'4',output:'village'},west:{name:'西の村の配達',goal:'西の村で２束以上を届けた人の名前を探す。',village:'west',minimum:'2',output:'person'}};
+export const exampleTasks={east:{name:'東の村の配達',goal:'東の村で2束以上を届けた人の名前を探す。',village:'east',minimum:'2',output:'person'},large:{name:'多くの薬草が届いた村',goal:'4束以上の配達が少なくとも1件ある村を、重複なく探す。',village:'all',minimum:'4',output:'village'},west:{name:'西の村の配達',goal:'西の村で2束以上を届けた人の名前を探す。',village:'west',minimum:'2',output:'person'}};
 export function exampleQuery(village,minimum,output,day='first'){if(!Object.hasOwn(exampleVillages,village)||!Object.hasOwn(exampleMinimums,minimum)||!Object.hasOwn(exampleOutputs,output)||!Object.hasOwn(exampleDays,day))throw new RangeError('条件が不正です。');const matches=exampleDays[day].rows.filter(r=>(village==='all'||r.village===village)&&r.count>=Number(minimum));return [...new Set(matches.map(r=>r[output]))];}
 export function exampleQueryCreate(){return {selected:'east',trials:Object.fromEntries(Object.keys(exampleTasks).map(id=>[id,{day:'first',village:'all',minimum:'0',output:'person',ran:false,checked:false}])),reflection:null};}
 export function exampleQueryCheck(q){const t=q.trials[q.selected],task=exampleTasks[q.selected];if(!t.ran)throw new RangeError('条件を指定し、先に試しましょう。');t.checked=t.village===task.village&&t.minimum===task.minimum&&t.output===task.output;return t.checked;}

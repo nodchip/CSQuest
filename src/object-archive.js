@@ -1,6 +1,6 @@
 export const archiveObjects=['north/map.png','north/report.txt','northwest/map.png','south/map.png'];
 export const archiveCases={
-  north:{question:'接頭辞 north/ で探すと、どの鍵が見つかるでしょう？',answer:'two',explanation:'north/ で始まる２件です。northwest/ は途中の文字が違うため含みません。'},
+  north:{question:'接頭辞 north/ で探すと、どの鍵が見つかるでしょう？',answer:'two',explanation:'north/ で始まる2件です。northwest/ は途中の文字が違うため含みません。'},
   identity:{question:'同じ保管庫にある north/map.png と south/map.png は同じ鍵でしょうか？',answer:'different',explanation:'鍵は接頭辞を含む文字列全体です。同じ末尾でも鍵は異なります。'}
 };
 export function archiveMatches(prefix){return archiveObjects.filter(key=>key.startsWith(prefix));}

@@ -16,7 +16,7 @@ export function checkConstructedEstimate(values){
   if(!values||!nodes.every(id=>Number.isInteger(values[id])&&values[id]>=0&&values[id]<=10))throw new RangeError('見積もりが不正です。');
   const over=nodes.filter(id=>values[id]>remainingCost(id));
   const inconsistent=nodes.flatMap(from=>Object.entries(guidedRoads[from]).filter(([to,cost])=>values[from]>cost+values[to]).map(([to])=>`${from}→${to}`));
-  if(values.G!==0)inconsistent.push('G（遺跡の見積もりは０）');
+  if(values.G!==0)inconsistent.push('G（遺跡の見積もりは0）');
   return {over,inconsistent};
 }
 export function createHeuristic(){return {selected:'reliable',states:Object.fromEntries(Object.keys(heuristicModes).map(k=>[k,createGuided('astar')])),actions:Object.fromEntries(Object.keys(heuristicModes).map(k=>[k,[]])),guesses:[],checked:false,constructed:{S:0,A:0,B:0,C:0,G:0},constructedChecked:false,constructedActions:[],constructedState:createGuided('astar')};}

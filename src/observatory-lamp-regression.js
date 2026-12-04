@@ -9,7 +9,7 @@ export const lampTaskCards=[
  '予測するときに、まだ測っていない明るさも入力にする',
 ];
 export const lampFitCards=[
- '傾きと、時間０での明るさを決めれば、直線の予測ができる',
+ '傾きと、時間0での明るさを決めれば、直線の予測ができる',
  '最小二乗では、予測と実測のずれを二乗し、その合計が最も小さい直線を選ぶ',
  '大きく外れた一点を追加しても、最小二乗の直線は動かない',
  'ずれをそのまま足すと、正と負が打ち消し合うことがある',
@@ -83,7 +83,7 @@ export function runLampTask(choice){
 export function runLampFit(choice){
  const lines=[data,changed].map(points=>{
   const line=fitLampLine(points),metric=lampRegressionError(points,line);
-  return '３時間で '+points.at(-1).y+' 目盛だった手本。傾き '+fixed(line.slope)+'、切片 '+fixed(line.intercept)+
+  return '3時間で '+points.at(-1).y+' 目盛だった手本。傾き '+fixed(line.slope)+'、切片 '+fixed(line.intercept)+
    '、訓練の平均二乗誤差 '+fixed(metric.mse)+'。';
  });
  lines.push('平均二乗誤差が小さくなるように調整します。大きく外れた値があると、選ぶ直線も動きます。');
@@ -103,7 +103,7 @@ export function runLampGradient(choice){
 export function runLampNeighbor(choice){
  const lines=[1,3].map(count=>{
   const trial=neighborRegressionPredict(3,count);
-  return '３時間の予測。近い '+count+' 件の明るさは '+trial.selected.map(row=>row.y).join('・')+
+  return '3時間の予測。近い '+count+' 件の明るさは '+trial.selected.map(row=>row.y).join('・')+
    '。平均は '+fixed(trial.mean)+' 目盛。';
  });
  lines.push(neighborRegressionPoints[1].x+' 時間と '+neighborRegressionPoints[2].x+' 時間は同じ距離。ここでは短い時間の手本を先に選びます。');
@@ -117,16 +117,16 @@ export function runLampError(choice){
   return '予測 '+guess+' 目盛なら、平均絶対誤差 '+fixed(mae)+'、平均二乗誤差 '+fixed(mse)+
    '、二乗平均平方根誤差 '+fixed(Math.sqrt(mse))+'。';
  });
- lines.push('この例では平均絶対誤差なら０、平均二乗誤差なら３の予測の方が小さい値になります。');
+ lines.push('この例では平均絶対誤差なら0、平均二乗誤差なら3の予測の方が小さい値になります。');
  return {ok:exact(choice,[0,1,2]),lines};
 }
 
 export function runLampHoldout(choice){
  const lines=[data,changed].map(points=>{
   const line=fitLampLine(points),test=lampRegressionError(heldOut,line);
-  return '３時間の記録が '+points.at(-1).y+' 目盛だった直線。取り置いた４件で平均絶対誤差 '+fixed(test.mae)+
-   '。４時間の予測は '+fixed(4*line.slope+line.intercept)+' 目盛。';
+  return '3時間の記録が '+points.at(-1).y+' 目盛だった直線。取り置いた4件で平均絶対誤差 '+fixed(test.mae)+
+   '。4時間の予測は '+fixed(4*line.slope+line.intercept)+' 目盛。';
  });
- lines.push('４時間で実際に測ったのは５目盛。訓練に使った０〜３時間の範囲を越えています。');
+ lines.push('4時間で実際に測ったのは5目盛。訓練に使った0〜3時間の範囲を越えています。');
  return {ok:exact(choice,[0,1,3]),lines};
 }

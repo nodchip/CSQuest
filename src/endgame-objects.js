@@ -1,13 +1,13 @@
 export const objectCases={
  identity:[
-  {initial:[1,2],target:[2,2],requires:['A:charge:ok'],goal:'Ａを１充電し、Ｂはそのままにする。'},
-  {initial:[2,1],target:[1,1],requires:['A:use:ok'],goal:'Ａを１消費し、Ｂはそのままにする。'}],
+  {initial:[1,2],target:[2,2],requires:['A:charge:ok'],goal:'Aを1充電し、Bはそのままにする。'},
+  {initial:[2,1],target:[1,1],requires:['A:use:ok'],goal:'Aを1消費し、Bはそのままにする。'}],
  encapsulation:[
-  {initial:[0,1],target:[0,1],requires:['A:direct:blocked','A:use:blocked'],goal:'Ａの直接変更と、残量０での消費を試す。'},
-  {initial:[3,1],target:[3,1],requires:['A:direct:blocked','A:charge:blocked'],goal:'Ａの直接変更と、満杯での充電を試す。'}],
+  {initial:[0,1],target:[0,1],requires:['A:direct:blocked','A:use:blocked'],goal:'Aの直接変更と、残量0での消費を試す。'},
+  {initial:[3,1],target:[3,1],requires:['A:direct:blocked','A:charge:blocked'],goal:'Aの直接変更と、満杯での充電を試す。'}],
  interaction:[
-  {initial:[1,0],target:[0,1],requires:['B:use:blocked','A:use:ok','B:charge:ok'],goal:'Ｂの消費を試し、Ａを１消費し、Ｂを１充電する。'},
-  {initial:[0,2],target:[0,3],requires:['A:use:blocked','B:charge:ok'],goal:'Ａの消費を試し、Ｂを１充電する。'}]
+  {initial:[1,0],target:[0,1],requires:['B:use:blocked','A:use:ok','B:charge:ok'],goal:'Bの消費を試し、Aを1消費し、Bを1充電する。'},
+  {initial:[0,2],target:[0,3],requires:['A:use:blocked','B:charge:ok'],goal:'Aの消費を試し、Bを1充電する。'}]
 };
 export function replayObjects(kind,history){
  const cases=objectCases[kind];if(!cases||!Array.isArray(history))return null;
@@ -22,7 +22,7 @@ export function replayObjects(kind,history){
   const m=/^act:(A|B):(charge|use|direct)$/.exec(action);if(!m)return null;
   const who=m[1],op=m[2],i=who==='A'?0:1,ok=op==='charge'?values[i]<3:op==='use'?values[i]>0:false;
   if(ok)values[i]+=op==='charge'?1:-1;events.push(`${who}:${op}:${ok?'ok':'blocked'}`);
-  last=op==='direct'?`${who}の内部の値は直接変更できません。`:ok?`${who}の${op==='charge'?'充電':'消費'}を行いました。`:`${who}は${op==='charge'?'満杯':'残量０'}なので${op==='charge'?'充電':'消費'}できません。`;
+  last=op==='direct'?`${who}の内部の値は直接変更できません。`:ok?`${who}の${op==='charge'?'充電':'消費'}を行いました。`:`${who}は${op==='charge'?'満杯':'残量0'}なので${op==='charge'?'充電':'消費'}できません。`;
  }
  return {scene,values,events,last,done};
 }

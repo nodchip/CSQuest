@@ -20,7 +20,7 @@ test('two browser bookmarks select separate records and preserve a returning vis
  assert.deepEqual(before.shown,{A:1,B:0});
  assert.equal(before.evidence.resume,true);
  assert.equal(before.evidence.isolation,true);
- assert.match(counterTrials.identify.run([0]).lines[0],/Ｂの表示 1 件/);
+ assert.match(counterTrials.identify.run([0]).lines[0],/Bの表示 1 件/);
 });
 
 test('losing a browser bookmark and expiring a server record have different effects',()=>{

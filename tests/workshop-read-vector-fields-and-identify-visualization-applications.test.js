@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopVectorFieldViews;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
- assert.deepEqual(trials.arrows.run([trials.arrows.answer].flat()).plot.rows.map(r=>r[2]),["北へ１","0","南へ１"]);
+ assert.deepEqual(trials.arrows.run([trials.arrows.answer].flat()).plot.rows.map(r=>r[2]),["北へ1","0","南へ1"]);
  assert.deepEqual(trials.stream.run([trials.stream.answer].flat()).plot.rows.map(r=>r[2]),["(0,1)","(−1,1)"]);
  assert.deepEqual(trials.uses.run([trials.uses.answer].flat()).plot.rows.map(r=>r[2]),["等温線","指定した断面","面や高さが同じ線","矢印や流線","地域別に色と凡例"]);
 });

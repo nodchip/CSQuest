@@ -1,6 +1,6 @@
 export const actorLevel={id:'village-actor-mailbox',number:'829',kind:'actor-mailbox',name:'伝言を受ける薬草庫',tag:'アクターと伝言の順序',title:'受付の伝言を順に処理しよう',story:'薬草庫の精霊は、届いた伝言を一通ずつ処理します。二人からの到着順を変えて、在庫の確認と受渡しがどう変わるか調べましょう。'};
 export const actorOrders={first:{name:'預入れが最後',sequence:['Q','W','D']},middle:{name:'預入れが途中',sequence:['Q','D','W']},early:{name:'預入れが最初',sequence:['D','Q','W']}};
-export const actorLabels={Q:'A の在庫確認',W:'A の１束受取り',D:'B の１束預入れ'};
+export const actorLabels={Q:'A の在庫確認',W:'A の1束受取り',D:'B の1束預入れ'};
 export function actorReplay(id,history){
  if(!Object.hasOwn(actorOrders,id)||!Array.isArray(history)||history.length>6)throw new RangeError('記録が不正です。');const order=actorOrders[id].sequence,mailbox=[],responses=[];let stock=0;
  for(let i=0;i<history.length;i++){

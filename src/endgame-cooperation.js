@@ -7,13 +7,13 @@ export function advanceCount(state,person,locked){
  if(locked){
   if(worker.step===0){if(owner!==null)return null;owner=person;description='鍵を取る';}
   else if(worker.step===1){if(owner!==person)return null;worker.local=shared;description='数を読む';}
-  else if(worker.step===2){if(owner!==person)return null;worker.local++;description='手元の数に１を足す';}
+  else if(worker.step===2){if(owner!==person)return null;worker.local++;description='手元の数に1を足す';}
   else if(worker.step===3){if(owner!==person)return null;shared=worker.local;description='共有札に書く';}
   else if(worker.step===4){if(owner!==person)return null;owner=null;description='鍵を返す';}
   else return null;
  }else{
   if(worker.step===0){worker.local=shared;description='数を読む';}
-  else if(worker.step===1){worker.local++;description='手元の数に１を足す';}
+  else if(worker.step===1){worker.local++;description='手元の数に1を足す';}
   else if(worker.step===2){shared=worker.local;description='共有札に書く';}
   else return null;
  }

@@ -21,7 +21,7 @@ export function drawRenameAndDiagnosticProof(container,plot){
  actions.className='actions';
  const status=document.createElement('p');
  status.setAttribute('role','status');
- for(const [name,result] of [["意味で結びつく参照を表示","名前を変える候補は1・2・5行です。同名の文字列と別の定義は残します。"],["型の診断を表示","診断2345。数値を受け取る関数に、５行目で文字列を渡しています。"]]){
+ for(const [name,result] of [["意味で結びつく参照を表示","名前を変える候補は1・2・5行です。同名の文字列と別の定義は残します。"],["型の診断を表示","診断2345。数値を受け取る関数に、5行目で文字列を渡しています。"]]){
   const button=document.createElement('button');
   button.type='button';
   button.textContent=name;

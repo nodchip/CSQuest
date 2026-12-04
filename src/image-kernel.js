@@ -1,4 +1,4 @@
-export const imageKernelLevel={id:'ruin-image-kernel',number:'725',kind:'image-kernel',name:'紋章にかける窓',tag:'２次元画像フィルタ',title:'霞と境界に魔法の窓を当てる',story:'遺跡の絵巻には乱れと境界があります。小さな窓を使って、画素がどう変わるか調べましょう。'};
+export const imageKernelLevel={id:'ruin-image-kernel',number:'725',kind:'image-kernel',name:'紋章にかける窓',tag:'2次元画像フィルタ',title:'霞と境界に魔法の窓を当てる',story:'遺跡の絵巻には乱れと境界があります。小さな窓を使って、画素がどう変わるか調べましょう。'};
 export const kernelImages={edge:{name:'明暗の境界',pixels:Array.from({length:25},(_,i)=>i%5<2?2:6)},noise:{name:'一点の乱れ',pixels:Array.from({length:25},(_,i)=>i===12?8:4)}};
 export const kernelFilters={box:{name:'平均',weights:[1,1,1,1,1,1,1,1,1],divisor:9},gaussian:{name:'中心を重く',weights:[1,2,1,2,4,2,1,2,1],divisor:16},sharp:{name:'鮮鋭化',weights:[0,-1,0,-1,5,-1,0,-1,0],divisor:1}};
 export const compareKernels={direction:{name:'左右で符号が異なる窓',weights:[0,0,0,-1,0,1,0,0,0]},symmetric:{name:'対称な窓',weights:[0,1,0,1,4,1,0,1,0]}};

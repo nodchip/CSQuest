@@ -1,7 +1,7 @@
 import {changingConditions,measurement} from './workshop-measurements.js';
 
-const phrasing={mixed:'工房ごとに違う見出しにする',shared:'仕事の名と、揃えた字下げを使う'};
-const tidy=measurement('別の係が受付を引き継ぎます。指示書の見出しと段の揃え方を替え、残った席を数える仕事がどこにあるか確かめよう。',
+const phrasing={mixed:'工房ごとに違う見出しにする',shared:'仕事の名と、そろえた字下げを使う'};
+const tidy=measurement('別の係が受付を引き継ぎます。指示書の見出しと段のそろえ方を替え、残った席を数える仕事がどこにあるか確かめよう。',
  [['style','指示書の書き方',phrasing],['request','頼まれた席の数',{one:'一席',four:'四席'}]],({style,request})=>{
   const requested=request==='one'?1:4;
   return [['受付の欄',style==='shared'?'残りの席を数える':'受付2'],

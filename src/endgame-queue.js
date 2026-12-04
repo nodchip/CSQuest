@@ -9,23 +9,23 @@ export const queueScenes=[
 ];
 export const queueComparisonCases=[
  {
-  pattern:'sparse',title:'Ａ村とＢ村が交互に届ける',
-  prompt:'両方の村が４分以内に２通ずつ送るには、どちらの回線を使いますか？',
-  options:{circuit:'Ａ村専用の回線',shared:'両方の村で共有する回線',either:'どちらでも送れる'},
+  pattern:'sparse',title:'A村とB村が交互に届ける',
+  prompt:'両方の村が4分以内に2通ずつ送るには、どちらの回線を使いますか？',
+  options:{circuit:'A村専用の回線',shared:'両方の村で共有する回線',either:'どちらでも送れる'},
   answer:'shared',
-  explanation:'共有ならＢ村も空いた時間に送れます。専用回線は、Ａ村の伝言が来ない時間もＢ村に貸しません。'
+  explanation:'共有ならB村も空いた時間に送れます。専用回線は、A村の伝言が来ない時間もB村に貸しません。'
  },
  {
   pattern:'busy',title:'毎分、両方の村から届く',
-  prompt:'Ａ村の伝言はすぐに送信を始めたい。一方、Ｂ村もこの回線を使いたい。２つの方式で両方の希望を満たせますか？',
-  options:{circuit:'専用にすると、４分の間にＢ村も送れる',shared:'共有にすると、Ａ村の伝言はすべて待たずに送信を始める',tradeoff:'専用ではＢ村が送れず、共有ではＡ村の伝言も待つ'},
+  prompt:'A村の伝言はすぐに送信を始めたい。一方、B村もこの回線を使いたい。2つの方式で両方の希望を満たせますか？',
+  options:{circuit:'専用にすると、4分の間にB村も送れる',shared:'共有にすると、A村の伝言はすべて待たずに送信を始める',tradeoff:'専用ではB村が送れず、共有ではA村の伝言も待つ'},
   answer:'tradeoff',
-  explanation:'専用回線ではＡ村は待ちませんが、Ｂ村は使えません。到着順で共有すると毎分２通のうち１通しか送れず、４分後に４通が待っています。'
+  explanation:'専用回線ではA村は待ちませんが、B村は使えません。到着順で共有すると毎分2通のうち1通しか送れず、4分後に4通が待っています。'
  }
 ];
 
 export function queueComparison(pattern,minutes){
- if(!Number.isInteger(minutes)||minutes<0||minutes>4)throw new RangeError('比較は０分から４分までです。');
+ if(!Number.isInteger(minutes)||minutes<0||minutes>4)throw new RangeError('比較は0分から4分までです。');
  const reserved=switchingReplay('circuit',pattern,Array(minutes).fill('tick'));
  const sharedHistory=[];
  let shared=switchingReplay('packet',pattern,sharedHistory);

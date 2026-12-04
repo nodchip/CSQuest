@@ -1,7 +1,7 @@
 // 四面体の頂点と６辺。値は各頂点で -1 または +1。
 export const tetraVertices = [[0,0,0],[2,0,0],[0,2,0],[0,0,2]];
 export const tetraEdges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
-export const tetraNames = ['Ａ','Ｂ','Ｃ','Ｄ'];
+export const tetraNames = ['A','B','C','D'];
 const edgeId = (a,b)=>tetraEdges.findIndex(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 
 export function tetraCrossings(mask) {

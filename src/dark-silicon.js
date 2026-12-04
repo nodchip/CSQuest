@@ -1,4 +1,4 @@
-export const darkSiliconLevel={id:'forge-dark-silicon',number:'1082',kind:'dark-silicon',name:'炉の八つの計算核',tag:'電力制約とダークシリコン',title:'電力の枠で計算核を動かす',story:'工房の計算炉には８つの核があります。電力の上限を守りながら、動かす核と速さを選びましょう。'};
+export const darkSiliconLevel={id:'forge-dark-silicon',number:'1082',kind:'dark-silicon',name:'炉の八つの計算核',tag:'電力制約とダークシリコン',title:'電力の枠で計算核を動かす',story:'工房の計算炉には8つの核があります。電力の上限を守りながら、動かす核と速さを選びましょう。'};
 export const darkModes={fast:'通常の速さ',slow:'低い速さ'};
 export const darkRequired=['fast:5','fast:6','fast:8','slow:5','slow:8'];
 export function darkEvaluate(mode,count){if(!Object.hasOwn(darkModes,mode)||!Number.isInteger(count)||count<0||count>8)throw new RangeError('炉の条件が不正です');const power10=40+(mode==='fast'?25:15)*count,work10=(mode==='fast'?10:6)*count;return {power10,work10,within:power10<=165,inactive:8-count};}

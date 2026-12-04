@@ -1,6 +1,6 @@
 import {instructionCards,instructionExecute,instructionFullRun} from './instruction-cards.js';
 const order=['load','jump','add','store','halt'];
-const labels={読む:'読む',足す:'足す','０なら分岐':'分岐',書戻し:'書き戻す',停止:'止まる'};
+const labels={読む:'読む',足す:'足す','0なら分岐':'分岐',書戻し:'書き戻す',停止:'止まる'};
 const operationLabels=new Map(Object.values(instructionCards).map(card=>[card.code,labels[card.op]]));
 const ending=instructionFullRun(order,3);
 const components={

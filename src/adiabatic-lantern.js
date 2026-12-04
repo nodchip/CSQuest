@@ -1,7 +1,7 @@
 export const adiabaticLevel={id:'ruin-adiabatic-lantern',number:'1219',kind:'adiabatic-lantern',name:'静かに変わる二つの門',tag:'断熱量子計算とアニーリング',title:'門の最低エネルギーを追いかけよう',story:'二つの門にかかる重みを少しずつ変え、低い方の門へ精霊を導きます。途中の状態と二つのエネルギーの間隔を調べましょう。'};
-export const adiabaticTargets={zero:'０の門を低くする',one:'１の門を低くする'};
+export const adiabaticTargets={zero:'0の門を低くする',one:'1の門を低くする'};
 export const adiabaticStages=[0,.25,.5,.75,1];
-export const adiabaticAnswers={zero:'０が出やすい',equal:'０と１が同じ',one:'１が出やすい'};
+export const adiabaticAnswers={zero:'0が出やすい',equal:'0と1が同じ',one:'1が出やすい'};
 export function adiabaticGround(target,s){
  if(!Object.hasOwn(adiabaticTargets,target)||!adiabaticStages.includes(s))throw new RangeError('条件が不正です。');
  const radius=Math.hypot(1-s,s),sign=target==='zero'?1:-1;

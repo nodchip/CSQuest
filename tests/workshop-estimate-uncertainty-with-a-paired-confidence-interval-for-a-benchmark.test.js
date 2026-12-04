@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=pairedBenchmarkConfidenceInterval;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["同じ組の一方から他方を引いた値の平均","８組の差のばらつき","標本と仮定から、平均の推定に付ける区間"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["同じ組の一方から他方を引いた値の平均","8組の差のばらつき","標本と仮定から、平均の推定に付ける区間"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["変われば性能と差も変わる","連続した試行には温度や混雑の影響が重なる場合がある","回数と範囲を先に決め、平均と区間の前提を示す"]);
 });
 

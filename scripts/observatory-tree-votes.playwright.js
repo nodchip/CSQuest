@@ -50,7 +50,7 @@ async page=>{
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('partially selected cards not restored');
    await choose([2,3]);await trial.click();
-   await claim('異なる札は 37 枚','15・6・3・49・3・49','９本で 19/20 件が正解');await click('#new-check');
+   await claim('異なる札は 37 枚','15・6・3・49・3・49','9本で 19/20 件が正解');await click('#new-check');
    await choose([0,1,3]);await trial.click();
    await claim('花弁の幅が 17.5 mm','花弁の長さが 49.5 mm');await click('#new-check');
    await choose([1,2,3]);await trial.click();await claim('53 / 60 件','残り 37 件は数えません');

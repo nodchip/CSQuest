@@ -1,4 +1,4 @@
-export const simtLevel={id:'forge-simt-branches',number:'872',kind:'simt-branches',name:'二組の精霊と分かれ道',tag:'GPU の SIMT と分岐',title:'仕事を組み替えて分岐を調べよう',story:'鍛冶場の８人の精霊は、太陽と月の紋章を加工します。４人ずつの組を並べ替え、同じ分岐をまとめたときの仕事を比べましょう。'};
+export const simtLevel={id:'forge-simt-branches',number:'872',kind:'simt-branches',name:'二組の精霊と分かれ道',tag:'GPU の SIMT と分岐',title:'仕事を組み替えて分岐を調べよう',story:'鍛冶場の8人の精霊は、太陽と月の紋章を加工します。4人ずつの組を並べ替え、同じ分岐をまとめたときの仕事を比べましょう。'};
 export const simtTasks=[{id:'A',kind:'sun',value:1},{id:'B',kind:'sun',value:2},{id:'C',kind:'moon',value:3},{id:'D',kind:'moon',value:4},{id:'E',kind:'sun',value:5},{id:'F',kind:'sun',value:6},{id:'G',kind:'moon',value:7},{id:'H',kind:'moon',value:8}];
 const taskMap=Object.fromEntries(simtTasks.map(t=>[t.id,t]));
 export function simtStats(order){

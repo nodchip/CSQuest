@@ -1,5 +1,5 @@
 export const walLevel={id:'village-log-recovery',number:'136',kind:'walrecovery',name:'途切れた台帳と記録',tag:'先行ログと復旧',title:'台帳を立て直す',story:'薬師の送金の途中で装置が止まりました。残った変更記録を使って、二つの口座の値を復旧しましょう。'};
-export const walValues={a:{name:'口座Ａ',before:10,after:7},b:{name:'口座Ｂ',before:2,after:5}};
+export const walValues={a:{name:'口座A',before:10,after:7},b:{name:'口座B',before:2,after:5}};
 export const walCases={uncommitted:{name:'確定前に中断',committed:false,disk:{a:7,b:2}},committed:{name:'確定後・台帳未反映',committed:true,disk:{a:10,b:2}},partial:{name:'確定後・一部だけ反映',committed:true,disk:{a:7,b:2}}};
 export const walActions={before:'変更前に戻す',after:'変更後を反映'};
 export function walDisk(id,c){if(!Object.hasOwn(walCases,id))throw new RangeError('試行が不正です。');return Object.fromEntries(Object.keys(walValues).map(key=>[key,c.actions[key]?walValues[key][c.actions[key]]:walCases[id].disk[key]]));}

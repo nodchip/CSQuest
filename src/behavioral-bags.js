@@ -1,5 +1,5 @@
 export const behavioralBagsLevel={id:'workshop-behavioral-bags',number:'1240',kind:'behavioral-bags',name:'預かり袋の約束',tag:'振る舞いの置換',title:'袋を取り替えても約束を守れる？',story:'配達員の袋が傷みました。新しい袋を試し、預ける人が頼っている約束を守れるか調べましょう。'};
-export const bagKinds={steady:'いつもの袋',strict:'１個専用の袋',leaky:'穴のある袋',wide:'広い袋'};
+export const bagKinds={steady:'いつもの袋',strict:'1個専用の袋',leaky:'穴のある袋',wide:'広い袋'};
 export function bagResult(kind,count){if(!Object.hasOwn(bagKinds,kind)||![0,1,2].includes(count))throw new RangeError('袋か荷物が不正です。');if(kind==='strict'&&count!==1)return 'reject';if(kind!=='wide'&&count===2)return 'reject';if(kind==='leaky'&&count===1)return 'lost';return 'stored';}
 export function bagCreate(){return {kind:'steady',count:0,guess:null,seen:[],answers:{steady:null,strict:null,leaky:null,wide:null},checked:false,reflection:null};}
 export function bagCheck(q){if(!['stored','reject','lost'].includes(q.guess))return null;const result=bagResult(q.kind,q.count),ok=q.guess===result,key=`${q.kind}:${q.count}`;if(ok&&!q.seen.includes(key))q.seen.push(key);return {ok,result};}

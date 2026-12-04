@@ -1,6 +1,6 @@
 export const lightSonificationLevel={id:'workshop-light-sonification',number:'933',kind:'light-sonification',name:'光を音に変える道具',tag:'感覚間のデータ変換',title:'灯りの数を音で伝える',story:'洞窟の見張りが灯りの数を音で伝える道具を試します。音の高さへの変換と、失われる区別を調べましょう。'};
-export const lightSonificationCases={one:{name:'灯り１個',count:1},two:{name:'灯り２個',count:2},three:{name:'灯り３個',count:3}};
-export const lightSonificationModes={levels:'３段階で音を変える',alarm:'３個だけ高い警告音'};
+export const lightSonificationCases={one:{name:'灯り1個',count:1},two:{name:'灯り2個',count:2},three:{name:'灯り3個',count:3}};
+export const lightSonificationModes={levels:'3段階で音を変える',alarm:'3個だけ高い警告音'};
 export const lightSonificationFrequencies=[300,600,900];
 export function lightSonificationFrequency(scene,mode){if(!Object.hasOwn(lightSonificationCases,scene)||!Object.hasOwn(lightSonificationModes,mode))throw new RangeError('条件が不正です。');const n=lightSonificationCases[scene].count;return mode==='levels'?n*300:n===3?900:300;}
 export const spatialSources={left:'地図の左',center:'正面',right:'地図の右'};

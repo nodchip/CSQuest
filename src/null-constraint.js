@@ -1,6 +1,6 @@
 export const nullConstraintLevel={id:'village-null-constraint',number:'465',kind:'null-constraint',name:'数のない薬草札',tag:'欠損値とデータ制約',title:'数の約束を確かめよう',story:'薬師の台帳に、数のない札が届きました。正の数という約束と、数を必ず記す約束を比べましょう。'};
 export const nullConstraintModes={check:'正の数の検査のみ',required:'正の数の検査と必須'};
-export const nullConstraintInputs={missing:{label:'数が不明（NULL）',value:null},negative:{label:'−１',value:-1},positive:{label:'２',value:2}};
+export const nullConstraintInputs={missing:{label:'数が不明（NULL）',value:null},negative:{label:'−1',value:-1},positive:{label:'2',value:2}};
 export function evaluateNullConstraint(mode,input){if(!Object.hasOwn(nullConstraintModes,mode)||!Object.hasOwn(nullConstraintInputs,input))throw new RangeError('約束か値が不正です。');const v=nullConstraintInputs[input].value,truth=v===null?'unknown':v>0?'true':'false',accepted=truth!=='false'&&(mode!=='required'||v!==null);return {truth,accepted,value:v};}
 export function createNullTruthLab(){return {p:'unknown',q:'true',op:'and',ran:false};}
 export function evaluateNullTruth(lab){const choices=['true','false','unknown'];if(!lab||!choices.includes(lab.p)||!choices.includes(lab.q)||!['and','or','not'].includes(lab.op))throw new RangeError('実験の条件が不正です。');const {p,q,op}=lab;let truth;if(op==='not')truth=p==='true'?'false':p==='false'?'true':'unknown';else if(op==='and')truth=p==='false'||q==='false'?'false':p==='true'&&q==='true'?'true':'unknown';else truth=p==='true'||q==='true'?'true':p==='false'&&q==='false'?'false':'unknown';return {truth,where:truth==='true',check:truth!=='false'};}

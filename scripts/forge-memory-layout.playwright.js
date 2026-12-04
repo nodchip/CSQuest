@@ -47,12 +47,12 @@ async page=>{
    await choose([1,0]);await trial();await claim('読取りと実行','読取りと書込み');await check();
    await choose([1]);await trial();await claim('ゼロで始まるデータ（.bss）。ファイルの中身 0 枠、起動時に使う場所 2 枠');await check();
    await choose([2]);await trial();await claim('関数から戻った後は 使えない','戻った後も 使える','解放した後は 使えない');await check();
-   await choose([1]);await trial();await claim('合計９枠あっても','続いた６枠はありません');await check();
+   await choose([1]);await trial();await claim('合計9枠あっても','続いた6枠はありません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 7'))throw Error('fragmented layout accepted');
    await choose([1,0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('allocation choice not persisted');
-   await trial();await claim('先頭 11','６枠は先頭 4');await check();
-   await choose([1]);await trial();await claim('仮想頁０は物理枠 0','仮想頁１は離れた物理枠 2','2 単位');await check();
+   await trial();await claim('先頭 11','6枠は先頭 4');await check();
+   await choose([1]);await trial();await claim('仮想頁0は物理枠 0','仮想頁1は離れた物理枠 2','2 単位');await check();
    await choose([1]);await trial();await claim('A に 8 枠','内側の 3 枠','C には 4 枠');await check();
    await choose([2]);await trial();await claim('先頭 8 から 4 枠','先頭 8 から 8 枠','先頭 0 から 16 枠');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');

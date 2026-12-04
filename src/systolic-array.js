@@ -1,5 +1,5 @@
 export const systolicLevel={id:'workshop-systolic-array',number:'875',kind:'systolic-array',name:'流れる鏡と四人の精霊',tag:'行列演算アクセラレータ',title:'数を流して鏡を重ねよう',story:'工房の四人の精霊が、隣へ数を渡しながら鏡を重ねます。二行と一行の依頼を比べましょう。'};
-export const systolicCases={full:{name:'２行の鏡',a:[[1,2],[3,4]]},single:{name:'１行の鏡',a:[[1,2]]}};
+export const systolicCases={full:{name:'2行の鏡',a:[[1,2],[3,4]]},single:{name:'1行の鏡',a:[[1,2]]}};
 export const systolicB=[[1,2],[2,1]];
 export function systolicFrame(id,ticks){
  if(!Object.hasOwn(systolicCases,id)||!Number.isInteger(ticks)||ticks<0||ticks>4)throw new RangeError('場面または時刻が不正です。');

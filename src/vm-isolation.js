@@ -1,5 +1,5 @@
-export const isolationModes={shared:'共用・Ｂを先に処理',capped:'各２個までに制限'};
-export const isolationLoads={idle:'Ｂは休み',busy:'Ｂは３個を依頼'};
+export const isolationModes={shared:'共用・Bを先に処理',capped:'各2個までに制限'};
+export const isolationLoads={idle:'Bは休み',busy:'Bは3個を依頼'};
 export function isolationResult(mode,load){
  if(!Object.hasOwn(isolationModes,mode)||!Object.hasOwn(isolationLoads,load))throw new RangeError('条件が不正です。');
  const demandB=load==='busy'?3:0,capacity=4;

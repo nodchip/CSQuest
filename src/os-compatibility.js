@@ -1,6 +1,6 @@
 export const osCompatibilityLevel={id:'archive-os-compatibility',number:'673',kind:'os-compatibility',name:'新旧の窓口をつなぐ工房',tag:'OS の進化・互換性・安全性',title:'古い道具と新しい守りを両立しよう',story:'書庫の基本ソフトに新しい窓口が加わります。古い道具の継続利用と、記録の境界を守る改善を比べましょう。'};
 export const osCompatibilityVersions={old:'旧版：古い窓口だけ',new:'新版：新しい窓口だけ',bridge:'新版と旧窓口の仲介'};
-export const osCompatibilityApps={oldSafe:{name:'古い道具：２枚を受け取る',api:'legacy',size:2},oldUnsafe:{name:'古い道具：６枚を受け取る',api:'legacy',size:6},newSafe:{name:'新しい道具：２枚を受け取る',api:'modern',size:2}};
+export const osCompatibilityApps={oldSafe:{name:'古い道具：2枚を受け取る',api:'legacy',size:2},oldUnsafe:{name:'古い道具：6枚を受け取る',api:'legacy',size:6},newSafe:{name:'新しい道具：2枚を受け取る',api:'modern',size:2}};
 export function osCompatibilityRun(version,app){
  if(!Object.hasOwn(osCompatibilityVersions,version)||!Object.hasOwn(osCompatibilityApps,app))throw new RangeError('版または道具が不正です。');
  const spec=osCompatibilityApps[app],legacy=spec.api==='legacy',available=legacy?version!=='new':version!=='old',guarded=!legacy||version==='bridge',cells=['空','空','空','空','守','守'];

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests",lesson="要求のトレーサビリティでは、各要求を設計・検証・実測の証拠に結びます",trials=[[[["run"],"試した控え 読める"],[["rule:full","run"],"その約束を確かめる控えがない"],[["rule:notice","run"],"まだ決まっていない"]],[[["run"],"新しい窓口の控えはない"],[["edition:new","run"],"揃った約束 空きのある舟の席を取る"],[["runSet:complete","run"],"知らせを希望した人にだけ送る"]]];
+   const id="workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests",lesson="要求のトレーサビリティでは、各要求を設計・検証・実測の証拠に結びます",trials=[[[["run"],"試した控え 読める"],[["rule:full","run"],"その約束を確かめる控えがない"],[["rule:notice","run"],"まだ決まっていない"]],[[["run"],"新しい窓口の控えはない"],[["edition:new","run"],"そろった約束 空きのある舟の席を取る"],[["runSet:complete","run"],"知らせを希望した人にだけ送る"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

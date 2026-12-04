@@ -5,14 +5,14 @@ import {watchdogFinished,watchdogStep,watchdogTrial} from './watchdog-recovery.j
 
 export const reserveMemoryCards=['合図が来てから必要な頁を読み込む','先に頁を読み、外されないように必要な頁だけを固定する','先に頁を読むが、ほかの仕事に同じ枠を譲ってもよい'];
 export const diskReservationCards=['記録の書込みを先に始め、書込みが終わってから急ぎの入力を読む','先に必要な入力を読み、急がない書込みは後で進める','書込みを先に始め、急ぎの入力が届いたら装置をすぐ取り上げる'];
-export const watchdogTimeoutCards=['最後の進捗から３刻','最後の進捗から５刻','見張りを使わず、停止した係から自分で知らせてもらう'];
+export const watchdogTimeoutCards=['最後の進捗から3刻','最後の進捗から5刻','見張りを使わず、停止した係から自分で知らせてもらう'];
 export const watchdogProgressCards=['見張りが動くたびに、仕事が進んだことにする','仕事が進んだ確認が届いたときだけ時計を戻す','仕事が止まっていても、いつも時計を戻す'];
 export const safeOutputCards=['前の「準備できた」という灯をともし続ける','状況を確認できない間は「確認中」に切り替える','予定どおりなら「準備できた」と推測して表示する'];
 export const checkedRestartCards=['再起動した瞬間に、以前の表示を使う','設定を読み直したら、新しい確認が届く前に表示を戻す','設定と新しく届いた確認の両方を確かめてから表示を戻す'];
-export const rtosPreemptCards=['優先度の高い仕事が実行可能になったら、今の仕事から切り替える','低い優先度の仕事は、終わるまで炉を譲らない','１刻の時計を外し、すべての仕事を到着順に続ける'];
+export const rtosPreemptCards=['優先度の高い仕事が実行可能になったら、今の仕事から切り替える','低い優先度の仕事は、終わるまで炉を譲らない','1刻の時計を外し、すべての仕事を到着順に続ける'];
 export const recoveryPairCards=['頁を固定し、高い優先度の仕事へ途中で切り替える','頁だけを固定し、進行中の仕事は途中で譲らない','高い優先度へ切り替えるが、必要な頁は合図の後に読む'];
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 export function realtimeMemoryTrials(){
  return [[],['load','lock'],['load']].map(setup=>{
   const state=memoryTrial();
@@ -91,7 +91,7 @@ export function runForgeReserveDisk(choice){
  const plan=timelyDiskJobs(choice[0]);
  return {ok:choice[0]===1,lines:[
   '入力を読み始める時刻 '+plan.readStarts+'。記録の書込みは '+plan.writeStarts+' から '+plan.writeEnds+' まで。',
-  '入力を使う仕事の完了は時刻 '+plan.finish+'。入力を先に用意すれば時刻２、書込みを先にすると時刻５です。',
+  '入力を使う仕事の完了は時刻 '+plan.finish+'。入力を先に用意すれば時刻2、書込みを先にすると時刻5です。',
   'この装置では、実行中の書込みが終わるまで次の読取りを開始できません。期限に必要な入力が事前に分かれば、装置を使う順を用意できます。',
  ]};
 }
@@ -100,8 +100,8 @@ export function runForgeWatchdogTimeout(choice){
  if(choice.length!==1)return oneCard;
  const [slow3,slow5,stalled5]=['slow3','slow5','stalled5'].map(recoveryWatchdog);
  return {ok:choice[0]===1,lines:[
-  '正常でも４刻かかる仕事を３刻で監視すると、時刻 '+slow3.time+' に再起動を始めてしまいます。',
-  '５刻の設定なら、時刻４に進捗が来る仕事は '+(slow5.reset?'再起動する':'続けられる')+'。',
+  '正常でも4刻かかる仕事を3刻で監視すると、時刻 '+slow3.time+' に再起動を始めてしまいます。',
+  '5刻の設定なら、時刻4に進捗が来る仕事は '+(slow5.reset?'再起動する':'続けられる')+'。',
   '本当に止まっているときは、時刻 '+stalled5.time+' に再起動を始めます。再起動完了にかかる時間は別に見込みます。',
  ]};
 }
@@ -141,7 +141,7 @@ export function runForgeRtos(choice){
  return {ok:choice[0]===0,lines:[
   'FreeRTOS の模型。プリエンプションありでは時刻 '+preempted.highFinished+' に急ぎの仕事が終わります。',
   '協調方式で進行中の仕事が譲らない場合は時刻 '+cooperative.highFinished+
-   '。時刻２で自発的に譲った場合は時刻 '+yielded.highFinished+' に終わります。',
+   '。時刻2で自発的に譲った場合は時刻 '+yielded.highFinished+' に終わります。',
   '設定の configUSE_PREEMPTION で切替え方式を選べます。協調方式では、実行中の仕事が taskYIELD() で譲るか、待つ状態に移ったときなどに切り替わります。',
  ]};
 }
@@ -150,7 +150,7 @@ export function runForgeRecoveryPair(choice){
  if(choice.length!==1)return oneCard;
  const results=recoveryCombination(),selected=results[choice[0]];
  return {ok:selected.met,lines:[
-  '選んだ組合せの完了は時刻 '+selected.finish+'。期限は時刻４です。',
+  '選んだ組合せの完了は時刻 '+selected.finish+'。期限は時刻4です。',
   ...results.map(result=>(result.pin?'頁を固定':'頁を読み直す')+'、'+
    (result.policy==='preempt'?'途中で交代':'途中で譲らない')+'。時刻 '+result.finish+' に完了。'),
   '急ぎの仕事に割り当てる CPU の時刻と、必要な頁が手元に届く時刻を両方確かめます。',

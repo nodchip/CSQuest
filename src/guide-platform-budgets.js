@@ -28,7 +28,7 @@ export function syncOnTrail(method){
  for(let tick=0;tick<=6;tick++){
   if(tick===2){
    if(method==='memory')queued.clear();
-   trace.push('時刻２に道具が止まりました。送っていない札を '+queued.size+' 枚引き継ぎました。');
+   trace.push('時刻2に道具が止まりました。送っていない札を '+queued.size+' 枚引き継ぎました。');
   }
   const edit=edits.find(item=>item.at===tick);
   if(edit)queued.add(edit.id);
@@ -62,7 +62,7 @@ export function locationBudget(method){
  return {cost:samples.length*2,covers:waypoints.every(point=>samples.includes(point)),fallback};
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>choice.length===1?
   {ok:choice[0]===answer,lines:describe(choice[0])}:singleSelection};
@@ -84,18 +84,18 @@ export const platformTrials={
  frames:trial(['船の操作と近くの動きは保ち、遠くの飾りを簡単に描く','近くも遠くも、飾りは同じ細かさで毎回描き直す','飾りを毎回描き、遠くの船の知らせを待ってから映す'],0,index=>{
   const result=frameBudget(['reduced','full','wait'][index]);
   return [
-   '５回の表示の計算時間は '+result.frames.join('・')+' ミリ秒。16 ミリ秒を超えた回数は '+result.late+' 回です。',
+   '5回の表示の計算時間は '+result.frames.join('・')+' ミリ秒。16 ミリ秒を超えた回数は '+result.late+' 回です。',
    '平均だけで決めると、間に合わない回を見落とします。相手の操作や近くの動きを保ちつつ、遠くの飾りから計算の負担を減らせます。',
   ];
  }),
- storage:trial(['元の地図３枚を、１枚18単位のまましまう','入れる量を減らし、１枚12単位で３枚しまう','元の地図は、出発点を示す１枚だけをしまう'],1,index=>{
+ storage:trial(['元の地図3枚を、1枚18単位のまましまう','入れる量を減らし、1枚12単位で3枚しまう','元の地図は、出発点を示す1枚だけをしまう'],1,index=>{
   const result=mapStorage(['large','smaller','one'][index]);
   return [
-   '保存した地図 '+result.count+' 枚。旅の記録の８単位を含めた容量は '+result.total+' / 48 単位です。',
+   '保存した地図 '+result.count+' 枚。旅の記録の8単位を含めた容量は '+result.total+' / 48 単位です。',
    '伝言が途切れる場所に持っていく地図と記録は、使い終えた箱を閉じた後も残る場所にしまいます。',
   ];
  }),
- memory:trial(['先に地図を３枚とも広げ、その場で見比べる','地図は箱にしまい、案内台には道の名前を並べる','前の地図をしまってから、次の１枚を開く'],2,index=>{
+ memory:trial(['先に地図を3枚とも広げ、その場で見比べる','地図は箱にしまい、案内台には道の名前を並べる','前の地図をしまってから、次の1枚を開く'],2,index=>{
   const result=mapMemory(['all','none','one'][index]);
   return [
    '地図を広げる台は '+result.used+' / 64 単位。地図の表示 '+(result.displayed?'あり':'なし')+'。',
@@ -113,7 +113,7 @@ export const platformTrials={
  mobile:trial(['道を歩く間、曲がり角を過ぎても毎刻位置を調べる','曲がり角で位置を調べる。許可がなければ地図で選ぶ','位置は調べず、道の名前と目印だけを順に知らせる'],1,index=>{
   const result=locationBudget(['continuous','onDemand','absent'][index]);
   return [
-   '位置を調べる場合の消費は '+result.cost+' / 6 単位。必要な２か所を確認 '+(result.covers?'できる':'できない')+'。許可なしで地図を使う方法 '+(result.fallback?'あり':'なし')+'。',
+   '位置を調べる場合の消費は '+result.cost+' / 6 単位。必要な2か所を確認 '+(result.covers?'できる':'できない')+'。許可なしで地図を使う方法 '+(result.fallback?'あり':'なし')+'。',
    '持ち歩く道具は電池に限りがあり、便が途切れたり道具が止まったりします。片手で地図を開く旅人も試せるようにしましょう。',
   ];
  }),

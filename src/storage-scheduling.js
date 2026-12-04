@@ -1,4 +1,4 @@
-export const storageSchedulingLevel={id:'workshop-storage-scheduling',number:'749',kind:'storage-scheduling',name:'二つの記録装置と配達順',tag:'記憶装置と I/O の順序',title:'離れた記録を集める',story:'遺跡の記録装置から４つの区画を読みます。到着順と近い区画を優先する順を、二つの装置で比べましょう。'};
+export const storageSchedulingLevel={id:'workshop-storage-scheduling',number:'749',kind:'storage-scheduling',name:'二つの記録装置と配達順',tag:'記憶装置と I/O の順序',title:'離れた記録を集める',story:'遺跡の記録装置から4つの区画を読みます。到着順と近い区画を優先する順を、二つの装置で比べましょう。'};
 export const storageRequests=[82,10,70,20];
 export const storageCases={diskFifo:{device:'disk',policy:'fifo'},diskNear:{device:'disk',policy:'near'},flashFifo:{device:'flash',policy:'fifo'},flashNear:{device:'flash',policy:'near'}};
 function storageTrial(){return {order:[],current:50,cost:0,guess:'',checked:false};}

@@ -1,6 +1,6 @@
 export const revisionLevel={id:'guild-revisions',number:'59',kind:'revision',name:'二人で直す祭りの記録',tag:'版管理と変更の統合',title:'分かれた記録をひとつに',story:'祭りの担当者が同じ記録を別々に直しました。元の記録と二人の変更を比べ、両方の意図が届くようにまとめましょう。'};
 export const revisionCases={
-  independent:{name:'別々の項目',fields:[{id:'flag',name:'旗の色',base:'赤',ours:'青',theirs:'赤'},{id:'lamps',name:'灯りの数',base:'２',ours:'２',theirs:'３'}]},
+  independent:{name:'別々の項目',fields:[{id:'flag',name:'旗の色',base:'赤',ours:'青',theirs:'赤'},{id:'lamps',name:'灯りの数',base:'2',ours:'2',theirs:'3'}]},
   same:{name:'同じ変更',fields:[{id:'gate',name:'集合する門',base:'北',ours:'南',theirs:'南'}]},
   conflict:{name:'違う変更',fields:[{id:'signal',name:'合図の色',base:'赤',ours:'青',theirs:'緑',resolution:'緑'}],request:'祭りの代表者は、合図を緑にしたいと伝えています。'}
 };

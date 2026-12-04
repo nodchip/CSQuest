@@ -1,5 +1,5 @@
 export const growthLevel={id:'archive-search-growth',number:'88',kind:'growth',name:'増え続ける書庫の本',tag:'探索の計算量',title:'本が増えると探し方は？',story:'鑑定士の書庫が広がっています。並んだ本を順に探す方法と半分に絞る方法で、調べる回数を比べましょう。'};
-export const growthCases={small:{name:'８冊・存在しない番号',size:8,target:17},large:{name:'64冊・存在しない番号',size:64,target:129},first:{name:'64冊・最初の番号',size:64,target:2}};
+export const growthCases={small:{name:'8冊・存在しない番号',size:8,target:17},large:{name:'64冊・存在しない番号',size:64,target:129},first:{name:'64冊・最初の番号',size:64,target:2}};
 export const growthOptions=[1,4,6,7,8,16,32,64];
 export const growthDistributionSizes=[7,8,9,15,16,17,32,64];
 export const growthDistributionScenarios={present:'ある本を一様に選ぶ',first:'先頭の本だけを選ぶ',missing:'各隙間のない番号を一様に選ぶ'};

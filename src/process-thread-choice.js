@@ -1,6 +1,6 @@
 export const processThreadChoiceLevel={id:'forge-process-thread-choice',number:'627',kind:'process-thread-choice',name:'二つの作業と工房の境界',tag:'プロセスとスレッドの選択',title:'記録の共有と故障を比べよう',story:'二人の精霊が記録を扱います。同じ工房で働くか、別の工房で連絡を取り合うかを比べましょう。'};
-export const processThreadCases={threads:{name:'同じプロセスの２スレッド',shared:true,transfer:false},separate:{name:'別プロセス・通信なし',shared:false,transfer:false},message:{name:'別プロセス・値を送る',shared:false,transfer:true}};
-export const processThreadActions={update:'A が記録を１にする',read:'B が自分の記録を読む',transfer:'A の値を B に送る',skip:'通信せず進む',crash:'A のプロセスを終了させる'};
+export const processThreadCases={threads:{name:'同じプロセスの2スレッド',shared:true,transfer:false},separate:{name:'別プロセス・通信なし',shared:false,transfer:false},message:{name:'別プロセス・値を送る',shared:false,transfer:true}};
+export const processThreadActions={update:'A が記録を1にする',read:'B が自分の記録を読む',transfer:'A の値を B に送る',skip:'通信せず進む',crash:'A のプロセスを終了させる'};
 export function processThreadSequence(id){const c=processThreadCases[id];if(!c)throw new RangeError('場面が不正です。');return ['update','read',c.transfer?'transfer':'skip','read','crash','read'];}
 export function processThreadReplay(id,history){
  const c=processThreadCases[id],seq=processThreadSequence(id);if(!Array.isArray(history)||history.length>seq.length||history.some((a,i)=>a!==seq[i]))throw new RangeError('操作履歴が不正です。');

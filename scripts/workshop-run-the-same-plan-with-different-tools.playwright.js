@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-run-the-same-plan-with-different-tools.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("ここでも同じ数で仕事ができたね。どの図案にも使える道具が揃っているか、持ち込んだときに確かめておくよ。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("ここでも同じ数で仕事ができたね。どの図案にも使える道具がそろっているか、持ち込んだときに確かめておくよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

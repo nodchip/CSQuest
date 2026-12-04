@@ -44,7 +44,7 @@ async page=>{
    if(!(await report.innerText()).includes('棚2：番号 B'))throw Error('wrong shelf position not exposed');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('report heading not focused');
    await choose([2]);await check();
-   if(!(await p.locator('#new-status').innerText()).includes('３つの棚で試す'))throw Error('unexecuted array plan accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('3つの棚で試す'))throw Error('unexecuted array plan accepted');
    await trial();await check();await choose([2]);await check();
    await choose([1,0,2]);await trial();
    if(!(await report.innerText()).includes('先頭からたどれず'))throw Error('lost linked nodes not exposed');
@@ -56,7 +56,7 @@ async page=>{
    await choose([0,1,2,4]);await trial();
    if(!(await report.innerText()).includes('発送済みは なし'))throw Error('FIFO-like undo not exposed');
    await choose([4,3]);await trial();
-   if(!(await report.innerText()).includes('発送済みは Ａ。記録は残り1枚'))throw Error('stack undo missing');
+   if(!(await report.innerText()).includes('発送済みは A。記録は残り1枚'))throw Error('stack undo missing');
    await check();await choose([0]);await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('スタック'))throw Error('lesson missing');
    await p.keyboard.press('Escape');

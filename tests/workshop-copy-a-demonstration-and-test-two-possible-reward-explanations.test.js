@@ -9,8 +9,8 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopDemonstrationRewards;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.imitate.run([trials.imitate.answer].flat()).plot.rows.map(r=>r[2]),["その状態で選んだ行動","そこから取った行動"]);
- assert.deepEqual(trials.infer.run([trials.infer.answer].flat()).plot.rows.map(r=>r[2]),["費用４","費用４"]);
- assert.deepEqual(trials.compare.run([trials.compare.answer].flat()).plot.rows.map(r=>r[2]),["回り道４歩"]);
+ assert.deepEqual(trials.infer.run([trials.infer.answer].flat()).plot.rows.map(r=>r[2]),["費用4","費用4"]);
+ assert.deepEqual(trials.compare.run([trials.compare.answer].flat()).plot.rows.map(r=>r[2]),["回り道4歩"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

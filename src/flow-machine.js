@@ -1,5 +1,5 @@
-export const flowMachineLevel={id:'workshop-flow-machine',number:'783',kind:'flow-machine',name:'輪を作る機関のしおり',tag:'制御フロー図と低水準命令',title:'分岐と戻り道を機関につなごう',story:'塔の機関が灯の数を０まで減らします。地図の分岐と戻り道を命令の番号に対応させ、実際にたどりましょう。'};
-export const flowMachineCases={zero:{name:'灯０個',input:0},two:{name:'灯２個',input:2}};
+export const flowMachineLevel={id:'workshop-flow-machine',number:'783',kind:'flow-machine',name:'輪を作る機関のしおり',tag:'制御フロー図と低水準命令',title:'分岐と戻り道を機関につなごう',story:'塔の機関が灯の数を0まで減らします。地図の分岐と戻り道を命令の番号に対応させ、実際にたどりましょう。'};
+export const flowMachineCases={zero:{name:'灯0個',input:0},two:{name:'灯2個',input:2}};
 export function flowMachineInitial(id){if(!Object.hasOwn(flowMachineCases,id))throw new RangeError('場面が不正です');return {pc:0,reg:null,count:flowMachineCases[id].input,steps:0,status:'running'};}
 export function flowMachineNext(s,config){if(s.status!=='running')return null;if(s.pc===0)return 1;if(s.pc===1)return s.reg===0?config.zero:2;if(s.pc===2)return 3;if(s.pc===3)return 4;if(s.pc===4)return config.back;if(s.pc===5)return 'stop';throw new RangeError('命令位置が不正です');}
 export function flowMachineExecute(s,config,next){if(!config||![2,5].includes(config.zero)||![0,5].includes(config.back)||next!==flowMachineNext(s,config)||next===null)throw new RangeError('次の命令を見直しましょう');if(s.pc===0)s.reg=s.count;else if(s.pc===2)s.reg--;else if(s.pc===3)s.count=s.reg;s.steps++;if(next==='stop')s.status='done';else{s.pc=next;if(s.steps>=30)s.status='limit';}return s;}

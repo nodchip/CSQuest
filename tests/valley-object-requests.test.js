@@ -8,7 +8,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=valleyObjectRequestsTrials;
  assert.deepEqual(Object.values(trials).map(trial=>trial.answer),[1,[1,2,3],2,0]);
  assert.deepEqual(trials.query.run([1,2,3]).plot.rows.map(row=>row[1]),['アリ。所属先の名前は星の隊','ルナ。所属先の欄は null','ルナ。所属先の欄は返らない']);
- assert.match(trials.query.run([0]).lines[0],/中の項目を１つ以上/);
+ assert.match(trials.query.run([0]).lines[0],/中の項目を1つ以上/);
  assert.equal(trials.query.run([3,1,2]).ok,true);
  assert.deepEqual(trials.ids.run([2]).plot.rows.map(row=>row[1]),['冒険者を指定する番号が必要','この例の台帳に該当する人がいない','アリ。所属先の欄は返らない']);
  assert.match(trials.reflect.run([0]).lines[0],/型で指定できること/);

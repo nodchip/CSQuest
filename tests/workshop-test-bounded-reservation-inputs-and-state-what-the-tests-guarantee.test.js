@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=finiteInputAssurance;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["１と８","０と９","文字の『４』、空の値、小数","受理した値だけを保存でき、拒否では台帳が変わらない"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["１〜８を受理。ほかは拒否","文字・小数・空・リスト等を拒否","この範囲にない入力や、制度上の上限が使い手の目的に合うか"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["1と8","0と9","文字の『4』、空の値、小数","受理した値だけを保存でき、拒否では台帳が変わらない"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["1〜8を受理。ほかは拒否","文字・小数・空・リスト等を拒否","この範囲にない入力や、制度上の上限が使い手の目的に合うか"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

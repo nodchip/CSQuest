@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=cartPlatformBudget;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["28cm","各４cm。両方で８cm","一方は34cm、もう一方は40cm"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["28cm","各4cm。両方で8cm","一方は34cm、もう一方は40cm"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["測定と合わせて24ms","測定と合わせて14ms","使う量、通信の遅れ、予備が足りない時の停止を確かめる"]);
 });
 

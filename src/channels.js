@@ -1,6 +1,6 @@
 import {createCommunication,restoreCommunication,communicationComplete} from './communication-compare.js';
 export const channelLevel={id:'forge-message-channel',number:'129',kind:'channel',name:'二人の精霊と伝言箱',tag:'通信路とバッファ',title:'伝言を二つ届けよう',story:'炉の精霊が伝言を二つ送り、記録係の精霊が受け取ります。伝言箱の大きさを変え、互いの待ち方を比べましょう。'};
-export const channelModes={rendezvous:{name:'箱なし（容量０）',capacity:0},buffered:{name:'１通入る箱（容量１）',capacity:1}};
+export const channelModes={rendezvous:{name:'箱なし（容量0）',capacity:0},buffered:{name:'1通入る箱（容量1）',capacity:1}};
 export const channelMessages=['赤の伝言','青の伝言'];
 export function createChannelTrial(id){if(!Object.hasOwn(channelModes,id))throw new RangeError('通信路が不正です。');return {id,next:0,queue:[],pending:null,received:[],blockedSeen:false,history:[],message:'送り手と受け手を操作しましょう。'};}
 export function channelStep(state,action){

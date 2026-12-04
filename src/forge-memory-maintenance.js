@@ -38,11 +38,11 @@ export function runForgeDram(commands,initialRow=null){
 }
 
 const commands={
- row0:{kind:'activate',value:0,label:'行０を開く（ACTIVATE）'},
- row1:{kind:'activate',value:1,label:'行１を開く（ACTIVATE）'},
- read0:{kind:'read',value:0,label:'列０を読む（READ）'},
- read1:{kind:'read',value:1,label:'列１を読む（READ）'},
- write:{kind:'write',value:0,label:'列０に42を書く（WRITE）'},
+ row0:{kind:'activate',value:0,label:'行0を開く（ACTIVATE）'},
+ row1:{kind:'activate',value:1,label:'行1を開く（ACTIVATE）'},
+ read0:{kind:'read',value:0,label:'列0を読む（READ）'},
+ read1:{kind:'read',value:1,label:'列1を読む（READ）'},
+ write:{kind:'write',value:0,label:'列0に42を書く（WRITE）'},
  close:{kind:'close',label:'いまの行を閉じる（PRECHARGE）'},
  refresh:{kind:'refresh',label:'記録の電荷を保つ（REFRESH）'},
 };
@@ -89,7 +89,7 @@ function select(choices,answer,describe){
   choices,answer,
   run(selection){
    if(selection.length!==1||choices[selection[0]]===undefined){
-    return {ok:false,lines:['試す札を１枚選びましょう。']};
+    return {ok:false,lines:['試す札を1枚選びましょう。']};
    }
    return {ok:selection[0]===answer,lines:describe(selection[0])};
   },
@@ -98,8 +98,8 @@ function select(choices,answer,describe){
 
 export const forgePrefetchTrials={
  next:select([
-  'まとまり０をもう一度運ぶ',
-  '次の番号のまとまり１を先に運ぶ',
+  'まとまり0をもう一度運ぶ',
+  '次の番号のまとまり1を先に運ぶ',
   'いちばん遠いまとまりを運ぶ',
  ],1,index=>{
   const trial=prefetchInitial(index===1?'next':'off','near');
@@ -107,7 +107,7 @@ export const forgePrefetchTrials={
   if(index===1)prefetchExecute(trial,'prefetch:1');
   const read=prefetchCurrent(trial);
   return [
-   (index===1?'':'選んだ札では先読みを行いません。')+'０を読んだ直後、手元の棚にあるのは '+trial.cache.join('・')+' です。',
+   (index===1?'':'選んだ札では先読みを行いません。')+'0を読んだ直後、手元の棚にあるのは '+trial.cache.join('・')+' です。',
    '次の要求は '+read.block+'。'+(read.hit?'棚から読めて命中します。':'棚にないため運ぶことになります。'),
    'この規則では、ミスしたまとまりの次の番号だけを先に運びます。必要な記録を予想する方法の一例です。',
   ];
@@ -122,12 +122,12 @@ export const forgePrefetchTrials={
    return name+'とき、先読みなしは要求ミス '+off.misses+' 回・転送 '+off.fetches+' 回、先読みありは要求ミス '+on.misses+' 回・転送 '+on.fetches+' 回です。';
   });
   const replaced=simulateForgePrefetch('next','far').events.find(event=>event.kind==='demand'&&event.evicted===0);
-  return [...reports,'離れた列では、先に運んだ１が場所を使います。要求された '+replaced.block+' が届くと、後から使う '+replaced.evicted+' が棚から出ます。'];
+  return [...reports,'離れた列では、先に運んだ1が場所を使います。要求された '+replaced.block+' が届くと、後から使う '+replaced.evicted+' が棚から出ます。'];
  }),
  interpret:select([
   '要求で見つからなくても、先に運ぶと数えた分は帯域を使わない',
   '要求のミスのほか、先に運んだ回数と、運び終わった時点も調べる',
-  'ミスが１回減れば、待ち時間も常にちょうど１刻減る',
+  'ミスが1回減れば、待ち時間も常にちょうど1刻減る',
  ],1,()=>[
   '要求のミスと、すべての転送は別に数えます。先に運ぶ転送も、他の転送と同じ道や棚を使います。',
   '先に運び始めても、要求されるまでに届かなければ待ち時間が残ります。ここで数えたのは転送回数で、実機の時間は測っていません。',

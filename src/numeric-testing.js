@@ -1,10 +1,10 @@
 export const numericTestingLevel={id:'workshop-numeric-testing',number:'1050',kind:'numeric-testing',name:'揺れる数の鑑定',tag:'浮動小数点と数値の試験',title:'計測水晶の合否を決める',story:'工房の計測水晶はわずかに揺れる値を返します。異なる判定方法を試し、使い道に合う試験を選びましょう。'};
-export const numericMethods={exact:'厳密一致',absolute:'差が10億分の１以下',combined:'相対・絶対の両方'};
+export const numericMethods={exact:'厳密一致',absolute:'差が10億分の1以下',combined:'相対・絶対の両方'};
 export const numericCases=[
  {id:'sum',name:'小数の加算',actual:0.1+0.2,expected:0.3,description:'0.1 と 0.2 の和を 0.3 と比較'},
  {id:'zero',name:'ゼロ付近',actual:1e-10,expected:0,description:'測定値 0.0000000001 を 0 と比較'},
  {id:'large',name:'大きな値',actual:1e9+0.1,expected:1e9,description:'測定値 約10億と0.1 を 10億と比較'},
- {id:'nan',name:'数ではない結果',actual:NaN,expected:0,description:'数でない結果 NaN を 0 と比較'}
+ {id:'nan',name:'数ではない結果',actual:NaN,expected:0,description:'数ではない結果を0と比べる'}
 ];
 export function numericTest(method,item){
  if(!Object.hasOwn(numericMethods,method)||!numericCases.includes(item))throw new RangeError('試験が不正です。');

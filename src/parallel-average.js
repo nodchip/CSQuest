@@ -1,4 +1,4 @@
-export const parallelAverageLevel={id:'forge-parallel-average',number:'419',kind:'parallel-average',name:'二つの村の光の平均',tag:'フィルター・写像・集約',title:'光の記録を集めよう',story:'二人の精霊が光の記録を分担します。４以上の記録だけを残し、全体の平均を求めましょう。'};
+export const parallelAverageLevel={id:'forge-parallel-average',number:'419',kind:'parallel-average',name:'二つの村の光の平均',tag:'フィルター・写像・集約',title:'光の記録を集めよう',story:'二人の精霊が光の記録を分担します。4以上の記録だけを残し、全体の平均を求めましょう。'};
 export const averageRecords=[2,4,6,8];
 export const averageGroups=[[0,1],[2,3]];
 export function pairFor(values){return {sum:values.reduce((a,b)=>a+b,0),count:values.length};}
@@ -6,7 +6,7 @@ export function combinePairs(a,b){return {sum:a.sum+b.sum,count:a.count+b.count}
 export function pairMean(p){return p.count?p.sum/p.count:null;}
 export function averagePartials(selected){return averageGroups.map(g=>pairFor(g.filter(i=>selected.includes(i)).map(i=>averageRecords[i])));}
 export function filterCorrect(selected){return selected.length===3&&[1,2,3].every(i=>selected.includes(i));}
-export const averageComparisons={all:{name:'すべて',min:0,answer:'same'},four:{name:'４以上',min:4,answer:'weighted'},seven:{name:'７以上',min:7,answer:'unavailable'},nine:{name:'９以上',min:9,answer:'empty'}};
+export const averageComparisons={all:{name:'すべて',min:0,answer:'same'},four:{name:'4以上',min:4,answer:'weighted'},seven:{name:'7以上',min:7,answer:'unavailable'},nine:{name:'9以上',min:9,answer:'empty'}};
 export function averageComparisonResult(id){const c=averageComparisons[id];if(!c)throw new RangeError('条件が不正です');const selected=averageRecords.flatMap((v,i)=>v>=c.min?[i]:[]),parts=averagePartials(selected),whole=pairMean(combinePairs(...parts));return {parts,whole,naive:parts.every(p=>p.count)?(pairMean(parts[0])+pairMean(parts[1]))/2:null};}
 export function createAverageComparisons(){return {selected:'all',trials:Object.fromEntries(Object.keys(averageComparisons).map(k=>[k,{processed:false,weighted:false,naive:false,answer:null,checked:false}]))};}
 export function averageComparisonCorrect(id,t){return t.processed&&t.weighted&&t.naive&&t.checked&&t.answer===averageComparisons[id].answer;}

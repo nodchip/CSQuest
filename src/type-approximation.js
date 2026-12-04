@@ -1,5 +1,5 @@
 export const typeApproximationLevel={id:'archive-type-approximation',number:'1241',kind:'type-approximation',name:'通れない道と検査の鏡',tag:'型検査と保守的近似',title:'検査の鏡は何を見落とす？',story:'書庫の魔法の門は、危険な道具の組合せを見つけると巻物を止めます。通らない道まで止める理由を調べましょう。'};
-export const approximationScrolls={safe:{name:'数の石を２倍',description:'数の石を２倍して終わる。'},dead:{name:'開かない道の灯り',description:'必ず数の道を通る。別の開かない道には、灯りを２倍する操作が書かれている。'},bad:{name:'開く道の灯り',description:'灯りの道を通り、灯りを２倍する。'},loop:{name:'回り続ける歯車',description:'同じ歯車が永遠に回った後に、灯りを２倍する操作が書かれている。'}};
+export const approximationScrolls={safe:{name:'数の石を2倍',description:'数の石を2倍して終わる。'},dead:{name:'開かない道の灯り',description:'必ず数の道を通る。別の開かない道には、灯りを2倍する操作が書かれている。'},bad:{name:'開く道の灯り',description:'灯りの道を通り、灯りを2倍する。'},loop:{name:'回り続ける歯車',description:'同じ歯車が永遠に回った後に、灯りを2倍する操作が書かれている。'}};
 export const approximationModes={static:'実行前に調べる鏡',run:'実際に進める'};
 export function approximationResult(scroll,mode){if(!Object.hasOwn(approximationScrolls,scroll)||!Object.hasOwn(approximationModes,mode))throw new RangeError('巻物か方法が不正です。');if(mode==='static')return scroll==='safe'?'accept':'reject';return {safe:'finish',dead:'finish',bad:'error',loop:'running'}[scroll];}
 export function approximationCreate(){return {scroll:'safe',mode:'static',guess:null,seen:[],reduction:null,reflection:null};}

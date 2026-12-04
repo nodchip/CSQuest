@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=gameMediaRepresentations;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["縦×横×４バイト。圧縮して配る時の大きさは別","点とつなぎ方、表面の素材と絵を持つ","一秒の標本の数、１標本の量、時間とチャンネルで容量を見積もる"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["縦×横×4バイト。圧縮して配る時の大きさは別","点とつなぎ方、表面の素材と絵を持つ","一秒の標本の数、1標本の量、時間とチャンネルで容量を見積もる"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["大切な知らせや会話は字幕・文章でも読めるようにする","使えない環境にも同じ内容を伝える手段を用意","遊びの動きに合わせ、読み直しや別の言語へ置き換えられるようにする"]);
 });
 

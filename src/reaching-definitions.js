@@ -1,5 +1,5 @@
 export const reachingLevel={id:'workshop-reaching-definitions',number:'205',kind:'reaching-definitions',name:'合流する数の札',tag:'到達する定義',title:'どの札が残るか調べよう',story:'精霊が数の入った箱を書き換えます。道が合流したとき、どの札で書いた値が使われる可能性があるでしょうか。'};
-export const reachingDefs={first:'札 A：最初に x を０にする',branch:'札 B：条件が真なら x を１にする',overwrite:'札 C：合流後に必ず x を２にする'};
+export const reachingDefs={first:'札 A：最初に x を0にする',branch:'札 B：条件が真なら x を1にする',overwrite:'札 C：合流後に必ず x を2にする'};
 export const reachingPoints={join:{name:'合流した直後',answers:['first','branch']},after:{name:'札 C で上書きした直後',answers:['overwrite']}};
 export function reachingCorrect(id,selected){if(!Object.hasOwn(reachingPoints,id))throw new RangeError('地点が不正です。');const answer=reachingPoints[id].answers;return Array.isArray(selected)&&new Set(selected).size===selected.length&&selected.length===answer.length&&selected.every(x=>answer.includes(x));}
 export function createReaching(){return {selected:'join',trials:Object.fromEntries(Object.keys(reachingPoints).map(id=>[id,{marks:[],checked:false}]))};}

@@ -3,10 +3,10 @@ export const mmapPageCases=['shared:0','shared:4','private:0','private:4'];
 export function mmapPageTrial(id){if(!mmapPageCases.includes(id))throw new RangeError('条件が不正です');return {id,mapped:false,wrote:false,predicted:false,seen:false,synced:false,history:[]};}
 export function mmapPageStep(s,action){
  const [mode,offsetText]=s.id.split(':'),offset=Number(offsetText),n={...s,history:[...s.history]};let message;
- if(action.startsWith('map:')&&!s.mapped){const pos=Number(action.slice(4));if(![0,2,4].includes(pos))return {ok:false,message:'位置が不正です。'};if(pos%4!==0)return {ok:false,message:'開始位置を４バイトのページ境界にそろえましょう。'};if(pos!==offset)return {ok:false,message:'指定された頁の開始位置を選びましょう。'};n.mapped=true;message='二人が同じ頁を映しました。';}
- else if(action==='write'&&s.mapped&&!s.wrote){n.wrote=true;message='Ａが頁の２文字目を X に変更しました。Ｂの読みを予測しましょう。';}
- else if(action.startsWith('guess:')&&s.wrote&&!s.predicted){const expected=mode==='shared'?'X':offset===0?'B':'F';if(action.slice(6)!==expected)return {ok:false,message:'共有と私的な写しの違いを考えましょう。'};n.predicted=true;message='予測が合いました。Ｂから読みましょう。';}
- else if(action==='read'&&s.predicted&&!s.seen){n.seen=true;message='Ｂが読みました。';}
+ if(action.startsWith('map:')&&!s.mapped){const pos=Number(action.slice(4));if(![0,2,4].includes(pos))return {ok:false,message:'位置が不正です。'};if(pos%4!==0)return {ok:false,message:'開始位置を4バイトのページ境界にそろえましょう。'};if(pos!==offset)return {ok:false,message:'指定された頁の開始位置を選びましょう。'};n.mapped=true;message='二人が同じ頁を映しました。';}
+ else if(action==='write'&&s.mapped&&!s.wrote){n.wrote=true;message='Aが頁の2文字目を X に変更しました。Bの読みを予測しましょう。';}
+ else if(action.startsWith('guess:')&&s.wrote&&!s.predicted){const expected=mode==='shared'?'X':offset===0?'B':'F';if(action.slice(6)!==expected)return {ok:false,message:'共有と私的な写しの違いを考えましょう。'};n.predicted=true;message='予測が合いました。Bから読みましょう。';}
+ else if(action==='read'&&s.predicted&&!s.seen){n.seen=true;message='Bが読みました。';}
  else if(action==='sync'&&mode==='shared'&&s.seen&&!s.synced){n.synced=true;message='この模型では同期要求が成功し、書戻しが完了しました。';}
  else return {ok:false,message:'順番に操作しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};

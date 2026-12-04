@@ -1,6 +1,6 @@
-export const fdClosureLevel={id:'village-fd-closure',number:'466',kind:'fd-closure',name:'三つの印と鍵の規則',tag:'関数従属性と属性閉包',title:'印から決まる範囲を探そう',story:'薬師の台帳にはＡ・Ｂ・Ｃの三つの印があります。約束を順に使い、どの印が決まるかを調べましょう。'};
-export const fdRuleSets={chain:[{left:1,right:2,label:'Ａ → Ｂ'},{left:2,right:4,label:'Ｂ → Ｃ'}],pair:[{left:3,right:4,label:'ＡとＢ → Ｃ'},{left:4,right:2,label:'Ｃ → Ｂ'}]};
-export const fdClosureCases={chain:{name:'連なる約束',rules:'chain',start:1},limited:{name:'Ａだけでは足りない約束',rules:'pair',start:1},candidate:{name:'ＡとＣの鍵',rules:'pair',start:5},redundant:{name:'三つ全部の鍵',rules:'pair',start:7}};
+export const fdClosureLevel={id:'village-fd-closure',number:'466',kind:'fd-closure',name:'三つの印と鍵の規則',tag:'関数従属性と属性閉包',title:'印から決まる範囲を探そう',story:'薬師の台帳にはA・B・Cの三つの印があります。約束を順に使い、どの印が決まるかを調べましょう。'};
+export const fdRuleSets={chain:[{left:1,right:2,label:'A → B'},{left:2,right:4,label:'B → C'}],pair:[{left:3,right:4,label:'AとB → C'},{left:4,right:2,label:'C → B'}]};
+export const fdClosureCases={chain:{name:'連なる約束',rules:'chain',start:1},limited:{name:'Aだけでは足りない約束',rules:'pair',start:1},candidate:{name:'AとCの鍵',rules:'pair',start:5},redundant:{name:'三つ全部の鍵',rules:'pair',start:7}};
 export function attributeClosure(start,rules,attributeMask=7){
  const validMask=value=>Number.isInteger(value)&&value>=0&&value<=attributeMask;
  if(!Number.isInteger(attributeMask)||attributeMask<0||attributeMask>0x3fffffff||
@@ -14,7 +14,7 @@ export function attributeClosure(start,rules,attributeMask=7){
  return known;
 }
 export function fdKeyKind(id){if(!Object.hasOwn(fdClosureCases,id))throw new RangeError('門が不正です。');const c=fdClosureCases[id],rules=fdRuleSets[c.rules];if(attributeClosure(c.start,rules)!==7)return 'not';for(const bit of [1,2,4])if((c.start&bit)&&attributeClosure(c.start&~bit,rules)===7)return 'super';return 'candidate';}
-export const fdLabRules=[{left:1,right:2,label:'Ａ → Ｂ'},{left:1,right:4,label:'Ａ → Ｃ'},{left:2,right:1,label:'Ｂ → Ａ'},{left:2,right:4,label:'Ｂ → Ｃ'},{left:4,right:1,label:'Ｃ → Ａ'},{left:4,right:2,label:'Ｃ → Ｂ'},{left:3,right:4,label:'ＡとＢ → Ｃ'},{left:5,right:2,label:'ＡとＣ → Ｂ'},{left:6,right:1,label:'ＢとＣ → Ａ'}];
+export const fdLabRules=[{left:1,right:2,label:'A → B'},{left:1,right:4,label:'A → C'},{left:2,right:1,label:'B → A'},{left:2,right:4,label:'B → C'},{left:4,right:1,label:'C → A'},{left:4,right:2,label:'C → B'},{left:3,right:4,label:'AとB → C'},{left:5,right:2,label:'AとC → B'},{left:6,right:1,label:'BとC → A'}];
 export function createFdLab(){return {rules:9,start:1,ran:false};}
 export function fdLabResult(lab){if(!lab||!Number.isInteger(lab.rules)||lab.rules<0||lab.rules>=1<<fdLabRules.length||!Number.isInteger(lab.start)||lab.start<0||lab.start>7)throw new RangeError('実験の印か約束が不正です。');const rules=fdLabRules.filter((_,i)=>lab.rules&(1<<i)),closures=Array.from({length:8},(_,i)=>attributeClosure(i,rules)),keys=[];for(let mask=0;mask<8;mask++)if(closures[mask]===7&&[1,2,4].every(bit=>!(mask&bit)||closures[mask&~bit]!==7))keys.push(mask);return {closure:closures[lab.start],superkey:closures[lab.start]===7,keys};}
 export function createFdTrial(id){if(!Object.hasOwn(fdClosureCases,id))throw new RangeError('門が不正です。');return {known:fdClosureCases[id].start,history:[],classification:null,checked:false};}

@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=imageRedundancyPacking;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.runs.run([trials.runs.answer].flat()).plot.rows.map(r=>r[2]),["Ａを８回","色と回数の組を４つ","８画素で16ビット"]);
+ assert.deepEqual(trials.runs.run([trials.runs.answer].flat()).plot.rows.map(r=>r[2]),["Aを8回","色と回数の組を4つ","8画素で16ビット"]);
  assert.deepEqual(trials.huffman.run([trials.huffman.answer].flat()).plot.rows.map(r=>r[2]),["0","10","110","111"]);
 });
 

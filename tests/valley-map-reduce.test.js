@@ -35,7 +35,7 @@ test('同じ集計の時間、入力量を増やすときの時間、キーの�
  assert.deepEqual(parallelFarmWork(4,2,false),{mapperLoads:[4,3,4,3],reducerLoads:[8,6,0,0],ticks:12});
 });
 
-test('６段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
+test('6段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
  const id='valley-map-reduce',steps=newEntrances[id].scenarios;
  const trials=[runMapStages,runMapCombine,runMapSecondPass,runMapIncrement,runMapScale,runMapFit];
  assert.equal(steps.length,trials.length);

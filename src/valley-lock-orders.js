@@ -62,7 +62,7 @@ export const strictLockCards=[
  'B に、A の未確定の値を読ませてから待たせる',
 ];
 
-export const victimCards=['変更の多い A を取り消す','A を待っている D を取り消す','変更が一番少ない C を取り消す','４人全員を待たせる'];
+export const victimCards=['変更の多い A を取り消す','A を待っている D を取り消す','変更が一番少ない C を取り消す','4人全員を待たせる'];
 export const lockOrderCards=['鍵を取る順は各自で決め、先に取った鍵は持ったまま待つ','全員が X → Y の順に鍵を取る','A は X → Y、B は Y → X の順にする'];
 
 export function growthTrial(index){
@@ -111,7 +111,7 @@ export function twoLockOrder(index){
 }
 
 const edgesText=edges=>edges.map(([from,to])=>from+' → '+to).join('、')||'なし';
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 export function runSerialOrder(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice,ops=scheduleCases.chain,edges=conflictEdges(ops);

@@ -22,7 +22,7 @@ export function mctsStep(state,move){
  let stones=node.stones,turn=node.turn,seed=s.seed;const rollout=[];
  while(stones>0){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const legal=moves(stones),take=legal[(seed>>>31)%legal.length];rollout.push({turn,take});stones-=take;turn=other(turn);}
  const winner=other(turn),reward=winner==='player'?1:0;for(const n of path){n.visits++;n.wins+=reward;}
- s.seed=seed;s.history.push(move);s.last={treeMoves,rollout,winner};s.checked=false;return {ok:true,state:s,message:'選択・展開・試行・集計を１回行いました。'};
+ s.seed=seed;s.history.push(move);s.last={treeMoves,rollout,winner};s.checked=false;return {ok:true,state:s,message:'選択・展開・試行・集計を1回行いました。'};
 }
 export function mctsComplete(s){return s.history.length>=12&&s.answer==='sample'&&mctsBestMoves(s).includes(s.best)&&s.checked;}
 export function restoreMcts(saved){if(!saved||!Array.isArray(saved.history)||saved.history.length>MAX_SIMULATIONS||![null,'sample','guaranteed'].includes(saved.answer)||![null,1,2].includes(saved.best)||typeof saved.checked!=='boolean')throw new RangeError('途中記録が不正です。');let s=createMcts();for(const move of saved.history){const r=mctsStep(s,move);if(!r.ok)throw new RangeError('途中記録が不正です。');s=r.state;}s.answer=saved.answer;s.best=saved.best;s.checked=saved.checked;return s;}

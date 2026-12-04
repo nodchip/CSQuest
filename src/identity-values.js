@@ -1,6 +1,6 @@
-export const identityRecords={A:{name:'Ａ',values:[1,2]},B:{name:'Ｂ',values:[1,2]},C:{name:'Ｃ',values:[1,3]}};
-export const identityPairs={alias:{name:'ＡとＡへの別の入口',left:'A',right:'A'},copy:{name:'ＡとＢ',left:'A',right:'B'},different:{name:'ＡとＣ',left:'A',right:'C'}};
-export const identityTargets={A:'Ａ',B:'Ｂ'};
+export const identityRecords={A:{name:'A',values:[1,2]},B:{name:'B',values:[1,2]},C:{name:'C',values:[1,3]}};
+export const identityPairs={alias:{name:'AとAへの別の入口',left:'A',right:'A'},copy:{name:'AとB',left:'A',right:'B'},different:{name:'AとC',left:'A',right:'C'}};
+export const identityTargets={A:'A',B:'B'};
 const shelf=['A','A','B','C'];
 export function identityCompare(pair){if(!Object.hasOwn(identityPairs,pair))throw new RangeError('組合せが不正です');const p=identityPairs[pair],a=identityRecords[p.left].values,b=identityRecords[p.right].values;return {same:p.left===p.right,equal:a.length===b.length&&a.every((v,i)=>v===b[i])};}
 export function identityCount(target){if(!Object.hasOwn(identityTargets,target))throw new RangeError('対象が不正です');const a=identityRecords[target].values;return {same:shelf.filter(k=>k===target).length,equal:shelf.filter(k=>identityRecords[k].values.length===a.length&&identityRecords[k].values.every((v,i)=>v===a[i])).length};}

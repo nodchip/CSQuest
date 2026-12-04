@@ -42,7 +42,7 @@ const design=measurement('今度は二つの探し方を比べる試験の支度
     const [,binary]=compare(size,'absent');
     const preparation=row.prepare==='include'?size:0;
     return [[methods.linear,linear.comparisons+'回'],[methods.binary,binary.comparisons+preparation+'回'],
-      ['揃えていないもの',[...(row.queries==='different'?['探す本']:[]),...(preparation?['棚を用意する分']:[])].join('、')||'なし']];
+      ['そろえていないもの',[...(row.queries==='different'?['探す本']:[]),...(preparation?['棚を用意する分']:[])].join('、')||'なし']];
   },
   [{queries:'same',prepare:'omit'},{queries:'different',prepare:'omit'},{queries:'same',prepare:'include'}]);
 const archive=changingConditions([counts,observed,design]);

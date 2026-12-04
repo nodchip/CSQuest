@@ -1,5 +1,5 @@
 export const hdlObserveLevel={id:'workshop-hdl-observe',number:'928',kind:'hdl-observe',name:'回路を記す巻物',tag:'ハードウェア記述言語',title:'術式と記憶の違いを確かめる',story:'二つの印を受け取る巻物を組み、出力をすぐに渡す方法と刻で記憶する方法を比べましょう。'};
-export const hdlObserveOperators={and:{name:'両方１なら１',symbol:'&'},or:{name:'どちらか１なら１',symbol:'|'},xor:{name:'異なるとき１',symbol:'^'}};
+export const hdlObserveOperators={and:{name:'両方1なら1',symbol:'&'},or:{name:'どちらか1なら1',symbol:'|'},xor:{name:'異なるとき1',symbol:'^'}};
 export const hdlObserveModes={direct:'直接出力',clocked:'刻で記憶'};
 const sequence=['a','b','clock','b','clock'];
 export function hdlObserveLogic(operator,a,b){if(!Object.hasOwn(hdlObserveOperators,operator)||![0,1].includes(a)||![0,1].includes(b))throw new RangeError('条件が不正です。');return operator==='and'?a&b:operator==='or'?a|b:a^b;}

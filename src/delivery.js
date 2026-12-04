@@ -1,7 +1,7 @@
 export const deliveryLevel = {
   id:'message-delivery', number:'10', kind:'delivery', name:'風の伝令', tag:'通信と再送',
   title:'届かない手紙',
-  story:'嵐の谷を越える伝令の魔法が不安定です。３つに分けた手紙を順番どおりに届けましょう。',
+  story:'嵐の谷を越える伝令の魔法が不安定です。3つに分けた手紙を順番どおりに届けましょう。',
 };
 
 export const fragments = ['嵐が', '近づいて', 'います'];

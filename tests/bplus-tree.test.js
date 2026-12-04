@@ -9,7 +9,7 @@ function inspect(t,expected){
   assert.equal(p.children.length,p.keys.length+1);const parts=p.children.map(c=>walk(c,depth+1));for(let i=0;i<p.keys.length;i++){assert.equal(p.keys[i],parts[i+1][0]);assert.ok(parts[i].at(-1)<p.keys[i]);}return parts.flat();}
  assert.deepEqual(walk(t.root,0),expected);assert.equal(depths.size,1);assert.equal(visited.size,Object.keys(t.pages).length);for(let i=0;i<leaves.length;i++)assert.equal(leaves[i].next,leaves[i+1]?.id??null);
 }
-test('６札の全720挿入順で B+ 木の境目・葉の連結・範囲検索を検証',()=>{
+test('6札の全720挿入順で B+ 木の境目・葉の連結・範囲検索を検証',()=>{
  for(const order of permutations(bplusKeys)){let tree=createBplusTree(),inserted=[];for(const key of order){tree=insertBplus(tree,key).tree;inserted.push(key);inspect(tree,[...inserted].sort((a,b)=>a-b));}for(let lo=0;lo<=70;lo+=10)for(let hi=lo;hi<=70;hi+=10)assert.deepEqual(findBplus(tree,lo,hi).found,bplusKeys.filter(k=>k>=lo&&k<=hi));}
 });
 test('指定した検索をすべて行い、振り返ると達成し保存から再生できる',()=>{

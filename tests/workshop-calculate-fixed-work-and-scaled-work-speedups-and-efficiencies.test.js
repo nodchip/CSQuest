@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=amdahlGustafsonAndScalingModes;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["1÷(0.2＋0.8÷4)＝2.5","4−(4−1)×0.2＝3.4","分母の基準の仕事量を区別"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["全員の仕事は同じ。100秒から40秒なら2.5倍","一人分は同じで全体は４倍。100秒から125秒なら時間比は0.80","仕事量、人数、時間、通信・待ちの条件"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["全員の仕事は同じ。100秒から40秒なら2.5倍","一人分は同じで全体は4倍。100秒から125秒なら時間比は0.80","仕事量、人数、時間、通信・待ちの条件"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

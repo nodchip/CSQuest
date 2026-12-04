@@ -52,7 +52,7 @@ async page=>{
    if(!(await choice(0).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('BFS order not saved');
    await answer([2,3,4]);await mustShow('通る道が 0、1、2 本');await check();
    await answer([0,1,3,4,2]);await mustShow('最後の分かれ道');await check();
-   await answer([1]);await mustShow('３本使う道に着いてしまいます');
+   await answer([1]);await mustShow('3本使う道に着いてしまいます');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('depth-first route counted as the shortest');
    await choice(1).click();await answer([0]);

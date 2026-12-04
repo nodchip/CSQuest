@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=usabilityAndReliabilityEvidence;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["初めて案内を使い、次の船を見つける","成功、かかった時間、助けの有無","５人中３人が助けなしで完了"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["初めて案内を使い、次の船を見つける","成功、かかった時間、助けの有無","5人中3人が助けなしで完了"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["4回中4回取得できた","4回中3回だけ予約が表示","失われた時刻・動作と再現条件"]);
 });
 

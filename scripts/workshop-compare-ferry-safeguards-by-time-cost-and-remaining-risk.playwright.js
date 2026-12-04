@@ -72,7 +72,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("待つ時間と失う見込みが同じとは限らなかったね。新しい棚が揃った日も、同じ項目を測ろう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("待つ時間と失う見込みが同じとは限らなかったね。新しい棚がそろった日も、同じ項目を測ろう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

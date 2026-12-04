@@ -1,6 +1,6 @@
 import {createRedirect,redirectComplete,restoreRedirect} from './redirection.js';
 import {pipefailThreeCreate,pipefailThreeRestore} from './pipefail-three.js';
-export const pipeStatusLevel={id:'guild-pipe-status',number:'152',kind:'pipe-status',name:'伝令の失敗を見逃さない',tag:'パイプと終了状態',title:'巻物の失敗を見つけよう',story:'記録を読む係が失敗しても、次の係が０行と報告することがあります。伝言と終了状態を調べましょう。'};
+export const pipeStatusLevel={id:'guild-pipe-status',number:'152',kind:'pipe-status',name:'伝令の失敗を見逃さない',tag:'パイプと終了状態',title:'巻物の失敗を見つけよう',story:'記録を読む係が失敗しても、次の係が0行と報告することがあります。伝言と終了状態を調べましょう。'};
 export const pipeStatusCases={normal:{name:'記録あり',source:'normal',pipefail:false},empty:{name:'空の記録',source:'empty',pipefail:false},missing:{name:'読めない記録',source:'missing',pipefail:false},guarded:{name:'読めない記録・失敗を拾う',source:'missing',pipefail:true}};
 export function pipeStatusResult(id){if(!Object.hasOwn(pipeStatusCases,id))throw new RangeError('条件が不正です。');const item=pipeStatusCases[id],failed=item.source==='missing',lines=item.source==='normal'?3:0,readerStatus=failed?1:0,counterStatus=0;return {lines,stderr:failed,readerStatus,counterStatus,pipelineStatus:item.pipefail&&readerStatus!==0?readerStatus:counterStatus};}
 export function createPipeStatusTrial(id){if(!Object.hasOwn(pipeStatusCases,id))throw new RangeError('条件が不正です。');return {id,phase:0,prediction:{lines:'',stderr:'',status:''},checked:false};}

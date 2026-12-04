@@ -5,7 +5,7 @@ import {simonCandidates} from './simon-period.js';
 import {changingConditions,measurement} from './workshop-measurements.js';
 
 const visitors={ready:'必要な札と許可がある',form:'種類が分からない札',role:'帳面を開ける係ではない'};
-const examineRequest=measurement('窓口で中身と担当の札を別々に見ます。必要な札が揃った注文と、種類や担当が違う注文を渡して、どう受付に載るか見よう。',
+const examineRequest=measurement('窓口で中身と担当の札を別々に見ます。必要な札がそろった注文と、種類や担当が違う注文を渡して、どう受付に載るか見よう。',
   [['entry','届いた注文',visitors]],({entry})=>{
     const record={count:entry==='form'?'空':2,role:entry==='role'?'visitor':'keeper'};
     const rightForm=Number.isInteger(record.count)&&record.count>0&&record.count<=5;

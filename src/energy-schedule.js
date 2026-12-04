@@ -1,5 +1,5 @@
-export const energyScheduleLevel={id:'workshop-energy-schedule',number:'1285',kind:'energy-schedule',name:'灯り炉の刻限と節約',tag:'省エネルギーとスケジューリング',title:'いつ、どの速さで灯す？',story:'精霊の炉は６単位の仕事を期限までに終える必要があります。速さと電力を変えて、６刻全体の消費を比べましょう。'};
-export const energyBases={low:{name:'稼働中の基本電力２',base:2},high:{name:'稼働中の基本電力８',base:8}};
+export const energyScheduleLevel={id:'workshop-energy-schedule',number:'1285',kind:'energy-schedule',name:'灯り炉の刻限と節約',tag:'省エネルギーとスケジューリング',title:'いつ、どの速さで灯す？',story:'精霊の炉は6単位の仕事を期限までに終える必要があります。速さと電力を変えて、6刻全体の消費を比べましょう。'};
+export const energyBases={low:{name:'稼働中の基本電力2',base:2},high:{name:'稼働中の基本電力8',base:8}};
 export const energyDeadlines=[3,6];
 export const energySpeeds=[1,2,3];
 export function energyScheduleTrace(base,deadline,speed){if(!Object.hasOwn(energyBases,base)||!energyDeadlines.includes(deadline)||!energySpeeds.includes(speed))throw new RangeError('条件が不正です。');let remaining=6,energy=0,finish=null;const rows=[];for(let tick=1;tick<=6;tick++){const active=remaining>0,power=active?energyBases[base].base+speed**3:1;remaining=Math.max(0,remaining-(active?speed:0));energy+=power;if(active&&remaining===0)finish=tick;rows.push({tick,active,power,remaining});}return {rows,energy,finish,meets:finish!==null&&finish<=deadline};}

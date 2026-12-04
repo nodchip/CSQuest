@@ -10,8 +10,8 @@ export const mixtureModelCards=[
 ];
 export const mixtureExpectationCards=[
  '観測した値に対して、源ごとの密度にその源の混合比を掛ける',
- '一番近い平均の源にだけ１を割り当て、ほかの源は必ず０とする',
- '出した値の合計で割り、一つの観測について二つの割合を合わせて１にする',
+ '一番近い平均の源にだけ1を割り当て、ほかの源は必ず0とする',
+ '出した値の合計で割り、一つの観測について二つの割合を合わせて1にする',
  '平均の近さに加え、広がりと混合比も、どちらの割合が大きいかに影響する',
 ];
 export const mixtureMaximizationCards=[
@@ -24,13 +24,13 @@ export const mixtureRepeatCards=[
  '更新した平均・分散・混合比で、観測の所属の割合を求め直す',
  '対数尤度が上がらなくなったら、あらゆる初め方の中で最良だと分かる',
  '二つの源を同じ条件から始めると、同じままになって分かれないことがある',
- '分散が０に近い一つの源を１点に置くことを防ぐため、下限を設ける方法がある',
+ '分散が0に近い一つの源を1点に置くことを防ぐため、下限を設ける方法がある',
 ];
 export const mixtureCompareCards=[
  'k-means は、学習後の平均に近い順に一つの組を出す',
  '混合モデルの所属の割合は、発光源を実際に見届けた観測記録と同じである',
  '混合モデルは、広がりや混合比も使うので、近い平均だけで決める場合と結果が変わりうる',
- '１に近い割合が出ても、二つの源という仮定が現実に合うかは別に確かめる',
+ '1に近い割合が出ても、二つの源という仮定が現実に合うかは別に確かめる',
 ];
 
 const observations=[1,1.4,1.7,2,2.3,2.6,3,4.5,5.5,7,8.5,10.5];
@@ -87,9 +87,9 @@ export function runMixtureExpectation(choice){
  const x=3.6,{responsibilities,logDensity}=mixtureEvidence(x,initial);
  const weighted=initial.map(({mean,variance,weight})=>weight*Math.exp(gaussianLogDensity(x,mean,variance)));
  return {ok:exact(choice,[0,2,3]),lines:[
-  '明るさ '+x+'。密度に混合比を掛けると、源１は '+number(weighted[0])+'、源２は '+number(weighted[1])+'。',
-  '合計 '+number(Math.exp(logDensity))+' で割ると、源１は '+number(responsibilities[0])+'、源２は '+number(responsibilities[1])+'。',
-  '平均だけを見ると源１が近いですが、源２のほうが広いので、この値での所属の割合は源２のほうが大きいです。',
+  '明るさ '+x+'。密度に混合比を掛けると、源1は '+number(weighted[0])+'、源2は '+number(weighted[1])+'。',
+  '合計 '+number(Math.exp(logDensity))+' で割ると、源1は '+number(responsibilities[0])+'、源2は '+number(responsibilities[1])+'。',
+  '平均だけを見ると源1が近いですが、源2のほうが広いので、この値での所属の割合は源2のほうが大きいです。',
   '観測ごとにこの割合を求めるのが E ステップです。',
  ]};
 }
@@ -100,7 +100,7 @@ export function runMixtureMaximization(choice){
   'E ステップで得た割合を観測ごとの重みとして使います。源ごとの重みの合計は '+updated.map(({weight})=>number(weight*observations.length)).join(' と ')+' です。',
   ...componentReport(updated),
   '重み付き平均を出し、その新しい平均からのずれの二乗を同じ重みで平均します。源の重みの合計を観測の数で割り、次の混合比にします。',
-  'これが M ステップです。２つの源について平均、分散、比率が変わりました。',
+  'これが M ステップです。2つの源について平均、分散、比率が変わりました。',
  ]};
 }
 
@@ -122,7 +122,7 @@ export function runMixtureCompare(choice){
   '同じ12件から、近い中心で分ける方法でできた中心は '+centers.map(([x])=>number(x)).join(' と ')+'。混合モデルの平均は '+components.map(c=>number(c.mean)).join(' と ')+'。',
   ...[2.1,3.4,4,8.8].map(x=>{
    const {responsibilities}=mixtureEvidence(x,components);
-   return '新しい値 '+x+'。近い中心で分ける方法は組 '+(closestCluster([x],centers)+1)+'。混合モデルの源１と源２の割合はおよそ '+
+   return '新しい値 '+x+'。近い中心で分ける方法は組 '+(closestCluster([x],centers)+1)+'。混合モデルの源1と源2の割合はおよそ '+
     responsibilities.map(number).join(' と ')+'。';
   }),
   '組の番号と源の名前は計算の目印です。混合モデルの割合は、仮定した分布から計算しています。',

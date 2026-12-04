@@ -5,7 +5,7 @@ import {simulateScroll} from './universal-scroll.js';
 const encodeNumber=value=>'1'.repeat(value)+'0';
 export function encodeMachineRows(rows){
  if(rows.some(row=>row.length!==5||row.some(value=>!Number.isSafeInteger(value)||value<0))){
-  throw new RangeError('規則の各欄には０以上の整数が必要です。');
+  throw new RangeError('規則の各欄には0以上の整数が必要です。');
  }
  return BigInt('0b1'+rows.flat().map(encodeNumber).join(''));
 }
@@ -24,7 +24,7 @@ export function decodeMachineRows(code){
 export const haltCodeCards=[
  '現在の状態、読む印、書く印、移動、次の状態の順に番号を並べる',
  '各欄を「その数だけ 1 を置き、0 で区切る」と書く',
- '先頭に１を足し、右から１、２、４と重みを倍にして、一つの数にする',
+ '先頭に1を足し、右から1、2、4と重みを倍にして、一つの数にする',
  '区切りなしで十進数の数字を並べれば、どの欄の値か必ず復元できる',
 ];
 export const haltBuildCards=[
@@ -62,7 +62,7 @@ export function runHaltCode(choice){
   const code=encodeMachineRows(rows);
   return '欄 '+rows[0].join('・')+' は '+code.toString(2)+'。番号 '+code+' から '+decodeMachineRows(code)[0].join('・')+' に戻せます。';
  });
- lines.push('区切りを消すと、１・11 と 11・１がどちらも 111 になり、元の欄を復元できません。');
+ lines.push('区切りを消すと、1・11 と 11・1がどちらも 111 になり、元の欄を復元できません。');
  return {ok:exact(choice,[0,1,2]),lines};
 }
 
@@ -88,8 +88,8 @@ export function runHaltEvidence(choice){
  const late=reductionTrace('full','late','0',5);
  const loop=simulateScroll('loop','01',1);
  return {ok:exact(choice,[1,2,3]),lines:[
-  '同じ手順と入力で、２手目は'+(early.status==='running'?'まだ実行中':'停止')+
-   '。５手目には'+(late.status==='accept'?'停止':'実行中')+'。２手だけの試行では最後の結果は分かりません。',
+  '同じ手順と入力で、2手目は'+(early.status==='running'?'まだ実行中':'停止')+
+   '。5手目には'+(late.status==='accept'?'停止':'実行中')+'。2手だけの試行では最後の結果は分かりません。',
   '別の例では、一手後の構成が最初と完全に'+(loop.status==='cycle'?'一致しました。決定性の手順なので同じ動きが続きます。':'一致するか比べます。'),
  ]};
 }

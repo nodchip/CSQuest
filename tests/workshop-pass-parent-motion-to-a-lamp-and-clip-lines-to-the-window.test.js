@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopSceneAndClipping;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
- assert.deepEqual(trials.tree.run([trials.tree.answer].flat()).plot.rows.map(r=>r[2]),["(3,0)に置く","台座の位置で反時計回りに90°回す","腕の x 方向へ２","台座の x 方向へ１"]);
+ assert.deepEqual(trials.tree.run([trials.tree.answer].flat()).plot.rows.map(r=>r[2]),["(3,0)に置く","台座の位置で反時計回りに90°回す","腕の x 方向へ2","台座の x 方向へ1"]);
  assert.deepEqual(trials.clip.run([trials.clip.answer].flat()).plot.rows.map(r=>r[2]),["0から3"]);
  assert.deepEqual(trials.order.run([trials.order.answer].flat()).plot.rows.map(r=>r[2]),["画面の座標で確認","中の部分だけ描く"]);
 });

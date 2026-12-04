@@ -1,7 +1,7 @@
 export const klmLevel={id:'guild-klm-workshop',number:'966',kind:'klm-workshop',name:'伝令の操作を見積もる',tag:'認知モデル・操作時間',title:'案内窓の操作を比べる',story:'ギルドの案内窓に、印を選ぶ方法と符を押す方法があります。操作を並べて所要時間の模型を作り、通信待ちも比べましょう。'};
 export const klmOps={M:{name:'準備',tenths:12},P:{name:'印を指す',tenths:11},K:{name:'押して離す',tenths:2},R:{name:'返事を待つ',tenths:30}};
 export const klmMethods={menu:'二つの印を順に選ぶ',keys:'二つの符を順に押す'};
-export const klmModes={fast:'返事待ちなし',slow:'符の方法だけ返事に３秒待つ'};
+export const klmModes={fast:'返事待ちなし',slow:'符の方法だけ返事に3秒待つ'};
 export function klmSequence(mode,method){if(!Object.hasOwn(klmModes,mode)||!Object.hasOwn(klmMethods,method))throw new RangeError('条件が不正です。');return method==='menu'?['M','P','K','P','K']:mode==='fast'?['M','K','K']:['M','K','K','R'];}
 export function klmTime(ops){if(!Array.isArray(ops)||ops.some(x=>!Object.hasOwn(klmOps,x)))throw new RangeError('操作が不正です。');return ops.reduce((n,x)=>n+klmOps[x].tenths,0);}
 export const klmKeys=['fast:menu','fast:keys','slow:menu','slow:keys'];

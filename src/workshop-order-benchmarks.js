@@ -7,12 +7,12 @@ const trials=changingConditions([
       const small=orders==='small'?9:1,large=10-small;
       return [['小さな品',small+'件'],['大きな品',large+'件'],['甲',(small+6*large)+'拍'],['乙',(4*small+2*large)+'拍']];
     },[{orders:'small'},{orders:'large'}]),
-  measurement('同じ探し物を四組で比べられるよう、支度を確かめます。別々の品を探す場合や、一方だけを先に動かす場合では、どこが揃わないかな。',
+  measurement('同じ探し物を四組で比べられるよう、支度を確かめます。別々の品を探す場合や、一方だけを先に動かす場合では、どこがそろわないかな。',
     [['items','探し物',{different:'甲と乙で別の品を探す',same:'甲と乙で同じ品を探す'}],
       ['order','動かす順',{fixed:'毎回、甲を先に動かす',alternate:'甲と乙を交互に先に動かす'}]],
     ({items,order})=>{
       const first=Array.from({length:4},(_,i)=>order==='alternate'&&i%2===1?'乙':'甲');
-      return [['比べる探し物',items==='same'?'同じ探し物に揃えた':'同じ探し物ではない'],
+      return [['比べる探し物',items==='same'?'同じ探し物にそろえた':'同じ探し物ではない'],
         ['毎回先に動く方',first.join('、')],
         ['順の点検',first.filter(name=>name==='乙').length===2?'両方を二回ずつ先に動かした':'先に動く道具が一方に偏る']];
     },[{items:'different',order:'fixed'},{items:'same',order:'fixed'},{items:'same',order:'alternate'}]),

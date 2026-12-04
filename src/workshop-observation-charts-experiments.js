@@ -36,7 +36,7 @@ function histogram(counts, overlaps = false) {
       ctx.strokeStyle = paper;
       ctx.strokeRect(left, baseline - height, 119, height);
       ctx.fillText(count + '件', left + 39, baseline - height - 6);
-      ctx.fillText(i === 0 ? (overlaps ? '０以上４以下' : '０以上４未満') : '４以上８以下', left + 17, 164);
+      ctx.fillText(i === 0 ? (overlaps ? '0以上4以下' : '0以上4未満') : '4以上8以下', left + 17, 164);
     });
   });
 }
@@ -121,23 +121,23 @@ const maps = changingConditions([
         ['場所どうしの関係', settings.dataset === 'cargo' ? '受け取り所の位置は帳面にない' :
           settings.diagram === 'map' ? '北西の東隣は北東' : '数の順からは東隣を読めない']];
     }, [{dataset:'heat',diagram:'map'},{dataset:'heat',diagram:'ranks'},{dataset:'cargo',diagram:'ranks'}],
-    settings => settings.diagram === 'ranks' ? bars(ordered(posted(settings.dataset)).map(({key,heat}) => [key,heat]), 9,'数が大きい順。棒はどれも０から描く') :
+    settings => settings.diagram === 'ranks' ? bars(ordered(posted(settings.dataset)).map(({key,heat}) => [key,heat]), 9,'数が大きい順。棒はどれも0から描く') :
       settings.dataset === 'heat' ? heatMap(places,'観測場所の方角と、測ったぬくもり') : undefined),
-  measurement('南西の知らせが二度届き、北東は測れなかったとのことです。南東は０と実際に測っています。そのまま数える場合と、写しを一枚にまとめ、測れなかった印を残す場合で、掲示に入る数を比べよう。',
-    [['clean','受け取った札の扱い',{raw:'写しも数え、測れないときは０を書く',edited:'写しは一枚にし、未測定を記す'}]],
+  measurement('南西の知らせが二度届き、北東は測れなかったとのことです。南東は0と実際に測っています。そのまま数える場合と、写しを一枚にまとめ、測れなかった印を残す場合で、掲示に入る数を比べよう。',
+    [['clean','受け取った札の扱い',{raw:'写しも数え、測れないときは0を書く',edited:'写しは一枚にし、未測定を記す'}]],
     ({clean}) => {
       const records = [...places.map(place => ({...place, heat: {北西:4,北東:null,南西:6,南東:0}[place.key]})), places[2]];
       const rows = clean === 'raw' ? records.map(row => ({...row, heat:row.heat??0})) :
         [...new Map(records.map(row => [row.key,row])).values()];
-      return [['札の数',rows.length+'枚'],['０と記した場所',rows.filter(row => row.heat === 0).map(row=>row.key).join('、')],
+      return [['札の数',rows.length+'枚'],['0と記した場所',rows.filter(row => row.heat === 0).map(row=>row.key).join('、')],
         ['未測定と記した場所',rows.filter(row => row.heat === null).map(row=>row.key).join('、') || 'なし']];
     }, [{clean:'raw'},{clean:'edited'}]),
-  measurement('北東は未測定で、南東では０を測りました。北東を空白にする掲示と、未測定と書く掲示を作り比べよう。',
+  measurement('北東は未測定で、南東では0を測りました。北東を空白にする掲示と、未測定と書く掲示を作り比べよう。',
     [['label','未測定の札の書き方',{blank:'数も文字も書かない',written:'未測定と書く'}]],
-    ({label}) => [['北東の表示',label === 'blank' ? '空白' : '未測定'],['南東の表示','０']],
+    ({label}) => [['北東の表示',label === 'blank' ? '空白' : '未測定'],['南東の表示','0']],
     [{label:'blank'},{label:'written'}],
     ({label}) => heatMap(places.map(place=>({...place,heat:{北西:4,北東:label === 'written' ? null : '',南西:6,南東:0}[place.key]})),
-      '北東は未測定。南東は測って０だった')),
+      '北東は未測定。南東は測って0だった')),
   measurement('掲示を拡大したり、月初の札だけに絞ったり、南東だけを読み直したりできます。表示を切り替えても、元の帳面の数は変わらないか確かめよう。',
     views, ({month,window,chosen}) => {
       const visible = shownReports(month, window);
@@ -168,7 +168,7 @@ const readings = [3,3,3,8,3,3,3,3].map((value,i)=>[i+1,value]);
 const rain = [0,0,2,5,3,1,0,0];
 const waterByRain = readings.map(([,value],i)=>[rain[i],value]);
 const notices = [['上流',4],['中州',2],['下流',6]];
-const bins = ['edge','ちょうど４の値',{once:'４以上の側に入れる',twice:'両側に入れる'}];
+const bins = ['edge','ちょうど4の値',{once:'4以上の側に入れる',twice:'両側に入れる'}];
 const bucketed = edge => {
   const values = [2,2,3,4,5,8];
   return [values.filter(value=>value < 4 || (value === 4 && edge === 'twice')),
@@ -199,13 +199,13 @@ const river = changingConditions([
       count:()=>histogram([readings.filter(([,b])=>b<4).length,readings.filter(([,b])=>b>=4).length]),
       stations:()=>bars(notices,8,'番所ごとの知らせの数'),
     })[chart]()),
-  measurement('６枚の水位札を、０から４までと、４から８までの箱に分けます。値が４の札を両方に入れた場合と、後ろの箱だけに入れた場合を比べよう。８の札は後ろの箱に入れます。',
+  measurement('6枚の水位札を、0から4までと、4から8までの箱に分けます。値が4の札を両方に入れた場合と、後ろの箱だけに入れた場合を比べよう。8の札は後ろの箱に入れます。',
     [bins], ({edge}) => {
       const [low,high] = bucketed(edge);
       return [['前の箱',low.length+'件'],['後ろの箱',high.length+'件'],['二つの箱で数えた札',low.length+high.length+'件']];
     }, [{edge:'twice'},{edge:'once'}], ({edge})=>histogram(bucketed(edge).map(bin=>bin.length), edge === 'twice')),
-  measurement('８刻分の水位から、掲示に残す点を選びます。全部残す、１刻おきに残す、４刻ずつ区切って低い点と高い点を残す、の三通りを比べよう。短い掲示でも増水の刻が分かるかな。',
-    [['thin','残し方',{all:'全部残す',skip:'１・３・５・７刻の点を残す',peaks:'４刻ごとに最低と最高を残す'}]],
+  measurement('8刻分の水位から、掲示に残す点を選びます。全部残す、1刻おきに残す、4刻ずつ区切って低い点と高い点を残す、の三通りを比べよう。短い掲示でも増水の刻が分かるかな。',
+    [['thin','残し方',{all:'全部残す',skip:'1・3・5・7刻の点を残す',peaks:'4刻ごとに最低と最高を残す'}]],
     ({thin:method}) => {
       const selected = thin(method);
       const peak = Math.max(...selected.map(([,height])=>height));
@@ -229,7 +229,7 @@ const archive = {
   table: {rows:[['門',8],['橋',5]],unit:'箱'},
   nested: {shelf:{top:['薬草'],bottom:['道具']}},
   route: {trail:[[1,2],[2,3]],origin:'門',unit:'歩'},
-  image: {pixels:[[0,1],[1,0]],origin:'橋',unit:'１ます'},
+  image: {pixels:[[0,1],[1,0]],origin:'橋',unit:'1ます'},
   series: {measurements:[[1,0,[3,5]],[2,0,[4,6]]],axes:['時刻','高さ','地点'],unit:'目盛り'},
 };
 const fieldsInJapanese = {

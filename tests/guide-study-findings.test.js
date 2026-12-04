@@ -16,7 +16,7 @@ test('複数の分類、テーマに合わない経験、記録をもとにし�
  assert.equal(findingTrials.persona.run([2]).ok,false);
 });
 
-test('記録Ａ、Ｂをもとにテーマを考え、見直しには合わない記録も含める',()=>{
+test('記録A、Bをもとにテーマを考え、見直しには合わない記録も含める',()=>{
  const theme=findingNotesMarkup('hci-findings-theme');
  for(const note of [studyNotes.a,studyNotes.b])assert.ok(theme.includes(note.quote));
  assert.ok(!theme.includes(studyNotes.d.quote));

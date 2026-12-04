@@ -1,7 +1,7 @@
 import {aliasRun} from './pointer-constraints.js';
 export const callEffectLevel={id:'workshop-call-effects-cache',number:'1183',kind:'call-effects-cache',name:'見えない工房と箱の札',tag:'呼出しの効果と最適化',title:'呼出しを挟んだ読み直し',story:'精霊は別の工房へ仕事を頼みます。相手の工房が何を変えるかによって、手元の箱を読み直す必要があるか調べましょう。'};
 export const callContracts={unknown:{name:'効果が分からない',effects:['none','A','B'],needed:['none:reuse','A:reuse','A:reload'],decision:'reload'},protect:{name:'箱 A を変えない保証',effects:['none','B'],needed:['B:reuse'],decision:'reuse'},readonly:{name:'両方の箱を変えない保証',effects:['none'],needed:['none:reuse'],decision:'reuse'}};
-export const callEffects={none:'何も書き換えない',A:'箱 A を９に書き換える',B:'箱 B を９に書き換える'};
+export const callEffects={none:'何も書き換えない',A:'箱 A を9に書き換える',B:'箱 B を9に書き換える'};
 export const callStrategies={reuse:'前の値を使う',reload:'箱 A を読み直す'};
 export function callResult(contract,effect,strategy){if(!Object.hasOwn(callContracts,contract)||!callContracts[contract].effects.includes(effect)||!Object.hasOwn(callStrategies,strategy))throw new RangeError('条件が不正です');const r=effect==='none'?{before:3,after:3,reused:3}:aliasRun('branch',effect);return {before:r.before,original:r.after,optimized:strategy==='reuse'?r.reused:r.after,match:r.after===(strategy==='reuse'?r.reused:r.after)};}
 export function callCreate(){return {selected:'unknown',effect:'none',strategy:'reuse',trials:Object.fromEntries(Object.keys(callContracts).map(k=>[k,{seen:[],decision:null,checked:false}])),answer:null,answerChecked:false};}

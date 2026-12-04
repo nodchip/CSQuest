@@ -1,5 +1,5 @@
 export const ifcWorkshopLevel={id:'castle-ifc-workshop',number:'1156',kind:'ifc-workshop',name:'秘密を守る掲示の仕組み',tag:'情報フロー・暗黙の流れ',title:'秘密の影響を門で止める',story:'城の掲示板は公開の札だけを表示したいそうです。二つの秘密で実行し、門の規則を組み合わせて違いを確かめましょう。'};
-export const ifcPrograms={public:'公開の札を表示',direct:'秘密の札を直接表示',branch:'秘密に応じて０か１を表示',equal:'秘密に応じて分岐するが、両方とも０を表示'};
+export const ifcPrograms={public:'公開の札を表示',direct:'秘密の札を直接表示',branch:'秘密に応じて0か1を表示',equal:'秘密に応じて分岐するが、両方とも0を表示'};
 export const ifcPolicies={none:'門なし',explicit:'値に付いた秘密だけを止める',pc:'分岐条件も考慮する門'};
 export function ifcRun(program,policy,secret,pub){if(!Object.hasOwn(ifcPrograms,program)||!Object.hasOwn(ifcPolicies,policy)||![0,1].includes(secret)||![0,1].includes(pub))throw new RangeError('条件が不正です');if(policy!=='none'&&program==='direct')return {kind:'blocked',value:null};if(policy==='pc'&&['branch','equal'].includes(program))return {kind:'blocked',value:null};return {kind:'shown',value:program==='public'?pub:program==='direct'?secret:program==='branch'?secret:0};}
 export function ifcCompare(program,policy,pub){const runs=[0,1].map(secret=>ifcRun(program,policy,secret,pub));return {runs,same:runs[0].kind===runs[1].kind&&runs[0].value===runs[1].value};}

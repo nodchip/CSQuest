@@ -16,7 +16,7 @@ export function fabricationExecute(s,action){
  }else{
   if(!/^column:[0-2]$/.test(action))throw new RangeError('この台で使う操作を選びましょう。');
   const i=Number(action.slice(-1)),next=s.heights[i]+(s.id==='add'?1:-1);
-  if(next<0||next>3)throw new RangeError('この模型の高さは０から３までです。');s.heights[i]=next;
+  if(next<0||next>3)throw new RangeError('この模型の高さは0から3までです。');s.heights[i]=next;
  }
  return s;
 }

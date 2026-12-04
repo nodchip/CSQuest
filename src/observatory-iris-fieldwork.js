@@ -65,7 +65,7 @@ export function runFlowerFeatures(choice){
 export function runFlowerSplit(choice){
  const groups=irisPartition(),labels={train:'訓練',validation:'検証',test:'テスト'};
  return {ok:choice.length===3&&choice.every((answer,index)=>answer===index),lines:[
-  ...Object.entries(groups).map(([key,rows])=>labels[key]+'は '+rows.length+' 件。２種類から '+rows.length/2+' 件ずつ取ります。'),
+  ...Object.entries(groups).map(([key,rows])=>labels[key]+'は '+rows.length+' 件。2種類から '+rows.length/2+' 件ずつ取ります。'),
   'どの候補にも同じ訓練・検証用の記録を使います。結果を比べて方法を固定してから、テスト用を開きます。',
  ]};
 }
@@ -99,7 +99,7 @@ export function runFlowerMetrics(choice){
   '正解率 '+score.correct+' / '+m.total+'、誤り率 '+(score.fp+score.fn)+' / '+m.total+'、適合率 '+score.tp+
    ' / '+(score.tp+score.fp)+'、再現率 '+score.tp+' / '+(score.tp+score.fn)+'。',
   '訓練で使った記録に戻ると '+trainingCorrect+' / '+train.length+' 件正解。近くの例を探すときに同じ記録を参照できるので、テストとは意味が違います。',
-  'すべてヴァーシカラーとする方式の正解率は '+Math.round(baseline.accuracy*100)+'％。陽性と予測した件数が０なので、適合率は定義できません。',
+  'すべてヴァーシカラーとする方式の正解率は '+Math.round(baseline.accuracy*100)+'％。陽性と予測した件数が0なので、適合率は定義できません。',
  ]};
 }
 
@@ -109,7 +109,7 @@ export function runFlowerLeak(choice){
  }));
  return {ok:exact(choice,[0,1,3]),lines:[
   ...reports.map(({method,before,after})=>(method==='train'?'訓練だけを使う':'訓練とテストを混ぜる')+
-   '方式。テスト１件の測定値を変えると、長さの基準となる平均は '+decimal(before.means[0])+' → '+decimal(after.means[0])+' mm。'),
+   '方式。テスト1件の測定値を変えると、長さの基準となる平均は '+decimal(before.means[0])+' → '+decimal(after.means[0])+' mm。'),
   'テストを混ぜると、評価する記録が変換基準に影響します。',
   'ここでは公開済みの100件を固定して分けました。将来の花の成績は、別に測定して確認する必要があります。',
  ]};

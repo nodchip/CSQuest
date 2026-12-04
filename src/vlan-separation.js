@@ -1,5 +1,5 @@
 export const vlanLevel={id:'forest-vlan-separation',number:'274',kind:'vlan-separation',name:'二色に分ける中継器',tag:'VLAN と転送範囲',title:'伝令の届く範囲を分けよう',story:'一台の中継器の口を二つの組に分け、伝令の届く範囲を調べます。'};
-export const vlanActions={ac:'ＡからＣへ送る',ba:'ＢからＡへ送る',toggle:'Ｃの組を切り替える'};
+export const vlanActions={ac:'AからCへ送る',ba:'BからAへ送る',toggle:'Cの組を切り替える'};
 export function vlanRun(history){
  if(!Array.isArray(history)||history.length>40||!history.every(a=>Object.hasOwn(vlanActions,a)))throw new RangeError('操作が不正です。');
  let cGroup='blue',table={blue:{},red:{}},stage=0;const events=[];

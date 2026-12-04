@@ -1,5 +1,5 @@
 export const loopGraphLevel={id:'forest-loop-graph',number:'1284',kind:'loop-graph',name:'戻った道のつながり',tag:'地図と位置の修正',title:'ずれた道をどう直す？',story:'人形が霧の中で歩いた道の記録と、前に見た目印の記録が食い違いました。手がかりを組み合わせ、位置の見積もりを比べましょう。'};
-export const loopCandidates={return:{name:'候補Ａ：始点との差は０',z:0},other:{name:'候補Ｂ：始点との差は0.6',z:0.6}};
+export const loopCandidates={return:{name:'候補A：始点との差は0',z:0},other:{name:'候補B：始点との差は0.6',z:0.6}};
 export const loopMethods={odometry:'移動記録だけ',endpoint:'途中を固定し終点だけ修正',joint:'途中と終点を一緒に修正'};
 export function loopGraphSolve(candidate,method){if(!Object.hasOwn(loopCandidates,candidate)||!Object.hasOwn(loopMethods,method))throw new RangeError('条件が不正です。');const z=loopCandidates[candidate].z;let x1,x2;if(method==='odometry'){x1=1;x2=0.2;}else if(method==='endpoint'){x1=1;x2=(0.2+z)/2;}else{x1=1+(z-0.2)/3;x2=0.2+2*(z-0.2)/3;}const residuals=[x1-1,x2-x1+0.8,x2-z],cost=residuals.reduce((a,x)=>a+x*x,0);return {x1,x2,z,residuals,cost};}
 export function loopGraphCreate(){return {candidate:'return',method:'odometry',seen:[],shown:null,reflection:null};}

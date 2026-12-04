@@ -1,14 +1,14 @@
 import {changingConditions,measurement,playEvents} from './workshop-measurements.js';
 
 const tell=measurement('一つの刻には、一人の声だけを聞き取れる塔です。何人も同じ刻に声を出すと、どの知らせも聞き取れません。誰も送らない時、一人の時、二人の時を試そう。',
- [['count','同じ刻に送る人',{none:'誰も送らない',one:'Ａだけ',two:'ＡとＢが同時に送る'}]],
+ [['count','同じ刻に送る人',{none:'誰も送らない',one:'Aだけ',two:'AとBが同時に送る'}]],
  ({count})=>{
-  const senders={none:[],one:['Ａ'],two:['Ａ','Ｂ']}[count];
-  return [['送った人',senders.join('と')||'なし'],['塔が聞き取れたか',senders.length===1?'Ａが届いた':senders.length===0?'その刻は空いた':'声が重なった']];
+  const senders={none:[],one:['A'],two:['A','B']}[count];
+  return [['送った人',senders.join('と')||'なし'],['塔が聞き取れたか',senders.length===1?'Aが届いた':senders.length===0?'その刻は空いた':'声が重なった']];
  },[{count:'none'},{count:'one'},{count:'two'}]);
 const retry={
  prompt:'くじに当たった刻だけ知らせを出し、返事が来たら帳面から札を外します。返事が来なかった場合に札を残せるか、届いた場合と比べよう。',
- controls:{win:'くじに当たり１通送る',ack:'届いたという返事を受け取る',loss:'返事がないまま次の刻へ進む',clear:'残りの札を捨てる',reset:'一通持っている時へ戻る'},
+ controls:{win:'くじに当たり1通送る',ack:'届いたという返事を受け取る',loss:'返事がないまま次の刻へ進む',clear:'残りの札を捨てる',reset:'一通持っている時へ戻る'},
  start:()=>({sent:false,card:true,outcome:'次のくじを待つ'}),
  send(state,action){
   if(action==='reset')return {sent:false,card:true,outcome:'次のくじを待つ',note:'はじめの刻へ戻った。'};
@@ -39,7 +39,7 @@ const tally=(count,faces)=>{
  return [['空いた組',idle],['一人だけ送った組',one],['二人以上送った組',collided],
   ['全部のくじの組',total],['届いた割合',(100*one/total).toFixed(2)+'％']];
 };
-const two=measurement('いつもＡとＢに一通ずつあります。二枚の札から一枚引き、当たりなら送ります。別々に引いた場合と、二人で一枚の札を見て一緒に送ると決めた場合で、届けられる組を比べよう。',
+const two=measurement('いつもAとBに一通ずつあります。二枚の札から一枚引き、当たりなら送ります。別々に引いた場合と、二人で一枚の札を見て一緒に送ると決めた場合で、届けられる組を比べよう。',
  [['draw','くじの引き方',{each:'それぞれ一枚引く',shared:'同じ一枚を二人で見る'}]],
  ({draw})=>draw==='each'?tally(2,2):[['空いた組',1],['一人だけ送った組',0],
   ['二人以上送った組',1],['全部のくじの組',2],['届いた割合','0.00％']],
@@ -53,22 +53,22 @@ function scheduled(load,share){
   const old=waiting[i]>0?i:share?waiting.findIndex(n=>n>0):-1;
   if(old===-1)return '空き';
   waiting[old]--;
-  return 'ＡＢＣＤ'[old];
+  return 'ABCD'[old];
  });
 }
-const full=measurement('Ａ・Ｂ・Ｃ・Ｄに一刻ずつ順番を渡します。全員が一通持つ日と、ＡとＢだけが持つ日を試そう。空いた刻が分かるよう、誰が送ったか控えます。',
- [['load','知らせを持つ人',{all:'４人とも一通',first:'ＡとＢだけ一通'}]],
+const full=measurement('A・B・C・Dに一刻ずつ順番を渡します。全員が一通持つ日と、AとBだけが持つ日を試そう。空いた刻が分かるよう、誰が送ったか控えます。',
+ [['load','知らせを持つ人',{all:'4人とも一通',first:'AとBだけ一通'}]],
  ({load})=>{
   const slots=scheduled(load==='all'?[1,1,1,1]:[1,1,0,0],false);
   return [['各刻に送った人',slots.join('、')],['届いた知らせ',slots.filter(n=>n!=='空き').length+'通']];
  },[{load:'all'},{load:'first'}]);
-const uneven=measurement('Ａだけが三通持ち、ほかの係には知らせがありません。一人ずつ持つ刻を固定する場合と、持ち主が空けた刻をＡが使えると決めた場合を比べよう。',
+const uneven=measurement('Aだけが三通持ち、ほかの係には知らせがありません。一人ずつ持つ刻を固定する場合と、持ち主が空けた刻をAが使えると決めた場合を比べよう。',
  [['rule','送り方',{fixed:'持ち主が空けるとそのまま',shared:'空いた刻は待っている人に渡す'}]],
  ({rule})=>{
   const slots=scheduled([3,0,0,0],rule==='shared');
-  return [['各刻に送った人',slots.join('、')],['Ａが送れた数',slots.filter(n=>n==='Ａ').length+'通']];
+  return [['各刻に送った人',slots.join('、')],['Aが送れた数',slots.filter(n=>n==='A').length+'通']];
  },[{rule:'fixed'},{rule:'shared'}]);
-const plan=measurement('四刻に四人で送る案を決めます。決まった順で送るなら、塔と四人の時計は揃っていますか。時計がずれた時と、Ａだけ待つ時に空いた刻を使えるかも調べよう。',
+const plan=measurement('四刻に四人で送る案を決めます。決まった順で送るなら、塔と四人の時計はそろっていますか。時計がずれた時と、Aだけ待つ時に空いた刻を使えるかも調べよう。',
  [['clock','塔と使いの時計',{same:'そろっている',shift:'使いの一人だけずれている'}],
   ['rule','使わない刻',{fixed:'空いたままにする',shared:'待つ人に渡す'}]],
  ({clock,rule})=>{

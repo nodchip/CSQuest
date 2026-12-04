@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence";
- const trials=[[[["run"],"返事が揃うまで 2分"],[["plan:main","run"],"返事が揃うまで 8分"],[["mode:parallel","run"],"返事が揃うまで 6分"],[["plan:everything","run"],"返事が揃うまで 20分"]],[[["run"],"今回の机は未確認"],[["evidence:new","run"],"幅や操作はまだ試していない"],[["evidence:full","run"],"今回の印で幅と操作も試した"]]];
+ const trials=[[[["run"],"返事がそろうまで 2分"],[["plan:main","run"],"返事がそろうまで 8分"],[["mode:parallel","run"],"返事がそろうまで 6分"],[["plan:everything","run"],"返事がそろうまで 20分"]],[[["run"],"今回の机は未確認"],[["evidence:new","run"],"幅や操作はまだ試していない"],[["evidence:full","run"],"今回の印で幅と操作も試した"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

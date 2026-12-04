@@ -1,5 +1,5 @@
-export const deadWritesLevel={id:'workshop-dead-writes',number:'207',kind:'dead-writes',name:'精霊の手順を軽く',tag:'生存変数と不要な書込み',title:'結果を変えずに札を外そう',story:'精霊の道具には３枚の命令札があります。最後に届ける数を変えずに、必要のない書込みを２枚外しましょう。'};
-export const writeCards={a:{label:'札 A：x に１を書く',variable:'x',value:1},b:{label:'札 B：y に２を書く',variable:'y',value:2},c:{label:'札 C：x に３を書く',variable:'x',value:3}};
+export const deadWritesLevel={id:'workshop-dead-writes',number:'207',kind:'dead-writes',name:'精霊の手順を軽く',tag:'生存変数と不要な書込み',title:'結果を変えずに札を外そう',story:'精霊の道具には3枚の命令札があります。最後に届ける数を変えずに、必要のない書込みを2枚外しましょう。'};
+export const writeCards={a:{label:'札 A：x に1を書く',variable:'x',value:1},b:{label:'札 B：y に2を書く',variable:'y',value:2},c:{label:'札 C：x に3を書く',variable:'x',value:3}};
 export const writeCases={x:{name:'x を届ける',variable:'x'},y:{name:'y を届ける',variable:'y'}};
 export function runWrites(id,removed){if(!Object.hasOwn(writeCases,id)||!Array.isArray(removed)||new Set(removed).size!==removed.length||!removed.every(k=>Object.hasOwn(writeCards,k)))throw new RangeError('試行か札が不正です。');const values={x:0,y:0};for(const [key,card] of Object.entries(writeCards))if(!removed.includes(key))values[card.variable]=card.value;return values[writeCases[id].variable];}
 export function writesCorrect(id,removed){return removed.length===2&&runWrites(id,removed)===runWrites(id,[]);}

@@ -12,7 +12,7 @@ test('同じ村番号になっても村名が違えば関数従属性が破れ�
  assert.equal(runParcelCounterexample([3]).ok,false);
 });
 
-test('全32通りの出発点を２行が等しい列の全パターンで意味論から照合する',()=>{
+test('全32通りの出発点を2行が等しい列の全パターンで意味論から照合する',()=>{
  const masks=Array.from({length:32},(_,i)=>i);
  const covers=(a,b)=>(a&b)===b;
  for(const rules of [parcelRules,...parcelCovers]){
@@ -43,7 +43,7 @@ test('正準被覆は同じ閉包を導き、不要な列や左辺の重複を�
  assert.equal(results[2].hasExtraneous,true);
 });
 
-test('５段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
+test('5段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
  const id='valley-ledger-keys',steps=newEntrances[id].scenarios;
  const trials=[runParcelCounterexample,runParcelClosure,runParcelKeys,runParcelReference,runParcelCover];
  assert.equal(steps.length,trials.length);

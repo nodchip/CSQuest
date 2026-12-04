@@ -1,4 +1,4 @@
-export const presortLevel={id:'archive-presort-duplicates',number:'694',kind:'presort-duplicates',name:'重なる印と整列の魔法',tag:'事前整列と問題の簡約',title:'重複した印を見つけよう',story:'鑑定士の５枚の札から、同じ数字を探します。すべての組を比べる方法と、並べ直して隣だけを見る方法を試しましょう。'};
+export const presortLevel={id:'archive-presort-duplicates',number:'694',kind:'presort-duplicates',name:'重なる印と整列の魔法',tag:'事前整列と問題の簡約',title:'重複した印を見つけよう',story:'鑑定士の5枚の札から、同じ数字を探します。すべての組を比べる方法と、並べ直して隣だけを見る方法を試しましょう。'};
 export const presortValues=[4,1,3,1,2];
 export const presortPairs=Array.from({length:5},(_,i)=>Array.from({length:4-i},(_,j)=>[i,i+j+1])).flat();
 export const bubblePairs=Array.from({length:4},(_,pass)=>Array.from({length:4-pass},(_,i)=>[i,i+1])).flat();

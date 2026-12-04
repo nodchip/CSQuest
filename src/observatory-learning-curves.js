@@ -2,7 +2,7 @@ import {drawQuestChart} from './quest-chart.js';
 import {evaluateIrisCurve,irisCurveSizes} from './iris-curve.js';
 import {fitLampLine} from './observatory-lamp-regression.js';
 
-const modelNames={constant:'一定の値',line:'直線',nearest:'１近傍'};
+const modelNames={constant:'一定の値',line:'直線',nearest:'1近傍'};
 const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
 const points=offset=>[0,1,2,3].map(x=>({x,y:2*x+(x===1?offset:0)}));
 const modelsFor=rows=>{
@@ -17,7 +17,7 @@ const mse=(rows,predict)=>mean(rows.map(({x,y})=>(predict(x)-y)**2));
 
 export const curveFitCards=[
  'どこでも同じ値しか返せないと、時間による変化を表しにくい',
- '一番近い１件を使う方法が訓練に全部当たれば、別の観測にも必ず当たる',
+ '一番近い1件を使う方法が訓練に全部当たれば、別の観測にも必ず当たる',
  '訓練の誤差と、別に作った記録での誤差を比べると、当てはまりすぎを見つけられる',
  '違う時刻で別々の値を返せる方法は、一定の値や直線より細かく変化できる',
 ];
@@ -29,7 +29,7 @@ export const curveBiasCards=[
 ];
 export const curveSamplesCards=[
  '訓練と検証の両方の成績を、訓練の件数ごとに比べる',
- '１近傍の訓練が毎回100％なので、検証の成績は比べなくてよい',
+ '1近傍の訓練が毎回100％なので、検証の成績は比べなくてよい',
  '同じ件数でも、訓練に選ぶ記録が違えば検証の成績は変わりうる',
  '新しい手本を増やすと、検証での正解率が上がることも、変わらないこともある',
 ];
@@ -69,15 +69,15 @@ const percent=value=>Math.round(100*value)+'％';
 
 export function runCurveFit(choice){
  return {ok:exact(choice,[0,2,3]),lines:[
-  '時間０・１・２・３の観測は 0・3・4・6。別の測定では 0・2・4・6 でした。',
+  '時間0・1・2・3の観測は 0・3・4・6。別の測定では 0・2・4・6 でした。',
   ...comparisonForCurve().map(row=>modelNames[row.key]+'。訓練の平均二乗誤差 '+shown(row.train)+'、別の測定で '+shown(row.validation)+'。'),
-  '１近傍は、訓練に使った時刻ではその値をそのまま使えます。別の測定では、訓練での最小誤差の順と変わります。',
+  '1近傍は、訓練に使った時刻ではその値をそのまま使えます。別の測定では、訓練での最小誤差の順と変わります。',
  ]};
 }
 
 export function runCurveBias(choice){
  return {ok:exact(choice,[0,1,3]),lines:[
-  '時刻１で本来の値は２。この例では、訓練の時刻１の観測だけが１または３になり、どちらも同じ割合で起きます。',
+  '時刻1で本来の値は2。この例では、訓練の時刻1の観測だけが1または3になり、どちらも同じ割合で起きます。',
   ...explainCurveError().map(row=>modelNames[row.key]+'。二つの訓練からの予測は '+row.outputs.map(shown).join('・')+
    '。バイアスの二乗 '+shown(row.biasSquared)+'、分散 '+shown(row.variance)+'、新しい測定との平均二乗誤差 '+shown(row.expected)+'。'),
   '新しい測定の雑音を ±0.5 とすると、雑音の分散は0.25。新しい測定との平均二乗誤差は、バイアスの二乗・分散・0.25の和です。',
@@ -89,9 +89,9 @@ export function runCurveSamples(choice){
  const other=curveSampleSeries('threshold');
  const back=curveSampleSeries('nearest','back').find(row=>row.n===8);
  return {ok:exact(choice,[0,2,3]),plot,lines:[
-  ...plot.map((row,index)=>row.n+' 件。１近傍は訓練 '+percent(row.training)+'、検証 '+percent(row.validation)+
+  ...plot.map((row,index)=>row.n+' 件。1近傍は訓練 '+percent(row.training)+'、検証 '+percent(row.validation)+
    '。長さの境界は訓練 '+percent(other[index].training)+'、検証 '+percent(other[index].validation)+'。'),
-  '８件を別の順で選ぶと、１近傍の検証は '+percent(plot[1].validation)+' から '+percent(back.validation)+' に変わりました。',
+  '8件を別の順で選ぶと、1近傍の検証は '+percent(plot[1].validation)+' から '+percent(back.validation)+' に変わりました。',
  ]};
 }
 
@@ -105,7 +105,7 @@ export function runCurveManage(choice){
 
 export function drawLearningCurve(report,plot){
  drawQuestChart(report,{
-  caption:'１近傍の学習曲線。横軸は訓練の件数、縦軸は正解率（％）。実線は訓練、破線は検証。',
+  caption:'1近傍の学習曲線。横軸は訓練の件数、縦軸は正解率（％）。実線は訓練、破線は検証。',
   ticks:[0,20,40,60].map(value=>[value/60,value]),
   series:[
    {points:plot.map(row=>[row.n/60,row.training]),color:'#24598c',dash:[]},

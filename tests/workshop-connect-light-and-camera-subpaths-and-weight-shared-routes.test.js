@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopBidirectionalTransport;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.join.run([trials.join.answer].flat()).plot.rows.map(r=>r[2]),["A","B","途中で遮られないか調べる"]);
- assert.deepEqual(trials.weights.run([trials.weights.answer].flat()).plot.rows.map(r=>r[2]),["１","１"]);
+ assert.deepEqual(trials.weights.run([trials.weights.answer].flat()).plot.rows.map(r=>r[2]),["1","1"]);
  assert.deepEqual(trials.check.run([trials.check.answer].flat()).plot.rows.map(r=>r[2]),["見る側だけでは偏りやばらつきが出ないか","密度を同じ尺度で比べたか"]);
 });
 

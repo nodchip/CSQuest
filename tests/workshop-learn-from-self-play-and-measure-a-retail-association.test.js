@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.selfplay.run([trials.selfplay.answer].flat()).plot.rows.map(r=>r[2]),["終局の結果と途中の探索","有望な手と局面の評価"]);
  assert.deepEqual(trials.baskets.run([trials.baskets.answer].flat()).plot.rows.map(r=>r[4]),["49","2"]);
- assert.deepEqual(trials.check.run([trials.check.answer].flat()).plot.rows.map(r=>r[2]),["Aを含むのは４件、両方は２件","多くの取引では両方出ない"]);
+ assert.deepEqual(trials.check.run([trials.check.answer].flat()).plot.rows.map(r=>r[2]),["Aを含むのは4件、両方は2件","多くの取引では両方出ない"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

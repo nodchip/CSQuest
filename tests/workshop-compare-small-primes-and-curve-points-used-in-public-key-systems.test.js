@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=primeAndCurveBasics;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["両方とも１と自分以外に正の約数がない","５×11＝55","55の素因子は小さい候補を見ればすぐ分かる"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["余り１","125＋10＋２＝137、余り１","(5,1) を二回使うと (6,3)。両辺の余りは９"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["両方とも1と自分以外に正の約数がない","5×11＝55","55の素因子は小さい候補を見ればすぐ分かる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["余り1","125＋10＋2＝137、余り1","(5,1) を二回使うと (6,3)。両辺の余りは9"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

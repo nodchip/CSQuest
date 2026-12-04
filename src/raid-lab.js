@@ -1,7 +1,7 @@
 // One parity stripe, not a full RAID implementation. A and B are data bits.
 export const raidValues={a:1,b:0,p:1};
-export const raidCases={a:{name:'記録Ａの装置が故障',missing:['a']},b:{name:'記録Ｂの装置が故障',missing:['b']},p:{name:'確認札の装置が故障',missing:['p']},ab:{name:'記録ＡとＢの装置が同時に故障',missing:['a','b']}};
-export const raidNames={a:'記録Ａ',b:'記録Ｂ',p:'確認札'};
+export const raidCases={a:{name:'記録Aの装置が故障',missing:['a']},b:{name:'記録Bの装置が故障',missing:['b']},p:{name:'確認札の装置が故障',missing:['p']},ab:{name:'記録AとBの装置が同時に故障',missing:['a','b']}};
+export const raidNames={a:'記録A',b:'記録B',p:'確認札'};
 // Each row is one stripe. The parity block moves between the three disks.
 export const raidStripes=[
  [{kind:'data',bit:1},{kind:'data',bit:0},{kind:'parity',bit:1}],
@@ -20,12 +20,12 @@ export function raidAct(s,action){
   if(raidValid(bits)){const key=s.selected==='ab'?`ab:${bits.a}${bits.b}`:s.selected;if(!n.seen.includes(key))n.seen.push(key);message='確認札の条件に合います。';}
   else message='確認札の条件に合いません。残った札と候補を見直しましょう。';
  }
- else if(['answer:ambiguous','answer:unique'].includes(action)){n.answer=action.slice(7);message='２台故障の場合の判断を選びました。';}
+ else if(['answer:ambiguous','answer:unique'].includes(action)){n.answer=action.slice(7);message='2台故障の場合の判断を選びました。';}
  else if(/^disk:[0-2]$/.test(action)){n.disk=Number(action.slice(5));message='故障した装置を選びました。';}
  else if(/^stripe:[0-2]$/.test(action)){n.stripeGuesses[Number(action.slice(7))]^=1;message='候補を変えました。';}
  else if(action==='rebuild'){
-  if(raidStripes.every((row,i)=>row.reduce((x,cell,j)=>x^(j===s.disk?s.stripeGuesses[i]:cell.bit),0)===0)){const key=`disk:${s.disk}`;if(!n.seen.includes(key))n.seen.push(key);message='３組とも確認の条件に合います。';}
-  else message='条件に合わない組があります。各組で残った２枚を比べましょう。';
+  if(raidStripes.every((row,i)=>row.reduce((x,cell,j)=>x^(j===s.disk?s.stripeGuesses[i]:cell.bit),0)===0)){const key=`disk:${s.disk}`;if(!n.seen.includes(key))n.seen.push(key);message='3組とも確認の条件に合います。';}
+  else message='条件に合わない組があります。各組で残った2枚を比べましょう。';
  }
  else if(action==='check'){n.checked=true;message='調査結果を確かめました。';}
  else return {ok:false,message:'操作を確認しましょう。'};

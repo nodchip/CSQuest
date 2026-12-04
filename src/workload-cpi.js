@@ -2,7 +2,7 @@ import {createBenchmark,restoreBenchmark,benchmarkComplete} from './benchmark-el
 export const workloadLevel={id:'forge-workload-cpi',number:'572',kind:'workload-cpi',name:'二つの機械と仕事の偏り',tag:'CPI・クロック・ワークロード',title:'ギルドの仕事に合う機械を選ぼう',story:'二台の魔導機械は計算と記録の仕事に違う得意分野があります。手本の仕事だけでなく、実際に届く仕事の組も比べましょう。'};
 export const workloadMachines={A:{name:'機械 A',ghz:2,compute:1,memory:4},B:{name:'機械 B',ghz:1.5,compute:2,memory:1}};
 export const workloadPrograms={P:{name:'計算の多い P',compute:80,memory:20},Q:{name:'記録の多い Q',compute:20,memory:80}};
-export const workloadMixes={mostlyP:{name:'P が９件・Q が１件',P:9,Q:1},mostlyQ:{name:'P が１件・Q が９件',P:1,Q:9}};
+export const workloadMixes={mostlyP:{name:'P が9件・Q が1件',P:9,Q:1},mostlyQ:{name:'P が1件・Q が9件',P:1,Q:9}};
 export function workloadMeasurement(program,machine){if(!Object.hasOwn(workloadPrograms,program)||!Object.hasOwn(workloadMachines,machine))throw new RangeError('仕事か機械が不正です。');const p=workloadPrograms[program],m=workloadMachines[machine],instructions=p.compute+p.memory,cycles=p.compute*m.compute+p.memory*m.memory;return {instructions,cycles,cpi:cycles/instructions,nanoseconds:cycles/m.ghz};}
 export function workloadTotal(mix,machine){if(!Object.hasOwn(workloadMixes,mix)||!Object.hasOwn(workloadMachines,machine))throw new RangeError('仕事の組か機械が不正です。');return Object.keys(workloadPrograms).reduce((sum,p)=>sum+workloadMixes[mix][p]*workloadMeasurement(p,machine).nanoseconds,0);}
 export function createWorkload(){return {program:'P',machine:'A',visited:0,last:null,mix:'mostlyP',choices:{mostlyP:null,mostlyQ:null},checked:{mostlyP:false,mostlyQ:false},answer:null,finished:false,benchmark:createBenchmark()};}

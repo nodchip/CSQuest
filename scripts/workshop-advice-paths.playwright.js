@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-advice-paths",lesson="アスペクト指向では、ログなどの横断的な処理をまとめ、適用するジョインポイントをポイントカットで指定できます",trials=[[[["run"],"控え 残した"],[["scope:write","run"],"控え 残さない"],[["job:write","run"],"控え 残した"]],[[["run"],"成功を記録 → 片付けを記録"],[["event:fail","run"],"失敗の理由を記録 → 片付けを記録"]],[[["run"],"実際に書き始めたか 始めた"],[["event:fail","run"],"失敗の理由を記録"],[["event:hold","run"],"始めてよいか確認 → 書かずに保留、実際に書き始めたか 始めなかった"]]];
+   const id="workshop-advice-paths",lesson="アスペクト指向では、ログなどの横断的な処理をまとめ、適用するジョインポイントをポイントカットで指定できます",trials=[[[["run"],"控え 残した"],[["scope:write","run"],"控え 残さない"],[["job:write","run"],"控え 残した"]],[[["run"],"成功を記録 → 片づけを記録"],[["event:fail","run"],"失敗の理由を記録 → 片づけを記録"]],[[["run"],"実際に書き始めたか 始めた"],[["event:fail","run"],"失敗の理由を記録"],[["event:hold","run"],"始めてよいか確認 → 書かずに保留、実際に書き始めたか 始めなかった"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

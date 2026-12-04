@@ -1,4 +1,4 @@
-export const readingCases={mixed:{name:'正の数と奇数',values:[2,3,4]},negative:{name:'負の数と０',values:[0,-2,5]},empty:{name:'空の列',values:[]},odd:{name:'奇数だけ',values:[1,3]}};
+export const readingCases={mixed:{name:'正の数と奇数',values:[2,3,4]},negative:{name:'負の数と0',values:[0,-2,5]},empty:{name:'空の列',values:[]},odd:{name:'奇数だけ',values:[1,3]}};
 export const readingOutputs=[-2,0,2,6];
 export function readingResult(id){if(!Object.hasOwn(readingCases,id))throw new RangeError('列が不正です。');return readingCases[id].values.reduce((sum,n)=>sum+(n%2===0?n:0),0);}
 export function createReading(){return {selected:'mixed',answers:Object.fromEntries(Object.keys(readingCases).map(k=>[k,null])),checked:Object.fromEntries(Object.keys(readingCases).map(k=>[k,false])),meaning:null,finished:false};}

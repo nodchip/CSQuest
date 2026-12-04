@@ -48,13 +48,13 @@ async page=>{
    const exact=report.getByRole('table',{name:'同じ範囲に平均が入る確率'});
    if(await exact.getByRole('columnheader').count()!==2||await exact.getByRole('rowheader').count()!==3)throw Error('probability table headings missing');
    await mustShow('37.50％、78.99％、96.72％');await check();
-   await answer(1);await mustShow('すべて０か、すべて１');
+   await answer(1);await mustShow('すべて0か、すべて1');
    await choice(1).click();await answer(0);
    await choice(2).click();await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('variance choice not restored');
    await trial();await mustShow('0.125、64回では 0.0625');await check();
    stage='central limit theorem';
-   await answer(1);await mustShow('０のまわりに集まります');
+   await answer(1);await mustShow('0のまわりに集まります');
    await choice(1).click();await choice(0).click();await trial();
    const standardized=report.getByRole('table',{name:/標準化した平均/});
    if(await standardized.getByRole('rowheader').count()!==4)throw Error('normal comparison row missing');

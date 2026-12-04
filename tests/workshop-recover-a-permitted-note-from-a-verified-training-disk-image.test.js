@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=readOnlyDiskEvidence;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["違う取り扱いにし、照合して写しから読む","許可された案内の記録を検索できる","許可に含まれないので内容を読まない"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["２行目 09:12 FERRY re-open が一致","一致なし","検索前後のSHA-256は一致"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2行目 09:12 FERRY re-open が一致","一致なし","検索前後のSHA-256は一致"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-recover-a-permitted-note-from-a-verified-training-disk-image";
- const trials=[[[["run"],"読んだ行 2行"],[["item:west","run"],"読んだ行 1行"],[["item:other","run"],"調べる許しがない"]],[[["run"],"「再開」を含む行 0件"],[["place:all","run"],"東の掲示の帳面の2行目：09:12"]]];
+ const trials=[[[["run"],"読んだ行 2行"],[["item:west","run"],"読んだ行 1行"],[["item:other","run"],"調べる許可がない"]],[[["run"],"「再開」を含む行 0件"],[["place:all","run"],"東の掲示の帳面の2行目：09:12"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

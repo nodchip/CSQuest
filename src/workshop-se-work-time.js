@@ -68,7 +68,7 @@ const work = measurement('一人で仕分けをすると100刻で、そのうち
   {hands:'four',scope:'scale'}]);
 
 const modes={fixed:'一人で分けていた荷の量のまま',per:'四倍の荷を、同じ量ずつ各人が担当する'};
-const comparisons = measurement('別の班は、一人だと100刻でした。四人にした日で、全体の荷を増やさないと40刻、一人分の荷を保つと125刻で終わりました。何を揃えた比べ方か読み取ろう。',
+const comparisons = measurement('別の班は、一人だと100刻でした。四人にした日で、全体の荷を増やさないと40刻、一人分の荷を保つと125刻で終わりました。何をそろえた比べ方か読み取ろう。',
  [['mode','全体の荷の量',modes]],
  ({mode})=>{
   const time=mode==='fixed'?40:125;

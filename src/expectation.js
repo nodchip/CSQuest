@@ -1,4 +1,4 @@
-export const expectationLevel={id:'treasure-expectation',number:'41',kind:'expectation',name:'三つの宝箱',tag:'期待値とばらつき',title:'宝箱の約束を比べよう',story:'ギルドには三つの宝箱があります。それぞれ等しい確率で４枚の札のうち１枚が選ばれ、札に書かれた数の硬貨を受け取れます。'};
+export const expectationLevel={id:'treasure-expectation',number:'41',kind:'expectation',name:'三つの宝箱',tag:'期待値とばらつき',title:'宝箱の約束を比べよう',story:'ギルドには三つの宝箱があります。それぞれ等しい確率で4枚の札のうち1枚が選ばれ、札に書かれた数の硬貨を受け取れます。'};
 export const chests={steady:{name:'確かな宝箱',rewards:[3,3,3,3]},rare:{name:'星の宝箱',rewards:[0,0,0,12]},higher:{name:'月の宝箱',rewards:[0,0,0,16]}};
 export const averages=[0,3,4,6];
 export const zeroCounts=[0,1,3,4];

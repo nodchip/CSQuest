@@ -4,7 +4,7 @@ import {dvfsPoints} from './dvfs-workshop.js';
 import {changingConditions,measurement} from './workshop-measurements.js';
 
 const format=value=>Number(value.toFixed(4));
-const bundles={exhibit:'先に組んだ束',ready:'値が揃った札を拾う',early:'空いた枠へ先に詰める'};
+const bundles={exhibit:'先に組んだ束',ready:'値がそろった札を拾う',early:'空いた枠へ先に詰める'};
 const orders={parallel:'二つの小計を別々に出す',chain:'前の小計を次の札に渡す'};
 const orderJobs={
   parallel:[['A',[],()=>2+3],['B',[],()=>7+4],['C',['A','B'],(a,b)=>a^b]],
@@ -28,7 +28,7 @@ function arrange(job,method,wait,capacity=2){
     for(const task of chosen){
       const [name,inputs,compute]=task;
       if(!depends(task)||release[name]>tick){
-        trace.push('第'+tick+'刻 '+name+' の値が揃わない');
+        trace.push('第'+tick+'刻 '+name+' の値がそろわない');
         return {trace,value:null,tick};
       }
       ran.push([name,compute(...inputs.map(input=>values[input]))]);
@@ -38,12 +38,12 @@ function arrange(job,method,wait,capacity=2){
   }
   return {trace,value:values.C,tick};
 }
-const orderRun=measurement('作業札A、B、Cを一刻に二枚まで進めます。前の札の値が要るときは、値が揃ってから動かそう。',
+const orderRun=measurement('作業札A、B、Cを一刻に二枚まで進めます。前の札の値が要るときは、値がそろってから動かそう。',
   [['job','札のつながり',orders],['method','束にする決まり',bundles]],({job,method})=>{
     const result=arrange(job,method,'regular');
     return [['計算台の記録',result.trace.join('／')],['最後の小計',result.value??'出せなかった']];
   },[{job:'parallel',method:'exhibit'},{job:'chain',method:'exhibit'},{job:'chain',method:'early'}]);
-const tableWait=measurement('今日は札Aに使う部材が一刻遅れます。束を先に揃える台と、できる札を一枚ずつ拾える台で、最初に進む仕事を見よう。',
+const tableWait=measurement('今日は札Aに使う部材が一刻遅れます。束を先にそろえる台と、できる札を一枚ずつ拾える台で、最初に進む仕事を見よう。',
   [['method','作業台',{exhibit:bundles.exhibit,ready:bundles.ready}],['wait','Aの部材',{regular:'初めからある',delayed:'二刻目に届く'}]],({method,wait})=>{
     const result=arrange('parallel',method,wait);
     return [['計算台の記録',result.trace.join('／')],['最後の小計',result.value]];

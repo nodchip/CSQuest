@@ -155,7 +155,7 @@ const teamCloth=measurement('同じ時刻に動く二台の人形と、人と一
     const stopped=team==='human';
     const pull=rule==='clock'||!stopped;
     return [['相手からの合図',stopped?'持つ手を替えるので待って':'次へ運べる'],['人形が布を動かしたか',pull?'動かした':'待った'],
-      ['二人の息が揃ったか',pull&&stopped?'揃わなかった':'揃った']];
+      ['二人の息がそろったか',pull&&stopped?'そろわなかった':'そろった']];
   },[{team:'tools',rule:'clock'},{team:'human',rule:'clock'},{team:'human',rule:'wait'}]);
 
 const scenarios={first:'図で読みたいと話した',stop:'今日はもう休みたいと話した',again:'次の日に来た'};

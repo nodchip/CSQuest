@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=formalReservationPreAndPostconditions;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["残りを１減らし、予約を１増やす","残りを１増やし、予約を１減らす","合計は２"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["予約できる。取消は前提を満たさない","取消できる。予約は前提を満たさない","二つの数が範囲内で合計２"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["残りを1減らし、予約を1増やす","残りを1増やし、予約を1減らす","合計は2"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["予約できる。取消は前提を満たさない","取消できる。予約は前提を満たさない","二つの数が範囲内で合計2"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

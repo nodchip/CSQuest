@@ -6,7 +6,7 @@ export const pufSamples=[
  {id:'near',name:'別の石・似た紋章',response:'10100010',genuine:false},
  {id:'far',name:'別の石・異なる紋章',response:'01010010',genuine:false}
 ];
-export function pufDistance(a,b){if(!/^[01]{8}$/.test(a)||!/^[01]{8}$/.test(b))throw new RangeError('８個の灯りが必要です。');return [...a].filter((v,i)=>v!==b[i]).length;}
+export function pufDistance(a,b){if(!/^[01]{8}$/.test(a)||!/^[01]{8}$/.test(b))throw new RangeError('8個の灯りが必要です。');return [...a].filter((v,i)=>v!==b[i]).length;}
 export function pufResults(limit){if(![0,1].includes(limit))throw new RangeError('許容数が不正です。');return pufSamples.map(s=>({...s,distance:pufDistance(pufReference,s.response),accepted:pufDistance(pufReference,s.response)<=limit}));}
 export function createPuf(){return {limit:0,tested:[],tradeoff:null,checked:false};}
 export function pufComplete(s){return s.tested.includes(0)&&s.tested.includes(1)&&s.tradeoff==='both'&&s.checked;}

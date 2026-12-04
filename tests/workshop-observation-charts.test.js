@@ -6,8 +6,8 @@ test('workshop-show-a-spatial-measurement-and-a-category-count-in-different-view
   const id='workshop-show-a-spatial-measurement-and-a-category-count-in-different-views';
   const scenes=[
     [[["dataset:heat","diagram:map","run"],"北西の東隣は北東"],[["diagram:ranks","run"],"数の順からは東隣を読めない"],[["dataset:cargo","run"],"門 8、橋 5、倉 3"]],
-    [[["clean:raw","run"],"札の数 5枚、０と記した場所 北東、南東"],[["clean:edited","run"],"札の数 4枚、０と記した場所 南東、未測定と記した場所 北東"]],
-    [[["label:blank","run"],"北東の表示 空白、南東の表示 ０"],[["label:written","run"],"北東の表示 未測定、南東の表示 ０"]],
+    [[["clean:raw","run"],"札の数 5枚、0と記した場所 北東、南東"],[["clean:edited","run"],"札の数 4枚、0と記した場所 南東、未測定と記した場所 北東"]],
+    [[["label:blank","run"],"北東の表示 空白、南東の表示 0"],[["label:written","run"],"北東の表示 未測定、南東の表示 0"]],
     [[["month:all","window:west","chosen:none","run"],"元の帳面 8枚、表示している札 4枚"],[["month:early","run"],"元の帳面 8枚、表示している札 2枚"],[["window:east","chosen:south","run"],"元の帳面 8枚、表示している札 2枚、南東の札 9"]]
   ];
   for(const [stage,scene] of scenes.entries()){

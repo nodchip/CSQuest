@@ -63,8 +63,8 @@ const sensor = playEvents([
   },
   {
     prompt:'灯りの知らせと、橋の掲示を頼んだ番所からの返事が来ます。古い光の知らせを先に試し、新しい番号と比べよう。番所からは、届かない場合、見つからないと返る場合、中身が足りない場合、新しい橋の知らせを受け取る場合を届けてください。',
-    controls:{old:'１番の光を届ける',current:'３番の光を届ける',noReply:'途中で道を切る',refusal:'見つからないという返事',wrongNote:'倉の知らせが入った返事',good:'橋が開いたという返事'},
-    start:()=>({last:2,lit:true,board:'橋の知らせを待っています',note:'２番の光を受け取っています。',event:null}),
+    controls:{old:'1番の光を届ける',current:'3番の光を届ける',noReply:'途中で道を切る',refusal:'見つからないという返事',wrongNote:'倉の知らせが入った返事',good:'橋が開いたという返事'},
+    start:()=>({last:2,lit:true,board:'橋の知らせを待っています',note:'2番の光を受け取っています。',event:null}),
     send:routeEvent,
     read:s=>[['受付の記録',s.note],['最後に使った光の番号',s.last],['灯り',statusOfLamp(s.lit)],['橋の掲示',s.board]],
     checks:Object.fromEntries([['古い光', 'old'],['新しい光','current'],['返事が届かない','noReply'],['見つからない返事','refusal'],
@@ -103,7 +103,7 @@ const harbor = playEvents([
   {
     prompt:'東の時刻を頼み、返事を待つ間に西へ替えます。西の返事が先、東の返事が後に来るように操作しよう。「届いた返事をそのまま出す」と「最後に頼んだ返事だけ」の両方で、最後に残った案内を記します。',
     controls:{all:'届いた返事をそのまま出す',current:'最後に頼んだ返事だけ出す',east:'東の時刻を頼む',west:'西の時刻を頼む',
-      'reply-1-ok':'１番の時刻を届ける','reply-2-ok':'２番の時刻を届ける'},
+      'reply-1-ok':'1番の時刻を届ける','reply-2-ok':'2番の時刻を届ける'},
     start:fresh,send:harborStep,read:harborRead,
     checks:{
       '最後に着いた東の返事をそのまま出した結果を記す':s=>s.rule==='all'&&s.requests[1]==='east'&&s.requests[2]==='west'&&s.last==='reply-1-ok'&&s.display===message.east,
@@ -122,15 +122,15 @@ const harbor = playEvents([
     },
   },
   {
-    prompt:'試しの伝令に、返事の順と結果を決めて渡します。番号２、番号１の順で時刻を届ける場合と、番号２が失敗する場合、窓を閉じてから番号２を届ける場合を再現し、残る文が手元の記録と合うか確かめよう。',
-    controls:{reverse:'２番のあと１番の時刻',fail:'２番の失敗',closed:'閉じてから２番の時刻'},
+    prompt:'試しの伝令に、返事の順と結果を決めて渡します。番号2、番号1の順で時刻を届ける場合と、番号2が失敗する場合、窓を閉じてから番号2を届ける場合を再現し、残る文が手元の記録と合うか確かめよう。',
+    controls:{reverse:'2番のあと1番の時刻',fail:'2番の失敗',closed:'閉じてから2番の時刻'},
     start:()=>({...fresh(),scenario:null}),
     send:(_,scenario)=>({...['east','west',...moves[scenario]].reduce(harborStep,fresh()),scenario}),
     read:s=>[['伝令が通った順',s.scenario?moves[s.scenario].map(move=>move==='close'?'閉じる':move[6]+'番').join(' → '):'まだ試していない'],...harborRead(s)],
     checks:{
-      '２番、１番の順に届けて記す':s=>s.scenario==='reverse',
-      '２番の失敗を届けて記す':s=>s.scenario==='fail',
-      '窓を閉じてから２番を届けて記す':s=>s.scenario==='closed',
+      '2番、1番の順に届けて記す':s=>s.scenario==='reverse',
+      '2番の失敗を届けて記す':s=>s.scenario==='fail',
+      '窓を閉じてから2番を届けて記す':s=>s.scenario==='closed',
     },
   },
 ]);

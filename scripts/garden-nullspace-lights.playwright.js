@@ -49,9 +49,9 @@ async page=>{
    await choice(3).click();await trial();
    await mustShow('(0, 0) が届きます');await check();
    stage='rank and nullity';
-   await choice(1).click();await trial();await mustShow('零空間の次元は１');await check();
+   await choice(1).click();await trial();await mustShow('零空間の次元は1');await check();
    if(!((await matrix.getByRole('row').filter({has:p.getByRole('rowheader',{name:'2',exact:true})}).getByRole('cell').allTextContents()).join(',')==='2,2,0'))throw Error('second matrix missing');
-   await choice(2).click();await trial();await mustShow('零空間の次元は２');
+   await choice(2).click();await trial();await mustShow('零空間の次元は2');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('matrix overflow');
    await check();
    await choice(0).click();await trial();await mustShow('直交補空間');await check();

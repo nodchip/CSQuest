@@ -32,7 +32,7 @@ async page=>{
    await act('ipv4:default');
    if(await p.locator('[data-route-prefix-action="ipv4:default"]').count())throw Error('removed default remains available');
    await act('ipv4:no-route');await act('ipv4:quarter');
-   if(!(await p.locator('#route-prefix-status').innerText()).includes('０になる'))throw Error('TTL hint missing');
+   if(!(await p.locator('#route-prefix-status').innerText()).includes('0になる'))throw Error('TTL hint missing');
    await act('ipv4:expired');
    if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#route-prefix-finish').click();await p.waitForFunction(()=>document.activeElement.id==='route-prefix-heading',null,{timeout:3000});await resume();let body=await p.locator('body').innerText();if(!body.includes('1011 → B')||!body.includes('1110 → R')||!body.includes('番地ごとの送り分けの結果'))throw Error('result missing');if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');await p.locator('#route-prefix-back').click();await p.reload();await p.locator('#continue').click();await open();if(!(await p.getByRole('button',{name:/四つの宛先を送り分ける/}).getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion lost');
    results.push({width,ok:errors.length===0,errors});

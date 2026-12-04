@@ -1,6 +1,6 @@
 export const mortonLevel={id:'archive-morton-index',number:'1169',kind:'morton-index',name:'地図を一列に並べる',tag:'Z 順と空間索引',title:'位置の記録を索引で探す',story:'書庫には各地点の位置と目印を含む札があります。地図の範囲を一列の番号に変え、余分な候補を確かめましょう。'};
-export const mortonCases={corner:{name:'左下の４地点',box:[0,1,0,1]},middle:{name:'中央の４地点',box:[1,2,1,2]},strip:{name:'中央の縦２列',box:[1,2,0,3]}};
-export const mortonModes={span:'１つの広い区間',exact:'連続する番号ごとに分ける'};
+export const mortonCases={corner:{name:'左下の4地点',box:[0,1,0,1]},middle:{name:'中央の4地点',box:[1,2,1,2]},strip:{name:'中央の縦2列',box:[1,2,0,3]}};
+export const mortonModes={span:'1つの広い区間',exact:'連続する番号ごとに分ける'};
 export function mortonKey(x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>3||y<0||y>3)throw new RangeError('位置が不正です');return ((x>>1)&1)*8+((y>>1)&1)*4+(x&1)*2+(y&1);}
 export const mortonPoints=Array.from({length:16},(_,i)=>({x:i%4,y:Math.floor(i/4),tag:['薬草','結晶','灯り','水'][i%4]})).map(p=>({...p,key:mortonKey(p.x,p.y)})).sort((a,b)=>a.key-b.key);
 export function mortonSearch(box,mode){if(!Array.isArray(box)||box.length!==4||!box.every(v=>Number.isInteger(v)&&v>=0&&v<=3)||box[0]>box[1]||box[2]>box[3]||!Object.hasOwn(mortonModes,mode))throw new RangeError('範囲が不正です');const inside=p=>p.x>=box[0]&&p.x<=box[1]&&p.y>=box[2]&&p.y<=box[3],hits=mortonPoints.filter(inside),keys=hits.map(p=>p.key),intervals=[];if(mode==='span')intervals.push([keys[0],keys.at(-1)]);else for(const k of keys){const last=intervals.at(-1);if(last&&last[1]+1===k)last[1]=k;else intervals.push([k,k]);}const scanned=mortonPoints.filter(p=>intervals.some(([a,b])=>p.key>=a&&p.key<=b)),falsePositives=scanned.filter(p=>!inside(p));return {hits,intervals,scanned,falsePositives};}

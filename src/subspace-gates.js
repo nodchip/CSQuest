@@ -1,9 +1,9 @@
-export const subspaceLevel={id:'ruin-subspace-gates',number:'1067',kind:'subspace-gates',name:'閉じた光の道',tag:'部分空間と反例',title:'光の道は閉じている？',story:'遺跡の４つの門は、光の矢印が作る集合を調べています。矢印を組み合わせ、門が部分空間か確かめましょう。'};
+export const subspaceLevel={id:'ruin-subspace-gates',number:'1067',kind:'subspace-gates',name:'閉じた光の道',tag:'部分空間と反例',title:'光の道は閉じている？',story:'遺跡の4つの門は、光の矢印が作る集合を調べています。矢印を組み合わせ、門が部分空間か確かめましょう。'};
 export const subspaceCases=[
  {name:'斜めの道',rule:'縦と横の値が等しい矢印',answer:'closed',proof:'任意の実数 a、b、c について (a,a) と (b,b) の和は (a+b,a+b)、c 倍は (ca,ca) です。原点も含むため、すべての実数について条件を満たします。'},
- {name:'ずれた道',rule:'縦の値が横の値より１大きい矢印',answer:'zero',proof:'原点 (0,0) は縦が横より１大きいという条件を満たしません。原点がないので部分空間ではありません。'},
- {name:'北東の広場',rule:'横と縦の値がどちらも０以上の矢印',answer:'scale',proof:'例えば (1,0) は広場にありますが、−1 倍の (−1,0) は広場の外です。実数倍に閉じていません。'},
- {name:'十字の道',rule:'横か縦の値の少なくとも一方が０の矢印',answer:'sum',proof:'(1,0) と (0,1) は道にありますが、和の (1,1) は道の外です。加算に閉じていません。'}
+ {name:'ずれた道',rule:'縦の値が横の値より1大きい矢印',answer:'zero',proof:'原点 (0,0) は縦が横より1大きいという条件を満たしません。原点がないので部分空間ではありません。'},
+ {name:'北東の広場',rule:'横と縦の値がどちらも0以上の矢印',answer:'scale',proof:'例えば (1,0) は広場にありますが、−1 倍の (−1,0) は広場の外です。実数倍に閉じていません。'},
+ {name:'十字の道',rule:'横か縦の値の少なくとも一方が0の矢印',answer:'sum',proof:'(1,0) と (0,1) は道にありますが、和の (1,1) は道の外です。加算に閉じていません。'}
 ];
 export function subspaceMember(index,[x,y]){if(!Number.isInteger(index)||index<0||index>=subspaceCases.length||![x,y].every(Number.isFinite))throw new RangeError('矢印が不正です。');return [()=>y===x,()=>y===x+1,()=>x>=0&&y>=0,()=>x===0||y===0][index]();}
 export function subspaceObserve(index,p,q,k){const sum=[p[0]+q[0],p[1]+q[1]],scaled=[k*p[0],k*p[1]];return {zero:subspaceMember(index,[0,0]),p:subspaceMember(index,p),q:subspaceMember(index,q),sum:subspaceMember(index,sum),scaled:subspaceMember(index,scaled),sumVector:sum,scaledVector:scaled};}

@@ -47,9 +47,9 @@ async page=>{
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
    await mustShow('p=6/8');await check();
    await answer(0);
-   await answer(0);await mustShow('そのまま足した値はどちらも２');
+   await answer(0);await mustShow('そのまま足した値はどちらも2');
    await choice(0).click();await choice(2).click();await trial();
-   await mustShow('Ａが 6、Ｂが 10');await check();
+   await mustShow('Aが 6、Bが 10');await check();
    stage='confidence intervals';
    await answer(1);await mustShow('3.92');
    await choice(1).click();await choice(0).click();await resume();

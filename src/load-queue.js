@@ -1,5 +1,5 @@
 export const loadQueueLevel={id:'forest-load-queue',number:'1094',kind:'load-queue',name:'混み合う伝令所',tag:'負荷と FIFO・LIFO',title:'手紙の待ち時間を比べよう',story:'森の伝令所に手紙が届きます。到着の混み具合と手紙を選ぶ順を変え、誰がどれくらい待つか調べましょう。'};
-export const loadQueueCases={spaced:{name:'間隔を空けて到着・先着順',arrivals:[0,2,4,6],policy:'fifo'},fifo:{name:'４通が続けて到着・先着順 FIFO',arrivals:[0,1,2,3],policy:'fifo'},lifo:{name:'４通が続けて到着・後着順 LIFO',arrivals:[0,1,2,3],policy:'lifo'},fifo8:{name:'８通が続けて到着・先着順 FIFO',arrivals:[0,1,2,3,4,5,6,7],policy:'fifo'},lifo8:{name:'８通が続けて到着・後着順 LIFO',arrivals:[0,1,2,3,4,5,6,7],policy:'lifo'}};
+export const loadQueueCases={spaced:{name:'間隔を空けて到着・先着順',arrivals:[0,2,4,6],policy:'fifo'},fifo:{name:'4通が続けて到着・先着順 FIFO',arrivals:[0,1,2,3],policy:'fifo'},lifo:{name:'4通が続けて到着・後着順 LIFO',arrivals:[0,1,2,3],policy:'lifo'},fifo8:{name:'8通が続けて到着・先着順 FIFO',arrivals:[0,1,2,3,4,5,6,7],policy:'fifo'},lifo8:{name:'8通が続けて到着・後着順 LIFO',arrivals:[0,1,2,3,4,5,6,7],policy:'lifo'}};
 export const loadQueueNames=['甲','乙','丙','丁','戊','己','庚','辛'];
 export function loadQueueReplay(id,history){
  const c=loadQueueCases[id];if(!Object.hasOwn(loadQueueCases,id)||!Array.isArray(history)||history.length>c.arrivals.length)throw new RangeError('記録が不正です');

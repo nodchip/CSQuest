@@ -43,7 +43,7 @@ const ruleWork=changingConditions([
 
 const continuation=number=>number+10;
 const resumeWork=stages([
-  condition(measurement('受付へ普通の札と破れた札を渡します。記録ができなかったときも、机の片付けをしたか見てね。',
+  condition(measurement('受付へ普通の札と破れた札を渡します。記録ができなかったときも、机の片づけをしたか見てね。',
     [['card','渡す札',{normal:'普通の札',torn:'破れた札'}]],({card})=>[['仕事の順',withException(card==='torn')]],
     [{card:'normal'},{card:'torn'}])),
   event({

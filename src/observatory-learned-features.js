@@ -5,7 +5,7 @@ export const learnedForwardCards=[
  '一段目に二つの入力を渡し、二つの内部の値を計算する',
  '正しい種類をはじめに入力し、すべての段でそのまま使う',
  '一段目の値を二段目に渡して、別の二つの値に変える',
- '二段目の値を使って、最後に種類１の確率を出す',
+ '二段目の値を使って、最後に種類1の確率を出す',
 ];
 export const learnedUpdateCards=[
  '損失を減らすため、出力側の係数だけを更新する',
@@ -21,15 +21,15 @@ export const learnedCurveCards=[
 ];
 export const learnedSpaceCards=[
  '図の横と縦は、選んだ段の二つの内部の値に対応する',
- '訓練後の二段目では、この例の種類１の２枚が近くに映る',
+ '訓練後の二段目では、この例の種類1の2枚が近くに映る',
  '訓練前後で同じ入力なら、途中の段に映る位置も同じになる',
  '訓練の目的が違えば、別の関係が表されることもある',
 ];
 export const learnedTransferCards=[
  '両方の分類を比べるたびに、最終テストの正解で鏡を学ばせ直す',
- '前の依頼で作った中間層を固定し、新しい依頼の２枚だけを１近傍の手本にする',
- '横の明るさを当てる依頼では、元の測定値のほうが、この８枚でよく当たる',
- '縦と横の片方だけが明るいかを当てる依頼では、この８枚では、訓練した二段目の値を使うと正解が増える',
+ '前の依頼で作った中間層を固定し、新しい依頼の2枚だけを1近傍の手本にする',
+ '横の明るさを当てる依頼では、元の測定値のほうが、この8枚でよく当たる',
+ '縦と横の片方だけが明るいかを当てる依頼では、この8枚では、訓練した二段目の値を使うと正解が増える',
 ];
 
 const exact=(choice,expected)=>choice.length===expected.length&&expected.every(index=>choice.includes(index));
@@ -63,7 +63,7 @@ export function learnedTransfer(view,task){
 export function runLearnedForward(choice){
  const input=[1,0],initial=deepTrain(0),result=deepForward(initial,input);
  return {ok:exact(choice,[0,2,3]),lines:[
-  '横の明るさ１、縦の明るさ０の札を試します。中間の２段は係数を掛けて足し、値を −1 と１の間に変換してから、次の段に渡します。',
+  '横の明るさ1、縦の明るさ0の札を試します。中間の2段は係数を掛けて足し、値を −1 と1の間に変換してから、次の段に渡します。',
   '一段目の二つの値 '+pair(result.first)+'。二段目の二つの値 '+pair(result.second)+'。',
   '最後の点は '+display(result.logit)+' で、シグモイド関数で確率 '+display(result.output)+' になります。',
   '中間の値を、入力の新しい特徴として使えます。この時点では、まだ正解を使って係数を動かしていません。',
@@ -73,12 +73,12 @@ export function runLearnedForward(choice){
 export function runLearnedUpdate(choice){
  const before=deepTrain(0),{grad,loss}=deepMetrics(before);
  const after=before.map((value,index)=>value-grad[index]);
- const layers=[0,6,12].map((index,layer)=>(layer+1)+'段目の係数１つの例。勾配 '+display(grad[index])+
+ const layers=[0,6,12].map((index,layer)=>(layer+1)+'段目の係数1つの例。勾配 '+display(grad[index])+
   '、更新 '+display(before[index])+' → '+display(after[index])+'。');
  return {ok:exact(choice,[1,2,3]),lines:[
-  '４枚の手本を前に流して損失を求め、出力の変化が各段の係数にどう戻るかを連鎖律で計算します。',
+  '4枚の手本を前に流して損失を求め、出力の変化が各段の係数にどう戻るかを連鎖律で計算します。',
   ...layers,
-  'この例では更新前の値から勾配を引きます。１回目の更新で対数損失は '+display(loss)+
+  'この例では更新前の値から勾配を引きます。1回目の更新で対数損失は '+display(loss)+
    ' → '+display(deepMetrics(after).loss)+' になりました。',
  ]};
 }
@@ -88,7 +88,7 @@ export function runLearnedCurve(choice){
  return {ok:exact(choice,[0,1,3]),plot,lines:[
   ...plot.map(({step,loss,rows})=>step+'回更新後。訓練の対数損失 '+display(loss)+'、正解 '+
    rows.filter(row=>Number(row.output>=.5)===row.target).length+' / 4 件。'),
-  'この曲線は、同じ４枚の手本にどれくらい合わせられたかを示します。まだ見せていない札の成績は別に確かめます。',
+  'この曲線は、同じ4枚の手本にどれくらい合わせられたかを示します。まだ見せていない札の成績は別に確かめます。',
  ]};
 }
 
@@ -107,7 +107,7 @@ export function runLearnedSpace(choice){
  return {ok:exact(choice,[0,1,3]),plot,lines:[
   ...after.map(({input,target},index)=>'入力 '+pair(input)+'、正解 '+target+'。訓練前の二段目 '+pair(before[index].second)+
    '、訓練後の一段目 '+pair(after[index].first)+'、訓練後の二段目 '+pair(after[index].second)+'。'),
-  '訓練後の二段目で、種類１の２点が重なるほど近くなり、種類０の点は離れた場所にあります。',
+  '訓練後の二段目で、種類1の2点が重なるほど近くなり、種類0の点は離れた場所にあります。',
  ]};
 }
 
@@ -115,7 +115,7 @@ export function drawLearnedSpace(report,plot){
  const ticks=[[0,'−1'],[.5,0],[1,1]];
  for(const {rows,layer,name} of plot){
   drawQuestChart(report,{
-   caption:name+'。横と縦は二つの内部の値。丸は種類０、四角は種類１。点が重なることがあります。',
+   caption:name+'。横と縦は二つの内部の値。丸は種類0、四角は種類1。点が重なることがあります。',
    ticks,verticalTicks:ticks,
    series:[0,1].map(label=>({
     points:rows.filter(row=>row.target===label).map(row=>row[layer].map(value=>(value+1)/2)),
@@ -132,7 +132,7 @@ export function runLearnedTransfer(choice){
   return name+'。片方だけ明るいかを当てると '+same.correct+'/8 件、横が明るいかを当てると '+horizontal.correct+'/8 件。';
  });
  return {ok:exact(choice,[1,2,3]),lines:[
-  '最初の訓練で使った４枚とも、新しい手本２枚とも別の８枚で試します。明るさが 0.5 以上を「明るい」とし、２枚の手本から近い１枚を選んで答えます。',
+  '最初の訓練で使った4枚とも、新しい手本2枚とも別の8枚で試します。明るさが 0.5 以上を「明るい」とし、2枚の手本から近い1枚を選んで答えます。',
   ...lines,
   '以前の分類に役立った特徴でも、横の明るさだけを知りたい分類には、その情報が分かりにくくなる場合があります。',
  ]};

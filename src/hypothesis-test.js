@@ -1,5 +1,5 @@
-export const hypothesisTestLevel={id:'village-hypothesis-test',number:'436',kind:'hypothesis-test',name:'灯りの偏りと仮説検定',tag:'仮説検定・p値',title:'灯りの記録を検討しよう',story:'村の灯りが点きやすいという噂を聞き、８回の記録を調べます。'};
-export const hypothesisCases={eight:{label:'８回とも点灯',observed:8},seven:{label:'７回点灯・１回消灯',observed:7}};
+export const hypothesisTestLevel={id:'village-hypothesis-test',number:'436',kind:'hypothesis-test',name:'灯りの偏りと仮説検定',tag:'仮説検定・p値',title:'灯りの記録を検討しよう',story:'村の灯りが点きやすいという噂を聞き、8回の記録を調べます。'};
+export const hypothesisCases={eight:{label:'8回とも点灯',observed:8},seven:{label:'7回点灯・1回消灯',observed:7}};
 export const hypothesisCounts=[1,8,28,56,70,56,28,8,1];
 export function extremeMask(observed){if(!Number.isInteger(observed)||observed<0||observed>8)throw new RangeError('観測が不正です');let mask=0;for(let k=0;k<=8;k++)if(Math.abs(k-4)>=Math.abs(observed-4))mask|=1<<k;return mask;}
 export function selectedCount(mask){if(!Number.isInteger(mask)||mask<0||mask>511)throw new RangeError('選択が不正です');return hypothesisCounts.reduce((sum,n,k)=>sum+((mask>>k)&1)*n,0);}

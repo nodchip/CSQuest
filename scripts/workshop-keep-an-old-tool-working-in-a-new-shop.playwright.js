@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-keep-an-old-tool-working-in-a-new-shop",lesson="OSは用途に応じてアクセス制御、入出力通知、バッファ、同期、再試行などを提供します",trials=[[[["run"],"結果 持ち主なので開けた"],[["visitor:guest","run"],"結果 持ち主に確認を頼む"],[["job:network","run"],"4番の便り"],[["job:audio","run"],"音を先にためる"],[["job:parallel","run"],"順に帳面に書く"]],[[["run"],"確認した窓口 4口"],[["plan:ready","run"],"確認した窓口 1口"],[["job:audio","plan:plain","run"],"音切れ1回"],[["plan:ready","run"],"音切れ0回"],[["job:parallel","plan:plain","run"],"乙が１を書く"],[["plan:ready","run"],"乙が２を書き鍵を返す"]],[[["send","run"],"窓口の返事 まだ確認できない"],[["retry","run"],"窓口の返事 受け渡しを確認した"]],[[["run"],"頼み方に合う窓口がない"],[["desk:bridge","run"],"札を2枚受け取った"],[["task:oversize","run"],"帳面の空きに収まらない"],[["task:modern","run"],"札を2枚受け取った"]]];
+   const id="workshop-keep-an-old-tool-working-in-a-new-shop",lesson="OSは用途に応じてアクセス制御、入出力通知、バッファ、同期、再試行などを提供します",trials=[[[["run"],"結果 持ち主なので開けた"],[["visitor:guest","run"],"結果 持ち主に確認を頼む"],[["job:network","run"],"4番の便り"],[["job:audio","run"],"音を先にためる"],[["job:parallel","run"],"順に帳面に書く"]],[[["run"],"確認した窓口 4口"],[["plan:ready","run"],"確認した窓口 1口"],[["job:audio","plan:plain","run"],"音切れ1回"],[["plan:ready","run"],"音切れ0回"],[["job:parallel","plan:plain","run"],"乙が1を書く"],[["plan:ready","run"],"乙が2を書き鍵を返す"]],[[["send","run"],"窓口の返事 まだ確認できない"],[["retry","run"],"窓口の返事 受け渡しを確認した"]],[[["run"],"頼み方に合う窓口がない"],[["desk:bridge","run"],"札を2枚受け取った"],[["task:oversize","run"],"帳面の空きに収まらない"],[["task:modern","run"],"札を2枚受け取った"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

@@ -44,7 +44,7 @@ test('constructed estimates distinguish overestimation from inconsistency and re
  assert.deepEqual(checkConstructedEstimate({S:0,A:4,B:0,C:0,G:0}),{over:[],inconsistent:['A→C']});
  assert.deepEqual(checkConstructedEstimate({S:6,A:4,B:6,C:2,G:0}),{over:[],inconsistent:[]});
  assert.deepEqual(checkConstructedEstimate({S:0,A:10,B:0,C:10,G:0}),{over:['A','C'],inconsistent:['A→G','C→G']});
- assert.deepEqual(checkConstructedEstimate({S:0,A:0,B:0,C:0,G:1}),{over:['G'],inconsistent:['G（遺跡の見積もりは０）']});
+ assert.deepEqual(checkConstructedEstimate({S:0,A:0,B:0,C:0,G:1}),{over:['G'],inconsistent:['G（遺跡の見積もりは0）']});
  assert.throws(()=>checkConstructedEstimate({S:0,A:-1,B:0,C:0,G:0}),RangeError);
  const q=createHeuristic(),draft={selected:q.selected,actions:q.actions,guesses:[],checked:false,constructed:{S:0,A:4,B:0,C:0,G:0},constructedChecked:true};const restored=restoreHeuristic(draft);assert.equal(restored.constructedChecked,true);restored.constructed.A=0;assert.equal(draft.constructed.A,4);assert.deepEqual(restoreHeuristic({...draft,constructed:undefined}).constructed,{S:0,A:0,B:0,C:0,G:0});assert.throws(()=>restoreHeuristic({...draft,constructed:{...draft.constructed,A:11}}),RangeError);
 });

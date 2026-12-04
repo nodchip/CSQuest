@@ -32,7 +32,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-design-a-reservation-system-with-visible-ownership-and-community-impact",lesson="予約サービスの要求は入力画面、正式な予約状態、訂正や問い合わせ、管理責任、運用後の影響を含みます",trials=[[[["run"],"通った予約 1"],[["lists:separate","request:two","run"],"同じ席を二人に渡してしまった"],[["lists:shared","run"],"席数を超えずに返事できた"]],[[["run"],"舟の控えに残った"],[["desk:keeper","run"],"舟の台帳と窓口の控えで揃った"],[["desk:help","run"],"何を直し、いつ見直すか分かる"]]];
+   const id="workshop-design-a-reservation-system-with-visible-ownership-and-community-impact",lesson="予約サービスの要求は入力画面、正式な予約状態、訂正や問い合わせ、管理責任、運用後の影響を含みます",trials=[[[["run"],"通った予約 1"],[["lists:separate","request:two","run"],"同じ席を二人に渡してしまった"],[["lists:shared","run"],"席数を超えずに返事できた"]],[[["run"],"舟の控えに残った"],[["desk:keeper","run"],"舟の台帳と窓口の控えでそろった"],[["desk:help","run"],"何を直し、いつ見直すか分かる"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

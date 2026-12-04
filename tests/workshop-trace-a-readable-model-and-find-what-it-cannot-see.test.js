@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=InterpretableNoticeRules;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
- assert.deepEqual(trials.rules.run([trials.rules.answer].flat()).plot.rows.map(r=>r[2]),["あれば設備係、なければ２へ","はいなら門番、いいえなら案内係","結論を保留して手で確認"]);
+ assert.deepEqual(trials.rules.run([trials.rules.answer].flat()).plot.rows.map(r=>r[2]),["あれば設備係、なければ2へ","はいなら門番、いいえなら案内係","結論を保留して手で確認"]);
  assert.deepEqual(trials.representation.run([trials.representation.answer].flat()).plot.rows.map(r=>r[2]),["否定がどの対象にかかるか","語の役割や並び"]);
  assert.deepEqual(trials.use.run([trials.use.answer].flat()).plot.rows.map(r=>r[2]),["送り先・条件ごとの誤りと費用","確認前に共有する範囲"]);
 });

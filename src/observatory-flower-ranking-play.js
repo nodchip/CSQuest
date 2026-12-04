@@ -8,11 +8,11 @@ import {changingConditions,measurement} from './workshop-measurements.js';
 const rounded=value=>Number(value.toFixed(3));
 const percent=value=>rounded(value*100)+'％';
 const odds=measurement('花びらを測った結果から、紫札のアヤメらしさを点にします。点だけでは見込みの割合が分かりません。低い札、真ん中の札、高い札で、何割の見込みになるか調べよう。',
- [['score','花に付けた点',{low:'低い点',middle:'真ん中の０点',high:'高い点'}]],
+ [['score','花に付けた点',{low:'低い点',middle:'真ん中の0点',high:'高い点'}]],
  ({score})=>{
   const z={low:-Math.log(4),middle:0,high:Math.log(4)}[score];
   const ratio=Math.exp(z);
-  return [['花に付けた点',rounded(z)],['紫札の仲間とそれ以外の見込み',ratio+' 対１'],
+  return [['花に付けた点',rounded(z)],['紫札の仲間とそれ以外の見込み',ratio+' 対1'],
    ['紫札のアヤメである見込み',percent(ratio/(1+ratio))]];
  },[{score:'low'},{score:'middle'},{score:'high'}]);
 const learn=measurement('見本の花には正しい札を付けてあります。花に付けた点から見込みを出し、正しい札に割り当てた見込みが低かったときは、つまみを直します。直す前と、一度または三度直した後を比べよう。',

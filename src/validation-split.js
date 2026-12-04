@@ -1,5 +1,5 @@
 export const validationLevel={id:'archive-validation-split',number:'377',kind:'validation-split',name:'三つの記録箱',tag:'訓練・検証・テスト',title:'鑑定規則を選んで確かめよう',story:'鑑定士は水晶の光から種類を予測する規則を選びます。三つの記録箱を使い、規則の選択と最後の確認を分けましょう。'};
-export const splitModels={early:{name:'境界３',threshold:3},late:{name:'境界４',threshold:4}};
+export const splitModels={early:{name:'境界3',threshold:3},late:{name:'境界4',threshold:4}};
 export const splitData={train:[{value:0,label:'moon'},{value:1,label:'moon'},{value:3,label:'moon'},{value:5,label:'sun'}],validation:[{value:.2,label:'moon'},{value:1.2,label:'moon'},{value:3.2,label:'sun'},{value:5.2,label:'sun'}],test:[{value:.4,label:'moon'},{value:1.4,label:'moon'},{value:3.4,label:'sun'},{value:5.4,label:'sun'}]};
 export function splitEvaluation(model,split){if(!Object.hasOwn(splitModels,model)||!Object.hasOwn(splitData,split))throw new RangeError('条件が不正です');const rows=splitData[split].map(p=>({...p,prediction:p.value>=splitModels[model].threshold?'sun':'moon'}));return {rows,correct:rows.filter(r=>r.label===r.prediction).length};}
 export function createValidation(){return {model:'early',seen:{train:[],validation:[]},chosen:null,tested:false,answer:null,checked:false,last:null};}

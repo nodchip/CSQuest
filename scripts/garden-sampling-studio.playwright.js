@@ -54,7 +54,7 @@ async page=>{
    await choose([1]);await trial();await claim('100 画素');
    if(await report.locator('.garden-output-swatches span').count()!==100)throw Error('higher resolution missing');
    await check();
-   await choose([1]);await trial();await claim('１ Hz の灯は 5・10・5・0','５ Hz の灯は 5・10・5・0','元の速さを一つに決められません');await check();
+   await choose([1]);await trial();await claim('1 Hz の灯は 5・10・5・0','5 Hz の灯は 5・10・5・0','元の速さを一つに決められません');await check();
    await choose([0]);await trial();await claim('どちらも 5・10・5・0 と記録');await check();
    if(!(await p.locator('#new-step').innerText()).includes('6 / 9'))throw Error('under-sampling accepted');
    await choose([0,2]);await resume();

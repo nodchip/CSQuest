@@ -59,7 +59,7 @@ async page=>{
    for(const graph of await graphs.all()){
     if(await graph.getAttribute('aria-hidden')!=='true'||!await graph.evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,1,1).data[3]===255))throw Error('hidden layer graph not drawn');
    }
-   if((await report.locator('figcaption').allTextContents()).some(caption=>!caption.includes('丸は種類０、四角は種類１')))throw Error('marker descriptions missing');
+   if((await report.locator('figcaption').allTextContents()).some(caption=>!caption.includes('丸は種類0、四角は種類1')))throw Error('marker descriptions missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('feature plot overflow');
    await click('#new-check');
    await choose([1,2,3]);await trial.click();await claim('片方だけ明るいかを当てると 4/8 件','片方だけ明るいかを当てると 6/8 件','横が明るいかを当てると 8/8 件');

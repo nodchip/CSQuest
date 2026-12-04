@@ -53,7 +53,7 @@ const lamp=measurement('港の灯りは、夜に誰かが通ったとき点き�
  },[{when:'yes',work:'remote',keep:'only'},{when:'no',work:'remote',keep:'only'},
     {when:'no',work:'local',keep:'only'},{when:'no',work:'local',keep:'detail'}]);
 const lampLife=measurement('灯りの道具を作った職人が、もう部品を直せないと知らせてきました。住んでいる人が夜も通れるように、代わりの灯りと古い控えを確かめよう。',
- [['plan','今の道具を替える手順',{unplug:'今の灯りをそのまま外す',swap:'代わりの灯りを点けてから替える',audit:'灯りを引き継ぎ、外の倉と写しの控えも片付ける'}]],({plan})=>[
+ [['plan','今の道具を替える手順',{unplug:'今の灯りをそのまま外す',swap:'代わりの灯りを点けてから替える',audit:'灯りを引き継ぎ、外の倉と写しの控えも片づける'}]],({plan})=>[
   ['夜の道',plan==='unplug'?'次の灯りがまだなく暗い':'代わりの灯りを使える'],
   ['前の控え',plan==='audit'?'遠くの倉と復旧に使う写しまで確認した':'遠くの倉や予備の写しはまだ調べていない']
  ],[{plan:'unplug'},{plan:'swap'},{plan:'audit'}]);

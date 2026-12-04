@@ -103,7 +103,7 @@ function diagonal(mode) {
   return {faces,bad:violations.length};
 }
 const patterns=['marks','石の頂点の印',{'1':'一つだけ異なる印','3':'二つずつ異なる印','15':'全部同じ印'}];
-const names=['Ａ','Ｂ','Ｃ','Ｄ'];
+const names=['A','B','C','D'];
 const edgeName=edge=>tetraEdges[edge].map(index=>names[index]).join('と');
 function contours(mask){
   const {crossings,points,triangles}=tetraMesh(mask);

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-parts-of-a-computer",lesson="制御装置が命令を取り出して解釈し、データ経路を通して演算回路、レジスター、メモリーを動かします",trials=[[[["run"],"箱に残った数 3"],[["route:store","run"],"箱に残った数 5"]],[[["advance","run"],"途中の数 3、箱の数 3"],[["advance","advance","run"],"途中の数 5、箱の数 3"],[["advance","advance","run"],"途中の数 5、箱の数 5"]],[[["high","run"],"今の入力 1、残した数 0"],[["tick","run"],"今の入力 1、残した数 1"],[["low","lock","tick","run"],"今の入力 0、残した数 1"]],[[["run"],"計算の答え 5"],[["design:stored","run"],"計算の答え 5"],[["design:compact","run"],"計算の答え 5"]]];
+   const id="workshop-parts-of-a-computer",lesson="制御装置が命令を取り出して解釈し、データ経路を通して演算回路、レジスター、メモリーを動かします",trials=[[[["run"],"黒板の数 3"],[["route:store","run"],"黒板の数 5"]],[[["advance","run"],"途中の数 3、黒板の数 3"],[["advance","advance","run"],"途中の数 5、黒板の数 3"],[["advance","advance","run"],"途中の数 5、黒板の数 5"]],[[["high","run"],"今の入力 1、残した数 0"],[["tick","run"],"今の入力 1、残した数 1"],[["low","lock","tick","run"],"今の入力 0、残した数 1"]],[[["run"],"計算の答え 5"],[["design:stored","run"],"計算の答え 5"],[["design:compact","run"],"計算の答え 5"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

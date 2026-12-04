@@ -5,12 +5,12 @@ import {changingConditions,measurement} from './workshop-measurements.js';
 
 const display=value=>Number(value.toFixed(4));
 const series=values=>values.map(display).join(' → ');
-const strokes=['steps','１刻の区切り',{'1':'一つ','2':'二つ','4':'四つ','8':'八つ'}];
-const estimate=measurement('灯りを半刻ずつ冷まします。一つには最初に灯り油を１、もう一つには２入れました。二つの初めの量を替えて、記録のたどる道を比べよう。光の数が負になったら、刻み方による計算のずれです。',
- [['start','最初の明るさ',{'1':'１','2':'２'}]],
+const strokes=['steps','1刻の区切り',{'1':'一つ','2':'二つ','4':'四つ','8':'八つ'}];
+const estimate=measurement('灯りを半刻ずつ冷まします。一つには最初に灯り油を1、もう一つには2入れました。二つの初めの量を替えて、記録のたどる道を比べよう。光の数が負になったら、刻み方による計算のずれです。',
+ [['start','最初の明るさ',{'1':'1','2':'2'}]],
  ({start})=>[['半刻ごとの計算',series(coolingTrace(2).map(value=>value*Number(start)))],['一刻後の実際の明るさ',display(Number(start)*Math.exp(-3))]],
  [{start:'1'},{start:'2'}]);
-const accumulation=measurement('風の力は朝の初めは０で、一刻後に１になります。短く区切り、毎回その区切りの初めに測った風の強さを、その幅の間だけ足そう。区切りの数を替えると合計はどう変わるかな。',
+const accumulation=measurement('風の力は朝の初めは0で、一刻後に1になります。短く区切り、毎回その区切りの初めに測った風の強さを、その幅の間だけ足そう。区切りの数を替えると合計はどう変わるかな。',
  [strokes],({steps})=>[['風を足した控え',series(windIntegralTrace(Number(steps)))],['一刻に受ける量の正確な値','1/3']],
  [{steps:'2'},{steps:'4'},{steps:'8'}]);
 const cooling=measurement('冷える灯りを、今の明るさを手がかりに一刻先まで計算しよう。一刻を一度に進める場合と、二つや四つに分ける場合で、負の数や、計算どおりに減っているかを比べよう。',
@@ -37,7 +37,7 @@ const swirl=measurement('灯りは池の縁を回ります。横と高さの動�
    return container;
   }};
  });
-const samples=['samples','風を測る回数',{'4':'４回','16':'16回','64':'64回'}];
+const samples=['samples','風を測る回数',{'4':'4回','16':'16回','64':'64回'}];
 const teams={amber:7048,blue:1049};
 const fields=[['team','くじを持つ係',{amber:'琥珀の札',blue:'藍の札'}],samples];
 function observations({team,samples}){

@@ -1,4 +1,4 @@
-export const fixedPointLevel={id:'workshop-fixed-point',number:'710',kind:'fixed-point',name:'小数の目盛りと８つの灯り',tag:'固定小数点と丸め',title:'限られた灯りで小数を記そう',story:'工房の計測器は８つの灯りに小数を記録します。目盛りと表せる範囲を調べ、値をどう記録するか考えましょう。'};
+export const fixedPointLevel={id:'workshop-fixed-point',number:'710',kind:'fixed-point',name:'小数の目盛りと8つの灯り',tag:'固定小数点と丸め',title:'限られた灯りで小数を記そう',story:'工房の計測器は8つの灯りに小数を記録します。目盛りと表せる範囲を調べ、値をどう記録するか考えましょう。'};
 // Inputs are exact multiples of 1/100000, avoiding floating-point tie decisions.
 export const fixedPointCases={ordinary:130000,negative:-130000,tieZero:3125,tieTwo:9375,upper:796875,lowerTie:-803125,lowerOverflow:-809375};
 export function fixedPointEncode(key){

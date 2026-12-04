@@ -44,8 +44,8 @@ export function runHarborRouteTrial(cards){
 }
 
 export const harborUndoCards=[
- '変更前を積み、荷札Ａを発送済みにする',
- '変更前を積み、荷札Ｂを発送済みにする',
+ '変更前を積み、荷札Aを発送済みにする',
+ '変更前を積み、荷札Bを発送済みにする',
  '一番上の記録を、取り出さずに確認する',
  '一番上の記録を取り出し、その状態に戻す',
  '一番下の記録を取り出し、その状態に戻す',
@@ -58,10 +58,10 @@ export function runHarborUndoTrial(cards){
  for(const card of cards){
   if(card===0||card===1){
    history=[...history,sent];
-   sent=[...sent,card===0?'Ａ':'Ｂ'];
+   sent=[...sent,card===0?'A':'B'];
    lines.push(`変更前を積みました。発送済みは ${show(sent)}。`);
   }else if(card===2){
-   inspected=history.length===2&&sent.join('')==='ＡＢ';
+   inspected=history.length===2&&sent.join('')==='AB';
    lines.push(history.length?`一番上の記録は 発送済み ${show(history.at(-1))}。記録は${history.length}枚のままです。`:'変更の記録がありません。');
   }else{
    const restored=card===3?stackPop(history):{value:history[0]??null,rest:history.slice(1)};
@@ -70,5 +70,5 @@ export function runHarborUndoTrial(cards){
    lines.push(restored.value?`記録を戻しました。発送済みは ${show(sent)}。記録は残り${history.length}枚。`:'戻せる変更がありません。');
   }
  }
- return {ok:cards.length===4&&inspected&&sent.join('')==='Ａ'&&history.length===1,lines};
+ return {ok:cards.length===4&&inspected&&sent.join('')==='A'&&history.length===1,lines};
 }

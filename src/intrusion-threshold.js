@@ -1,6 +1,6 @@
 import {createSignatureLab,restoreSignatureLab,signatureComplete} from './signature-lab.js';
 export const intrusionLevel={id:'castle-intrusion-threshold',number:'280',kind:'intrusion-threshold',name:'見張りの警報を調整する',tag:'侵入検知と誤判定',title:'警報の境界を比べよう',story:'門の見張りは通信の点数を見て警報を出します。'};
-export const intrusionSamples=[{id:'Ａ',score:1,attack:false},{id:'Ｂ',score:2,attack:false},{id:'Ｃ',score:4,attack:false},{id:'Ｄ',score:5,attack:false},{id:'Ｅ',score:3,attack:true},{id:'Ｆ',score:5,attack:true},{id:'Ｇ',score:6,attack:true},{id:'Ｈ',score:8,attack:true}];
+export const intrusionSamples=[{id:'A',score:1,attack:false},{id:'B',score:2,attack:false},{id:'C',score:4,attack:false},{id:'D',score:5,attack:false},{id:'E',score:3,attack:true},{id:'F',score:5,attack:true},{id:'G',score:6,attack:true},{id:'H',score:8,attack:true}];
 export function intrusionEvaluate(threshold){if(![3,4,6].includes(threshold))throw new RangeError('しきい値が不正です。');const rows=intrusionSamples.map(x=>({...x,alert:x.score>=threshold}));return {rows,fp:rows.filter(x=>!x.attack&&x.alert).length,fn:rows.filter(x=>x.attack&&!x.alert).length};}
 export function intrusionScaled(threshold,factor){if(![1,10].includes(factor))throw new RangeError('倍率が不正です。');const r=intrusionEvaluate(threshold),tp=r.rows.filter(x=>x.attack&&x.alert).length,fp=r.fp*factor;return {tp,fp,alerts:tp+fp,dangerous:4,normal:4*factor};}
 export function createIntrusion(){return {mixAnswer:null,factor:1,threshold:4,seen:[4],fp:null,fn:null,checked:false,signature:createSignatureLab()};}

@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=compareModelCheckingWithConstraintSolving;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["残り２、予約０","空きありで予約、予約がある時に取消","到達できる３状態で、合計２と両方の範囲を保った"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["残り2、予約0","空きありで予約、予約がある時に取消","到達できる3状態で、合計2と両方の範囲を保った"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(東0, 西1) と (東1, 西0)","両条件を満たす割当なし","決めた値の範囲の問題。時間の順番はこの問題では与えない"]);
 });
 

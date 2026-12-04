@@ -38,7 +38,7 @@ const agreement=measurement('東と西の港で、それぞれの鍵は手元に
   const a=new Uint8Array(await subtle.deriveBits({name,public:west.publicKey},east.privateKey,256));
   const b=new Uint8Array(await subtle.deriveBits({name,public:east.publicKey},west.privateKey,256));
   return a.length===32&&a.every((value,i)=>value===b[i])
-   ?'東と西の控えに並んだ32個の数が、同じ順で揃いました。相手の確認に使う控えは別に照合します。'
+   ?'東と西の控えに並んだ32個の数が、同じ順でそろいました。相手の確認に使う控えは別に照合します。'
    :'東と西の結果が一致しませんでした。';
  }):undefined);
 
@@ -55,7 +55,7 @@ const forms={
 const distinctions=measurement('同じ荷物の札か、確かめた係が送った札か、中を読ませたくないか。三つの目的に対して、手元の控えで何が分かるか比べよう。',
  [['method','港に届いたもの',Object.fromEntries(Object.entries(forms).map(([key,[label]])=>[key,label]))]],
  ({method})=>[['確認できること',forms[method][1]]],Object.keys(forms).map(method=>({method})));
-const verify=measurement('「荷は二箱」の札にある係の印を確かめます。札と印が揃った控えと、別の内容と照らし合わせた時の返事を比べよう。',
+const verify=measurement('「荷は二箱」の札にある係の印を確かめます。札と印がそろった控えと、別の内容と照らし合わせた時の返事を比べよう。',
  [['message','窓口へ渡す控え',{same:'確認用の元の札と、その印',different:'別の内容の札と、元の札の印'}]],
  ({message})=>[['係の印は合うか',message==='same'?'元の札に付いた印が合う':'この本文の印とは合わない'],
   ['さらに調べること','確かめた係の鍵が正しい出どころか']],

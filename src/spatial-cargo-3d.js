@@ -1,5 +1,5 @@
 import {spaceTransform} from './transform-space.js';
-export const spaceMoveLevel={id:'ruin-spatial-cargo-3d',number:'1180',kind:'spatial-cargo-3d',name:'三方向の水晶運び',tag:'３次元の移動と向き',title:'奥行きのある門に水晶を置く',story:'立体の倉庫にある水晶を壁にぶつけずに運び、矢印を門に合わせましょう。'};
+export const spaceMoveLevel={id:'ruin-spatial-cargo-3d',number:'1180',kind:'spatial-cargo-3d',name:'三方向の水晶運び',tag:'3次元の移動と向き',title:'奥行きのある門に水晶を置く',story:'立体の倉庫にある水晶を壁にぶつけずに運び、矢印を門に合わせましょう。'};
 export const cargoMoves={xp:[1,0,0],xm:[-1,0,0],yp:[0,1,0],ym:[0,-1,0],zp:[0,0,1],zm:[0,0,-1]};
 export const cargoWalls=[[1,1,0],[1,1,1]];
 export const cargoTarget=[2,2,2],cargoDirection=[0,0,-1];

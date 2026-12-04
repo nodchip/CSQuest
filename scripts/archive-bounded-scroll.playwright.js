@@ -54,7 +54,7 @@ async page=>{
    if(!(await report.innerText()).includes('空の列は門で通る。文法では作れない。'))throw Error('empty-word boundary missing');
    await check();
    await choose([0,1,2]);await trial.click();
-   if(!(await report.innerText()).includes('ababcc は長さ６以下'))throw Error('finite syntax search missing');
+   if(!(await report.innerText()).includes('ababcc は長さ6以下'))throw Error('finite syntax search missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('線形拘束オートマトン'))throw Error('lesson missing');

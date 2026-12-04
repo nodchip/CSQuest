@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopBellmanPolicies;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.first.run([trials.first.answer].flat()).plot.rows.map(r=>r[3]),["終点","B","終点"]);
- assert.deepEqual(trials.value.run([trials.value.answer].flat()).plot.rows.map(r=>r[2]),["終点の価値０","Bの価値６に1/2"]);
+ assert.deepEqual(trials.value.run([trials.value.answer].flat()).plot.rows.map(r=>r[2]),["終点の価値0","Bの価値6に1/2"]);
  assert.deepEqual(trials.policy.run([trials.policy.answer].flat()).plot.rows.map(r=>r[2]),["A=2、B=6","A=3、B=6"]);
 });
 

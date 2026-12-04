@@ -1,6 +1,6 @@
-export const closureMachineLevel={id:'workshop-closure-machine',number:'774',kind:'closure-machine',name:'封印の記憶と帰り道',tag:'クロージャの環境と回収',title:'封印を呼び、記憶を守ろう',story:'精霊が作る加算の封印は、作成時の数を覚えています。呼出し元に同じ名前の別の数があるとき、どの箱が使われ、いつ片付けられるか調べましょう。'};
+export const closureMachineLevel={id:'workshop-closure-machine',number:'774',kind:'closure-machine',name:'封印の記憶と帰り道',tag:'クロージャの環境と回収',title:'封印を呼び、記憶を守ろう',story:'精霊が作る加算の封印は、作成時の数を覚えています。呼出し元に同じ名前の別の数があるとき、どの箱が使われ、いつ片づけられるか調べましょう。'};
 const actions=['enter','close','leave','outer-gc','call','compute','return','inner-gc','drop','outer-gc'];
-export const closureMachineActions={enter:'作成役に２を渡す',close:'封印を作る',leave:'作成役から戻る','outer-gc':'作成時の箱を回収してみる',call:'封印に３を渡す',compute:'封印の結果を決める',return:'封印から戻る','inner-gc':'呼出し時の箱を回収する',drop:'封印を手放す'};
+export const closureMachineActions={enter:'作成役に2を渡す',close:'封印を作る',leave:'作成役から戻る','outer-gc':'作成時の箱を回収してみる',call:'封印に3を渡す',compute:'封印の結果を決める',return:'封印から戻る','inner-gc':'呼出し時の箱を回収する',drop:'封印を手放す'};
 export function closureMachineState(history){
  if(!Array.isArray(history)||history.length>actions.length)throw new RangeError('履歴が不正です。');
  history.forEach((entry,i)=>{if(!entry||entry.action!==actions[i]||(entry.action==='compute'&&(entry.captured!==2||entry.result!==5)))throw new RangeError('履歴が不正です。');});
@@ -20,7 +20,7 @@ export function closureMachineStep(s,action){
  if(action==='inner-gc'&&state.reached.includes('inner'))throw new Error('使用中の箱は回収できません。');
  if(action==='outer-gc'&&state.phase===9&&state.reached.includes('outer'))throw new Error('使用中の箱は回収できません。');
  s.history.push(action==='compute'?{action,captured:s.captured,result:s.result}:{action});
- const messages={enter:'作成役の枠と、数２の箱を用意しました。',close:'封印に作成時の箱への参照を記録しました。',leave:'作成役は戻りましたが、返された封印が箱を参照しています。','outer-gc':state.phase===3?'封印から届く箱なので回収しません。':'封印も箱も根から届かないため、一緒に回収しました。',call:'封印が覚えた箱につながる呼出し時の箱に３を入れました。',compute:'作成時の２と引数３を足し、５を得ました。',return:'封印の呼出しは戻り、結果５を渡しました。','inner-gc':'呼出し時の箱は根から届かないため回収しました。',drop:'返された封印を手放しました。'};
+ const messages={enter:'作成役の枠と、数2の箱を用意しました。',close:'封印に作成時の箱への参照を記録しました。',leave:'作成役は戻りましたが、返された封印が箱を参照しています。','outer-gc':state.phase===3?'封印から届く箱なので回収しません。':'封印も箱も根から届かないため、一緒に回収しました。',call:'封印が覚えた箱につながる呼出し時の箱に3を入れました。',compute:'作成時の2と引数3を足し、5を得ました。',return:'封印の呼出しは戻り、結果5を渡しました。','inner-gc':'呼出し時の箱は根から届かないため回収しました。',drop:'返された封印を手放しました。'};
  return {ok:true,message:messages[action]};
 }
 export function closureMachineComplete(s){return closureMachineState(s.history).phase===actions.length&&s.answer==='reachable'&&s.checked;}

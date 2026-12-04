@@ -1,7 +1,7 @@
 export const forgeStationQuests={
- 'forge-bits':{region:'forge',title:'灯りの数を合わせよう',short:'灯りの数を合わせる',goal:'三つの灯りで５と３を順に表す'},
+ 'forge-bits':{region:'forge',title:'灯りの数を合わせよう',short:'灯りの数を合わせる',goal:'三つの灯りで5と3を順に表す'},
  'forge-cpu':{region:'forge',title:'道具の命令を動かそう',short:'命令の動きを確かめる',goal:'二つの命令を取り出し、読み解き、実行する'},
- 'forge-memory':{region:'forge',title:'部品の置き場所を直そう',short:'記憶の箱を調べる',goal:'箱Ｂを読み、値を７に書き直して確かめる'},
+ 'forge-memory':{region:'forge',title:'部品の置き場所を直そう',short:'記憶の箱を調べる',goal:'箱Bを読み、値を7に書き直して確かめる'},
  'forge-cache':{region:'forge',title:'手元の棚を使おう',short:'手元の棚を使う',goal:'三回の部品の注文に、手元の棚か倉庫から応える'},
  'station-fcfs':{region:'station',title:'到着順に荷物を運ぼう',short:'到着順に運ぶ',goal:'先に届いた荷物から三つを送り出す'},
  'station-round':{region:'station',title:'順番に仕事を進めよう',short:'仕事を交代する',goal:'一回ずつ交代して二つの仕事を終える'},
@@ -32,7 +32,7 @@ export function forgeStationReplay(id,history){
    if(a!==order[s.step])throw new RangeError('命令は、取り出す → 読み解く → 実行する、の順に進めましょう。');s.step++;s.done=s.step===6;
   }else if(id==='forge-memory'){
    const order=['read:B','value:7','write:B','read:B'];
-   if(a!==order[s.step])throw new RangeError('箱Ｂを読む → 値７を用意する → 箱Ｂに書く → もう一度読む、の順に確かめましょう。');s.step++;s.done=s.step===4;
+   if(a!==order[s.step])throw new RangeError('箱Bを読む → 値7を用意する → 箱Bに書く → もう一度読む、の順に確かめましょう。');s.step++;s.done=s.step===4;
   }else if(id==='forge-cache'){
    const requested=['A','B','B'][s.step],expected=requested===s.cache?'cache':'store';
    if(a!==expected)throw new RangeError('手元の棚に注文された部品があるか確かめましょう。');

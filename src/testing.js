@@ -1,5 +1,5 @@
 import {createFaultLab,restoreFaultLab,faultLabComplete} from './fault-lab.js';
-export const testingLevel={id:'ward-tests',number:'23',kind:'testing',name:'門を試す魔石',tag:'テスト設計',title:'境界の門を確かめよう',story:'城の門は１人以上５人以下の隊を通す約束です。限られた試験用の魔石を選び、門の作り間違いを見つけましょう。'};
+export const testingLevel={id:'ward-tests',number:'23',kind:'testing',name:'門を試す魔石',tag:'テスト設計',title:'境界の門を確かめよう',story:'城の門は1人以上5人以下の隊を通す約束です。限られた試験用の魔石を選び、門の作り間違いを見つけましょう。'};
 export const sizes=[0,1,2,5,6];
 export const implementations={
   correct:{name:'門 A',result:n=>n>=1&&n<=5},

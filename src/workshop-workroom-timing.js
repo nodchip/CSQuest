@@ -35,7 +35,7 @@ const workload=measurement('計算、棚の案内、荷の受取りを一つず�
   },[{job:'cpu',support:'once'},{job:'memory',support:'once'},{job:'memory',support:'reuse'},{job:'io',support:'reuse'}]);
 
 const queues=measurement('四件の荷が0・1・2・3刻に届きます。札を渡すのに一回2刻、荷を仕上げるのに一件1刻。すぐ渡す方法と全部が届くまで待つ方法で、最初と全部の仕上がりを比べよう。',
-  [['mode','札の渡し方',{one:'一枚ずつ渡す',grouped:'揃ってからまとめて渡す'}]],({mode})=>{
+  [['mode','札の渡し方',{one:'一枚ずつ渡す',grouped:'そろってからまとめて渡す'}]],({mode})=>{
     const arrivals=[0,1,2,3];
     const groups=mode==='one'?arrivals.map(tick=>[tick]):[arrivals];
     const finished=[];
@@ -83,7 +83,7 @@ const engines=measurement('旅の図案とこの工房の図案を持ってき�
 
 const features=measurement('台を調べて、工房がその助けを使えるという知らせがあるか確かめます。知らせがあっても、必要な道具をそろえてから、仕事を始められるか試そう。',
   [['support','台から届いた知らせ',{unknown:'使えるという知らせがない',shown:'使えるという知らせがある'}],
-    ['tool','工房を動かす道具',{no:'まだ揃っていない',yes:'揃えた'}]],({support,tool})=>{
+    ['tool','工房を動かす道具',{no:'まだそろっていない',yes:'そろえた'}]],({support,tool})=>{
     const reported=support==='shown';
     const reply=!reported?'今の工房では使えると確認できない':tool==='no'?'台の助けは使えると確認できた':'この模型の条件で仕事を始められた';
     return [['返事',reply],['仕事の状態',reported&&tool==='yes'?'始めた':'始めていない']];

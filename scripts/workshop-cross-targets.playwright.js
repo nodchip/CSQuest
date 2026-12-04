@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-cross-targets.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("読める言葉に書き直すだけでは、元の台で扱える大きさが変わる場合があったね。その約束も揃えて渡そう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("読める言葉に書き直すだけでは、元の台で扱える大きさが変わる場合があったね。その約束もそろえて渡そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

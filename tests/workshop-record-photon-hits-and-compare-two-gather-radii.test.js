@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopPhotonDensity;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.record.run([trials.record.answer].flat()).plot.rows.map(r=>r[2]),["面での位置、方向、光の寄与を蓄える","見える点の近くの記録から間接光を推定する"]);
- assert.deepEqual(trials.density.run([trials.density.answer].flat()).plot.rows.map(r=>r[2]),["２と１","２、１、１、１"]);
+ assert.deepEqual(trials.density.run([trials.density.answer].flat()).plot.rows.map(r=>r[2]),["2と1","2、1、1、1"]);
  assert.deepEqual(trials.radius.run([trials.radius.answer].flat()).plot.rows.map(r=>r[2]),["記録が少なく、ばらつくことがある","鋭い光の模様がぼけることがある"]);
 });
 

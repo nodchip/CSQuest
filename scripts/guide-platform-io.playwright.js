@@ -53,10 +53,10 @@ async page=>{
    await choose([2]);await trial();await claim('許可・拒否・拒否');await check();
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('cached map selection not restored');
-   await trial();await claim('時刻０の地図・通行状況は未確認','更新 保留');await check();
-   await choose([2]);await trial();await claim('時刻２から知らせが途切れる。時刻０から５の動きは 走行 → 走行 → 走行 → 走行 → 走行 → 走行');await check();
+   await trial();await claim('時刻0の地図・通行状況は未確認','更新 保留');await check();
+   await choose([2]);await trial();await claim('時刻2から知らせが途切れる。時刻0から5の動きは 走行 → 走行 → 走行 → 走行 → 走行 → 走行');await check();
    if(!(await p.locator('#new-step').innerText()).includes('7 / 7'))throw Error('distance-only stopping accepted');
-   await choose([2,1]);await trial();await claim('時刻３から測定不能','走行 → 走行 → 走行 → 停止 → 停止 → 停止');
+   await choose([2,1]);await trial();await claim('時刻3から測定不能','走行 → 走行 → 走行 → 停止 → 停止 → 停止');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('可用性'))throw Error('lesson missing');

@@ -1,11 +1,11 @@
-export const estimateScheduleLevel={id:'guild-estimate-schedule',number:'1072',kind:'estimate-schedule',name:'工房の見積りと届け日',tag:'見積り・依存関係・実績',title:'薬草台帳の仕事を割り当てる',story:'薬師の台帳を届けるため、ギルドの仲間に４つの仕事を依頼します。見積りと実績を比べ、待ち合わせのある仕事を進めましょう。'};
+export const estimateScheduleLevel={id:'guild-estimate-schedule',number:'1072',kind:'estimate-schedule',name:'工房の見積りと届け日',tag:'見積り・依存関係・実績',title:'薬草台帳の仕事を割り当てる',story:'薬師の台帳を届けるため、ギルドの仲間に4つの仕事を依頼します。見積りと実績を比べ、待ち合わせのある仕事を進めましょう。'};
 export const estimateTasks=[
  {id:'A',name:'要件を確かめる',range:[1,2,3],actual:3,needs:[]},
  {id:'B',name:'画面を作る',range:[1,2,3],actual:2,needs:['A']},
  {id:'C',name:'台帳を作る',range:[1,3,5],actual:4,needs:['A']},
  {id:'D',name:'組み合わせて試す',range:[1,2,3],actual:3,needs:['B','C']}
 ];
-export const estimateRuns=[{id:'parallel',name:'見積り・２人',workers:2,actual:false,target:7},{id:'actual',name:'実績・２人',workers:2,actual:true,target:10},{id:'single',name:'見積り・１人',workers:1,actual:false,target:9}];
+export const estimateRuns=[{id:'parallel',name:'見積り・2人',workers:2,actual:false,target:7},{id:'actual',name:'実績・2人',workers:2,actual:true,target:10},{id:'single',name:'見積り・1人',workers:1,actual:false,target:9}];
 export function estimateDuration(task,actual){return actual?task.actual:task.range.reduce((a,b)=>a+b,0)/3;}
 export function estimateReplay(index,history){
  const run=estimateRuns[index];if(!run||!Array.isArray(history)||history.length>8)throw new RangeError('作業記録が不正です。');

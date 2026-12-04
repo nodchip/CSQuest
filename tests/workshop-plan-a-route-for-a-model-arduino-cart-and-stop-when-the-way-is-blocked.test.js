@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=arduinoModelMazeRoute;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["通れると確かめたマス、観測が新しいかを渡す","今の位置から通れる経路を調べ、次の指示を決める","計画と観測が合えば次の一マスへ。道や状態を確認できなければ停止を伝える"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(1,1)から(5,2)まで最小７歩","この図では出発から到着への経路がなくなる","道が残るかと、次に通るマスを調べる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(1,1)から(5,2)まで最小7歩","この図では出発から到着への経路がなくなる","道が残るかと、次に通るマスを調べる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

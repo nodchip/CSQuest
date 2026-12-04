@@ -1,9 +1,9 @@
 export const discreteDistributionsLevel={id:'crystal-discrete-distributions',number:'653',kind:'discrete-distributions',name:'四つの数え方',tag:'ベルヌーイ・二項・幾何・ポアソン分布',title:'精霊の数え方を見分けよう',story:'宝石工房には、札の成功や手紙の到着を数える四つの仕掛けがあります。何を数えるかと分布を比べ、精霊に合う名前を選びましょう。'};
 export const discreteCases={
- single:{name:'一度の札',description:'公平な札を１回投げ、表なら１、裏なら０。',answers:['bernoulli','binomial'],mean:0.5,variance:0.25,support:'０または１'},
- batch:{name:'四度の札',description:'公平な札を独立に４回投げ、表が出た回数を数える。',answers:['binomial'],mean:2,variance:1,support:'０〜４'},
- wait:{name:'初めての表',description:'公平な札を独立に投げ、初めて表が出るまでの回数を数える。成功した回も含める。',answers:['geometric'],mean:2,variance:2,support:'１以上の整数'},
- arrivals:{name:'手紙の到着',description:'手紙は一定の発生率のポアソン過程に従うと仮定する。１刻の平均到着数が２のとき、１刻に来る手紙の数を調べる。',answers:['poisson'],mean:2,variance:2,support:'０以上の整数'}
+ single:{name:'一度の札',description:'公平な札を1回投げ、表なら1、裏なら0。',answers:['bernoulli','binomial'],mean:0.5,variance:0.25,support:'0または1'},
+ batch:{name:'四度の札',description:'公平な札を独立に4回投げ、表が出た回数を数える。',answers:['binomial'],mean:2,variance:1,support:'0〜4'},
+ wait:{name:'初めての表',description:'公平な札を独立に投げ、初めて表が出るまでの回数を数える。成功した回も含める。',answers:['geometric'],mean:2,variance:2,support:'1以上の整数'},
+ arrivals:{name:'手紙の到着',description:'手紙は一定の発生率のポアソン過程に従うと仮定する。1刻の平均到着数が2のとき、1刻に来る手紙の数を調べる。',answers:['poisson'],mean:2,variance:2,support:'0以上の整数'}
 };
 export const discreteNames={bernoulli:'ベルヌーイ分布',binomial:'二項分布',geometric:'幾何分布',poisson:'ポアソン分布'};
 export function discreteMass(id){

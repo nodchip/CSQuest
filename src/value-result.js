@@ -8,9 +8,9 @@ export function copyExperiment(mode,target,order){
  const record=label=>steps.push({label,x,y:target==='alias'?null:y,a:mode==='reference'?x:a,b:mode==='reference'?(target==='alias'?x:y):b});
  record('呼び出し直後');
  if(mode==='reference')x+=1;else a+=1;
- record('A に１を足す');
+ record('A に1を足す');
  if(mode==='reference'){if(target==='alias')x*=2;else y*=2;}else b*=2;
- record('B を２倍にする');
+ record('B を2倍にする');
  const during=x,localA=mode==='reference'?x:a,localB=mode==='reference'?(target==='alias'?x:y):b;
  if(mode==='restore'){for(const key of order==='ab'?['a','b']:['b','a']){if(key==='a')x=a;else if(target==='alias')x=b;else y=b;record(`${key.toUpperCase()} を書き戻す`);}}
  return {during,after:x,other:target==='alias'?null:y,a:localA,b:localB,steps};

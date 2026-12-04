@@ -1,7 +1,7 @@
-export const nullspaceLevel={id:'ruin-nullspace-gates',number:'1068',kind:'nullspace-gates',name:'三つの灯りと零の門',tag:'同次方程式と零空間',title:'二つの門を同時に静める',story:'３色の灯りが２つの門に信号を送っています。両方の信号を０にする組を探し、通れる道の広がりを調べましょう。'};
+export const nullspaceLevel={id:'ruin-nullspace-gates',number:'1068',kind:'nullspace-gates',name:'三つの灯りと零の門',tag:'同次方程式と零空間',title:'二つの門を同時に静める',story:'3色の灯りが2つの門に信号を送っています。両方の信号を0にする組を探し、通れる道の広がりを調べましょう。'};
 export const nullspaceCases=[
- {name:'異なる２つの門',rows:[[1,1,0],[0,1,1]],basis:'(1, −1, 1) の実数倍',rank:2,dimension:1,requirements:['fail','forward','reverse']},
- {name:'同じ条件の２つの門',rows:[[1,1,0],[2,2,0]],basis:'(1, −1, 0) と (0, 0, 1) の実数係数による和',rank:1,dimension:2,requirements:['fail','base-x','base-z','both']}
+ {name:'異なる2つの門',rows:[[1,1,0],[0,1,1]],basis:'(1, −1, 1) の実数倍',rank:2,dimension:1,requirements:['fail','forward','reverse']},
+ {name:'同じ条件の2つの門',rows:[[1,1,0],[2,2,0]],basis:'(1, −1, 0) と (0, 0, 1) の実数係数による和',rank:1,dimension:2,requirements:['fail','base-x','base-z','both']}
 ];
 export function nullspaceOutput(index,vector){if(!Number.isInteger(index)||!nullspaceCases[index]||!Array.isArray(vector)||vector.length!==3||!vector.every(Number.isFinite))throw new RangeError('入力が不正です。');return nullspaceCases[index].rows.map(row=>row.reduce((sum,c,i)=>sum+c*vector[i],0));}
 export function nullspaceMarker(index,v){const output=nullspaceOutput(index,v);if(output.some(x=>x!==0))return 'fail';const key=v.join(',');return index===0?({'1,-1,1':'forward','-1,1,-1':'reverse'}[key]??null):({'1,-1,0':'base-x','0,0,1':'base-z','1,-1,1':'both'}[key]??null);}

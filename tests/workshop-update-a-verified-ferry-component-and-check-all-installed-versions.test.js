@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=ferryDependencyLifecycle;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["案内帳に部品Ａの版を記録","直接は選んでいないが版の一覧に出る","Ｂの影響を受ける版と正式な更新の入手先"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["案内帳に部品Aの版を記録","直接は選んでいないが版の一覧に出る","Bの影響を受ける版と正式な更新の入手先"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["互換性、必要な権限、戻すか代替する計画","段階的に適用して、必要な機能を照合","各窓口が使う実際の版と、保護・監視の状態"]);
 });
 

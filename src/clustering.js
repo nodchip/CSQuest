@@ -1,4 +1,4 @@
-export const clusteringLevel={id:'archive-kmeans',number:'380',kind:'kmeans',name:'水晶の集まりを探す',tag:'教師なし学習・k-means',title:'水晶を近さで分けよう',story:'鑑定士は種類の分からない４つの水晶を、光の強さが近いもの同士に分けたいと考えています。二つの中心を置き、位置を直しながら集めましょう。'};
+export const clusteringLevel={id:'archive-kmeans',number:'380',kind:'kmeans',name:'水晶の集まりを探す',tag:'教師なし学習・k-means',title:'水晶を近さで分けよう',story:'鑑定士は種類の分からない4つの水晶を、光の強さが近いもの同士に分けたいと考えています。二つの中心を置き、位置を直しながら集めましょう。'};
 export const clusterPoints=[1,2,8,9];
 export const clusterStarts={near:{name:'近くから始める',centers:[1,2]},far:{name:'離して始める',centers:[1,9]}};
 export function clusterDistanceSquared(point,center){

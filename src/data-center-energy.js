@@ -1,5 +1,5 @@
 export const centerLevel={id:'workshop-data-center-energy',number:'844',kind:'data-center-energy',name:'精霊の計算塔をまとめる',tag:'データセンターとエネルギー',title:'計算塔の灯りを調べよう',story:'村の計算塔では、複数の魔法の仕事を装置に割り当てます。稼働する装置の台数を変え、設備全体のエネルギーを比べましょう。'};
-export const centerLoads={small:{name:'仕事４個',jobs:4},large:{name:'仕事８個',jobs:8}};
+export const centerLoads={small:{name:'仕事4個',jobs:4},large:{name:'仕事8個',jobs:8}};
 export const centerServers=[1,2,3,4];
 // Fixed one-hour model: one active server can run four equal jobs.
 export function centerMeasure(load,servers){

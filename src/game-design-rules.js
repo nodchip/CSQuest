@@ -1,4 +1,4 @@
-export const designRules={renew:'毎回、盾を補充',limited:'盾は全部で２回'};
+export const designRules={renew:'毎回、盾を補充',limited:'盾は全部で2回'};
 export function designRulesCreate(){return {mode:'renew',histories:{renew:[],limited:[]},feel:null,answer:null};}
 export function designRulesReplay(mode,history){
  if(!Object.hasOwn(designRules,mode)||!Array.isArray(history)||history.length>3||history.some(a=>!['guard','evade'].includes(a)))throw new RangeError('試練の記録が不正です。');

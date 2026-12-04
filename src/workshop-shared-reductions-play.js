@@ -2,8 +2,8 @@ import {tryNoteReadings} from './workshop-shared-reductions.js';
 import {changingConditions, measurement} from './workshop-measurements.js';
 
 const methods={eager:'渡す前に計算する',name:'読むたび計算する',need:'初めて読んだ答えを控える'};
-const use={twice:'札の数を二度足す',constant:'札を開かずに７を答える'};
-const strategy=measurement('組み立て台に「２＋３」と書いた札を渡します。数を二度使う仕事と、札を開かない仕事で、いつ計算すると手間が変わるか比べよう。',
+const use={twice:'札の数を二度足す',constant:'札を開かずに7を答える'};
+const strategy=measurement('組み立て台に「2＋3」と書いた札を渡します。数を二度使う仕事と、札を開かない仕事で、いつ計算すると手間が変わるか比べよう。',
  [['method','計算する時',methods],['use','仕事',use]],
  ({method,use})=>tryNoteReadings(use,method),
  [{method:'eager',use:'twice'},{method:'name',use:'twice'},{method:'need',use:'twice'},
@@ -14,8 +14,8 @@ const graph=measurement('机の手前と奥に札を一枚ずつ置きました�
  [['left','左の机から読む札',notes],['right','右の机から読む札',notes]],
  ({left,right})=>tryNoteReadings('twice','need',{twoNotes:left!==right}),
  [{left:'near',right:'far'},{left:'near',right:'near'}]);
-const input={two:'２と記された棚を使う',four:'４と記された棚を使う'};
-const cell=measurement('新しい札には「棚に記した数＋３」とあります。棚を指定して渡し、札を開く時までどの棚だったか覚えておくと、どんな数になるか比べよう。',
+const input={two:'2と記された棚を使う',four:'4と記された棚を使う'};
+const cell=measurement('新しい札には「棚に記した数＋3」とあります。棚を指定して渡し、札を開く時までどの棚だったか覚えておくと、どんな数になるか比べよう。',
  [['input','渡す時に指定する棚',input]],
  ({input})=>tryNoteReadings('twice','need',{seed:input==='two'?2:4}),
  [{input:'two'},{input:'four'}]);

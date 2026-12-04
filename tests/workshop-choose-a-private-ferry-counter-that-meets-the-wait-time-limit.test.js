@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=counterTradeoff;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["30日","２日","１日"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["２日を越えない","不要な名前の写しを新しく作らない","作業の列を分け、同様の混雑で時間と誤照会を測る"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["30日","2日","1日"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2日を越えない","不要な名前の写しを新しく作らない","作業の列を分け、同様の混雑で時間と誤照会を測る"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

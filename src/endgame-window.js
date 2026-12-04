@@ -25,17 +25,17 @@ export function windowTiming(limit,steps){
 export const windowReview=[
  {
   title:'三通の確認が終わった時刻',
-  prompt:'１通ずつの方式と最大３通を続けられる方式では、三通すべての確認はいつ終わりましたか？',
-  options:{one:'どちらも時刻９',same:'どちらも時刻５',different:'１通ずつは時刻９、最大３通なら時刻５'},
+  prompt:'1通ずつの方式と最大3通を続けられる方式では、三通すべての確認はいつ終わりましたか？',
+  options:{one:'どちらも時刻9',same:'どちらも時刻5',different:'1通ずつは時刻9、最大3通なら時刻5'},
   answer:'different',
-  explanation:'１通ずつは時刻０・３・６に送り、最後の返事が時刻９に着きます。最大３通は０・１・２に送り、最後の返事は時刻５です。'
+  explanation:'1通ずつは時刻0・3・6に送り、最後の返事が時刻9に着きます。最大3通は0・1・2に送り、最後の返事は時刻5です。'
  },
  {
   title:'送信を終えるまでの時間を考える',
   prompt:'実際に知らせを送るとき、三通を確認するまでの時間を左右する条件はどれですか？',
-  options:{only:'確認を待たずに送れる通数だけ',factors:'返事が戻る時間、１刻で送れる量、確認を待たずに送れる通数、送り直す回数',none:'順番を守ればどんな回線でも同じ時間'},
+  options:{only:'確認を待たずに送れる通数だけ',factors:'返事が戻る時間、1刻で送れる量、確認を待たずに送れる通数、送り直す回数',none:'順番を守ればどんな回線でも同じ時間'},
   answer:'factors',
-  explanation:'窓が埋まっているときは、返事が遅いほど次の送信まで待ちます。回線が１刻に送れる量には上限があり、送り直しもその送信枠を使います。'
+  explanation:'窓が埋まっているときは、返事が遅いほど次の送信まで待ちます。回線が1刻に送れる量には上限があり、送り直しもその送信枠を使います。'
  }
 ];
 
@@ -66,7 +66,7 @@ export function replayWindow(kind,history){
    if(op==='send'&&(n<s.base||n>=s.base+3||s.sent.includes(n)))return null;
    if(op==='resend'&&(!s.timedOut||!s.sent.includes(n)||n<s.base))return null;
    s.sent.push(n);
-   if(kind!=='clean'&&op==='send'&&n===2){s.last='２番が途中で消失';continue;}
+   if(kind!=='clean'&&op==='send'&&n===2){s.last='2番が途中で消失';continue;}
    if(n===s.received.length+1){s.received.push(n);s.pendingAcks.push(n);s.last=`${n}番を順番どおり受信`;}
    else{s.discarded.push(n);s.pendingAcks.push(s.received.length);s.last=`${n}番は順序外なので保存せず、${s.received.length}番までの返事を作成`;}
   }else if(op==='ack'){

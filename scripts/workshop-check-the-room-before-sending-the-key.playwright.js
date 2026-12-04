@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-check-the-room-before-sending-the-key",lesson="保護された仮想マシンの遠隔アテステーションでは、信頼する発行元、今回のノンス、測定した構成、許可する版、受取先の公開鍵との結び付きを検証します",trials=[[[["run"],"鍵を用意して仕事を頼める"],[["case:paused","run"],"部屋に入れる いいえ"],[["case:unclear","run"],"証拠が揃うまで鍵を保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["report:origin","run"],"合わないところ 報告の発行元"],[["report:query","run"],"合わないところ 今回の照会の印"],[["report:config","run"],"合わないところ 部屋と道具の記録"],[["report:revision","run"],"合わないところ 部品の版"],[["report:recipient","run"],"合わないところ 鍵を受け取る部屋"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["room:different","run"],"鍵の受け渡し 保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["evidence:old","run"],"今回の照会の印"],[["evidence:moved","run"],"部屋と道具の記録"]]];
+   const id="workshop-check-the-room-before-sending-the-key",lesson="保護された仮想マシンの遠隔アテステーションでは、信頼する発行元、今回のノンス、測定した構成、許可する版、受取先の公開鍵との結び付きを検証します",trials=[[[["run"],"鍵を用意して仕事を頼める"],[["case:paused","run"],"部屋に入れる いいえ"],[["case:unclear","run"],"証拠がそろうまで鍵を保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["report:origin","run"],"合わないところ 報告の発行元"],[["report:query","run"],"合わないところ 今回の照会の印"],[["report:config","run"],"合わないところ 部屋と道具の記録"],[["report:revision","run"],"合わないところ 部品の版"],[["report:recipient","run"],"合わないところ 鍵を受け取る部屋"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["room:different","run"],"鍵の受け渡し 保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["evidence:old","run"],"今回の照会の印"],[["evidence:moved","run"],"部屋と道具の記録"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

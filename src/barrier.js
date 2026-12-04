@@ -21,11 +21,11 @@ export function handoffReplay(mode,history){
  if(!Object.hasOwn(handoffModes,mode)||!Array.isArray(history)||history.length>12)throw new RangeError('引き渡しの記録が不正です。');
  let data=0,pending=false,written=false,flag=false,observed=false,result=null;const trace=[];
  for(const action of history){
-  if(action==='write'&&!written){written=true;pending=true;trace.push('Ａがデータ１を書き、一時置き場に置く');}
-  else if(action==='signal'&&written&&!flag){if(mode==='ordered'){data=1;pending=false;}flag=true;trace.push(mode==='ordered'?'Ａがデータを反映して完了の印を出す':'Ａが完了の印を出す');}
-  else if(action==='flush'&&pending){data=1;pending=false;trace.push('Ａのデータが共有棚に反映される');}
-  else if(action==='poll'&&!observed&&result===null){if(flag){observed=true;trace.push('Ｂが完了の印１を確認');}else trace.push('Ｂは印０を見て待つ');}
-  else if(action==='read'&&observed&&result===null){result=data;trace.push(`Ｂがデータ ${result} を読む`);}
+  if(action==='write'&&!written){written=true;pending=true;trace.push('Aがデータ1を書き、一時置き場に置く');}
+  else if(action==='signal'&&written&&!flag){if(mode==='ordered'){data=1;pending=false;}flag=true;trace.push(mode==='ordered'?'Aがデータを反映して完了の印を出す':'Aが完了の印を出す');}
+  else if(action==='flush'&&pending){data=1;pending=false;trace.push('Aのデータが共有棚に反映される');}
+  else if(action==='poll'&&!observed&&result===null){if(flag){observed=true;trace.push('Bが完了の印1を確認');}else trace.push('Bは印0を見て待つ');}
+  else if(action==='read'&&observed&&result===null){result=data;trace.push(`Bがデータ ${result} を読む`);}
   else throw new RangeError('引き渡しの順番を確認しましょう。');
  }
  return {data,pending,written,flag,observed,result,trace};

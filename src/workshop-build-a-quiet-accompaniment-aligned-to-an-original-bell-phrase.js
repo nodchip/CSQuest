@@ -6,7 +6,7 @@ function step(choices,answer,feedback,plot){
 }
 
 export const designAccompaniment={
- observe:step(["0と1.0秒に低い音を短く鳴らし、0.5秒と1.5秒は休む","0と0.5秒を同じ拍として低い音を鳴らし、1.0秒は休む","0秒から2秒まで同じ低音を切れ目なく鳴らす"],0,["１分に120拍なら１拍は0.5秒です。拍の位置とそれぞれの休みを保ちます。","第２拍と第３拍の時刻を確認します。","指定された休みが失われます。"],{caption:"４拍の合図",columns:["拍","始まりと元の節"],rows:[["１","0秒。鐘が鳴る"],["２","0.5秒。鐘が鳴る"],["３","1.0秒。鐘が鳴る"],["４","1.5秒。鐘は休み"]]}),
+ observe:step(["0と1.0秒に低い音を短く鳴らし、0.5秒と1.5秒は休む","0と0.5秒を同じ拍として低い音を鳴らし、1.0秒は休む","0秒から2秒まで同じ低音を切れ目なく鳴らす"],0,["1分に120拍なら1拍は0.5秒です。拍の位置とそれぞれの休みを保ちます。","第2拍と第3拍の時刻を確認します。","指定された休みが失われます。"],{caption:"4拍の合図",columns:["拍","始まりと元の節"],rows:[["1","0秒。鐘が鳴る"],["2","0.5秒。鐘が鳴る"],["3","1.0秒。鐘が鳴る"],["4","1.5秒。鐘は休み"]]}),
  review:step(["低い音を一番大きくし、値が最大を超えたらそのまま鳴らす","伴奏の強さを下げ、拍と休みが保たれ、重なる音が強すぎないことを確かめる","鐘の音を消し、伴奏だけが同じ時刻に鳴るようにする"],1,["重なった結果が出力範囲を超えないようにします。","拍の合わせ方と重ねる音の強さを別に確かめます。","元の節も同時に聞こえる設計です。"],{caption:"二つの音が重なるとき",columns:["部品","調べること"],rows:[["元の鐘","音の高さ、鳴り始めと休みを保つ"],["伴奏","低い音を短く鳴らし、強さを小さくする"],["重なる音","出力の最大値、拍の位置、休みを合わせて確認する"]]}),
 };
 import {drawNoticeLogicTable} from './garden-notice-logic.js';
@@ -74,12 +74,12 @@ export function drawBellAccompaniment(container,plot){
  const figure=document.createElement('figure');
  figure.className='garden-output-example';
  const caption=document.createElement('figcaption');
- caption.textContent='音を重ねた結果を測るか、小さな音で約２秒聞けます。';
+ caption.textContent='音を重ねた結果を測るか、小さな音で約2秒聞けます。';
  const actions=document.createElement('div');
  actions.className='actions';
  const status=document.createElement('p');
  status.setAttribute('role','status');
- status.textContent='伴奏を入れる予定は第１拍と第３拍です。';
+ status.textContent='伴奏を入れる予定は第1拍と第3拍です。';
  const check=document.createElement('button');
  check.type='button';
  check.textContent='伴奏の拍と大きさを測る';

@@ -12,7 +12,7 @@ async page=>{
    stage='single';await p.getByRole('button',{name:/一つの変化を見つける/}).click();await seq(['flip:4','check']);await act('answer:undetected');if(!(await p.locator('#paritylantern-status').innerText()).includes('奇数'))throw Error('wrong answer hint missing');await act('answer:detected');await p.locator('#paritylantern-finish').click();await p.locator('#paritylantern-back').click();await open();
    stage='double';await p.getByRole('button',{name:/二つの変化を調べる/}).click();await seq(['flip:1','flip:4','check','answer:undetected']);
    stage='correction';const heading=p.locator('#paritylantern-heading');
-   if(!(await heading.innerText()).includes('７灯'))throw Error('Hamming case missing');
+   if(!(await heading.innerText()).includes('7灯'))throw Error('Hamming case missing');
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    if(width===1200){
     await p.evaluate(()=>{
@@ -20,7 +20,7 @@ async page=>{
      saved.completed.push('tower-paritylantern-double');localStorage.setItem(key,JSON.stringify(saved));
     });
     await resume();
-    if(!(await heading.innerText()).includes('７灯'))throw Error('old save did not open correction');
+    if(!(await heading.innerText()).includes('7灯'))throw Error('old save did not open correction');
    }
    await act('hamming:check');
    if(!(await p.locator('#paritylantern-status').innerText()).includes('奇数'))throw Error('wrong groups not explained');

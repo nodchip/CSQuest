@@ -1,9 +1,9 @@
-export const randomVariablesLevel={id:'crystal-random-variables',number:'651',kind:'random-variables',name:'二枚の札と数の魔法',tag:'確率変数・独立性・共分散',title:'札の結果を数に変えて比べよう',story:'宝石工房の精霊は２枚の札を投げ、その結果から二つの数を作ります。値を割り当てて、二つの数が独立か調べましょう。'};
+export const randomVariablesLevel={id:'crystal-random-variables',number:'651',kind:'random-variables',name:'二枚の札と数の魔法',tag:'確率変数・独立性・共分散',title:'札の結果を数に変えて比べよう',story:'宝石工房の精霊は2枚の札を投げ、その結果から二つの数を作ります。値を割り当てて、二つの数が独立か調べましょう。'};
 export const variableOutcomes=['表・表','表・裏','裏・表','裏・裏'];
 export const variableCases={
- independent:{name:'別々の表',definition:'X は１枚目が表なら１、それ以外は０。Y は２枚目が表なら１、それ以外は０。',x:[1,1,0,0],y:[1,0,1,0],independent:'yes'},
- dependent:{name:'両方の表',definition:'X は１枚目が表なら１、それ以外は０。Y は２枚とも表なら１、それ以外は０。',x:[1,1,0,0],y:[1,0,0,0],independent:'no'},
- covariance:{name:'同じ面と符号',definition:'X は両方表なら−１、異なる面なら０、両方裏なら１。Y は同じ面なら１、異なる面なら０。',x:[-1,0,0,1],y:[1,0,0,1],independent:'no'}
+ independent:{name:'別々の表',definition:'X は1枚目が表なら1、それ以外は0。Y は2枚目が表なら1、それ以外は0。',x:[1,1,0,0],y:[1,0,1,0],independent:'yes'},
+ dependent:{name:'両方の表',definition:'X は1枚目が表なら1、それ以外は0。Y は2枚とも表なら1、それ以外は0。',x:[1,1,0,0],y:[1,0,0,0],independent:'no'},
+ covariance:{name:'同じ面と符号',definition:'X は両方表なら−1、異なる面なら0、両方裏なら1。Y は同じ面なら1、異なる面なら0。',x:[-1,0,0,1],y:[1,0,0,1],independent:'no'}
 };
 export function variableStats(x,y){
  if(!Array.isArray(x)||!Array.isArray(y)||x.length!==4||y.length!==4||x.some(n=>![-1,0,1].includes(n))||y.some(n=>![0,1].includes(n)))throw new RangeError('変数の値が不正です。');

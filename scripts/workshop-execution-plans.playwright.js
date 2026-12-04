@@ -34,9 +34,9 @@ async page=>{
    const id="workshop-execution-plans",lesson="JIT",trials=[
     [
      [["run"],"札を作らない"],
-     [["method:prepared","run"],"札を10刻で作り、２刻で台へ置く"],
-     [["method:received","run"],"届いた札を２刻で台へ置く"],
-     [["method:adapt","run"],"４回目の前に札を４刻で作る"],
+     [["method:prepared","run"],"札を10刻で作り、2刻で台へ置く"],
+     [["method:received","run"],"届いた札を2刻で台へ置く"],
+     [["method:adapt","run"],"4回目の前に札を4刻で作る"],
     ],
     [
      [["run"],"全部終わるまで 5刻"],

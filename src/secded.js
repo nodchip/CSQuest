@@ -1,8 +1,8 @@
 import {original,hammingCases,hammingSyndrome,receivedHamming} from './hamming.js';
 import {createCrcLab,restoreCrcLab,crcLabComplete} from './crc-lab.js';
-export const secdedLevel={id:'eight-lanterns',number:'107',kind:'secded',name:'八つ目の確認灯',tag:'単一誤り訂正と二重誤り検出',title:'誤りの数を見分ける',story:'七つの灯りだけでは、１つと２つの誤りを取り違えることがありました。もう一つの確認灯を加え、伝令を守りましょう。'};
-export const secdedModes={plain:{name:'７つの灯り'},extended:{name:'全体確認を加えた８つ'}};
-export const secdedAnswers={unknown:'１つか２つか区別できない',fix:'位置６を直す',stop:'２つの誤りを検出し、訂正せず知らせる'};
+export const secdedLevel={id:'eight-lanterns',number:'107',kind:'secded',name:'八つ目の確認灯',tag:'単一誤り訂正と二重誤り検出',title:'誤りの数を見分ける',story:'七つの灯りだけでは、1つと2つの誤りを取り違えることがありました。もう一つの確認灯を加え、伝令を守りましょう。'};
+export const secdedModes={plain:{name:'7つの灯り'},extended:{name:'全体確認を加えた8つ'}};
+export const secdedAnswers={unknown:'1つか2つか区別できない',fix:'位置6を直す',stop:'2つの誤りを検出し、訂正せず知らせる'};
 export const overallCheck=original.reduce((sum,bit)=>sum^bit,0);
 export function secdedStatus(bits,overall){const syndrome=hammingSyndrome(bits);if(overall!==0&&overall!==1)throw new RangeError('全体の確認灯が不正です。');const parity=bits.reduce((sum,bit)=>sum^bit,overall);return {syndrome,parity,diagnosis:syndrome===0?(parity?'overall':'none'):(parity?'single':'double')};}
 export function secdedCorrect(mode,id,choice){if(!Object.hasOwn(secdedModes,mode)||!Object.hasOwn(hammingCases,id))throw new RangeError('条件が不正です。');const target=receivedHamming(id),rightBits=choice.bits.every((bit,i)=>bit===target[i]),expected=mode==='plain'?'unknown':id==='single'?'fix':'stop';return choice.checked&&rightBits&&choice.answer===expected;}

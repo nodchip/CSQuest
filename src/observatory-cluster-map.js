@@ -109,7 +109,7 @@ function rectangleFits(scale){
 export function runClusterMapRounds(choice){
  const {points,results:[result]}=rectangleFits(1);
  return {ok:exact(choice,[0,2,3]),lines:[
-  '測った４点は '+points.map(pair).join('・')+'。最初に横に離れた２つを中心にします。',
+  '測った4点は '+points.map(pair).join('・')+'。最初に横に離れた2つを中心にします。',
   ...result.history.map(({centers,membership,error},index)=>'更新 '+index+' 回後。中心は '+centers.map(pair).join('・')+
    '。点を順に組 '+membership.map(group=>group+1).join('・')+' に入れたとき、距離の二乗の合計は '+display(error)+'。'),
   '最後の中心は割り当てた水晶の平均です。中心の場所に、元の水晶があるとは限りません。',
@@ -124,14 +124,14 @@ export function runClusterMapStarts(choice){
   ...results.map((result,index)=>names[index]+'。最後の中心 '+result.centers.map(pair).join('・')+
    '。距離の二乗の合計は '+result.error+'。'),
   ...plot.map(({name,groups})=>name+'。'+groups.map(({points},index)=>'組 '+(index+1)+' の点 '+points.map(pair).join('・')).join('。')+'。'),
-  '次の中心を選ぶときは、いちばん近い中心までの距離の二乗を重みにします。左下を先に選ぶと、４点の重みは '+weights.join('・')+' です。',
+  '次の中心を選ぶときは、いちばん近い中心までの距離の二乗を重みにします。左下を先に選ぶと、4点の重みは '+weights.join('・')+' です。',
  ]};
 }
 
 export function drawClusterMap(report,plot){
  for(const {name,groups} of plot){
   drawQuestChart(report,{
-   caption:name+'。横軸と縦軸は水晶の二つの測定値。丸は組１、四角は組２。',
+   caption:name+'。横軸と縦軸は水晶の二つの測定値。丸は組1、四角は組2。',
    ticks:[[0,0],[.5,5],[1,10]],verticalTicks:[[0,0],[.5,2],[1,4]],
    series:groups.map(({points},group)=>({points:points.map(([x,y])=>[x/10,y/4]),
     color:group?'#8e3f25':'#24598c',line:false,marker:group?'square':'circle'})),
@@ -162,7 +162,7 @@ export function runClusterMapSpecies(choice){
  const {test}=irisPartition(),result=irisUnlabeledGroups()[0];
  const testMembership=test.map(row=>closestCluster(row.slice(0,2),result.centers));
  return {ok:exact(choice,[1,2,3]),lines:[
-  '種名は学習に渡さず、花弁の長さと幅で２組を作りました。訓練に使わなかった20件の種名をあとから照らし合わせます。',
+  '種名は学習に渡さず、花弁の長さと幅で2組を作りました。訓練に使わなかった20件の種名をあとから照らし合わせます。',
   ...result.centers.map((center,group)=>{
    const records=test.filter((_,index)=>testMembership[index]===group);
    const positive=records.filter(row=>row[2]===1).length;

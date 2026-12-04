@@ -5,7 +5,7 @@ import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
 import {lateRegionQuestGroups} from '../src/late-region-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
-test('４と７で作れない17と、基底18から21、およびそれ以降を区別する',()=>{
+test('4と7で作れない17と、基底18から21、およびそれ以降を区別する',()=>{
  assert.equal(tileLength(17),null);
  assert.deepEqual([18,19,20,21].map(tileLength),[[1,2],[3,1],[5,0],[0,3]]);
  for(let n=18;n<100;n++){

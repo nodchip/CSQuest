@@ -4,7 +4,7 @@ import { bagResult } from './behavioral-bags.js';
 
 const maps={position:'場所の巻物',scout:'見張りの場所と灯の巻物',map:'地図の点の巻物',label:'東の欄に言葉を記した巻物'};
 const yes=ok=>ok?'はい':'いいえ';
-const selectMap=measurement('地図を読む道具には、東と北の数が必要です。巻物に揃っている欄と、表紙の名前を分けて見よう。',
+const selectMap=measurement('地図を読む道具には、東と北の数が必要です。巻物にそろっている欄と、表紙の名前を分けて見よう。',
  [['map','渡す巻物',maps]],
  ({map})=>{
   const {shape,name,structural}=recordComparison(map);

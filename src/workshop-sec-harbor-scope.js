@@ -46,7 +46,7 @@ const observeNotices=measurement('工房の二つの道具だけで三通をや�
  [{keep:'all'},{keep:'notice'},{keep:'check'}],({keep})=>exchangeNotices(keep));
 
 const records={device:['持ち歩く板の、朝に取った許可済みの写し','朝に板に残っていた一部の知らせ'],
- archive:['預かり棚の、昼に取った別の写し','昼に棚へ届いていた控え。板の時刻と揃っていない'],
+ archive:['預かり棚の、昼に取った別の写し','昼に棚へ届いていた控え。板の時刻とそろっていない'],
  locked:['開く許しのない、封の付いた控え','開かずに保管し、確認の範囲に含めない']};
 const chooseCopies=measurement('旅人の板と、別の場所にある控えの棚を預かりました。写しを取った時刻と、開く許しを照らし合わせよう。',
  [['record','預かった資料',Object.fromEntries(Object.entries(records).map(([key,[label]])=>[key,label]))]],

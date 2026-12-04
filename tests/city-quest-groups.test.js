@@ -12,7 +12,7 @@ test('比較の相談は二つの並べ方を試した後に開く',()=>{
  assert.equal(has(['city-sorting-insertion']),false);assert.equal(has(['city-sorting-insertion','city-sorting-selection']),true);
 });
 
-test('循環の相談は別々の２準備の後に開く',()=>{const has=done=>cityQuestGroups(done,true).flatMap(g=>g.available).includes('city-depflow-cycle');assert.equal(has(['city-depflow-line']),false);assert.equal(has(['city-depflow-line','city-depflow-branch']),true);});
+test('循環の相談は別々の2準備の後に開く',()=>{const has=done=>cityQuestGroups(done,true).flatMap(g=>g.available).includes('city-depflow-cycle');assert.equal(has(['city-depflow-line']),false);assert.equal(has(['city-depflow-line','city-depflow-branch']),true);});
 
 test('併合の比較は二つの依頼後に開く',()=>{const has=done=>cityQuestGroups(done,true).flatMap(g=>g.available).includes('city-mergeruns-compare');assert.equal(has(['city-mergeruns-first']),false);assert.equal(has(['city-mergeruns-first','city-mergeruns-second']),true);});
 

@@ -67,7 +67,7 @@ const dayEnergy=measurement('一日のうち、仕事中、荷を待つ間、休
     return [['昼の仕事で使う力',amount[0]],['荷を待つ間に使う力',amount[1]],['休む間に使う力',amount[2]],['一日で使う力',fixed(amount.reduce((a,b)=>a+b,0))]];
   },['a','b'].flatMap(option=>['usual','busy'].map(work=>({option,work}))));
 const powerEvidence=measurement('置き場の札には、どこまで調べたことを書けるかな。休む時刻の点検、一日の使用量、ものを作って使い終わるまでの記録を切り替えてみよう。',
-  [['evidence','手元の帳面',{timers:'休む時刻だけ点検した',consumption:'同じ一日を二つの台で計った',whole:'作ったときから処分まで記録が揃う'}]],({evidence})=>{
+  [['evidence','手元の帳面',{timers:'休む時刻だけ点検した',consumption:'同じ一日を二つの台で計った',whole:'作ったときから処分まで記録がそろう'}]],({evidence})=>{
     const known={timers:'休む時刻の二つの条件',consumption:'この使い方での一日分',whole:'記録に入れた期間での環境への影響'}[evidence];
     return [['帳面から言えること',known],['全部の条件を満たす工房の印','同じ種類の道具に必要な点検と担当に確認する']];
   },['timers','consumption','whole'].map(evidence=>({evidence})));

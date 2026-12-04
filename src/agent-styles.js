@@ -1,4 +1,4 @@
-export const agentStylesLevel={id:'workshop-agent-styles',number:'688',kind:'agent-styles',name:'三人の道案内人形',tag:'反射・目標・効用・期待費用',title:'案内人形の考え方を比べよう',story:'三人の案内人形が薬草を届けます。近道と回り道のある３つの状況で、それぞれの判断と結果を比べましょう。'};
+export const agentStylesLevel={id:'workshop-agent-styles',number:'688',kind:'agent-styles',name:'三人の道案内人形',tag:'反射・目標・効用・期待費用',title:'案内人形の考え方を比べよう',story:'三人の案内人形が薬草を届けます。近道と回り道のある3つの状況で、それぞれの判断と結果を比べましょう。'};
 export const agentStyleScenes={clear:{name:'近道が開いていて安全',blocked:false,risk:0},blocked:{name:'近道の橋が閉じている',blocked:true,risk:0},danger:{name:'近道の橋で荷物が傷む恐れ',blocked:false,risk:.5}};
 export const agentStylePolicies={reflex:'印に反応する人形',goal:'最短の到達路を探す人形',utility:'期待費用を比べる人形'};
 export function agentStyleRun(scene,policy){
@@ -21,13 +21,13 @@ export function agentStylesAct(s,action){
   message=outcome.arrives?'選んだ道と、この模型での期待費用を記録しました。':'橋が閉じているため、この道では到着できません。';
  }
  else if(['answer:context','answer:reflex','answer:goal'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}
- else if(action==='check'){n.checked=true;message='９つの試行と答えを確認しました。';}
+ else if(action==='check'){n.checked=true;message='9つの試行と答えを確認しました。';}
  else if(action.startsWith('reason:scene:')&&Object.hasOwn(reasoningScenes,action.slice(13))){n.reasonScene=action.slice(13);n.reasonChoice=null;n.reasonChecked=false;message='旅の場面を選びました。';}
  else if(action.startsWith('reason:goal:')&&Object.hasOwn(reasoningGoals,action.slice(12))){n.reasonGoal=action.slice(12);n.reasonChoice=null;n.reasonChecked=false;message='予測の目的を選びました。';}
  else if(['reason:choice:short','reason:choice:safe'].includes(action)){n.reasonChoice=action.slice(14);n.reasonChecked=false;message='道を選びました。';}
  else if(action==='reason:try'){if(s.reasonChoice===null)return {ok:false,message:'先に道を選びましょう。'};const correct=reasoningRoute(s.reasonScene,s.reasonGoal)===s.reasonChoice,key=`${s.reasonScene}:${s.reasonGoal}`;if(correct&&!n.reasonSeen.includes(key))n.reasonSeen.push(key);n.reasonChecked=false;message=correct?'目的に合う道を選びました。':'選んだ目的と、その場面の数を比べましょう。';}
  else if(['reason:answer:goals','reason:answer:identical','reason:answer:all'].includes(action)){n.reasonAnswer=action.slice(14);n.reasonChecked=false;message='二つの目的の違いを選びました。';}
- else if(action==='reason:check'){n.reasonChecked=true;message='４つの比較と答えを確認しました。';}
+ else if(action==='reason:check'){n.reasonChecked=true;message='4つの比較と答えを確認しました。';}
  else return {ok:false,message:'道案内の操作を確認しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }

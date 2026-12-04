@@ -11,18 +11,18 @@ export const realtimeKindCards=[
  '警告灯、映像、検索は、どれも平均の待ち時間が短ければよい',
 ];
 export const realtimeEvidenceCards=[
- '平均２刻の方法は最も速く、毎回３刻以内です',
- '３刻ずつだった方法は、今後どんな負荷でも３刻以内と保証できます',
- '平均２刻の方法は１回超過し、３刻ずつの方法は観察した４回では超過しません',
+ '平均2刻の方法は最も速く、毎回3刻以内です',
+ '3刻ずつだった方法は、今後どんな負荷でも3刻以内と保証できます',
+ '平均2刻の方法は1回超過し、3刻ずつの方法は観察した4回では超過しません',
 ];
-export const realtimePolicyCards=['周期の短い A をいつも優先する','今待っている仕事のうち期限の早いものを優先する','どの仕事も時刻６になるまで手を付けない'];
+export const realtimePolicyCards=['周期の短い A をいつも優先する','今待っている仕事のうち期限の早いものを優先する','どの仕事も時刻6になるまで手を付けない'];
 export const realtimeAdmissionCards=['期限が近い仕事を先にして、両方を引き受ける','12刻では14刻分の作業を終えられない。作業を減らしてから引き受ける','最初のBの仕事を1刻遅らせて、両方を引き受ける'];
-export const realtimeDriftCards=['作業を終えるたびに３刻休む','最初の実行から、次の仕事が届くまで何もしない','時刻０を基準に、０、３、６刻の位置で始める'];
-export const realtimeResponseCards=['通常が２刻なら応答は４刻、通常が３刻なら６刻を超える','通常の仕事が２刻でも３刻でも、応答はその仕事の長さと同じ','急ぎの仕事は最初の１回だけ数え、通常が３刻でも５刻で終わる'];
+export const realtimeDriftCards=['作業を終えるたびに3刻休む','最初の実行から、次の仕事が届くまで何もしない','時刻0を基準に、0、3、6刻の位置で始める'];
+export const realtimeResponseCards=['通常が2刻なら応答は4刻、通常が3刻なら6刻を超える','通常の仕事が2刻でも3刻でも、応答はその仕事の長さと同じ','急ぎの仕事は最初の1回だけ数え、通常が3刻でも5刻で終わる'];
 export const realtimeLockCards=['中くらいの仕事をさらに優先する','鍵を持つ仕事に、鍵を待つ急ぎの仕事の優先度を一時的に渡す','急ぎの仕事の順位を下げ、鍵が空くまで他の仕事をすべて先にする'];
-export const forgeSpeedCards=['１刻に１単位ずつ進める','１刻に２単位ずつ進める','１刻に３単位ずつ進める'];
+export const forgeSpeedCards=['1刻に1単位ずつ進める','1刻に2単位ずつ進める','1刻に3単位ずつ進める'];
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 export function forgeRealtimeSchedules(){
  return realTimeModes.map(mode=>{
   const history=[];
@@ -114,9 +114,9 @@ export function runForgeDrift(choice){
  if(choice.length!==1)return oneCard;
  const [relative,absolute,overrun]=forgePeriodicStarts();
  return {ok:choice[0]===2,lines:[
-  '毎回終わってから３刻待つと、開始は '+relative.join('・')+'。',
+  '毎回終わってから3刻待つと、開始は '+relative.join('・')+'。',
   '基準時刻を使うと、開始は '+absolute.join('・')+'。',
-  '最初の仕事が４刻かかる場合、基準時刻を使っても開始は '+overrun.join('・')+'。先の仕事が続いていると予定の時刻から遅れます。',
+  '最初の仕事が4刻かかる場合、基準時刻を使っても開始は '+overrun.join('・')+'。先の仕事が続いていると予定の時刻から遅れます。',
  ]};
 }
 
@@ -124,10 +124,10 @@ export function runForgeResponseBound(choice){
  if(choice.length!==1)return oneCard;
  const [short,long]=forgeResponseBounds();
  return {ok:choice[0]===0,lines:[
-  '通常の仕事が２刻なら、見積もりは '+short.values.join(' → ')+' 刻。',
-  '通常の仕事が３刻なら、見積もりは '+long.values.join(' → ')+' 刻となり、期限６を超えます。',
+  '通常の仕事が2刻なら、見積もりは '+short.values.join(' → ')+' 刻。',
+  '通常の仕事が3刻なら、見積もりは '+long.values.join(' → ')+' 刻となり、期限6を超えます。',
   '調べたい応答時間の内側に来る急ぎの仕事の回数を数え、急ぎの仕事に取られる時間を足します。',
-  '時刻４ちょうどに終わるときは、時刻４に届く次の急ぎの仕事を数えません。終わるのが時刻４より後なら、次の急ぎの仕事も待ちます。',
+  '時刻4ちょうどに終わるときは、時刻4に届く次の急ぎの仕事を数えません。終わるのが時刻4より後なら、次の急ぎの仕事も待ちます。',
  ]};
 }
 
@@ -148,7 +148,7 @@ export function runForgeEnergy(choice,base,deadline){
  return {ok:selected.meets && selected.energy===least,lines:[
   ...options.map(result=>'速さ '+result.speed+'。時刻 '+result.finish+' に終了、消費 '+result.energy+'。'+
    (result.meets?'期限内。':'期限を超過。')),
-  '期限を守る中で最も少ない消費は '+least+' です。各刻で使う電力に１刻を掛け、待機中の分も足します。',
+  '期限を守る中で最も少ない消費は '+least+' です。各刻で使う電力に1刻を掛け、待機中の分も足します。',
   '速さを上げると作業中に大きな電力が必要ですが、早く終わって、電力の小さな待機に移れる場合があります。',
  ]};
 }

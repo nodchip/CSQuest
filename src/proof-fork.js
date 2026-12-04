@@ -1,6 +1,6 @@
 export const proofForkLevel={id:'castle-proof-fork',number:'607',kind:'proof-fork',name:'分かれた台帳と計算の証',tag:'作業証明と分岐',title:'二つの台帳を比べよう',story:'同じ台帳から二つの記録が生まれました。印を探して枝を伸ばし、王城がどちらを採用するか調べましょう。'};
 const genesis='0'.repeat(64),encoder=new TextEncoder();
-export const forkRecords={a:['北に薬草２箱','北に水１桶','北に麦１袋'],b:['北に薬草９箱','北に水１桶','北に麦１袋']};
+export const forkRecords={a:['北に薬草2箱','北に水1桶','北に麦1袋'],b:['北に薬草9箱','北に水1桶','北に麦1袋']};
 export async function forkDigest(subtle,index,record,previous,nonce){
  const bytes=new Uint8Array(await subtle.digest('SHA-256',encoder.encode(JSON.stringify([index,record,previous,nonce]))));
  return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');

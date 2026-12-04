@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=tokenTrayPrototypePlan;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.prototype.run([trials.prototype.answer].flat()).plot.rows.map(r=>r[2]),["40×25 mmの大きさと机の範囲","幅、深さ、角、手に取れる間隔","材料量、やり直し、機械と人の時間"]);
- assert.deepEqual(trials.compare.run([trials.compare.answer].flat()).plot.rows.map(r=>r[2]),["準備５分＋作業18分","準備７分＋作業20分","どの段階で違ったか"]);
+ assert.deepEqual(trials.compare.run([trials.compare.answer].flat()).plot.rows.map(r=>r[2]),["準備5分＋作業18分","準備7分＋作業20分","どの段階で違ったか"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

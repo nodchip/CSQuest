@@ -1,7 +1,7 @@
 export const procedureLevel={id:'village-stored-procedure',number:'1293',kind:'stored-procedure',name:'薬草庫の手続き札',tag:'保存された手続き',title:'同じ手続きに依頼を渡そう',story:'村の薬草庫では、決まった手続きを台帳側に置き、届ける数を渡して呼び出します。権限と在庫も確かめましょう。'};
 export const procedureRoles={keeper:'呼び出しを許された薬師',guest:'呼び出しを許されていない旅人'};
-export const procedureAmounts={small:'２束',large:'７束'};
-export const procedureAnswers={sent:'２束を届け、残り３束',short:'在庫不足で届けず、残り５束',denied:'呼び出せず、残り５束'};
+export const procedureAmounts={small:'2束',large:'7束'};
+export const procedureAnswers={sent:'2束を届け、残り3束',short:'在庫不足で届けず、残り5束',denied:'呼び出せず、残り5束'};
 export function procedureOutcome(role,amount){
  if(!Object.hasOwn(procedureRoles,role)||!Object.hasOwn(procedureAmounts,amount))throw new RangeError('呼び出しの条件が不正です。');
  return role==='guest'?'denied':amount==='small'?'sent':'short';

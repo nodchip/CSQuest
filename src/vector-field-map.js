@@ -1,6 +1,6 @@
 import {applicationCreate,applicationRestore} from './visualization-applications.js';
 import {visCompareCreate,visCompareRestore} from './visualization-contexts.js';
-export const vectorFieldLevel={id:'ruin-vector-field-map',number:'1162',kind:'vector-field-map',name:'風の地図を読む',tag:'ベクトル場の可視化',title:'矢印と流れを見比べる',story:'遺跡の３つの風の地図を調べます。矢印の描き方を変え、光の粒がどのように動くかを追いましょう。'};
+export const vectorFieldLevel={id:'ruin-vector-field-map',number:'1162',kind:'vector-field-map',name:'風の地図を読む',tag:'ベクトル場の可視化',title:'矢印と流れを見比べる',story:'遺跡の3つの風の地図を調べます。矢印の描き方を変え、光の粒がどのように動くかを追いましょう。'};
 export const vfFields={outward:{name:'外へ広がる風',formula:'(x, y)',divergence:2,curl:0},rotation:{name:'回る風',formula:'(−y, x)',divergence:0,curl:2},saddle:{name:'鞍の風',formula:'(x, −y)',divergence:0,curl:0}};
 export const vfSeeds=[{x:1,y:0.5},{x:-1,y:0.5}];
 export function vfVector(field,x,y){if(!Object.hasOwn(vfFields,field)||!Number.isFinite(x)||!Number.isFinite(y))throw new RangeError('風の条件が不正です');if(field==='outward')return {x,y};if(field==='rotation')return {x:-y,y:x};return {x,y:-y};}

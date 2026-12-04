@@ -1,6 +1,6 @@
 import {irisFit,irisPartition,irisPredict} from './iris-learning.js';
 export const irisExplanationLevel={id:'archive-iris-explanation',number:'620',kind:'iris-explanation',name:'鑑定の理由をたどる',tag:'モデルの説明と反実仮想',title:'花の鑑定の理由を探ろう',story:'同じ花の記録から、二つの鑑定法が異なる答えを返しました。鑑定士と入力を調べましょう。'};
-export const explanationMethods={threshold:'長さの境界',nearest:'長さと幅の１近傍'};
+export const explanationMethods={threshold:'長さの境界',nearest:'長さと幅の1近傍'};
 export const explanationInputs={base:{name:'もとの寸法',values:[47,15]},longer:{name:'長さだけ 0.1 cm 増やす',values:[48,15]},wider:{name:'幅だけ 0.5 cm 増やす',values:[47,20]}};
 export function explainIris(method,input){
  if(!Object.hasOwn(explanationMethods,method)||!Object.hasOwn(explanationInputs,input))throw new RangeError('条件が不正です。');

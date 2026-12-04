@@ -59,29 +59,29 @@ const timed={
     '終了後は待たずに結果を受け取れる':s=>s.result===6,'同じ札で始め直せない':s=>s.usedAgain},
 };
 
-const methods={early:'今から終わりを待つ方式',late:'終わってから結果を受け取る方式',detached:'終わったら片付けを任せる方式'};
+const methods={early:'今から終わりを待つ方式',late:'終わってから結果を受け取る方式',detached:'終わったら片づけを任せる方式'};
 const join={
-  prompt:'今度は別の棚の留め具を数えてもらいます。三枚の札で比べましょう。親方が仕事の終わりを待つ場合、見習いが終わってから親方が結果を受け取る場合、見習いに片付けを任せる場合です。親方が待つ途中の様子と、それぞれが終わったときの片付けを記してね。',
-  controls:{...methods,create:'見習いに数える仕事を頼む',join:'親方が終わりを待つ',finish:'見習いが数え終わる',detach:'終わったら見習いが片付けるよう頼む',inspect:'親方が結果を受け取れるか確かめる'},
+  prompt:'今度は別の棚の留め具を数えてもらいます。三枚の札で比べましょう。親方が仕事の終わりを待つ場合、見習いが終わってから親方が結果を受け取る場合、見習いに片づけを任せる場合です。親方が待つ途中の様子と、それぞれが終わったときの片づけを記してね。',
+  controls:{...methods,create:'見習いに数える仕事を頼む',join:'親方が終わりを待つ',finish:'見習いが数え終わる',detach:'終わったら見習いが片づけるよう頼む',inspect:'親方が結果を受け取れるか確かめる'},
   start:()=>({method:'early',history:[]}),
   send(s,a){
     if(Object.hasOwn(methods,a))return {method:a,history:[],note:'新しい注文札を用意しました。'};
     if(lifecycleSequence(s.method)[s.history.length]!==a)return {...s,note:'札に書いてある順に進めましょう。'};
     const notes={create:'見習いが作業を始めました。',join:'親方が見習いの札を確かめました。',finish:'見習いが数え終わりました。',
-      detach:'見習いが終わったら片付けることにしました。',inspect:'親方が結果を受け取る約束はありません。'};
+      detach:'見習いが終わったら片づけることにしました。',inspect:'親方が結果を受け取る約束はありません。'};
     return {...s,history:[...s.history,a],note:notes[a]};
   },
   read:s=>{
     const state=lifecycleReplay(s.method,s.history);
     return [['親方',state.parent==='終了待ち'?'見習いの終了待ち':'別の作業ができる'],
       ['見習い',state.child==='未作成'?'仕事を頼む前':state.child==='終了'?'数え終えた':'作業中'],
-      ['作業札',state.record==='解放済み'?'片付け済み':state.record==='保持中'?'預かっている':'まだない'],
+      ['作業札',state.record==='解放済み'?'片づけ済み':state.record==='保持中'?'預かっている':'まだない'],
       ['親方の受取り',state.result!==null?state.result+'個':state.inspection?'受け取らない':'まだ受け取っていない']];
   },
   checks:{'親方が見習いの終了を待つ':s=>s.method==='early'&&s.history.length===2,
     '待っていた親方が受け取る':s=>s.method==='early'&&s.history.length===3,
     '終わってから親方が受け取る':s=>s.method==='late'&&s.history.length===3,
-    '片付けを任せ、親方は受け取らない':s=>s.method==='detached'&&s.history.length===4},
+    '片づけを任せ、親方は受け取らない':s=>s.method==='detached'&&s.history.length===4},
 };
 
 export const workshopApprenticeWork={

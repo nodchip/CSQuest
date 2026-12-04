@@ -53,7 +53,7 @@ async page=>{
    await choose([2]);await trial();await claim('黒い版だけで刷った場合は0・0・0','K は黒');await check();
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('saturation selection not restored');
-   await trial();await claim('255・128・128','彩度０');
+   await trial();await claim('255・128・128','彩度0');
    if(await report.locator('.garden-output-swatches span').count()!==2)throw Error('HSV swatches missing');
    await check();
    await choose([1]);await trial();await claim('赤 0.2126、青 0.0722');await check();

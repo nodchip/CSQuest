@@ -52,20 +52,20 @@ function drift(step) {
   }
   return points;
 }
-const routes = ['step','風を見る間隔',{1:'１刻ごと','0.5':'半刻ごと','0.25':'四分の一刻ごと'}];
+const routes = ['step','風を見る間隔',{1:'1刻ごと','0.5':'半刻ごと','0.25':'四分の一刻ごと'}];
 const panes = ['sheet','広げる記録',{warm:'石床のぬくもり',slice:'結晶の断面',hill:'粘土の山',wind:'水辺の風',ward:'町ごとの知らせ'}];
 const exhibits = {
-  warm:{name:'同じ５目盛りになる線', desc:'左右の値から中央を通る線を描いた', points:[[2,8],[2,8]], cut:5},
+  warm:{name:'同じ5目盛りになる線', desc:'左右の値から中央を通る線を描いた', points:[[2,8],[2,8]], cut:5},
   slice:{name:'結晶の真ん中の層', desc:'奥行き一つ分の色を並べた', points:[[1,3],[4,2]]},
-  hill:{name:'同じ高さの線', desc:'向かい合う二辺で高さ５になる場所を結んだ', points:[[1,9],[1,9]], cut:5},
-  ward:{name:'100戸あたりの連絡数', desc:'門町は８件、橋町は２件', points:[[8,2]]},
+  hill:{name:'同じ高さの線', desc:'向かい合う二辺で高さ5になる場所を結んだ', points:[[1,9],[1,9]], cut:5},
+  ward:{name:'100戸あたりの連絡数', desc:'門町は8件、橋町は2件', points:[[8,2]]},
 };
 const breezes = changingConditions([
   measurement('川辺の風が、杭の場所によって違う向きに吹いています。東、北、西の杭を順に調べ、矢印の向きと長さを比べよう。',
     [['place','測る杭',{east:'東の杭',north:'北の杭',west:'西の杭'}]],
     ({place})=>{const vector=flow(stations[place]);return [['風が進む方角',compass(vector)],['風の速さ',Math.hypot(...vector)+'歩分']];},
     [{place:'east'},{place:'north'},{place:'west'}],({place})=>windPicture(place)),
-  measurement('東の杭から小さな粒を放し、２刻後までの道を描きます。調べるたびに、その場所の風に沿って次の点を置きます。元の渦は中心から１歩の円です。風を確かめる間隔を変えると、どれだけ円に近づくかな。',
+  measurement('東の杭から小さな粒を放し、2刻後までの道を描きます。調べるたびに、その場所の風に沿って次の点を置きます。元の渦は中心から1歩の円です。風を確かめる間隔を変えると、どれだけ円に近づくかな。',
     [routes],({step})=>{const points=drift(Number(step));return [['通った目印',points.map(pair).join('、')],
       ['最後の位置',pair(points.at(-1))],['最後に中心から離れた距離',pretty(Math.hypot(...points.at(-1)))+'歩']];},
     [{step:1},{step:.5},{step:.25}],({step})=>picture('破線は円、実線は刻みごとの道筋',ctx=>{
@@ -75,7 +75,7 @@ const breezes = changingConditions([
       dots(ctx,points,ink);
     })),
   measurement('風のほかにも、窯のぬくもり、結晶の中、粘土の山、町の連絡を記した紙があります。作りたい図を一枚ずつ広げ、線や色が何を伝えるか見よう。',
-    [panes],({sheet})=>sheet==='wind' ? [['描いたもの','風が進む向きと速さ'],['北の杭','西へ１歩分']] :
+    [panes],({sheet})=>sheet==='wind' ? [['描いたもの','風が進む向きと速さ'],['北の杭','西へ1歩分']] :
       [['描いたもの',exhibits[sheet].name],['図の読み方',exhibits[sheet].desc],['図に使った値',exhibits[sheet].points.map(pair).join('、')]],
     Object.keys(panes[2]).map(sheet=>({sheet})),({sheet})=>{
       if(sheet==='wind')return windPicture('north');
@@ -103,7 +103,7 @@ const axisMode = ['axis','掲示の軸',{large:'最もばらつく二軸',alarm:
 const keeps = {large:[0,1],alarm:[0,3],all:[0,1,2,3]};
 const styles = [[ink,[]],[orange,[9,5]],[violet,[3,4]]];
 function axesPicture(keep) {
-  return picture('門は実線、泉は長い破線、橋は短い破線。軸は０〜10',ctx=>{
+  return picture('門は実線、泉は長い破線、橋は短い破線。軸は0〜10',ctx=>{
     const xAt=i=>36+248*i/(keep.length-1);
     const yAt=value=>136-11*value;
     keep.forEach((axis,i)=>{
@@ -116,10 +116,10 @@ function axesPicture(keep) {
   });
 }
 const varied = changingConditions([
-  measurement('観測値を四つの別々の目盛りに写しました。値の散らばりを表す数は、大きい順に４・３・２・１です。４番目は火花の見張りに使う目盛りです。掲示に残す軸を入れ替え、残る散らばりと火花の情報を比べよう。',
+  measurement('観測値を四つの別々の目盛りに写しました。値の散らばりを表す数は、大きい順に4・3・2・1です。4番目は火花の見張りに使う目盛りです。掲示に残す軸を入れ替え、残る散らばりと火花の情報を比べよう。',
     [axisMode],({axis})=>{const kept=keeps[axis].reduce((sum,index)=>sum+variances[index],0);return [
       ['残る散らばり',100*kept/variances.reduce((sum,value)=>sum+value,0)+'%'],['火花の目盛り',keeps[axis].includes(3)?'残る':'省かれる']];},
-    [{axis:'large'},{axis:'alarm'},{axis:'all'}],({axis})=>picture('左から第１〜第４軸。残す軸の棒だけを描く',ctx=>{
+    [{axis:'large'},{axis:'alarm'},{axis:'all'}],({axis})=>picture('左から第1〜第4軸。残す軸の棒だけを描く',ctx=>{
       variances.forEach((value,index)=>{
         ctx.fillStyle=ink;
         ctx.fillText(String(index+1),41+72*index,156);
@@ -132,16 +132,16 @@ const varied = changingConditions([
       return letters.map((label,i)=>[label,keep.map(j=>axes[j]+' '+readings[i][j]).join('、')]);},
     [{show:'wind'},{show:'sound'},{show:'all'}],
     ({show})=>axesPicture({all:[0,1,2,3],wind:[0,1],sound:[2,3]}[show])),
-  measurement('朝は音が２から４、夕方は４から８に変わりました。二つの図を同じ目盛りで描く場合と、別々の目盛りでそれぞれ一番高い値まで描く場合を比べよう。同じ高さに見えたとき、音まで同じかな。',
-    [['range','二枚の図の目盛り',{shared:'どちらも０から８',local:'朝は０から４、夕は０から８'}]],
-    ({range})=>[['朝と夕の一番大きい音','朝４、夕８'],['朝の山が占める高さ',range==='shared'?'50%':'100%'],['夕の山が占める高さ','100%']],
+  measurement('朝は音が2から4、夕方は4から8に変わりました。二つの図を同じ目盛りで描く場合と、別々の目盛りでそれぞれ一番高い値まで描く場合を比べよう。同じ高さに見えたとき、音まで同じかな。',
+    [['range','二枚の図の目盛り',{shared:'どちらも0から8',local:'朝は0から4、夕は0から8'}]],
+    ({range})=>[['朝と夕の一番大きい音','朝4、夕8'],['朝の山が占める高さ',range==='shared'?'50%':'100%'],['夕の山が占める高さ','100%']],
     [{range:'local'},{range:'shared'}],({range})=>picture('左は朝、右は夕。数字は元の音の値',ctx=>{
       [[4,range==='shared'?8:4],[8,8]].forEach(([value,max],i)=>{
         const top=130-100*value/max;
         ctx.fillStyle=i?orange:ink;
         ctx.fillRect(70+145*i,top,49,130-top);
         ctx.fillText(String(value),87+145*i,top-8);
-        ctx.fillText('０〜'+max,61+145*i,151);
+        ctx.fillText('0〜'+max,61+145*i,151);
       });
     })),
 ]);

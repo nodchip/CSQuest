@@ -59,7 +59,7 @@ async page=>{
    await check();
    await choose([0,1,2]);await trial.click();
    const memory=await report.innerText();
-   if(!memory.includes('139 回、答えを記録すると 33 回')||!memory.includes('２行 14 マス'))throw Error('memoization or rolling rows evidence missing');
+   if(!memory.includes('139 回、答えを記録すると 33 回')||!memory.includes('2行 14 マス'))throw Error('memoization or rolling rows evidence missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('動的計画法'))throw Error('lesson missing');

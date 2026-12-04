@@ -54,10 +54,10 @@ async page=>{
    await trial();await mustShow('3/7、1/13');await check();
    await choice(2).click();await trial();await mustShow('16/7、印なしでは 16/13');await check();
    stage='continuous conditional density';
-   await answer(2);await mustShow('全確率は１');
+   await answer(2);await mustShow('全確率は1');
    await choice(2).click();await answer(0);
    await choice(1).click();await trial();await mustShow('それぞれの幅 1−x と y');await check();
-   await answer(0);await mustShow('合計は１になる');
+   await answer(0);await mustShow('合計は1になる');
    await choice(0).click();await choice(2).click();await trial();await mustShow('=1/3');await check();
    await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('3/8、つまり 0.375');

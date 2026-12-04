@@ -1,5 +1,5 @@
 export const policyGradientLevel={id:'ruin-policy-gradient',number:'941',kind:'policy-gradient',name:'選び方を学ぶ二つの門',tag:'方策勾配と基準値',title:'行動の確率を少しずつ変える',story:'精霊は報酬の異なる二つの門を確率で選びます。一度の経験から確率を変え、基準値の違いも比べましょう。'};
-export const policyGradientModes={zero:{name:'基準値０',baseline:0},two:{name:'基準値２',baseline:2}};
+export const policyGradientModes={zero:{name:'基準値0',baseline:0},two:{name:'基準値2',baseline:2}};
 export const policyGradientDraws=[0.8,0.2,0.8,0.2];
 export function policyGradientProbability(theta){if(!Number.isFinite(theta))throw new RangeError('方策が不正です。');return 1/(1+Math.exp(-theta));}
 export function policyGradientEstimate(theta,baseline,action){if(!Number.isFinite(theta)||![0,2].includes(baseline)||!['left','right'].includes(action))throw new RangeError('条件が不正です。');const p=policyGradientProbability(theta),reward=action==='right'?3:1,score=action==='right'?1-p:-p;return {p,reward,score,gradient:(reward-baseline)*score};}

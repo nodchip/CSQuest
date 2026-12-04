@@ -1,4 +1,4 @@
-export const averageCases={a:{name:'棚Ａ',hit:1,missRate:0.5,penalty:5},b:{name:'棚Ｂ',hit:2,missRate:0.25,penalty:5},c:{name:'棚Ｃ',hit:2,missRate:0.25,penalty:10}};
+export const averageCases={a:{name:'棚A',hit:1,missRate:0.5,penalty:5},b:{name:'棚B',hit:2,missRate:0.25,penalty:5},c:{name:'棚C',hit:2,missRate:0.25,penalty:10}};
 export function averageAccess(hit,missRate,penalty){if(!Number.isFinite(hit)||hit<0||!Number.isFinite(missRate)||missRate<0||missRate>1||!Number.isFinite(penalty)||penalty<0)throw new RangeError('時間または割合が不正です。');return hit+missRate*penalty;}
 export function createAverage(){return {selected:'a',answers:{a:null,b:null,c:null},checked:{a:false,b:false,c:false},comparison:null,confirmed:false};}
 export function averageCorrect(s,id){const c=averageCases[id];return s.checked[id]&&s.answers[id]===averageAccess(c.hit,c.missRate,c.penalty);}

@@ -2,7 +2,7 @@ export const hashLevel={id:'hash-archive',number:'19',kind:'hash',name:'魔法�
 export const insertKeys=[1,4,2];
 export const searchKeys=[4,7];
 export function bucketFor(key) {
-  if(!Number.isInteger(key)||key<0) throw new RangeError('鍵は０以上の整数です。');
+  if(!Number.isInteger(key)||key<0) throw new RangeError('鍵は0以上の整数です。');
   return key%3;
 }
 export function createHashQuest(){return {buckets:[[],[],[]],inserted:0,search:0,phase:'insert',cursor:0,feedback:''};}
@@ -12,13 +12,13 @@ export function hashAction(state,action){
   const next={...state,buckets,feedback:''};
   if(state.phase==='insert'){
     const key=insertKeys[state.inserted], correct=`b${bucketFor(key)}`;
-    if(action!==correct) return {...next,feedback:`鍵 ${key} を３で割った余りを確かめましょう。`};
+    if(action!==correct) return {...next,feedback:`鍵 ${key} を3で割った余りを確かめましょう。`};
     buckets[bucketFor(key)].push(key);next.inserted++;
     next.feedback=`鍵 ${key} を棚 ${bucketFor(key)} の末尾に入れました。`;
     if(next.inserted===insertKeys.length) next.phase='bucket';
   } else if(state.phase==='bucket'){
     const key=searchKeys[state.search];
-    if(action!==`b${bucketFor(key)}`) return {...next,feedback:`探す鍵 ${key} を３で割った余りの棚を選びましょう。`};
+    if(action!==`b${bucketFor(key)}`) return {...next,feedback:`探す鍵 ${key} を3で割った余りの棚を選びましょう。`};
     next.phase='compare';next.cursor=0;next.feedback='棚の先頭から鍵を一つずつ比べましょう。';
   } else if(state.phase==='compare'){
     const key=searchKeys[state.search], chain=buckets[bucketFor(key)];

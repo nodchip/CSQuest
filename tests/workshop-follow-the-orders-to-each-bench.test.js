@@ -32,7 +32,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-follow-the-orders-to-each-bench";
- const trials=[[[["bench:single","run"],"一度に使った札 1"],[["bench:same","run"],"3を足した札 4、8、12、5"],[["job:mix","run"],"合計と最大が揃った まだ揃わない"],[["bench:own","run"],"右の札に出た数 43"]],[[["run"],"空いた場所を書こうとした回数 0"],[["tail:extra","run"],"空いた場所を書こうとした回数 1"]],[[["run"],"使わなかった場所の延べ数 0"],[["path:split","run"],"使わなかった場所の延べ数 4"]],[[["run"],"指図の数 1"],[["job:separate","bench:free","run"],"右の最大 43"],[["job:matrix","bench:multiply","run"],"積の合計 4、10"]]];
+ const trials=[[[["bench:single","run"],"一度に使った札 1"],[["bench:same","run"],"3を足した札 4、8、12、5"],[["job:mix","run"],"合計と最大がそろった まだそろわない"],[["bench:own","run"],"右の札に出た数 43"]],[[["run"],"空いた場所を書こうとした回数 0"],[["tail:extra","run"],"空いた場所を書こうとした回数 1"]],[[["run"],"使わなかった場所の延べ数 0"],[["path:split","run"],"使わなかった場所の延べ数 4"]],[[["run"],"指図の数 1"],[["job:separate","bench:free","run"],"右の最大 43"],[["job:matrix","bench:multiply","run"],"積の合計 4、10"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

@@ -89,7 +89,7 @@ export function runSomGridWinner(choice){
   '新しい観測の二つの値は '+numberPair(input)+'。地図の各マスにも、代表の値が二つあります。',
   ...[1,4,7].map(id=>mapName(id)+' の代表値 '+numberPair(points[id])+'。入力までの二乗距離 '+
    display(clusterDistanceSquared(input,points[id]))+'。'),
-  '全９マスを比べると、勝者は '+mapName(winner)+'。マスの行と列は、代表値の二つの成分とは別です。',
+  '全9マスを比べると、勝者は '+mapName(winner)+'。マスの行と列は、代表値の二つの成分とは別です。',
  ]};
 }
 
@@ -140,7 +140,7 @@ export function runSomGridQuality(choice){
     '。一番目と二番目のマスが地図で隣り合わない花 '+score.nonadjacent+' / '+score.total+' 件。';
   }),
   '二番目までが隣にあれば、近い代表値が地図でも並んでいる目安になります。この課題では上下左右を隣と数えます。',
-  '広い範囲を動かし続けると、２つのマスは隣り合いやすくなりましたが、各観測と代表値との距離は大きくなりました。',
+  '広い範囲を動かし続けると、2つのマスは隣り合いやすくなりましたが、各観測と代表値との距離は大きくなりました。',
  ]};
 }
 

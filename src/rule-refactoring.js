@@ -1,8 +1,8 @@
 export const refactorLevel={id:'village-rule-refactoring',number:'235',kind:'rule-refactoring',name:'二つの受付条件',tag:'リファクタリングと回帰試験',title:'重複した約束をまとめよう',story:'村の画面と受付は、同じ条件を別々に持っています。条件を共有しても、今までの判定が変わらないか試しましょう。'};
 export const refactorClients={screen:'画面',desk:'受付'};
-export const refactorActions={shared2:'共通の条件を２個以上にする',shared3:'共通の条件を３個以上にする',screenShared:'画面を共通の条件につなぐ',deskShared:'受付を共通の条件につなぐ',screenLocal:'画面を元の条件につなぐ',deskLocal:'受付を元の条件につなぐ',remove:'使わなくなった二つの元の条件を取り除く'};
+export const refactorActions={shared2:'共通の条件を2個以上にする',shared3:'共通の条件を3個以上にする',screenShared:'画面を共通の条件につなぐ',deskShared:'受付を共通の条件につなぐ',screenLocal:'画面を元の条件につなぐ',deskLocal:'受付を元の条件につなぐ',remove:'使わなくなった二つの元の条件を取り除く'};
 export const refactorCounts=[1,2,3];
-export function createRefactor(){return {shared:null,source:{screen:'local',desk:'local'},locals:true,tested:Object.fromEntries(Object.keys(refactorClients).flatMap(c=>refactorCounts.map(n=>[`${c}-${n}`,false]))),history:[],message:'二つの元の条件はどちらも２個以上です。'};}
+export function createRefactor(){return {shared:null,source:{screen:'local',desk:'local'},locals:true,tested:Object.fromEntries(Object.keys(refactorClients).flatMap(c=>refactorCounts.map(n=>[`${c}-${n}`,false]))),history:[],message:'二つの元の条件はどちらも2個以上です。'};}
 export function refactorResult(s,client,count){if(!Object.hasOwn(refactorClients,client)||!refactorCounts.includes(count))throw new RangeError('試験が不正です。');const threshold=s.source[client]==='local'?2:s.shared;return {actual:count>=threshold,expected:count>=2};}
 export function stepRefactor(s,action){if(s.history.length>=50||!Object.hasOwn(refactorActions,action))throw new RangeError('操作が不正です。');const n={...s,source:{...s.source},tested:{...s.tested},history:[...s.history,['action',action]]};let changed=false;
  if(action==='shared2'||action==='shared3'){const value=action==='shared2'?2:3;changed=s.shared!==value;n.shared=value;n.message=`共通の条件を${value}個以上にしました。`;}

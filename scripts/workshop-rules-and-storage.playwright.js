@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-rules-and-storage",lesson="構文はプログラムの形を規定します",trials=[[[["run"],"札の形 書き込む印が足りない"],[["sign:include","run"],"札の形 合う"],[["expression:missing","run"],"札の形 足す前の数が足りない"]],[[["write","run"],"記録の状態 足した数を出してから書く"],[["read","add","run"],"今の控え 4"],[["write","run"],"灯りの箱 4、予備の箱 8"]],[[["run"],"灯りの札で読んだ数 4、共通の札で読んだ数 4"],[["room:inside","run"],"灯りの札で読んだ数 8、共通の札で読んだ数 4"]],[[["run"],"通った数 2 → 1 → 0"],[["start:empty","run"],"減らした回数 0回"]]];
+   const id="workshop-rules-and-storage",lesson="構文はプログラムの形を規定します",trials=[[[["run"],"指示の書き方 書き戻す印「=」が足りない"],[["sign:include","run"],"指示の書き方 合う"],[["expression:missing","run"],"指示の書き方 足す前の数が足りない"]],[[["write","run"],"記録の状態 書き戻す前に、1を足します"],[["read","add","run"],"手元の数 4"],[["write","run"],"黒板A 4、黒板B 8"]],[[["run"],"「lamp」で読んだ数 4、「shared」で読んだ数 4"],[["room:inside","run"],"「lamp」で読んだ数 8、「shared」で読んだ数 4"]],[[["run"],"通った数 2 → 1 → 0"],[["start:empty","run"],"減らした回数 0回"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

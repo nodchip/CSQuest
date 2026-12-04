@@ -51,7 +51,7 @@ async page=>{
    await resume();
    if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('teleportation order was lost');
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('２ビットの結果'))throw Error('wrong teleportation order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('2ビットの結果'))throw Error('wrong teleportation order accepted');
    await choice(0).click();
    await answer([0]);
    await answer([1]);

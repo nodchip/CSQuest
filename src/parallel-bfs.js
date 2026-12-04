@@ -1,5 +1,5 @@
 import {bfsLabDefault,bfsLabReplay} from './parallel-bfs-lab.js';
-export const parallelBfsLevel={id:'forest-parallel-bfs',number:'445',kind:'parallel-bfs',name:'伝令たちの同時探索',tag:'並列幅優先探索',title:'同じ距離の道を一緒に調べよう',story:'森の伝令たちは入口Ｓから宝箱Ｔへ続く道を探します。同じ距離にいる伝令を一緒に進めましょう。'};
+export const parallelBfsLevel={id:'forest-parallel-bfs',number:'445',kind:'parallel-bfs',name:'伝令たちの同時探索',tag:'並列幅優先探索',title:'同じ距離の道を一緒に調べよう',story:'森の伝令たちは入口Sから宝箱Tへ続く道を探します。同じ距離にいる伝令を一緒に進めましょう。'};
 export const parallelBfsNodes=['S','A','B','C','D','T'];
 export const parallelBfsCases={cross:{name:'二つの道が合流する森',graph:{S:['A','B'],A:['S','C'],B:['S','C','D'],C:['A','B','T'],D:['B','T'],T:['C','D']}},detour:{name:'奥に迂回する森',graph:{S:['A','B'],A:['S','D'],B:['S','D'],C:['D','T'],D:['A','B','C'],T:['C']}}};
 const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));

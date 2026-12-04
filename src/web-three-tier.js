@@ -1,5 +1,5 @@
-export const threeTierLevel={id:'village-three-tier',number:'803',kind:'web-three-tier',name:'三つの部屋の受付',tag:'Web の３層モデル',title:'申込みを三つの役割へ届けよう',story:'薬師の村で、旅人が薬草を申し込みます。画面・受付の処理・台帳が協力する流れをたどりましょう。'};
-export const threeTierCases={available:{name:'１個の申込み',quantity:1},short:{name:'３個の申込み',quantity:3}};
+export const threeTierLevel={id:'village-three-tier',number:'803',kind:'web-three-tier',name:'三つの部屋の受付',tag:'Web の3層モデル',title:'申込みを三つの役割へ届けよう',story:'薬師の村で、旅人が薬草を申し込みます。画面・受付の処理・台帳が協力する流れをたどりましょう。'};
+export const threeTierCases={available:{name:'1個の申込み',quantity:1},short:{name:'3個の申込み',quantity:3}};
 export const threeTierActions={show:'画面に申込みを表示',send:'画面から受付へ送る',read:'受付が台帳の在庫を読む',decide:'受付が在庫を確認',write:'台帳の在庫を書き換える',reply:'受付が結果を返す',display:'画面に結果を表示'};
 export function threeTierInitial(id){if(!Object.hasOwn(threeTierCases,id))throw new RangeError('場面が不正です');return {id,stage:'show',inventory:2,known:null,decision:null,response:null,displayed:null};}
 export function threeTierExecute(s,action){if(action!==s.stage||s.stage==='done')throw new RangeError('今の役割と次の仕事を確かめましょう');switch(action){case 'show':s.stage='send';break;case 'send':s.stage='read';break;case 'read':s.known=s.inventory;s.stage='decide';break;case 'decide':s.decision=s.known>=threeTierCases[s.id].quantity?'accept':'short';s.stage=s.decision==='accept'?'write':'reply';break;case 'write':s.inventory-=threeTierCases[s.id].quantity;s.stage='reply';break;case 'reply':s.response=s.decision;s.stage='display';break;case 'display':s.displayed=s.response;s.stage='done';break;}return s;}

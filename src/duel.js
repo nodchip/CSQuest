@@ -1,7 +1,7 @@
 import {createMcts,restoreMcts,mctsComplete} from './mcts.js';
 import {createStoneTable,restoreStoneTable,stoneTableComplete} from './stone-tablebase.js';
-export const duelLevel={id:'stone-duel',number:'45',kind:'duel',name:'守護者との石取り勝負',tag:'対戦探索',title:'最後の石を取れ',story:'守護者が石取りの勝負を挑んできました。交互に１個か２個を取り、最後の石を取った方が勝ちです。'};
-export const duelCases={seven:{name:'７個の試練',stones:7},eight:{name:'８個の試練',stones:8},six:{name:'６個の試練',stones:6}};
+export const duelLevel={id:'stone-duel',number:'45',kind:'duel',name:'守護者との石取り勝負',tag:'対戦探索',title:'最後の石を取れ',story:'守護者が石取りの勝負を挑んできました。交互に1個か2個を取り、最後の石を取った方が勝ちです。'};
+export const duelCases={seven:{name:'7個の試練',stones:7},eight:{name:'8個の試練',stones:8},six:{name:'6個の試練',stones:6}};
 export function gameValue(stones,turn){
   if(!Number.isInteger(stones)||stones<0||stones>8||!['player','guardian'].includes(turn))throw new RangeError('対戦状態が不正です。');
   if(stones===0)return turn==='player'?-1:1;

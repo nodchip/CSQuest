@@ -4,7 +4,7 @@ export const bundleCases={normal:{name:'両方に余裕がある',stock:[3,2]},e
 const need=[2,1];
 export function runBundle(plan,id){if(!Object.hasOwn(bundlePlans,plan)||!Object.hasOwn(bundleCases,id))throw new RangeError('方法か場面が不正です。');const initial=bundleCases[id].stock,stock=[...initial],trace=[];let success=false;
  if(plan==='precheck'&&stock.some((n,i)=>n<need[i]))trace.push('事前確認で不足を発見し、どちらも取り出さなかった。');
- else {let i=0;for(;i<2;i++){if(stock[i]<need[i]){trace.push(`${i+1}種類目は不足のため拒否され、在庫は変わらない。`);break;}stock[i]-=need[i];trace.push(`${i+1}種類目を${need[i]}個取り出した。`);}success=i===2;if(!success&&plan==='rollback'&&i===1){stock[0]+=need[0];trace.push('先に取り出した１種類目をすべて戻した。');}}
+ else {let i=0;for(;i<2;i++){if(stock[i]<need[i]){trace.push(`${i+1}種類目は不足のため拒否され、在庫は変わらない。`);break;}stock[i]-=need[i];trace.push(`${i+1}種類目を${need[i]}個取り出した。`);}success=i===2;if(!success&&plan==='rollback'&&i===1){stock[0]+=need[0];trace.push('先に取り出した1種類目をすべて戻した。');}}
  if(success)trace.push('二種類がそろった。');return {success,stock,trace};}
 export function bundlePass(plan,id){const actual=runBundle(plan,id),initial=bundleCases[id].stock,can=initial.every((n,i)=>n>=need[i]),expected=can?initial.map((n,i)=>n-need[i]):initial;return actual.success===can&&actual.stock.every((n,i)=>n===expected[i]);}
 export function createBundle(){return {plan:'sequential',tested:Object.fromEntries(Object.keys(bundleCases).map(id=>[id,false]))};}

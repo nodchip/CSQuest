@@ -50,7 +50,7 @@ async page=>{
    await choice(2).click();await choice(0).click();await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('collision choice not restored');
    await trial();await mustShow('11/32');await check();
-   await answer(2);await mustShow('箱１だけを使います');
+   await answer(2);await mustShow('箱1だけを使います');
    await choice(2).click();await answer(1);
    stage='randomized search';
    await answer(1);await mustShow('橋は 2 本');

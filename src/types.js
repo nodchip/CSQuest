@@ -1,9 +1,9 @@
 export const typeLevel={id:'typed-spells',number:'24',kind:'types',name:'魔法の道具と型',tag:'型と操作',title:'灯りの道具をつなぐ',story:'数の刻まれた魔石から、灯りの点灯・消灯を決める装置を作ります。道具の受け取るものと渡すものを確かめましょう。'};
 export const tools={
-  double:{name:'数を２倍にする',input:'number',output:'number',apply:n=>n*2},
+  double:{name:'数を2倍にする',input:'number',output:'number',apply:n=>n*2},
   positive:{name:'数が正なら点灯',input:'number',output:'boolean',apply:n=>n>0},
   invert:{name:'灯りを反転する',input:'boolean',output:'boolean',apply:b=>!b},
-  convert:{name:'点灯を１、消灯を０にする',input:'boolean',output:'number',apply:b=>b?1:0},
+  convert:{name:'点灯を1、消灯を0にする',input:'boolean',output:'number',apply:b=>b?1:0},
 };
 export const typeNames={number:'数',boolean:'灯り'};
 export const examples=[{input:3,expected:true},{input:-2,expected:false}];

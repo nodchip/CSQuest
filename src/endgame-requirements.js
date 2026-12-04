@@ -3,7 +3,7 @@ export const interviewCards=[
  {id:'size',text:'文字を大きくできると助かります。',group:'function'},
  {id:'fast',text:'掲示を早く見たいです。',group:'question'},
  {id:'find',text:'行き先から乗り場を探したいです。',group:'function'},
- {id:'time',text:'表示は２秒以内がよいです。',group:'condition'},
+ {id:'time',text:'表示は2秒以内がよいです。',group:'condition'},
  {id:'private',text:'予約を誰が見られるのか気になります。',group:'question'},
  {id:'keyboard',text:'マウスなしでも操作できるようにしたいです。',group:'condition'}
 ];

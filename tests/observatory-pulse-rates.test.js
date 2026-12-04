@@ -5,7 +5,7 @@ import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
 import {lateRegionQuestGroups} from '../src/late-region-quest-groups.js';
 import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
 
-test('差商は０で割らず、任意の時刻で元の差と一致する',()=>{
+test('差商は0で割らず、任意の時刻で元の差と一致する',()=>{
  assert.equal(pulseSecant(2,0),null);
  for(const t of [-3,0,1,3])for(const h of [-0.5,0.25,1]){
   assert.equal(pulseSecant(t,h),((t+h)**2-t**2)/h);

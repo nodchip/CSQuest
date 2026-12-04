@@ -15,7 +15,7 @@ export function domainProduct(domains){return towers.reduce((total,t)=>total*dom
 export function reviseDomains(domains,arc){if(!constraintArcs.includes(arc))throw new RangeError('道が不正です。');const [from,to]=arc,next=Object.fromEntries(towers.map(t=>[t,[...domains[t]]]));next[from]=next[from].filter(color=>next[to].some(other=>other!==color));return next;}
 export function arcSaturated(domains){return constraintArcs.every(arc=>{const next=reviseDomains(domains,arc);return next[arc[0]].length===domains[arc[0]].length;});}
 export function reviseArc(state,arc){if(!constraintArcs.includes(arc)||state.arcHistory.length>=50)throw new RangeError('道を確認できません。');const before=state.arcDomains[arc[0]],domains=reviseDomains(state.arcDomains,arc),removed=before.filter(c=>!domains[arc[0]].includes(c));return {...state,arcDomains:domains,arcHistory:[...state.arcHistory,arc],arcChecked:false,arcMessage:removed.length?`${arc[0]}から${removed.map(c=>colors[c]).join('・')}を除きました。`:'この道では候補は減りません。'};}
-export function createConstraints(){return {assigned:[],witness:null,backtracked:false,message:'塔Ａから順に色を選びましょう。',arcDomains:initialArcDomains(),arcHistory:[],arcAnswer:null,arcChecked:false,arcMessage:'道を選んで候補を確認しましょう。'};}
+export function createConstraints(){return {assigned:[],witness:null,backtracked:false,message:'塔Aから順に色を選びましょう。',arcDomains:initialArcDomains(),arcHistory:[],arcAnswer:null,arcChecked:false,arcMessage:'道を選んで候補を確認しましょう。'};}
 export function assignColor(state,color){
   if(!Object.hasOwn(colors,color)||state.assigned.length>=towers.length||deadEnd(state.assigned))throw new RangeError('色を選べません。');
   const tower=towers[state.assigned.length];

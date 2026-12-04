@@ -94,7 +94,7 @@ function single(choices,answer,feedback,plot){
 export const workshopSharedReductionsTrials={
  strategy:single([
   'どの方法でも 2 + 3 は同じ回数だけ計算します。',
-  '初めて使うときの答えを控えれば、x が二度出ても計算は一度。７を返すだけなら x を使わず、計算もしない',
+  '初めて使うときの答えを控えれば、x が二度出ても計算は一度。7を返すだけなら x を使わず、計算もしない',
   '使うたびに計算する方法も、初めての答えを控える方法も、頼んだ時点で必ず計算する',
  ],1,[
   'xを読む回数と、渡す値を実際に計算する回数を分けます。',

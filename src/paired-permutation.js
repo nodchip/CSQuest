@@ -1,6 +1,6 @@
 import {effectCreate,effectRestore} from './paired-effect-lab.js';
 import {tLabCreate,tLabRestore} from './paired-t-lab.js';
-export const pairedPermutationLevel={id:'guild-paired-permutation',number:'529',kind:'paired-permutation',name:'四人の案内板を比べる',tag:'対応のある評価と置換検定',title:'同じ平均差の記録を比べよう',story:'ギルドは二つの案内板の試用記録を調べます。４人それぞれの差と、その差の向きを入れ替えた場合を比べましょう。'};
+export const pairedPermutationLevel={id:'guild-paired-permutation',number:'529',kind:'paired-permutation',name:'四人の案内板を比べる',tag:'対応のある評価と置換検定',title:'同じ平均差の記録を比べよう',story:'ギルドは二つの案内板の試用記録を調べます。4人それぞれの差と、その差の向きを入れ替えた場合を比べましょう。'};
 export const pairedCases={steady:{name:'差がそろった記録',differences:[2,2,2,2]},varied:{name:'差にばらつきがある記録',differences:[8,10,6,-16]}};
 export function pairedSum(id,permutation){if(!Object.hasOwn(pairedCases,id)||!Number.isInteger(permutation)||permutation<0||permutation>15)throw new RangeError('組合せが不正です。');return pairedCases[id].differences.reduce((sum,value,i)=>sum+(permutation&(1<<i)?value:-value),0);}
 export function pairedExtremeMask(id){if(!Object.hasOwn(pairedCases,id))throw new RangeError('記録が不正です。');const threshold=Math.abs(pairedSum(id,15));let mask=0;for(let i=0;i<16;i++)if(Math.abs(pairedSum(id,i))>=threshold)mask|=1<<i;return mask;}

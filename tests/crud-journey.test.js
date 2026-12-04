@@ -10,7 +10,7 @@ test('a record is created, read, updated, deleted and confirmed absent',()=>{
     assert.equal(state.value,expected[i]);assert.equal(state.complete,i===actions.length);
     assert.equal(state.trace.length,i);
   }
-  assert.match(replayCrud(actions).trace[4].result,/０個.*異なり/);
+  assert.match(replayCrud(actions).trace[4].result,/0個.*異なり/);
   for(let i=0;i<actions.length;i++)for(const wrong of ['create','read','update','delete'].filter(x=>x!==actions[i]))assert.throws(()=>replayCrud([...actions.slice(0,i),wrong]));
   assert.throws(()=>replayCrud([...actions,'read']));assert.equal(crudTasks.length,5);
 });

@@ -1,6 +1,6 @@
 export const multipleTestsLevel={id:'guild-many-tests',number:'1143',kind:'many-tests',name:'たくさんの水晶を検査する',tag:'多重検定・誤検出',title:'見つけた差を確かめよう',story:'ギルドが多くの水晶の効果を調べています。何度も検査するときの誤検出と、基準を調整する方法を比べましょう。'};
 export const multipleCounts=[1,5,10,20];
-export const multiplePolicies={single:'各検定で５％の基準',bonferroni:'全体５％を検定数で分ける'};
+export const multiplePolicies={single:'各検定で5％の基準',bonferroni:'全体5％を検定数で分ける'};
 export const multiplePValues=[.001,.009,.01,.04,.20];
 export function multipleResult(n,policy,relation='independent'){if(!multipleCounts.includes(n)||!Object.hasOwn(multiplePolicies,policy)||!['independent','shared'].includes(relation))throw new RangeError('検定の条件が不正です。');const alpha=policy==='single'?.05:.05/n;return {alpha,fwer:relation==='shared'?alpha:1-(1-alpha)**n,bound:Math.min(1,n*alpha)};}
 export function multipleDecisions(policy){const {alpha}=multipleResult(5,policy);return multiplePValues.map(p=>({p,reject:p<alpha}));}

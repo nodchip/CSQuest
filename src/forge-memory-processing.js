@@ -2,11 +2,11 @@ import {majorityReplay,majoritySources} from './memory-majority.js';
 import {forgeMemoryTraces,traceDirectCache} from './forge-memory-workloads.js';
 
 const workCards={
- a:['元の A を作業行１に写す','copy-a'],
- b:['元の B を作業行２に写す','copy-b'],
- zero:['作業行３を０で埋める','fill-0'],
- one:['作業行３を１で埋める','fill-1'],
- run:['作業用の３行で列ごとに多数決を取る','activate'],
+ a:['元の A を作業行1に写す','copy-a'],
+ b:['元の B を作業行2に写す','copy-b'],
+ zero:['作業行3を0で埋める','fill-0'],
+ one:['作業行3を1で埋める','fill-1'],
+ run:['作業用の3行で列ごとに多数決を取る','activate'],
  store:['結果を別の記録へ写す','store'],
 };
 
@@ -19,7 +19,7 @@ function workPlan(mode,keys,answer){
    try{
     result=majorityReplay(mode,actions);
    }catch{
-    return {ok:false,lines:['元の２行を写して３行目も決めてから、多数決と結果の保存を行います。']};
+    return {ok:false,lines:['元の2行を写して3行目も決めてから、多数決と結果の保存を行います。']};
    }
    const exact=selection.length===answer.length&&selection.every((value,index)=>value===answer[index]);
    return {
@@ -27,7 +27,7 @@ function workPlan(mode,keys,answer){
     lines:[
      '元の A は '+majoritySources.A.join('')+'、B は '+majoritySources.B.join('')+'。作業用の行の中で処理しました。',
      result.result===null?'まだ多数決を取っていません。':'列ごとの多数決は '+result.result.join('')+'。この依頼で求める値は '+result.expected.join('')+' です。',
-     '多数決の後は、使った３行がすべて結果になります。元の A・B を残すために、作業用の行に写してから始めます。',
+     '多数決の後は、使った3行がすべて結果になります。元の A・B を残すために、作業用の行に写してから始めます。',
     ],
    };
   },
@@ -90,7 +90,7 @@ function select(choices,answer,describe){
   choices,answer,
   run(selection){
    if(selection.length!==1||choices[selection[0]]===undefined){
-    return {ok:false,lines:['試す札を１枚選びましょう。']};
+    return {ok:false,lines:['試す札を1枚選びましょう。']};
    }
    return {ok:selection[0]===answer,lines:describe(selection[0])};
   },
@@ -103,19 +103,19 @@ const millis=time=>time.toFixed(3)+' ms';
 export const memoryProcessingTrials={
  traffic:select([
   'プロセッサで処理しても、記憶で処理しても、元の行と結果の行は同じ回数だけ外へ出る',
-  'プロセッサで処理すると２行を読み１行を書き戻す。記憶の中で完了するなら、その３行の中身は外へ出ない',
+  'プロセッサで処理すると2行を読み1行を書き戻す。記憶の中で完了するなら、その3行の中身は外へ出ない',
   '作業用の行を使えば、何を操作するか伝える信号も、結果を後から読む転送も不要である',
  ],1,()=>[
-  '記憶の外を通る行の中身を数えると、プロセッサ側は入力２行と出力１行の合計３行、記憶の中では０行です。',
-  '記憶の中の写しや作業は行います。処理開始の指示、結果を後から読む場合の転送、特別な回路の費用はこの３行に含めません。',
+  '記憶の外を通る行の中身を数えると、プロセッサ側は入力2行と出力1行の合計3行、記憶の中では0行です。',
+  '記憶の中の写しや作業は行います。処理開始の指示、結果を後から読む場合の転送、特別な回路の費用はこの3行に含めません。',
   'この演算は対応する回路を持つ記憶を仮定します。一般の製品で同じ操作ができるとは限りません。',
  ]),
- penalty:select(['合計時間は２種類とも８ ns','通常は68 ns、遅い場合は158 ns','通常は168 ns、遅い場合は408 ns'],1,()=>[
+ penalty:select(['合計時間は2種類とも8 ns','通常は68 ns、遅い場合は158 ns','通常は168 ns、遅い場合は408 ns'],1,()=>[
   ...[20,50].map(penalty=>{
    const report=traceDirectCache(forgeMemoryTraces.B,{penalty});
-   return 'ミスで追加 '+penalty+' ns の場合、８回確認し '+report.misses+' 回ミス。全体で '+report.time+' ns です。';
+   return 'ミスで追加 '+penalty+' ns の場合、8回確認し '+report.misses+' 回ミス。全体で '+report.time+' ns です。';
   }),
-  'この模型は１回ずつ読み、前の結果を待ちます。全体の差は、同じ３ミスに掛かる追加時間の差です。',
+  'この模型は1回ずつ読み、前の結果を待ちます。全体の差は、同じ3ミスに掛かる追加時間の差です。',
  ]),
  sample:{
   choices:[
@@ -131,19 +131,19 @@ export const memoryProcessingTrials={
    const result=measureMemoryWalks();
    if(!result)return {ok:false,lines:['この環境では時計か読取り結果を確認できませんでした。もう一度試せます。']};
    return {ok:true,lines:[
-    '１試行につき '+result.size+' 個の番地をたどり、どちらの読み方でも合計 '+result.checksum+' を確かめました。',
+    '1試行につき '+result.size+' 個の番地をたどり、どちらの読み方でも合計 '+result.checksum+' を確かめました。',
     ...result.samples.map((sample,index)=>(index+1)+' 組目。'+(sample.first==='sequence'?'近い順から':'ばらばらの順から')+
      '測定。近い順 '+millis(sample.sequence)+'、ばらばらの順 '+millis(sample.shuffled)+'。'),
-    '４組の平均は近い順 '+millis(average(result.samples,'sequence'))+'、ばらばらの順 '+millis(average(result.samples,'shuffled'))+' です。',
+    '4組の平均は近い順 '+millis(average(result.samples,'sequence'))+'、ばらばらの順 '+millis(average(result.samples,'shuffled'))+' です。',
    ]};
   },
  },
  limits:select([
-  'かかった時間の差が、そのまま主記憶１回の遅延になる',
+  'かかった時間の差が、そのまま主記憶1回の遅延になる',
   'ほかの端末でも、必ず同じ値と順位になる',
   'この端末での全体の時間を比べられる。時計の細かさ、処理系、並行して動く仕事も結果に影響する',
  ],2,()=>[
-  '測った値には、番地をたどる計算、読み取り、閲覧の道具や端末の状態が含まれます。この試験だけで個々の手元の控えのミス回数や主記憶１回の遅延までは分かりません。',
+  '測った値には、番地をたどる計算、読み取り、閲覧の道具や端末の状態が含まれます。この試験だけで個々の手元の控えのミス回数や主記憶1回の遅延までは分かりません。',
   '同じ準備で複数回比べ、時計の刻みと同じくらいの差や試行ごとのばらつきがある場合は、慎重に結果を読みます。',
  ]),
 };

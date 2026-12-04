@@ -1,4 +1,4 @@
-export const likelihoodLevel={id:'village-bernoulli-likelihood',number:'431',kind:'bernoulli-likelihood',name:'四回の光と候補の確率',tag:'最尤推定',title:'灯りの記録を比べよう',story:'村の灯りが点くかを４回観測しました。点く確率の候補を比べ、観測された順序を最も起こしやすい候補を探します。'};
+export const likelihoodLevel={id:'village-bernoulli-likelihood',number:'431',kind:'bernoulli-likelihood',name:'四回の光と候補の確率',tag:'最尤推定',title:'灯りの記録を比べよう',story:'村の灯りが点くかを4回観測しました。点く確率の候補を比べ、観測された順序を最も起こしやすい候補を探します。'};
 export const likelihoodCases={three:{name:'点灯・点灯・点灯・消灯',success:3},two:{name:'点灯・点灯・消灯・消灯',success:2},zero:{name:'消灯・消灯・消灯・消灯',success:0},one:{name:'点灯・消灯・消灯・消灯',success:1},four:{name:'点灯・点灯・点灯・点灯',success:4}};
 export const likelihoodChoices=[0,1,2,3,4];
 export function likelihoodNumerator(id,k){const c=likelihoodCases[id];if(!c||!Number.isInteger(k)||k<0||k>4)throw new RangeError('記録か候補が不正です');return k**c.success*(4-k)**(4-c.success);}

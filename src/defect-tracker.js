@@ -6,11 +6,11 @@ export function defectActual(rev,qty){if(!Object.hasOwn(defectRevisions,rev)||!d
 export function defectCreate(){return {revision:'A',status:'unreported',tests:{A:[],B:[],C:[]},answer:null,history:[]};}
 export function defectAct(q,action){if(!q||!Array.isArray(q.history)||q.history.length>=128)return {ok:false,message:'記録がいっぱいです。'};const n={...q,tests:Object.fromEntries(Object.entries(q.tests).map(([k,v])=>[k,[...v]])),history:[...q.history]};let message='';
  if(action.startsWith('test:')){const raw=action.slice(5);if(!['0','1','2'].includes(raw))return {ok:false,message:'注文数を選びましょう。'};const value=Number(raw);if(!n.tests[n.revision].includes(value))n.tests[n.revision].push(value);message=`版 ${n.revision} の注文 ${value} 個を試しました。`;}
- else if(action==='report'&&n.status==='unreported'&&n.tests.A.includes(1)){n.status='open';message='版 A、注文１個、期待と実際を記録して追跡を始めました。';}
+ else if(action==='report'&&n.status==='unreported'&&n.tests.A.includes(1)){n.status='open';message='版 A、注文1個、期待と実際を記録して追跡を始めました。';}
  else if(action==='fix:B'&&n.status==='open'){n.revision='B';n.status='retest';message='修理案 B を用意しました。記録された条件と他の条件を試しましょう。';}
- else if(action==='reopen'&&n.status==='retest'&&n.revision==='B'&&n.tests.B.includes(1)&&n.tests.B.includes(0)){n.status='reopened';message='版 B の０個の失敗を記録し、再び修理が必要になりました。';}
- else if(action==='fix:C'&&n.status==='reopened'){n.revision='C';n.status='retest';message='再修理の版 C を用意しました。３条件を確かめましょう。';}
- else if(action==='close'&&n.status==='retest'&&n.revision==='C'&&defectCases.every(x=>n.tests.C.includes(x))){n.status='closed';message='版 C の３条件を確認し、記録を完了にしました。';}
+ else if(action==='reopen'&&n.status==='retest'&&n.revision==='B'&&n.tests.B.includes(1)&&n.tests.B.includes(0)){n.status='reopened';message='版 B の0個の失敗を記録し、再び修理が必要になりました。';}
+ else if(action==='fix:C'&&n.status==='reopened'){n.revision='C';n.status='retest';message='再修理の版 C を用意しました。3条件を確かめましょう。';}
+ else if(action==='close'&&n.status==='retest'&&n.revision==='C'&&defectCases.every(x=>n.tests.C.includes(x))){n.status='closed';message='版 C の3条件を確認し、記録を完了にしました。';}
  else if(['answer:scope','answer:one'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}
  else return {ok:false,message:'記録の状態と試験した条件を確認しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};}

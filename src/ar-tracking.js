@@ -1,5 +1,5 @@
 export const arTrackingLevel={id:'ruin-ar-tracking',number:'217',kind:'ar-tracking',name:'石碑を示す魔法の印',tag:'視点追跡と重ね合わせ',title:'動いた視点で印を合わせよう',story:'旅人の眼鏡は石碑に魔法の印を重ねます。旅人が横に動いたとき、古い位置と新しい位置の記録を比べましょう。'};
-export const arTrackingCases={oneOld:{name:'１移動・古い記録',head:1,tracked:0},oneNew:{name:'１移動・新しい記録',head:1,tracked:1},twoOld:{name:'２移動・古い記録',head:2,tracked:0},twoNew:{name:'２移動・新しい記録',head:2,tracked:2}};
+export const arTrackingCases={oneOld:{name:'1移動・古い記録',head:1,tracked:0},oneNew:{name:'1移動・新しい記録',head:1,tracked:1},twoOld:{name:'2移動・古い記録',head:2,tracked:0},twoNew:{name:'2移動・新しい記録',head:2,tracked:2}};
 export const arPositions=[0,1,2,3,4];
 export function arTrackingExpected(id){if(!Object.hasOwn(arTrackingCases,id))throw new RangeError('試行が不正です。');const c=arTrackingCases[id],stone=4-c.head,mark=4-c.tracked;return {stone,mark,aligned:stone===mark?'yes':'no'};}
 export function arTrackingCorrect(id,trial){const e=arTrackingExpected(id);return trial.stone===e.stone&&trial.mark===e.mark&&trial.aligned===e.aligned;}

@@ -1,5 +1,5 @@
 export const eventComparisonModes={poll:'現在の状態を見回る',pollLatch:'変化の控えを見回る',event:'登録済みの係へ通知',eventLate:'通知後に係を登録'};
-export const eventComparisonSignals={pulse:'１刻だけの信号',held:'時刻２まで続く信号'};
+export const eventComparisonSignals={pulse:'1刻だけの信号',held:'時刻2まで続く信号'};
 export function createEventComparison(){return {mode:'poll',signal:'pulse',steps:Object.fromEntries(Object.keys(eventComparisonModes).flatMap(mode=>Object.keys(eventComparisonSignals).map(signal=>[`${mode}:${signal}`,0]))),answer:null};}
 export function eventComparisonState(mode,signal,steps){
  if(!Object.hasOwn(eventComparisonModes,mode)||!Object.hasOwn(eventComparisonSignals,signal)||!Number.isInteger(steps)||steps<0||steps>3)throw new RangeError('記録が不正です');

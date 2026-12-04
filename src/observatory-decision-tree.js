@@ -3,7 +3,7 @@ import {irisPartition} from './iris-learning.js';
 import {treePruningResult} from './tree-pruning.js';
 
 export const decisionSplitCards=[
- '各側で、２種類がどの程度混ざるか計算する',
+ '各側で、2種類がどの程度混ざるか計算する',
  '両側の混ざり具合を、その側に入った件数で重み付けして合わせる',
  '境目の候補は、訓練にある異なる測定値の間に置く',
  '判定の最終テストで良かった境目を最初の分岐にする',
@@ -17,7 +17,7 @@ export const decisionRouteCards=[
 export const decisionGrowCards=[
  '各節で選ぶ問いを、その節に届いた部分の記録から探す',
  '深さを制限すると、たどる質問の数を抑えられる',
- '最初の分岐で混ざり具合が改善しないと、どんな２段の木でも改善できない',
+ '最初の分岐で混ざり具合が改善しないと、どんな2段の木でも改善できない',
  '目先の改善が一番大きい問いを選んでも、木全体で一番良いとは限らない',
 ];
 export const decisionPruneCards=[
@@ -28,7 +28,7 @@ export const decisionPruneCards=[
 ];
 export const decisionRegressionCards=[
  '葉に入った明るさの平均を、そこで予測する数値にする',
- '分類で使った２種類の混ざり具合で、数値の誤差をそのまま測る',
+ '分類で使った2種類の混ざり具合で、数値の誤差をそのまま測る',
  '分けた後の平均二乗誤差を比べ、訓練で最も小さい境目を選ぶ',
  '葉が一つなら、照らした時間が違っても予測値は同じになる',
 ];
@@ -127,7 +127,7 @@ export function runDecisionSplits(choice){
  const {train}=irisPartition();
  const options=features.map((_,feature)=>bestSplit(decisionSplits(train,feature)));
  return {ok:exact(choice,[0,1,2]),lines:[
-  '訓練60件には２種類が30件ずつあり、最初のジニ不純度は0.5です。２種類の割合をそれぞれ二乗し、１からその合計を引きます。',
+  '訓練60件には2種類が30件ずつあり、最初のジニ不純度は0.5です。2種類の割合をそれぞれ二乗し、1からその合計を引きます。',
   ...options.map(({feature,threshold,lowCount,highCount,lowGini,highGini,gain})=>features[feature]+'の最良候補は '+
    number(threshold)+' mm。小さい側 '+lowCount+'件で混ざり具合 '+number(lowGini)+'、大きい側 '+highCount+
    '件で '+number(highGini)+'。分ける前より '+number(gain)+' だけ小さくなります。'),
@@ -158,8 +158,8 @@ export function runDecisionGrow(choice){
  const flat=classificationTreeResult('xor','x',[false,false]);
  const deeper=classificationTreeResult('xor','x',[true,true]);
  return {ok:exact(choice,[0,1,3]),lines:[...lines,
-  '別の４件では、二つの印の片方だけがあるときに種類１です。初めの問いの改善は '+flat.gain+'。'+
-   'それでも両側で２番目の問いまで聞くと、'+deeper.correct+'件とも分けられます。',
+  '別の4件では、二つの印の片方だけがあるときに種類1です。初めの問いの改善は '+flat.gain+'。'+
+   'それでも両側で2番目の問いまで聞くと、'+deeper.correct+'件とも分けられます。',
  ]};
 }
 
@@ -174,7 +174,7 @@ export function runDecisionPrune(choice){
    trainCorrect+'/60 件、検証 '+validationCorrect+'/20 件。'),
   '検証で同じ正解数なら葉の少ない木にします。この記録では α が '+best.alpha+
    ' の木を選び、取り置いた20件では '+decisionScore(best.tree,test)+' 件が正解でした。',
-  '小さな別の例では、枝を落とすと訓練の正解は６件から５件に減り、検証の正解は '+
+  '小さな別の例では、枝を落とすと訓練の正解は6件から5件に減り、検証の正解は '+
    treePruningResult(false,'validation').correct+' 件から '+treePruningResult(true,'validation').correct+' 件に増えます。',
  ]};
 }
@@ -184,7 +184,7 @@ export function runDecisionRegression(choice){
   number(means[0])+' と '+number(means[1])+'、平均二乗誤差は '+number(mse)+'。');
  return {ok:exact(choice,[0,2,3]),lines:[
   ...lightRecords.map(([hours,light])=>hours+' 時間の手本は明るさ '+light+'。'),
-  '分けずに５だけを予測すると、訓練の平均二乗誤差は12.5です。',...lines,
-  '境目４が最も誤差を小さくしました。各葉では、その中の手本の平均を答えます。',
+  '分けずに5だけを予測すると、訓練の平均二乗誤差は12.5です。',...lines,
+  '境目4が最も誤差を小さくしました。各葉では、その中の手本の平均を答えます。',
  ]};
 }

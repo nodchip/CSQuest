@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopMetropolisPathSampling;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.propose.run([trials.propose.answer].flat()).plot.rows.map(r=>r[2]),["4","2"]);
- assert.deepEqual(trials.stay.run([trials.stay.answer].flat()).plot.rows.map(r=>r[2]),["寄与４","不採用","今の道をもう一度数える"]);
+ assert.deepEqual(trials.stay.run([trials.stay.answer].flat()).plot.rows.map(r=>r[2]),["寄与4","不採用","今の道をもう一度数える"]);
  assert.deepEqual(trials.limit.run([trials.limit.answer].flat()).plot.rows.map(r=>r[2]),["1/7","2/7","4/7"]);
 });
 

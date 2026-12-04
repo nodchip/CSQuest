@@ -1,5 +1,5 @@
 export const localizationLevel={id:'forest-robot-localization',number:'586',kind:'robot-localization',name:'霧の中の位置の手がかり',tag:'不確かな自己位置推定',title:'観測と移動から位置を推測しよう',story:'霧の中で人形の場所が分からなくなりました。色の観測と移動の結果を手がかりに、三つの位置の可能性を更新しましょう。'};
-export const localizationModes={perfect:{name:'必ず１歩進む',success:4},slip:{name:'４分の３で進む',success:3}};
+export const localizationModes={perfect:{name:'必ず1歩進む',success:4},slip:{name:'4分の3で進む',success:3}};
 const colors=['red','blue','red'];
 function normalized(weights){if(!Array.isArray(weights)||weights.length!==3||weights.some(n=>!Number.isSafeInteger(n)||n<0)||weights.every(n=>n===0))throw new RangeError('重みが不正です。');const gcd=(a,b)=>b?gcd(b,a%b):a;const divisor=weights.reduce(gcd);return weights.map(n=>n/divisor);}
 export function localizationObserve(weights,color){if(!['red','blue'].includes(color))throw new RangeError('観測が不正です。');return normalized(normalized(weights).map((w,i)=>w*(colors[i]===color?3:1)));}

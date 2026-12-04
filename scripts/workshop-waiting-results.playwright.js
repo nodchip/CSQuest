@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-waiting-results",lesson="同期呼び出しは結果を返すまで呼び出した処理を進めません",trials=[[[["wait","tags","run"],"返事を待っているので揃えられない"],[["leave","tags","run"],"荷札 揃えた"]],[[["suspend","tags","run"],"荷物の数を使う仕事 返事を待っている"],[["reply","run"],"返事は来たが、続きは始まっていない"],[["return","resume","run"],"3個として続きを終えた"]],[[["pending","run"],"返事が来るまで待つ"],[["success","run"],"荷物は3個"],[["failure","run"],"倉庫を開けられない"]],[[["tags","run"],"ほかの仕事ができる"],[["ask","tags","run"],"返事を受け取るまで待つ"],[["success","run"],"倉庫の返事 荷物は3個"],[["reset","ask","failure","run"],"倉庫の返事 倉庫を開けられない"]]];
+   const id="workshop-waiting-results",lesson="同期呼び出しは結果を返すまで呼び出した処理を進めません",trials=[[[["wait","tags","run"],"返事を待っているのでそろえられない"],[["leave","tags","run"],"荷札 そろえた"]],[[["suspend","tags","run"],"荷物の数を使う仕事 返事を待っている"],[["reply","run"],"返事は来たが、続きは始まっていない"],[["return","resume","run"],"3個として続きを終えた"]],[[["pending","run"],"返事が来るまで待つ"],[["success","run"],"荷物は3個"],[["failure","run"],"倉庫を開けられない"]],[[["tags","run"],"ほかの仕事ができる"],[["ask","tags","run"],"返事を受け取るまで待つ"],[["success","run"],"倉庫の返事 荷物は3個"],[["reset","ask","failure","run"],"倉庫の返事 倉庫を開けられない"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-waiting-results.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("返事を待つ仕事を見分けたから、荷札を先に揃えられたね。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("返事を待つ仕事を見分けたから、荷札を先にそろえられたね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

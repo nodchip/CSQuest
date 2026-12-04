@@ -16,7 +16,7 @@ export function scrollFilesRestore(q){if(!q||!['work','protected'].includes(q.de
 export const scrollArrayItems=[{name:'A',color:'赤'},{name:'B',color:'青'},{name:'A',color:'赤'},{name:'C',color:'赤'}];
 export function scrollArrayReplay(history){if(!Array.isArray(history)||history.length>scrollArrayItems.length)throw new RangeError('配列の記録が不正です。');const output=[];for(let i=0;i<history.length;i++){const item=scrollArrayItems[i],expected=item.color==='赤'?'keep':'skip';if(history[i]!==expected)throw new RangeError('赤い印だけを残しましょう。');if(expected==='keep')output.push(item.name);}return {index:history.length,output,done:history.length===scrollArrayItems.length};}
 export function scrollArrayAct(q,action){const next=[...q.history,action],state=scrollArrayReplay(next);q.history=next;return state;}
-export const scrollBatchPolicies={zero:'失敗を０件として記録',report:'失敗を失敗として記録'};
+export const scrollBatchPolicies={zero:'失敗を0件として記録',report:'失敗を失敗として記録'};
 export const scrollBatchSources=['normal','empty','missing'];
 export function scrollBatchTrace(policy,steps){if(!Object.hasOwn(scrollBatchPolicies,policy)||!Number.isInteger(steps)||steps<0||steps>3)throw new RangeError('試行が不正です。');return scrollBatchSources.slice(0,steps).map(source=>{const r=runScroll(source,['red','count']);return {source,kind:r.kind==='read-error'?(policy==='zero'?'number':'read-error'):r.kind,value:r.kind==='read-error'?(policy==='zero'?0:null):r.value};});}
 export function scrollBatchCreate(){return {policy:'zero',steps:{zero:0,report:0},answer:null};}

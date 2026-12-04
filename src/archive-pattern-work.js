@@ -4,15 +4,15 @@ export const prefixPatternCards=[
  'ABAB の表は 0・0・1・2',
  'ABAB の表は 1・2・3・4',
  'ABAB が一致しても、末尾の AB を次の先頭として使う',
- 'ABAB が一致したら、その４文字とは重ならない場所から探す',
+ 'ABAB が一致したら、その4文字とは重ならない場所から探す',
 ];
-export const suffixShiftCards=['１文字送る','２文字送る','３文字送る','５文字送る'];
-export const badCharacterCards=['右端を１文字だけずらす','右端が Z の範囲を５文字送る','文字が違う時点で探索全体をやめる'];
+export const suffixShiftCards=['1文字送る','2文字送る','3文字送る','5文字送る'];
+export const badCharacterCards=['右端を1文字だけずらす','右端が Z の範囲を5文字送る','文字が違う時点で探索全体をやめる'];
 export const patternCostCards=[
  '巻物を前に進めたまま表を使う KMP 法は、準備込みで巻物と合図を合わせた長さに比例する',
  'Boyer–Moore 法は、合図の末尾から比べ、合図にない文字の近くをまとめて飛び越せる場合がある',
  '比較回数を比べるときは、合図ごとの表を作る手間と、巻物を調べる手間を分けて考える',
- 'Boyer–Moore 法では、どんな巻物でも１文字ずつ探す方法より必ず比較が少ない',
+ 'Boyer–Moore 法では、どんな巻物でも1文字ずつ探す方法より必ず比較が少ない',
 ];
 
 export function traceKmp(text,pattern){
@@ -106,7 +106,7 @@ export function runArchivePrefixPattern(selection){
 
 export function runArchiveSuffixShift(selection){
  const shift=[1,2,3,5][selection[0]];
- if(selection.length!==1||!shift)return {ok:false,lines:['何文字送るかを１つ選びましょう。']};
+ if(selection.length!==1||!shift)return {ok:false,lines:['何文字送るかを1つ選びましょう。']};
  const trial=traceBoyerMoore('XBABABA','ABABA',shift);
  const first=trial.windows[0];
  return {ok:shift===Math.max(first.bad,first.good),lines:[

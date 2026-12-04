@@ -18,7 +18,7 @@ const describeRow=row=>row.map(value=>value??'NULL').join('・');
 const describeRows=rows=>rows.length?rows.map(describeRow).join(' ／ '):'なし';
 
 const schemaProbes=[
- {name:'０束の新しい札',row:['S4','B','sage',0]},
+ {name:'0束の新しい札',row:['S4','B','sage',0]},
  {name:'札番号が NULL',row:[null,'B','sage',4]},
  {name:'札番号が重複',row:['S2','B','sage',4]},
  {name:'存在しない村',row:['S4','C','sage',4]},
@@ -134,13 +134,13 @@ export function runSchemaCards(choice){
  return {ok:passed,lines:[
   buildStockSchema(choice),
   ...(outcome.setup?outcome.probes.map(({name,error})=>name+' → '+(error?'拒否（'+error+'）':'保存')):
-   ['元の札を取り込めません。同じ薬草を異なる村で扱う２行が、薬草名の UNIQUE に違反します。']),
+   ['元の札を取り込めません。同じ薬草を異なる村で扱う2行が、薬草名の UNIQUE に違反します。']),
   '札番号は主キー、村番号は外部キーです。必須欄に NOT NULL、束数に CHECK を付け、村番号と薬草名の組を UNIQUE にします。',
   'SQLite の CHECK だけでは NULL を防げません。束数の未記入も防ぐため、NOT NULL を併用します。',
  ]};
 }
 
-const needOne=['試す札を１枚選びましょう。'];
+const needOne=['試す札を1枚選びましょう。'];
 function reportChange(result,ok,notes){
  return {ok,lines:[result.sql,result.error?'変更できません（'+result.error+'）。元の札を保持しました。':'変更を受け付けました。',
   '残った札　'+describeRows(result.rows),...notes]};
@@ -163,14 +163,14 @@ export function runStockUpdate(choice){
 export function runStockCondition(choice){
  if(choice.length!==1)return {ok:false,lines:needOne};
  return reportChange(stockUpdate(choice[0],true),choice[0]===0,[
-  'この台帳では、どれか１行で束数の条件に違反すると、その UPDATE 文で途中まで行った変更も取り消します。',
+  'この台帳では、どれか1行で束数の条件に違反すると、その UPDATE 文で途中まで行った変更も取り消します。',
  ]);
 }
 
 export function runStockQuantityTrigger(choice){
  if(choice.length!==1)return {ok:false,lines:needOne};
  const {sql,trials}=stockQuantityTrigger(choice[0]);
- const cases=['束数を２から４に変更','束数に元の値を代入','薬草名だけ変更','束数をマイナス１に変更（拒否）'];
+ const cases=['束数を2から4に変更','束数に元の値を代入','薬草名だけ変更','束数をマイナス1に変更（拒否）'];
  return {ok:choice[0]===1,lines:[sql,...trials.map(({log},i)=>cases[i]+'。記録　'+describeRows(log)),
   '量が変わったときだけ記録します。UPDATE OF は変更文の SET 句にその列があるかを見ます。WHEN で実際に値が変わったことを確かめます。',
  ]};

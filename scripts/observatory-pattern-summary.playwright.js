@@ -42,7 +42,7 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='correlation and principal components';
-   await answer(2);await mustShow('３を５で割ります');
+   await answer(2);await mustShow('3を5で割ります');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('covariance confused with correlation');
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
    await mustShow('標準偏差の積で割ると 0.6');
@@ -59,9 +59,9 @@ async page=>{
    stage='smoothing in a fixed window';
    await answer(0);await mustShow('幅1の移動平均');
    await choice(0).click();await choice(1).click();await trial();await mustShow('4日目は 3.2');await check();
-   await answer(1);await mustShow('値が０であることは別');
+   await answer(1);await mustShow('値が0であることは別');
    await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('６日目までの観測');await check();
+   await mustShow('6日目までの観測');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('主成分分析'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

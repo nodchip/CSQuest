@@ -50,13 +50,13 @@ async page=>{
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('partially selected cards not restored');
    await choose([2,3]);await trial.click();
-   await claim('最後の中心 (1、2)・(9、2)','距離の二乗の合計は 64','４点の重みは 0・4・64・68');
+   await claim('最後の中心 (1、2)・(9、2)','距離の二乗の合計は 64','4点の重みは 0・4・64・68');
    const graphs=report.locator('canvas');
    if(await graphs.count()!==2)throw Error('cluster plots missing');
    for(const graph of await graphs.all()){
     if(await graph.getAttribute('aria-hidden')!=='true'||!await graph.evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,1,1).data[3]===255))throw Error('cluster plot not drawn');
    }
-   if((await report.locator('figcaption').allTextContents()).some(caption=>!caption.includes('丸は組１、四角は組２')))throw Error('marker descriptions missing');
+   if((await report.locator('figcaption').allTextContents()).some(caption=>!caption.includes('丸は組1、四角は組2')))throw Error('marker descriptions missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('cluster plot overflow');
    await click('#new-check');
    await choose([0,3]);await trial.click();await claim('合計 400、上下に分けると 64');await click('#new-check');

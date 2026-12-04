@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=interactivePartitionedSql;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["４か所で各50,000件","25万・30万・25万・30万","必要な範囲の対象を絞り、件数と合計で平均を求める"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["２件で８","８件で72","10件。合計を足して80"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["4か所で各50,000件","25万・30万・25万・30万","必要な範囲の対象を絞り、件数と合計で平均を求める"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2件で8","8件で72","10件。合計を足して80"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

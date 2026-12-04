@@ -42,12 +42,12 @@ async page=>{
    await action('switch:tick').focus();await p.keyboard.press('Space');await advance(3);
    if(!(await p.locator('body').innerText()).includes('空き 2分'))throw Error('idle reservation missing');
    await action('switch:circuit').click();
-   if(!(await p.locator('#queue-status').innerText()).includes('Ｂ村に貸しません'))throw Error('wrong sparse answer not explained');
+   if(!(await p.locator('#queue-status').innerText()).includes('B村に貸しません'))throw Error('wrong sparse answer not explained');
    await action('switch:shared').click();await advance(2);await resume();
    if(!(await p.locator('body').innerText()).includes('経過 2 / 4 分'))throw Error('trial time not restored');
    await advance(2);
    const busy=await p.locator('body').innerText();
-   if(!busy.includes('待ち列に残る伝言 4通')||!busy.includes('Ｂ村（2分待ち）'))throw Error('busy queue trace missing');
+   if(!busy.includes('待ち列に残る伝言 4通')||!busy.includes('B村（2分待ち）'))throw Error('busy queue trace missing');
    await action('switch:tradeoff').click();
    if(!await p.locator('#success-dialog').isVisible())throw Error('success not shown');
    await p.locator('#queue-finish').click();

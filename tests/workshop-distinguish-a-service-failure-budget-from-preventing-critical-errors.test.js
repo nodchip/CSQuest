@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=failureBudgetAndFaultPrevention;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["99.9％以上が所定の時間で成功","１万件の0.1％は10件","確認できない道を開通と断定しない"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["99.9％以上が所定の時間で成功","1万件の0.1％は10件","確認できない道を開通と断定しない"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["まだ使える確認済みの案内を示す","不確かな状態では確定操作をしない","設計や条件を明示し、特に影響が大きい誤りを減らす"]);
 });
 

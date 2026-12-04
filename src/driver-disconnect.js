@@ -1,4 +1,4 @@
-export const driverDisconnectLevel={id:'workshop-driver-disconnect',number:'753',kind:'driver-disconnect',name:'外れた装置と残った伝令',tag:'ドライバーの非同期処理と寿命',title:'完了を待って箱を片付ける',story:'運搬装置が荷物を受け取る途中で外れました。届きかけの完了通知と受取り箱を、安全に片付けましょう。'};
+export const driverDisconnectLevel={id:'workshop-driver-disconnect',number:'753',kind:'driver-disconnect',name:'外れた装置と残った伝令',tag:'ドライバーの非同期処理と寿命',title:'完了を待って箱を片づける',story:'運搬装置が荷物を受け取る途中で外れました。届きかけの完了通知と受取り箱を、安全に片づけましょう。'};
 export const driverDisconnectModes=['early','safe'];
 export function driverDisconnectTrial(){return {started:false,disconnected:false,pending:false,cancel:false,callback:false,alive:true,fault:false,history:[]};}
 export function driverDisconnectCreate(){return {mode:'early',trials:{early:driverDisconnectTrial(),safe:driverDisconnectTrial()},answer:'',checked:false};}

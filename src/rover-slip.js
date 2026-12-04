@@ -1,5 +1,5 @@
 export const roverSlipLevel={id:'forest-rover-slip',number:'1281',kind:'rover-slip',name:'火星の轍をたどる',tag:'実ロボットと移動の誤差',title:'車輪は回ったけれど',story:'森の工房に、NASA の火星探査車の資料が届きました。車輪による移動の見積もりと、滑りのある道を比べましょう。'};
-export const roverGrounds={firm:'滑らない道',slip:'２・３歩目で滑る道'};
+export const roverGrounds={firm:'滑らない道',slip:'2・3歩目で滑る道'};
 export const roverMethods={blind:'車輪の回転だけで進む',inspect:'各歩の後に位置を照合する'};
 const roverMoves={firm:[2,2,2],slip:[2,1,1]}; // half-units
 export function roverReplay(ground,method,history){

@@ -1,7 +1,7 @@
 export const diagnosisMethodsLevel={id:'workshop-diagnosis-methods',number:'1056',kind:'diagnosis-methods',name:'灯と鈴の診断書',tag:'規則・事例・モデルによる推論',title:'原因の候補を絞る',story:'灯と鈴を持つ伝令装置が故障しました。複数の推論方法と追加の検査を使い、装置を復旧しましょう。'};
 export const diagnosisParts={battery:'魔力石',lamp:'灯の導線',bell:'鈴の導線'};
 export const diagnosisScenes={wire:{name:'灯だけが消えた装置',faults:['lamp']},double:{name:'灯も鈴も消えた装置',faults:['lamp','bell']}};
-export const diagnosisMethods={rule:'規則を使う',case:'過去の事例を使う',model1:'模型：故障は最大１つ',model2:'模型：故障は最大２つ'};
+export const diagnosisMethods={rule:'規則を使う',case:'過去の事例を使う',model1:'模型：故障は最大1つ',model2:'模型：故障は最大2つ'};
 export const diagnosisCases=[{observed:{lamp:false,bell:true},faults:['lamp']},{observed:{lamp:false,bell:false},faults:['battery']}];
 export function diagnosisObserve(faults){if(!Array.isArray(faults)||faults.some(f=>!Object.hasOwn(diagnosisParts,f))||new Set(faults).size!==faults.length)throw new RangeError('故障の指定が不正です。');return {lamp:!faults.includes('battery')&&!faults.includes('lamp'),bell:!faults.includes('battery')&&!faults.includes('bell')};}
 export function diagnosisModel(observed,limit){

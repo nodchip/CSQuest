@@ -10,7 +10,7 @@ test('三次元の矢印で演算の性質を確認する',()=>{
  assert.match(supplyTrials.add.run([2]).lines[1],/\(-2, -1, 1\).*\(0, 0, 0\)/);
  assert.match(supplyTrials.scalar.run([0]).lines[0],/\(-2, -8, -2\).*\(-5, 1, 4\)/);
  assert.match(supplyTrials.scalar.run([1]).lines[0],/\(-2, -8, -2\).*\(-2, -8, -2\)/);
- assert.match(supplyTrials.limits.run([2]).lines[0],/０倍は \(0, 0, 0\)、１倍は \(2, 1, -1\)/);
+ assert.match(supplyTrials.limits.run([2]).lines[0],/0倍は \(0, 0, 0\)、1倍は \(2, 1, -1\)/);
 });
 
 test('二つの品物、袋の合計、異なる単位の報告を式にする',()=>{

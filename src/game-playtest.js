@@ -1,4 +1,4 @@
-export const playtestPeople={cue:'音を使えない旅人',control:'一度に１つだけ押せる旅人'};
+export const playtestPeople={cue:'音を使えない旅人',control:'一度に1つだけ押せる旅人'};
 export const playtestVersions={initial:'最初の試作',revised:'改善した試作'};
 export function playtestCreate(){return {person:'cue',version:'initial',seen:[],answer:null,plan:{cue:false,control:false,seen:[]}};}
 export function playtestResult(person,version){if(!Object.hasOwn(playtestPeople,person)||!Object.hasOwn(playtestVersions,version))throw new RangeError('試験条件が不正です。');return version==='revised';}

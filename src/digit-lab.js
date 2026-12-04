@@ -2,7 +2,7 @@ import {digitData} from './uci-digits-data.js';
 
 export const digitLabLevel={id:'ruin-digit-lab',number:'936',kind:'digit-lab',name:'古文書の数字を鑑定',tag:'実データの特徴と分類',title:'手書きの数字を読み解く',story:'書庫に届いた数字の記録を鑑定します。教本から似た字を探し、異なる特徴と鑑定法を比べましょう。'};
 export const digitLabels=[0,1,8];
-export const digitFeatures={detail:'８×８の64特徴',blocks:'２×２を平均した16特徴'};
+export const digitFeatures={detail:'8×8の64特徴',blocks:'2×2を平均した16特徴'};
 export const digitMethods={neighbor:'最も近い教本',centroid:'数字ごとの重心'};
 const validMode=(feature,method)=>Object.hasOwn(digitFeatures,feature)&&Object.hasOwn(digitMethods,method);
 export function digitExtract(pixels,feature){if(!Array.isArray(pixels)||pixels.length!==64||pixels.some(v=>!Number.isInteger(v)||v<0||v>16)||!Object.hasOwn(digitFeatures,feature))throw new RangeError('画像または特徴が不正です。');if(feature==='detail')return [...pixels];const out=[];for(let y=0;y<8;y+=2)for(let x=0;x<8;x+=2)out.push((pixels[y*8+x]+pixels[y*8+x+1]+pixels[(y+1)*8+x]+pixels[(y+1)*8+x+1])/4);return out;}

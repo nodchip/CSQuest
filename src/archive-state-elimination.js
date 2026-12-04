@@ -105,7 +105,7 @@ export function runBridgeLoop(choice){
  const compiled=compileScroll(selected);
  return {ok:matches(choice,[0]),lines:[
   ...inputs.slice(0,7).map(word=>named(word)+'は'+verdict(traceScroll(compiled,word).matched)+'。'),
-  'A に戻る道を０回以上通れるようにし、同じ場所に続けて戻る並びも残します。',
+  'A に戻る道を0回以上通れるようにし、同じ場所に続けて戻る並びも残します。',
  ]};
 }
 

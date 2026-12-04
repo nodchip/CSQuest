@@ -12,15 +12,15 @@ export const mountainRewardRoads=signposts(rewardEdges);
 export const mountainStopCards=['S 出発地','A 峠','B 泉','G 山の村','Z 小屋'];
 export const mountainRouteCards=['G 山の村','A 峠','B 泉','S 出発地'];
 export const mountainFloydCards=[
- 'S→G の最短費用は３で、S→B→A→G と進む',
- 'S→G の最短費用は４で、S→A→G と進む',
+ 'S→G の最短費用は3で、S→B→A→G と進む',
+ 'S→G の最短費用は4で、S→A→G と進む',
  'S から Z へは着けない',
- 'Z→G は費用６で進める',
- '費用が負になる道が１本でもあれば、すべての経路の最小値がなくなる',
+ 'Z→G は費用6で進める',
+ '費用が負になる道が1本でもあれば、すべての経路の最小値がなくなる',
 ];
 export const mountainCycleCards=[
  'S→G は、B と A の往復を繰り返すと費用を下げ続けられる',
- 'Z→G は、B と A の往復の影響を受けず、最小費用は６',
+ 'Z→G は、B と A の往復の影響を受けず、最小費用は6',
  'S→Z は、到着できる道がない',
  '道の表に数が載っていれば、その値がすべて最小費用になる',
  '費用が負になる循環が一つあれば、どの出発地・目的地も最小費用を持たない',
@@ -119,7 +119,7 @@ export function runMountainFloyd(selection){
 export function runMountainFloydCycle(selection){
  const trial=planRoadDistances(names,[...rewardEdges,['A','B',1]]);
  return {ok:matches(selection,[0,1,2]),lines:[
-  'B→A の返礼は −4、A→B の費用は１。１周すると、費用が３下がります。',
+  'B→A の返礼は −4、A→B の費用は1。1周すると、費用が3下がります。',
   outcome('S','G',trial),outcome('Z','G',trial),outcome('S','Z',trial),
   '表の対角の値が負なら、出発地に戻る道で費用が下がります。出発地からその循環へ行けて、そこから目的地へ行ける組に影響します。',
  ]};

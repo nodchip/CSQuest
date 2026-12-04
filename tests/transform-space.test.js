@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spaceInitial,spaceOperations,spaceTargets,spaceTransform,spaceReplay,spaceMatches,createTransformSpace,transformSpaceComplete,restoreTransformSpace} from '../src/transform-space.js';
 
-test('右手系の各回転、移動および４つの目標',()=>{
+test('右手系の各回転、移動および4つの目標',()=>{
  assert.deepEqual(spaceTransform(spaceInitial,'rz'),[[0,1,0],[-1,0,1]]);
  assert.deepEqual(spaceTransform(spaceInitial,'rx'),[[1,0,0],[0,-1,1]]);
  assert.deepEqual(spaceTransform(spaceInitial,'ry'),[[0,0,-1],[1,1,0]]);
@@ -16,7 +16,7 @@ test('操作列を同次座標の行列積による計算と照合する',()=>{
  let sequences=[[]];for(let i=0;i<4;i++)sequences.push(...sequences.filter(x=>x.length===i).flatMap(x=>spaceOperations.map(op=>[...x,op])));
  for(const ops of sequences){const expected=spaceInitial.map(p=>ops.reduce((v,op)=>multiply(matrices[op],v),[...p,1]).slice(0,3));assert.deepEqual(spaceReplay(ops),expected);}
 });
-test('４目標と振り返りが必要で、途中記録は検証して複製する',()=>{
+test('4目標と振り返りが必要で、途中記録は検証して複製する',()=>{
  const s=createTransformSpace();s.solved=Object.keys(spaceTargets);s.answer='extra';assert.equal(transformSpaceComplete(s),false);s.checked=true;assert.equal(transformSpaceComplete(s),true);
  const r=restoreTransformSpace(s);r.solved.pop();assert.equal(s.solved.length,4);
  for(const p of [{target:'bad'},{history:['bad']},{history:Array(13).fill('rz')},{solved:['flat','flat']},{answer:'bad'},{checked:1}])assert.throws(()=>restoreTransformSpace({...s,...p}),RangeError);

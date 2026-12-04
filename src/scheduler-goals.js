@@ -1,6 +1,6 @@
 export const schedulerGoalsLevel={id:'forge-scheduler-goals',number:'632',kind:'scheduler-goals',name:'刻限と応答の工房',tag:'スケジューリングの目的',title:'仕事の目的に合う順番を選ぼう',story:'工房には刻限のある封印と、旅人が応答を待つ伝令があります。二つの順番で進めて結果を比べましょう。'};
 export const schedulerGoalJobs={A:{name:'封印 A',work:3,deadline:3},B:{name:'伝令 B',work:2,deadline:5}};
-export const schedulerGoalPolicies={edf:'期限の早い仕事を優先',round:'１刻ずつ交代'};
+export const schedulerGoalPolicies={edf:'期限の早い仕事を優先',round:'1刻ずつ交代'};
 export function goalSchedule(policy,history){
  if(!Object.hasOwn(schedulerGoalPolicies,policy)||!Array.isArray(history)||history.length>5)throw new RangeError('方式か履歴が不正です。');
  const s={remaining:{A:3,B:2},first:{A:null,B:null},finished:{A:null,B:null},next:null};let turn='A';

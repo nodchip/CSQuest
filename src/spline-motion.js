@@ -1,5 +1,5 @@
 export const splineMotionLevel={id:'ruin-spline-motion',number:'634',kind:'spline-motion',name:'灯りをつなぐ曲線',tag:'キーフレームとスプライン',title:'灯りの途中の動きを作ろう',story:'遺跡の灯りの位置を記録した札があります。札の間を二つの方法でつなぎ、途中で柵を越えないか調べましょう。'};
-export const splineCases={ramp:{name:'０から１へ動く',points:[0,0,1,1]},plateau:{name:'両端が１',points:[0,1,1,0]}};
+export const splineCases={ramp:{name:'0から1へ動く',points:[0,0,1,1]},plateau:{name:'両端が1',points:[0,1,1,0]}};
 export const splineMethods={linear:'両端を直線で結ぶ',catmull:'前後も使うスプライン'};
 export const splineSteps=[0,1,2,3,4];
 export function splinePosition(id,method,t){

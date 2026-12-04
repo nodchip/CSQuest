@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=evaluateRobotBiasMitigation;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["２／100から２／100","５／20から１／20","不要な停止は１／50から６／50"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["2／100から2／100","5／20から1／20","不要な停止は1／50から6／50"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["画像と言葉を手がかりに、写真付きの箱を仕分ける方式","調べた指示全体では性別の条件で箱を置く率に約10ポイントの差があり、人種の条件でも差が出た","偏りの監査自体はシミュレーション。公共の場でそのまま使えると示した結果ではない"]);
 });
 

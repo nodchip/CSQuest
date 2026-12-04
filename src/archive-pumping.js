@@ -11,13 +11,13 @@ export const pumpOrderCards=[
 export const pumpRegularCards=[
  'a と b を p 個ずつ並べる。長さ p の先頭はすべて a になる',
  '繰り返す y は空にできるので、a を一つも取り除かない',
- 'y は先頭 p 文字の中にあり、長さは１以上。０回にすると a だけが減る',
- 'どの許された分け方でも、０回にすれば a と b の数が合わなくなる',
+ 'y は先頭 p 文字の中にあり、長さは1以上。0回にすると a だけが減る',
+ 'どの許された分け方でも、0回にすれば a と b の数が合わなくなる',
 ];
 export const pumpContextCards=[
  '繰り返す v と y は、合わせて少なくとも一文字ある',
  '間の x を含む vxy は長さ p 以下なので、一度に三色すべてには届かない',
- 'v と y を同時に０回にすると、減る色と減らない色ができる',
+ 'v と y を同時に0回にすると、減る色と減らない色ができる',
  'v と y の間が何文字離れても、分け方として使える',
 ];
 export const pumpContrastCards=[
@@ -28,9 +28,9 @@ export const pumpContrastCards=[
 ];
 export const pumpConverseCards=[
  '補題に合う分け方があれば、有限状態で表せると結論できる',
- 'a が２個なら先頭の aa を一緒に増減すると、a の数が１になることはない',
+ 'a が2個なら先頭の aa を一緒に増減すると、a の数が1になることはない',
  '異なる数の b を読んだ接頭辞は、同じ数の c を続けて区別できる',
- 'a が１個のとき、先頭の ab を繰り返しても三色の順番は変わらない',
+ 'a が1個のとき、先頭の ab を繰り返しても三色の順番は変わらない',
 ];
 
 const exact=(choice,expected)=>choice.length===expected.length&&expected.every(i=>choice.includes(i));
@@ -64,8 +64,8 @@ export function runPumpOrder(choice){
 
 export function runPumpRegular(choice){
  const splits=regularPumpSplits(3);
- const lines=splits.map(trial=>[trial.x,trial.y,trial.z].map(print).join(' / ')+' で y を０回にすると '+trial.result+'。'+verdict(trial.inLanguage)+'。');
- lines.push('p が３の場合は '+splits.length+' 通り。任意の p でも、取る y が a だけを含むため、b の数は変わりません。');
+ const lines=splits.map(trial=>[trial.x,trial.y,trial.z].map(print).join(' / ')+' で y を0回にすると '+trial.result+'。'+verdict(trial.inLanguage)+'。');
+ lines.push('p が3の場合は '+splits.length+' 通り。任意の p でも、取る y が a だけを含むため、b の数は変わりません。');
  return {ok:exact(choice,[0,2,3]),lines};
 }
 
@@ -77,7 +77,7 @@ export function runPumpContext(choice){
   return '範囲 '+test.span+' で v='+print(test.v)+'・y='+print(test.y)+' を除くと '+test.pumped+
     '。同じ範囲の種類を持つ '+group.length+' 通りのうち、'+group.filter(split=>split.inLanguage).length+' 通りで三色が同数のままです。';
  });
- lines.push('p がいくつでも、変える範囲は二色まで。v と y を０回にすると少なくとも一文字が減り、別の色は同じ数のままです。');
+ lines.push('p がいくつでも、変える範囲は二色まで。v と y を0回にすると少なくとも一文字が減り、別の色は同じ数のままです。');
  return {ok:exact(choice,[0,1,2]),lines};
 }
 
@@ -92,10 +92,10 @@ export function runPumpContrast(choice){
 export function runPumpConverse(choice){
  const lines=Object.entries(converseCases).map(([id,{word,length}])=>{
   const shorter=converseResult(id,length,0),longer=converseResult(id,length,2);
-  return word+' の先頭 '+shorter.y+' を０回にすると '+shorter.result+'、２回にすると '+longer.result+'。どちらも条件に合います。';
+  return word+' の先頭 '+shorter.y+' を0回にすると '+shorter.result+'、2回にすると '+longer.result+'。どちらも条件に合います。';
  });
  const order=converseResult('one',2,2);
- lines.push('先頭の ab を２回にした '+order.result+' は、a の後に b と c が続く順を崩すので条件から外れます。');
+ lines.push('先頭の ab を2回にした '+order.result+' は、a の後に b と c が続く順を崩すので条件から外れます。');
  lines.push('先頭の a の後に b を何個読んだか、同じ続きの c を加えて区別できます。必要な状態に固定の上限はありません。');
  return {ok:exact(choice,[1,2]),lines};
 }

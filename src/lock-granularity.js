@@ -1,7 +1,7 @@
 export const lockGranularityLevel={id:'forge-lock-granularity',number:'630',kind:'lock-granularity',name:'二つの棚と鍵の範囲',tag:'ロックの粒度',title:'棚の鍵を使い分けよう',story:'二人の精霊が棚の記録を更新します。一つの鍵で両棚を守る方法と、棚ごとに鍵を分ける方法を比べましょう。'};
 export const granularityCases={different:{name:'別々の棚',targets:{A:'red',B:'blue'}},same:{name:'同じ棚',targets:{A:'red',B:'red'}}};
-export const granularityModes={coarse:'両棚に１本の鍵',fine:'棚ごとに鍵'};
-export const granularityActions={acquireA:'A が鍵を取る',acquireB:'B が鍵を取る',tick:'１刻進める',releaseA:'A が鍵を返す',releaseB:'B が鍵を返す'};
+export const granularityModes={coarse:'両棚に1本の鍵',fine:'棚ごとに鍵'};
+export const granularityActions={acquireA:'A が鍵を取る',acquireB:'B が鍵を取る',tick:'1刻進める',releaseA:'A が鍵を返す',releaseB:'B が鍵を返す'};
 export function createGranularityTrial(mode,id){if(!Object.hasOwn(granularityModes,mode)||!Object.hasOwn(granularityCases,id))throw new RangeError('場面が不正です。');return {mode,id,time:0,workers:{A:{status:'ready',remaining:2},B:{status:'ready',remaining:2}},owners:{all:null,red:null,blue:null},history:[]};}
 const lockFor=(s,who)=>s.mode==='coarse'?'all':granularityCases[s.id].targets[who];
 export function granularityStep(state,action){

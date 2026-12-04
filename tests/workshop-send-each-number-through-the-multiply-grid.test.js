@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=numberThroughMultiplyGrid;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
  assert.deepEqual(trials.multiply.run([trials.multiply.answer].flat()).plot.rows.map(r=>r[3]),["19","22","43","50"]);
- assert.deepEqual(trials.reuse.run([trials.reuse.answer].flat()).plot.rows.map(r=>r[2]),["同じ入力値を使う出力が揃うか","端で使わない積和器、送り直す量","小さい計算、分岐、入力の準備"]);
+ assert.deepEqual(trials.reuse.run([trials.reuse.answer].flat()).plot.rows.map(r=>r[2]),["同じ入力値を使う出力がそろうか","端で使わない積和器、送り直す量","小さい計算、分岐、入力の準備"]);
  assert.deepEqual(trials.compare.run([trials.compare.answer].flat()).plot.rows.map(r=>r[2]),["19、22、43、50","−30、10、24、46","TPUの実機時間は未測定"]);
  assert.deepEqual(trials.choice.run([trials.choice.answer].flat()).plot.rows.map(r=>r[2]),["8 µs＋1 µs＝9 µs","8 µs＋18 µs＝26 µs","8 µs＋180 µs＝188 µs"]);
 });

@@ -1,6 +1,6 @@
 export const abaLevel={id:'forge-aba-stack',number:'815',kind:'aba-stack',name:'戻ってきた先頭札',tag:'ABA 問題と更新番号',title:'古い目印で札を戻さないようにしよう',story:'二人の精霊が札の山から取り出します。先頭の札が入れ替わって戻ったとき、古い目印がどうなるか調べましょう。'};
 export const abaCases={plain:'先頭の札だけを比較',tagged:'先頭と更新番号を比較'};
-export const abaActions={observe:'精霊１が先頭を読む',next:'精霊１が次の札を読む',popA:'精霊２が A を取る',popB:'精霊２が B を取る',pushA:'精霊２が A を戻す',compare:'精霊１が古い目印で比較交換',refresh:'精霊１が先頭と次を読み直す',compare2:'精霊１が新しい目印で比較交換'};
+export const abaActions={observe:'精霊1が先頭を読む',next:'精霊1が次の札を読む',popA:'精霊2が A を取る',popB:'精霊2が B を取る',pushA:'精霊2が A を戻す',compare:'精霊1が古い目印で比較交換',refresh:'精霊1が先頭と次を読み直す',compare2:'精霊1が新しい目印で比較交換'};
 export function abaInitial(id){if(!Object.hasOwn(abaCases,id))throw new RangeError('方式が不正です');return {id,stage:'observe',head:'A',nextA:'B',stamp:0,seen:null,seenNext:null,seenStamp:null,held:[],firstResult:null,finalResult:null};}
 export function abaExecute(s,action){if(typeof action!=='string')throw new RangeError('操作が不正です');const [op,guess,...extra]=action.split(':');if(extra.length||op!==s.stage||s.stage==='done')throw new RangeError('次の仕事を確かめましょう。');
  if(op==='compare'||op==='compare2'){

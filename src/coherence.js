@@ -1,13 +1,13 @@
 export const coherenceLevel={id:'shared-cache',number:'104',kind:'coherence',name:'二人の精霊と写しの札',tag:'キャッシュ一貫性',title:'古い写しをどう扱う？',story:'二人の精霊が共有の札を手元に写します。一方が更新した後、もう一方には何が見えるでしょう。'};
 export const coherenceModes={silent:{name:'更新を知らせない'},invalidate:{name:'古い写しを無効にする'}};
 export const coherenceActions=[{worker:'A',kind:'read'},{worker:'B',kind:'read'},{worker:'A',kind:'write'},{worker:'B',kind:'read'}];
-export function createCoherenceTrial(mode){if(!Object.hasOwn(coherenceModes,mode))throw new RangeError('方式が不正です。');return {mode,index:0,memory:0,caches:{A:null,B:null},history:[],message:'共有の札は０、手元の写しは空です。'};}
+export function createCoherenceTrial(mode){if(!Object.hasOwn(coherenceModes,mode))throw new RangeError('方式が不正です。');return {mode,index:0,memory:0,caches:{A:null,B:null},history:[],message:'共有の札は0、手元の写しは空です。'};}
 export function coherenceStep(state,action){
  const task=coherenceActions[state.index];if(!task||!['read0','read1','write'].includes(action))throw new RangeError('操作できません。');
  if(task.kind==='write'){
-  if(action!=='write')return {...state,message:'次は A が共有の札を１に書き換えます。'};
+  if(action!=='write')return {...state,message:'次は A が共有の札を1に書き換えます。'};
   const caches={...state.caches,A:1};if(state.mode==='invalidate')caches.B=null;
-  return {...state,index:state.index+1,memory:1,caches,history:[...state.history,{worker:'A',kind:'write',value:1,source:'memory'}],message:state.mode==='invalidate'?'A が共有の札を１に更新し、B の写しを無効にしました。':'A が共有の札を１に更新しました。B の写しには知らせません。'};
+  return {...state,index:state.index+1,memory:1,caches,history:[...state.history,{worker:'A',kind:'write',value:1,source:'memory'}],message:state.mode==='invalidate'?'A が共有の札を1に更新し、B の写しを無効にしました。':'A が共有の札を1に更新しました。B の写しには知らせません。'};
  }
  if(action==='write')return {...state,message:`次は ${task.worker} が値を読みます。`};
  const cached=state.caches[task.worker],value=cached===null?state.memory:cached,guess=action==='read0'?0:1;

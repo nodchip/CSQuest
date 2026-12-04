@@ -1,4 +1,4 @@
-export const inverseLevel={id:'ruin-inverse-kinematics',number:'184',kind:'inverse-kinematics',name:'二通りの腕のかたち',tag:'逆運動学と到達範囲',title:'目標から関節の角度を探す',story:'遺跡の別の腕は二本とも長さ１です。同じ灯台へ届く異なる姿勢を探し、届かない灯台があるか考えましょう。'};
+export const inverseLevel={id:'ruin-inverse-kinematics',number:'184',kind:'inverse-kinematics',name:'二通りの腕のかたち',tag:'逆運動学と到達範囲',title:'目標から関節の角度を探す',story:'遺跡の別の腕は二本とも長さ1です。同じ灯台へ届く異なる姿勢を探し、届かない灯台があるか考えましょう。'};
 export const inverseAngles=[0,60,90,120,180,240,270,300];
 export const inverseTargets={corner:{name:'右上の灯台',x:1,y:1},near:{name:'近くの灯台',x:1,y:0}};
 const clean=x=>Math.abs(x)<1e-12?0:x;

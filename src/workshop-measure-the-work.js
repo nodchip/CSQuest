@@ -56,7 +56,7 @@ const preparation=playEvents([{
   controls:{prepare:'二冊の帳面を用意する',switch:'見出し札を立てる',read:'二冊を照合する'},
   start:()=>({ready:false,index:'off',early:false,result:null}),
   send(state,action){
-    if(action==='prepare')return {...state,ready:true,result:null,note:'同じ四件が書かれた二冊を揃えた。'};
+    if(action==='prepare')return {...state,ready:true,result:null,note:'同じ四件が書かれた二冊をそろえた。'};
     if(!state.ready)return {...state,early:state.early||action==='read',note:'まだ照合する帳面がそろっていない'};
     if(action==='switch')return {...state,index:'on',result:null,note:'見出し札を立てた。'};
     const result=reconcile(4,state.index);

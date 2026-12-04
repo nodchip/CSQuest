@@ -13,7 +13,7 @@ const sendOrders=measurement('四枚の札に同じ数を足すときと、二�
     const left=a.reduce((sum,value)=>sum+value,0);
     const right=bench==='same'?b.reduce((sum,value)=>sum+value,0):Math.max(...b);
     return [['左の札の合計',left],['右の札に出た数',bench==='single'?'まだ動かしていない':right],
-      ['合計と最大が揃った',bench==='own'?'揃った':'まだ揃わない']];
+      ['合計と最大がそろった',bench==='own'?'そろった':'まだそろわない']];
   },[{bench:'single',job:'add'},{bench:'same',job:'add'},{bench:'same',job:'mix'},{bench:'own',job:'mix'}]);
 const laneModes={guard:'余った場所は空ける',extra:'最後も四つとも動かす'};
 const useLanes=measurement('札が10,003枚あります。四枚ずつ並べると、最後の台には三枚だけ載ります。空いた一か所を使った場合にも、決められた範囲を守れるかな。',
@@ -27,7 +27,7 @@ const useLanes=measurement('札が10,003枚あります。四枚ずつ並べる�
       }
       if(start+4<=count)blocks++;
     }
-    return [['四枚揃う組',blocks],['最後の札',count%4],['空いた場所を書こうとした回数',extra],
+    return [['四枚そろう組',blocks],['最後の札',count%4],['空いた場所を書こうとした回数',extra],
       ['全結果の違い',out.filter((value,i)=>value!==i%57+3).length]];
   },[{tail:'guard'},{tail:'extra'}]);
 const laneWords={aligned:'四枚とも同じ道',split:'二枚ずつ別の道'};
@@ -43,10 +43,10 @@ function runLanePaths(split){
   }
   return [['通った道の種類',new Set(paths).size],['使わなかった場所の延べ数',empty],['出来上がった札',out.join('、')]];
 }
-const splitLane=measurement('一度に同じ道を進む四つの台です。二枚だけ寄り道する場合は、その道を使う札が揃う番まで待ちます。道が一つの場合と比べよう。',
+const splitLane=measurement('一度に同じ道を進む四つの台です。二枚だけ寄り道する場合は、その道を使う札がそろう番まで待ちます。道が一つの場合と比べよう。',
   [['path','札が通る道',laneWords]],({path})=>runLanePaths(path==='split'),[{path:'aligned'},{path:'split'}]);
 const jobsForBench={pairs:'四枚に3を足す',separate:'合計と最大を別々に出す',matrix:'積の合計を二つ出す'};
-const bestBench=measurement('三種類の注文が届きました。同じ手順が続く札は一斉の台へ、別々の仕事は別の指図を出せる台へ。品が揃うか、使った手順と一緒に見よう。',
+const bestBench=measurement('三種類の注文が届きました。同じ手順が続く札は一斉の台へ、別々の仕事は別の指図を出せる台へ。品がそろうか、使った手順と一緒に見よう。',
   [['job','注文',jobsForBench],['bench','使う道具',{shared:'一人が指図する台',free:'左右に指図できる台',multiply:'積をまとめる台'}]],({bench,job})=>{
     if(job==='pairs'){
       return [['届ける札',fourSlips.map(value=>value+3).join('、')],['指図の数',bench==='shared'?1:4]];
@@ -123,7 +123,7 @@ function reopen(order,cut,durability='durable'){
   return [['残った中身',saved.value??'なし'],['残った封',saved.seal?'あり':'なし'],
     ['次に使う数',saved.seal?(saved.value??'封だけで中身がない'):7]];
 }
-const cutRecords=measurement('中身と封を巻物に残します。灯りが一度消えても、中身と封が揃った巻物だけを開きます。封を先につけて作業が止まった場合も試そう。',
+const cutRecords=measurement('中身と封を巻物に残します。灯りが一度消えても、中身と封がそろった巻物だけを開きます。封を先につけて作業が止まった場合も試そう。',
   [['order','作業する順',keepOrder],['cut','灯りが消えたところ',saveCuts]],({order,cut})=>reopen(order,cut),
   [{order:'correct',cut:'none'},{order:'correct',cut:'first'},{order:'reverse',cut:'first'},{order:'correct',cut:'both'}]);
 const choosePlace=measurement('仕事でよく読む数には台を使います。夜の引き継ぎに使う巻物は、最後まで書いたあとに開けるように準備しよう。',

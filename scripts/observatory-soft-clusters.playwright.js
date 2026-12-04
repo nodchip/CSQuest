@@ -49,7 +49,7 @@ async page=>{
    await choose([2,3]);await trial.click();await click('#new-check');
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('partially selected cards not restored');
-   await choose([2,3]);await trial.click();await claim('源１は 0.2212、源２は 0.7788');await click('#new-check');
+   await choose([2,3]);await trial.click();await claim('源1は 0.2212、源2は 0.7788');await click('#new-check');
    await choose([0,2,3]);await trial.click();await claim('平均 1.9687、分散 0.3962、混合比 0.5405');await click('#new-check');
    await choose([0,2,3]);await trial.click();await claim('20回 -25.6132','20回 -30.0168','分散を 0.04 未満にしません');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('likelihood report overflow');

@@ -42,10 +42,10 @@ async page=>{
    await answer(2);await mustShow('値が均等に出るという意味には');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('incorrect distributions accepted');
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(1);await mustShow('４刻以下の全体です');
+   await answer(1);await mustShow('4刻以下の全体です');
    await choice(1).click();await choice(0).click();await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('cumulative probability selection not restored');
-   await trial();await mustShow('５刻で 3/4');
+   await trial();await mustShow('5刻で 3/4');
    const canvas=report.locator('canvas');
    if(await canvas.getAttribute('aria-hidden')!=='true')throw Error('chart duplicates its text alternative');
    if(!await canvas.evaluate(element=>element.getContext('2d').getImageData(0,0,element.width,element.height).data.some((value,index)=>index%4===2&&value===165)))throw Error('cumulative curve missing');

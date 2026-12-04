@@ -77,23 +77,23 @@ function waitOnTheWind(freeze,slots){
  }
  return {remaining,collisions,sent};
 }
-const wait=measurement('Ａは１刻空くと長い知らせを出し、Ｂは３刻待ちます。Ａが送る間、Ｂが残りを止める場合とそのまま数える場合を試そう。この試しではＡが送り終えたら、次に空いた刻から数え直します。',
- [['count','Ｂの数え方',{pause:'Ａが送る間は止める',keep:'Ａが送る間も数える'}]],
+const wait=measurement('Aは1刻空くと長い知らせを出し、Bは3刻待ちます。Aが送る間、Bが残りを止める場合とそのまま数える場合を試そう。この試しではAが送り終えたら、次に空いた刻から数え直します。',
+ [['count','Bの数え方',{pause:'Aが送る間は止める',keep:'Aが送る間も数える'}]],
  ({count})=>{
   const busy=['idle','busy','busy','busy'];
   const during=waitOnTheWind(count==='pause',busy);
   const after=waitOnTheWind(count==='pause',[...busy,'idle','idle']);
-  return [['Ａが送り終えたときの残り',during.remaining+'刻'],
-   ['Ｂが送れたか',after.sent&&!after.collisions?'空いてから送れた':'Ａの知らせと重なった']];
+  return [['Aが送り終えたときの残り',during.remaining+'刻'],
+   ['Bが送れたか',after.sent&&!after.collisions?'空いてから送れた':'Aの知らせと重なった']];
  },[{count:'pause'},{count:'keep'}]);
-const overlap=measurement('ＡとＣから塔に声が届きます。二人は互いの声を聞けない谷にいます。二人が同時に声を出すときと時間をずらしたときを比べよう。',
- [['time','Ｃが送る刻',{same:'Ａと同じ',later:'Ａの次'}]],
+const overlap=measurement('AとCから塔に声が届きます。二人は互いの声を聞けない谷にいます。二人が同時に声を出すときと時間をずらしたときを比べよう。',
+ [['time','Cが送る刻',{same:'Aと同じ',later:'Aの次'}]],
  ({time})=>{
-  const slots=time==='same'?[['Ａ','Ｃ']]:[['Ａ'],['Ｃ']];
+  const slots=time==='same'?[['A','C']]:[['A'],['C']];
   return [['塔で聞き取れた声',slots.filter(slot=>slot.length===1).flat().join('、')||'なし'],
    ['声が重なった刻',slots.filter(slot=>slot.length>1).length+'刻']];
  },[{time:'same'},{time:'later'}]);
-const returns=measurement('使いが１人に知らせを渡します。知らせが消えた場合と、知らせは届いたのに返事だけが消えた場合に、送り手から何が見えるか確かめよう。',
+const returns=measurement('使いが1人に知らせを渡します。知らせが消えた場合と、知らせは届いたのに返事だけが消えた場合に、送り手から何が見えるか確かめよう。',
  [['loss','なくすもの',{none:'なくさない',letter:'知らせ',reply:'届いたという返事'}]],
  ({loss})=>{
   const delivered=loss!=='letter';
@@ -102,7 +102,7 @@ const returns=measurement('使いが１人に知らせを渡します。知ら�
    ['送り手の次の仕事',confirmed?'返事を確認して終了':'成功が分からない。待ち直し、回数の上限まで再送']];
  },[{loss:'none'},{loss:'letter'},{loss:'reply'}]);
 const moving=measurement('使いが丘から谷へ歩きました。丘の灯台を使い続けるか、谷で見つけ直した灯台を使うかを試そう。',
- [['tower','使う灯台',{a:'丘の灯台Ａ',b:'谷の灯台Ｂ'}]],
+ [['tower','使う灯台',{a:'丘の灯台A',b:'谷の灯台B'}]],
  ({tower})=>[['谷で届く灯台',roamingAvailable('valley').map(id=>id.toUpperCase()).join('、')],
   ['知らせの行方',roamingAvailable('valley').includes(tower)?'つなぎ直してから送れた':'灯台の範囲外で届かない']],
  [{tower:'a'},{tower:'b'}]);

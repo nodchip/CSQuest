@@ -32,7 +32,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs",lesson="VR、AR、MRは機能によって必要な追跡・位置合わせの入力が異なります",trials=[[[["run"],"必要な動きを受け取れなかった"],[["supply:enough","run"],"頭と手の動き"],[["view:overlay","run"],"机の目印の位置"],[["view:move","run"],"机の目印の位置、手の動き"],[["supply:all","run"],"周りにいる人の姿や声"]],[[["run"],"新しく記録した場面 2"],[["plan:stop","run"],"前の控えを片付けた"],[["plan:paper","run"],"紙に橋の場所が書いてある"]]];
+   const id="workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs",lesson="VR、AR、MRは機能によって必要な追跡・位置合わせの入力が異なります",trials=[[[["run"],"必要な動きを受け取れなかった"],[["supply:enough","run"],"頭と手の動き"],[["view:overlay","run"],"机の目印の位置"],[["view:move","run"],"机の目印の位置、手の動き"],[["supply:all","run"],"周りにいる人の姿や声"]],[[["run"],"新しく記録した場面 2"],[["plan:stop","run"],"前の控えを片づけた"],[["plan:paper","run"],"紙に橋の場所が書いてある"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

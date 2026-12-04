@@ -1,6 +1,6 @@
 import {createRaidLab,restoreRaidLab,raidComplete} from './raid-lab.js';
 export const mirrorLevel={id:'village-mirror-recovery',number:'229',kind:'mirror-recovery',name:'二つの倉庫と封印された記録',tag:'複製と復旧',title:'倉庫の記録を守ろう',story:'薬師の村は在庫の記録を複製し、別に控えも保管しています。二つの異なる困りごとから復旧しましょう。'};
-export const mirrorCases={failure:'本倉庫の記録装置が故障',mistake:'在庫を誤って０個に更新'};
+export const mirrorCases={failure:'本倉庫の記録装置が故障',mistake:'在庫を誤って0個に更新'};
 export const mirrorActions={event:'困りごとを起こす',inspect:'三つの記録を確かめる',promote:'複製を本倉庫として使う',restore:'封印された控えから戻す'};
 export function createMirrorTrial(id){if(!Object.hasOwn(mirrorCases,id))throw new RangeError('場面が不正です。');return {id,primary:4,replica:4,backup:4,stage:'ready',history:[],message:'まず困りごとを起こしましょう。'};}
 export function stepMirror(s,action){if(!Object.hasOwn(mirrorCases,s.id)||!Object.hasOwn(mirrorActions,action)||s.history.length>=30)throw new RangeError('操作が不正です。');const n={...s,history:[...s.history,action]};if(action==='event'){if(s.stage!=='ready'){n.message='この場面の困りごとは既に起きています。';return n;}n.stage='affected';if(s.id==='failure'){n.primary=null;n.message='本倉庫の装置が故障し、記録を読めません。';}else{n.primary=0;n.replica=0;n.message='誤った更新が複製にも届きました。';}}

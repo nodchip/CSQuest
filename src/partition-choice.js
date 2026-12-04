@@ -4,10 +4,10 @@ const sequence=['write','read','heal','deliver','read'];
 export function createPartitionChoice(){return {selected:'reply',histories:{reply:[],wait:[]},answers:{reply:null,wait:null},checked:{reply:false,wait:false}};}
 export function partitionChoiceState(id,history){
  if(!Object.hasOwn(partitionPolicies,id)||!Array.isArray(history)||history.length>sequence.length)throw new RangeError('記録が不正です。');
- const s={primary:4,replica:4,partition:true,reads:[],message:'両方の台帳は４です。'};
+ const s={primary:4,replica:4,partition:true,reads:[],message:'両方の台帳は4です。'};
  for(let i=0;i<history.length;i++){
   const action=history[i];if(action!==sequence[i])throw new RangeError('順序が不正です。');
-  if(action==='write'){s.primary=3;s.message='本館で３への更新が完了しました。';}
+  if(action==='write'){s.primary=3;s.message='本館で3への更新が完了しました。';}
   else if(action==='heal'){s.partition=false;s.message='伝令が復旧しました。';}
   else if(action==='deliver'){s.replica=s.primary;s.message='更新が分館に届きました。';}
   else {const result=s.partition&&id==='wait'?'wait':s.replica;s.reads.push(result);s.message=result==='wait'?'分館は更新を確認できず、応答を待っています。':`分館は ${result} と応答しました。`;}

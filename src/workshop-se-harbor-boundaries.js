@@ -45,7 +45,7 @@ const storm=measurement('大雨までに別の棚の支度が間に合わない�
  ],[{time:'early',plan:'wait'},{time:'early',plan:'alternate'},{time:'after',plan:'alternate'}]);
 
 const testControls=playEvents([{
- prompt:'広場と倉庫の境目に三つの道具を置きます。時刻だけを読める札、当番を確かめる窓口、変更を残す棚をどれだけ揃えたか確認しよう。',
+ prompt:'広場と倉庫の境目に三つの道具を置きます。時刻だけを読める札、当番を確かめる窓口、変更を残す棚をどれだけそろえたか確認しよう。',
  controls:{public:'広場に時刻だけを置く',guard:'更新の前に今日の当番を確かめる',log:'変更の時刻と結果を、係の棚へ残す'},
  start:()=>({installed:[],note:'まだ道具を置いていない。'}),
  send(state,action){

@@ -2,11 +2,11 @@ import {createHeapSort,probeHeapSort,stepHeapSort} from './heap-sort.js';
 
 export const heapBuildCards=[
  '子を持つ親を、番号の大きい位置から順に整える',
- '位置０の根だけを整えれば、最大ヒープになる',
+ '位置0の根だけを整えれば、最大ヒープになる',
 ];
 export const heapExtractCards=[
  '根を、未確定部分の最後の札と交換する',
- '最後に移した札を確定し、未確定部分を１枚減らす',
+ '最後に移した札を確定し、未確定部分を1枚減らす',
  '残った範囲だけで、根から大きい子と交換して整える',
  'すでに確定した札も含めて、列全体を整え直す',
 ];
@@ -17,7 +17,7 @@ export const heapOrderCards=[
 ];
 export const heapCostCards=[
  '下から整える構築は、深くまで降りる必要のある節が少ないので、全体で O(n) の手間',
- '取り出しは、根から木の高さまで整えるので、１回につき最大 O(log n) の手間',
+ '取り出しは、根から木の高さまで整えるので、1回につき最大 O(log n) の手間',
  '取り出しを繰り返すため、整列全体の最悪の手間は Θ(n log n)',
  '配列で表すヒープでは、整列済みの部分を別の配列に保存する必要がある',
 ];
@@ -81,7 +81,7 @@ export function runHeapExtract(sequence){
  return {ok:true,lines:[
   `最初に上ほど大きく並べた棚 ${show(heap)}。`,
   ...extractions.map(({active,afterSwap,items})=>`最大の ${afterSwap[active].id} を確定。根を整えたあとの未確定部分 ${show(items.slice(0,active))}。確定済み ${show(items.slice(active))}。`),
-  '最後の１枚は最小として先頭に残ります。',
+  '最後の1枚は最小として先頭に残ります。',
  ]};
 }
 
@@ -102,7 +102,7 @@ export function runHeapCosts(selection){
   return `${size} 枚。構築で ${buildComparisons} 回、取り出し後の整え直しで ${extractComparisons} 回比較。`;
  });
  return {ok:selection.length===3&&[0,1,2].every(card=>selection.includes(card)),lines:[...measurements,
-  '構築では葉を調べ直す必要がありません。１段しか降りない親は多く、２段以上降りられる親は少なくなります。降りられる段を足すと n 未満なので、１段で最大２回でも比較は 2n 回以下です。',
+  '構築では葉を調べ直す必要がありません。1段しか降りない親は多く、2段以上降りられる親は少なくなります。降りられる段を足すと n 未満なので、1段で最大2回でも比較は 2n 回以下です。',
   '取り出しの後は根から木の高さまで調べます。最大 n−1 回の取り出しで、整列全体の最悪の手間は Θ(n log n) です。確定した札は同じ配列の右側に残せます。',
  ]};
 }

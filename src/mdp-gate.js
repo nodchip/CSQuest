@@ -1,5 +1,5 @@
 export const mdpGateLevel={id:'ruin-mdp-gate',number:'547',kind:'mdp-gate',name:'残り時間と宝の門',tag:'有限期間の MDP と期待報酬',title:'残り時間に合わせて道を選ぼう',story:'遺跡の精霊は、確かな宝と、運がよければ大きな宝を得られる門を比べます。'};
-export const mdpHorizons={one:{name:'残り１回',steps:1},two:{name:'残り２回',steps:2}};
+export const mdpHorizons={one:{name:'残り1回',steps:1},two:{name:'残り2回',steps:2}};
 export const mdpActions={safe:'確かな宝を受け取る',risk:'運の門に挑む'};
 export function mdpGateResult(steps,continuation){if(![1,2].includes(steps)||!Object.hasOwn(mdpActions,continuation))throw new RangeError('条件が不正です。');const future=steps===1?0:continuation==='safe'?4:3;const outcomes=[6,6,6,future,future,future];return {outcomes,safe:4,risk:outcomes.reduce((a,b)=>a+b,0)/6};}
 export function createMdpGate(){return {selected:'one',trials:{one:{continuation:'safe',tested:0,answer:null,checked:false},two:{continuation:'safe',tested:0,answer:null,checked:false}},reflection:null,checked:false};}

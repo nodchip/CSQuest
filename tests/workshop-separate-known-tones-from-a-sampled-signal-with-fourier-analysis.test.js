@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=interpretSampledFourierSignal;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["１。平均のずれ","２。毎秒200回の成分","１。毎秒500回の成分"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["1。平均のずれ","2。毎秒200回の成分","1。毎秒500回の成分"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["半分は800Hz。これ以上は低い周波数に見える場合がある","毎秒の点数が同じなら成分の刻みが細かくなる","毎秒1800点より多い適切な速さと、高い成分の混入を抑える方法を考える"]);
 });
 

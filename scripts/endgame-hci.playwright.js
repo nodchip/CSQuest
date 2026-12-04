@@ -54,7 +54,7 @@ async page=>{
    await p.keyboard.press('Escape');
    await assertFocused(heading);
    const review=await p.locator('main').innerText();
-   for(const text of ['時期だけでなく目的','形成的評価','総括的評価','７人は事前の基準']){
+   for(const text of ['時期だけでなく目的','形成的評価','総括的評価','7人は事前の基準']){
     if(!review.includes(text))throw Error('missing review '+text);
    }
    await p.locator('#guide-back').click();

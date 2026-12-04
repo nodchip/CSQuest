@@ -22,8 +22,8 @@ test('cleanup does not replace reporting and conflicting rules do not pass',()=>
 test('both paths return the key and the failed read uses no number',()=>{
  const {ok,lines}=runValleyRecoveryTrial([2,0]);
  assert.equal(ok,true);
- assert.match(lines[0],/読んだ数を使う.*後片付けで鍵を返す/);
- assert.match(lines[1],/失敗を報告する.*後片付けで鍵を返す/);
+ assert.match(lines[0],/読んだ数を使う.*後片づけで鍵を返す/);
+ assert.match(lines[1],/失敗を報告する.*後片づけで鍵を返す/);
  assert.doesNotMatch(lines[1],/読んだ数を使う/);
 });
 

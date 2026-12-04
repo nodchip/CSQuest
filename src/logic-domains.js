@@ -1,5 +1,5 @@
 export const domainLogicLevel={id:'village-logic-domains',number:'981',kind:'logic-domains',name:'増える村人と二つの約束',tag:'命題・述語・全称量化',title:'村の範囲を広げて考えよう',story:'薬師は村人全員に灯りを届けたいと考えています。二人を名指しする札と、村の全員を表す札を比べましょう。'};
-export const domainLogicCases={pair:{name:'二人の村',size:2,goal:'ＡとＢの両方に灯りをつける',mask:3},counter:{name:'三人目が来た',size:3,goal:'ＡとＢに灯りをつけ、Ｃは消す',mask:3},extended:{name:'全員に灯り',size:3,goal:'Ａ・Ｂ・Ｃすべてに灯りをつける',mask:7},missing:{name:'Ａの灯りが消えた',size:3,goal:'Ａは消し、ＢとＣに灯りをつける',mask:6}};
+export const domainLogicCases={pair:{name:'二人の村',size:2,goal:'AとBの両方に灯りをつける',mask:3},counter:{name:'三人目が来た',size:3,goal:'AとBに灯りをつけ、Cは消す',mask:3},extended:{name:'全員に灯り',size:3,goal:'A・B・Cすべてに灯りをつける',mask:7},missing:{name:'Aの灯りが消えた',size:3,goal:'Aは消し、BとCに灯りをつける',mask:6}};
 export function domainLogicValue(size,mask){if(![2,3].includes(size)||!Number.isInteger(mask)||mask<0||mask>=(1<<size))throw new RangeError('村の状態が不正です');return {named:(mask&3)===3,all:mask===(1<<size)-1};}
 export function domainLogicCreate(){return {selected:'pair',trials:Object.fromEntries(Object.keys(domainLogicCases).map(id=>[id,{mask:0,named:null,all:null,checked:false}])),reflection:null};}
 export function domainLogicTrialDone(id,t){const c=domainLogicCases[id],v=domainLogicValue(c.size,t.mask);return t.checked&&t.mask===c.mask&&t.named===v.named&&t.all===v.all;}

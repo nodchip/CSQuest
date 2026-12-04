@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.threshold.run([trials.threshold.answer].flat()).plot.rows.map(r=>r[2]),["全体が暗い","全体が明るい"]);
  assert.deepEqual(trials.edge.run([trials.edge.answer].flat()).plot.rows.map(r=>r[3]),["品物の縁に沿う明暗の変化"]);
- assert.deepEqual(trials.grow.run([trials.grow.answer].flat()).plot.rows.map(r=>r[2]),["つながる隣で、種の値との差が１以内"]);
+ assert.deepEqual(trials.grow.run([trials.grow.answer].flat()).plot.rows.map(r=>r[2]),["つながる隣で、種の値との差が1以内"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

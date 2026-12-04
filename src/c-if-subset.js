@@ -1,4 +1,4 @@
-export const cRules={one:'必ず１回',optional:'０回か１回',many:'０回以上'};
+export const cRules={one:'必ず1回',optional:'0回か1回',many:'0回以上'};
 export const cCases={simple:{text:'if ( x ) ;',tokens:['if','(','x',')',';']},both:{text:'if ( x ) ; else ;',tokens:['if','(','x',')',';','else',';']},missing:{text:'if ( x ) else ;',tokens:['if','(','x',')','else',';']},duplicate:{text:'if ( x ) ; else ; else ;',tokens:['if','(','x',')',';','else',';','else',';']},braces:{text:'if ( x ) { }',tokens:['if','(','x',')','{','}']}};
 export function cSubsetAccept(rule,tokens){if(!Object.hasOwn(cRules,rule)||!Array.isArray(tokens)||tokens.some(x=>typeof x!=='string'))throw new RangeError('規則が不正です');const prefix=['if','(','x',')',';'];if(prefix.some((x,i)=>tokens[i]!==x))return false;let i=prefix.length,count=0;while(tokens[i]==='else'&&tokens[i+1]===';'){i+=2;count++;}return i===tokens.length&&(rule==='many'||rule==='optional'&&count<=1||rule==='one'&&count===1);}
 export function createCSubset(){return {rule:'one',selected:'simple',guess:null,checked:false,seen:[],reflection:null};}

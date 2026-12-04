@@ -10,14 +10,14 @@ test('概念モデルで参加時刻の場所と各端の最小・最大を選�
  assert.equal(runDiagramChoice([0]).ok,false);
 });
 
-test('１対多の所属に必要な参照と必須条件を調べる',()=>{
+test('1対多の所属に必要な参照と必須条件を調べる',()=>{
  assert.deepEqual(modelInsertTrials('village',1).accepted,[true,true,false,false,false]);
  assert.equal(modelInsertTrials('village',0).accepted[1],false);
  assert.equal(modelInsertTrials('village',2).accepted[3],true);
  assert.match(modelSchema('village',1),/village_id TEXT NOT NULL REFERENCES village/);
 });
 
-test('１対１の貸出で冒険者と紋章のそれぞれに一意性が必要',()=>{
+test('1対1の貸出で冒険者と紋章のそれぞれに一意性が必要',()=>{
  assert.deepEqual(modelInsertTrials('badge',2).rows,[['A','月章'],['B','星章']]);
  assert.equal(modelInsertTrials('badge',0).accepted[1],true);
  assert.equal(modelInsertTrials('badge',1).accepted[2],true);
@@ -30,7 +30,7 @@ test('多対多の参加の組に時刻を記録し、同じ組の重複を許�
  assert.match(modelSchema('quest',0),/accepted_at TEXT NOT NULL, PRIMARY KEY \(member_id, quest_id\)/);
 });
 
-test('６段階の試行と達成判定が正答を受理し、未選択は受理しない',()=>{
+test('6段階の試行と達成判定が正答を受理し、未選択は受理しない',()=>{
  const id='valley-er-model',steps=newEntrances[id].scenarios;
  const trials=[runConceptualParts,runDiagramChoice,runModelParts,choice=>runRelationalModel(choice,'village'),
   choice=>runRelationalModel(choice,'badge'),choice=>runRelationalModel(choice,'quest')];

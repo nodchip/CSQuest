@@ -1,8 +1,8 @@
 export const mpiEnvelopeLevel={id:'forge-mpi-envelope',number:'1109',kind:'mpi-envelope',name:'二つの隊と伝言の封筒',tag:'MPI の送受信と照合',title:'届く伝言を選ぶ',story:'二つの冒険隊がそれぞれ伝言を交わします。送信元、印、隊の組合せを確かめ、宛先の受付に伝言を届けましょう。'};
 export const mpiCases={food:{name:'赤い隊の食料',comm:'red',source:0,dest:1,tag:3,payload:'食料'},medicine:{name:'青い隊の薬',comm:'blue',source:0,dest:1,tag:3,payload:'薬'},key:{name:'赤い隊の鍵',comm:'red',source:2,dest:1,tag:5,payload:'鍵'}};
 export const mpiComms={red:'赤い隊',blue:'青い隊'};
-export const mpiSources={'0':'０','2':'２',any:'任意（MPI_ANY_SOURCE）'};
-export const mpiTags={'3':'３','5':'５',any:'任意（MPI_ANY_TAG）'};
+export const mpiSources={'0':'0','2':'2',any:'任意（MPI_ANY_SOURCE）'};
+export const mpiTags={'3':'3','5':'5',any:'任意（MPI_ANY_TAG）'};
 export function mpiMatch(id,comm,source,tag){if(!Object.hasOwn(mpiCases,id)||!Object.hasOwn(mpiComms,comm)||!Object.hasOwn(mpiSources,source)||!Object.hasOwn(mpiTags,tag))throw new RangeError('受信の指定が不正です。');const m=mpiCases[id];return comm===m.comm&&(source==='any'||Number(source)===m.source)&&(tag==='any'||Number(tag)===m.tag);}
 export function mpiCreate(){return {selected:'food',comm:'red',source:'0',tag:'3',stage:'ready',seen:[],answer:null,checked:false};}
 export function mpiAct(q,action){const m=mpiCases[q.selected];if(action==='send'&&q.stage==='ready'){q.stage='sent';return;}if(action==='receive'&&q.stage==='sent'){if(mpiMatch(q.selected,q.comm,q.source,q.tag)){q.stage='received';for(const k of [q.selected,...(q.source==='any'?['wildSource']:[]),...(q.tag==='any'?['wildTag']:[])])if(!q.seen.includes(k))q.seen.push(k);}else{q.stage='waiting';if(q.comm!==m.comm&&!q.seen.includes('wrongComm'))q.seen.push('wrongComm');}return;}if(action==='retry'){q.stage='ready';return;}throw new RangeError('先に必要な操作を確認しましょう。');}

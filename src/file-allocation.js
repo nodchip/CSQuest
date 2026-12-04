@@ -1,4 +1,4 @@
-export const allocationLevel={id:'archive-file-allocation',number:'576',kind:'file-allocation',name:'散らばる巻物の置き場所',tag:'ファイルの領域割当て',title:'書庫の空き棚を使おう',story:'３枚の巻物を保存したいのに、書庫の空き棚は散らばっています。二つの割当て方を組み立て、最後の頁へのたどり方を比べましょう。'};
+export const allocationLevel={id:'archive-file-allocation',number:'576',kind:'file-allocation',name:'散らばる巻物の置き場所',tag:'ファイルの領域割当て',title:'書庫の空き棚を使おう',story:'3枚の巻物を保存したいのに、書庫の空き棚は散らばっています。二つの割当て方を組み立て、最後の頁へのたどり方を比べましょう。'};
 export const allocationModes={linked:{name:'連結割当て',size:3,reads:3},indexed:{name:'索引割当て',size:4,reads:2}};
 export const allocationFree=[0,2,3,5,6];
 export function hasContiguousSpace(free,size){if(!Array.isArray(free)||!Number.isInteger(size)||size<1||free.some(n=>!Number.isInteger(n)||n<0))throw new RangeError('空き領域が不正です。');const set=new Set(free);return [...set].some(start=>Array.from({length:size},(_,i)=>set.has(start+i)).every(Boolean));}

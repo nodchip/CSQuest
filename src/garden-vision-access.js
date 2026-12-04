@@ -28,7 +28,7 @@ export function pathLabels(method){
  }));
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>choice.length===1?
   {ok:choice[0]===answer,...describe(choice[0])}:singleSelection};
@@ -38,19 +38,19 @@ function shades(samples,caption){
 }
 
 export const visionTrials={
- blur:trial(['時刻０だけで写す','最初と最後だけを写し、間の位置は足さない','動く間の４時刻を均等に写し、各場所で光を平均する'],2,index=>{
+ blur:trial(['時刻0だけで写す','最初と最後だけを写し、間の位置は足さない','動く間の4時刻を均等に写し、各場所で光を平均する'],2,index=>{
   const values=['instant','sparse','dense'].map(exposureAverage);
   const chosen=values[index];
   return {lines:[
-   '一瞬の出力は '+values[0].join('・')+'、両端だけは '+values[1].join('・')+'、４時刻は '+values[2].join('・')+' です。',
-   '出力の値は場所ごとの強さの割合です。露光中に光がいくつかの場所を通ると、１枚の中で軌跡がぼけて見えます。時刻が少ないと通ったはずの位置を写し損ねます。',
+   '一瞬の出力は '+values[0].join('・')+'、両端だけは '+values[1].join('・')+'、4時刻は '+values[2].join('・')+' です。',
+   '出力の値は場所ごとの強さの割合です。露光中に光がいくつかの場所を通ると、1枚の中で軌跡がぼけて見えます。時刻が少ないと通ったはずの位置を写し損ねます。',
   ],plot:shades(chosen.map(value=>Math.round(value/100*255)),'選んだ写し方の左からの値 '+chosen.join('・')+'。')};
  }),
  flicker:trial(['見る条件が同じなら、判定基準や灯の大きさを変えても境は同じ','同じ観察記録でも、どの頻度で見えたら判定するかや、灯の大きさで境が変わる','誰もちらつきを感じなくなる周波数を、この一つの記録だけで決められる'],1,()=>({
   lines:[
-   '架空の観察記録で、ちらつきが10回中５回以下になる最小の値は、小さい灯 '+flickerStudyThreshold('small','half')+
+   '架空の観察記録で、ちらつきが10回中5回以下になる最小の値は、小さい灯 '+flickerStudyThreshold('small','half')+
     ' Hz、大きい灯 '+flickerStudyThreshold('large','half')+' Hz。',
-   '10回中１回以下では、小さい灯 '+flickerStudyThreshold('small','rare')+
+   '10回中1回以下では、小さい灯 '+flickerStudyThreshold('small','rare')+
     ' Hz、大きい灯 '+flickerStudyThreshold('large','rare')+' Hz。',
    '時間方向の変化が見えるかは、明るさや面積などにもよります。ちらつきが目立たないことと、静止画から動きを感じることは、別の観察で確かめられます。',
   ],
@@ -73,7 +73,7 @@ export const visionTrials={
   const dots=halftonePattern([0,4,2][index]);
   const count=dots.filter(Boolean).length;
   return {lines:[
-   '４点のうち黒は '+count+' 点です。中間の濃さを表すには、この見本では面積の半分を黒にします。',
+   '4点のうち黒は '+count+' 点です。中間の濃さを表すには、この見本では面積の半分を黒にします。',
    '小さな点を並べると、使える色が少なくても濃さの違いを表せます。目の粗い台で模様の形を違って読んだ時は、読む場所の間隔を細かくして確かめます。',
   ],plot:{columns:2,samples:dots.map(dot=>dot?'#322f2c':'#fff8e9'),caption:'黒点 '+count+'、白点 '+(4-count)+'。'}};
  }),

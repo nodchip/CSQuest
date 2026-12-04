@@ -1,4 +1,4 @@
-export const pcaThreeLevel={id:'ruin-pca-three',number:'1205',kind:'pca-three',name:'三つの光を二つに束ねる',tag:'３次元 PCA と SVD',title:'水晶の三属性を保存しよう',story:'遺跡の水晶が３種類の光の記録を６回残しました。保存できるのは２つの数だけです。失われる変化が少ない向きを探しましょう。'};
+export const pcaThreeLevel={id:'ruin-pca-three',number:'1205',kind:'pca-three',name:'三つの光を二つに束ねる',tag:'3次元 PCA と SVD',title:'水晶の三属性を保存しよう',story:'遺跡の水晶が3種類の光の記録を6回残しました。保存できるのは2つの数だけです。失われる変化が少ない向きを探しましょう。'};
 export const pcaThreeRaw=[[5,4,1],[1,0,1],[4,1,1],[2,3,1],[3,2,2],[3,2,0]];
 const s=Math.SQRT1_2;
 export const pcaThreeAxes={major:{name:'第一軸（右上）',v:[s,s,0]},middle:{name:'第二軸（右下）',v:[s,-s,0]},minor:{name:'第三軸（奥）',v:[0,0,1]}};

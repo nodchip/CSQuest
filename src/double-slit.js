@@ -1,6 +1,6 @@
 export const slitLevel={id:'ruin-double-slit',number:'1214',kind:'double-slit',name:'二つの隙間と光の壁',tag:'二重スリットと干渉',title:'光の壁の模様を調べよう',story:'遺跡の光の壁に不思議な模様が現れます。二つの隙間と道の印を使い、模様が変わる理由を探しましょう。'};
 export const slitModes={plain:'両方の隙間・印なし',phase:'片方の道の位相を反転',marked:'両方の隙間・道を区別する印'};
-export const slitAnswers={middle:'中央の２区画に集まる',outer:'外側の２区画に集まる',equal:'４区画に等しく分かれる'};
+export const slitAnswers={middle:'中央の2区画に集まる',outer:'外側の2区画に集まる',equal:'4区画に等しく分かれる'};
 // Four orthogonal-output bins: each slit alone has probabilities 1/4 in each bin.
 // The second path has opposite phase in the outer bins. The two path states are orthogonal.
 const a=[1,1,1,1],b=[-1,1,1,-1];

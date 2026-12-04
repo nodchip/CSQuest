@@ -1,5 +1,5 @@
-export const intervalWideningLevel={id:'archive-interval-widening',number:'1244',kind:'interval-widening',name:'果てまで伸びる灯りの数',tag:'区間解析と拡大',title:'終わらない調査をまとめよう',story:'灯台の精霊は灯りを０から始め、好きな回数だけ１ずつ増やします。どの数が現れうるか調べ、永遠に続く調査をまとめましょう。'};
-export const intervalClaims={bounded:{name:'０以上３以下',lower:0,upper:3},widened:{name:'０以上、上限なし',lower:0,upper:null},all:{name:'下限も上限もなし',lower:null,upper:null}};
+export const intervalWideningLevel={id:'archive-interval-widening',number:'1244',kind:'interval-widening',name:'果てまで伸びる灯りの数',tag:'区間解析と拡大',title:'終わらない調査をまとめよう',story:'灯台の精霊は灯りを0から始め、好きな回数だけ1ずつ増やします。どの数が現れうるか調べ、永遠に続く調査をまとめましょう。'};
+export const intervalClaims={bounded:{name:'0以上3以下',lower:0,upper:3},widened:{name:'0以上、上限なし',lower:0,upper:null},all:{name:'下限も上限もなし',lower:null,upper:null}};
 export function intervalContains(id,n){if(!Object.hasOwn(intervalClaims,id)||!Number.isInteger(n))throw new RangeError('区間か数が不正です。');const x=intervalClaims[id];return (x.lower===null||n>=x.lower)&&(x.upper===null||n<=x.upper);}
 export function intervalSound(id){if(!Object.hasOwn(intervalClaims,id))throw new RangeError('区間が不正です。');const x=intervalClaims[id];return (x.lower===null||x.lower<=0)&&x.upper===null;}
 export function intervalNonnegative(id){if(!Object.hasOwn(intervalClaims,id))throw new RangeError('区間が不正です。');const x=intervalClaims[id];return x.lower!==null&&x.lower>=0;}

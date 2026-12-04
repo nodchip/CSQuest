@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopBoundingHierarchy;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.boxes.run([trials.boxes.answer].flat()).plot.rows.map(r=>r[2]),["2から3","−1から1","常に y=0"]);
- assert.deepEqual(trials.prune.run([trials.prune.answer].flat()).plot.rows.map(r=>r[2]),["中の形と距離３で当たった","形はまだ調べていない"]);
+ assert.deepEqual(trials.prune.run([trials.prune.answer].flat()).plot.rows.map(r=>r[2]),["中の形と距離3で当たった","形はまだ調べていない"]);
  assert.deepEqual(trials.cost.run([trials.cost.answer].flat()).plot.rows.map(r=>r[2]),["木や境界の記録を持つ","箱の移動や木の作り直しが必要な場合"]);
 });
 

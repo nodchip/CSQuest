@@ -1,4 +1,4 @@
-export const intervalReasonLevel={id:'forest-interval-reasoning',number:'1059',kind:'interval-reasoning',name:'時と位置の区間',tag:'時間・空間の定性的推論',title:'３つの区間をつなぐ',story:'伝令の行動時間と、地図上の荷車の位置を調べます。区間を動かし、隣同士の関係から何が分かるか確かめましょう。'};
+export const intervalReasonLevel={id:'forest-interval-reasoning',number:'1059',kind:'interval-reasoning',name:'時と位置の区間',tag:'時間・空間の定性的推論',title:'3つの区間をつなぐ',story:'伝令の行動時間と、地図上の荷車の位置を調べます。区間を動かし、隣同士の関係から何が分かるか確かめましょう。'};
 export const intervalReasonScenes={time:'行動の時間',space:'地図の横方向'};
 export const intervalReasonNames={before:'前に離れる',meets:'前から接する',overlaps:'前から重なる',starts:'同時に始まり先に終わる',during:'中に入る',finishes:'後から始まり同時に終わる',equal:'一致する',finishedBy:'先に始まり同時に終わる',contains:'中に含む',startedBy:'同時に始まり後に終わる',overlappedBy:'後から重なる',metBy:'後から接する',after:'後に離れる'};
 export function intervalReasonValid(x){return Array.isArray(x)&&x.length===2&&x.every(Number.isInteger)&&x[0]>=0&&x[1]<=6&&x[0]<x[1];}

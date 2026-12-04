@@ -1,6 +1,6 @@
 export const continuousDistributionsLevel={id:'crystal-continuous-distributions',number:'654',kind:'continuous-distributions',name:'三つの連続の泉',tag:'一様・正規・指数分布',title:'泉の形と確率を比べよう',story:'宝石工房には、流れ方の違う三つの泉があります。水面の形と区間の面積を比べ、それぞれの確率を調べましょう。'};
-export const continuousModels={uniform:{name:'一様分布',description:'０から４まで一様。期待値２。'},normal:{name:'正規分布',description:'平均２、標準偏差１。左右に裾が伸びる。'},exponential:{name:'指数分布',description:'０以上、率１。期待値１。'}};
-export const continuousRanges={left:{name:'０から１',a:0,b:1},right:{name:'２から４',a:2,b:4},point:{name:'２ちょうど',a:2,b:2}};
+export const continuousModels={uniform:{name:'一様分布',description:'0から4まで一様。期待値2。'},normal:{name:'正規分布',description:'平均2、標準偏差1。左右に裾が伸びる。'},exponential:{name:'指数分布',description:'0以上、率1。期待値1。'}};
+export const continuousRanges={left:{name:'0から1',a:0,b:1},right:{name:'2から4',a:2,b:4},point:{name:'2ちょうど',a:2,b:2}};
 export const continuousRequired=Object.keys(continuousModels).flatMap(m=>Object.keys(continuousRanges).map(r=>`${m},${r}`));
 export function continuousDensity(model,x){
  if(!Object.hasOwn(continuousModels,model)||!Number.isFinite(x))throw new RangeError('密度の設定が不正です。');

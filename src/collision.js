@@ -1,12 +1,12 @@
 export const collisionLevel={id:'spell-collision',number:'94',kind:'collision',name:'壁を通り抜ける魔法',tag:'ゲームの衝突判定',title:'魔法の進み方を確かめよう',story:'工房の魔法がときどき壁を通り抜けます。進む速さと当たりを調べる方法を変えて、原因を探しましょう。'};
 export const collisionModes={sample:'移動後の位置だけ',swept:'移動した区間'};
-export const collisionSpeeds={slow:{name:'ゆっくり：１回に２',distance:2},fast:{name:'速く：１回に10',distance:10}};
+export const collisionSpeeds={slow:{name:'ゆっくり：1回に2',distance:2},fast:{name:'速く：1回に10',distance:10}};
 export const collisionCases={miss:{name:'通り抜けを再現',speed:'fast',mode:'sample',result:'passed'},sweep:{name:'区間で見つける',speed:'fast',mode:'swept',result:'detected'},small:{name:'細かく進む',speed:'slow',mode:'sample',result:'detected'}};
 export function sweptIntersection(start,end,left,right){
   if(![start,end,left,right].every(Number.isFinite)||left>right)throw new RangeError('区間が不正です。');
   return Math.max(Math.min(start,end),left)<=Math.min(Math.max(start,end),right);
 }
-export function createCollision(speed='slow',mode='sample'){if(!Object.hasOwn(collisionSpeeds,speed)||!Object.hasOwn(collisionModes,mode))throw new RangeError('設定が不正です。');return {speed,mode,position:0,previous:0,status:'travel',steps:0,message:'魔法を１回進めてみましょう。'};}
+export function createCollision(speed='slow',mode='sample'){if(!Object.hasOwn(collisionSpeeds,speed)||!Object.hasOwn(collisionModes,mode))throw new RangeError('設定が不正です。');return {speed,mode,position:0,previous:0,status:'travel',steps:0,message:'魔法を1回進めてみましょう。'};}
 export function collisionStep(state){
   if(state.status!=='travel')throw new RangeError('試行は終了しています。');
   const start=state.position,end=Math.min(10,start+collisionSpeeds[state.speed].distance),hit=state.mode==='sample'?end>=4&&end<=6:sweptIntersection(start,end,4,6),position=hit&&state.mode==='swept'?Math.max(start,4):end;

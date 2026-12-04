@@ -15,12 +15,12 @@ const layouts=[
  [town|name,id|town|herb|amount],
  [id|town|name,id|herb|amount],
 ];
-export const parcelLayoutCards=layouts.map(([left,right])=>'表１（'+show(left)+'） ／ 表２（'+show(right)+'）');
-export const parcelNormalCards=['第３正規形（3NF）','第１正規形（1NF）','ボイス・コッド正規形（BCNF）','第２正規形（2NF）'];
+export const parcelLayoutCards=layouts.map(([left,right])=>'表1（'+show(left)+'） ／ 表2（'+show(right)+'）');
+export const parcelNormalCards=['第3正規形（3NF）','第1正規形（1NF）','ボイス・コッド正規形（BCNF）','第2正規形（2NF）'];
 const abbreviations=['3NF','1NF','BCNF','2NF'];
 
 export const parcelAnomalyCards=[
- '名前を１か所だけ直すと、同じ講座が違う名前で記録される',
+ '名前を1か所だけ直すと、同じ講座が違う名前で記録される',
  '登録者がいない講座でも、同じ台帳にすぐ追加できる',
  '登録者欄が必須だと、誰も登録していない講座そのものを追加できない',
  '最後の登録を消すと、講座そのものの記録も消える',
@@ -96,7 +96,7 @@ export function shelfLayout(index){
  return {...outcome,forms,names};
 }
 
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 export function runParcelAnomalies(choice){
  const cases=[['update','星の講座の名前を変える'],['insert','登録者がいない月の講座を作る'],['delete','太陽の講座の最後の登録を取り消す']];
  const reports=cases.map(([operation,label])=>{
@@ -112,19 +112,19 @@ export function runParcelAtomic(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice;
  const lines=[
-  '村 E の薬草欄は ［薄荷、セージ］ になり、一覧が１つの欄に残っています。',
+  '村 E の薬草欄は ［薄荷、セージ］ になり、一覧が1つの欄に残っています。',
   '村 E・薄荷・5 ／ 村 E・セージ・2。各行の各欄は一つの値です。',
-  '村 E の束数欄は ［5、2］ になり、一覧が１つの欄に残っています。',
+  '村 E の束数欄は ［5、2］ になり、一覧が1つの欄に残っています。',
  ];
- return {ok:index===1,lines:[lines[index],'ここでは、薬草と束数を１件ずつ検索できる値として扱います。１つの欄にその一覧を置けば、１件ずつ別の行として扱う表の第１正規形を満たしません。']};
+ return {ok:index===1,lines:[lines[index],'ここでは、薬草と束数を1件ずつ検索できる値として扱います。1つの欄にその一覧を置けば、1件ずつ別の行として扱う表の第1正規形を満たしません。']};
 }
 
 export function runParcelNormal(choice){
  if(choice.length!==1)return needOne;
  return {ok:abbreviations[choice[0]]==='1NF',lines:[
-  '５列はどの欄も一つの値です。候補キーは札番号と村番号・薬草です。',
+  '5列はどの欄も一つの値です。候補キーは札番号と村番号・薬草です。',
   '村名はどの候補キーにも入りません。村番号・薬草の一部分である村番号だけで村名が決まります。',
-  '候補キーの一部分が、キーに入らない列を決めるので第２正規形を満たしません。この表は第１正規形です。',
+  '候補キーの一部分が、キーに入らない列を決めるので第2正規形を満たしません。この表は第1正規形です。',
  ]};
 }
 
@@ -145,8 +145,8 @@ export function runSingleKeyNormal(choice){
  const result=normalFormResult({rules:(1<<0)|(1<<3),guess:null,checked:false});
  return {ok:abbreviations[choice[0]]===result.highest,lines:[
   'この表の列は札番号・村番号・村名です。候補キーは札番号だけです。',
-  '唯一の候補キーは１列なので、その一部に依存する列はありません。第２正規形を満たします。',
-  '村番号だけで村名が決まります。村番号はスーパーキーではなく、村名は候補キーに入らないので第３正規形を満たしません。',
+  '唯一の候補キーは1列なので、その一部に依存する列はありません。第2正規形を満たします。',
+  '村番号だけで村名が決まります。村番号はスーパーキーではなく、村名は候補キーに入らないので第3正規形を満たしません。',
  ]};
 }
 
@@ -156,7 +156,7 @@ export function runShelfNormal(choice){
  return {ok:abbreviations[choice[0]]===result.highest,lines:[
   '候補キーは村・薬草と村・棚。どの列も少なくとも一つの候補キーに入ります。',
   '棚だけで薬草が決まります。棚は全列を決めるスーパーキーではないので、BCNF に違反します。',
-  '決まる列である薬草は候補キーに入るので、この規則があっても第３正規形を満たします。',
+  '決まる列である薬草は候補キーに入るので、この規則があっても第3正規形を満たします。',
  ]};
 }
 

@@ -15,7 +15,7 @@ export const searchCostCards=[
  '調べる棚の大きさは、本の冊数で表す',
  '本の番号と目的の番号を比べる操作を数える',
  '不在の本を探すとき、線形探索はすべての本を比べる',
- '二分探索では、１回比べるたびに残る本は多くても半分になる',
+ '二分探索では、1回比べるたびに残る本は多くても半分になる',
  '棚を整列する手間も、番号を比べる回数に含めたことにする',
 ];
 
@@ -54,7 +54,7 @@ const shelfLabel=numbers=>numbers.join('、')||'空';
 const contains=(selection,required)=>required.every(card=>selection.includes(card));
 
 export function runLinearShelfPolicy(selection){
- if(!contains(selection,[0,1,2]))return {ok:false,lines:['一致したとき、番号が違うとき、最後まで一致しないときの３つの動きを用意してください。']};
+ if(!contains(selection,[0,1,2]))return {ok:false,lines:['一致したとき、番号が違うとき、最後まで一致しないときの3つの動きを用意してください。']};
  const stopsEarly=selection.includes(3);
  const lines=linearCases.map(([numbers,target])=>{
   const {index,probes}=traceLinearShelf(numbers,target,stopsEarly);
@@ -89,6 +89,6 @@ export function runShelfComparisonPolicy(selection){
   const binary=traceShelfBoundary(numbers,target).steps.length;
   return `${size}冊。端から一冊ずつ ${linear}回、真ん中で範囲を絞ると ${binary}回。`;
  });
- const explanation='次に調べる冊数は、中央を比べるたび多くても半分です。１冊残っていれば最後に１回比べます。この試行では、範囲を決める番号の比較を数え、整列や最後の一致確認は別にしています。';
+ const explanation='次に調べる冊数は、中央を比べるたび多くても半分です。1冊残っていれば最後に1回比べます。この試行では、範囲を決める番号の比較を数え、整列や最後の一致確認は別にしています。';
  return {ok:selection.length===4&&contains(selection,[0,1,2,3]),lines:[...measurements,explanation]};
 }

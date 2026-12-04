@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {schedulePaths,runSchedule,createScheduleLab,scheduleLabAct,restoreScheduleLab,scheduleLabComplete} from '../src/schedule-lab.js';
 const act=(s,a)=>{const r=scheduleLabAct(s,a);assert.equal(r.ok,true,`${a}: ${r.message}`);return r.state;};
-test('６つの指示順序で、鍵なしは４件で更新が失われ、鍵ありは２個になる',()=>{
+test('6つの指示順序で、鍵なしは4件で更新が失われ、鍵ありは2個になる',()=>{
  const results=Object.fromEntries(schedulePaths.map(p=>[p,runSchedule(p,false).value]));
  assert.deepEqual(results,{AABB:2,ABAB:1,ABBA:1,BAAB:1,BABA:1,BBAA:2});
  for(const p of schedulePaths){const result=runSchedule(p,true);assert.equal(result.value,2,p);assert.equal(result.pass,true);assert.equal(result.trace.filter(x=>x.includes('鍵を取る')).length,2);assert.equal(result.trace.filter(x=>x.includes('鍵を返す')).length,2);}

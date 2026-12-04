@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=harborCloudScaleAndCost;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["一分100件。３つで300件","一分240件まで","２分経って受付が増える。公開の案内は別の配信にできる"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["１台×２時間×２枚","２台×0.5時間×２枚","保存２枚、配信３枚"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["一分100件。3つで300件","一分240件まで","2分経って受付が増える。公開の案内は別の配信にできる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["1台×2時間×2枚","2台×0.5時間×2枚","保存2枚、配信3枚"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

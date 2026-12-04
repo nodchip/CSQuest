@@ -24,7 +24,7 @@ export const staticBucketCards=[
 export const growHashCards=[
  '全ての桶を分け、どの桶も同じ個数の札にする',
  '満杯の桶を調べ、案内表と同じ桁数なら案内を倍にして、その桶だけ分ける',
- '既存の案内と桶を変えず、満杯なら２番目の札を消す',
+ '既存の案内と桶を変えず、満杯なら2番目の札を消す',
 ];
 
 function buildTree(keys){
@@ -99,7 +99,7 @@ export function ledgerSqlIndex(index,anyVillage){
  return {sql:indexSqlCards[index],fields,candidates:candidates.map(([id])=>id),rows:rows.map(([id])=>id)};
 }
 
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 export function runTreeSplit(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice,{split}=ledgerTreeTrial();
@@ -131,7 +131,7 @@ export function runTreeDeletion(choice){
   index===0?'左の葉が空のままだと、葉に鍵を1枚以上置く決まりを守れません。':
    index===2?'右に鍵20しかないときに借りると、今度は右の葉が空になります。':'どちらの場合も、削除していない鍵を残します。',
   '隣が ［20・30］ なら20を空の葉へ'+borrow.action+'。葉は ［'+borrow.leaves.map(keys=>keys.join('・')).join('］・［')+'］、新しい境目は '+borrow.separator+'。',
-  '隣が ［20］ なら空の葉と'+merge.action+'。葉は ［'+merge.leaves[0].join('・')+'］、この２葉だけの根は不要になります。',
+  '隣が ［20］ なら空の葉と'+merge.action+'。葉は ［'+merge.leaves[0].join('・')+'］、この2葉だけの根は不要になります。',
  ]};
 }
 
@@ -139,8 +139,8 @@ export function runStaticBucket(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice,trial=staticBucketFile(index);
  return {ok:index===1,lines:[
-  '８番は２で割った余りが０なので、桶０から探します。読んだ頁　'+trial.pages.map(keys=>'［'+keys.join('・')+'］').join(' → ')+'。',
-  trial.result?'取得した行　'+trial.result.join('・')+'。':'８番の行は見つかりません。',
+  '8番は2で割った余りが0なので、桶0から探します。読んだ頁　'+trial.pages.map(keys=>'［'+keys.join('・')+'］').join(' → ')+'。',
+  trial.result?'取得した行　'+trial.result.join('・')+'。':'8番の行は見つかりません。',
   '残っている全ての番号　'+[...trial.stored].sort((a,b)=>a-b).join('・')+'。固定の桶数で満杯のときは、つないだ追加頁にも同じ桶の行を置けます。',
   'ここでは桶に行本体を置くハッシュファイルです。ハッシュ索引なら桶から行本体のページやスロットを参照します。',
  ]};
@@ -152,10 +152,10 @@ export function runGrowHash(choice){
  const occupied=Object.values(hash.buckets).map(bucket=>'桶'+bucket.id+' ［'+bucket.keys.join('・')+'］、下'+bucket.depth+'桁').join(' ／ ');
  return {ok:index===1,lines:[
   index===1?'満杯の桶の深さが案内の深さと同じときだけ、案内を倍にします。':'全部の桶の同時分割や、古い札の削除は必要ありません。',
-  '振り分けには番号を２進数にしたときの末尾の桁を使います。全体で使う桁数と、各桶で共通する桁数を別々に持ちます。',
+  '振り分けには番号を2進数にしたときの末尾の桁を使います。全体で使う桁数と、各桶で共通する桁数を別々に持ちます。',
   ...trace.filter(line=>line.includes('倍にし')||line.includes('に分け')),
   occupied+'。',
-  '８番に一致する検索は '+exact.buckets.length+' 桶、１〜４を探す範囲検索は '+range.buckets.length+' 桶を読みます。',
+  '8番に一致する検索は '+exact.buckets.length+' 桶、1〜4を探す範囲検索は '+range.buckets.length+' 桶を読みます。',
  ]};
 }
 

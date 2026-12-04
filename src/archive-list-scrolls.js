@@ -96,7 +96,7 @@ const stateLabel={current:'調査中',wait:'受理せず続く',accept:'受理',
 
 export function runListingRecognize(choice){
  return {ok:exact(choice,[0,1,3]),lines:[
-  ...['b','aa','ba',''].map(word=>named(word)+'は、５手で認識器が '+stateLabel[checkScroll(word,5)]+
+  ...['b','aa','ba',''].map(word=>named(word)+'は、5手で認識器が '+stateLabel[checkScroll(word,5)]+
    '。同じ条件を調べる判定器は '+stateLabel[checkScroll(word,5,true)]+'。'),
   '待ち時間だけで、ほかの巻物も受理されないと判断することはできません。',
  ]};
@@ -119,7 +119,7 @@ export function runListingSearch(choice){
  const later=listScrolls(22).history;
  const printed=word=>later.find(row=>row.found.includes(word)).round;
  return {ok:exact(choice,[1,2]),lines:[
-  '５巡の時点で bb は'+(early.includes('bb')?'見つかった。':'まだ見つからない。'),
+  '5巡の時点で bb は'+(early.includes('bb')?'見つかった。':'まだ見つからない。'),
   '10巡の時点で bb は'+(late.includes('bb')?'帳面に見つかった。':'まだ見つからない。'),
   '10巡の時点で ba は'+(late.includes('ba')?'帳面に見つかった。':'掲載を待っています。'),
   'aaaa は '+printed('aaaa')+' 巡目、より短い bbb はその後の '+printed('bbb')+' 巡目に載ります。',

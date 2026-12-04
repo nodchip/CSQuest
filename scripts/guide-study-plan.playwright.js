@@ -29,7 +29,7 @@ async page=>{
     }
     throw Error('missing plan study group');
    };
-   const id="guide-study-plan",lesson="事前登録には問い、人数、測定する指標、分析方法を残します",trials=[[[["run"],"窓口の受け取り順で分かる"],[["order:recordFirst","run"],"記録を開いた後なので確かめられない"]],[[["run"],"案Aの到着 1／6人、案Bの到着 5／6人"],[["people:noHelp","run"],"案Aの到着 1／4人、案Bの到着 5／5人"]],[[["run"],"二組への分け方 924通り、今回と同じか、それ以上の差が出る分け方 74通り、当てはまる割合 8.01％"],[["direction:one","run"],"37通り、当てはまる割合 4.00％"]],[[["run"],"５％を下回るか 下回らない、最初に決めた結果として出せるか 出せる"],[["direction:one","run"],"５％を下回るか 下回る、最初に決めた結果として出せるか 後で選んだ方法なのでそのまま出せない"]],[[["run"],"前から決めた方法の結果 載らない"],[["method:separate","run"],"前から決めた方法の結果 8.01％、後からの結果 参考として 4.00％"]]];
+   const id="guide-study-plan",lesson="事前登録には問い、人数、測定する指標、分析方法を残します",trials=[[[["run"],"窓口の受け取り順で分かる"],[["order:recordFirst","run"],"記録を開いた後なので確かめられない"]],[[["run"],"案Aの到着 1／6人、案Bの到着 5／6人"],[["people:noHelp","run"],"案Aの到着 1／4人、案Bの到着 5／5人"]],[[["run"],"二組への分け方 924通り、今回と同じか、それ以上の差が出る分け方 74通り、当てはまる割合 8.01％"],[["direction:one","run"],"37通り、当てはまる割合 4.00％"]],[[["run"],"5％を下回るか 下回らない、最初に決めた結果として出せるか 出せる"],[["direction:one","run"],"5％を下回るか 下回る、最初に決めた結果として出せるか 後で選んだ方法なのでそのまま出せない"]],[[["run"],"前から決めた方法の結果 載らない"],[["method:separate","run"],"前から決めた方法の結果 8.01％、後からの結果 参考として 4.00％"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

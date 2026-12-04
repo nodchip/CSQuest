@@ -1,5 +1,5 @@
 export const terminationLevel={id:'castle-termination-flow',number:'973',kind:'termination-flow',name:'帰らない伝令の手紙',tag:'非干渉・終了チャネル',title:'終わるかどうかも比べる',story:'城の門から公開の手紙を送ります。秘密の札によって処理が終わらない門と、両方とも終わる門で、何が観測できるか調べましょう。'};
-export const terminationModes={loop:'秘密１で同じ状態を繰り返す門',finish:'どちらの秘密でも終わる門'};
+export const terminationModes={loop:'秘密1で同じ状態を繰り返す門',finish:'どちらの秘密でも終わる門'};
 export const terminationChannels={values:'両方が終了した場合の値',status:'終了するかどうか'};
 export function terminationLimit(mode,secret){if(!Object.hasOwn(terminationModes,mode)||![0,1].includes(secret))throw new RangeError('入力が不正です。');return mode==='loop'&&secret===1?2:1;}
 export function terminationState(mode,secret,pub,steps){const limit=terminationLimit(mode,secret);if(![0,1].includes(pub)||!Number.isInteger(steps)||steps<0||steps>limit)throw new RangeError('実行状態が不正です。');if(steps===0)return {state:'start',value:null};if(mode==='loop'&&secret===1)return {state:'loop',value:null};return {state:'done',value:pub};}

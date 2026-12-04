@@ -1,6 +1,6 @@
 export const retrievalLevel={id:'archive-retrieval',number:'119',kind:'retrieval',name:'月草の巻物を探せ',tag:'情報検索と適合率・再現率',title:'薬の手がかりを集める',story:'薬師が月草を使う薬の巻物を探しています。書庫の検索条件を変え、見つかる巻物と見逃しを比べましょう。'};
 export const scrolls={a:{title:'月草の薬・調合法',relevant:true},b:{title:'月草の染料',relevant:false},c:{title:'月草の薬・保存法',relevant:true},d:{title:'月草の栽培',relevant:false},e:{title:'月草で傷を癒す',relevant:true}};
-export const searches={narrow:{name:'条件１：題名に「月草の薬」を含む',term:'月草の薬'},broad:{name:'条件２：題名に「月草」を含む',term:'月草'}};
+export const searches={narrow:{name:'条件1：題名に「月草の薬」を含む',term:'月草の薬'},broad:{name:'条件2：題名に「月草」を含む',term:'月草'}};
 export const fractions=['1/2','2/2','2/3','3/3','3/5'];
 export function searchResult(mode){if(!Object.hasOwn(searches,mode))throw new RangeError('検索条件が不正です。');return Object.keys(scrolls).filter(k=>scrolls[k].title.includes(searches[mode].term));}
 export function searchStats(mode){const results=searchResult(mode),hits=results.filter(k=>scrolls[k].relevant).length,total=Object.values(scrolls).filter(s=>s.relevant).length;return {hits,returned:results.length,total};}

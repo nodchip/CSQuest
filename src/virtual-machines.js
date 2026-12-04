@@ -1,8 +1,8 @@
 import {createIsolation,restoreIsolation,isolationComplete} from './vm-isolation.js';
 export const virtualLevel={id:'workshop-virtual-machines',number:'135',kind:'virtual',name:'二つの道具と魔法の土台',tag:'仮想マシンとコンテナ',title:'異なる土台を用意する',story:'工房には古い土台を使う道具と新しい土台を使う道具があります。二つを動かす環境を調べましょう。'};
 export const virtualApps={old:{name:'月の道具',requires:'v1'},new:{name:'星の道具',requires:'v2'}};
-export const virtualVersions={v1:'土台１',v2:'土台２'};
-export const virtualCases={containersOld:{name:'コンテナ：土台１',kind:'container',host:'v1'},containersNew:{name:'コンテナ：土台２',kind:'container',host:'v2'},machines:{name:'仮想マシン：別々の土台',kind:'vm',host:'v2'}};
+export const virtualVersions={v1:'土台1',v2:'土台2'};
+export const virtualCases={containersOld:{name:'コンテナ：土台1',kind:'container',host:'v1'},containersNew:{name:'コンテナ：土台2',kind:'container',host:'v2'},machines:{name:'仮想マシン：別々の土台',kind:'vm',host:'v2'}};
 export function virtualWorks(id,c,app){if(!Object.hasOwn(virtualCases,id)||!Object.hasOwn(virtualApps,app))throw new RangeError('条件が不正です。');const version=virtualCases[id].kind==='container'?c.host:c.guests[app];return version?version===virtualApps[app].requires:null;}
 export function virtualCaseCorrect(id,c){const item=virtualCases[id];if(!c.checked||c.host!==item.host)return false;if(item.kind==='vm'&&Object.keys(virtualApps).some(app=>c.guests[app]!==virtualApps[app].requires))return false;return Object.keys(virtualApps).every(app=>{const result=virtualWorks(id,c,app);return result!==null&&c.predictions[app]===(result?'works':'fails');});}
 export function createVirtual(){return {selected:'containersOld',choices:Object.fromEntries(Object.keys(virtualCases).map(id=>[id,{host:'',guests:{old:'',new:''},predictions:{old:'',new:''},checked:false}])),isolation:createIsolation()};}

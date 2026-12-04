@@ -42,7 +42,7 @@ const rename=measurement('「森」の村が「新森」に名を改めました
  [['write','同じ便で直す場所',{master:'元の台帳だけ',one:'元の台帳と一つの注文',all:'元の台帳と二つの注文をまとめて直す'}]],({write})=>{
   const result=denormResult('copied',{master:1,one:3,all:7}[write]);
   return [['元の台帳の村名',result.master],['最初の注文の村名',result.orders[0]],['次の注文の村名',result.orders[1]],
-   ['全てで同じ名前になったか',result.updated?'三か所の名前が揃った':'前の名前が注文に残った']];
+   ['全てで同じ名前になったか',result.updated?'三か所の名前がそろった':'前の名前が注文に残った']];
  },[{write:'master'},{write:'one'},{write:'all'}]);
 
 const askKeeper=measurement('谷の薬草庫には、台帳の係が使う「薬草を取り置く」の決まりがあります。北の受付から、二束をその決まりで頼む札を渡そう。',
@@ -60,7 +60,7 @@ const simultaneous=measurement('北と南の受付から、同じ取り置きの
   let left=3,issued=0;
   if(mode==='separate'){issued=(left>=2?2:0)*2;left=3-2;}
   else for(let i=0;i<2;i++)if(left>=2){left-=2;issued+=2;}
-  return [['届けることになった束',issued],['帳面の残り',left],['初めの三束で頼みを守れたか',issued+left===3?'受付の控えが揃った':'三束しかないのに四束を約束した']];
+  return [['届けることになった束',issued],['帳面の残り',left],['初めの三束で頼みを守れたか',issued+left===3?'受付の控えがそろった':'三束しかないのに四束を約束した']];
  },[{mode:'separate'},{mode:'finish'}]);
 
 function documents(actions){

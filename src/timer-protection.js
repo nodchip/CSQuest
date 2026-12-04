@@ -6,7 +6,7 @@ export function timerTrialAct(s,action){
  const n={...s,history:[...s.history]};let message='';
  if(action==='disable'&&!s.attempted&&s.tick===0){n.attempted=true;if(s.mode==='cooperative')message='時計がないため止めるものはありません。A は盤を返しません。';else if(s.mode==='unprotected'){n.timer=false;message='利用者の A が時計を止めました。';}else message='時計を止める操作は司令室専用のため、利用者の A は止められません。';}
  else if(action==='tick'&&s.attempted&&s.phase==='user'){
-  n.tick++;if(s.running==='B'){n.bDone=true;message='B の１刻の仕事が終わりました。';}else message='A が１刻だけ実行しました。';
+  n.tick++;if(s.running==='B'){n.bDone=true;message='B の1刻の仕事が終わりました。';}else message='A が1刻だけ実行しました。';
   if(n.tick===2&&s.timer){n.phase='interrupt';message+=' 時計が割込みを起こし、司令室に制御が戻りました。';}
   if(n.tick===3){n.phase='done';message+=n.bDone?' B の仕事を完了しました。':' B はまだ待っています。';}
  }

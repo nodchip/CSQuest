@@ -1,4 +1,4 @@
-export const compilerWrapLevel={id:'workshop-compiler-wrap',number:'789',kind:'compiler-wrap',name:'境界で変わる門の判定',tag:'最適化と意味の保存',title:'翻訳後も門の約束を守ろう',story:'門番の機関は、数を１増やして元より大きいときに門を開きます。翻訳の仕方を選び、境界で動きが変わらないか試しましょう。'};
+export const compilerWrapLevel={id:'workshop-compiler-wrap',number:'789',kind:'compiler-wrap',name:'境界で変わる門の判定',tag:'最適化と意味の保存',title:'翻訳後も門の約束を守ろう',story:'門番の機関は、数を1増やして元より大きいときに門を開きます。翻訳の仕方を選び、境界で動きが変わらないか試しましょう。'};
 export const compilerWrapModes={fold:'常に門を開く',guard:'最大値だけ閉じる',original:'元の加算と比較を残す'};
 export const compilerWrapInputs=[-128,0,126,127];
 export function compilerWrapRun(mode,n){if(!Object.hasOwn(compilerWrapModes,mode)||!Number.isInteger(n)||n< -128||n>127)throw new RangeError('設定が不正です');const sum=((n+129)%256)-128,source=sum>n,target=mode==='fold'?true:mode==='guard'?n!==127:sum>n;return {sum,source,target,equal:source===target};}

@@ -1,5 +1,5 @@
 export const mobileSensorQueueLevel={id:'forest-mobile-sensor-queue',number:'1324',kind:'mobile-sensor-queue',name:'温度を届ける水晶',tag:'モバイル・センサー・再送',title:'圏外の記録を持ち帰ろう',story:'森の観測所から二つの温度を記録します。電波が戻ったら同じ記録番号で送り、返事が失われた場合も調べましょう。'};
-export const sensorSamples=[{id:'M1',time:'朝１刻',value:17},{id:'M2',time:'朝２刻',value:21}];
+export const sensorSamples=[{id:'M1',time:'朝1刻',value:17},{id:'M2',time:'朝2刻',value:21}];
 export function sensorQueueCreate(){return {online:false,samples:[],selected:null,reflection:null,checked:false};}
 export function sensorQueueSample(q){const index=q.samples.length;if(index>=sensorSamples.length)throw new RangeError('二つの記録は取得済みです。');q.samples.push({id:sensorSamples[index].id,offline:!q.online,attempts:0,ack:false});q.selected=sensorSamples[index].id;}
 export function sensorQueueSend(q){if(!q.online)throw new RangeError('圏外です。記録は水晶に残ります。');const index=q.samples.findIndex(s=>s.id===q.selected);if(index<0)throw new RangeError('先に記録を選びましょう。');const s=q.samples[index];if(s.attempts>=50)throw new RangeError('試行の上限です。');s.attempts++;s.ack=index===0?s.attempts>=2:true;return {ack:s.ack,duplicates:1};}

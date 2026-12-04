@@ -1,4 +1,4 @@
-export const gimbalLevel={id:'ruin-gimbal-lock',number:'730',kind:'gimbal-lock',name:'三つの輪と姿勢',tag:'３次元回転とジンバルロック',title:'空の道しるべを回す',story:'三つの輪で向きを決める道しるべを調べます。異なる角度が同じ姿勢を作る場所を探しましょう。'};
+export const gimbalLevel={id:'ruin-gimbal-lock',number:'730',kind:'gimbal-lock',name:'三つの輪と姿勢',tag:'3次元回転とジンバルロック',title:'空の道しるべを回す',story:'三つの輪で向きを決める道しるべを調べます。異なる角度が同じ姿勢を作る場所を探しましょう。'};
 export const gimbalPitches=[0,90],gimbalAngles=[0,45];
 export function gimbalPose(roll,pitch,yaw){if(!gimbalAngles.includes(roll)||!gimbalPitches.includes(pitch)||!gimbalAngles.includes(yaw))throw new RangeError('角度が不正です。');const a=roll*Math.PI/180,b=pitch*Math.PI/180,c=yaw*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);const matrix=[[cc*cb,cc*sb*sa-sc*ca,cc*sb*ca+sc*sa],[sc*cb,sc*sb*sa+cc*ca,sc*sb*ca-cc*sa],[-sb,cb*sa,cb*ca]];const [cr,sr,cp,sp,cy,sy]=[Math.cos(a/2),Math.sin(a/2),Math.cos(b/2),Math.sin(b/2),Math.cos(c/2),Math.sin(c/2)];const q=[cy*cp*cr+sy*sp*sr,cy*cp*sr-sy*sp*cr,cy*sp*cr+sy*cp*sr,sy*cp*cr-cy*sp*sr];return {matrix,q};}
 export function gimbalCreate(){return {roll:0,pitch:0,yaw:0,seen:[],answer:'',checked:false};}

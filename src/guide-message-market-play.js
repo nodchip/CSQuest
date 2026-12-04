@@ -31,7 +31,7 @@ const providers=[
 ];
 const market=measurement('街の広場はどの伝令も通ります。坂の家まで運ぶには足代がいります。各店に任せた場合と、町が坂まで届ける約束と足代を出した場合で、届け方と参加できる店を比べよう。',
  [['policy','伝令網の決まり',{open:'店ごとに届け方を決める',minimum:'坂まで届ける約束を置く'}],
-  ['aid','坂への足代',{'0':'町から出さない','2':'町から銅貨２枚を出す'}]],
+  ['aid','坂への足代',{'0':'町から出さない','2':'町から銅貨2枚を出す'}]],
  ({policy,aid})=>{
   const constrained=policy==='minimum',subsidy=Number(aid);
   const shops=providers.filter(provider=>!constrained||provider.routes.includes('遠い坂の家')||provider.cost+2-subsidy<=5);
@@ -48,15 +48,15 @@ const switching=measurement('料金が変わると聞いて、ダンは知らせ
   return [['写し直す連絡先',redo+'件'],['変更にかかる銅貨',2+redo],
    ['網を選んだ後で連絡できる人数',pairs.filter(pair=>pair.includes(3)).length]];
  },[{book:'kept',bridge:'open'},{book:'locked',bridge:'open'},{book:'kept',bridge:'closed'}]);
-const knowledge=measurement('街では、道の地図を直す人と、お店の知らせを掲示する人が同じ４刻の作業台を使います。地図を直す時間と広告を並べる時間を配り、どちらの仕事がどれだけ進むか数えよう。',
- [['hours','地図に回す時間',{'1':'１刻','2':'２刻','3':'３刻'}]],
+const knowledge=measurement('街では、道の地図を直す人と、お店の知らせを掲示する人が同じ4刻の作業台を使います。地図を直す時間と広告を並べる時間を配り、どちらの仕事がどれだけ進むか数えよう。',
+ [['hours','地図に回す時間',{'1':'1刻','2':'2刻','3':'3刻'}]],
  ({hours})=>{
   const mapTime=Number(hours),adTime=4-mapTime;
   return [['地図で直せた間違い',Math.min(mapTime,3)+'か所'],
    ['急ぐ旅人が読める道',Math.min(mapTime,3)+'本'],['広告を並べた枠',adTime*2+'枠'],
    ['広告で受け取る銅貨',adTime*2]];
  },[{hours:'1'},{hours:'2'},{hours:'3'}]);
-const council=measurement('四人全員がお互いに知らせを送れ、青の網も選べる案を探そう。今週払う銅貨は、ダン一人につき３枚までです。条件を替え、どの案が三つとも満たせるかを確かめよう。',
+const council=measurement('四人全員がお互いに知らせを送れ、青の網も選べる案を探そう。今週払う銅貨は、ダン一人につき3枚までです。条件を替え、どの案が三つとも満たせるかを確かめよう。',
  [['method','町で使う伝令網',{keep:'赤と青は別のまま',move:'四人とも赤へ移る',connect:'二人ずつ残って網をつなぐ'}]],
  ({method})=>{
   const {fee,team,startsOnBlue,bridge}=carriers[method];

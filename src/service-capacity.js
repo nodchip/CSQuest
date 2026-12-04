@@ -1,4 +1,4 @@
-export const capacityModes={small:'１人で固定',large:'３人で固定',auto:'前の刻の需要で自動調整'};
+export const capacityModes={small:'1人で固定',large:'3人で固定',auto:'前の刻の需要で自動調整'};
 export const capacityDemand=[2,7,7,2];
 export function capacityTrace(mode,ticks){if(!Object.hasOwn(capacityModes,mode)||!Number.isInteger(ticks)||ticks<0||ticks>4)throw new RangeError('試行が不正です。');let workers=mode==='large'?3:1;return capacityDemand.slice(0,ticks).map((d,i)=>{const row={tick:i+1,demand:d,workers,served:Math.min(d,workers*3),lost:Math.max(0,d-workers*3),cost:workers};if(mode==='auto')workers=Math.max(1,Math.ceil(d/3));return row;});}
 export function gateCreate(){return {workers:1,limit:4,seen:[],checked:false,answer:null};}

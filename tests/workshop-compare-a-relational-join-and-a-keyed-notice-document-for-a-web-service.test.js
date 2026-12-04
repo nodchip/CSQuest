@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=relationalAndDocumentWays;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["東便 09:10、西便 09:35","東便の予約が２件、西便が１件","便の番号をキーに結合して、予約と便の時刻を得る"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["東便 09:10、西便 09:35","東便の予約が2件、西便が1件","便の番号をキーに結合して、予約と便の時刻を得る"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["時刻と注意点をまとめた文書を一つのキーで取得できる","読みやすい場合がある。書き換える範囲を確かめる","検索と整合性の要件、保持する値、索引、容量や更新の速さ"]);
 });
 

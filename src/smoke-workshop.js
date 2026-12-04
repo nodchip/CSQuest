@@ -1,7 +1,7 @@
 import {pressureDivergence} from './pressure-projection.js';
 export const smokeLabLevel={id:'ruin-smoke-workshop',number:'856',kind:'smoke-workshop',name:'四つの部屋の煙工房',tag:'煙の移流と圧力投影',title:'霧を置いて流れを作ろう',story:'遺跡の四つの部屋で、霧の出る場所と風を変えます。出入りを整えた風で霧がどう運ばれるか、順に確かめましょう。'};
 export const smokeCells=['A','B','C','D'];
-export const smokeWinds={still:{name:'風なし',flows:[0,0,0,0]},push:{name:'A から B へ押す',flows:[2,0,0,0]},spin:{name:'４部屋を回る',flows:[1,-1,1,-1]}};
+export const smokeWinds={still:{name:'風なし',flows:[0,0,0,0]},push:{name:'A から B へ押す',flows:[2,0,0,0]},spin:{name:'4部屋を回る',flows:[1,-1,1,-1]}};
 // Unit square cells, closed outer faces; internal faces are AB, AC, BD, CD.
 export function smokeProject(flows){
  if(!Array.isArray(flows)||flows.length!==4||!flows.every(Number.isFinite))throw new RangeError('風が不正です。');
@@ -21,7 +21,7 @@ export function smokeReplay(history){
   if(action.startsWith('emit:')){const id=action.slice(5),i=smokeCells.indexOf(id);if(i<0)throw new RangeError('部屋が不正です。');s.density[i]=Math.min(4,s.density[i]+2);if(!s.sources.includes(id))s.sources.push(id);s.last=null;s.message=`${id} に煙を置きました。`;}
   else if(action.startsWith('wind:')){const id=action.slice(5);if(!Object.hasOwn(smokeWinds,id))throw new RangeError('風が不正です。');s.wind=id;s.flows=[...smokeWinds[id].flows];s.last=null;s.message='風を選びました。次の刻みで出入りを整えます。';}
   else if(action==='step'){
-   if(s.frame>=5)s.message='５刻みまで進みました。最初からやり直せます。';
+   if(s.frame>=5)s.message='5刻みまで進みました。最初からやり直せます。';
    else if(s.density.every(v=>v===0))s.message='先に少なくとも一つの部屋に煙を置きましょう。';
    else {const projection=smokeProject(s.flows),before=[...s.density],after=smokeAdvect(before,projection.after);s.flows=projection.after;s.density=after;s.frame++;if(s.wind==='push'||s.wind==='spin')s.seen[s.wind]=true;s.last={before,projection,after:[...after]};s.message='出入りを整え、前の煙を逆にたどって更新しました。';}
   }else throw new RangeError('操作が不正です。');

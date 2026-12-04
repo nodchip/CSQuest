@@ -1,4 +1,4 @@
-export const movingAverageLevel={id:'village-moving-average',number:'718',kind:'moving-average',name:'灯台の記録をならす',tag:'移動平均と平滑化',title:'変化を見落とさないために',story:'灯台守は９日間の光の強さを記録しました。周りの値を平均すると、短い変化がどう見えるか調べましょう。'};
+export const movingAverageLevel={id:'village-moving-average',number:'718',kind:'moving-average',name:'灯台の記録をならす',tag:'移動平均と平滑化',title:'変化を見落とさないために',story:'灯台守は9日間の光の強さを記録しました。周りの値を平均すると、短い変化がどう見えるか調べましょう。'};
 export const movingValues=[2,2,2,8,2,2,2,2,2],movingWidths=[1,3,5],movingPositions=[2,3,4];
 export function movingAverage(values,position,width){if(!Array.isArray(values)||!Number.isInteger(position)||!movingWidths.includes(width)||position<0||position>=values.length||values.some(x=>!Number.isFinite(x)))throw new RangeError('条件が不正です。');const radius=(width-1)/2;if(position-radius<0||position+radius>=values.length)return null;const selected=values.slice(position-radius,position+radius+1);return {selected,sum:selected.reduce((a,b)=>a+b,0),mean:selected.reduce((a,b)=>a+b,0)/width};}
 export function movingCreate(){return {width:1,position:3,seen:{1:[],3:[],5:[]},answer:null,checked:false};}

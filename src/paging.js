@@ -1,4 +1,4 @@
-export const pagingLevel={id:'page-frames',number:'34',kind:'paging',name:'記憶の三つの台',tag:'ページ置換',title:'記憶の頁を入れ替える',story:'魔法の記憶装置には３枚分の台しかありません。必要な頁を置くため、二つの置換方法を比べましょう。'};
+export const pagingLevel={id:'page-frames',number:'34',kind:'paging',name:'記憶の三つの台',tag:'ページ置換',title:'記憶の頁を入れ替える',story:'魔法の記憶装置には3枚分の台しかありません。必要な頁を置くため、二つの置換方法を比べましょう。'};
 export const pageCases={returnA:{name:'再び A を読む',pages:['A','B','C','A','D','A']},returnB:{name:'続いて B を読む',pages:['A','B','C','A','D','B']}};
 export const pagePolicies={fifo:{name:'先に入れた頁から（FIFO）'},lru:{name:'長く使っていない頁から（LRU）'}};
 export const FRAMES=3;

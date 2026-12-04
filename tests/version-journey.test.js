@@ -4,7 +4,7 @@ import {createVersionRun,versionAct,restoreVersionRun,versionRelease,createVersi
 
 const act=(s,a)=>{const r=versionAct(s,a);assert.equal(r.ok,true,`${a}: ${r.message}`);return r.state;};
 function run(mode,resolution){let s=createVersionRun(mode);for(const a of ['offline','edit','remote','commit'])s=act(s,a);assert.equal(s.offlineAttempt,true);assert.equal(s.localCommit,mode==='distributed');s=act(s,'online');s=act(s,mode==='central'?'commit':'publish');assert.equal(s.rejected,true);s=act(s,'fetch');if(mode==='distributed'){assert.equal(s.conflict,false);s=act(s,'merge');}assert.equal(s.conflict,true);s=act(s,`resolve:${resolution}`);s=act(s,'commit');if(mode==='distributed'){assert.equal(s.done,false);assert.equal(s.mergeCommit,true);s=act(s,'publish');}return s;}
-test('両方式と２種類の競合解決を最後まで追跡する',()=>{
+test('両方式と2種類の競合解決を最後まで追跡する',()=>{
  for(const mode of ['central','distributed'])for(const choice of ['north','south']){const s=run(mode,choice);assert.equal(s.done,true);assert.equal(s.resolution,choice);assert.deepEqual(restoreVersionRun(mode,{history:s.history}),s);}
 });
 test('手順を飛ばせず、壊れた操作記録を拒否する',()=>{

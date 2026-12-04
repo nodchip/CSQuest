@@ -50,13 +50,13 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('invalid schema accepted');
    await choice(5).click();await resume();
    if(!await choice(3).isChecked())throw Error('partial schema not restored');
-   await choose([4]);await trial();await claim('０束の新しい札 → 保存','束数が負 → 拒否');await check();
+   await choose([4]);await trial();await claim('0束の新しい札 → 保存','束数が負 → 拒否');await check();
    await choose([1]);await trial();await claim('S4・B・sage・0');await check();
    await choose([2]);await trial();await claim('S1・A・mint・5','S2・A・sage・4');await check();
    await choose([2]);await trial();await claim('元の札を保持しました','S1・A・mint・5');
    await choose([2,0]);await trial();await claim('S1・A・mint・1');await check();
-   await choose([3]);await trial();await claim('束数を２から４に変更。記録　S2・2・2');
-   await choose([3,1]);await trial();await claim('束数を２から４に変更。記録　S2・2・4','束数に元の値を代入。記録　なし');await check();
+   await choose([3]);await trial();await claim('束数を2から4に変更。記録　S2・2・2');
+   await choose([3,1]);await trial();await claim('束数を2から4に変更。記録　S2・2・4','束数に元の値を代入。記録　なし');await check();
    await choose([0]);await trial();await claim('保管箱　S2・2','残った札　S1・A・mint・5 ／ S3・B・mint・3');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();

@@ -18,7 +18,7 @@ function flowGrid(a,b,ticks){
 }
 const corners=['左上','右上','左下','右下'];
 const moveGrid={
-  prompt:'四人で二枚の数の表を重ねます。横から届く数と、上から届く数を組にして掛け、その場の答えに足します。鐘を一度ずつ鳴らし、右下の答えがいつ揃うか調べよう。',
+  prompt:'四人で二枚の数の表を重ねます。横から届く数と、上から届く数を組にして掛け、その場の答えに足します。鐘を一度ずつ鳴らし、右下の答えがいつそろうか調べよう。',
   controls:{tick:'鐘を一度鳴らす'},
   start:()=>({ticks:0}),
   send(s){
@@ -31,7 +31,7 @@ const moveGrid={
     return [['鳴った鐘',s.ticks],...frame.value.flat().map((v,i)=>[corners[i],v]),
       ['いま足した数',(frame.steps.at(-1)??[]).map(({row,col,x,y})=>corners[row*2+col]+' '+x+'×'+y).join('、')||'まだ鳴らしていない']];
   },
-  checks:{'三刻目に右下へ届いた数を確かめる':s=>s.ticks===3,'四刻目に揃った答えを確かめる':s=>s.ticks===4},
+  checks:{'三刻目に右下へ届いた数を確かめる':s=>s.ticks===3,'四刻目にそろった答えを確かめる':s=>s.ticks===4},
 };
 const gridRows={full:'二行の札',single:'一行の札'};
 const gridFeed=measurement('同じ数を隣へ渡せる置き方と、必要になった数を毎回棚から取り直す置き方を試そう。一行しかない仕事では、働かない場所も数えてね。',

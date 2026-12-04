@@ -1,6 +1,6 @@
 export const campusLevel={id:'forest-campus-topology',number:'827',kind:'campus-topology',name:'学び舎をつなぐ道',tag:'LAN 構成と障害',title:'二つの学び舎と集約塔をつなごう',story:'森の二つの学び舎は集約塔を通って書庫につながります。道を増やし、どこが壊れると届かなくなるか調べましょう。'};
-export const campusModes={single:'上り道１本',redundant:'上り道２本'};
-export const campusFaults={none:'故障なし',endpoint:'A と集約塔の道が故障',uplink:'１本目の上り道が故障',switch:'集約塔が故障'};
+export const campusModes={single:'上り道1本',redundant:'上り道2本'};
+export const campusFaults={none:'故障なし',endpoint:'A と集約塔の道が故障',uplink:'1本目の上り道が故障',switch:'集約塔が故障'};
 export function campusEdges(mode,fault){if(!Object.hasOwn(campusModes,mode)||!Object.hasOwn(campusFaults,fault))throw new RangeError('場面が不正です。');return [{id:'a',from:'A',to:'S',up:fault!=='endpoint'&&fault!=='switch'},{id:'b',from:'B',to:'S',up:fault!=='switch'},{id:'main',from:'S',to:'R',up:fault!=='uplink'&&fault!=='switch'},...(mode==='redundant'?[{id:'backup',from:'S',to:'R',up:fault!=='switch'}]:[])];}
 export function campusReach(mode,fault){const edges=campusEdges(mode,fault);return Object.fromEntries(['A','B'].map(start=>{const seen=new Set([start]),queue=[start];while(queue.length){const node=queue.shift();for(const e of edges.filter(x=>x.up)){const next=e.from===node?e.to:e.to===node?e.from:null;if(next&&!seen.has(next)){seen.add(next);queue.push(next);}}}return [start,seen.has('R')];}));}
 export function campusResult(mode,fault){const r=campusReach(mode,fault);return r.A?(r.B?'both':'Aonly'):(r.B?'Bonly':'neither');}

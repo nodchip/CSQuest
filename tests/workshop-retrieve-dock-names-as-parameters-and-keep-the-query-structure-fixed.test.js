@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=parameterizedDockLookup;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["入力によって文の構造が変わる余地がある","先に定めた構造の、名前の位置へ一つの値を渡す","正規名も検索できなくなる"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["L'anse → １件、North Dock → ０件、行数は２のまま","問い合わせに渡す値","名前か番号か。くり返し使う二つの構造から選ぶ"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["L'anse → 1件、North Dock → 0件、行数は2のまま","問い合わせに渡す値","名前か番号か。くり返し使う二つの構造から選ぶ"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

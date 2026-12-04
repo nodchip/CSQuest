@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=safeRustShelfRewrite;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["符号付きから位置の型へ、変換が成功した場合だけ進む","スライスの get で、位置に値がなければ None を返す","０や在庫より多い量は断り、残りは checked_sub で計算"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["９→４で成功","２→０で成功","拒否"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["符号付きから位置の型へ、変換が成功した場合だけ進む","スライスの get で、位置に値がなければ None を返す","0や在庫より多い量は断り、残りは checked_sub で計算"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["9→4で成功","2→0で成功","拒否"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

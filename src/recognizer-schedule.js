@@ -1,4 +1,4 @@
-export const recogLevel={id:'archive-recognizer-schedule',number:'862',kind:'recognizer-schedule',name:'止まらない巻物と認識',tag:'認識可能性と並行探索',title:'三つの巻物を少しずつ調べよう',story:'書庫の３つの巻物は、封印が解けるまで何刻かかるか分かりません。１冊ずつ待つ方法と、少しずつ交互に調べる方法を比べましょう。'};
+export const recogLevel={id:'archive-recognizer-schedule',number:'862',kind:'recognizer-schedule',name:'止まらない巻物と認識',tag:'認識可能性と並行探索',title:'三つの巻物を少しずつ調べよう',story:'書庫の3つの巻物は、封印が解けるまで何刻かかるか分かりません。1冊ずつ待つ方法と、少しずつ交互に調べる方法を比べましょう。'};
 export const recogModes={serial:'一冊ずつ待つ',round:'交互に進める'};
 export function recogReplay(mode,ticks){
  if(!Object.hasOwn(recogModes,mode)||!Number.isInteger(ticks)||ticks<0||ticks>18)throw new RangeError('記録が不正です。');

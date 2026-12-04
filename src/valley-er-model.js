@@ -17,11 +17,11 @@ export const conceptualPartsCards=[
 ];
 
 export const modelPartsCards=[
- '冒険者の番号と名前を並べた１行は、冒険者を表す組（タプル）',
+ '冒険者の番号と名前を並べた1行は、冒険者を表す組（タプル）',
  '表の上から何番目かが、常にその冒険者を指す識別子',
  '冒険者の表の名前・列・キーや制約を定義したものが、関係のスキーマ',
  '受付時刻の列に日付と時刻の値が入るなら、その型が列の値域の一例',
- '同じ値の組が何度登場しても、関係モデルの集合では１組として扱う',
+ '同じ値の組が何度登場しても、関係モデルの集合では1組として扱う',
 ];
 
 const byNames=limit=>limit===null?'多':limit;
@@ -56,7 +56,7 @@ export const modelCases={
   ],
   rows:[['A','月章'],['B','月章'],['A','星章'],['B','星章'],['D','葉章']],
   expected:[true,false,false,true,false],
-  notes:'冒険者と紋章をそれぞれ高々１行にします。借りていない冒険者と貸し出されていない紋章は、貸出表に行を作りません。',
+  notes:'冒険者と紋章をそれぞれ高々1行にします。借りていない冒険者と貸し出されていない紋章は、貸出表に行を作りません。',
  },
  quest:{
   title:'参加',other:'quest',table:'participation',right:'quest_id',time:true,
@@ -103,7 +103,7 @@ export function modelInsertTrials(kind,index){
  return {accepted,rows};
 }
 
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 const equalSelection=(choice,expected)=>choice.length===expected.length&&expected.every(index=>choice.includes(index));
 export function runConceptualParts(choice){
  return {ok:equalSelection(choice,[0,2,3]),lines:[

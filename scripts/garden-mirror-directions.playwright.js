@@ -51,7 +51,7 @@ async page=>{
    await trial();await mustShow('鏡を通した表は (2, 3)、(0, 3)');await check();
    await answer(2);await mustShow('(16, 27)');await mustShow('(35, 27)');
    await choice(2).click();await answer(1);
-   await answer(1);await mustShow('すべての方向が２倍');
+   await answer(1);await mustShow('すべての方向が2倍');
    await choice(1).click();await answer(2);
    await choice(0).focus();await p.keyboard.press('Space');await trial();
    await mustShow('(3, 0)、(0, 2)');

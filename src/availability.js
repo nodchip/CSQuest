@@ -1,4 +1,4 @@
-export const availabilityLevel={id:'beacon-availability',number:'108',kind:'availability',name:'二つの灯台の航海記録',tag:'可用性と信頼性',title:'灯台は航海の間ずっと灯る？',story:'二つの灯台は同じ時間だけ灯っていました。４刻続く航海では、途中で灯りが消えないでしょうか。'};
+export const availabilityLevel={id:'beacon-availability',number:'108',kind:'availability',name:'二つの灯台の航海記録',tag:'可用性と信頼性',title:'灯台は航海の間ずっと灯る？',story:'二つの灯台は同じ時間だけ灯っていました。4刻続く航海では、途中で灯りが消えないでしょうか。'};
 export const availabilityCases={frequent:{name:'小さな停止が続く灯台',uptime:[1,1,1,0,1,1,1,0,1,1,1,0]},long:{name:'まとめて停止する灯台',uptime:[1,1,1,1,1,1,1,1,1,0,0,0]}};
 export const missionLength=4;
 export function missionOutcome(id,start){if(!Object.hasOwn(availabilityCases,id)||!Number.isInteger(start)||start<1||start>9)throw new RangeError('出発時刻が不正です。');const window=availabilityCases[id].uptime.slice(start-1,start-1+missionLength);return {window,outcome:window[0]===0?'unavailable':window.every(Boolean)?'success':'interrupted'};}

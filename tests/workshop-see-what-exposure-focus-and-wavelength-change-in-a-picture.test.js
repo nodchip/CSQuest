@@ -8,9 +8,9 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopTimeLensSpectrum;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
- assert.deepEqual(trials.time.run([trials.time.answer].flat()).plot.rows.map(r=>r[4]),["０"]);
+ assert.deepEqual(trials.time.run([trials.time.answer].flat()).plot.rows.map(r=>r[4]),["0"]);
  assert.deepEqual(trials.lens.run([trials.lens.answer].flat()).plot.rows.map(r=>r[2]),["1/50 から1/150を引いた値の逆数","1/50 から1/300を引いた値の逆数"]);
- assert.deepEqual(trials.spectrum.run([trials.spectrum.answer].flat()).plot.rows.map(r=>r[3]),["１","０"]);
+ assert.deepEqual(trials.spectrum.run([trials.spectrum.answer].flat()).plot.rows.map(r=>r[3]),["1","0"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

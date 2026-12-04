@@ -39,7 +39,7 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='four discrete distributions';
-   await answer(2);await mustShow('番号４までに限られます');
+   await answer(2);await mustShow('番号4までに限られます');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong distribution accepted');
    await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();
    const table=report.getByRole('table',{name:'四つの番号の抽選'});
@@ -49,7 +49,7 @@ async page=>{
    await choice(0).click();await choice(2).click();await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('binomial selection not restored');
    await trial();await mustShow('確率は 6/16');await check();
-   await answer(1);await mustShow('最初に点灯したのは１回目');
+   await answer(1);await mustShow('最初に点灯したのは1回目');
    await choice(1).click();await answer(0);
    stage='independent random variables';
    await choice(1).click();await trial();await mustShow('四つの組の同時確率はどれも 1/4');await check();
@@ -57,7 +57,7 @@ async page=>{
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
    const joint=report.getByRole('table',{name:'同じ二枚から作る X、Y'});
    if(await joint.getByRole('columnheader').count()!==3||await joint.getByRole('rowheader').count()!==3)throw Error('joint distribution table headings missing');
-   await mustShow('同時確率は０');
+   await mustShow('同時確率は0');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('distribution tables overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('離散確率分布'))throw Error('lesson missing');

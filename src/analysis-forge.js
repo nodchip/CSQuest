@@ -22,7 +22,7 @@ export function analysisAct(s,action){
   const input=action.slice(5),fixed=!!s.fixed[s.gate],result=analysisResult(s.gate,fixed,input);n.report={kind:'test',input,...result};mark(`${s.gate}-${input}${fixed?'-fixed':''}`);
   message=`期待：${result.expected} ／ 実際：${result.actual}。${result.pass?'一致しました。':'一致しません。'}`;
  }
- else if(action==='fix'&&s.gate!=='helper'&&!s.fixed[s.gate]){n.fixed[s.gate]=true;n.report=null;message=s.gate==='unsafe'?'割り算の前にゼロを断る仕組みを足しました。再び調べましょう。':'上限を５人まで含むように直しました。境界を再び試しましょう。';}
+ else if(action==='fix'&&s.gate!=='helper'&&!s.fixed[s.gate]){n.fixed[s.gate]=true;n.report=null;message=s.gate==='unsafe'?'割り算の前にゼロを断る仕組みを足しました。再び調べましょう。':'上限を5人まで含むように直しました。境界を再び試しましょう。';}
  else if(action==='undo'&&s.gate!=='helper'&&s.fixed[s.gate]){n.fixed[s.gate]=false;n.report=null;message='この門の修復を戻しました。';}
  else if(['warning:review','warning:always','warning:ignore'].includes(action)){n.answers.warning=action.slice(8);message='警告の扱いを選びました。';}
  else if(['clean:limited','clean:perfect','clean:fail'].includes(action)){n.answers.clean=action.slice(6);message='警告がない場合の意味を選びました。';}

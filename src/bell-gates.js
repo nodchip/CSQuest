@@ -19,7 +19,7 @@ export function bellGatesAct(s,action){
  if(!s||!Array.isArray(s.history)||s.history.length>=150)return {ok:false,message:'操作記録がいっぱいです。最初からやり直してください。'};
  const n={...s,gates:[...s.gates],solved:[...s.solved],history:[...s.history],checked:false};let message='';
  if(action.startsWith('target:')&&Object.hasOwn(bellTargets,action.slice(7))){n.target=action.slice(7);n.gates=[];n.trace=null;message='目標を選び、門の並びを空にしました。';}
- else if(action.startsWith('add:')&&Object.hasOwn(bellGateNames,action.slice(4))){if(s.gates.length>=5)return {ok:false,message:'門は５枚までです。最後の札を戻すか、並びを空にしましょう。'};n.gates.push(action.slice(4));n.trace=null;message='門を最後に追加しました。';}
+ else if(action.startsWith('add:')&&Object.hasOwn(bellGateNames,action.slice(4))){if(s.gates.length>=5)return {ok:false,message:'門は5枚までです。最後の札を戻すか、並びを空にしましょう。'};n.gates.push(action.slice(4));n.trace=null;message='門を最後に追加しました。';}
  else if(action==='undo'){if(!s.gates.length)return {ok:false,message:'戻す門がありません。'};n.gates.pop();n.trace=null;message='最後の門を戻しました。';}
  else if(action==='clear'){n.gates=[];n.trace=null;message='門の並びを空にしました。';}
  else if(action==='run'){

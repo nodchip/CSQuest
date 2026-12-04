@@ -45,7 +45,7 @@ const maps = changingConditions([
   measurement('球の上で同じ広さの小さな土地を、南と北から選びます。土地にある直角の道しるべも紙に写します。南と北で、広さと道しるべの角度がどう変わるか、二種類の地図で確かめよう。',
     [patches], ({projection}) => {
       const base = mapPatch(projection,0), north = mapPatch(projection,60);
-      return [['南の土地を１としたときの北の広さ',pretty(north.area/base.area)+'倍'],
+      return [['南の土地を1としたときの北の広さ',pretty(north.area/base.area)+'倍'],
         ['南の道しるべの角度',pretty(base.angle,1)+'度'],['北の道しるべの角度',pretty(north.angle,1)+'度']];
     }, [{projection:'area'},{projection:'mercator'}], ({projection})=>patchPicture(projection)),
   measurement('地図には、川岸と山道から届いた連絡の多さを描きます。届いた件数と、住民千人あたりの件数で、それぞれ色を塗ろう。どちらの土地が濃くなるか、凡例の単位も見比べてね。',
@@ -60,8 +60,8 @@ const maps = changingConditions([
 ]);
 
 const floors = [[2,8,1,5],[8,10,7,9]];
-const layer = ['layer','調べる高さ',{0:'石床',1:'床から２歩の高さ'}];
-const mark = ['target','探すぬくもり',{2:'２目盛り',5:'５目盛り',7:'７目盛り'}];
+const layer = ['layer','調べる高さ',{0:'石床',1:'床から2歩の高さ'}];
+const mark = ['target','探すぬくもり',{2:'2目盛り',5:'5目盛り',7:'7目盛り'}];
 const corners = ['北西','北東','南西','南東'];
 const display = value => value === null ? 'この間にはない' : pretty(value)+'歩';
 function between(lo,hi,target,distance) {
@@ -70,14 +70,14 @@ function between(lo,hi,target,distance) {
 const floorColors = values => values.map(value=>blend(paper,ochre,value/10));
 const cornerHeights = target => floors[0].map((lower,i)=>between(lower,floors[1][i],Number(target),2));
 const room = changingConditions([
-  measurement('つむぎ工房の窯を使ううちに、部屋のどこが暖まるか知りたくなりました。石床と、床から２歩上の四隅で、一か所ずつぬくもりを測ろう。',
+  measurement('つむぎ工房の窯を使ううちに、部屋のどこが暖まるか知りたくなりました。石床と、床から2歩上の四隅で、一か所ずつぬくもりを測ろう。',
     [layer], ({layer}) => floors[Number(layer)].map((value,i)=>[corners[i],value+'目盛り']),
     [{layer:0},{layer:1}], ({layer})=>colorGrid(floorColors(floors[Number(layer)]),2,'上の段は北、下の段は南',72)),
-  measurement('石床の北側では、左端が２目盛り、右へ１歩の端は８目盛りです。間でぬくもりが均等に変わると仮定して、２・５・７目盛りになるのは左端からどこか比べよう。',
+  measurement('石床の北側では、左端が2目盛り、右へ1歩の端は8目盛りです。間でぬくもりが均等に変わると仮定して、2・5・7目盛りになるのは左端からどこか比べよう。',
     [mark], ({target}) => [['左端からの距離',display(between(...floors[0].slice(0,2),Number(target),1))],
       ['記録','二つの実測値の間から見込んだ位置']],
     [{target:2},{target:5},{target:7}]),
-  measurement('石床から２歩上までの間で、同じぬくもりになる場所を探します。石床からの高さを四隅で求めよう。５目盛りの場所も７目盛りの場所も、高さがすべて同じになるかな。',
+  measurement('石床から2歩上までの間で、同じぬくもりになる場所を探します。石床からの高さを四隅で求めよう。5目盛りの場所も7目盛りの場所も、高さがすべて同じになるかな。',
     [mark], ({target}) => cornerHeights(target).map((height,i) => [corners[i],display(height)]),
     [{target:5},{target:7}], ({target})=>colorGrid(cornerHeights(target).map(height=>height===null ? dark : blend(paper,ochre,height/2)),
       2,'上は北、下は南。茶色の濃い隅は目印が高く、こげ茶の隅にはそのぬくもりがない',72)),

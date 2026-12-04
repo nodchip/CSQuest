@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-design-the-shared-depot",lesson="安全性は不正な結果を防ぎ、活性は受理した処理が進んで結果を返せることに関係します",trials=[[[["run"],"渡すと約束した数 2束"],[["policy:line","run"],"渡すと約束した数 1束"]],[[["reply","run"],"帳面を確定するまでは返事を送れない"],[["check","reserve","reply","run"],"薬草を渡す知らせが届いた"]],[[["run"],"一人は受け取れる"],[["case:race","run"],"約束と違う"],[["concurrency:serial","run"],"約束を守った"],[["case:crash","run"],"復旧できない"],[["storage:disk","run"],"在庫だけ保存"],[["commit:atomic","run"],"台帳０件"],[["case:restart","run"],"在庫３を再び読める"],[["case:unauthorized","run"],"権限を確かめず成功"],[["access:checked","run"],"拒否し"]],[[["run"],"確定した依頼 3件"],[["fronts:many","run"],"確定した依頼 7件"],[["store:more","run"],"確定した依頼 12件"]]];
+   const id="workshop-design-the-shared-depot",lesson="安全性は不正な結果を防ぎ、活性は受理した処理が進んで結果を返せることに関係します",trials=[[[["run"],"渡すと約束した数 2束"],[["policy:line","run"],"渡すと約束した数 1束"]],[[["reply","run"],"帳面を確定するまでは返事を送れない"],[["check","reserve","reply","run"],"薬草を渡す知らせが届いた"]],[[["run"],"一人は受け取れる"],[["case:race","run"],"約束と違う"],[["concurrency:serial","run"],"約束を守った"],[["case:crash","run"],"復旧できない"],[["storage:disk","run"],"在庫だけ保存"],[["commit:atomic","run"],"台帳0件"],[["case:restart","run"],"在庫3を再び読める"],[["case:unauthorized","run"],"権限を確かめず成功"],[["access:checked","run"],"拒否し"]],[[["run"],"確定した依頼 3件"],[["fronts:many","run"],"確定した依頼 7件"],[["store:more","run"],"確定した依頼 12件"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

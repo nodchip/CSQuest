@@ -1,4 +1,4 @@
-export const groupCommunicationLevel={id:'guild-group-communication',number:'964',kind:'group-communication',name:'すれ違う仲間への伝言',tag:'同期・非同期の集団通信',title:'届いた人を確かめる',story:'離れた場所にいる３人の見張りへ、橋の点検を知らせます。水晶の生放送と記録を残す掲示板で、誰に届くか比べましょう。'};
+export const groupCommunicationLevel={id:'guild-group-communication',number:'964',kind:'group-communication',name:'すれ違う仲間への伝言',tag:'同期・非同期の集団通信',title:'届いた人を確かめる',story:'離れた場所にいる3人の見張りへ、橋の点検を知らせます。水晶の生放送と記録を残す掲示板で、誰に届くか比べましょう。'};
 export const groupPeople={a:'アヤ',b:'ベン',c:'コル'};
 export const groupOnline=[['a','c'],['b','c']];
 export const groupModes={live:'水晶の生放送',board:'記録が残る掲示板'};

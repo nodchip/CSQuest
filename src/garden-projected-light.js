@@ -40,19 +40,19 @@ export const projectionTrials={
   const remainder=subtract(second,scale(first,amount));
   return [
    '選んだ係数は '+amount+'、残りは '+vector(remainder)+'。u との内積は '+dot(first,remainder)+' です。',
-   'u 方向の射影を v から除く方法がグラム・シュミットの直交化です。この例の正しい残りを２倍して、直交する第二の矢印 '+vector(orthogonal[1])+' を使います。',
+   'u 方向の射影を v から除く方法がグラム・シュミットの直交化です。この例の正しい残りを2倍して、直交する第二の矢印 '+vector(orthogonal[1])+' を使います。',
   ];
  }),
  dependent:trial([
-  '残った零ベクトルを長さ１に直し、次の基底にする',
+  '残った零ベクトルを長さ1に直し、次の基底にする',
   '最初の矢印も、二本目の矢印も基底から外す',
   '二本目の矢印は最初の実数倍なので、加えずに次の候補へ進む',
  ],2,index=>{
   const result=removeProjection(scale(first,2),first);
   return [
    '二本目が '+vector(scale(first,2))+' なら、引く量は u の '+result.factor+' 倍で、残りは '+vector(result.remainder)+' です。',
-   index===2?'この矢印を足しても、今の組み合わせで作れない向きは増えません。残りが長さ０なので、それを加えずに進みます。':
-    '残りが零なら、その矢印を長さ１にはできません。最初の非零の矢印は一方向を作ります。',
+   index===2?'この矢印を足しても、今の組み合わせで作れない向きは増えません。残りが長さ0なので、それを加えずに進みます。':
+    '残りが零なら、その矢印を長さ1にはできません。最初の非零の矢印は一方向を作ります。',
   ];
  }),
  project:trial([
@@ -64,7 +64,7 @@ export const projectionTrials={
   const result=projectionTrial(orthogonal,coefficients);
   return [
    'その組で作る点は '+vector(result.point)+'。目標との差は '+vector(result.residual)+' です。',
-   'b と u の内積は５、u の長さの二乗は２。b と q の内積は３、q の長さの二乗は６。二方向が直交しているので、それぞれの成分を足せます。',
+   'b と u の内積は5、u の長さの二乗は2。b と q の内積は3、q の長さの二乗は6。二方向が直交しているので、それぞれの成分を足せます。',
   ];
  }),
  residual:trial([
@@ -73,7 +73,7 @@ export const projectionTrials={
   'b と p が同じ長さなら、残差はどの方向でもよい',
  ],1,index=>[
   '目標の '+vector(target)+' と射影候補 '+vector(nearest.point)+' の差は '+vector(nearest.residual)+' です。',
-  index===1?'残差と u、残差と v の内積はそれぞれ０です。したがって、平面内のどの組合せとの内積も０です。':
+  index===1?'残差と u、残差と v の内積はそれぞれ0です。したがって、平面内のどの組合せとの内積も0です。':
    '平面内の点を選ぶことと、その点から目標へ伸びる差の矢印が平面に直交することを確かめます。',
  ]),
  normal:trial([
@@ -85,12 +85,12 @@ export const projectionTrials={
   const result=projectionTrial(original,choices[index]);
   return [
    'その係数で '+vector(result.point)+' を作ると、残差と u、残差と v の内積は順に '+vector(result.dots)+' です。',
-   'u と v が直交しないので、二方向の係数を同時に求めます。残差と両方向の内積が０という二つの条件を、正規方程式 AᵀA x = Aᵀb と書きます。',
+   'u と v が直交しないので、二方向の係数を同時に求めます。残差と両方向の内積が0という二つの条件を、正規方程式 AᵀA x = Aᵀb と書きます。',
   ];
  }),
  leastSquares:trial([
-  'p = 2u+v。誤差の二乗和は３で、同じ平面でこれより小さい点はない',
-  'p = 1.5u+v。三つの差を足すと０なので、誤差の二乗和も最小',
+  'p = 2u+v。誤差の二乗和は3で、同じ平面でこれより小さい点はない',
+  'p = 1.5u+v。三つの差を足すと0なので、誤差の二乗和も最小',
   'p = 2.5u+2v。各方向を別々に選んだので、この二乗和が必ず最小',
  ],0,index=>{
   const coefficients=[[2,1],[1.5,1],individual][index];

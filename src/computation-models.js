@@ -1,8 +1,8 @@
-export const computationModelsLevel={id:'archive-computation-models',number:'646',kind:'computation-models',name:'二つの計算の道',tag:'計算モデルと Church–Turing のテーゼ',title:'同じ数を別の道で届けよう',story:'書庫には、印の帯と二つの数え箱を使う別々の機械があります。どちらも受け取った数に１を足して届けられるか試しましょう。'};
+export const computationModelsLevel={id:'archive-computation-models',number:'646',kind:'computation-models',name:'二つの計算の道',tag:'計算モデルと Church–Turing のテーゼ',title:'同じ数を別の道で届けよう',story:'書庫には、印の帯と二つの数え箱を使う別々の機械があります。どちらも受け取った数に1を足して届けられるか試しましょう。'};
 export const modelModes=['tape','counter'];
 export const modelInputs=[0,1,2,3,4];
 export const modelRequired=modelModes.flatMap(m=>[0,2,4].map(n=>`${m},${n}`));
-export const modelActions={right:'帯の印を読み右へ進む',write:'空欄に印を書いて止まる',test:'箱 A を調べる',transfer:'箱 B に印を移す',finish:'箱 B に１を加えて止まる'};
+export const modelActions={right:'帯の印を読み右へ進む',write:'空欄に印を書いて止まる',test:'箱 A を調べる',transfer:'箱 B に印を移す',finish:'箱 B に1を加えて止まる'};
 export function modelTrace(mode,n,steps){
  if(!modelModes.includes(mode)||!modelInputs.includes(n)||!Number.isInteger(steps)||steps<0||steps>(mode==='tape'?n+1:2*n+2))throw new RangeError('機械の設定が不正です。');
  let head=0,marks=n,a=n,b=0,phase='test',halt=false,last=null;

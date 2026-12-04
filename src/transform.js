@@ -1,6 +1,6 @@
 export const transformLevel={id:'ruin-emblem',number:'26',kind:'transform',name:'回転する遺跡の紋章',tag:'図形の変換',title:'二つの紋章を合わせよう',story:'遺跡の扉には二つの紋章があります。光の印を平行移動し、原点の周りに回して、扉の模様に合わせましょう。'};
 export const original=[[1,0],[2,0],[1,1]];
-export const operations={move:{name:'右へ１移動',description:'印のすべての点を右へ１動かします。'},rotate:{name:'原点の周りに左へ90度回転',description:'格子の中心を軸に反時計回りに90度回します。'}};
+export const operations={move:{name:'右へ1移動',description:'印のすべての点を右へ1動かします。'},rotate:{name:'原点の周りに左へ90度回転',description:'格子の中心を軸に反時計回りに90度回します。'}};
 export const targets={first:{name:'扉の紋章 A',sequence:['move','rotate']},second:{name:'扉の紋章 B',sequence:['rotate','move']}};
 export function transform(points,operation){
   if(!Object.hasOwn(operations,operation))throw new RangeError('未知の変換です。');

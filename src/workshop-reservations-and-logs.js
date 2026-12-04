@@ -94,7 +94,7 @@ const compare={
 };
 
 const words={'周囲':'始めてよいか確認','実行前':'始める記録','書く本体':'帳面に書く','読む本体':'帳面を読む',
-  '例外の後':'失敗の理由を記録','正常に戻った後':'成功を記録','終了後':'片付けを記録','実行せず保留':'書かずに保留'};
+  '例外の後':'失敗の理由を記録','正常に戻った後':'成功を記録','終了後':'片づけを記録','実行せず保留':'書かずに保留'};
 const arrivals=report=>report.map(step=>words[step]).join(' → ');
 const scope=measurement('帳面に書き込むときだけ控えを付ける仕掛けを作ります。読むだけでも控えを付ける決まりと、書くときに限る決まりで、試した仕事に何が残るか比べよう。',
   [['scope','控えを付ける仕事',{both:'読むときと書くとき',write:'書くときだけ'}],
@@ -104,7 +104,7 @@ const scope=measurement('帳面に書き込むときだけ控えを付ける仕�
     const result=record(operation,'正常',scope==='both');
     return [['行ったこと',arrivals(result)],['控え',result.includes('実行前')?'残した':'残さない']];
   },[{scope:'both',job:'read'},{scope:'write',job:'read'},{scope:'write',job:'write'}]);
-const paths=measurement('帳面に書けた場合と、途中で書けなくなった場合を試します。始めるときと終えたときに残す控えを見比べよう。片付けは両方で行います。',
+const paths=measurement('帳面に書けた場合と、途中で書けなくなった場合を試します。始めるときと終えたときに残す控えを見比べよう。片づけは両方で行います。',
   [['event','書く仕事の結果',{success:'最後まで書ける',fail:'途中で帳面が破れる'}]],
   ({event})=>[['控えの順',arrivals(record('書く',event==='success'?'正常':'故障'))]],
   [{event:'success'},{event:'fail'}]);

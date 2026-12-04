@@ -21,8 +21,8 @@ export function fabricationPlanCreate() {
 
 // 実績は固定された仮想事例。増分の原因と計画との差を比較する。
 export const fabricationExecutions = {
-  retry: {name: '１個の積層：作り直し', method: 'add', quantity: 1, extraCost: 3, extraMinutes: 15, reason: '１個目が条件に合わず、材料と加工時間を１個分追加した'},
-  setup: {name: '10個の切削：段取りの延長', method: 'cut', quantity: 10, extraCost: 6, extraMinutes: 20, reason: '段取りに追加の費用６枚と時間20分がかかった'},
+  retry: {name: '1個の積層：作り直し', method: 'add', quantity: 1, extraCost: 3, extraMinutes: 15, reason: '1個目が条件に合わず、材料と加工時間を1個分追加した'},
+  setup: {name: '10個の切削：段取りの延長', method: 'cut', quantity: 10, extraCost: 6, extraMinutes: 20, reason: '段取りに追加の費用6枚と時間20分がかかった'},
 };
 
 export function fabricationExecutionResult(id) {

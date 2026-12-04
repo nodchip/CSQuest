@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=atomicFerrySeat;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["残席表示は直前の写し","現在の残席が正の場合だけ、残席を一つ減らすのを一操作にする","実際に更新された件数が１なら確定、０なら満席"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["ともに１席","更新した行は１件、次は０件","残り０席"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["残席表示は直前の写し","現在の残席が正の場合だけ、残席を一つ減らすのを一操作にする","実際に更新された件数が1なら確定、0なら満席"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["ともに1席","更新した行は1件、次は0件","残り0席"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

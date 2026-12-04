@@ -25,7 +25,7 @@ test('別々の行への変更も両方が休憩する場合は直列化でき�
  assert.deepEqual(staffTransactions(3),{northSaw:['北','南'],southSaw:['北','南'],conflict:true,beforeRetry:['南'],final:['南']});
 });
 
-test('５つの段階で選んだ対策・分離水準が一致する必要がある',()=>{
+test('5つの段階で選んだ対策・分離水準が一致する必要がある',()=>{
  const id='valley-transaction-rules',steps=newEntrances[id].scenarios;
  const trials=[runAcidRules,runDirtyRead,choice=>runSnapshot(choice,1),choice=>runSnapshot(choice,2),runStaffTransactions];
  assert.equal(steps.length,trials.length);

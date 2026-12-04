@@ -1,7 +1,7 @@
 export const prefixLevel={id:'address-towers',number:'61',kind:'prefix',name:'宛先の印と道しるべ',tag:'最長接頭辞一致',title:'手紙に合う道を選ぼう',story:'伝令塔には、宛先の先頭の印で手紙を送り分ける道しるべがあります。重なる道しるべから、最も詳しいものを選びましょう。'};
-export const prefixRoutes={default:{prefix:'',name:'どこにもより詳しい道がないとき',next:'港'},one:{prefix:'1',name:'１ではじまる宛先',next:'森'},three:{prefix:'101',name:'１０１ではじまる宛先',next:'丘'},four:{prefix:'1011',name:'１０１１ではじまる宛先',next:'泉'}};
+export const prefixRoutes={default:{prefix:'',name:'どこにもより詳しい道がないとき',next:'港'},one:{prefix:'1',name:'1ではじまる宛先',next:'森'},three:{prefix:'101',name:'101ではじまる宛先',next:'丘'},four:{prefix:'1011',name:'1011ではじまる宛先',next:'泉'}};
 export const prefixCases={hill:{name:'丘の近く',bits:'10101100'},spring:{name:'泉の近く',bits:'10110101'},forest:{name:'森の近く',bits:'10001000'},harbor:{name:'その他の場所',bits:'00110101'}};
-export function matchingRoutes(bits){if(typeof bits!=='string'||!/^[01]{8}$/.test(bits))throw new RangeError('宛先は８つの印です。');return Object.keys(prefixRoutes).filter(id=>bits.startsWith(prefixRoutes[id].prefix));}
+export function matchingRoutes(bits){if(typeof bits!=='string'||!/^[01]{8}$/.test(bits))throw new RangeError('宛先は8つの印です。');return Object.keys(prefixRoutes).filter(id=>bits.startsWith(prefixRoutes[id].prefix));}
 export function longestRoute(bits){return matchingRoutes(bits).reduce((best,id)=>prefixRoutes[id].prefix.length>prefixRoutes[best].prefix.length?id:best,'default');}
 export const ipPrefixCases={west:{address:'192.0.2.129',lastBits:'10000001'},east:{address:'192.0.2.193',lastBits:'11000001'},other:{address:'198.51.100.3',lastBits:'00000011'}};
 export const ipPrefixRoutes={default:{label:'0.0.0.0/0',next:'港'},net:{label:'192.0.2.0/24',next:'森'},half:{label:'192.0.2.128/25',next:'丘'},quarter:{label:'192.0.2.192/26',next:'泉'}};

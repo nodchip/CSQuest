@@ -38,7 +38,7 @@ test('the archive examples show distinct longest answers, repeats, and the space
  assert.match(runCommonTrace([0,1]).lines[2],/AC。$/);
  assert.deepEqual(compareCommonWork('ABCD','WXYZ',false),{length:0,calls:139,reused:0});
  assert.deepEqual(compareCommonWork('ABCD','WXYZ',true),{length:0,calls:33,reused:9});
- assert.match(runCommonMemory([0,1,2]).lines.at(-1),/56マス.*２行 14 マス/);
+ assert.match(runCommonMemory([0,1,2]).lines.at(-1),/56マス.*2行 14 マス/);
 });
 
 test('trial and quest progression agree for every combination of cards',()=>{

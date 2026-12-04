@@ -1,5 +1,5 @@
-export const continuousLevel={id:'ruin-continuous-uniform',number:'428',kind:'continuous-uniform',name:'光の落ちる長い道',tag:'連続一様分布と累積確率',title:'光の範囲を調べよう',story:'光は長さ４の道のどこかに落ちます。同じ長さの範囲には同じ確率で落ちる模型で、範囲や一点を比べましょう。'};
-export const continuousCases={middle:{name:'１から３まで',lo:1,hi:3},point:{name:'２ちょうど',lo:2,hi:2},end:{name:'３から４まで',lo:3,hi:4}};
+export const continuousLevel={id:'ruin-continuous-uniform',number:'428',kind:'continuous-uniform',name:'光の落ちる長い道',tag:'連続一様分布と累積確率',title:'光の範囲を調べよう',story:'光は長さ4の道のどこかに落ちます。同じ長さの範囲には同じ確率で落ちる模型で、範囲や一点を比べましょう。'};
+export const continuousCases={middle:{name:'1から3まで',lo:1,hi:3},point:{name:'2ちょうど',lo:2,hi:2},end:{name:'3から4まで',lo:3,hi:4}};
 export function uniformCdf(x){if(typeof x!=='number'||!Number.isFinite(x))throw new RangeError('位置が不正です');return Math.max(0,Math.min(1,x/4));}
 export function uniformInterval(lo,hi){if(!Number.isInteger(lo)||!Number.isInteger(hi)||lo<0||hi>4||lo>hi)throw new RangeError('範囲が不正です');return uniformCdf(hi)-uniformCdf(lo);}
 export function createContinuousTrial(){return {lo:null,hi:null,answer:null,done:false};}

@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=wovenFrequencyBands;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.bands.run([trials.bands.answer].flat()).plot.rows.map(r=>r[2]),["全画素へ128","左右の大きな濃淡、振れ幅32","隣で明暗が交互、振れ幅24"]);
- assert.deepEqual(trials.implement.run([trials.implement.answer].flat()).plot.rows.map(r=>r[2]),["同じ明るさだけの絵では出力が０","対は一緒に残すか一緒に捨てる","低域と高域を足すと元の濃淡が戻る"]);
+ assert.deepEqual(trials.implement.run([trials.implement.answer].flat()).plot.rows.map(r=>r[2]),["同じ明るさだけの絵では出力が0","対は一緒に残すか一緒に捨てる","低域と高域を足すと元の濃淡が戻る"]);
  assert.deepEqual(trials.evaluate.run([trials.evaluate.answer].flat()).plot.rows.map(r=>r[2]),["消える","残る","境界とノイズが両方残る場合がある"]);
 });
 

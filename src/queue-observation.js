@@ -1,4 +1,4 @@
-export const queueObservationLevel={id:'forest-queue-observation',number:'994',kind:'queue-observation',name:'伝令所の観測記録',tag:'待ち行列・有限時間の観測',title:'６刻の記録を調べよう',story:'依頼993の伝令所で、記録係が６刻の手紙の出入りを調べています。'};
+export const queueObservationLevel={id:'forest-queue-observation',number:'994',kind:'queue-observation',name:'伝令所の観測記録',tag:'待ち行列・有限時間の観測',title:'6刻の記録を調べよう',story:'依頼993の伝令所で、記録係が6刻の手紙の出入りを調べています。'};
 // Arrivals and service durations are a fixed teaching trace, not samples from M/M/1.
 export const queueJobs=[{id:'甲',arrival:0,service:2},{id:'乙',arrival:1,service:1},{id:'丙',arrival:2,service:2},{id:'丁',arrival:4,service:2}];
 export function observeQueue(){

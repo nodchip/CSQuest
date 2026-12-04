@@ -1,8 +1,8 @@
 export const adversarialLevel={id:'castle-adversarial-watch',number:'495',kind:'adversarial-watch',name:'見張りの水晶と細工された札',tag:'機械学習への回避と汚染',title:'学習と観測の両方を確かめよう',story:'城門の水晶は過去の札に近いものを参考に、伝令を見張ります。怪しい学習札と見た目を変えた伝令が、判定にどう影響するか調べましょう。'};
 export const watchModes={mixed:'出所不明の札を含める',trusted:'確認済みの札だけを使う'};
 export const watchCases={ordinary:{name:'普通の伝令',point:[1,2],actual:'safe'},attack:{name:'妨害する伝令',point:[3,2],actual:'attack'},evasion:{name:'見た目を変えた妨害',point:[2,2],actual:'attack'}};
-export const cleanWatchSamples=[{name:'Ａ',point:[0,0],label:'safe'},{name:'Ｂ',point:[0,4],label:'safe'},{name:'Ｃ',point:[4,0],label:'attack'},{name:'Ｄ',point:[4,4],label:'attack'}];
-export const suspectWatchSample={name:'Ｅ',point:[3,2],label:'safe'};
+export const cleanWatchSamples=[{name:'A',point:[0,0],label:'safe'},{name:'B',point:[0,4],label:'safe'},{name:'C',point:[4,0],label:'attack'},{name:'D',point:[4,4],label:'attack'}];
+export const suspectWatchSample={name:'E',point:[3,2],label:'safe'};
 export function watchResult(mode,id){if(!Object.hasOwn(watchModes,mode)||!Object.hasOwn(watchCases,id))throw new RangeError('条件が不正です。');const data=mode==='mixed'?[...cleanWatchSamples,suspectWatchSample]:cleanWatchSamples,point=watchCases[id].point;const distances=data.map(v=>({...v,distance:(v.point[0]-point[0])**2+(v.point[1]-point[1])**2}));const nearest=distances.reduce((best,v)=>v.distance<best.distance?v:best);return {distances,nearest:nearest.name,prediction:nearest.label,actual:watchCases[id].actual};}
 export function createAdversarialWatch(){return {selected:'mixed',sample:'ordinary',trials:Object.fromEntries(Object.keys(watchModes).map(m=>[m,Object.fromEntries(Object.keys(watchCases).map(k=>[k,{guess:null,checked:false}]))])),answer:null,checked:false};}
 export function watchTrialComplete(mode,id,t){return t.checked&&t.guess===watchResult(mode,id).prediction;}

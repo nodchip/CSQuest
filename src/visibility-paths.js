@@ -1,4 +1,4 @@
-export const visibilityPathsLevel={id:'ruin-visibility-paths',number:'641',kind:'visibility-paths',name:'二つの道で見る遺跡',tag:'描画方法と交差判定',title:'朱と青の旗を映し出そう',story:'遺跡の見張り窓に、重なった２枚の旗を映します。物体から窓へ描く方法と、窓から視線を伸ばす方法の両方を試しましょう。'};
+export const visibilityPathsLevel={id:'ruin-visibility-paths',number:'641',kind:'visibility-paths',name:'二つの道で見る遺跡',tag:'描画方法と交差判定',title:'朱と青の旗を映し出そう',story:'遺跡の見張り窓に、重なった2枚の旗を映します。物体から窓へ描く方法と、窓から視線を伸ばす方法の両方を試しましょう。'};
 export const visibilitySamples=[-0.6,-0.2,0.2,0.6];
 export const visibilityRequired=['raster,0,0','ray,0,0','raster,1,0','ray,1,0','raster,0,1','ray,0,1'];
 export const visibilityMethods=['raster','ray'];

@@ -1,4 +1,4 @@
-export const floatingReductionLevel={id:'forge-floating-reduction',number:'444',kind:'floating-reduction',name:'精霊と大きさの違う魔石',tag:'浮動小数点・並列集約',title:'魔石を足す順番を比べよう',story:'二人の精霊が３つの魔石の力を集めます。先にどの二つを足すかで結果が変わるか調べましょう。'};
+export const floatingReductionLevel={id:'forge-floating-reduction',number:'444',kind:'floating-reduction',name:'精霊と大きさの違う魔石',tag:'浮動小数点・並列集約',title:'魔石を足す順番を比べよう',story:'二人の精霊が3つの魔石の力を集めます。先にどの二つを足すかで結果が変わるか調べましょう。'};
 export const floatingReductionCases={small:{name:'小さな桁の差',values:['10000','-10000','1']},large:{name:'大きな桁の差',values:['10000000000000000','-10000000000000000','1']}};
 export const floatingReductionPairs={AB:[0,1,2],AC:[0,2,1],BC:[1,2,0]};
 export function floatingReductionResult(id,pair){const c=floatingReductionCases[id],indices=floatingReductionPairs[pair];if(!c||!indices)throw new RangeError('魔石か組合せが不正です');const n=c.values.map(Number),[a,b,last]=indices,partial=n[a]+n[b],result=partial+n[last],exact=c.values.map(BigInt).reduce((x,y)=>x+y,0n);return {partial,result,exact:String(exact),indices};}

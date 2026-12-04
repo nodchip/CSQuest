@@ -1,4 +1,4 @@
-export const modelCheckLevel={id:'workshop-state-explorer',number:'1288',kind:'state-explorer',name:'二人の作業を調べ尽くす',tag:'並行処理と状態探索',title:'どんな順番があり得る？',story:'二人の精霊が灯りの数を１ずつ増やします。実際に一度だけ動かす代わりに、可能な状態をたどって結果を調べましょう。'};
+export const modelCheckLevel={id:'workshop-state-explorer',number:'1288',kind:'state-explorer',name:'二人の作業を調べ尽くす',tag:'並行処理と状態探索',title:'どんな順番があり得る？',story:'二人の精霊が灯りの数を1ずつ増やします。実際に一度だけ動かす代わりに、可能な状態をたどって結果を調べましょう。'};
 export const modelCheckModes={plain:'鍵なし',locked:'同じ鍵で守る'};
 function initial(){return {pc:[0,0],value:0,read:[null,null],lock:null};}
 function key(s){return JSON.stringify([s.pc,s.value,s.read,s.lock]);}

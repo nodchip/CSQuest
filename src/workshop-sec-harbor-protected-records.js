@@ -16,7 +16,7 @@ const sources=measurement('舟の係と掲示の係で、止まったという�
   const count={one:1,two:2,three:3}[range];
   return [...published.slice(0,count).map((line,i)=>['帳面'+(i+1),line]),
    ['推測できること',['掲示を書き直した時刻だけがある','二件の関係は、時計のずれを確認するまで分からない',
-    '鐘で時刻を揃えると同じ頃だが、原因までは分からない'][count-1]]];
+    '鐘で時刻をそろえると同じ頃だが、原因までは分からない'][count-1]]];
  },[{range:'one'},{range:'two'},{range:'three'}]);
 
 const records=[
@@ -44,15 +44,15 @@ const archive=[
  {name:'西の掲示の帳面',approved:true,lines:['09:14　案内の札を替える']},
  {name:'旅人の個人帳',approved:false,lines:[]},
 ];
-const allowed=measurement('港から、東と西の掲示で「再開する」と残した行を探してほしいと言われました。許しの札を照らしてから、どの帳面か確かめよう。',
- [['item','調べる棚の入口',{east:'東の掲示の帳面',west:'西の掲示の帳面',other:'旅人の個人帳'}]],
+const allowed=measurement('東と西の掲示係から、帳面の写しを調べる許可をもらいました。どの帳面まで読めるか、先に確かめましょう。',
+ [['item','調べたい帳面',{east:'東の掲示の帳面',west:'西の掲示の帳面',other:'旅人の個人帳'}]],
  ({item})=>{
   const {approved,lines}=archive[{east:0,west:1,other:2}[item]];
-  return approved? [['許しの札','掲示の帳面なので読める'],['読んだ行',lines.length+'行']]
-   :[['許しの札','調べる許しがない'],['読んだ行','0行']];
+  return approved? [['調べる許可','掲示係の帳面なので読める'],['読んだ行',lines.length+'行']]
+   :[['調べる許可','調べる許可がない'],['読んだ行','0行']];
  },[{item:'east'},{item:'west'},{item:'other'}]);
-const locate=measurement('印が合った読み取り用の写しを開きました。許された帳面だけで、舟の案内を再開した一行を探そう。',
- [['place','読み取る範囲',{west:'西の掲示だけ',all:'東と西の掲示'}]],
+const locate=measurement('係が原本と同じ内容だと確かめた写しを使います。許可された帳面から「再開」と書かれた行を探し、時刻を控えましょう。',
+ [['place','調べる帳面',{west:'西の掲示だけ',all:'東と西の掲示'}]],
  ({place})=>{
   const covered=archive.filter(({approved},index)=>approved&&(place==='all'||index===1));
   const found=covered.flatMap(({name,lines})=>lines.flatMap((line,index)=>line.includes('再開')?[name+'の'+(index+1)+'行目：'+line]:[]));

@@ -1,6 +1,6 @@
 import {areaLightSamples,areaLightBlocked,areaLightCases} from './area-light.js';
-export const lightEstimatorLevel={id:'ruin-light-estimator',number:'733',kind:'light-estimator',name:'影の縁を見積もる',tag:'標本抽出と推定',title:'少ない光の道から考える',story:'前の祭壇では５つの光点を調べました。少ない道だけを調べるとき、選び方が見積もりにどう影響するか試しましょう。'};
-export const estimatorMethods={uniform:'５点から等確率',center:'中央だけ'};export const estimatorCounts=[1,2];
+export const lightEstimatorLevel={id:'ruin-light-estimator',number:'733',kind:'light-estimator',name:'影の縁を見積もる',tag:'標本抽出と推定',title:'少ない光の道から考える',story:'前の祭壇では5つの光点を調べました。少ない道だけを調べるとき、選び方が見積もりにどう影響するか試しましょう。'};
+export const estimatorMethods={uniform:'5点から等確率',center:'中央だけ'};export const estimatorCounts=[1,2];
 export function estimatorVisible(i){if(!Number.isInteger(i)||i<0||i>=areaLightSamples.length)throw new RangeError('光点が不正です。');return Number(!areaLightBlocked(areaLightCases.partial.x,areaLightSamples[i]));}
 export function estimatorDistribution(method,n){if(!Object.hasOwn(estimatorMethods,method)||!estimatorCounts.includes(n))throw new RangeError('標本条件が不正です。');const indices=method==='uniform'?[0,1,2,3,4]:[2],outcomes=n===1?indices.map(i=>estimatorVisible(i)):indices.flatMap(i=>indices.map(j=>(estimatorVisible(i)+estimatorVisible(j))/2)),values=[...new Set(outcomes)].sort((a,b)=>a-b),hist=values.map(value=>({value,count:outcomes.filter(x=>x===value).length})),mean=outcomes.reduce((a,b)=>a+b,0)/outcomes.length,variance=outcomes.reduce((a,b)=>a+(b-mean)**2,0)/outcomes.length;return {outcomes,hist,mean,variance};}
 export function estimatorCreate(){return {method:'uniform',count:1,seenPoints:[],seen:[],answer:'',checked:false};}

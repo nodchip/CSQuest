@@ -1,7 +1,7 @@
 export const workGrowthLevel={id:'archive-work-growth',number:'334',kind:'work-growth',name:'増える作業と六つの道具',tag:'作業の増え方',title:'石が増えたときの作業を予測しよう',story:'鑑定士は石を調べる六つの道具を比べています。石が増えたとき、それぞれ何回動くか予想しましょう。'};
-export const workGrowthCases={linear:{name:'石を一つずつ調べる',description:'石１個につき１回調べます。',growth:'double'},pairs:{name:'二つの列を照合する',description:'同じ個数の二つの列で、左の各石と右の各石のすべての組を１回ずつ調べます。',growth:'fourfold'},halve:{name:'半分ずつ絞る',description:'候補を半分にし、１個になるまでの回数を数えます。個数は２のべきに限定します。',growth:'plusone'}};
+export const workGrowthCases={linear:{name:'石を一つずつ調べる',description:'石1個につき1回調べます。',growth:'double'},pairs:{name:'二つの列を照合する',description:'同じ個数の二つの列で、左の各石と右の各石のすべての組を1回ずつ調べます。',growth:'fourfold'},halve:{name:'半分ずつ絞る',description:'候補を半分にし、1個になるまでの回数を数えます。個数は2のべきに限定します。',growth:'plusone'}};
 export const workGrowthNumbers=[2,3,4,8,16,64];
-export const extraGrowthCases={constant:{name:'決まった棚を一度見る',description:'石の個数によらず、指定された番号の棚を１回だけ参照します。'},subsets:{name:'石の組をすべて調べる',description:'石を使う・使わないを選び、空の組も含めた全部分集合を１回ずつ調べます。'},permutations:{name:'石の並べ方をすべて調べる',description:'異なる石を１列に並べるすべての順序を１回ずつ調べます。'}};
+export const extraGrowthCases={constant:{name:'決まった棚を一度見る',description:'石の個数によらず、指定された番号の棚を1回だけ参照します。'},subsets:{name:'石の組をすべて調べる',description:'石を使う・使わないを選び、空の組も含めた全部分集合を1回ずつ調べます。'},permutations:{name:'石の並べ方をすべて調べる',description:'異なる石を1列に並べるすべての順序を1回ずつ調べます。'}};
 export const extraGrowthNumbers=[1,3,4,6,8,16,24];
 export const growthScaleSizes=[4,8,16,32];
 export function growthScale(n){

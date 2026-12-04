@@ -49,7 +49,7 @@ async page=>{
    await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('route order was lost');
    await answer([0]);
-   if(!(await p.locator('#new-status').innerText()).includes('費用は１＋２＋１＝４'))throw Error('wrong route order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('費用は1＋2＋1＝4'))throw Error('wrong route order accepted');
    await choice(1).click();
    await answer([1]);
    for(const index of [0,2,1])await answer([index]);

@@ -11,7 +11,7 @@ test('門は入力を無視し、元の機械の停止に応じて受理する',
  }
  assert.throws(()=>reductionTrace('full','early','0',3),RangeError);assert.throws(()=>reductionTrace('cutoff','late','0',3),RangeError);
 });
-test('６観察と仮定の判定器の両結果と帰着の向きが必要',()=>{
+test('6観察と仮定の判定器の両結果と帰着の向きが必要',()=>{
  const s=createEmptinessReduction();s.observed=[...reductionRequired];s.empty='not-halt';s.nonempty='halt';s.direction='construct';assert.equal(emptinessReductionComplete(s),false);s.checked=true;assert.equal(emptinessReductionComplete(s),true);
  const r=restoreEmptinessReduction(s);r.observed.pop();assert.equal(s.observed.length,6);
  for(const p of [{steps:3},{mode:'bad'},{probe:'2'},{observed:['full,early,0,3']},{observed:['full,early,0,2','full,early,0,2']},{empty:'bad'},{checked:1}])assert.throws(()=>restoreEmptinessReduction({...s,...p}),RangeError);

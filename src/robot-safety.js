@@ -1,8 +1,8 @@
 export const robotSafetyLevel={id:'workshop-robot-safety',number:'395',kind:'robot-safety',name:'人が通る広場',tag:'ロボットの安全と検知',title:'自動人形の通り道を守ろう',story:'広場で運搬する自動人形を試します。人を見つけてから止まるまでの距離と、見通せない場合の判断を比べましょう。'};
-export const robotSpeeds={fast:'速い（毎秒２単位）',slow:'遅い（毎秒１単位）'};
+export const robotSpeeds={fast:'速い（毎秒2単位）',slow:'遅い（毎秒1単位）'};
 export const robotViews={clear:'見通せる',blocked:'センサーが遮られている'};
 export const robotPolicies={stop:'遮蔽時は発進しない',proceed:'遮蔽時も発進する'};
-export const robotMasses={heavy:{name:'荷物あり・質量２',mass:2},light:{name:'荷物なし・質量１',mass:1}};
+export const robotMasses={heavy:{name:'荷物あり・質量2',mass:2},light:{name:'荷物なし・質量1',mass:1}};
 export function robotSafetyOutcome(speed,view,policy,load='heavy'){if(!Object.hasOwn(robotSpeeds,speed)||!Object.hasOwn(robotViews,view)||!Object.hasOwn(robotPolicies,policy)||!Object.hasOwn(robotMasses,load))throw new RangeError('条件が不正です');if(view==='blocked')return {status:policy==='stop'?'hold':'unknown',distance:null};const v=speed==='fast'?2:1,acceleration=2/robotMasses[load].mass,distance=v+v*v/(2*acceleration);return {status:distance<3?'stopped':distance===3?'boundary':'contact',distance};}
 export function createRobotSafety(){return {speed:'fast',view:'clear',policy:'stop',load:'heavy',observed:[],answer:null,checked:false};}
 export function observeRobotSafety(s){const key=`${s.load}:${s.speed}:${s.view}:${s.policy}`;return {...s,observed:s.observed.includes(key)?[...s.observed]:[...s.observed,key],checked:false};}

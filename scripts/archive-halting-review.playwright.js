@@ -48,7 +48,7 @@ async page=>{
    if(!(await report.innerText()).includes('同じ組 (d, d)'))throw Error('self-input witness missing');
    await check();
    await choose([1,2,3]);await trial.click();
-   if(!(await report.innerText()).includes('２手目はまだ実行中。５手目には停止'))throw Error('cutoff witness missing');
+   if(!(await report.innerText()).includes('2手目はまだ実行中。5手目には停止'))throw Error('cutoff witness missing');
    await check();
    await choose([1,0,2]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('brief selection not restored');

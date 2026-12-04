@@ -7,12 +7,12 @@ export function withException(broken){
   if(!(error instanceof RangeError))throw error;
   log.push('問題を知らせる');
  }finally{
-  log.push('片付ける');
+  log.push('片づける');
  }
  return log.join(' → ');
 }
 const exception={
- caption:'途中で例外が出ても、片付けを行う',
+ caption:'途中で例外が出ても、片づけを行う',
  columns:['札の状態','実行した順番'],
  rows:[['普通の札',withException(false)],['破れた札',withException(true)]],
 };
@@ -39,7 +39,7 @@ const comparison={
  caption:'後の処理へ何を渡すか、いつ処理するかを区別する',
  columns:['仕組み','この例で変わること'],
  rows:[
-  ['例外','異常を知らせる処理へ移り、片付けを行う'],
+  ['例外','異常を知らせる処理へ移り、片づけを行う'],
   ['継続','同じ残りの処理へ別の値を渡して先へ進む。その間の記録は残る'],
   ['Optionの連鎖','値の有無に応じて次の処理を呼ぶかを決める'],
  ],
@@ -52,13 +52,13 @@ function step(choices,answer,feedback,plot){
 }
 export const workshopRestartedRoutesTrials={
  exception:step([
-  '札が破れていても記録し、片付けを省きます。',
-  '札が破れていれば知らせ、記録をせず、どちらの場合も片付けます。',
-  '破れた札は知らせますが、片付けるのは普通の札だけです。',
+  '札が破れていても記録し、片づけを省きます。',
+  '札が破れていれば知らせ、記録をせず、どちらの場合も片づけます。',
+  '破れた札は知らせますが、片づけるのは普通の札だけです。',
  ],1,[
   '例外が出た時点で、続きの記録処理から知らせる処理へ移ります。',
-  '通常と異常の両方で、片付ける処理を通ることを確認できました。',
-  '例外が出た経路でも、最後の片付けが必要です。',
+  '通常と異常の両方で、片づける処理を通ることを確認できました。',
+  '例外が出た経路でも、最後の片づけが必要です。',
  ],exception),
  continuation:step([
   '受け取った値に10を足し、最初11、再開で14と17を順に記録します。',

@@ -33,7 +33,7 @@ test('不足がない村を選び、空の必需品では候補全体を返す',
  assert.equal(runQueryDivision([2]).ok,false);
 });
 
-test('依頼の６ステップで正しい札だけを受理する',()=>{
+test('依頼の6ステップで正しい札だけを受理する',()=>{
  const id='valley-query-cards',steps=newEntrances[id].scenarios;
  const trials=[runQueryJoin,runQueryProjection,choice=>runQuerySet(choice,1),choice=>runQuerySet(choice,2),choice=>runQuerySet(choice,3),runQueryDivision];
  assert.equal(steps.length,trials.length);

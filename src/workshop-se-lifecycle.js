@@ -29,7 +29,7 @@ const version=measurement('案内箱の印はいま1.4.2です。手直し、今
  Object.keys(edits).map(change=>({change})));
 const share=measurement('仲間の工房も同じ箱を作っています。小さい手直しを合わせた版と、前の頼み方を変える箱をどう渡すか、札を見比べよう。',
  [['change','仲間に持って行く箱',{small:'今までの頼み方を保つ小さな手直し',large:'古い頼み方を変える案内箱',trial:'まだ出来上がる前と印を付けた箱'}]],
- ({change})=>[['渡した後に確かめること',{small:'共通の控えへすぐに合わせ、揃えた版で試す',
+ ({change})=>[['渡した後に確かめること',{small:'共通の控えへすぐに合わせ、そろえた版で試す',
   large:'以前の頼み方を残せるか調べ、内部の小さな直しと分ける',
   trial:'今は試しの箱。前の頼み方が保たれるかは別に調べる'}[change]]],
  [{change:'small'},{change:'large'},{change:'trial'}]);

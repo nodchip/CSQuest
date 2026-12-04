@@ -1,5 +1,5 @@
-export const scaledSpeedupLevel={id:'forge-scaled-speedup',number:'1052',kind:'scaled-speedup',name:'人数で広がる採掘',tag:'Gustafson の法則',title:'同じ仕事で速さを比べる',story:'精霊たちが鉱石の採掘を始めます。人数に合わせて鉱石を増やし、同じ鉱石を１人で採る場合と比べましょう。'};
-export const scaledPreparations=[1,2,4],scaledBatches=[2,4],scaledWorkers=[1,2,4,8],scaledModes={fixed:'全体を８箱に固定',scaled:'１人あたり１箱に固定'};
+export const scaledSpeedupLevel={id:'forge-scaled-speedup',number:'1052',kind:'scaled-speedup',name:'人数で広がる採掘',tag:'Gustafson の法則',title:'同じ仕事で速さを比べる',story:'精霊たちが鉱石の採掘を始めます。人数に合わせて鉱石を増やし、同じ鉱石を1人で採る場合と比べましょう。'};
+export const scaledPreparations=[1,2,4],scaledBatches=[2,4],scaledWorkers=[1,2,4,8],scaledModes={fixed:'全体を8箱に固定',scaled:'1人あたり1箱に固定'};
 export function scaledCalculate(mode,preparation,batch,workers){
  if(!Object.hasOwn(scaledModes,mode)||!scaledPreparations.includes(preparation)||!scaledBatches.includes(batch)||!scaledWorkers.includes(workers))throw new RangeError('採掘計画が不正です。');
  const boxes=mode==='fixed'?8:workers,one=preparation+batch*boxes,many=preparation+batch*boxes/workers;

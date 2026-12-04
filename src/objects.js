@@ -1,7 +1,7 @@
 export const objectsLevel={id:'lantern-spirits',number:'65',kind:'objects',name:'灯りの精霊と共通の合図',tag:'オブジェクトと動的ディスパッチ',title:'三人の精霊に合図しよう',story:'工房には同じ合図を受け取る灯りの精霊がいます。種類による光の違いと、一人ずつの力を確かめましょう。'};
 export const spiritTypes={ember:{name:'火の精霊',color:'red'},moon:{name:'月の精霊',color:'blue'}};
-export const spiritNames={a:'火の精霊Ａ',b:'火の精霊Ｂ',c:'月の精霊Ｃ'};
-export const spiritAnswers={red:'赤く光る',blue:'青く光る',empty:'力がなく光らない',one:'力が１になる'};
+export const spiritNames={a:'火の精霊A',b:'火の精霊B',c:'月の精霊C'};
+export const spiritAnswers={red:'赤く光る',blue:'青く光る',empty:'力がなく光らない',one:'力が1になる'};
 export const objectCases={dispatch:{name:'同じ合図と異なる種類',initial:{a:{type:'ember',charge:1},b:{type:'ember',charge:0},c:{type:'moon',charge:1}},steps:[{target:'a',method:'shine'},{target:'c',method:'shine'}]},state:{name:'同じ種類と別々の力',initial:{a:{type:'ember',charge:0},b:{type:'ember',charge:0},c:{type:'moon',charge:0}},steps:[{target:'a',method:'recharge'},{target:'b',method:'shine'},{target:'a',method:'shine'}]}};
 export function spiritMethod(objects,target,method){
   if(!Object.hasOwn(objects,target)||!['shine','recharge'].includes(method))throw new RangeError('操作できません。');const spirit=objects[target];

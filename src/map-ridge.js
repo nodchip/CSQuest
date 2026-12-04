@@ -1,4 +1,4 @@
-export const mapRidgeLevel={id:'crystal-map-ridge',number:'435',kind:'map-ridge',name:'水晶の推定と事前の重み',tag:'最大事後推定・正則化',title:'記録と事前の重みを比べよう',story:'鑑定士は２回の測定値から、水晶の未知の係数を推定します。'};
+export const mapRidgeLevel={id:'crystal-map-ridge',number:'435',kind:'map-ridge',name:'水晶の推定と事前の重み',tag:'最大事後推定・正則化',title:'記録と事前の重みを比べよう',story:'鑑定士は2回の測定値から、水晶の未知の係数を推定します。'};
 export const ridgeLambdas=[0,2,6];
 export const ridgeCandidates=[0,0.5,1,2];
 export function ridgeScore(lambda,theta){if(!ridgeLambdas.includes(lambda)||!ridgeCandidates.includes(theta))throw new RangeError('重みか候補が不正です');const residual=2*(2-theta)**2,penalty=lambda*theta**2;return {residual,penalty,total:residual+penalty};}

@@ -1,4 +1,4 @@
-export const confidenceLevel={id:'village-confidence-interval',number:'433',kind:'confidence-interval',name:'薬草の標本と信頼区間',tag:'標本抽出・信頼区間',title:'区間の当たり方を調べよう',story:'薬師が薬草の長さを２本ずつ調べ、平均の推定にどれほど幅が必要か確かめます。'};
+export const confidenceLevel={id:'village-confidence-interval',number:'433',kind:'confidence-interval',name:'薬草の標本と信頼区間',tag:'標本抽出・信頼区間',title:'区間の当たり方を調べよう',story:'薬師が薬草の長さを2本ずつ調べ、平均の推定にどれほど幅が必要か確かめます。'};
 // The assumed population is a location family: theta plus these four offsets.
 export const confidenceOffsets=[-1.5,-0.5,0.5,1.5];
 export const confidenceWidths=[0.5,1];

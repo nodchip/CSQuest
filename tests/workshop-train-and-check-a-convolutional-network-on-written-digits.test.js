@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=SmallDigitNetwork;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
- assert.deepEqual(trials.network.run([trials.network.answer].flat()).plot.rows.map(r=>r[2]),["6×6×8","3×3×8","３・５・８の確率"]);
+ assert.deepEqual(trials.network.run([trials.network.answer].flat()).plot.rows.map(r=>r[2]),["6×6×8","3×3×8","3・5・8の確率"]);
  assert.deepEqual(trials.fit.run([trials.fit.answer].flat()).plot.rows.map(r=>r[2]),["正解との差で重みを変える","重みを固定して予測を比べる"]);
  assert.deepEqual(trials.result.run([trials.result.answer].flat()).plot.rows.map(r=>r[3]),["24","30","30"]);
 });

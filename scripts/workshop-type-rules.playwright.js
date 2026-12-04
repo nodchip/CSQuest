@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-type-rules.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("返す札と渡す札の種類を揃えておけば、途中で困った箇所が分かるね。束の終わりの印も忘れずに付けよう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("返す札と渡す札の種類をそろえておけば、途中で困った箇所が分かるね。束の終わりの印も忘れずに付けよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

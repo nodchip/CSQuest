@@ -9,9 +9,9 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=cryptographyMathTools;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["６を５で割った余り１","９の余り４","12の余り２"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["3＋1","3","行列式は −1。法５で４になり、０ではない"]);
- assert.deepEqual(trials.apply.run([trials.apply.answer].flat()).plot.rows.map(r=>r[1]),["１の確率は６分の１","84÷30の余り24、30÷24の余り６、24÷６の余り０","長さを割って残りを比べる方法では、最初の長さで割る回数がどう増えるかを見る。物差しの候補を一つずつ試す場合とは違う"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["6を5で割った余り1","9の余り4","12の余り2"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["3＋1","3","行列式は −1。法5で4になり、0ではない"]);
+ assert.deepEqual(trials.apply.run([trials.apply.answer].flat()).plot.rows.map(r=>r[1]),["1の確率は6分の1","84÷30の余り24、30÷24の余り6、24÷6の余り0","長さを割って残りを比べる方法では、最初の長さで割る回数がどう増えるかを見る。物差しの候補を一つずつ試す場合とは違う"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -22,7 +22,7 @@ export function robotTopicsAct(s,action){
   if(s.depth===2&&s.queue.length===2&&s.queue[0].value==='near'&&s.queue[1].value==='clear')mark('depth2');
   n.last=n.queue.shift();n.report={kind:'poll',value:n.last.value,age:s.clock-n.last.at};if(n.last.value==='near')mark('matched');message='移動係が一番古い知らせを読みました。';
  }
- else if(action==='tick'){n.clock++;n.report=null;message='１刻進みました。観測の鮮度を確認しましょう。';}
+ else if(action==='tick'){n.clock++;n.report=null;message='1刻進みました。観測の鮮度を確認しましょう。';}
  else if(action==='move'){
   const age=s.last?s.clock-s.last.at:null;
   if(!s.last||age>1){if(s.last&&age>1)mark('stale');n.report={kind:'move',result:'stale',age};message='新しい観測がないため、進む指示を出しません。';}

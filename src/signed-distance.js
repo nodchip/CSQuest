@@ -4,7 +4,7 @@ import {tetraCreate,tetraRestore} from './tetra-surface.js';
 import {contourCreate,contourRestore} from './contour-cell.js';
 export const distanceLevel={id:'ruin-signed-distance',number:'723',kind:'signed-distance',name:'境界までの距離',tag:'符号付き距離場',title:'封印の境界を探る',story:'円形の封印からの距離を調べ、内側・境界・外側を見分けましょう。'};
 export const distancePoints=Array.from({length:25},(_,i)=>({x:i%5-2,y:2-Math.floor(i/5)}));
-export const distanceCases={inside:'内側（負）',boundary:'円周（０）',outside:'外側（正）'};
+export const distanceCases={inside:'内側（負）',boundary:'円周（0）',outside:'外側（正）'};
 export function signedDistance(x,y){return Math.hypot(x,y)-2;}
 export function implicitValue(x,y){return x*x+y*y-4;}
 export function distanceExpected(id){if(!Object.hasOwn(distanceCases,id))throw new RangeError('未知の条件です。');return distancePoints.flatMap(({x,y},i)=>{const n=x*x+y*y;return (id==='inside'?n<4:id==='boundary'?n===4:n>4)?[i]:[];});}

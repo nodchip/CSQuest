@@ -1,6 +1,6 @@
 import {herbNames,orderInventoryCases,orderInventoryReplayCase} from './order-inventory.js';
 export const orderProgramLevel={id:'village-order-program',number:'1127',kind:'order-program',name:'薬師の自動受付',tag:'条件分岐・繰り返し・試験',title:'注文を処理する手順を組み立てる',story:'薬師が毎回手で行っていた注文の処理を、精霊が繰り返せる手順にします。札を選び、複数の注文で試しましょう。'};
-export const orderProgramOptions={positive:{take:'１個渡して数を１減らす',empty:'在庫切れを知らせる'},zero:{empty:'在庫切れを知らせる',take:'１個渡して数を１減らす'},missing:{missing:'未登録として確認する',empty:'在庫切れを知らせる'},advance:{next:'次の注文に進む',stay:'同じ注文にとどまる'}};
+export const orderProgramOptions={positive:{take:'1個渡して数を1減らす',empty:'在庫切れを知らせる'},zero:{empty:'在庫切れを知らせる',take:'1個渡して数を1減らす'},missing:{missing:'未登録として確認する',empty:'在庫切れを知らせる'},advance:{next:'次の注文に進む',stay:'同じ注文にとどまる'}};
 const expected={mixed:{results:['take','take','empty'],stock:{sun:0,moon:0}},missing:{results:['empty','missing','empty'],stock:{sun:2,moon:0}},empty:{results:[],stock:{sun:1,moon:1}}};
 function validProgram(p){return p&&Object.entries(orderProgramOptions).every(([k,v])=>Object.hasOwn(v,p[k]));}
 function simulate(program,c){
@@ -21,10 +21,10 @@ export function orderProgramLabEdit(lab,action,value){
  if(action==='append'&&Object.hasOwn(herbNames,value)&&lab.orders.length<4)lab.orders.push(value);
  else if(action==='remove'&&lab.orders.length)lab.orders.pop();
  else if(action==='stock'&&value&&Object.hasOwn(herbNames,value.key)&&['missing','0','1','2'].includes(value.amount)){if(value.amount==='missing')delete lab.stock[value.key];else lab.stock[value.key]=Number(value.amount);}
- else throw new RangeError('注文は４件までです。操作を確認しましょう。');
+ else throw new RangeError('注文は4件までです。操作を確認しましょう。');
  lab.frame=null;lab.touched=true;
 }
-export function orderProgramLabSave(lab){if(lab.suite.length>=6)throw new RangeError('試験は６件までです。');orderInventoryReplayCase(lab,[]);lab.suite.push({orders:[...lab.orders],stock:{...lab.stock}});lab.suiteRun=false;lab.touched=true;}
+export function orderProgramLabSave(lab){if(lab.suite.length>=6)throw new RangeError('試験は6件までです。');orderInventoryReplayCase(lab,[]);lab.suite.push({orders:[...lab.orders],stock:{...lab.stock}});lab.suiteRun=false;lab.touched=true;}
 export function orderProgramLabRemove(lab,index){if(!Number.isInteger(index)||index<0||index>=lab.suite.length)throw new RangeError('試験が不正です。');lab.suite.splice(index,1);lab.suiteRun=false;lab.touched=true;}
 export function orderProgramLabLoad(lab,index){if(!Number.isInteger(index)||index<0||index>=lab.suite.length)throw new RangeError('試験が不正です。');const c=lab.suite[index];lab.orders=[...c.orders];lab.stock={...c.stock};lab.frame=null;lab.touched=true;}
 export function orderProgramCreate(){return {program:{positive:'take',zero:'take',missing:'empty',advance:'next'},selected:'mixed',frame:null,tested:{mixed:false,missing:false,empty:false},answer:null,checked:false,lab:orderProgramLabCreate()};}

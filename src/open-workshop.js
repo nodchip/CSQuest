@@ -10,7 +10,7 @@ export const openTerms={
 export const openActions={study:'設計を読む',shop:'店で使う',modify:'非商用で自分のために改変する',share:'非商用で表示と元の条件を保ち改変版を無料配布する',sell:'表示と元の条件を保ち改変版を販売する',omit:'表示を外して改変版を配る',relicense:'表示を残し別の条件で配る。非商用制限があれば外す'};
 export function openOutcome(term,action){
  if(!Object.hasOwn(openTerms,term)||!Object.hasOwn(openActions,action))throw new RangeError('条件が不正です。');
- if(action==='study')return {allowed:true,reason:'４つとも設計の閲覧を許可しています。'};
+ if(action==='study')return {allowed:true,reason:'4つとも設計の閲覧を許可しています。'};
  if(action==='shop')return term==='noncommercial'?{allowed:false,reason:'この条件では商用利用を許可していません。'}:{allowed:true,reason:'この例の条件は店での利用を禁止していません。'};
  if(term==='view')return {allowed:false,reason:'この条件は改変と再配布を許可していません。'};
  if(action==='modify'||action==='share')return {allowed:true,reason:'この例では非商用の改変や、表示と元の条件を保つ無料配布を許可しています。'};

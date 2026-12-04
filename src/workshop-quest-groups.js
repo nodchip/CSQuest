@@ -1,7 +1,7 @@
 const groups=[
  {id:'start',title:'工房の近くを手伝う',local:true,quests:['workshop-opening','forest','branch','loop','workshop-steps','workshop-expressions','workshop-flower-trace','workshop-functions','workshop-two-dispensers','workshop-order-contract','workshop-gate-tests','workshop-build-counter','workshop-recursion-choice','workshop-pure-lists','workshop-function-seals']},
  {id:'sharingjourney',title:'精霊の計算を分け合う',quests:['workshop-sharingjourney-value','workshop-sharingjourney-name','workshop-sharingjourney-need']},
- {id:'lambdajourney',title:'名前を守って巻物を簡約する',quests:['workshop-lambdajourney-simple','workshop-lambdajourney-capture','workshop-lambdajourney-compare']},
+ {id:'lambdajourney',title:'同じ名前を取り違えずに巻物を書き換える',quests:['workshop-lambdajourney-simple','workshop-lambdajourney-capture','workshop-lambdajourney-compare']},
  {id:'streamjourney',title:'灯の列を取り出す',quests:['workshop-streamjourney-eager','workshop-streamjourney-lazy','workshop-streamjourney-infinite']},
  {id:'closurejourney',title:'倍率を覚える封印を作る',quests:['workshop-closurejourney-first','workshop-closurejourney-second','workshop-closurejourney-compare']},
  {id:'fiblantern',title:'灯の数と記録を調べる',quests:['workshop-fiblantern-plain','workshop-fiblantern-memo','workshop-fiblantern-compare']},
@@ -10,7 +10,7 @@ const groups=[
  {id:'debug',title:'花を数える装置を直す',quests:['workshop-debug-trace','workshop-debug-breakpoint','workshop-debug-repair']},
  {id:'instructions',title:'指示書の名前と説明を整える',quests:['workshop-instructions-name','workshop-instructions-comment','workshop-instructions-revise']},
  {id:'scrolltokens',title:'巻物の文字を印に分ける',quests:['workshop-scrolltokens-joined','workshop-scrolltokens-separate','workshop-scrolltokens-compare']},
- {id:'boxcollection',title:'つながる箱を片付ける',quests:['workshop-boxcollection-chain','workshop-boxcollection-cycle','workshop-boxcollection-compare']},
+ {id:'boxcollection',title:'つながる箱を片づける',quests:['workshop-boxcollection-chain','workshop-boxcollection-cycle','workshop-boxcollection-compare']},
  {id:'scopelight',title:'同じ名前の光を調べる',quests:['workshop-scopelight-lexical','workshop-scopelight-dynamic','workshop-scopelight-compare']},
  {id:'refactor',title:'仕分け機を整理して受け継ぐ',quests:['workshop-refactor-structure','workshop-refactor-interface','workshop-refactor-migration']},
  {id:'flower',title:'花びらの仕分け機を作る',quests:['workshop-flower-lab']},

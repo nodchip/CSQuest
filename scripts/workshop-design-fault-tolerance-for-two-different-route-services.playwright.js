@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-design-fault-tolerance-for-two-different-route-services.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("一枚でも続けられる仕事と、答えが揃うことが必要な仕事は、同じ札の備えではなかったね。最後に選ぶ係にも届くか、これからも試すよ。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("一枚でも続けられる仕事と、答えがそろうことが必要な仕事は、同じ札の備えではなかったね。最後に選ぶ係にも届くか、これからも試すよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

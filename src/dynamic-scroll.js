@@ -1,5 +1,5 @@
 export const dynamicScrollLevel={id:'archive-dynamic-scroll',number:'1246',kind:'dynamic-scroll',name:'文字を読む鏡と動かす鏡',tag:'動的なコード評価',title:'巻物の文字はいつ命令になる？',story:'書庫に届く巻物には、数を計算する指示や宝箱を開く指示が書かれています。文字を読む鏡と命令として動かす鏡を比べましょう。'};
-export const dynamicScrolls={add:'数に２を足す',double:'数を２倍する',chest:'宝箱を開く'};
+export const dynamicScrolls={add:'数に2を足す',double:'数を2倍する',chest:'宝箱を開く'};
 export const dynamicModes={text:'文字として読む',evaluate:'指示として実行',allow:'許した計算だけ実行'};
 export function dynamicResult(scroll,mode,value){if(!Object.hasOwn(dynamicScrolls,scroll)||!Object.hasOwn(dynamicModes,mode)||![1,3].includes(value))throw new RangeError('条件が不正です。');if(mode==='text')return 'text';if(mode==='allow'&&scroll==='chest')return 'blocked';if(scroll==='chest')return 'open';return String(scroll==='add'?value+2:value*2);}
 const trials=Object.keys(dynamicScrolls).flatMap(s=>Object.keys(dynamicModes).map(m=>`${s}:${m}`));

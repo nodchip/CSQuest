@@ -1,6 +1,6 @@
-export const workingSetLevel={id:'archive-working-set',number:'137',kind:'workingset',name:'頁が足りない魔導書',tag:'作業集合とページフォールト',title:'必要な頁を手元に残す',story:'書庫の精霊は３種類の頁を繰り返し読みます。手元の台を２つと３つに変え、読み込みの違いを調べましょう。'};
+export const workingSetLevel={id:'archive-working-set',number:'137',kind:'workingset',name:'頁が足りない魔導書',tag:'作業集合とページフォールト',title:'必要な頁を手元に残す',story:'書庫の精霊は3種類の頁を繰り返し読みます。手元の台を2つと3つに変え、読み込みの違いを調べましょう。'};
 export const workingPages=['A','B','C','A','B','C','A','B','C'];
-export const workingCases={two:{name:'台が２つ',capacity:2},three:{name:'台が３つ',capacity:3}};
+export const workingCases={two:{name:'台が2つ',capacity:2},three:{name:'台が3つ',capacity:3}};
 export function createWorkingTrial(id){if(!Object.hasOwn(workingCases,id))throw new RangeError('試行が不正です。');return {id,index:0,order:[],faults:0,history:[],message:'最初の頁を読みましょう。'};}
 export function workingNeedsVictim(s){return s.index<workingPages.length&&!s.order.includes(workingPages[s.index])&&s.order.length===workingCases[s.id].capacity;}
 export function workingStep(s,action){if(s.index>=workingPages.length)return {...s,message:'この参照列は読み終えています。'};const page=workingPages[s.index],hit=s.order.includes(page),needs=workingNeedsVictim(s);if(needs&&action!==`victim:${s.order[0]}`)return {...s,message:'最も長く使っていない頁を外しましょう。'};if(!needs&&action!=='read')return {...s,message:'今回は頁を外さずに読めます。'};let order=s.order.slice();if(hit)order=order.filter(x=>x!==page);else if(needs)order.shift();order.push(page);return {...s,index:s.index+1,order,faults:s.faults+(hit?0:1),history:[...s.history,action],message:hit?`${page} は台にありました。`:`${page} を外から読み込みました。`};}

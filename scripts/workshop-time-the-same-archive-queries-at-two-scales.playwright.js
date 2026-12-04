@@ -39,7 +39,7 @@ async page=>{
    await p.locator('[data-experiment-action]').first().waitFor();
    stage='operate and paint and compare experiment pictures';
    if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
-   const trials=[[[["size:4096", "target:first", "run"], "左から順に調べる 1回"], [["target:absent", "run"], "範囲を半分ずつ絞る 13回"], [["size:65536", "run"], "左から順に調べる 65536回"]], [[["size:4096", "run"], "1.494 ms"], [["size:65536", "run"], "12.158 ms"]], [[["queries:same", "prepare:omit", "run"], "揃えていないもの なし"], [["queries:different", "run"], "揃えていないもの 探す本"], [["queries:same", "prepare:include", "run"], "範囲を半分ずつ絞る 4109回"]]];
+   const trials=[[[["size:4096", "target:first", "run"], "左から順に調べる 1回"], [["target:absent", "run"], "範囲を半分ずつ絞る 13回"], [["size:65536", "run"], "左から順に調べる 65536回"]], [[["size:4096", "run"], "1.494 ms"], [["size:65536", "run"], "12.158 ms"]], [[["queries:same", "prepare:omit", "run"], "そろえていないもの なし"], [["queries:different", "run"], "そろえていないもの 探す本"], [["queries:same", "prepare:include", "run"], "範囲を半分ずつ絞る 4109回"]]];
    const illustrated=[0];
    const next=p.locator('#experiment-next');
    const summary=next.locator('summary');

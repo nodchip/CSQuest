@@ -1,5 +1,5 @@
 export const primTreeLevel={id:'forest-prim-tree',number:'910',kind:'prim-tree',name:'森に広がる最小の道',tag:'プリム法',title:'集落を一つの木でつなぐ',story:'森の集落を無駄なくつなぐため、出発点から一つの木を伸ばしましょう。'};
-export const primCases={forest:{name:'５つの集落',nodes:['A','B','C','D','E'],edges:[['AB',4],['AC',2],['BC',1],['BD',5],['CD',8],['CE',10],['DE',2],['BE',6]]},ties:{name:'同じ費用の道',nodes:['A','B','C','D'],edges:[['AB',1],['AC',1],['BC',2],['BD',3],['CD',3]]}};
+export const primCases={forest:{name:'5つの集落',nodes:['A','B','C','D','E'],edges:[['AB',4],['AC',2],['BC',1],['BD',5],['CD',8],['CE',10],['DE',2],['BE',6]]},ties:{name:'同じ費用の道',nodes:['A','B','C','D'],edges:[['AB',1],['AC',1],['BC',2],['BD',3],['CD',3]]}};
 export function primCrossing(edges,visited){
  return edges.filter(([edge])=>visited.has(edge[0])!==visited.has(edge[1]));
 }

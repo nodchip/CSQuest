@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="valley-procedure-calls",lesson="ストアドプロシージャの例では、PostgreSQLのCREATE PROCEDUREで定義した処理をCALL reserve_herbs(2)で呼び出し、EXECUTEの権限、引数、在庫を確認します",trials=[[[["run"],"残り３束"],[["request:look","run"],"取り置きの依頼が届かず"],[["request:write","run"],"書きかけ"]],[[["run"],"残り３束"],[["amount:large","run"],"在庫不足で届けず"]],[[["run"],"呼び出せず、残り５束"],[["amount:large","run"],"呼び出せず、残り５束"]],[[["run"],"三束しかないのに四束を約束した"],[["mode:finish","run"],"受付の控えが揃った"]]];
+   const id="valley-procedure-calls",lesson="ストアドプロシージャの例では、PostgreSQLのCREATE PROCEDUREで定義した処理をCALL reserve_herbs(2)で呼び出し、EXECUTEの権限、引数、在庫を確認します",trials=[[[["run"],"残り3束"],[["request:look","run"],"取り置きの依頼が届かず"],[["request:write","run"],"書きかけ"]],[[["run"],"残り3束"],[["amount:large","run"],"在庫不足で届けず"]],[[["run"],"呼び出せず、残り5束"],[["amount:large","run"],"呼び出せず、残り5束"]],[[["run"],"三束しかないのに四束を約束した"],[["mode:finish","run"],"受付の控えがそろった"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

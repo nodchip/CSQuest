@@ -1,5 +1,5 @@
 export const fairnessLevel={id:'village-fairness',number:'118',kind:'fairness',name:'二つの村の修理案内',tag:'分類の評価と公平性',title:'予測の結果を比べる',story:'工房は修理が必要そうな家を予測します。二つの村で予測の誤りを調べ、どの数字だけでは分からないことを考えましょう。'};
-export const fairnessModes={errors:{name:'方式１：誤りの割合を比較'},precision:{name:'方式２：選択後の割合を比較'}};
+export const fairnessModes={errors:{name:'方式1：誤りの割合を比較'},precision:{name:'方式2：選択後の割合を比較'}};
 export const fairnessCells={tp:'必要あり・選択',fn:'必要あり・未選択',fp:'必要なし・選択',tn:'必要なし・未選択'};
 export const fairnessData={errors:{east:{tp:6,fn:2,fp:1,tn:1},west:{tp:3,fn:1,fp:3,tn:3}},precision:{east:{tp:6,fn:2,fp:2,tn:0},west:{tp:3,fn:1,fp:1,tn:5}}};
 export const fairnessMetrics={tpr:{name:'必要な家のうち選ばれた割合',numerator:['tp'],denominator:['tp','fn']},fpr:{name:'不要な家のうち選ばれた割合',numerator:['fp'],denominator:['fp','tn']},ppv:{name:'選ばれた家のうち必要だった割合',numerator:['tp'],denominator:['tp','fp']}};

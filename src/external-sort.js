@@ -1,5 +1,5 @@
 import {createExternalBudget,externalBudgetComplete,restoreExternalBudget} from './external-budget.js';
-export const externalSortLevel={id:'archive-external-sort',number:'665',kind:'external-sort',name:'頁を運ぶ整列の工房',tag:'外部整列と入出力',title:'限られた机で札を並べよう',story:'書庫の８枚の札は机に一度に載りません。小さく整列した列を作り、先頭を比べて大きな列へ合わせましょう。'};
+export const externalSortLevel={id:'archive-external-sort',number:'665',kind:'external-sort',name:'頁を運ぶ整列の工房',tag:'外部整列と入出力',title:'限られた机で札を並べよう',story:'書庫の8枚の札は机に一度に載りません。小さく整列した列を作り、先頭を比べて大きな列へ合わせましょう。'};
 export const externalItems=[7,2,6,1,8,3,5,4];
 export const externalBuffers={small:3,large:4};
 export function createExternalTrial(mode){if(!Object.hasOwn(externalBuffers,mode))throw new RangeError('机が不正です。');return {mode,phase:'initial',cursor:0,runs:[],group:0,offsets:[],output:[],nextRuns:[],mergePasses:0,reads:0,writes:0,history:[]};}
@@ -18,7 +18,7 @@ export function externalTrialAct(s,action){
   if(n.offsets.every((offset,i)=>offset===n.runs[n.group+i].length)){
    n.nextRuns.push(n.output);n.output=[];n.group+=n.offsets.length;
    if(n.group<n.runs.length){n.offsets=Array(Math.min(externalBuffers[s.mode]-1,n.runs.length-n.group)).fill(0);message+=' 次の列の組へ進みます。';}
-   else{n.runs=n.nextRuns;n.nextRuns=[];n.group=0;n.mergePasses++;if(n.runs.length===1){n.phase='done';n.offsets=[];message+=' 全頁が１列になりました。';}else{n.offsets=Array(Math.min(externalBuffers[s.mode]-1,n.runs.length)).fill(0);message+=' 次の併合の回へ進みます。';}}
+   else{n.runs=n.nextRuns;n.nextRuns=[];n.group=0;n.mergePasses++;if(n.runs.length===1){n.phase='done';n.offsets=[];message+=' 全頁が1列になりました。';}else{n.offsets=Array(Math.min(externalBuffers[s.mode]-1,n.runs.length)).fill(0);message+=' 次の併合の回へ進みます。';}}
   }
  }
  else return {ok:false,message:'今の段階でできる操作を選びましょう。'};

@@ -21,7 +21,7 @@ test('雨の分布と条件付き期待値を列の合計を使って求める',
  assert.deepEqual(bellTrials.discrete.run([0]).plot.cells,[[3,1],[4,12]]);
  assert.match(bellTrials.discrete.run([0]).lines[1],/7\/20.*13\/20.*3\/7.*1\/13/);
  assert.match(bellTrials.stock.run([2]).lines[1],/16\/7.*16\/13.*8\/5/);
- assert.match(bellTrials.given.run([0]).lines[0],/3\/2.*合計は１/);
+ assert.match(bellTrials.given.run([0]).lines[0],/3\/2.*合計は1/);
 });
 
 test('鐘の依頼は離散と連続の両方を調べると開き、正答だけで進む',()=>{

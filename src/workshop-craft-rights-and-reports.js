@@ -34,7 +34,7 @@ const plans={
   whole:{label:'この仕掛け全体の原本も届ける部品',notice:['作り手の名と約束','渡す版の原本への案内']},
 };
 const planLabels=Object.fromEntries(Object.entries(plans).map(([k,v])=>[k,v.label]));
-const terms=measurement('持ち寄ってできた道具を、よその工房にも渡します。部品の元の取り決めを選び、箱に入れる札を揃えよう。',
+const terms=measurement('持ち寄ってできた道具を、よその工房にも渡します。部品の元の取り決めを選び、箱に入れる札をそろえよう。',
   [['plan','部品に付いてきた約束',planLabels]],({plan})=>{
     return [['箱に添えるもの',plans[plan].notice.join('、')]];
   },Object.keys(plans).map(plan=>({plan})));
@@ -45,7 +45,7 @@ const disclose=measurement('部品に手を入れた道具を工房に置く場�
     return [['今の扱い',open?'外の工房へ渡す':'同じ係で使う'],
       ['原本の扱い',!open?'外へ渡す段取りはまだない':plan==='sheet'?'手を入れたその紙を渡せるようにする':'仕掛けの渡す版の原本を用意する']];
   },[{plan:'sheet',scope:'own'},{plan:'sheet',scope:'give'},{plan:'whole',scope:'give'}]);
-const packageReady=measurement('手を入れた紙の約束が箱に添っています。約束の控えと原本を揃えた場合と、片方しかない場合を確かめよう。',
+const packageReady=measurement('手を入れた紙の約束が箱に添っています。約束の控えと原本をそろえた場合と、片方しかない場合を確かめよう。',
   [['papers','箱に入っているもの',{name:'作り手の名と約束だけ',copy:'書き直した原本への案内だけ',both:'作り手の名と約束、書き直した原本への案内'}]],({papers})=>{
     const missing=papers==='name'?'書き直した原本がまだない':papers==='copy'?'作り手と約束の控えがまだない':'箱の品がそろった';
     return [['受け渡し前の点検',missing]];

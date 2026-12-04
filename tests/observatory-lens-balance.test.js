@@ -39,7 +39,7 @@ test('勾配の依頼のあとに開き、六つの場面で正答だけが進�
 
 test('trial results determine advancement',()=>{
  const id="observatory-lens-balance";
- const trials=[[[["run"],"ぼやけ 24"],[["mark:center","run"],"ぼやけ 0"],[["mark:right","run"],"ぼやけ 24"]],[[["mark:-1","run"],"高さ -0.4167"],[["mark:0","run"],"高さ 0"],[["mark:2","run"],"高さ -2.6667"]],[[["run"],"1歩目 横 2・奥 2、ぼやけ 4"],[["step:0.75","run"],"1歩目 横 6・奥 6、ぼやけ 36"]],[[["run"],"合計が６か 合計 8"],[["way:balance","run"],"腕を保つ重りの量 24"],[["way:reverse","run"],"腕を保つ重りの量 36"]],[[["run"],"必要な重り 72"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"必要な重り 24"],[["x:6","run"],"必要な重り 36"]],[[["run"],"必要な重り 72"],[["x:2","run"],"必要な重り 36"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"横の腕が３を越える"]]];
+ const trials=[[[["run"],"ぼやけ 24"],[["mark:center","run"],"ぼやけ 0"],[["mark:right","run"],"ぼやけ 24"]],[[["mark:-1","run"],"高さ -0.4167"],[["mark:0","run"],"高さ 0"],[["mark:2","run"],"高さ -2.6667"]],[[["run"],"1歩目 横 2・奥 2、ぼやけ 4"],[["step:0.75","run"],"1歩目 横 6・奥 6、ぼやけ 36"]],[[["run"],"合計が6か 合計 8"],[["way:balance","run"],"腕を保つ重りの量 24"],[["way:reverse","run"],"腕を保つ重りの量 36"]],[[["run"],"必要な重り 72"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"必要な重り 24"],[["x:6","run"],"必要な重り 36"]],[[["run"],"必要な重り 72"],[["x:2","run"],"必要な重り 36"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"横の腕が3を越える"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

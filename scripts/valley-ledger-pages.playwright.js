@@ -45,11 +45,11 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong page layout accepted');
    await choose([2,3]);await trial();await check();
    await choose([0]);await trial();await claim('連続した空きは 13 バイト','追加できません');
-   await choose([0,1]);await trial();await claim('P4（18バイト）をスロット２に入れました','P3 の位置は 42');await check();
+   await choose([0,1]);await trial();await claim('P4（18バイト）をスロット2に入れました','P3 の位置は 42');await check();
    await choose([1]);await trial();await claim('3 頁目で見つかりました');await check();
    await choose([2,3]);await resume();
    if(!(await choice(3).innerText()).startsWith('2番'))throw Error('partial sequence not restored');
-   await choose([0]);await trial();await claim('書き戻しました','頁３を読み込みました');await check();
+   await choose([0]);await trial();await claim('書き戻しました','頁3を読み込みました');await check();
    await choose([0]);await trial();await claim('A はまだ使用中','残りの組は 1');
    await choose([0,1]);await trial();await claim('B を外し、D を読み込みました');await check();
    await choose([0]);await trial();await claim('索引 3 頁・本体 3 頁','17 頁、全走査では 8 頁');

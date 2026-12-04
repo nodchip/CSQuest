@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=embeddedFixedPrioritySchedule;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["時刻０で出る。１msで終わり、次は４ms","時刻０で出る。２msかかり、次は５ms","同じ時点を基準にし、実際の処理を数える"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2/3＋2/4。必要な実行時間が平均でも１を越える","12msの模型で、Bが時刻４と８の締切に間に合わない","予定した時点との差のぶれ。締切には間に合う場合もある"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["時刻0で出る。1msで終わり、次は4ms","時刻0で出る。2msかかり、次は5ms","同じ時点を基準にし、実際の処理を数える"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2/3＋2/4。必要な実行時間が平均でも1を越える","12msの模型で、Bが時刻4と8の締切に間に合わない","予定した時点との差のぶれ。締切には間に合う場合もある"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

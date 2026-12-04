@@ -1,7 +1,7 @@
 export const sensorAdapterLevel={id:'workshop-sensor-adapter',number:'920',kind:'sensor-adapter',name:'薬窯と二つの温度計',tag:'装置とアダプター',title:'二つの温度計を薬窯につなぐ',story:'工房の薬窯は摂氏の温度を受け取ります。温度計ごとの報告を合わせ、読み取れない場合も調べましょう。'};
 export const sensorAdapterDevices={a:{name:'温度計 A',raw:[18,22,null]},b:{name:'温度計 B',raw:[46,54,null]}};
 export const sensorAdapterCases={cold:{name:'涼しい',index:0},warm:{name:'温かい',index:1},missing:{name:'報告なし',index:2}};
-export const sensorAdapterConversions={direct:'そのまま',adapt:'10 を引いて２で割る',half:'２で割る',wrong:'２で割ってから10 を引く'};
+export const sensorAdapterConversions={direct:'そのまま',adapt:'10 を引いて2で割る',half:'2で割る',wrong:'2で割ってから10 を引く'};
 export function sensorAdapterEvaluate(device,scene,conversion,missing){
  if(!Object.hasOwn(sensorAdapterDevices,device)||!Object.hasOwn(sensorAdapterCases,scene)||!Object.hasOwn(sensorAdapterConversions,conversion)||!['stop','zero'].includes(missing))throw new RangeError('設定が不正です。');
  const raw=sensorAdapterDevices[device].raw[sensorAdapterCases[scene].index];let value=raw;

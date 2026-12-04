@@ -78,7 +78,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-valley-record-protection.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("封を開けたあとも、係が使う欄だけを見せられました。大事な控えを戻せるか試し、期限が来たものは片付けましょう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("封を開けたあとも、係が使う欄だけを見せられました。大事な控えを戻せるか試し、期限が来たものは片づけましょう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

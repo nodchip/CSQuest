@@ -1,4 +1,4 @@
-export const multivaluedLevel={id:'village-multivalued',number:'467',kind:'multivalued',name:'独立した薬草と届け先',tag:'多値従属性と第４正規形',title:'組み合わせの約束を確かめよう',story:'村の薬師は、薬草と届け先の札を整理したいようです。２種類の約束を比べ、台帳を安全に分けましょう。'};
+export const multivaluedLevel={id:'village-multivalued',number:'467',kind:'multivalued',name:'独立した薬草と届け先',tag:'多値従属性と第4正規形',title:'組み合わせの約束を確かめよう',story:'村の薬師は、薬草と届け先の札を整理したいようです。2種類の約束を比べ、台帳を安全に分けましょう。'};
 export const multiCases={independent:'独立した組み合わせ',paired:'決まった組み合わせ'};
 export function multiJoin(mask){if(!Number.isInteger(mask)||mask<0||mask>15)throw new RangeError('台帳の行が不正です。');let result=0;for(let y=0;y<2;y++)for(let z=0;z<2;z++){const hasY=[0,1].some(j=>mask&(1<<(y*2+j))),hasZ=[0,1].some(i=>mask&(1<<(i*2+z)));if(hasY&&hasZ)result|=1<<(y*2+z);}return result;}
 export function createMulti(){return {selected:'independent',trials:{independent:{mask:9,guess:null,checked:false},paired:{mask:9,guess:null,checked:false}},answer:null,checked:false};}

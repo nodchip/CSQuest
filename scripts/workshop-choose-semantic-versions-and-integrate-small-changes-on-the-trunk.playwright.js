@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk",lesson="Semantic Versioning 2.0.0では、後方互換のバグ修正はパッチ、後方互換の機能追加はマイナー、非互換の公開API変更はメジャーを増やします",trials=[[[["run"],"次の印 1.4.3"],[["change:add","run"],"次の印 1.5.0"],[["change:break","run"],"次の印 2.0.0"]],[[["run"],"揃えた版で試す"],[["change:large","run"],"内部の小さな直しと分ける"],[["change:trial","run"],"前の頼み方が保たれるかは別"]]];
+   const id="workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk",lesson="Semantic Versioning 2.0.0では、後方互換のバグ修正はパッチ、後方互換の機能追加はマイナー、非互換の公開API変更はメジャーを増やします",trials=[[[["run"],"次の印 1.4.3"],[["change:add","run"],"次の印 1.5.0"],[["change:break","run"],"次の印 2.0.0"]],[[["run"],"そろえた版で試す"],[["change:large","run"],"内部の小さな直しと分ける"],[["change:trial","run"],"前の頼み方が保たれるかは別"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

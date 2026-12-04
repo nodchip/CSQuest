@@ -5,7 +5,7 @@ export function createEuclid(){return {trial:0,a:48,b:18,history:[],message:'最
 export function euclidStep(state,answer){
   if(state.trial>=euclidCases.length||!euclidOptions.includes(answer))throw new RangeError('選択できません。');
   const expected=state.b===0?state.a:state.a%state.b;
-  if(answer!==expected)return {...state,message:state.b===0?'余りが０になった直前の割る数が答えです。':'短い綱をできるだけ多く取り、残る長さを考えましょう。'};
+  if(answer!==expected)return {...state,message:state.b===0?'余りが0になった直前の割る数が答えです。':'短い綱をできるだけ多く取り、残る長さを考えましょう。'};
   const history=[...state.history,answer];
   if(state.b===0){const trial=state.trial+1;if(trial===euclidCases.length)return {...state,trial,history,message:'二つの門が開きました。'};const [a,b]=euclidCases[trial];return {trial,a,b,history,message:`最大公約数は ${answer}。次の二本を調べましょう。`};}
   return {...state,a:state.b,b:answer,history,message:`余りは ${answer}。短い綱と余りを次の組にします。`};

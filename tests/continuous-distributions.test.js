@@ -10,10 +10,10 @@ test('各密度の区間確率と数値積分を比較する',()=>{
  }
  assert.equal(continuousDensity('uniform',-1),0);assert.equal(continuousDensity('exponential',-1),0);assert.ok(continuousDensity('normal',-1)>0);assert.equal(continuousCdf('normal',100),1);assert.equal(continuousCdf('normal',-100),0);
 });
-test('指数分布の無記憶性と他の２例を区別する',()=>{
+test('指数分布の無記憶性と他の2例を区別する',()=>{
  const e=continuousSurvivalComparison('exponential'),u=continuousSurvivalComparison('uniform'),n=continuousSurvivalComparison('normal');assert.ok(Math.abs(e.unconditional-Math.exp(-1))<1e-12);assert.ok(Math.abs(e.conditional-e.unconditional)<1e-12);assert.ok(Math.abs(u.conditional-2/3)<1e-12);assert.ok(Math.abs(n.conditional-0.59428670867253)<1e-9);assert.notEqual(u.conditional,u.unconditional);
 });
-test('９観察と３つの振り返りを検証し復元する',()=>{
+test('9観察と3つの振り返りを検証し復元する',()=>{
  const s=createContinuousDistributions();s.observed=[...continuousRequired];s.negative='normal';s.point='zero';s.memory='exponential';assert.equal(continuousDistributionsComplete(s),false);s.checked=true;assert.equal(continuousDistributionsComplete(s),true);const r=restoreContinuousDistributions(s);r.observed.pop();assert.equal(s.observed.length,9);
  for(const p of [{model:'bad'},{range:'bad'},{observed:['bad']},{observed:['normal,left','normal,left']},{point:'bad'},{checked:1}])assert.throws(()=>restoreContinuousDistributions({...s,...p}),RangeError);
 });

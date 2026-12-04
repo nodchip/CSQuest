@@ -1,5 +1,5 @@
 export const rsaFaultLevel={id:'castle-rsa-fault',number:'837',kind:'rsa-fault',name:'壊れた刻印と二つの歯車',tag:'RSA-CRT と故障注入',title:'壊れた署名を送り出さない',story:'王城の刻印機は二つの歯車で署名を作ります。片方が狂った刻印から何が分かるか調べ、門番が送信前に確かめる仕組みを試しましょう。'};
-export const rsaFaultCases={good:{name:'正常',dp:0,dq:0},p:{name:'７の歯車だけ故障',dp:1,dq:0},q:{name:'11の歯車だけ故障',dp:0,dq:1},both:{name:'両方の歯車が故障',dp:1,dq:1}};
+export const rsaFaultCases={good:{name:'正常',dp:0,dq:0},p:{name:'7の歯車だけ故障',dp:1,dq:0},q:{name:'11の歯車だけ故障',dp:0,dq:1},both:{name:'両方の歯車が故障',dp:1,dq:1}};
 export const rsaFaultPolicies={none:'検証せず送る',check:'送信前に公開鍵で検証する'};
 const pow=(a,n,m)=>{let r=1;for(let i=0;i<n;i++)r=r*a%m;return r;};
 const gcd=(a,b)=>{a=Math.abs(a);while(b)[a,b]=[b,a%b];return a;};

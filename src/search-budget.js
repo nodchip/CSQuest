@@ -1,4 +1,4 @@
-export const searchBudgets={small:{name:'候補を最大４件',capacity:4},large:{name:'候補を最大８件',capacity:8},tight:{name:'候補を最大３件',capacity:3}};
+export const searchBudgets={small:{name:'候補を最大4件',capacity:4},large:{name:'候補を最大8件',capacity:8},tight:{name:'候補を最大3件',capacity:3}};
 export function budgetChoice(id,stats){
  if(!Object.hasOwn(searchBudgets,id))throw new RangeError('上限が不正です。');
  const feasible=['breadth','iterative'].filter(k=>stats[k].peak<=searchBudgets[id].capacity);

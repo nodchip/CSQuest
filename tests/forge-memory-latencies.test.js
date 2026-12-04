@@ -42,12 +42,12 @@ test('容量・ミス・確認時間の妥協と、各段を通過する場合�
  close(meanMemoryTime(4,.10,24),6.4);
  close(meanMemoryTime(8,.02,24),8.48);
  close(meanMemoryTime(1,.20,meanMemoryTime(5,.30,50)),5);
- assert.match(forgeLatencyTrials.twolevels.run([1]).lines[2],/６%/);
+ assert.match(forgeLatencyTrials.twolevels.run([1]).lines[2],/6%/);
  assert.match(forgeLatencyTrials.cells.run([1]).lines[0],/費用は 28、手元の読取りは 1 刻/);
  assert.match(forgeLatencyTrials.cells.run([2]).lines[0],/費用は 16、手元の読取りは 4 刻/);
 });
 
-test('８段階の条件と実行結果が一致し、順序違いでも通過しない',()=>{
+test('8段階の条件と実行結果が一致し、順序違いでも通過しない',()=>{
  const {signal,routes,link,cells,locality,mean,twolevels}=forgeLatencyTrials;
  const runs=[signal.run,routes.run,link.run,orderForgeHierarchy,cells.run,locality.run,mean.run,twolevels.run];
  assert.equal(newEntrances[id].scenarios.length,8);

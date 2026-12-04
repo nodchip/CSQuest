@@ -8,7 +8,7 @@ export function deliveryNetworkAct(s,action){
  else if(action==='peer:toggle'){n.peerUp=!s.peerUp;message=`仲間の拠点との通信を${n.peerUp?'つなぎました':'切りました'}。`;}
  else if(action==='sync'){
   if(!s.serverUp||!s.peerUp)return {ok:false,message:'仲間が書庫の最新版を受け取るには、両方との通信が必要です。'};
-  n.peerRevision=2;n.synced=true;message='旅人が書庫の版２を仲間の拠点へ届けました。';
+  n.peerRevision=2;n.synced=true;message='旅人が書庫の版2を仲間の拠点へ届けました。';
  }
  else if(action==='request'){
   const reachable=s.source==='server'?s.serverUp:s.peerUp,revision=reachable?(s.source==='server'?2:s.peerRevision):null;

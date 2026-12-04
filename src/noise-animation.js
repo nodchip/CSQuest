@@ -1,6 +1,6 @@
 export const noiseLevel={id:'workshop-noise-animation',number:'854',kind:'noise-animation',name:'揺れる灯りの道しるべ',tag:'ノイズと手続き型アニメーション',title:'灯りの揺れを作ろう',story:'工房の灯りを、時間に応じて上下に揺らします。決められた値の間をどうつなぐかで、動きがどう変わるか比べましょう。'};
 export const noiseModes={hold:'値を保持',linear:'直線で補間',smooth:'滑らかに補間'};
-export const noiseTimes={before:{name:'１の手前（0.75）',tick:3},at:{name:'境界（1.00）',tick:4},after:{name:'１の後（1.25）',tick:5}};
+export const noiseTimes={before:{name:'1の手前（0.75）',tick:3},at:{name:'境界（1.00）',tick:4},after:{name:'1の後（1.25）',tick:5}};
 export const noiseGuesses=[0,1,2,3,3.375,4];
 // Fixed sample values, rather than a random number generator or gradient noise.
 export function noiseSample(mode,tick){

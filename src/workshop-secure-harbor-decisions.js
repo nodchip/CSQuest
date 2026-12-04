@@ -76,12 +76,12 @@ const place = measurement('港の時刻を知りたい旅人、受付の控え�
  [['place','見に行く場所',Object.fromEntries(Object.entries(stations).map(([key,[label]])=>[key,label]))]],
  ({place})=>[['ここに置くもの',stations[place][1].join('、')]],Object.keys(stations).map(place=>({place})));
 const lost=measurement('見回りの道具を係がなくしました。保管庫で新しい閲覧を止めたとき、道具に残った控えまで消えるか確かめます。道具へ知らせを届けられない場合も試そう。',
- [['guard','控えが残る道具の備え',{none:'新しく開ける許しだけ止める',small:'道具に置く控えを減らし、鍵で守る',clear:'保管庫から道具に片付ける指示を送る'}],
-  ['connection','道具への知らせ',{down:'まだ届けられない',up:'道具に指示が届いて、片付けたと返事が来た'}]],
+ [['guard','控えが残る道具の備え',{none:'新しく開ける許しだけ止める',small:'道具に置く控えを減らし、鍵で守る',clear:'保管庫から道具に片づける指示を送る'}],
+  ['connection','道具への知らせ',{down:'まだ届けられない',up:'道具に指示が届いて、片づけたと返事が来た'}]],
  ({guard,connection})=>[['保管庫の新しい閲覧','止めた'],
   ['道具にすでに残っていた控え',guard==='none'?'許しを止める前に置いた控えは残る':
    guard==='small'?'必要だった少量の控えが鍵で守られている':
-   connection==='up'?'控えを片付けたと道具から確認できた':'指示が届くまで、控えが残っていると扱う']],
+   connection==='up'?'控えを片づけたと道具から確認できた':'指示が届くまで、控えが残っていると扱う']],
  [{guard:'none',connection:'down'},{guard:'small',connection:'down'},{guard:'clear',connection:'down'},
   {guard:'clear',connection:'up'}]);
 
@@ -91,7 +91,7 @@ function gateStatus(signal,order,area) {
  if(area==='busy')return '動かさず、周りの人と荷が離れるまで待つ';
  return '今の係が確認し、模型の水門を動かした';
 }
-const floodgate=measurement('展示の小さな水門を動かします。開き具合を見る二つの道具、今の係からの合図、周りに人や荷がいないかの三つが揃うか確かめよう。',
+const floodgate=measurement('展示の小さな水門を動かします。開き具合を見る二つの道具、今の係からの合図、周りに人や荷がいないかの三つがそろうか確かめよう。',
  [['signal','二つの位置の札',{disagree:'開いていると閉じているで違う',agree:'二つが同じ位置を示す'}],
   ['order','係の合図',{current:'今の係から届いた',missing:'連絡が止まり、新しい合図はない'}],
   ['area','模型の周り',{busy:'荷がすぐ近くにある',clear:'人も荷も離れている'}]],

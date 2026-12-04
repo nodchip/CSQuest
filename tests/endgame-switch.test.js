@@ -7,7 +7,7 @@ test('生信号では一押しが二度に見え、異なる入力では一度',
  let h=next(9),p=run('raw',h);assert.equal(p.state.count,2);assert.equal(replaySwitch('raw',[...h,'answer:1']),null);
  h.push('answer:2',...next(9));p=run('raw',h);assert.equal(p.state.count,1);h.push('answer:1');assert.equal(run('raw',h).done,true);assert.equal(replaySwitch('raw',[...h,'next']),null);
 });
-test('３回連続で押下を確定し、短い押下は見逃す',()=>{
+test('3回連続で押下を確定し、短い押下は見逃す',()=>{
  let h=next(6),p=run('filter',h);assert.equal(p.state.count,1);assert.deepEqual(p.state.accepted,[6]);assert.equal(p.state.stable,1);
  h.push(...next(3));p=run('filter',h);assert.equal(p.state.stable,0);h.push('answer:1',...next(9));p=run('filter',h);assert.equal(p.state.count,0);h.push('answer:0');assert.equal(run('filter',h).done,true);
 });
@@ -29,7 +29,7 @@ test('早すぎる操作と壊れた履歴を拒否、やり直しは現在の�
  let p=run('filter',['next','next','reset']);assert.equal(p.state.index,0);assert.equal(p.state.stable,0);assert.equal(p.state.streak,0);
 });
 
-test('０回の場面でも check では通れず、対応する正答だけを受け付ける',()=>{
+test('0回の場面でも check では通れず、対応する正答だけを受け付ける',()=>{
  const h=[...next(9),'answer:1',...next(9)];
  assert.equal(run('filter',h).state.count,0);
  for(const invalid of ['check','answer:','answer:1','answer:-0','answer:0x0','answer:00x','next'])assert.equal(replaySwitch('filter',[...h,invalid]),null,invalid);

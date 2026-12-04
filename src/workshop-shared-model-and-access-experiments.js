@@ -110,7 +110,7 @@ function supportReadings(state){
 const supportPicture = pose => picture('模型の斜め上は奥。位置と向きは数でも読める',ctx=>paintBridgeSupport(ctx,pose));
 const pieces = [{name:'手前の支え',distance:2},{name:'奥の梁',distance:4}];
 const selection = changingConditions([
-  measurement('立っても腕は１歩まで。正面には２歩先の支えと４歩先の梁が重なっています。手を伸ばす、光で指す、札から梁を選ぶ、の三通りを試そう。',
+  measurement('立っても腕は1歩まで。正面には2歩先の支えと4歩先の梁が重なっています。手を伸ばす、光で指す、札から梁を選ぶ、の三通りを試そう。',
     [['tool','部品を選ぶ方法',{hand:'腕を伸ばす',ray:'正面に光を向ける',list:'札から奥の梁を選ぶ'}]],
     ({tool})=>{
       const target=tool==='hand'?pieces.find(part=>part.distance<=1):
@@ -189,7 +189,7 @@ const devices = changingConditions([
       });
     })),
   measurement('一覧と文字と操作札をすべて置きました。そのあと三人が同じ品を選び、説明を開いて、案内を読んで帰れるか、一人ずつ確認しよう。',
-    [visitor],({guest})=>[...guestResults(guest,'all'),['試した作業','４件']],
+    [visitor],({guest})=>[...guestResults(guest,'all'),['試した作業','4件']],
     [{guest:'seat'},{guest:'read'},{guest:'small'}]),
 ]);
 

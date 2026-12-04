@@ -1,10 +1,10 @@
 // A small, deliberately bounded instruction set for counting blue petals.
 export const flowerCommands=['clear','loop','take','blue','again','report'];
 export const flowerInstructionNames={
- clear:'数の箱を０にする',
+ clear:'数の箱を0にする',
  loop:'札が残る間、繰り返す。残っていなければ繰り返しの終わりの次へ進む',
  take:'先頭の札を一枚取って、今の札にする',
- blue:'今の札が青なら数を１増やす',
+ blue:'今の札が青なら数を1増やす',
  again:'繰り返しの終わり。繰り返しの始まりに戻る',
  report:'箱の数を知らせて、手順を終える',
 };

@@ -91,7 +91,7 @@ export function runBoundedSearch(choice){
  const accepted=findThreeColorDerivation('aabbcc'),rejected=findThreeColorDerivation('ababcc');
  return {ok:exact(choice,[0,1,2]),lines:[
   '文法の探索で aabbcc は '+accepted.visited+' 個の列を調べ、作れました。',
-  'ababcc は長さ６以下の '+rejected.visited+' 個の到達可能な列を調べても作れません。',
+  'ababcc は長さ6以下の '+rejected.visited+' 個の到達可能な列を調べても作れません。',
   '帯の機械では、状態と読み書き位置と帯の内容を一組として記録できます。',
   '途中に分かれ道があっても、新しい組だけをたどれば有限回で終わります。どれかの道で受理に着けば通ります。',
  ]};

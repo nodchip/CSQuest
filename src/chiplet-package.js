@@ -1,5 +1,5 @@
-export const chipletLevel={id:'workshop-chiplet-package',number:'879',kind:'chiplet-package',name:'二つの魔石をつなぐ工房',tag:'チップレットと３次元集積',title:'部品を試して組み立てよう',story:'計算と記録の魔石を一体で作るか、別々に作って組み立てるかを比べます。横に並べる方法と重ねる方法も検討しましょう。'};
-export const chipletCases={mono:{name:'一枚で作る',kind:'mono'},side:{name:'２部品を横に並べる',kind:'chiplet',pack:5},stack:{name:'２部品を重ねる',kind:'chiplet',pack:20}};
+export const chipletLevel={id:'workshop-chiplet-package',number:'879',kind:'chiplet-package',name:'二つの魔石をつなぐ工房',tag:'チップレットと3次元集積',title:'部品を試して組み立てよう',story:'計算と記録の魔石を一体で作るか、別々に作って組み立てるかを比べます。横に並べる方法と重ねる方法も検討しましょう。'};
+export const chipletCases={mono:{name:'一枚で作る',kind:'mono'},side:{name:'2部品を横に並べる',kind:'chiplet',pack:5},stack:{name:'2部品を重ねる',kind:'chiplet',pack:20}};
 export function chipletEstimate(id,stage){
  if(!Object.hasOwn(chipletCases,id)||!Number.isInteger(stage)||stage<0||stage>2)throw new RangeError('条件が不正です。');
  const item=chipletCases[id],parts=item.kind==='mono'?100:2*(50/0.8),attempt=item.kind==='mono'?100:parts+item.pack,success=item.kind==='mono'?0.64:0.9;

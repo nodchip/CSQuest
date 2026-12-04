@@ -53,7 +53,7 @@ async page=>{
    await choose([0,2]);await trial();await claim('処理した札　P8','薄荷 27束・5件');await check();
    await choose([1]);await trial();await claim('半分には届かなくても、掛かった時間は短くなりました');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 6'))throw Error('ideal scaling was required for valid speedup');
-   await choose([1,0]);await trial();await claim('１係で 14 刻、２係で 8 刻','12 刻');await check();
+   await choose([1,0]);await trial();await claim('1係で 14 刻、2係で 8 刻','12 刻');await check();
    await choose([0]);await trial();await claim('この模型で読む控えは 1 件','全体集計は 7 件');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();

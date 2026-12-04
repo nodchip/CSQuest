@@ -7,7 +7,7 @@ test('workshop-read-vector-fields-and-identify-visualization-applications compar
   const scenes=[
     [[["place:east","run"],"風が進む方角 北、風の速さ 1歩分"],[["place:north","run"],"風が進む方角 西、風の速さ 1歩分"],[["place:west","run"],"風が進む方角 南、風の速さ 1歩分"]],
     [[["step:1","run"],"距離 2歩"],[["step:0.5","run"],"距離 1.563歩"],[["step:0.25","run"],"距離 1.274歩"]],
-    [[["sheet:warm","run"],"同じ５目盛りになる線"],[["sheet:slice","run"],"結晶の真ん中の層"],[["sheet:hill","run"],"同じ高さの線"],[["sheet:wind","run"],"風が進む向きと速さ"],[["sheet:ward","run"],"門町は８件、橋町は２件"]]
+    [[["sheet:warm","run"],"同じ5目盛りになる線"],[["sheet:slice","run"],"結晶の真ん中の層"],[["sheet:hill","run"],"同じ高さの線"],[["sheet:wind","run"],"風が進む向きと速さ"],[["sheet:ward","run"],"門町は8件、橋町は2件"]]
   ];
   for(const [stage,scene] of scenes.entries()){
     const actions=[];

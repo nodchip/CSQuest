@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.payoffs.run([trials.payoffs.answer].flat()).plot.rows.map(r=>r[2]),[1,0,0,1]);
  assert.deepEqual(trials.tie.run([trials.tie.answer].flat()).plot.rows.map(r=>r[2]),["次も異なる色を選ぶ","次は両方が評価の高い赤を選ぶ"]);
- assert.deepEqual(trials.adapt.run([trials.adapt.answer].flat()).plot.rows.map(r=>r[1]),["相手の方針や協調の合図が変わったかを調べる","一人だけ変える場合と、両方変える場合を区別する","平均の点だけでなく、揃うまでの試行数や方針変更後の点も記録する"]);
+ assert.deepEqual(trials.adapt.run([trials.adapt.answer].flat()).plot.rows.map(r=>r[1]),["相手の方針や協調の合図が変わったかを調べる","一人だけ変える場合と、両方変える場合を区別する","平均の点だけでなく、そろうまでの試行数や方針変更後の点も記録する"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -1,4 +1,4 @@
-export const caesarLevel={id:'castle-caesar-runes',number:'426',kind:'caesar-runes',name:'巡る六つの印',tag:'シフト暗号と鍵の探索',title:'封印された手紙を読もう',story:'城に６種類の印で書かれた手紙が届きました。ずらす数を変えて候補を調べ、手紙の最初の印を手がかりに読み解きます。'};
+export const caesarLevel={id:'castle-caesar-runes',number:'426',kind:'caesar-runes',name:'巡る六つの印',tag:'シフト暗号と鍵の探索',title:'封印された手紙を読もう',story:'城に6種類の印で書かれた手紙が届きました。ずらす数を変えて候補を調べ、手紙の最初の印を手がかりに読み解きます。'};
 export const runeAlphabet='ABCDEF';
 export const caesarCases={first:{name:'最初の印は A',cipher:'CDDC',first:'A'},second:{name:'最初の印は F',cipher:'CDFB',first:'F'}};
 export function shiftRunes(text,shift){if(typeof text!=='string'||![...text].every(x=>runeAlphabet.includes(x))||!Number.isInteger(shift)||shift<0||shift>=runeAlphabet.length)throw new RangeError('印かずらす数が不正です');return [...text].map(x=>runeAlphabet[(runeAlphabet.indexOf(x)+shift)%runeAlphabet.length]).join('');}

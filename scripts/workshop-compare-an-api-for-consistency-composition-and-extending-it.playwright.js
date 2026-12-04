@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-compare-an-api-for-consistency-composition-and-extending-it",lesson="APIの一貫性では、類似の操作で引数の順、単位、結果とエラーの意味を揃えます",trials=[[[["run"],"控えは東38番。受け付けました"],[["desk:cargo","run"],"行き先が決められません"],[["format:same","run"],"控えは東38番。受け付けました"],[["desk:seat","run"],"控えは東38番。受け付けました"]],[[["run"],"知らせの印がなく、申し込めない"],[["choice:optional","run"],"同じ東38番の控えを渡せる"],[["card:note","run"],"希望した席の変更を知らせる"]]];
+   const id="workshop-compare-an-api-for-consistency-composition-and-extending-it",lesson="APIの一貫性では、類似の操作で引数の順、単位、結果とエラーの意味をそろえます",trials=[[[["run"],"控えは東38番。受け付けました"],[["desk:cargo","run"],"行き先が決められません"],[["format:same","run"],"控えは東38番。受け付けました"],[["desk:seat","run"],"控えは東38番。受け付けました"]],[[["run"],"知らせの印がなく、申し込めない"],[["choice:optional","run"],"同じ東38番の控えを渡せる"],[["card:note","run"],"希望した席の変更を知らせる"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

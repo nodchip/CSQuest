@@ -1,5 +1,5 @@
 export const vectorRasterLevel={id:'ruin-vector-raster',number:'514',kind:'vector-raster',name:'拡大する三角の紋章',tag:'ラスターとベクター',title:'紋章を大きく飾ろう',story:'遺跡の三角の紋章を大きな旗へ描きます。小さな画素の絵と図形から描き直す方法を比べましょう。'};
-export const emblemScales={one:{name:'４×４',scale:1},two:{name:'８×８',scale:2},four:{name:'16×16',scale:4}};
+export const emblemScales={one:{name:'4×4',scale:1},two:{name:'8×8',scale:2},four:{name:'16×16',scale:4}};
 export function emblemGrids(scale){if(![1,2,4].includes(scale))throw new RangeError('倍率が不正です。');const n=4*scale,source=Array.from({length:4},(_,y)=>Array.from({length:4},(_,x)=>x+y+1<4)),raster=[],vector=[];for(let y=0;y<n;y++){const rr=[],vv=[];for(let x=0;x<n;x++){rr.push(source[Math.floor(y/scale)][Math.floor(x/scale)]);vv.push(x+y+1<n);}raster.push(rr);vector.push(vv);}return {n,raster,vector,rasterCount:raster.flat().filter(Boolean).length,vectorCount:vector.flat().filter(Boolean).length};}
 export function emblemTrialComplete(k,t){if(!Object.hasOwn(emblemScales,k))return false;const g=emblemGrids(emblemScales[k].scale),expected=g.vectorCount===g.rasterCount?'same':g.vectorCount>g.rasterCount?'vector':'raster';return t.guess===expected&&t.checked;}
 export function createVectorRaster(){return {selected:'one',trials:Object.fromEntries(Object.keys(emblemScales).map(k=>[k,{guess:null,checked:false}])),reflection:null,checked:false};}

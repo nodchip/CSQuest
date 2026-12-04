@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc",lesson="デッドロックは、終わっていないのに有効な遷移がない状態です",trials=[[[["north","run"],"どちらも進めない"],[["begin","north","run"],"準備を知らせた係 北"],[["south","run"],"両方の準備が揃った"]],[[["usual","run"],"終わった状態のまま"],[["late","run"],"待つ時間を試す"],[["lost","run"],"別の知らせが必要か"]]];
+   const id="workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc",lesson="デッドロックは、終わっていないのに有効な遷移がない状態です",trials=[[[["north","run"],"どちらも進めない"],[["begin","north","run"],"準備を知らせた係 北"],[["south","run"],"両方の準備がそろった"]],[[["usual","run"],"終わった状態のまま"],[["late","run"],"待つ時間を試す"],[["lost","run"],"別の知らせが必要か"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

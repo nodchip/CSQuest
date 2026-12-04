@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopScalarField;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.field.run([trials.field.answer].flat()).plot.rows.map(r=>r[2]),["濃淡や等温線","ある高さの断面、同じ温度の面"]);
- assert.deepEqual(trials.edge.run([trials.edge.answer].flat()).plot.rows.map(r=>r[2]),["二点の間で値が直線的に変わる","境目を値５にする"]);
+ assert.deepEqual(trials.edge.run([trials.edge.answer].flat()).plot.rows.map(r=>r[2]),["二点の間で値が直線的に変わる","境目を値5にする"]);
  assert.deepEqual(trials.surface.run([trials.surface.answer].flat()).plot.rows.map(r=>r[2]),["下の断面","上の断面","全部の列が同じなら同じ値の面"]);
 });
 

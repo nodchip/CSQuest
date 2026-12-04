@@ -1,6 +1,6 @@
 export const shadeBudgetLevel={id:'ruin-shading-budget',number:'890',kind:'shading-budget',name:'光の工房の仕事量',tag:'描画の帯域と計算量',title:'限られた力で絵を届けよう',story:'遺跡の水晶に毎秒60枚の絵を届けます。色の記録を読む回数と絵の大きさを変え、工房の仕事量を比べましょう。'};
 export const shadeSizes={large:{label:'大きい絵：800 × 600',pixels:480000},small:{label:'小さい絵：400 × 300',pixels:120000}};
-export const shadeSamples={one:{label:'色の記録を１回読む',count:1},four:{label:'色の記録を４回読んで平均する',count:4}};
+export const shadeSamples={one:{label:'色の記録を1回読む',count:1},four:{label:'色の記録を4回読んで平均する',count:4}};
 export function shadeBudget(size,samples){if(!Object.hasOwn(shadeSizes,size)||!Object.hasOwn(shadeSamples,samples))throw new RangeError('条件が不正です。');const pixels=shadeSizes[size].pixels,n=shadeSamples[samples].count,readPerPixel=4*n,writePerPixel=4,arithmetic=n===1?8:20;return {pixels,readPerPixel,writePerPixel,arithmetic,readMB:pixels*readPerPixel*60/1e6,writeMB:pixels*writePerPixel*60/1e6,bandwidthMB:pixels*(readPerPixel+writePerPixel)*60/1e6,operationsM:pixels*arithmetic*60/1e6};}
 export function shadeCreate(){return {size:'large',samples:'one',seen:[],last:null,choice:null,reason:null};}
 const combinations=['large:one','large:four','small:one','small:four'];

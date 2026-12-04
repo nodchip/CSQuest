@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=parallelSpecAndRealTime;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2]);
  assert.deepEqual(trials.overlap.run([trials.overlap.answer].flat()).plot.rows.map(r=>r[3]),["確定","1を返す","1を返す"]);
- assert.deepEqual(trials.rewrite.run([trials.rewrite.answer].flat()).plot.rows.map(r=>r[1]),["元の依頼IDで結果を照合する","終了の速さに関係なく、元の順に結果を揃える","作業の分担は自由にする"]);
+ assert.deepEqual(trials.rewrite.run([trials.rewrite.answer].flat()).plot.rows.map(r=>r[1]),["元の依頼IDで結果を照合する","終了の速さに関係なく、元の順に結果をそろえる","作業の分担は自由にする"]);
  assert.deepEqual(trials.check.run([trials.check.answer].flat()).plot.rows.map(r=>r[2]),["A、B、C（各IDは1件ずつ）","Cを待つ"]);
 });
 

@@ -4,8 +4,8 @@ const sentMarks=[0,0,1,1,0,1];
 const senderBasis=[0,1,0,1,0,1];
 const disturbedMarks=[0,0,0,0,0,1];
 const choices={steady:[0,1,0,1,0,1],mixed:[0,1,1,1,0,0],noisy:[0,1,0,1,0,1]};
-const light=measurement('東の見張りが光を六回送り、西の見張りも道具の向きを控えました。向きが揃った分だけ拾い、届いた印が何回違ったか数えよう。',
- [['way','西の道具の控え',{steady:'六回とも向きが合った',mixed:'向きが途中で二回違った',noisy:'向きは揃ったが、灯りが二回乱れた'}]],
+const light=measurement('東の見張りが光を六回送り、西の見張りも道具の向きを控えました。向きがそろった分だけ拾い、届いた印が何回違ったか数えよう。',
+ [['way','西の道具の控え',{steady:'六回とも向きが合った',mixed:'向きが途中で二回違った',noisy:'向きはそろったが、灯りが二回乱れた'}]],
  ({way})=>{
   const same=choices[way].map((basis,i)=>basis===senderBasis[i]);
   const received=way==='noisy'?disturbedMarks:sentMarks;

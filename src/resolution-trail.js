@@ -2,7 +2,7 @@ export const resolutionInitial=[['P'],['!P','Q'],['!Q']];
 export function resolveClauses(a,b,pivot){
  if(!['P','Q'].includes(pivot)||!Array.isArray(a)||!Array.isArray(b))throw new RangeError('札が不正です。');
  const positive=pivot,negative='!'+pivot;
- if(!((a.includes(positive)&&b.includes(negative))||(a.includes(negative)&&b.includes(positive))))throw new RangeError('選んだ２枚に、同じ印の肯定と否定が必要です。');
+ if(!((a.includes(positive)&&b.includes(negative))||(a.includes(negative)&&b.includes(positive))))throw new RangeError('選んだ2枚に、同じ印の肯定と否定が必要です。');
  return [...new Set([...a.filter(x=>x!==positive&&x!==negative),...b.filter(x=>x!==positive&&x!==negative)])].sort();
 }
 export function replayResolution(history){

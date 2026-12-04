@@ -1,7 +1,7 @@
-export const dmaLevel={id:'workshop-dma',number:'132',kind:'dma',name:'宝石を運ぶ装置',tag:'入出力と DMA',title:'転送と別の仕事を進める',story:'工房の装置から宝石を４つ受け取ります。精霊が直接運ぶ方法と、運搬装置に任せる方法を比べましょう。'};
-export const dmaModes={cpu:{name:'精霊が１つずつ転送'},dma:{name:'DMA に転送を任せる'}};
+export const dmaLevel={id:'workshop-dma',number:'132',kind:'dma',name:'宝石を運ぶ装置',tag:'入出力と DMA',title:'転送と別の仕事を進める',story:'工房の装置から宝石を4つ受け取ります。精霊が直接運ぶ方法と、運搬装置に任せる方法を比べましょう。'};
+export const dmaModes={cpu:{name:'精霊が1つずつ転送'},dma:{name:'DMA に転送を任せる'}};
 export const DMA_LIMIT=40;
-export function createDmaTrial(mode){if(!Object.hasOwn(dmaModes,mode))throw new RangeError('方式が不正です。');return {mode,time:0,transferred:0,work:0,started:false,serviced:false,history:[],message:'宝石４つと、別の仕事３つがあります。'};}
+export function createDmaTrial(mode){if(!Object.hasOwn(dmaModes,mode))throw new RangeError('方式が不正です。');return {mode,time:0,transferred:0,work:0,started:false,serviced:false,history:[],message:'宝石4つと、別の仕事3つがあります。'};}
 export function dmaDone(s){return s.transferred===4&&s.work===3&&(s.mode==='cpu'||s.serviced);}
 export function dmaStep(s,action){
  if(!['copy','setup','work','wait','finish'].includes(action))throw new RangeError('操作が不正です。');
@@ -13,12 +13,12 @@ export function dmaStep(s,action){
  if(action==='finish'&&(s.mode!=='dma'||!s.started||s.transferred!==4||s.serviced))reason='DMA の転送が終わってから完了を確認します。';
  if(reason)return {...s,message:reason};
  const n={...s,time:s.time+1,history:[...s.history,action]};
- if(action==='copy'){n.transferred++;n.message='精霊が宝石を１つ運びました。';}
+ if(action==='copy'){n.transferred++;n.message='精霊が宝石を1つ運びました。';}
  else if(action==='setup'){n.started=true;n.message='DMA を準備しました。次の刻から転送します。';}
- else if(action==='work'){n.work++;n.message='精霊が別の仕事を１つ終えました。';}
- else if(action==='wait')n.message='１刻待ちました。';
+ else if(action==='work'){n.work++;n.message='精霊が別の仕事を1つ終えました。';}
+ else if(action==='wait')n.message='1刻待ちました。';
  else{n.serviced=true;n.message='DMA の完了を確認しました。';}
- if(s.mode==='dma'&&s.started&&!s.serviced&&s.transferred<4){n.transferred++;n.message+=' DMA が宝石を１つ運びました。';}
+ if(s.mode==='dma'&&s.started&&!s.serviced&&s.transferred<4){n.transferred++;n.message+=' DMA が宝石を1つ運びました。';}
  if(dmaDone(n))n.message='転送と別の仕事がすべて終わりました！';return n;
 }
 export function createDma(){return {selected:'cpu',trials:{cpu:createDmaTrial('cpu'),dma:createDmaTrial('dma')}};}

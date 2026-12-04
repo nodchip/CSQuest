@@ -38,7 +38,7 @@ const stamp={
   controls:{callA:'赤い注文の印を作り始める',callB:'青い注文も作り始める',return:'いま作っている印を返す',broken:'共用の札で試し直す',local:'注文ごとの札で試し直す'},
   start:()=>createReentrantTrial('broken'),
   send(s,a){
-    if(a==='broken'||a==='local')return {...createReentrantTrial(a),note:'返した印を片付け、最初から試します。'};
+    if(a==='broken'||a==='local')return {...createReentrantTrial(a),note:'返した印を片づけ、最初から試します。'};
     if(s.history.length>=4)return {...s,note:'二つの印を返しました。'};
     const next=reentrantStep(s,a);
     if(next.history.length===s.history.length)return {...s,note:'赤い注文から始め、一件につき一つ印を返しましょう。'};

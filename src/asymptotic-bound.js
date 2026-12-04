@@ -1,4 +1,4 @@
-export const boundLevel={id:'archive-asymptotic-bound',number:'335',kind:'asymptotic-bound',name:'小さな書庫と大きな書庫',tag:'定数と漸近的な上限',title:'二つの作業を比べよう',story:'鑑定士は一つの石を８回調べる道具と、石同士の全組合せを調べる道具を比べます。書庫の大きさによって作業の順序は変わるでしょうか。'};
+export const boundLevel={id:'archive-asymptotic-bound',number:'335',kind:'asymptotic-bound',name:'小さな書庫と大きな書庫',tag:'定数と漸近的な上限',title:'二つの作業を比べよう',story:'鑑定士は一つの石を8回調べる道具と、石同士の全組合せを調べる道具を比べます。書庫の大きさによって作業の順序は変わるでしょうか。'};
 export const boundSizes=[4,8,16];
 export const boundProofOptions=[1,2,4,8];
 export function boundProof(c,start){

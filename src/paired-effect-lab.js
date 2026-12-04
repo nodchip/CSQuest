@@ -1,5 +1,5 @@
 import {tCases,tResult} from './paired-t-lab.js';
-export const effectScales={'1':'元の秒数','2':'全員の差を２倍にした秒数'};
+export const effectScales={'1':'元の秒数','2':'全員の差を2倍にした秒数'};
 export const effectMeanChoices=[5,10];
 export const effectChoices={high:'約 2.739',low:'約 0.645'};
 export function effectResult(id,scale){if(!Object.hasOwn(tCases,id)||!Object.hasOwn(effectScales,scale))throw new RangeError('条件が不正です');const base=tResult(id),factor=Number(scale),mean=base.mean*factor,sd=base.sd*factor,d=mean/sd;return {mean,sd,d,t:base.t,answer:id==='close'?'high':'low'};}

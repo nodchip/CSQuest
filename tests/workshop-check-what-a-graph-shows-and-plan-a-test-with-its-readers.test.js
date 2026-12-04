@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1,0]);
  assert.deepEqual(trials.purpose.run([trials.purpose.answer].flat()).plot.rows.map(r=>r[2]),["時系列の図と元の表","二つの量と単位を見せる棒","記録の意味を保ちつつ、見やすい色や余白を使う"]);
  assert.deepEqual(trials.axes.run([trials.axes.answer].flat()).plot.rows.map(r=>r[3]),["約1.04","約1.67"]);
- assert.deepEqual(trials.evaluate.run([trials.evaluate.answer].flat()).plot.rows.map(r=>r[2]),["対象と、見る場面を揃える","最初に練習して慣れる効果を分ける","同じ内容と条件で測る"]);
+ assert.deepEqual(trials.evaluate.run([trials.evaluate.answer].flat()).plot.rows.map(r=>r[2]),["対象と、見る場面をそろえる","最初に練習して慣れる効果を分ける","同じ内容と条件で測る"]);
  assert.deepEqual(trials.result.run([trials.result.answer].flat()).plot.rows.map(r=>r[2]),["同じ単位や別の参加者でも試す","変化を見つける比較も行う"]);
 });
 

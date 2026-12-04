@@ -43,7 +43,7 @@ async page=>{
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('1・2・3 頁を読み','3・4・5 頁を読み');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('overlap accepted');
-   await choose([2,0]);await trial();await claim('1・3・5 頁を読み','８以上が 8・10・13');await check();
+   await choose([2,0]);await trial();await claim('1・3・5 頁を読み','8以上が 8・10・13');await check();
    await choose([1]);await trial();await claim('合計 31・件数 3','合計 9・件数 1','40 を 4 で割って 10');await check();
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('join plan not restored');
@@ -53,7 +53,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('4 / 6'))throw Error('missing hot pairs accepted');
    await choose([2,1]);await trial();await claim('から 9 組','から 8 組','合計 17 組');await check();
    await choose([1]);await trial();await claim('選んだ構成 共有ディスク','別々のメモリ');await check();
-   await choose([1]);await trial();await claim('１頁なら１人で 1 刻、２人で 3 刻','６頁なら１人で 6 刻、２人で 5 刻');
+   await choose([1]);await trial();await claim('1頁なら1人で 1 刻、2人で 3 刻','6頁なら1人で 6 刻、2人で 5 刻');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('並列問い合わせ'))throw Error('lesson missing');

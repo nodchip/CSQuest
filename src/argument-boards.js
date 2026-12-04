@@ -1,4 +1,4 @@
-export const argumentBoardLevel={id:'village-argument-boards',number:'1058',kind:'argument-boards',name:'反論のある評議会',tag:'抽象的議論と受理',title:'反論の矢印をたどる',story:'評議会では３つの主張が対立しています。反論の関係をたどり、どの主張の組を受け入れられるか調べましょう。'};
+export const argumentBoardLevel={id:'village-argument-boards',number:'1058',kind:'argument-boards',name:'反論のある評議会',tag:'抽象的議論と受理',title:'反論の矢印をたどる',story:'評議会では3つの主張が対立しています。反論の関係をたどり、どの主張の組を受け入れられるか調べましょう。'};
 export const argumentNames=['A','B','C'];
 export const argumentGraphs={chain:{name:'一方向の議論',attacks:[[0,1],[1,2]]},cycle:{name:'相互に反論する議論',attacks:[[0,1],[1,0],[1,2]]}};
 const has=(mask,i)=>(mask&(1<<i))!==0;

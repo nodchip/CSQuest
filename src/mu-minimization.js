@@ -1,4 +1,4 @@
-export const muLevel={id:'archive-mu-minimization',number:'864',kind:'mu-minimization',name:'最初に光る印の探索',tag:'μ 演算と部分関数',title:'最も小さい光の番号を探そう',story:'鑑定士は巻物ごとに、光る印の最も小さい番号を求めています。０から順に印を調べ、見つからない場合も考えましょう。'};
+export const muLevel={id:'archive-mu-minimization',number:'864',kind:'mu-minimization',name:'最初に光る印の探索',tag:'μ 演算と部分関数',title:'最も小さい光の番号を探そう',story:'鑑定士は巻物ごとに、光る印の最も小さい番号を求めています。0から順に印を調べ、見つからない場合も考えましょう。'};
 export const muCases={moon:{name:'月の巻物',zeros:[2,5]},star:{name:'星の巻物',zeros:[6]},mist:{name:'霧の巻物',zeros:[]}};
 export function muReplay(id,steps){
  if(!Object.hasOwn(muCases,id)||!Number.isInteger(steps)||steps<0||steps>8)throw new RangeError('記録が不正です。');

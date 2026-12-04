@@ -49,7 +49,7 @@ const verifyBench=measurement('人に見せない注文を頼む台です。「�
     const times=Array.from({length:100},(_,i)=>p95+(i>=95?3:i>=94?0:-1));
     const cutoff=times[Math.ceil(.95*times.length)-1];
     return [['百件のうち九十五件が終わった刻',cutoff],['手入れ',current?'済み':'まだ'],
-      ['台の割当て',dedicated?'専用':'共用'],['注文を預けられるか',current&&dedicated&&cutoff<=12?'預けられる':'条件が揃わない']];
+      ['台の割当て',dedicated?'専用':'共用'],['注文を預けられるか',current&&dedicated&&cutoff<=12?'預けられる':'条件がそろわない']];
   },Object.keys(benchNames).map(bench=>({bench})));
 const changedBench=measurement('手入れした台を貸し出したあと、道具の配置が変わることがあります。配置の帳面と同じ注文の終わる刻を見直し、預けた仕事の条件を守れるか確かめよう。',
   [['event','点検のときの状況',{same:'専用のまま',move:'別の組も使う場所へ移した',busy:'専用台に大きな注文が来た'}]],({event})=>{
@@ -64,13 +64,13 @@ function assessProof(report){
   return [['合わないところ',failures.map(field=>proofLabels[field]).join('、')||'なし'],['鍵の受け渡し',failures.length?'保留':'月の部屋へ渡す']];
 }
 const proofChanges={good:{},origin:{origin:'別の工房の番人'},query:{query:'昨日の印'},config:{config:'別の部屋の札'},revision:{revision:2},recipient:{recipient:'星の部屋'}};
-const modelPart=measurement('部屋に鍵を渡すには、部屋を守る道具と番人の報告が揃う必要があります。部屋が使える状態か、鍵を渡してよい条件が揃ったかを別々に見よう。',
-  [['case','部屋の状態',{ready:'道具と報告が揃った',paused:'報告は合ったが部屋が閉まっている',unclear:'部屋は開いたが道具を確認していない'}]],({case:state})=>
+const modelPart=measurement('部屋に鍵を渡すには、部屋を守る道具と番人の報告がそろう必要があります。部屋が使える状態か、鍵を渡してよい条件がそろったかを別々に見よう。',
+  [['case','部屋の状態',{ready:'道具と報告がそろった',paused:'報告は合ったが部屋が閉まっている',unclear:'部屋は開いたが道具を確認していない'}]],({case:state})=>
     [['部屋に入れる',state==='paused'?'いいえ':'はい'],['道具を確認した',state==='unclear'?'いいえ':'はい'],
-      ['仕事の状況',state==='ready'?'鍵を用意して仕事を頼める':state==='paused'?'仕事が始まるまで待つ':'証拠が揃うまで鍵を保留']],
+      ['仕事の状況',state==='ready'?'鍵を用意して仕事を頼める':state==='paused'?'仕事が始まるまで待つ':'証拠がそろうまで鍵を保留']],
   [{case:'ready'},{case:'paused'},{case:'unclear'}]);
 const reviewProof=measurement('部屋からの報告を番人の帳面と比べてね。発行元の印、今日の照会、部屋の札、部品の版、鍵を預ける相手まで全部を照合します。',
-  [['report','部屋の報告',{good:'全部揃った報告',origin:'発行元が違う報告',query:'昨日の印が付いた報告',config:'部屋の札が違う報告',revision:'古い部品の報告',recipient:'別の部屋を受取先にした報告'}]],({report})=>
+  [['report','部屋の報告',{good:'全部そろった報告',origin:'発行元が違う報告',query:'昨日の印が付いた報告',config:'部屋の札が違う報告',revision:'古い部品の報告',recipient:'別の部屋を受取先にした報告'}]],({report})=>
     assessProof({...proof,...proofChanges[report]}),Object.keys(proofChanges).map(report=>({report})));
 const deliverKey=measurement('番人の確認は合格でした。けれど鍵を手渡す場で名乗ったのが別の部屋なら、渡してよいかな。渡す側も受け取る相手の札を確かめよう。',
   [['room','受け取りに来た人',{right:'月の部屋の係',different:'星の部屋の係'}]],({room})=>

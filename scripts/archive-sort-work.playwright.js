@@ -39,7 +39,7 @@ async page=>{
    if(!(await report.innerText()).includes('順序が入れ替わりました'))throw Error('unstable insertion counterexample missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await choose([2,1]);await check();
-   if(!(await p.locator('#new-status').innerText()).includes('札を１枚ずつ入れる'))throw Error('accepted without trial');
+   if(!(await p.locator('#new-status').innerText()).includes('札を1枚ずつ入れる'))throw Error('accepted without trial');
    await trial.click();
    if(!(await report.innerText()).includes('整列済みの部分は 1・2A・2B'))throw Error('stable result missing');
    await check();

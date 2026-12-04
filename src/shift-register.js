@@ -1,5 +1,5 @@
 export const shiftRegisterLevel={id:'workshop-shift-register',number:'266',kind:'shift-register',name:'三つの記憶石をつなぐ',tag:'シフトレジスタと同時更新',title:'灯りを一つずつ送ろう',story:'依頼265の記憶石を三つつなぎ、合図のたびに灯りを送ります。'};
-export const shiftRegisterActions={zero:'入力を０にする',one:'入力を１にする',clock:'クロックの立上り'};
+export const shiftRegisterActions={zero:'入力を0にする',one:'入力を1にする',clock:'クロックの立上り'};
 export function shiftRegisterNext(bits,input){if(!Array.isArray(bits)||bits.length!==3||!bits.every(x=>x===0||x===1)||(input!==0&&input!==1))throw new RangeError('値が不正です。');return [input,bits[0],bits[1]];}
 export function shiftRegisterRun(history){
  if(!Array.isArray(history)||history.length>50||!history.every(a=>Object.hasOwn(shiftRegisterActions,a)))throw new RangeError('操作が不正です。');

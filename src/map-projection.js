@@ -1,5 +1,5 @@
-export const mapProjectionLevel={id:'forest-map-projection',number:'1170',kind:'map-projection',name:'地球儀を地図に写す',tag:'地理座標と地図投影',title:'緯度の間隔を比べる',story:'遠征隊は球の上に記録した位置を平らな地図に写します。投影方法を変え、北へ向かう２つの区間を見比べましょう。'};
-export const mapProjections={equal:'正距円筒図法（標準緯線０°）',mercator:'球面メルカトル図法'};
+export const mapProjectionLevel={id:'forest-map-projection',number:'1170',kind:'map-projection',name:'地球儀を地図に写す',tag:'地理座標と地図投影',title:'緯度の間隔を比べる',story:'遠征隊は球の上に記録した位置を平らな地図に写します。投影方法を変え、北へ向かう2つの区間を見比べましょう。'};
+export const mapProjections={equal:'正距円筒図法（標準緯線0°）',mercator:'球面メルカトル図法'};
 export const mapBands={equator:{name:'赤道から北へ',south:0,north:15},north:{name:'北の地域',south:60,north:75}};
 export function mapProject(mode,lon,lat){if(!Object.hasOwn(mapProjections,mode)||!Number.isFinite(lon)||!Number.isFinite(lat)||lon< -180||lon>180||lat<=-90||lat>=90)throw new RangeError('座標が投影範囲外です');const x=lon*Math.PI/180,phi=lat*Math.PI/180,y=mode==='equal'?phi:Math.asinh(Math.tan(phi));return {x,y};}
 export function mapBand(mode,id){if(!Object.hasOwn(mapBands,id))throw new RangeError('区間が不正です');const b=mapBands[id],south=mapProject(mode,0,b.south).y,north=mapProject(mode,0,b.north).y;return {south,north,height:north-south};}

@@ -1,7 +1,7 @@
 export const heteroLevel={id:'workshop-heterogeneous-memory',number:'873',kind:'heterogeneous-memory',name:'二つの工房と魔石の記録',tag:'異種メモリとデータ移動',title:'魔石の記録を届けよう',story:'人の工房と精霊の工房が一枚の記録を順に使います。記録の届け方と仕事の順を変え、運搬を比べましょう。'};
 export const heteroCases={grouped:{name:'精霊の仕事を続ける',steps:['cpu-write','gpu-add','gpu-add','cpu-read']},alternating:{name:'工房を交互に使う',steps:['cpu-write','gpu-add','cpu-read','gpu-add']}};
 export const heteroModes={explicit:'別々の記録・手動コピー',shared:'共有する記録・自動移動'};
-export const heteroLabels={'cpu-write':'人が１を書き込む','gpu-add':'精霊が１を足す','cpu-read':'人が値を読む'};
+export const heteroLabels={'cpu-write':'人が1を書き込む','gpu-add':'精霊が1を足す','cpu-read':'人が値を読む'};
 export function heteroReplay(scenario,mode,actions){
  if(!Object.hasOwn(heteroCases,scenario)||!Object.hasOwn(heteroModes,mode)||!Array.isArray(actions))throw new RangeError('条件が不正です。');
  const steps=heteroCases[scenario].steps;let next=0,cpu=0,gpu=0,latest='cpu',resident='cpu',moves=0,read=null,cpuValid=true,gpuValid=false;

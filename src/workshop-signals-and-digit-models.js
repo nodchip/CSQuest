@@ -167,7 +167,7 @@ const needTask=measurement('今まで品を多く買った人と、手伝いを�
     return [['連絡の候補',result.map(row=>row.name).join('、')],['そのうち後で必要だったと分かった人数',result.filter(row=>row.needs).length]];
   },[{task:'money'},{task:'need'}]);
 const papers={before:'連絡前の相談の帳面',later:'連絡したあとの結果も入った帳面'};
-const chooseInputs=measurement('連絡する前にまだ見られなかった札が、後から揃いました。候補を探す時点の帳面と、後日の結果まで使った帳面で、いつ使える情報か照合しよう。',
+const chooseInputs=measurement('連絡する前にまだ見られなかった札が、後からそろいました。候補を探す時点の帳面と、後日の結果まで使った帳面で、いつ使える情報か照合しよう。',
   [['paper','使う帳面',papers],['case','読む人',{a:'Aの記録',b:'Bの記録',d:'Dの記録'}]],({paper,case:person})=>{
     const row=laterQueue.find(row=>row.name.toLowerCase()===person);
     return [['連絡前には分かること',row.wait+'日待ち、相談'+row.asks+'回'],

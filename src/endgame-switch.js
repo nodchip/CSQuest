@@ -1,8 +1,8 @@
 // A discrete teaching model, not an electrical simulation.
-const bounce={name:'揺れる押下',physical:'１回押して離す',samples:[0,1,0,1,1,1,0,0,0]};
-const clean={name:'揺れない押下',physical:'１回押して離す',samples:[0,1,1,1,0,0,0,0,0]};
-const short={name:'短い押下',physical:'１回短く押して離す',samples:[0,1,1,0,0,0,0,0,0]};
-const longBounce={name:'長く揺れる押下',physical:'１回押している間に信号が２回分だけ０に戻る',samples:[0,1,1,0,0,1,1,1,0,0,0]};
+const bounce={name:'揺れる押下',physical:'1回押して離す',samples:[0,1,0,1,1,1,0,0,0]};
+const clean={name:'揺れない押下',physical:'1回押して離す',samples:[0,1,1,1,0,0,0,0,0]};
+const short={name:'短い押下',physical:'1回短く押して離す',samples:[0,1,1,0,0,0,0,0,0]};
+const longBounce={name:'長く揺れる押下',physical:'1回押している間に信号が2回分だけ0に戻る',samples:[0,1,1,0,0,1,1,1,0,0,0]};
 export const switchCases={raw:[bounce,clean],filter:[bounce,short],compare:[bounce,short,longBounce]};
 const fresh=()=>({index:0,raw:0,stable:0,candidate:null,streak:0,count:0,accepted:[]});
 export function replaySwitch(kind,history){

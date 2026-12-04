@@ -8,16 +8,16 @@ const reports2=[...Array(8).fill(['雨','雲あり']),...Array(2).fill(['雨','�
 const make=(cards,scope,target,prompt)=>({cards:cards.map((card,id)=>({...card,id})).filter(scope),target,prompt});
 export const eventCases={
  weather:[
-  make(first,()=>true,c=>c.sky==='雨','箱１：雨の札をすべて選びましょう。'),
-  make(first,c=>c.sky==='雨',c=>c.color==='赤','箱１：雨の札だけの中から、赤い札をすべて選びましょう。'),
-  make(second,()=>true,c=>c.sky==='雨','箱２：雨の札をすべて選びましょう。'),
-  make(second,c=>c.sky==='雨',c=>c.color==='赤','箱２：雨の札だけの中から、赤い札をすべて選びましょう。')
+  make(first,()=>true,c=>c.sky==='雨','箱1：雨の札をすべて選びましょう。'),
+  make(first,c=>c.sky==='雨',c=>c.color==='赤','箱1：雨の札だけの中から、赤い札をすべて選びましょう。'),
+  make(second,()=>true,c=>c.sky==='雨','箱2：雨の札をすべて選びましょう。'),
+  make(second,c=>c.sky==='雨',c=>c.color==='赤','箱2：雨の札だけの中から、赤い札をすべて選びましょう。')
  ],
  reports:[
-  make(reports1,c=>c.cloud==='雲あり',c=>c.sky==='雨','模型１：雲ありの札の中で、雨の札をすべて選びましょう。'),
-  make(reports1,c=>c.sky==='雨',c=>c.cloud==='雲あり','模型１：雨の札の中で、雲ありの札をすべて選びましょう。'),
-  make(reports2,c=>c.cloud==='雲あり',c=>c.sky==='雨','模型２：雲ありの札の中で、雨の札をすべて選びましょう。'),
-  make(reports2,c=>c.sky==='雨',c=>c.cloud==='雲あり','模型２：雨の札の中で、雲ありの札をすべて選びましょう。')
+  make(reports1,c=>c.cloud==='雲あり',c=>c.sky==='雨','模型1：雲ありの札の中で、雨の札をすべて選びましょう。'),
+  make(reports1,c=>c.sky==='雨',c=>c.cloud==='雲あり','模型1：雨の札の中で、雲ありの札をすべて選びましょう。'),
+  make(reports2,c=>c.cloud==='雲あり',c=>c.sky==='雨','模型2：雲ありの札の中で、雨の札をすべて選びましょう。'),
+  make(reports2,c=>c.sky==='雨',c=>c.cloud==='雲あり','模型2：雨の札の中で、雲ありの札をすべて選びましょう。')
  ]
 };
 export function replayEvents(kind,history){

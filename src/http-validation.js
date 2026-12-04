@@ -5,7 +5,7 @@ export function createHttpValidationTrial(mode){if(!Object.hasOwn(httpValidation
 export function httpValidationAct(s,action){
  if(!s||!Array.isArray(s.history)||s.history.length>=64)return {ok:false,message:'操作記録がいっぱいです。この方式をやり直してください。'};
  const n={...s,reports:s.reports.map(r=>({...r})),seen:[...s.seen],history:[...s.history]};let message='';const mark=k=>{if(!n.seen.includes(k))n.seen.push(k);};
- if(action==='update'&&s.version===1){n.version=2;message='書庫の地図と目印が版２に変わりました。旅人の写しはまだ変わりません。';}
+ if(action==='update'&&s.version===1){n.version=2;message='書庫の地図と目印が版2に変わりました。旅人の写しはまだ変わりません。';}
  else if(action==='get'){
   const sent=s.mode==='conditional'&&s.cache!==null?etag(s.cache):null,serverTag=etag(s.version),status=sent===serverTag?304:200,body=status===200?8:0;
   if(status===200)n.cache=s.version;n.units+=body;n.reports.push({sent,serverTag,status,body,cache:n.cache});

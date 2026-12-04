@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.roles.run([trials.roles.answer].flat()).plot.rows.map(r=>r[2]),["データの準備と全体の制御","並列度と、データの移動","対応する演算、形、装置への移動"]);
  assert.deepEqual(trials.time.run([trials.time.answer].flat()).plot.rows.map(r=>r[3]),["0.8 ms","0.8 ms"]);
- assert.deepEqual(trials.check.run([trials.check.answer].flat()).plot.rows.map(r=>r[2]),["１件とまとまった入力を分ける","データ型の違いで確認","どれも同じように動くとは限らない"]);
+ assert.deepEqual(trials.check.run([trials.check.answer].flat()).plot.rows.map(r=>r[2]),["1件とまとまった入力を分ける","データ型の違いで確認","どれも同じように動くとは限らない"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

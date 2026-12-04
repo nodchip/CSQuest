@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=repairMosaicBoundary;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.solve.run([trials.solve.answer].flat()).plot.rows.map(r=>r[2]),["上下左右の４値を平均","変更しない","結果と比べるためだけに使う"]);
- assert.deepEqual(trials.poisson.run([trials.poisson.answer].flat()).plot.rows.map(r=>r[2]),["領域内で周囲の平均に合う","差に沿う値を欠けた中で求める","b=0なら４近傍の平均"]);
+ assert.deepEqual(trials.solve.run([trials.solve.answer].flat()).plot.rows.map(r=>r[2]),["上下左右の4値を平均","変更しない","結果と比べるためだけに使う"]);
+ assert.deepEqual(trials.poisson.run([trials.poisson.answer].flat()).plot.rows.map(r=>r[2]),["領域内で周囲の平均に合う","差に沿う値を欠けた中で求める","b=0なら4近傍の平均"]);
  assert.deepEqual(trials.verify.run([trials.verify.answer].flat()).plot.rows.map(r=>r[2]),["約80.86","約4.86","約0.0012"]);
 });
 

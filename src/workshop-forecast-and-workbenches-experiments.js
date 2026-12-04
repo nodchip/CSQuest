@@ -7,7 +7,7 @@ const paper = [231, 221, 201], green = [36, 104, 91], amber = [180, 118, 45];
 const strip = (values, caption) => colorGrid(values, values.length, caption, 27);
 const bar = (filled, caption) => strip(Array.from({length: 12}, (_, i) => i < filled ? green : paper), caption);
 
-const dryWeight = ['weight', '晴れの係の見込みを使う割合', {quarter: '４分の１', half: '半分', most: '４分の３'}];
+const dryWeight = ['weight', '晴れの係の見込みを使う割合', {quarter: '4分の1', half: '半分', most: '4分の3'}];
 const forecast = value => .8 * value + .2 * (1 - value);
 const rounds = [[true, true], [true, true], [false, false], [false, false], [false, false], [false, true]];
 function routeTrial(rules) {
@@ -22,7 +22,7 @@ function routeTrial(rules) {
     ['晴れの外れ具合', evaluate(true)], ['雨の外れ具合', evaluate(false)]];
 }
 const forecasts = changingConditions([
-  measurement('石橋を次の朝に渡れるか、晴れの道をよく知る係は８割、雨の道をよく知る係は２割と見込んでいます。二人の見込みをいつも半分ずつ使う場合と、明日の空に合わせて配分を変える場合を試そう。',
+  measurement('石橋を次の朝に渡れるか、晴れの道をよく知る係は8割、雨の道をよく知る係は2割と見込んでいます。二人の見込みをいつも半分ずつ使う場合と、明日の空に合わせて配分を変える場合を試そう。',
     [['rule', '予報のまとめ方', {average: '二人の見込みを半分ずつ使う', bySky: '明日の空に合わせる'}], ['sky', '明日の空', {dry: '晴れ', wet: '雨'}]],
     ({rule, sky}) => {
       const weight = rule === 'average' ? .5 : sky === 'dry' ? .75 : .25;
@@ -39,7 +39,7 @@ const forecasts = changingConditions([
     ({rules}) => routeTrial(rules), [{rules: 'average'}, {rules: 'weather'}, {rules: 'broken'}]),
 ]);
 
-const sizes = ['size', '札を置く場所の数', {2: '２か所', 3: '３か所'}];
+const sizes = ['size', '札を置く場所の数', {2: '2か所', 3: '3か所'}];
 const rule = ['rule', '赤にできる場所', {end: '目印より右だけ', middle: '二つの目印の間'}];
 function placements(size, rule) {
   const locations = Array.from({length: size}, (_, i) => i);
@@ -64,7 +64,7 @@ const learning = changingConditions([
       const n = Number(size);
       const arrangements = placements(n, rule);
       return [['作れた並び', arrangements.size + ' / ' + 2 ** n + '通り'],
-        ['左右が赤で真ん中が青の並び', n === 2 ? '３か所あるときに調べる' : arrangements.has('赤青赤') ? '作れた' : '作れない']];
+        ['左右が赤で真ん中が青の並び', n === 2 ? '3か所あるときに調べる' : arrangements.has('赤青赤') ? '作れた' : '作れない']];
     }, [{rule: 'end', size: 2}, {rule: 'middle', size: 2}, {rule: 'middle', size: 3}],
     ({rule,size}) => bar(Math.round(12 * placements(Number(size), rule).size / (2 ** Number(size))), '作れた並びが占める分')),
   measurement(['間違いやすい分け方が、試した札をたまたますべて当てることがあります。試す札を増やしたとき、その可能性の上限がどう変わるか比べましょう。','候補の分け方は16通りです。ふだん1割以上の札を間違える分け方もあるとします。','同じ場所から、前に引いた結果に影響されずに札を引きます。','20枚すべてに当たる場合と、100枚すべてに当たる場合を比べます。'],
@@ -75,14 +75,14 @@ const learning = changingConditions([
         ['16通りの中で間違いやすい分け方が試験を通る見込みの上限', any >= 1 ? '100%（絞れない）' : percent(any, 5)]];
     }, [{count: 20}, {count: 100}]),
   measurement('前の札では、印が紙の真ん中より右にあれば赤でした。次に、印をどれも少し右に書く地区からも札が届きます。前の目印の位置を使い、別々の地区で何枚間違うか、札の裏の色で確かめよう。',
-    [['shapes', '札を書いた地区', {old: 'これまでの地区', shift: '印を少し右へ寄せる地区'}], ['sample', '裏を返す枚数', {4: 'はじめの４枚', 8: '８枚全部'}]],
+    [['shapes', '札を書いた地区', {old: 'これまでの地区', shift: '印を少し右へ寄せる地区'}], ['sample', '裏を返す枚数', {4: 'はじめの4枚', 8: '8枚全部'}]],
     ({shapes,sample}) => [['間違えた札', misses(shapes, sample) + ' / ' + sample + '枚']],
     [{shapes: 'old', sample: 8}, {shapes: 'shift', sample: 8}]),
 ]);
 
 const benches = ['bench', '使う計算台', {main: '中央の台', wheels: '歯車を並べた台', square: '掛け算を並べた台'}];
 const job = ['job', '流す札の種類', {fork: '印を見て手順を切り替える札', panel: '数を縦横に並べて掛ける札'}];
-const batch = ['batch', '一度に流す札', {1: '１枚', 20: '20枚'}];
+const batch = ['batch', '一度に流す札', {1: '1枚', 20: '20枚'}];
 function schedule(bench, job, batch) {
   const n = Number(batch);
   if (bench === 'square' && job === 'fork') return null;
@@ -104,11 +104,11 @@ const times = changingConditions([
       return time ? bar(Math.round(time.carry + time.compute), '運び入れてから終わるまでの時間') :
         strip(Array(12).fill(amber), 'この札は台で扱えない');
     }),
-  measurement('縦横の数を掛ける札を、中央の台と歯車を並べた台に流します。計算だけでなく、台まで運ぶ時間もあります。１枚ずつ送るときと、20枚をまとめて送るときを比べよう。',
+  measurement('縦横の数を掛ける札を、中央の台と歯車を並べた台に流します。計算だけでなく、台まで運ぶ時間もあります。1枚ずつ送るときと、20枚をまとめて送るときを比べよう。',
     [benches, batch], ({bench,batch}) => estimate(bench,'panel',batch),
     [{bench:'main',batch:1},{bench:'wheels',batch:1},{bench:'main',batch:20},{bench:'wheels',batch:20}]),
-  measurement('飾りの寸法を決める札には、小数の目盛りがあります。同じ札を使い、細かい値をそのまま読んだときと、小数第１位に丸めたときで、掛けた数を足した結果と違いを比べよう。',
-    [['precision','台が読む目盛り',{fine:'小数第２位までそのまま読む',rough:'小数第１位に丸めて読む'}]], ({precision}) => {
+  measurement('飾りの寸法を決める札には、小数の目盛りがあります。同じ札を使い、細かい値をそのまま読んだときと、小数第1位に丸めたときで、掛けた数を足した結果と違いを比べよう。',
+    [['precision','台が読む目盛り',{fine:'小数第2位までそのまま読む',rough:'小数第1位に丸めて読む'}]], ({precision}) => {
       const exact = [[1.27,2.14],[.38,4.26],[.76,.12]];
       const productSum = pairs => pairs.reduce((sum,[a,b]) => sum + a*b,0);
       const round = value => Math.round(value*10)/10;

@@ -59,8 +59,8 @@ async page=>{
    await choice(0).click();await choice(4).click();await trial();await mustShow('互いに素という条件と矛盾');await check();
    await answer(0);await mustShow('一つずつ次に進める理由');
    await choice(0).click();await answer(1);
-   await answer(0);await mustShow('長さ１を足すことはできません');
-   const sizes=report.getByRole('table',{name:'長さ４と７の部品で作る例'});
+   await answer(0);await mustShow('長さ1を足すことはできません');
+   const sizes=report.getByRole('table',{name:'長さ4と7の部品で作る例'});
    if((await sizes.getByRole('rowheader').allTextContents()).join(',')!=='17,18,19,20,21,22,23')throw Error('assembly lengths missing');
    if(!(await sizes.getByRole('row').nth(1).innerText()).includes('なし'))throw Error('unreachable length not shown');
    await choice(0).click();await answer(2);

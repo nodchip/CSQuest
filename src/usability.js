@@ -1,12 +1,12 @@
 import {visualStudyCreate,visualStudyRestore} from './visual-study-plan.js';
 export const usabilityLevel={id:'sign-study',number:'60',kind:'usability',name:'案内板を試す旅人たち',tag:'利用者による評価',title:'四人の声を聞こう',story:'ギルドの案内板を二つ試作しました。旅人たちの試用記録を調べ、次の改善につなげましょう。'};
 export const studyVisitors={
-  kira:{name:'キラ',order:'Ａ → Ｂ',a:20,b:12,note:'Ｂでは行き先をすぐ見つけました。'},
-  bast:{name:'バスト',order:'Ｂ → Ａ',a:24,b:14,note:'Ｂでは表示が分かりやすかったそうです。'},
-  nono:{name:'ノノ',order:'Ａ → Ｂ',a:22,b:13,note:'Ａでは行き先を探して少し迷いました。'},
-  rei:{name:'レイ',order:'Ｂ → Ａ',a:24,b:40,note:'キーボードを使い、Ｂでは選択位置を見失って操作をやり直しました。'}
+  kira:{name:'キラ',order:'A → B',a:20,b:12,note:'Bでは行き先をすぐ見つけました。'},
+  bast:{name:'バスト',order:'B → A',a:24,b:14,note:'Bでは表示が分かりやすかったそうです。'},
+  nono:{name:'ノノ',order:'A → B',a:22,b:13,note:'Aでは行き先を探して少し迷いました。'},
+  rei:{name:'レイ',order:'B → A',a:24,b:40,note:'キーボードを使い、Bでは選択位置を見失って操作をやり直しました。'}
 };
-export const studyQuestions={average:{name:'４人の平均時間',options:{a:'Ａが短い',b:'Ｂが短い',same:'同じ'}},purpose:{name:'今回の評価の使い方',options:{formative:'改善点を探す形成的評価',summative:'完成品の最終評価だけ'}},conclusion:{name:'記録から言えること',options:{limited:'４人ではＢの平均が短いが、レイの操作を調べ改善する',all:'Ｂはすべての人にとって使いやすいと証明できた',universal:'Ｂはどんな状況でも必ず速いと証明できた'}}};
+export const studyQuestions={average:{name:'4人の平均時間',options:{a:'Aが短い',b:'Bが短い',same:'同じ'}},purpose:{name:'今回の評価の使い方',options:{formative:'改善点を探す形成的評価',summative:'完成品の最終評価だけ'}},conclusion:{name:'記録から言えること',options:{limited:'4人ではBの平均が短いが、レイの操作を調べ改善する',all:'Bはすべての人にとって使いやすいと証明できた',universal:'Bはどんな状況でも必ず速いと証明できた'}}};
 export const studyAnswers={average:'b',purpose:'formative',conclusion:'limited'};
 export function studyAverage(design){if(!['a','b'].includes(design))throw new RangeError('未知の案内板です。');const values=Object.values(studyVisitors);return values.reduce((sum,item)=>sum+item[design],0)/values.length;}
 export function createStudy(){return {visualPlan:visualStudyCreate(),observed:[],answers:{average:'',purpose:'',conclusion:''},checked:false};}

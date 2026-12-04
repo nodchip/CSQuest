@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.tableau.run([trials.tableau.answer].flat()).plot.rows.map(r=>r[3]),["開始","桜を記憶","受理"]);
  assert.deepEqual(trials.steps.run([trials.steps.answer].flat()).plot.rows.map(r=>r[3]),["最初の印が桜なら右に一つ進む","最初の印が桜なら右に一つ進む","各行は一つの状態と一つの読み取り位置を持つ"]);
- assert.deepEqual(trials.formula.run([trials.formula.answer].flat()).plot.rows.map(r=>r[1]),["各行にその記録を書けば式を満たす","初期条件・遷移・受理が揃った計算を読める","時間内に使える位置も数え、多項式の個数で条件を作る","各変数の真偽を式に入れて多項式時間で検証する"]);
+ assert.deepEqual(trials.formula.run([trials.formula.answer].flat()).plot.rows.map(r=>r[1]),["各行にその記録を書けば式を満たす","初期条件・遷移・受理がそろった計算を読める","時間内に使える位置も数え、多項式の個数で条件を作る","各変数の真偽を式に入れて多項式時間で検証する"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

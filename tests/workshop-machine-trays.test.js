@@ -31,7 +31,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-machine-trays";
- const trials=[[[["box","wall","test","run"],"置き場所を見直すもの"],[["storage","rule","book","task","tray","tag","wall","test","run"],"置き場所を見直すもの なし"]],[[["call","increment","call","increment","call","run"],"重なった作業枠 2 → 1 → 0"],[["return","run"],"重なった作業枠 2 → 1"],[["return","return","run"],"重なった作業枠 なし"]],[[["step","step","step","run"],"数の箱 1"],[["step","step","run"],"数の箱 2"],[["step","step","run"],"重なった作業枠 2 → 1"]],[[["inspect","run"],"棚の案内札 数の箱を指す、数の箱 2"],[["free","run"],"棚の案内札 片付けた箱を指したまま"],[["judge:dangling","clear","run"],"棚の案内札 なし、数の箱 片付け済み"]]];
+ const trials=[[[["box","wall","test","run"],"置き場所を見直すもの"],[["storage","rule","book","task","tray","tag","wall","test","run"],"置き場所を見直すもの なし"]],[[["call","increment","call","increment","call","run"],"重なった作業枠 2 → 1 → 0"],[["return","run"],"重なった作業枠 2 → 1"],[["return","return","run"],"重なった作業枠 なし"]],[[["step","step","step","run"],"数の箱 1"],[["step","step","run"],"数の箱 2"],[["step","step","run"],"重なった作業枠 2 → 1"]],[[["inspect","run"],"棚の案内札 数の箱を指す、数の箱 2"],[["free","run"],"棚の案内札 片づけた箱を指したまま"],[["judge:dangling","clear","run"],"棚の案内札 なし、数の箱 片づけ済み"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

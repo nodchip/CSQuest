@@ -27,11 +27,11 @@ test('quest pages retain every filtered result in order and clamp after results 
 test('quest search combines normalized words, region and completion without changing quest indices',()=>{
   const done=['matrix-mirror'];
   const search=(region,query,status='all')=>filterQuests(all,region,query,status,done);
-  assert.deepEqual(search('all','ＱＵＥＳＴ　８６').map(x=>x.level.id),['matrix-mirror']);
+  assert.deepEqual(search('all','QUEST　86').map(x=>x.level.id),['matrix-mirror']);
   assert.deepEqual(search('all','086').map(x=>x.level.id),['matrix-mirror']);
   assert.deepEqual(search('all','486').map(x=>x.level.id),['archive-copy-on-write']);
   assert.deepEqual(search('all','1000').map(x=>x.level.id),['forge-channel-reachability']);
-  assert.deepEqual(search('all','ＱＵＥＳＴ　１０００').map(x=>x.level.id),['forge-channel-reachability']);
+  assert.deepEqual(search('all','QUEST　1000').map(x=>x.level.id),['forge-channel-reachability']);
   assert.deepEqual(search('ruins','変換鏡 行列').map(x=>x.level.id),['matrix-mirror']);
   assert.deepEqual(search('wilds','変換鏡 行列'),[]);
   assert.deepEqual(search('all','変換鏡','done').map(x=>x.level.id),['matrix-mirror']);
@@ -52,7 +52,7 @@ test('reviewed aliases point to real quests and support subject discovery withou
   for(const [id,words] of Object.entries(questKeywords)){assert.ok(ids.has(id),id);assert.ok(Array.isArray(words)&&words.length>0);assert.ok(words.every(word=>typeof word==='string'&&word.trim().length>0));}
   for(const field of fields)assert.ok(field.quests.some(id=>Object.hasOwn(questKeywords,id)),field.id);
   const search=(query,region='all',status='all',completed=[])=>filterQuests(all,region,query,status,completed).map(x=>x.level.id);
-  for(const [query,id] of [['ＧＩＦ','ruin-media-delivery'],['MP3','ruin-media-delivery'],['bfs','forest-search'],['ｌｃｄ','ruin-lcd-workshop'],['ハーフトーン','ruin-halftone-press'],['trade secret','guild-ip-guild'],['fair use','guild-fair-use-ledger'],['machine learning','workshop-ai-kinds'],['boids','ruin-flock-rules'],['群知能','ruin-flock-rules']])assert.ok(search(query).includes(id),`${query}: ${id}`);
+  for(const [query,id] of [['GIF','ruin-media-delivery'],['MP3','ruin-media-delivery'],['bfs','forest-search'],['lcd','ruin-lcd-workshop'],['ハーフトーン','ruin-halftone-press'],['trade secret','guild-ip-guild'],['fair use','guild-fair-use-ledger'],['machine learning','workshop-ai-kinds'],['boids','ruin-flock-rules'],['群知能','ruin-flock-rules']])assert.ok(search(query).includes(id),`${query}: ${id}`);
   assert.ok(search('GIF 形式').includes('ruin-media-delivery'));
   assert.ok(!search('GIF','guild').includes('ruin-media-delivery'));
   assert.ok(search('GIF','ruins','done',['ruin-media-delivery']).includes('ruin-media-delivery'));

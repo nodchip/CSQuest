@@ -1,6 +1,6 @@
 export const writePolicyLevel={id:'forge-write-policy',number:'574',kind:'write-policy',name:'写しを戻す時',tag:'キャッシュの書込み方針',title:'書庫に戻す時を比べよう',story:'工房の記録係は手元の写しを何度も更新します。書庫にいつ戻すかを二つの方法で確かめましょう。'};
 export const writePolicyModes={through:{name:'毎回書く（ライトスルー）'},back:{name:'後で戻す（ライトバック）'}};
-export function createWritePolicyTrial(mode){if(!Object.hasOwn(writePolicyModes,mode))throw new RangeError('方式が不正です。');return {mode,history:[],cache:null,memory:{A:0,B:0},observed:0,writes:0,message:'棚は空で、書庫の A と B は０です。'};}
+export function createWritePolicyTrial(mode){if(!Object.hasOwn(writePolicyModes,mode))throw new RangeError('方式が不正です。');return {mode,history:[],cache:null,memory:{A:0,B:0},observed:0,writes:0,message:'棚は空で、書庫の A と B は0です。'};}
 export function writePolicyStep(t,action){
  const stage=t.history.length;
  if(stage>=7)throw new RangeError('操作は完了しています。');

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide",lesson="PythonのPEP 8は、関数名の単語をアンダースコアで区切り、字下げを一段につき4空白に揃える例を示します",trials=[[[["run"],"受付2"],[["style:shared","run"],"残りの席を数える"],[["request:four","run"],"受付の後に残った席 3"]],[[["run"],"掲示と同じ"],[["rule:limited","need:four","run"],"掲示と違う"],[["posted:fresh","run"],"元の約束とは違う"],[["rule:seats","run"],"元の約束どおり"]]];
+   const id="workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide",lesson="PythonのPEP 8は、関数名の単語をアンダースコアで区切り、字下げを一段につき4空白にそろえる例を示します",trials=[[[["run"],"受付2"],[["style:shared","run"],"残りの席を数える"],[["request:four","run"],"受付の後に残った席 3"]],[[["run"],"掲示と同じ"],[["rule:limited","need:four","run"],"掲示と違う"],[["posted:fresh","run"],"元の約束とは違う"],[["rule:seats","run"],"元の約束どおり"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

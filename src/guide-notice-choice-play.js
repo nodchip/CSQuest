@@ -65,7 +65,7 @@ const design=playEvents([{
  start:()=>({safety:false,split:false,stop:false}),
  send:(state,action)=>({...state,[action]:true,note:'新しいやり方を掲示に入れました。'}),
  read(state){
-  return [['閉鎖を見つけるまでに読む札',state.safety?'１枚':'４枚'],['掲示板にある店の枠',3],
+  return [['閉鎖を見つけるまでに読む札',state.safety?'1枚':'4枚'],['掲示板にある店の枠',3],
    ['橋の知らせだけ申し込めるか',state.split?'申し込める':'店の控えも残る'],
    ['店の控えだけを止められるか',state.stop&&state.split?'止められる':'配信まで止まる']];
  },

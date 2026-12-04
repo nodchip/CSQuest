@@ -1,6 +1,6 @@
 export const allocationLevel={id:'workshop-register-allocation',number:'833',kind:'register-allocation',name:'四つの値と二つの小箱',tag:'レジスタ割当て',title:'重なる値に小箱を分けよう',story:'塔の機関には速い小箱が二つだけあります。四つの値を小箱や棚へ置き、同時に必要な値がぶつからないようにしましょう。'};
 export const allocationNames=['A','B','C','D'];
-export const allocationPlaces={r1:'小箱１',r2:'小箱２',spill:'棚へ退避'};
+export const allocationPlaces={r1:'小箱1',r2:'小箱2',spill:'棚へ退避'};
 export const allocationPairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 export const allocationCases={chain:{name:'順につながる仕事',steps:[{use:[0],def:[2],next:[1]},{use:[1],def:[3],next:[2]},{use:[2,3],def:[],next:[]}],live:[[0,1],[1,2],[2,3]],edges:[[0,1],[1,2],[2,3]],minimum:0},triangle:{name:'三つが重なる仕事',steps:[{use:[0,1],def:[3],next:[1]},{use:[2,3],def:[],next:[]}],live:[[0,1,2],[2,3]],edges:[[0,1],[1,2],[0,2],[2,3]],minimum:1},loop:{name:'戻り道のある仕事',steps:[{use:[0],def:[1],next:[1]},{use:[1],def:[],next:[0,2]},{use:[2,3],def:[],next:[]}],live:[[0,2,3],[0,1,2,3],[2,3]],edges:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],minimum:2}};
 export function allocationLiveness(id){if(!Object.hasOwn(allocationCases,id))throw new RangeError('仕事が不正です。');const steps=allocationCases[id].steps,result=steps.map(()=>[]);let changed=true;while(changed){changed=false;for(let i=steps.length-1;i>=0;i--){const step=steps[i],out=step.next.flatMap(n=>result[n]),before=[...new Set([...step.use,...out.filter(n=>!step.def.includes(n))])].sort((a,b)=>a-b);if(before.length!==result[i].length||before.some((v,j)=>v!==result[i][j])){result[i]=before;changed=true;}}}return result;}

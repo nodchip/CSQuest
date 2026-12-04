@@ -24,7 +24,7 @@ export function simulatePages(sequence,capacity,policy){
 }
 export function createPageLab(){return {sequence:[],shown:false,anomalySeen:false,otherSeen:false,answer:null,checked:false};}
 export function runPageLab(s){
- if(!s.sequence.length)throw new RangeError('頁を１枚以上選びましょう。');
+ if(!s.sequence.length)throw new RangeError('頁を1枚以上選びましょう。');
  const three=simulatePages(s.sequence,3,'fifo'),four=simulatePages(s.sequence,4,'fifo');
  return {...s,shown:true,anomalySeen:s.anomalySeen||four.faults>three.faults,otherSeen:s.otherSeen||four.faults<=three.faults,checked:false};
 }

@@ -9,7 +9,7 @@ export const semanticCards = [
   {id:'e',text:'ミナ → 住む場所 → 北の森',correct:false}
 ];
 export const semanticQuestions = [
-  {text:'ミナが採集したものは北の森に育ちますか？',answer:'yes',explain:'ミナ → 採集した → 月草 → 育つ場所 → 北の森、と２つの関係をたどれます。'},
+  {text:'ミナが採集したものは北の森に育ちますか？',answer:'yes',explain:'ミナ → 採集した → 月草 → 育つ場所 → 北の森、と2つの関係をたどれます。'},
   {text:'月草がミナを採集しましたか？',answer:'unknown',explain:'矢印を逆にした関係は記録されていません。逆向きも真とは限らず、偽とも決められません。'},
   {text:'ミナは北の森に住んでいますか？',answer:'unknown',explain:'採集物が森に育つことから、採集者の住む場所は分かりません。記録がないことは偽の証明ではありません。'}
 ];

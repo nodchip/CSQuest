@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records";
- const trials=[[[["run"],"日と目的が許しの札に揃う"],[["paper:other","run"],"保管場所と資料が許しの札の外"],[["paper:more","run"],"許された日が違う"]],[[["run"],"照合に使った方法"],[["place:elsewhere","run"],"支流の提出の決まり"]]];
+ const trials=[[[["run"],"日と目的が許しの札にそろう"],[["paper:other","run"],"保管場所と資料が許しの札の外"],[["paper:more","run"],"許された日が違う"]],[[["run"],"照合に使った方法"],[["place:elsewhere","run"],"支流の提出の決まり"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

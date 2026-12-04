@@ -21,7 +21,7 @@ export function stepWorker(state,id) {
   } else {
     value=worker.local+1;
     workers[id]={...worker,stage:'done'};
-    message=`${id} は手元の ${worker.local} に１を足し、${value} を記録に書きました。`;
+    message=`${id} は手元の ${worker.local} に1を足し、${value} を記録に書きました。`;
   }
   const done=Object.values(workers).every(item=>item.stage==='done');
   const observed=done && !state.observed.includes(value) ? [...state.observed,value] : [...state.observed];

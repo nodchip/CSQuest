@@ -7,7 +7,7 @@
       "document": "docs/curriculum-assessment-dm-data-core.md",
       "row_sha256": "790493df63ac08ab27c073876444a63da8285f7a62d7a0f4fb5a4c74f027069f",
       "files": {
-        "src/lifecycle-expedition.js": "3a454e5141d6665b32abe10a603931c5accde54d2f36fd2195b831bd13551f8a",
+        "src/lifecycle-expedition.js": "137cddb40490c55f0d97f516a6e576dfea9ba9786c6be23f4df9bfbad426f836",
         "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6",
         "src/valley-record-lifecycle.js": "7c50e8168f0fa13828efa51185d221a7b885b00aefefb0d1239e9230886098ca",
         "tests/valley-record-lifecycle.test.js": "39b70b78136068669e9229ea55a6d1756a81707284d59d6e74ff26932facf59a"
@@ -19,7 +19,7 @@
       "document": "docs/curriculum-assessment-dm-data-core.md",
       "row_sha256": "2bed9d8b4ad478c26c0cc69b378819af659d8c9ec6b7876659ae8a7fa9bd6848",
       "files": {
-        "src/lifecycle-expedition.js": "3a454e5141d6665b32abe10a603931c5accde54d2f36fd2195b831bd13551f8a",
+        "src/lifecycle-expedition.js": "137cddb40490c55f0d97f516a6e576dfea9ba9786c6be23f4df9bfbad426f836",
         "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6",
         "src/valley-record-lifecycle.js": "7c50e8168f0fa13828efa51185d221a7b885b00aefefb0d1239e9230886098ca",
         "tests/valley-record-lifecycle.test.js": "39b70b78136068669e9229ea55a6d1756a81707284d59d6e74ff26932facf59a"
@@ -31,10 +31,10 @@
       "document": "docs/curriculum-assessment-dm-data-core.md",
       "row_sha256": "5831d55a72c8fca5efe1cb9b5ddcdf162e8a3075073aa7687dc43f02b44aef13",
       "files": {
-        "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
+        "src/acid-workshop.js": "209ccb53149a99575e59da98e16b9bafafb0f8ef4168290917d182e3d208c352",
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
-        "src/valley-transaction-rules.js": "14d4710e2104c0a22764f938e9bff7aefeee8a455efb4168f0002a69f5403f18",
-        "tests/valley-transaction-rules.test.js": "1f22e06b01a47d7bc87c63a02c396f9dd9c6347319c230e1a33a4794038d37a7",
+        "src/valley-transaction-rules.js": "c1ab3be3b9d23d29a7d15fa0d298ab45b9e40d3efc42fa80038a35b6fc15fe8e",
+        "tests/valley-transaction-rules.test.js": "40619a584e199d8bdb8c2def1f52c291709210ab25c56d8b25ee102d993db2a7",
         "src/valley-orders-experiments.js": "21e70edbe32caa933d8076c5d2e3547434a6bf25e22649fdb82ab8bc4884741a"
       }
     },
@@ -44,10 +44,10 @@
       "document": "docs/curriculum-assessment-dm-data-core.md",
       "row_sha256": "d1b828d47b6a93583b01d68e0414ecd59b14cf1f76aecb7e0a70ed2a880a6589",
       "files": {
-        "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
+        "src/acid-workshop.js": "209ccb53149a99575e59da98e16b9bafafb0f8ef4168290917d182e3d208c352",
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
-        "src/valley-transaction-rules.js": "14d4710e2104c0a22764f938e9bff7aefeee8a455efb4168f0002a69f5403f18",
-        "tests/valley-transaction-rules.test.js": "1f22e06b01a47d7bc87c63a02c396f9dd9c6347319c230e1a33a4794038d37a7",
+        "src/valley-transaction-rules.js": "c1ab3be3b9d23d29a7d15fa0d298ab45b9e40d3efc42fa80038a35b6fc15fe8e",
+        "tests/valley-transaction-rules.test.js": "40619a584e199d8bdb8c2def1f52c291709210ab25c56d8b25ee102d993db2a7",
         "src/valley-orders-experiments.js": "21e70edbe32caa933d8076c5d2e3547434a6bf25e22649fdb82ab8bc4884741a"
       }
     },
@@ -57,9 +57,9 @@
       "document": "docs/curriculum-assessment-nc-verification-updates.md",
       "row_sha256": "180701daf2a766517c4a6118779c437b30a26966b4ea6077156b713739a78830",
       "files": {
-        "src/transport-needs.js": "57c737c60cf6797942d7a97a75d641c14361360788a64ba187f8d1d1a63daff4",
+        "src/transport-needs.js": "9d5c012f4205b4ce83d14592f8641af080b2d23c5977122619307cdaa2ec432e",
         "src/link-choice.js": "f8af061dafa25b524ede06fce2792f3c07acf10a58472a00f871773a1eb246af",
-        "tests/transport-needs.test.js": "38c352ce5c2b7bf87e9d7b14260ecb420abe827c82f254e586547f810c216810",
+        "tests/transport-needs.test.js": "eb42c8e4e0276cb44826823525121b6966a72166862494f890fdf28583eea851",
         "tests/link-choice.test.js": "025005acfeee888b4747c9070a877274038f34c51a7c41ace71fa544d7d92794",
         "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
       }
@@ -70,9 +70,9 @@
       "document": "docs/curriculum-assessment-nc-verification-updates.md",
       "row_sha256": "a389317251a6012aa6c13b7d757297c23d1746aad637cc4e2160487438059df1",
       "files": {
-        "src/transport-needs.js": "57c737c60cf6797942d7a97a75d641c14361360788a64ba187f8d1d1a63daff4",
+        "src/transport-needs.js": "9d5c012f4205b4ce83d14592f8641af080b2d23c5977122619307cdaa2ec432e",
         "src/link-choice.js": "f8af061dafa25b524ede06fce2792f3c07acf10a58472a00f871773a1eb246af",
-        "tests/transport-needs.test.js": "38c352ce5c2b7bf87e9d7b14260ecb420abe827c82f254e586547f810c216810",
+        "tests/transport-needs.test.js": "eb42c8e4e0276cb44826823525121b6966a72166862494f890fdf28583eea851",
         "tests/link-choice.test.js": "025005acfeee888b4747c9070a877274038f34c51a7c41ace71fa544d7d92794",
         "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
       }
@@ -83,8 +83,8 @@
       "document": "docs/curriculum-assessment-dm-security-integrity.md",
       "row_sha256": "31d4537ed3b1a73a8f2d74859712843b5f315176b5c11957358a8eeb4dcb1832",
       "files": {
-        "src/validation-boundary.js": "9b9512c326c97dc41492eb127b0f6d1ccd11e8d586bd0f7a5d38edcd1d144c69",
-        "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
+        "src/validation-boundary.js": "4784613cd1a1cdd41ddf45362ecff8a3195e10be7e49fca67884450891ea0a9f",
+        "src/acid-workshop.js": "209ccb53149a99575e59da98e16b9bafafb0f8ef4168290917d182e3d208c352",
         "tests/validation-boundary.test.js": "162da09a99682d0bdb936fc111eff69a1613ef40b5130950eef16e63342d72cb",
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
         "src/valley-restore-audit.js": "ffd2fb73808c0551cc2ed133f0d3d1af9f553449428eda48bee4f8c088520662",
@@ -98,8 +98,8 @@
       "row_sha256": "bd4c0ca90d8fd8fbac578f518a4a770d1e1d1392a294f408b6bd130f944e8f32",
       "files": {
         "src/nosql-models.js": "47617c746b8faa207613bbbdc583c1f80a3565a0152aae551a9e51dcfc21f2f9",
-        "src/data-formats.js": "2262a31be5849eaac86fc3e05097913e5cd96d67bdb876e5db2d68b0ed200650",
-        "src/document-schema.js": "309277d61a120def08e8e018f5995472f1797e301decd1fa137ce47554eaf7a3",
+        "src/data-formats.js": "7e4b2547171e6207cc48c91eb04726b73e26519383793f8d87b5b66d2158146a",
+        "src/document-schema.js": "51a64fcf2122ac236e3eea5420a5f3153760db92a54ee5b8fbb9a1e37de901d5",
         "tests/nosql-models.test.js": "fc3f361374eb38c9c7e72441e6af645d5c56cc34db8de75b790a46cce07a3aa8",
         "tests/data-formats.test.js": "6dfb0e7aff5e5fabe75c6e597c3aa0aa77a778446aaa828a829cfd8308e1fbf5",
         "tests/document-schema.test.js": "ea509eaf8c66ab1d5d05dc2ac8bc9d54b39d561048848686c3fab83ac0689d03",
@@ -202,7 +202,7 @@
       "row_sha256": "468e6410ca84f6d6392a6c5663d4c62fa9e1ef756656fc89331e5352963f53ec",
       "files": {
         "src/firewall-state.js": "0e6ad1195e1ff58ae6716dcab2f2047ec86f2a0f2b220908ff43233dde628ed0",
-        "src/intrusion-threshold.js": "f89af4639de42140815014220f3b4eb7dcff64bc4a381ba6944f8fe864d19c43",
+        "src/intrusion-threshold.js": "40ad960b1e1b42edb9642558d43f0bbd839f49e5acd452f865a8f5176cb7f160",
         "src/signature-lab.js": "75b9c671697ba981a9f059b58123fed911d9fecf6b019c58d04c9e0f74c035fd",
         "tests/firewall-state.test.js": "b77d388a2e0f162895d39f584a3ff898e0d156bb774dfe06f654c0425ae7085b",
         "tests/intrusion-threshold.test.js": "217a9a3980cc96a64f70effc18b875026efbde075fab40d2688bc6215228f775",
@@ -217,10 +217,10 @@
       "row_sha256": "85070839862c934cce0f2ca197d390ee47dbd987a2586099e6c6d47ba3256471",
       "files": {
         "src/forwarding.js": "84811ee5e3c0a009149e9e081522f4e621547bba61ee2ec8146e822b203ed6d4",
-        "src/prefix.js": "5bdc9b0b68c35120605154499148dc7ba71784ac00050842f57adda769b738f6",
+        "src/prefix.js": "9033e07ce19b044a9e3cede86c50b99ccbff5a9e36832100871059da37b99b57",
         "tests/forwarding.test.js": "563ce5e477703fa6d36f8a8ccd0befca972c2dc28ddecf391164915084bbc7d4",
         "tests/prefix.test.js": "374978f214d17dd8c7188ae76397f1ccb379bcf4c5c010ec3c2b27669d4b3e70",
-        "tests/endgame-route-prefix.test.js": "52e6fc1687b08985c27d998e66afa3f5011160351d09429823f861fea2cb68e1"
+        "tests/endgame-route-prefix.test.js": "9b2f9da3d153f9d6cb6c96649ff2cce996058c467690470e9c3bb76aec234d56"
       }
     },
     "NC-Routing:学習成果:KA Core:2": {
@@ -230,10 +230,10 @@
       "row_sha256": "9af80b0d62690fc8b057e9e6d74010c22b18d035ee4f53a60dfd6d7e2d011fd2",
       "files": {
         "src/forwarding.js": "84811ee5e3c0a009149e9e081522f4e621547bba61ee2ec8146e822b203ed6d4",
-        "src/prefix.js": "5bdc9b0b68c35120605154499148dc7ba71784ac00050842f57adda769b738f6",
+        "src/prefix.js": "9033e07ce19b044a9e3cede86c50b99ccbff5a9e36832100871059da37b99b57",
         "tests/forwarding.test.js": "563ce5e477703fa6d36f8a8ccd0befca972c2dc28ddecf391164915084bbc7d4",
         "tests/prefix.test.js": "374978f214d17dd8c7188ae76397f1ccb379bcf4c5c010ec3c2b27669d4b3e70",
-        "tests/endgame-route-prefix.test.js": "52e6fc1687b08985c27d998e66afa3f5011160351d09429823f861fea2cb68e1"
+        "tests/endgame-route-prefix.test.js": "9b2f9da3d153f9d6cb6c96649ff2cce996058c467690470e9c3bb76aec234d56"
       }
     },
     "OS-Purpose:トピック:CS Core:1": {
@@ -277,12 +277,12 @@
       "row_sha256": "e601e220e218c8de8c529eae13d085c91b9eaebae03478f8126b8b0d2c5706ee",
       "files": {
         "src/address.js": "4482e4987cfd5cfc6edf1a6582b55cd6ba78e6ab972adf35f5f29e1808f1b285",
-        "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
+        "src/process-pages.js": "69c0d7957ea1e00dc19f709111f4ce466470d55c659d39b3d7c3c2dc2b60489d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
         "src/workshop-find-where-each-page-is-kept.js": "1a2c3771d2f561aa08fa85fdbac1da9a09d3a40f3f6a57447548c3eb76670efc",
         "tests/workshop-find-where-each-page-is-kept.test.js": "ba1d82deacb346ebb588548519250120b30037912859f1f536ebe8a2b0763757",
-        "src/workshop-page-shelves.js": "c9f892b1d6b02cb3a720dcea232a8979d2505ecaf596cbb19bc6ca51465279db"
+        "src/workshop-page-shelves.js": "50e1a0b1eb32693feca411448b6fb9e2d1babe98db56f41aa8808ada88e7e5a5"
       }
     },
     "OS-Memory:トピック:KA Core:3": {
@@ -292,12 +292,12 @@
       "row_sha256": "896abc004f86bc69c0454c1d038c921e49dd6cd76355aa37527a94b4ba7eeb68",
       "files": {
         "src/address.js": "4482e4987cfd5cfc6edf1a6582b55cd6ba78e6ab972adf35f5f29e1808f1b285",
-        "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
+        "src/process-pages.js": "69c0d7957ea1e00dc19f709111f4ce466470d55c659d39b3d7c3c2dc2b60489d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
         "src/workshop-find-where-each-page-is-kept.js": "1a2c3771d2f561aa08fa85fdbac1da9a09d3a40f3f6a57447548c3eb76670efc",
         "tests/workshop-find-where-each-page-is-kept.test.js": "ba1d82deacb346ebb588548519250120b30037912859f1f536ebe8a2b0763757",
-        "src/workshop-page-shelves.js": "c9f892b1d6b02cb3a720dcea232a8979d2505ecaf596cbb19bc6ca51465279db"
+        "src/workshop-page-shelves.js": "50e1a0b1eb32693feca411448b6fb9e2d1babe98db56f41aa8808ada88e7e5a5"
       }
     },
     "AL-SEP:トピック:KA Core:8": {
@@ -331,7 +331,7 @@
       "document": "docs/curriculum-assessment-sf-overview-layering.md",
       "row_sha256": "aca1052ff23f105f986a6ec6c94bcfe11ce339e44afdfb12a1c41b4ff8ac1619",
       "files": {
-        "src/read-recovery.js": "112aac26a769e1c3e7ed13a50de1f87830a703d5e6fe17c9a9e508fa122b5f03",
+        "src/read-recovery.js": "5a989268f04bc56b08218970645a8f035ddda056c0558263dfb5e54eab62565b",
         "tests/read-recovery.test.js": "1acc5bb6c41c5d0b3557a05831a917ffad72450063f6db95af27ef9d54075589",
         "src/workshop-requests-across-a-bridge.js": "649d400fd3ea1ae4a6a4b57f71c24fbe1ee4b6fcf1a009c99a3d5119c61f4d1a",
         "tests/workshop-requests-across-a-bridge.test.js": "b59d8e7de2694dd320cdf20c7465c0e4995d268274efa406708c4e3bead5e077",
@@ -344,8 +344,8 @@
       "document": "docs/curriculum-assessment-sf-reliability-cost.md",
       "row_sha256": "a76cd24cc64bf39c6b035847e5c83baebaeb11f2f1082df5c6591e227165b09d",
       "files": {
-        "src/crc-lab.js": "8665f5eb08f0a637643ae16ddad4761d965f824a1cd65b29e7337c56a3ac09a6",
-        "src/secded.js": "12601d44d31374053b20175c7c4f7910ff0faf5cbdb51f916c9177558f5ce492",
+        "src/crc-lab.js": "98bb3410d161262e5384e245bc8f23de83b5669246f8e43898f920bae82e199a",
+        "src/secded.js": "0089a5f900e5289a3b5e857b411e37efab99027148116af6ec6478a5360d0d18",
         "tests/crc-lab.test.js": "2d68dbd187b7b4aca1053eddf4fe0fcca55b483a3439af5e88159f713661a50a",
         "tests/secded.test.js": "fd27e9c6e54fffed5932352f9e1adcc00f115bebe0ff3ed54beb7638900b2b45",
         "src/workshop-choose-which-check-to-pay-for.js": "c9f0e9d35320bd1c0d1bb93f14008043e77afe8ac38ee278b2fe0e541907666f",
@@ -397,9 +397,9 @@
       "document": "docs/curriculum-assessment-ai-vision-applications.md",
       "row_sha256": "58b2bd5aada1d935b3c9c7538d0dfc47d5e9a345cad534466c7ca09ac0fe6c1c",
       "files": {
-        "src/digit-lab.js": "dcb9f2607130597d05b467acde8974fcf9eac3a8942055403e76636d3248a0e7",
+        "src/digit-lab.js": "17ad4d9cb0d8e5f6bda659dc9967f8e40f85feb003c1f9e8d3392d6c64b6110f",
         "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee",
-        "src/workshop-reports-and-ink.js": "d6eb76b007e9ac53e69a9f2287e3e5dbe6ffab9334407a90a8a645e587ef465b",
+        "src/workshop-reports-and-ink.js": "17585e8ea56b7184490352b2f5cf4c3e36674d9ad43de9a8c75ce5f71d05a751",
         "tests/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.test.js": "49a3362df7b834f95b09129a57b67bd9e48fd18dda8a272a9912c597b956d417"
       }
     },
@@ -411,7 +411,7 @@
       "files": {
         "src/search.js": "8317f9990804f60909ec39c6dfa3c775b4101ff2c543a9e2039e5f616dc4fce5",
         "src/iterative-deepening.js": "d60b01c46bd280d737bb39245f1c72cd43226d6bde3c4c89c4cc0b24e4a79988",
-        "src/search-budget.js": "3d1ce4a2504d720f44a233c1bbec2156d617e108b07b1f6b48173050c669bd68",
+        "src/search-budget.js": "b1c707f9381e9d5ee9fd42ee9f4e6a7053aa3b3299da837b5a9d96c448a3fcea",
         "src/ida-star.js": "d8fd05d12e73a3e72a98a87d53c138dc87b5360480d30bd1142d0ffcdb5b845c",
         "src/astar.js": "b599c56ddf332de7b7c6986afcd7f9292df56448e03fb534555da6eb962d5bcf",
         "tests/search.test.js": "6d1f554505377c5907b1eb4a79eae02004107b72a6c90e8141b363b360135aa1",
@@ -432,7 +432,7 @@
       "files": {
         "src/search.js": "8317f9990804f60909ec39c6dfa3c775b4101ff2c543a9e2039e5f616dc4fce5",
         "src/iterative-deepening.js": "d60b01c46bd280d737bb39245f1c72cd43226d6bde3c4c89c4cc0b24e4a79988",
-        "src/search-budget.js": "3d1ce4a2504d720f44a233c1bbec2156d617e108b07b1f6b48173050c669bd68",
+        "src/search-budget.js": "b1c707f9381e9d5ee9fd42ee9f4e6a7053aa3b3299da837b5a9d96c448a3fcea",
         "src/ida-star.js": "d8fd05d12e73a3e72a98a87d53c138dc87b5360480d30bd1142d0ffcdb5b845c",
         "src/astar.js": "b599c56ddf332de7b7c6986afcd7f9292df56448e03fb534555da6eb962d5bcf",
         "tests/search.test.js": "6d1f554505377c5907b1eb4a79eae02004107b72a6c90e8141b363b360135aa1",
@@ -463,7 +463,7 @@
       "document": "docs/curriculum-assessment-fpl-semantics-attributes.md",
       "row_sha256": "6fef6ba76a8dc2544a0a4a45a448c501e068dfea2a050b3e74f8944acc138a5a",
       "files": {
-        "src/compiler-stages.js": "0454a6e004ef78605be19ca872dd0eec845c53b6d3c61137542d7f7d836b8cf2",
+        "src/compiler-stages.js": "c39dc14866edf07c98b41dfdc9bb3747d25f27cd0f2e1b31fc77ad00ea0278d3",
         "tests/compiler-stages.test.js": "ee52d12e7d186fe1eb6f271085bfe21ad6973b398f11448be8dae2e1845edacf",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-attribute-trees.js": "9188ebbf56a687e6e6cc95dc249ae7586281133e2e340c3522a06b84f2204fe2",
@@ -476,7 +476,7 @@
       "document": "docs/curriculum-assessment-fpl-semantics-attributes.md",
       "row_sha256": "bf24f83e340e2b1e2dbb646e7eee9b0091ca27f27a8406af46a63d31e3020ca7",
       "files": {
-        "src/compiler-stages.js": "0454a6e004ef78605be19ca872dd0eec845c53b6d3c61137542d7f7d836b8cf2",
+        "src/compiler-stages.js": "c39dc14866edf07c98b41dfdc9bb3747d25f27cd0f2e1b31fc77ad00ea0278d3",
         "tests/compiler-stages.test.js": "ee52d12e7d186fe1eb6f271085bfe21ad6973b398f11448be8dae2e1845edacf",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-attribute-trees.js": "9188ebbf56a687e6e6cc95dc249ae7586281133e2e340c3522a06b84f2204fe2",
@@ -489,12 +489,12 @@
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
       "row_sha256": "decbf7324d7f75ab45a6223ced5db831ad90eee744b95173e20bffde2598ae0d",
       "files": {
-        "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
+        "src/instruction-tiles-workshop.js": "c72945a7bbb68e9fc674e069bab23175ac84209384d8d5f8cc9eb23d76a17aad",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
         "tests/workshop-less-machine-work.test.js": "54b86a22730cf52a57ac83fcd984f583f49a10d3782fb8bee49d7f8150320363",
-        "src/workshop-machines-and-fair.js": "fd16295ee8b31d7523161890e0fd32819d6cb1843370a249b7aec0aa65b95780"
+        "src/workshop-machines-and-fair.js": "8ba534df30d874d4d374790e7891e7dec8c559066fdd9d51942a4665123a38f9"
       }
     },
     "FPL-Code:トピック:Non-core:7": {
@@ -503,12 +503,12 @@
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
       "row_sha256": "97d60fe8e8df0bdc1e3befb6c87e25958dc9f9395e7d61fce68f7b25dd8da11c",
       "files": {
-        "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
+        "src/instruction-tiles-workshop.js": "c72945a7bbb68e9fc674e069bab23175ac84209384d8d5f8cc9eb23d76a17aad",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
         "tests/workshop-less-machine-work.test.js": "54b86a22730cf52a57ac83fcd984f583f49a10d3782fb8bee49d7f8150320363",
-        "src/workshop-machines-and-fair.js": "fd16295ee8b31d7523161890e0fd32819d6cb1843370a249b7aec0aa65b95780"
+        "src/workshop-machines-and-fair.js": "8ba534df30d874d4d374790e7891e7dec8c559066fdd9d51942a4665123a38f9"
       }
     },
     "FPL-Code:トピック:Non-core:10": {
@@ -517,12 +517,12 @@
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
       "row_sha256": "3ffc221adadf94351c05ddb08e22531696f5238f95b7f0a4747a9f3997c6a8e9",
       "files": {
-        "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
+        "src/instruction-tiles-workshop.js": "c72945a7bbb68e9fc674e069bab23175ac84209384d8d5f8cc9eb23d76a17aad",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-reviewed-suggestions.js": "451aad3c1d0f4329337eb2b852a1e5e19d35aba9a58ea79fea55df8c08cf8122",
         "tests/workshop-reviewed-suggestions.test.js": "dfa85b3f848ad35dccc7fa65c2657a4bd84220c4bc6490cb922c6c8726b182bc",
-        "src/workshop-machines-and-fair.js": "fd16295ee8b31d7523161890e0fd32819d6cb1843370a249b7aec0aa65b95780"
+        "src/workshop-machines-and-fair.js": "8ba534df30d874d4d374790e7891e7dec8c559066fdd9d51942a4665123a38f9"
       }
     },
     "SPD-Game:トピック:KA Core:4a": {
@@ -531,12 +531,12 @@
       "document": "docs/curriculum-assessment-spd-game-scene.md",
       "row_sha256": "b9f0a92e05022090841c2cf38b0683fc5001b47d1f08bba312de09c9db7374e6",
       "files": {
-        "src/game-loop-time.js": "3f49165419ed495ba8d8de67595b1ebef9a0922ba212ff7fb682f3ad50e424bb",
+        "src/game-loop-time.js": "43d9467dd0f799a98359453b8e45f5bca75ac6191d8439fdc4b726579cb73d6c",
         "src/game-scene-workshop.js": "0e707099a5ad1f7acb7b92f6c87472052487f6d20e4c630e3e6bef098fee442f",
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
         "tests/game-scene-workshop.test.js": "75d30a4389d6e1ecdce82d6dcd5f27e6d579f6a4bdfeb17dff16a7483ec8bab6",
         "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6",
-        "src/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js": "28bac1a1dbaca6cc240d6050c9c6e3f713835c3d724bdc994ca10a905f36541b",
+        "src/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js": "1887875c74dea10e450fe5051742bb76bc77ec15ff114c95de5cf78f8ab0dcd2",
         "tests/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.test.js": "cf3f795cec6fa898ffa2a16cd55a2996b7adb67579cb5f6e412dc73ab5c7afc7"
       }
     },
@@ -546,7 +546,7 @@
       "document": "docs/curriculum-assessment-spd-game-scene.md",
       "row_sha256": "abe17f46cc7ffec78d032b2b2b1482d9702c11f30e4270cfe10f910082e54142",
       "files": {
-        "src/game-loop-time.js": "3f49165419ed495ba8d8de67595b1ebef9a0922ba212ff7fb682f3ad50e424bb",
+        "src/game-loop-time.js": "43d9467dd0f799a98359453b8e45f5bca75ac6191d8439fdc4b726579cb73d6c",
         "src/game-scene-workshop.js": "0e707099a5ad1f7acb7b92f6c87472052487f6d20e4c630e3e6bef098fee442f",
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
         "tests/game-scene-workshop.test.js": "75d30a4389d6e1ecdce82d6dcd5f27e6d579f6a4bdfeb17dff16a7483ec8bab6",
@@ -563,8 +563,8 @@
       "document": "docs/curriculum-assessment-spd-game-design.md",
       "row_sha256": "6e1fa8ddcf4b891d692861c4220917268f367f5f004dd4672a4e86dae73d8d4b",
       "files": {
-        "src/game-captions.js": "02d6b98a29237f548cf3d51592e1a7cd70efb68f7d1a6d6f55d1fe4aec4b8af5",
-        "src/game-design-rules.js": "23b9bb951ea88fee9327016cd266470fdb1634c70c4ef1903d56ce49349cc6a5",
+        "src/game-captions.js": "069eae6d565b5e9d21a435dabe2fc7ffdd69206b3c52aca9ecb3fad06e307a8d",
+        "src/game-design-rules.js": "f7194fb4f08ab782418d1433c5f791f2bcd92316b5a97b33b19e195097360359",
         "tests/game-design-rules.test.js": "4f6e20c9579d21a5c30cf28d2c6ba0e22a079d03dacbc029195399740f3de895",
         "src/workshop-connect-game-rules-emerging-play-and-the-experience-players-report.js": "3a58270aab3703d754e625b72bcfe5ee7a6fd0e90ba60821e7890fc21d5269f3",
         "tests/workshop-connect-game-rules-emerging-play-and-the-experience-players-report.test.js": "f6ee22403c494840cc4ed8b12b21e3779ac7a758ac9f0ff7ce11433c70255c5d"
@@ -576,8 +576,8 @@
       "document": "docs/curriculum-assessment-spd-game-design.md",
       "row_sha256": "fcf65da0adb694f4e3c6636c41c8117cf2a6a51edd48dc47d48f822196ab4e56",
       "files": {
-        "src/game-captions.js": "02d6b98a29237f548cf3d51592e1a7cd70efb68f7d1a6d6f55d1fe4aec4b8af5",
-        "src/game-playtest.js": "6802af141df4ffdadf379bcbcea58dc021efc3189abccb7c90e27795ff9ec3a7",
+        "src/game-captions.js": "069eae6d565b5e9d21a435dabe2fc7ffdd69206b3c52aca9ecb3fad06e307a8d",
+        "src/game-playtest.js": "0444c37c24ac307ac5d5bf1ff0cea19d60f9fcbbe4719ce5a36c6c92656e5135",
         "tests/game-playtest.test.js": "3b34c9c976896cc18f26d5a059f45573ba439bef49b4b33fab4b1ef06100219b",
         "src/workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.js": "7e5c100efc037f4015efbeb0b91eb96d9cc0ea977e686a1f437bf289a43717f6",
         "tests/workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.test.js": "98e10197492a086076c33a815b57b89ef438fa4700bd2c56ddbf036660548b59"
@@ -682,7 +682,7 @@
       "document": "docs/curriculum-assessment-fpl-event-worlds.md",
       "row_sha256": "d23d807825ff6e7531d3a9f1b109d128d16ae1dd7dbda8904b123242e191e1e1",
       "files": {
-        "src/event-worlds.js": "5b2b2fc9d3ff9e62f4b810fedbf0cce906a3f138e08f8afbb1b125bcedf18c2b",
+        "src/event-worlds.js": "b511728a3fe5b098a76de798f5ce643688ec03dc443fb2ffcd011f0d5daf7fef",
         "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c",
         "src/workshop-brief-signals.js": "34fa7b476cc82876912503bdffc9d31041239e077e7deb9e36429b3ee93bd261",
         "tests/workshop-brief-signals.test.js": "c8ee29febc89e24c9a27bff4d1d5026aedcc3ed9fa9b8727500b656a9813aabb",
@@ -751,7 +751,7 @@
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
         "src/workshop-modelled-machines.js": "0c9f63feb180d41b19940cdf58b24b5e3c3a52d954fc566ecde13205a1dfc8ae",
         "tests/workshop-modelled-machines.test.js": "3c7b229ef24d3ab37e0b7ba3aeffbd67eb109e1bb04ab0350bc0b54f0d3b1ea6",
-        "src/workshop-signs-and-mechanisms.js": "048f0154fca51cf9a614e4c4c89c7dcbf5fe42b7380f52c932b707547ce5202a"
+        "src/workshop-signs-and-mechanisms.js": "98cddd8bb61ec0539a3c4c165fe85b372a1ffa9d38d9e884129c9dd084f0f852"
       }
     },
     "FPL-Design:トピック:Non-core:1e": {
@@ -786,9 +786,9 @@
       "document": "docs/curriculum-assessment-fpl-systems-reuse.md",
       "row_sha256": "7cb80d740f1f7c7b35bb876eb68764bb1af04b2037f790bef389965ece608a59",
       "files": {
-        "src/arena-reuse.js": "a457dccbc81a8317e390c1cf1071151642a95c8871490101c97ac8c5b4cadd15",
+        "src/arena-reuse.js": "b2e668646bb637213aa00c3b3e86a701d6ec674feeb88e09b2a726b5ac65c02f",
         "tests/arena-reuse.test.js": "78aedc9126381cdd92531645854b541dd30540e914e3423b2c48fb89cfb63823",
-        "src/workshop-memory-rooms.js": "d3638ce4d97403fbf5dfccf8bcfa0becb2ed3809115a76b923ada43c76eae258",
+        "src/workshop-memory-rooms.js": "90c5f913ee5516389f33499d4972ac19c149ad8bded8a1176f9cd8480af75b26",
         "tests/workshop-memory-rooms.test.js": "6b6909d780ab2ed2208bdee6089f728e06a63f230734ba95e647da7e763639ff"
       }
     },
@@ -798,7 +798,7 @@
       "document": "docs/curriculum-assessment-fpl-translation-runtime.md",
       "row_sha256": "386a4ff3a126c16279bd375056c74110529cf127438c9ca1bb1fd14187d89b2b",
       "files": {
-        "src/closure-machine.js": "d5bbe8faf9444a21f36e16409f197ee84fe8b75870a9d868f65450df9bc38934",
+        "src/closure-machine.js": "03e2e3c937e09bd264eadee23522715d15c9b3a81d09151cdf365f682590854b",
         "src/virtual-dispatch.js": "61dff920ab5359e943dc1bf480de518fed34a5c06359f006e220f942210297e4",
         "tests/closure-machine.test.js": "93f310a0be8cd6545ead3f0fff3664fd3e3c947ac8b3e4988619bbb7f51ff7d2",
         "tests/virtual-dispatch.test.js": "3a2a53a381a1e5cbedeb20241adb24c7d90afd388a20bda741140dcb90d93a88",
@@ -812,7 +812,7 @@
       "document": "docs/curriculum-assessment-fpl-functional-tree.md",
       "row_sha256": "2b979188ced29ac993c4258da811798795070b607495f6491ba72a5654820807",
       "files": {
-        "src/tree-fold.js": "05b1a0f600355caf4643613d3da5f12e3be69fcbad6e279e62b2416b05d2920b",
+        "src/tree-fold.js": "ddeafcb3ba71e04915d33913da8cdd982eece40b5ae839a6d44000053484c314",
         "tests/tree-fold.test.js": "37a4918e4c5d9991c3df743c896647688ad04b71c2d8537cbf039c94b9aaf630"
       }
     },
@@ -836,7 +836,7 @@
         "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
         "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
         "tests/workshop-typing-time.test.js": "07f2ad83ea44caf7c1dafb99098076790684bea4ba0e11d46f300f96a61c1277",
-        "src/workshop-fantasy-instructions.js": "d73e727205bd9542e059e0bc0474afcff19fb1c3beb1eae589cba65ca81d63ef"
+        "src/workshop-fantasy-instructions.js": "04f66b86aee5a60c29e30e800bff5f4b0266bc11ac86594deb4a793888358621"
       }
     },
     "FPL-Types:学習成果:CS Core:5": {
@@ -849,7 +849,7 @@
         "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
         "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
         "tests/workshop-typing-time.test.js": "07f2ad83ea44caf7c1dafb99098076790684bea4ba0e11d46f300f96a61c1277",
-        "src/workshop-fantasy-instructions.js": "d73e727205bd9542e059e0bc0474afcff19fb1c3beb1eae589cba65ca81d63ef"
+        "src/workshop-fantasy-instructions.js": "04f66b86aee5a60c29e30e800bff5f4b0266bc11ac86594deb4a793888358621"
       }
     },
     "HCI-Accessibility:学習成果:KA Core:6": {

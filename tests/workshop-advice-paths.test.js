@@ -31,7 +31,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-advice-paths";
- const trials=[[[["run"],"控え 残した"],[["scope:write","run"],"控え 残さない"],[["job:write","run"],"控え 残した"]],[[["run"],"成功を記録 → 片付けを記録"],[["event:fail","run"],"失敗の理由を記録 → 片付けを記録"]],[[["run"],"実際に書き始めたか 始めた"],[["event:fail","run"],"失敗の理由を記録"],[["event:hold","run"],"始めてよいか確認 → 書かずに保留、実際に書き始めたか 始めなかった"]]];
+ const trials=[[[["run"],"控え 残した"],[["scope:write","run"],"控え 残さない"],[["job:write","run"],"控え 残した"]],[[["run"],"成功を記録 → 片づけを記録"],[["event:fail","run"],"失敗の理由を記録 → 片づけを記録"]],[[["run"],"実際に書き始めたか 始めた"],[["event:fail","run"],"失敗の理由を記録"],[["event:hold","run"],"始めてよいか確認 → 書かずに保留、実際に書き始めたか 始めなかった"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

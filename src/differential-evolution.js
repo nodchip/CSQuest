@@ -1,4 +1,4 @@
-export const differentialEvolutionLevel={id:'forest-differential-evolution',number:'908',kind:'differential-evolution',name:'候補の差で道を探す',tag:'差分進化',title:'精霊の候補を進化させる',story:'森の精霊は２つのつまみを調整して魔法の誤差を小さくしたいようです。ほかの候補の差を使って新しい候補を作り、入れ替えを判断しましょう。'};
+export const differentialEvolutionLevel={id:'forest-differential-evolution',number:'908',kind:'differential-evolution',name:'候補の差で道を探す',tag:'差分進化',title:'精霊の候補を進化させる',story:'森の精霊は2つのつまみを調整して魔法の誤差を小さくしたいようです。ほかの候補の差を使って新しい候補を作り、入れ替えを判断しましょう。'};
 export const differentialFactors=[.5,1],differentialMasks={x:'横だけを変異候補から受け取る',both:'横と縦を変異候補から受け取る'};
 export const differentialPopulation={target:[0,0],base:[2,1],first:[4,1],second:[1,5]};
 export function differentialEvaluate(f,mask){if(!differentialFactors.includes(f)||!Object.hasOwn(differentialMasks,mask))throw new RangeError('条件が不正です。');const {target,base,first,second}=differentialPopulation,donor=base.map((v,i)=>v+f*(first[i]-second[i])),trial=[donor[0],mask==='both'?donor[1]:target[1]],score=([x,y])=>(x-2)**2+(y-1)**2,parentScore=score(target),trialScore=score(trial);return {donor,trial,parentScore,trialScore,accept:trialScore<=parentScore};}

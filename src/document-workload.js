@@ -1,5 +1,5 @@
 const original=[{id:'A',village:'北',delivery:{count:2}},{id:'B',village:'南',delivery:{count:3}},{id:'C',village:'北',delivery:{count:1}},{id:'D',village:'西',delivery:{count:4}}];
-export const documentActions={update:'B の束数を４に更新',insert:'E に２束の記録を追加',remove:'C の記録を削除',refresh:'集計の控えを作り直す'};
+export const documentActions={update:'B の束数を4に更新',insert:'E に2束の記録を追加',remove:'C の記録を削除',refresh:'集計の控えを作り直す'};
 export const documentScopes={all:'全村',north:'北村',south:'南村',west:'西村'};
 export const documentGuesses=[0,1,2,3,4,5,9,10,11,12,13];
 export function documentTotal(documents,scope='all'){
@@ -11,7 +11,7 @@ export function createDocumentWorkload(){return {documents:structuredClone(origi
 export function documentWorkloadStep(state,action){
  if(!Object.hasOwn(documentActions,action)||state.history.length>=16)return {ok:false,message:'これ以上この操作はできません。'};
  const docs=structuredClone(state.documents);
- if(action==='update'){const b=docs.find(d=>d.id==='B');if(b.delivery.count===4)return {ok:false,message:'B はすでに４束です。'};b.delivery.count=4;}
+ if(action==='update'){const b=docs.find(d=>d.id==='B');if(b.delivery.count===4)return {ok:false,message:'B はすでに4束です。'};b.delivery.count=4;}
  if(action==='insert'){if(docs.some(d=>d.id==='E'))return {ok:false,message:'E はすでにあります。'};docs.push({id:'E',village:'北',delivery:{count:2}});}
  if(action==='remove'){const i=docs.findIndex(d=>d.id==='C');if(i<0)return {ok:false,message:'C はすでにありません。'};docs.splice(i,1);}
  const summary=action==='refresh'?documentTotal(docs):state.summary;

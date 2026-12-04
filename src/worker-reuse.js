@@ -1,7 +1,7 @@
 import {messageExpected} from './message-benchmark.js';
 export const workerReuseLevel={id:'forest-worker-reuse',number:'1287',kind:'worker-reuse',name:'作業係を雇い直す？',tag:'資源管理とオーバーヘッド',title:'係を作り直すか、続けて頼むか',story:'森の工房は小さな仕事を順番に頼みます。仕事ごとに係を作る方法と、同じ係を再利用する方法を測りましょう。'};
 export const workerJobCounts=[8,32];
-export const workerReuseModes={fresh:'毎回作り直す',reuse:'１人を再利用する'};
+export const workerReuseModes={fresh:'毎回作り直す',reuse:'1人を再利用する'};
 export function workerReuseTrial({jobs,mode,createWorker,now,signal,timeoutMs=30000}){
  if(!workerJobCounts.includes(jobs)||!Object.hasOwn(workerReuseModes,mode)||typeof createWorker!=='function'||typeof now!=='function')return Promise.reject(new RangeError('条件が不正です。'));
  return new Promise((resolve,reject)=>{

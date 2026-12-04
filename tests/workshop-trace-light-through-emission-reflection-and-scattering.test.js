@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopRadiometryTransport;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.path.run([trials.path.answer].flat()).plot.rows.map(r=>r[2]),["直接、表面や眼に向かう","一部は別の面や眼へ向かう","元と違う方向にも光が届く"]);
- assert.deepEqual(trials.units.run([trials.units.answer].flat()).plot.rows.map(r=>r[2]),["方向と投影面積あたりの光","面の１平方メートルに入る光","面全体や光源での光の流れ"]);
+ assert.deepEqual(trials.units.run([trials.units.answer].flat()).plot.rows.map(r=>r[2]),["方向と投影面積あたりの光","面の1平方メートルに入る光","面全体や光源での光の流れ"]);
  assert.deepEqual(trials.estimate.run([trials.estimate.answer].flat()).plot.rows.map(r=>r[2]),["方向の範囲にわたり一定","立体角","面に向けた光の割合","面全体の量にする"]);
 });
 

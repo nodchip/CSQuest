@@ -74,7 +74,7 @@ export function runHarborRoundTrip(selection){
  const expected=roundTrips.flatMap((pair,i)=>reaches(matrix,...pair)?[i]:[]);
  return {ok:sameSet(selection,expected),lines:[
   ...roundTrips.map(([from,to])=>`${spell(matrix,from,to)}。`),
-  'B→D→B と D→B→D のように、１本以上の道を使って出発地に戻れます。E や F からは出発する道がありません。',
+  'B→D→B と D→B→D のように、1本以上の道を使って出発地に戻れます。E や F からは出発する道がありません。',
  ]};
 }
 
@@ -96,6 +96,6 @@ export function runHarborCycle(selection){
  return {ok:sameSet(selection,[0,2]),lines:[
   `前提が残らず進められた作業 ${list(log.map(({current})=>current))}。残っている作業 ${list(pending)}。次に選べる作業 ${list(ready)}。`,
   `循環の中の作業 ${list(loops)}。循環の後ろで待つ作業 ${list(downstream)}。`,
-  '残りがあるのに前提が０件の作業がなければ、循環があります。前提を数え、作業を終えるたびに、その後の作業の残り件数を１つずつ減らす方法を Kahn 法と呼びます。',
+  '残りがあるのに前提が0件の作業がなければ、循環があります。前提を数え、作業を終えるたびに、その後の作業の残り件数を1つずつ減らす方法を Kahn 法と呼びます。',
  ]};
 }

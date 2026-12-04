@@ -1,5 +1,5 @@
 import {createRecordLab,restoreRecordLab} from './record-layout.js';
-export const arrayLayoutLevel={id:'archive-array-layout',number:'173',kind:'array-layout',name:'石板を記憶の棚へ',tag:'多次元配列の配置',title:'行と列を順に並べよう',story:'３行３列の石板を一列の棚に収めます。行を先に並べる方法と列を先に並べる方法で、同じ印の位置を比べましょう。'};
+export const arrayLayoutLevel={id:'archive-array-layout',number:'173',kind:'array-layout',name:'石板を記憶の棚へ',tag:'多次元配列の配置',title:'行と列を順に並べよう',story:'3行3列の石板を一列の棚に収めます。行を先に並べる方法と列を先に並べる方法で、同じ印の位置を比べましょう。'};
 export const arrayLayoutModes={row:'行を先に並べる',column:'列を先に並べる'};
 export const arrayLayoutCells=['A','B','C','D','E','F','G','H','I'];
 export const arrayLayoutBase=100;

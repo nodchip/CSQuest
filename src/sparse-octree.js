@@ -1,5 +1,5 @@
 import {volumeSamples} from './volume-ray.js';
-export const octreeLevel={id:'ruin-sparse-octree',number:'1174',kind:'sparse-octree',name:'水晶の空間を分ける',tag:'ボクセルと八分木',title:'空の領域を省いて水晶を記録',story:'依頼1173の光線が通った霧を、小さな立方体の地図に記録します。空間を８分割し、霧のある部分だけを細かく調べましょう。'};
+export const octreeLevel={id:'ruin-sparse-octree',number:'1174',kind:'sparse-octree',name:'水晶の空間を分ける',tag:'ボクセルと八分木',title:'空の領域を省いて水晶を記録',story:'依頼1173の光線が通った霧を、小さな立方体の地図に記録します。空間を8分割し、霧のある部分だけを細かく調べましょう。'};
 export const octreeVoxels=[...volumeSamples.map((s,z)=>({x:0,y:0,z,value:s.value})),{x:3,y:3,z:3,value:1},{x:3,y:0,z:3,value:2}];
 export const octant=(x,y,z)=>Math.floor(x/2)+2*Math.floor(y/2)+4*Math.floor(z/2);
 export const localOctant=(x,y,z)=>x%2+2*(y%2)+4*(z%2);

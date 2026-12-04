@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original",lesson="端末内と同期先の取得は、対象、時点、手段と権限が異なります",trials=[[[["run"],"朝に板に残っていた"],[["record:archive","run"],"板の時刻と揃っていない"],[["record:locked","run"],"確認の範囲に含めない"]],[[["run"],"朝の板に出発"],[["source:second","run"],"昼の棚に到着"],[["source:both","run"],"朝の板に出発、昼の棚に到着"]]];
+   const id="workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original",lesson="端末内と同期先の取得は、対象、時点、手段と権限が異なります",trials=[[[["run"],"朝に板に残っていた"],[["record:archive","run"],"板の時刻とそろっていない"],[["record:locked","run"],"確認の範囲に含めない"]],[[["run"],"朝の板に出発"],[["source:second","run"],"昼の棚に到着"],[["source:both","run"],"朝の板に出発、昼の棚に到着"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

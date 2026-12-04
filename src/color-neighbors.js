@@ -1,6 +1,6 @@
 import {encodeCategory} from './category-encoding.js';
 export const colorNeighborsLevel={id:'forest-color-neighbors',number:'622',kind:'color-neighbors',name:'分かれ道と色の距離',tag:'符号化と最近傍',title:'色の道しるべを比べよう',story:'霧の森で色の道しるべから進路を推測します。記録の表し方を変え、案内がどう変わるか調べましょう。'};
-export const colorNeighborModes={first:'番号１：赤０・青１・緑２',second:'番号２：赤０・青２・緑１',onehot:'３灯：赤・青・緑'};
+export const colorNeighborModes={first:'番号1：赤0・青1・緑2',second:'番号2：赤0・青2・緑1',onehot:'3灯：赤・青・緑'};
 export const colorNeighborCases={red:'赤の道しるべ',blue:'青の道しるべ'};
 export function colorNeighborDistances(mode,query){
  if(!Object.hasOwn(colorNeighborModes,mode)||!Object.hasOwn(colorNeighborCases,query))throw new RangeError('条件が不正です。');

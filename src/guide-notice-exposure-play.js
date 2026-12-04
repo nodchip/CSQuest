@@ -39,7 +39,7 @@ const compareSummary=measurement('会に来られなかった旅人へ、話の�
  },Object.keys(summaries).map(summary=>({summary})));
 
 const villageTrials={fromNew:{switch:15,keep:10},fromPopular:{switch:11,keep:11}};
-const study=measurement('町の掲示を試した日の控えです。別の順に替えた組と、同じ順を続けた組のうち、試す前の順が揃う組を比べよう。',
+const study=measurement('町の掲示を試した日の控えです。別の順に替えた組と、同じ順を続けた組のうち、試す前の順がそろう組を比べよう。',
  [['groups','まとめて読む控え',{fromNew:'二組とも最初は新しい順',fromPopular:'二組とも最初は返事の多い順',mixed:'最初の順が違う二組'}]],
  ({groups})=>{
   if(groups==='mixed')return [['比べられる条件','最初の順が違い、替えたことだけの差かは分からない']];

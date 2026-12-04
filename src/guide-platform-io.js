@@ -38,7 +38,7 @@ export function serviceDuringOutage(method){
  return events.map(event=>{
   if(event!=='停止中')return {event,route:'東口',status:'最新',writes:true};
   if(method==='closed')return {event,route:'なし',status:'利用停止',writes:false};
-  return {event,route:'東口',status:method==='mark'?'時刻０の地図・通行状況は未確認':'最新',writes:false};
+  return {event,route:'東口',status:method==='mark'?'時刻0の地図・通行状況は未確認':'最新',writes:false};
  });
 }
 
@@ -53,7 +53,7 @@ export function cartDuringFault(localChecks,conditions){
  });
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>choice.length===1?
   {ok:choice[0]===answer,lines:describe(choice[0])}:singleSelection};
@@ -71,14 +71,14 @@ export const platformIOTrials={
   const labels={'-1':'戻る',0:'そのまま',1:'進む'};
   const motions=dialSteps(['digital','raw','deadzone'][index]);
   return [
-   '５回の入力で地図は「'+motions.map(value=>labels[value]).join('」「')+'」でした。',
+   '5回の入力で地図は「'+motions.map(value=>labels[value]).join('」「')+'」でした。',
    '手を真ん中に置くだけで地図が動くなら、少し傾いた程度では動かないようにします。大きく傾いた時は、その向きへ地図を送ります。',
   ];
  }),
  actuator:trial(['近づいたら車輪を止め、合図の灯も変える','近づいたら合図の灯を変え、車輪は回す','近づいたら距離を測るのを止め、車輪は回す'],0,index=>{
   const result=cartSignal(['linked','lampOnly','blind'][index]);
   return [
-   '距離５・３・１での車輪への指示は「'+result.map(item=>item.motor).join('」「')+'」です。',
+   '距離5・3・1での車輪への指示は「'+result.map(item=>item.motor).join('」「')+'」です。',
    '表示灯の状態は「'+result.map(item=>item.indicator).join('」「')+'」です。',
    '合図の灯は係に知らせるためのものです。荷運び車を止めるには、車輪を回す道具にも止まれと知らせます。',
   ];
@@ -113,14 +113,14 @@ export const platformIOTrials={
  tolerance:trial(['次の知らせが届かなければ、車が止まる','知らせか距離の測りが途切れたら、車が止まる','車が距離を測れなくなったら、車が止まる'],1,index=>{
   const samples=[
    ['通常',{sensorLost:false,linkLost:false}],
-   ['時刻２から知らせが途切れる',{sensorLost:false,linkLost:true}],
-   ['時刻３から測定不能',{sensorLost:true,linkLost:false}],
+   ['時刻2から知らせが途切れる',{sensorLost:false,linkLost:true}],
+   ['時刻3から測定不能',{sensorLost:true,linkLost:false}],
   ];
   return [
-   ...samples.map(([label,conditions])=>label+'。時刻０から５の動きは '+cartDuringFault(true,{
+   ...samples.map(([label,conditions])=>label+'。時刻0から5の動きは '+cartDuringFault(true,{
     sensorLost:conditions.sensorLost&&index!==0,linkLost:conditions.linkLost&&index!==2,
    }).join(' → ')+'。'),
-   '今回の車は指示が２刻前のものになるか、測定が途切れたら現地で止まります。障害が起きても許された動きだけに限る設計です。',
+   '今回の車は指示が2刻前のものになるか、測定が途切れたら現地で止まります。障害が起きても許された動きだけに限る設計です。',
   ];
  }),
 };

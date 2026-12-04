@@ -34,8 +34,8 @@ const move=seek('move','北の谷にいると帳面に記した伝令が、南�
  '移ったことを知らせる前の呼び出しを控える':({cell,sent})=>sent&&cell.missed&&cell.registered==='north',
  '南を届けた後の呼び出しを控える':({cell})=>cell.delivered&&cell.registered==='south',
 });
-const pages=measurement('帳面には北１と北２を一つの区域として載せています。北１から北２まで歩いた時と、南１まで出た時で、新しい区域を知らせる必要があるか調べよう。',
- [['destination','伝令が着いた所',{north2:'北２',south1:'南１'}]],
+const pages=measurement('帳面には北1と北2を一つの区域として載せています。北1から北2まで歩いた時と、南1まで出た時で、新しい区域を知らせる必要があるか調べよう。',
+ [['destination','伝令が着いた所',{north2:'北2',south1:'南1'}]],
  ({destination})=>{
   const north=new Set(['north1','north2']);
   return [['今の帳面が届く所',north.has(destination)?'北の区域の中':'北の区域の外'],
@@ -49,7 +49,7 @@ const forwarding=measurement('水晶を使いながら、北の塔から南の�
  [{listen:'a',route:'a'},{listen:'b',route:'a'},{listen:'b',route:'b'}]);
 const overlap=measurement('丘から谷へ続く道には、二つの灯台の声がどちらも届く場所があります。丘の灯台を使い続ける場合と、そこで谷の灯台に替える場合を試そう。さらに谷の奥まで進んだ時も比べます。',
  [['place','伝令がいる所',{overlap:'二つの声が届く場所',valley:'谷の奥'}],
-  ['tower','使う灯台',{a:'丘の灯台Ａ',b:'谷の灯台Ｂ'}]],
+  ['tower','使う灯台',{a:'丘の灯台A',b:'谷の灯台B'}]],
  ({place,tower})=>{
   const found=roamingAvailable(place);
   return [['ここで聞ける灯台',found.map(id=>id.toUpperCase()).join('と')],

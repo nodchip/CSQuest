@@ -39,7 +39,7 @@ async page=>{
    if(!(await report.innerText()).includes('棚にはあるのに'))throw Error('unsorted search counterexample missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await choose([3]);await check();
-   if(!(await p.locator('#new-status').innerText()).includes('３つの棚で試す'))throw Error('accepted without running trial');
+   if(!(await p.locator('#new-status').innerText()).includes('3つの棚で試す'))throw Error('accepted without running trial');
    await trial.click();await check();
    await choose([0,1,2,3]);await trial.click();
    if(!(await report.innerText()).includes('同じ番号が手前にもあります'))throw Error('duplicate search counterexample missing');

@@ -22,7 +22,7 @@ test('both hypothetical answers fail on the same input, while bounded tests rema
  assert.match(diagonal[0],/\(d, d\)/);
  assert.match(diagonal[1],/答えは外れます/);
  assert.match(diagonal[2],/答えは外れます/);
- assert.match(runHaltEvidence([1,2,3]).lines[0],/２手目はまだ実行中。５手目には停止/);
+ assert.match(runHaltEvidence([1,2,3]).lines[0],/2手目はまだ実行中。5手目には停止/);
 });
 
 test('the correct answers and ordering match trials and persist selected brief cards',()=>{

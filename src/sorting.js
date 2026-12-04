@@ -6,7 +6,7 @@ export const sortingLevel = {
 };
 
 export function swapAdjacent(values, index) {
-  if (!Number.isInteger(index) || index < 0 || index >= values.length - 1) throw new RangeError('隣り合う２つの魔石を選んでください。');
+  if (!Number.isInteger(index) || index < 0 || index >= values.length - 1) throw new RangeError('隣り合う2つの魔石を選んでください。');
   const next = values.slice();
   [next[index], next[index + 1]] = [next[index + 1], next[index]];
   return next;

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-restarted-routes",lesson="例外では通常と異なる経路に移り、finally に置いた片付けを通ります",trials=[[[["run"],"記録する → 片付ける"],[["card:torn","run"],"問題を知らせる → 片付ける"]],[[["first","run"],"これまでの記録 11"],[["again","run"],"これまでの記録 11、14"],[["more","run"],"これまでの記録 11、14、17"]],[[["run"],"一つ使った結果 0、次の計算の値 10"],[["stock:empty","run"],"一つ使った結果 値なし、次の計算の値 値なし"]],[[["run"],"片付ける"],[["job:resume","run"],"受付の控え 11、14"],[["job:empty","run"],"次の仕事を頼んだ回数 0"]]];
+   const id="workshop-restarted-routes",lesson="例外では通常と異なる経路に移り、finally に置いた片づけを通ります",trials=[[[["run"],"記録する → 片づける"],[["card:torn","run"],"問題を知らせる → 片づける"]],[[["first","run"],"これまでの記録 11"],[["again","run"],"これまでの記録 11、14"],[["more","run"],"これまでの記録 11、14、17"]],[[["run"],"一つ使った結果 0、次の計算の値 10"],[["stock:empty","run"],"一つ使った結果 値なし、次の計算の値 値なし"]],[[["run"],"片づける"],[["job:resume","run"],"受付の控え 11、14"],[["job:empty","run"],"次の仕事を頼んだ回数 0"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

@@ -13,11 +13,11 @@ export function computeRescueReplay(history){
   if(e.type==='worker'&&s.place==='forge'){
    const r=vectorAssignment(e.block,e.lane),key=`${e.block}:${e.lane}`,expected=r.value===null?'skip':String(r.value);if(e.answer!==expected||s.workers.includes(key))throw new RangeError('担当と結果を確かめましょう');s.workers.push(key);continue;
   }
-  if(e.type==='leave-forge'&&s.place==='forge'){if(s.workers.length!==8)throw new RangeError('８人全員の担当を確かめましょう');s.place='shelf';continue;}
+  if(e.type==='leave-forge'&&s.place==='forge'){if(s.workers.length!==8)throw new RangeError('8人全員の担当を確かめましょう');s.place='shelf';continue;}
   if(e.type==='pattern'&&s.place==='shelf'&&Object.hasOwn(rescuePatterns,e.pattern)){
    const r=coalescedEvaluate(rescuePatterns[e.pattern]);if(e.guess!==r.transactions||s.patterns.includes(e.pattern))throw new RangeError('区画の数を確かめましょう');s.patterns.push(e.pattern);continue;
   }
-  if(e.type==='memory-choice'&&s.place==='shelf'&&s.memoryChoice===null){if(s.patterns.length!==2)throw new RangeError('まず両方の並びの運搬回数を確かめましょう');if(e.choice!=='packed')throw new RangeError('連続は１回、飛び飛びは４回です。少ない方を選びましょう');s.memoryChoice=e.choice;continue;}
+  if(e.type==='memory-choice'&&s.place==='shelf'&&s.memoryChoice===null){if(s.patterns.length!==2)throw new RangeError('まず両方の並びの運搬回数を確かめましょう');if(e.choice!=='packed')throw new RangeError('連続は1回、飛び飛びは4回です。少ない方を選びましょう');s.memoryChoice=e.choice;continue;}
   if(e.type==='leave-shelf'&&s.place==='shelf'&&s.memoryChoice==='packed'){s.place='seal';continue;}
   if(e.type==='mode'&&s.place==='seal'&&rescueModes.includes(e.mode)){
    const r=cryptoAccelEstimate(e.mode,16);if(e.guess!==r.total||s.modes.includes(e.mode))throw new RangeError('準備を含む時間を確かめましょう');s.modes.push(e.mode);continue;

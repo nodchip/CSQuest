@@ -1,4 +1,4 @@
-export const gcLevel={id:'workshop-garbage-collection',number:'201',kind:'garbage-collection',name:'忘れられた魔法の箱',tag:'到達可能性とメモリ回収',title:'残す箱を見つけよう',story:'精霊の記憶には、箱から別の箱を指す道しるべがあります。使える箱を残し、根から届かない箱を片付けましょう。'};
+export const gcLevel={id:'workshop-garbage-collection',number:'201',kind:'garbage-collection',name:'忘れられた魔法の箱',tag:'到達可能性とメモリ回収',title:'残す箱を見つけよう',story:'精霊の記憶には、箱から別の箱を指す道しるべがあります。使える箱を残し、根から届かない箱を片づけましょう。'};
 export const gcCases={chain:{name:'枝分かれした箱',roots:['A'],edges:{A:['B','C'],B:['D'],C:[],D:[],E:[]}},cycle:{name:'輪になった箱',roots:['A'],edges:{A:['B'],B:[],C:['D'],D:['C'],E:['B']}}};
 export function gcReachable(id){const task=gcCases[id];if(!task)throw new RangeError('試行が不正です。');const seen=new Set(),todo=[...task.roots];while(todo.length){const node=todo.pop();if(seen.has(node))continue;seen.add(node);todo.push(...task.edges[node]);}return Object.keys(task.edges).filter(node=>seen.has(node));}
 export function gcCheck(id,selected){const answer=gcReachable(id);return Array.isArray(selected)&&new Set(selected).size===selected.length&&selected.length===answer.length&&selected.every(x=>answer.includes(x));}

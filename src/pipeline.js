@@ -1,8 +1,8 @@
 export const pipelineLevel={id:'stone-pipeline',number:'51',kind:'pipeline',name:'魔石を運ぶ三つの道具',tag:'関数とデータ処理',title:'魔石を変えて集めよう',story:'工房に届いた魔石の列を、二倍にしてから大きいものだけ集め、力の合計を調べます。三つの道具を順番につなぎましょう。'};
 export const pipelineTools={
-  double:{name:'それぞれを２倍',input:'list',output:'list',apply:values=>values.map(value=>value*2)},
-  increment:{name:'それぞれに１を足す',input:'list',output:'list',apply:values=>values.map(value=>value+1)},
-  filter:{name:'６以上だけ残す',input:'list',output:'list',apply:values=>values.filter(value=>value>=6)},
+  double:{name:'それぞれを2倍',input:'list',output:'list',apply:values=>values.map(value=>value*2)},
+  increment:{name:'それぞれに1を足す',input:'list',output:'list',apply:values=>values.map(value=>value+1)},
+  filter:{name:'6以上だけ残す',input:'list',output:'list',apply:values=>values.filter(value=>value>=6)},
   sum:{name:'すべて足す',input:'list',output:'number',apply:values=>values.reduce((total,value)=>total+value,0)}
 };
 export const pipelineExamples=[{input:[1,2,3,4],expected:14},{input:[2,3,5],expected:16}];

@@ -5,7 +5,7 @@ export const rangeEstimateCards=['1.8 行、全16行の約11％','3 行、全16�
 export const conjunctionEstimateCards=['2 行','4 行','8 行'];
 export const joinEstimateCards=['8 組','12 組','16 組'];
 export const planRewriteCards=[
- '準備済みの札を村と結合し、１行ずつ開いている地区との結合へ渡す',
+ '準備済みの札を村と結合し、1行ずつ開いている地区との結合へ渡す',
  '村と地区の結合結果を全てためる → 札と結合する → 準備済みで地区が開いている行を残す',
  '札を絞る → 荷物番号だけを残す → 村と地区を照合する',
 ];
@@ -108,14 +108,14 @@ export function executeShipmentPlan(method){
  return {parcels,...counts,events};
 }
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 export function runShipmentAccess(choice,min,expected){
  if(choice.length!==1)return oneCard;
  const [method]=choice,result=selectShipmentPages(min,method);
  return {ok:method===expected,lines:[
   '条件は '+min+' 日以上。該当した荷物番号　'+(result.rows.join('・')||'なし')+'。',
   '選んだ方法で読んだ頁は、索引 '+Number(method!==0)+'、台帳 '+result.heapReads+'、合計 '+result.reads+' 頁です。',
-  '全件を読むと '+selectShipmentPages(min,0).reads+' 頁。日数の索引を使うと '+selectShipmentPages(min,1).reads+' 頁です。各方法で読む頁は１回だけ数えます。',
+  '全件を読むと '+selectShipmentPages(min,0).reads+' 頁。日数の索引を使うと '+selectShipmentPages(min,1).reads+' 頁です。各方法で読む頁は1回だけ数えます。',
   method===2?'種類で薬だけに絞ると、日数の条件に合う本を調べられません。':'日数で並んだ索引なら最初に条件を満たす位置を探し、そこから末尾へ読めます。ほとんどの頁を読むなら索引ぶんの読取りが増えます。',
  ]};
 }
@@ -125,7 +125,7 @@ export function runRangeEstimate(choice){
  const result=estimateShipmentRange(17);
  return {ok:choice[0]===0,lines:[
   '区間ごとの行数　'+result.bins.map(({start,end,count})=>start+'〜'+(end-1)+' 日に '+count+' 行').join(' ／ ')+'。',
-  '15〜19 日の５つの日数に行が均等にあると仮定します。17 日以上は３つの日数なので、最後の区間の行数に５分の３を掛けます。',
+  '15〜19 日の5つの日数に行が均等にあると仮定します。17 日以上は3つの日数なので、最後の区間の行数に5分の3を掛けます。',
   '見積もり '+result.estimate+' 行、実際は '+result.actual+' 行です。見積もった選択率は '+(result.estimate/result.total*100).toFixed(1)+'％です。',
  ]};
 }
@@ -134,7 +134,7 @@ export function runConjunctionEstimate(choice){
  if(choice.length!==1)return oneCard;
  const {left,right,total,estimate,actual}=estimateShipmentConjunction();
  return {ok:choice[0]===1,lines:[
-  '12 日以上が '+left+' / '+total+'、薬が '+right+' / '+total+'。２条件が独立と仮定して割合を掛けると、見積もり '+estimate+' 行です。',
+  '12 日以上が '+left+' / '+total+'、薬が '+right+' / '+total+'。2条件が独立と仮定して割合を掛けると、見積もり '+estimate+' 行です。',
   '実際は '+actual+' 行です。この台帳では日数の長い札に薬が多いので、独立の仮定では少なく見積もります。',
  ]};
 }
@@ -143,10 +143,10 @@ export function runShipmentJoinEstimate(choice){
  if(choice.length!==1)return oneCard;
  const {allPairs,distinct,estimate,actual}=estimateShipmentJoin();
  return {ok:choice[0]===1,lines:[
-  '集荷表は A が４行、B と C が１行ずつ。受取表は A が４行、B と D が１行ずつ。',
+  '集荷表は A が4行、B と C が1行ずつ。受取表は A が4行、B と D が1行ずつ。',
   '教科書の簡易推定では、鍵の頻度が均等で、少ない側の鍵が多い側に全部含まれると仮定します。',
   '選択率を大きい側の異なる鍵 '+distinct+' 種類の逆数と見て、候補 '+allPairs+' 組を割ると '+estimate+' 組。',
-  '実際は A 同士が16 組、B 同士が１組で '+actual+' 組です。同じ番号に集中し、片側にしかない番号もあるので誤差が出ました。',
+  '実際は A 同士が16 組、B 同士が1組で '+actual+' 組です。同じ番号に集中し、片側にしかない番号もあるので誤差が出ました。',
  ]};
 }
 
@@ -157,7 +157,7 @@ export function runShipmentRewrite(choice){
   '荷物番号　'+(result.parcels.join('・')||'なし')+'。村との比較 '+result.townChecks+' 回、地区との比較 '+result.districtChecks+' 回。',
   ...result.events,
   '元の順番では荷物番号 '+late.parcels.join('・')+'。村と地区の結合結果を '+late.stored+' 行ため、比較は村 '+late.townChecks+' 回、地区 '+late.districtChecks+' 回です。',
-  method===2?'村と結合する前に村番号を捨てると照合できません。':'用意済みの札と開いている地区を先に絞ります。左深木では次の結合の左側に前の結果が来ます。この入れ子結合では１行ごとに次へ渡せます。',
+  method===2?'村と結合する前に村番号を捨てると照合できません。':'用意済みの札と開いている地区を先に絞ります。左深木では次の結合の左側に前の結果が来ます。この入れ子結合では1行ごとに次へ渡せます。',
  ]};
 }
 

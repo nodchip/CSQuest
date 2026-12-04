@@ -30,7 +30,7 @@ const order=measurement('どの仕事が済んでいたか、控えを読んで�
   return [...pages(sample(amount)),['この手順で進んだ所',{new:'先に残った控えを調べる必要がある',reviewed:'控えは読めた。まだ頁は整っていない',matches:'頁は控えと合う。済まなかった仕事が残る',undoing:'済まなかった仕事を戻し始めた'}[phase]]];
  },[{before:'undo',next:'replay',last:'undo'},{before:'review',next:'undo',last:'replay'},{before:'review',next:'replay',last:'undo'}]);
 const redo=measurement('復旧係が控えを一枚ずつ開きます。残った頁にはどこまで変更が入っているかな。甲の控えと乙の控えを順に読み、頁の数を確かめよう。',
- [['length','読み終えた控え',{'1':'まだ控えを開いていない','2':'甲がＡを12にした控え','3':'乙がＢを25にした控え','4':'乙がＢを28にした控え'}]],
+ [['length','読み終えた控え',{'1':'まだ控えを開いていない','2':'甲がAを12にした控え','3':'乙がBを25にした控え','4':'乙がBを28にした控え'}]],
  ({length})=>{
   const state=sample(Number(length));
   return [...pages(state),['Bの頁に入った最後の控え',state.B.lsn?state.B.lsn+'番':'まだない']];

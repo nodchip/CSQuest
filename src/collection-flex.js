@@ -1,5 +1,5 @@
 export const flexModes={typed:'実行前に数の袋を検査',open:'そのまま入れる',guarded:'入れる時に確認'};
-export const flexItems={number:'数３',text:'言葉「星」'};
+export const flexItems={number:'数3',text:'言葉「星」'};
 export const flexActions={inspect:'中身を見る',sum:'合計する'};
 export const flexAnswers={blocked:'実行前に止まる',rejected:'追加を断り、続く操作は成功',error:'合計中に止まる',success:'追加と操作が成功'};
 export function flexResult(mode,item,action){if(!Object.hasOwn(flexModes,mode)||!Object.hasOwn(flexItems,item)||!Object.hasOwn(flexActions,action))throw new RangeError('条件が不正です');if(mode==='typed'&&item==='text')return 'blocked';if(mode==='guarded'&&item==='text')return 'rejected';if(mode==='open'&&item==='text'&&action==='sum')return 'error';return 'success';}

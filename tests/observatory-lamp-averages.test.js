@@ -11,7 +11,7 @@ test('平均が一定範囲内、中心ちょうど、標準化した範囲内�
  assert.deepEqual(rows.map(row=>row.exactly.toFixed(5)),['0.37500','0.19638','0.09935']);
  assert.deepEqual(rows.map(row=>row.standardized.toFixed(5)),['0.37500','0.54550','0.61827']);
  assert.deepEqual(rows.map(row=>row.sd),[1/4,1/8,1/16]);
- assert.match(averageTrials.shared.run([0]).lines[0],/すべて０か、すべて１/);
+ assert.match(averageTrials.shared.run([0]).lines[0],/すべて0か、すべて1/);
 });
 
 test('連続補正つきの正規近似を正確な二項分布と比べる',()=>{

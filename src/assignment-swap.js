@@ -1,5 +1,5 @@
 export const swapLevel={id:'workshop-assignment-swap',number:'197',kind:'assignment-swap',name:'二つの箱の交換',tag:'代入と状態の変化',title:'値を失わずに入れ替えよう',story:'工房の二つの箱には異なる魔石があります。写す操作と空の補助箱を使い、元の値を失わずに入れ替えましょう。'};
-export const swapCases={first:{name:'１と２',initial:{A:1,B:2}},second:{name:'２と３',initial:{A:2,B:3}}};
+export const swapCases={first:{name:'1と2',initial:{A:1,B:2}},second:{name:'2と3',initial:{A:2,B:3}}};
 export const swapBoxes=['A','B','T'];
 export function createSwapTrial(id){if(!Object.hasOwn(swapCases,id))throw new RangeError('試行が不正です。');return {id,boxes:{...swapCases[id].initial,T:null},choice:{from:'A',to:'B'},history:[],message:'補助箱 T は空です。二つの値を入れ替えましょう。'};}
 export function swapDone(s){const initial=swapCases[s.id].initial;return s.boxes.A===initial.B&&s.boxes.B===initial.A;}

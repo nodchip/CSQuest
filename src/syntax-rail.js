@@ -2,7 +2,7 @@ import {createLoopGrammar,restoreLoopGrammar} from './c-loop-grammar.js';
 import {createDangling,restoreDangling} from './dangling-else.js';
 import {createCSubset,restoreCSubset} from './c-if-subset.js';
 export const syntaxRailLevel={id:'workshop-syntax-rail',number:'788',kind:'syntax-rail',name:'巻物の分かれ道と規則札',tag:'構文図と拡張 BNF',title:'図の道を規則に写そう',story:'精霊の巻物は、印の後に光や星を並べます。道の図と同じ規則札を作り、異なる巻物で試しましょう。'};
-export const railChoices={one:'必ず１回',optional:'０回か１回',many:'０回以上'};
+export const railChoices={one:'必ず1回',optional:'0回か1回',many:'0回以上'};
 export const railOrders={lightFirst:'光の後に星',starFirst:'星の後に光'};
 export const railCases={bare:{name:'印',tokens:[]},light:{name:'印・光',tokens:['L']},stars:{name:'印・星・星',tokens:['S','S']},both:{name:'印・光・星',tokens:['L','S']},double:{name:'印・光・光',tokens:['L','L']},reverse:{name:'印・星・光',tokens:['S','L']}};
 export function railDiagram(tokens){if(!Array.isArray(tokens)||tokens.some(x=>!['L','S'].includes(x)))throw new RangeError('巻物が不正です');let i=tokens[0]==='L'?1:0;while(tokens[i]==='S')i++;return i===tokens.length;}

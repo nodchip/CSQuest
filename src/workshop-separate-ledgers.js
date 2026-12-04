@@ -4,8 +4,8 @@ import {changingConditions,measurement,playEvents} from './workshop-measurements
 
 const startCopies=mode=>({...createCoherenceTrial(mode),notes:{},added:[]});
 const copies={
-  prompt:'東と西が同じ帳面を一度ずつ読み、東が帳面を1に直し、西がもう一度読みます。西の古い写しを残す場合と、片付けてから読む場合を記しましょう。最後に二人が現在の数を控え、控えの数に一つ足して書き、二人分が残るか見てね。',
-  controls:{next:'次の一手を進める',silent:'古い写しを残して試し直す',invalidate:'古い写しを片付けて試し直す',
+  prompt:'東と西が同じ帳面を一度ずつ読み、東が帳面を1に直し、西がもう一度読みます。西の古い写しを残す場合と、片づけてから読む場合を記しましょう。最後に二人が現在の数を控え、控えの数に一つ足して書き、二人分が残るか見てね。',
+  controls:{next:'次の一手を進める',silent:'古い写しを残して試し直す',invalidate:'古い写しを片づけて試し直す',
     noteA:'東が今の帳面の数を控える',noteB:'西が今の帳面の数を控える',addA:'東が控えの数に一つ足して書く',addB:'西が控えの数に一つ足して書く'},
   start:()=>startCopies('silent'),
   send(s,a){
@@ -16,7 +16,7 @@ const copies={
       const next=coherenceStep(s,step.kind==='write'?'write':'read'+value);
       return {...next,note:step.kind==='write'?'東が共有の帳面を1に直しました。':(step.worker==='A'?'東':'西')+'が数を読みました。'};
     }
-    if(a==='next'||step||s.mode!=='invalidate')return {...s,note:'写しを片付ける方法を最後まで試してから、二人で加えましょう。'};
+    if(a==='next'||step||s.mode!=='invalidate')return {...s,note:'写しを片づける方法を最後まで試してから、二人で加えましょう。'};
     const who=a.at(-1);
     if(s.added.includes(who))return {...s,note:'この職人はすでに数を加えました。'};
     if(a.startsWith('note'))return {...s,notes:{...s.notes,[who]:s.memory},note:'手元の写しでなく、帳面の今の数を控えました。'};
@@ -26,7 +26,7 @@ const copies={
   read:s=>[['西が読んだ数',s.history.findLast(row=>row.worker==='B')?.value??'まだ読んでいない'],['共有の帳面',s.memory],
     ['加えた職人',s.added.length+'人']],
   checks:{'写しが残り、西は古い数を読む':s=>s.mode==='silent'&&s.index===4,
-    '写しを片付けると西は今の数を読む':s=>s.mode==='invalidate'&&s.index===4&&s.added.length===0,
+    '写しを片づけると西は今の数を読む':s=>s.mode==='invalidate'&&s.index===4&&s.added.length===0,
     '二人が同じ数を控えると一件分が消える':s=>s.mode==='invalidate'&&s.added.length===2&&s.memory===2},
 };
 
@@ -48,17 +48,17 @@ const work=measurement('荷札を読む道具を東の部屋に置きます。�
 
 const start=()=>({eastAllowed:true,notes:[],outdated:false,obsoleteRemoved:false,last:null});
 const refresh={
-  prompt:'東と西が一度読んで棚の案内を控えます。東の読む許しを変えたあとに東の札を試し、古い案内では開けないことを記してください。東の案内を片付けて新しい許しを見てから、西が手元の案内を使えるか確かめましょう。',
+  prompt:'東と西が一度読んで棚の案内を控えます。東の読む許しを変えたあとに東の札を試し、古い案内では開けないことを記してください。東の案内を片づけて新しい許しを見てから、西が手元の案内を使えるか確かめましょう。',
   controls:{east:'東の案内で帳面を開く',west:'西の案内で帳面を開く',revoke:'東の読む許しを外す',
-    discard:'東の古い案内を片付ける',reset:'二人とも読む許しがある状態に戻す'},
+    discard:'東の古い案内を片づける',reset:'二人とも読む許しがある状態に戻す'},
   start,
   send(s,a){
     if(a==='reset')return {...start(),note:'二人の読む許しを元に戻しました。'};
     if(a==='revoke')return {...s,eastAllowed:false,outdated:s.notes.includes('east'),obsoleteRemoved:false,last:null,note:'東に渡した読む許しだけを外しました。'};
-    if(a==='discard')return {...s,notes:s.notes.filter(who=>who!=='east'),outdated:false,obsoleteRemoved:s.outdated||s.obsoleteRemoved,last:null,note:'東の控えだけを片付けました。'};
+    if(a==='discard')return {...s,notes:s.notes.filter(who=>who!=='east'),outdated:false,obsoleteRemoved:s.outdated||s.obsoleteRemoved,last:null,note:'東の控えだけを片づけました。'};
     if(a==='east'&&!s.eastAllowed){
       const last=s.outdated?'stale':'denied';
-      return {...s,last,note:s.outdated?'古い控えでは開けません。東の案内を片付けましょう。':'今の案内には東が読む許しがありません。'};
+      return {...s,last,note:s.outdated?'古い控えでは開けません。東の案内を片づけましょう。':'今の案内には東が読む許しがありません。'};
     }
     const seen=s.notes.includes(a);
     return {...s,notes:seen?s.notes:[...s.notes,a],last:a==='west'&&seen?'west-reused':'opened',note:seen?'有効な案内を使って帳面を読みました。':'今の棚の案内で帳面を読んで控えました。'};
@@ -67,7 +67,7 @@ const refresh={
     ({stale:'古い案内では開けない',denied:'今は読む許しがない','west-reused':'西の案内を使って読んだ',opened:'帳面を読んだ'})[s.last]??'まだ調べていない']],
   checks:{'東と西の控えをそれぞれ用意する':s=>s.eastAllowed&&s.notes.length===2,
     '古い案内では開かない':s=>s.last==='stale',
-    '東の案内を片付けて許しがないことを確かめる':s=>s.obsoleteRemoved&&s.last==='denied',
+    '東の案内を片づけて許しがないことを確かめる':s=>s.obsoleteRemoved&&s.last==='denied',
     '西の案内は残っていて使える':s=>s.obsoleteRemoved&&s.last==='west-reused'},
 };
 

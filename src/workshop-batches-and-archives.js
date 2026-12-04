@@ -7,7 +7,7 @@ const halves=[input.slice(0,4),input.slice(4)];
 const widths={left:halves[0],right:halves[1]};
 const teamNames={left:'西の係',right:'東の係'};
 const work={
-  prompt:'正方形の敷石を敷く広さを調べます。一辺が1から4の区画を西の係、5から8を東の係に任せます。片方だけの控えを受け取った時点と、両方が揃った時点で広さを求めてね。',
+  prompt:'正方形の敷石を敷く広さを調べます。一辺が1から4の区画を西の係、5から8を東の係に任せます。片方だけの控えを受け取った時点と、両方がそろった時点で広さを求めてね。',
   controls:{start:'二人に調べ始めてもらう',left:'西の係の控えを受け取る',right:'東の係の控えを受け取る',join:'二人の控えを合わせる',reset:'二人が始める前に戻す'},
   start:()=>({active:false,left:null,right:null,total:null,missing:false}),
   send(s,a){
@@ -23,7 +23,7 @@ const work={
   read:s=>[['西の控え',s.left??'まだ届かない'],['東の控え',s.right??'まだ届かない'],
     ['全体の広さ',s.total??(s.missing?'控えが足りない':'まだ合わせていない')]],
   checks:{'片方の控えだけでは全体を求められない':s=>s.missing&&(s.left!==null||s.right!==null),
-    '二人分を揃えて全体を求める':s=>s.total===area(input)},
+    '二人分をそろえて全体を求める':s=>s.total===area(input)},
 };
 const areas={
   prompt:'区画の担当を決め直します。二人が同じ区画を受け持つと広さはどう数えられるかな。担当を分けた場合と、同じ区画を調べた場合を比べよう。',

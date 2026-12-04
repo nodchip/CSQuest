@@ -1,5 +1,5 @@
 export const mcuTimerLevel={id:'workshop-mcu-timer',number:'919',kind:'mcu-timer',name:'時を刻む灯り',tag:'マイコンと割込み',title:'時を刻む灯りを調べる',story:'工房の小さな機械がセンサーに合わせて灯りを変えます。タイマーの知らせと処理の関係を調べましょう。'};
-export const mcuTimerCases={enabled:'初めから割込みを許可',masked:'２回の通知まで割込みを禁止'};
+export const mcuTimerCases={enabled:'初めから割込みを許可',masked:'2回の通知まで割込みを禁止'};
 const actions=['tick','enable','enter','read','write','clear','return'];
 export function mcuTimerState(id,history){
  if(!Object.hasOwn(mcuTimerCases,id)||!Array.isArray(history)||history.length>20)throw new RangeError('記録が不正です。');

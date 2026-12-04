@@ -1,5 +1,5 @@
-export const statisticsLevel={id:'arrival-records',number:'47',kind:'statistics',name:'配達時間の記録',tag:'平均と中央値',title:'遅れた伝令を調べよう',story:'ギルドは７回の配達時間から、普段の様子を知りたがっています。一度だけとても遅い記録があると、代表値はどう変わるでしょう。'};
-export const samples={regular:{name:'普段の７回',values:[4,1,6,3,7,2,5]},delayed:{name:'１回だけ遅い７回',values:[4,1,6,3,28,2,5]}};
+export const statisticsLevel={id:'arrival-records',number:'47',kind:'statistics',name:'配達時間の記録',tag:'平均と中央値',title:'遅れた伝令を調べよう',story:'ギルドは7回の配達時間から、普段の様子を知りたがっています。一度だけとても遅い記録があると、代表値はどう変わるでしょう。'};
+export const samples={regular:{name:'普段の7回',values:[4,1,6,3,7,2,5]},delayed:{name:'1回だけ遅い7回',values:[4,1,6,3,28,2,5]}};
 export const meanOptions=[4,5,7,9];
 export function sampleSummary(id){
   if(!Object.hasOwn(samples,id))throw new RangeError('未知の記録です。');

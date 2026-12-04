@@ -41,7 +41,7 @@ test('CREATE INDEX で列順を変えても行は同じで、模型の候補が�
  for(const index of [0,1,2])assert.deepEqual(ledgerSqlIndex(index,false).rows,[1,6]);
 });
 
-test('７段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
+test('7段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
  const id='valley-ledger-indexes',steps=newEntrances[id].scenarios;
  const trials=[runTreeSplit,runLeafSteps,runTreeDeletion,runStaticBucket,runGrowHash,
   choice=>runLedgerSqlIndex(choice,false),choice=>runLedgerSqlIndex(choice,true)];

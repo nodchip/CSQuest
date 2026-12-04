@@ -6,7 +6,7 @@ export function createIsolation(mode){
 }
 export function isolationAction(state,action){
   if(!['update','read7','read10','rollback'].includes(action)||state.index>=3)throw new RangeError('操作できません。');
-  if(state.index===0&&action==='update')return {...state,index:1,pending:7,message:'薬師は10から３個減らしました。まだ確定していません。'};
+  if(state.index===0&&action==='update')return {...state,index:1,pending:7,message:'薬師は10から3個減らしました。まだ確定していません。'};
   if(state.index===1&&(action==='read7'||action==='read10')){
     const expected=state.mode==='dirty'?7:10;
     if(Number(action.slice(4))!==expected)return {...state,message:state.mode==='dirty'?'この読み方では、確定前の作業中の値も見えます。':'この読み方では、未確定の値ではなく前に確定した値を読みます。'};

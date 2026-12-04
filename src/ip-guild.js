@@ -8,7 +8,7 @@ export const ipCases={
  name:{name:'商品の出所を示す名前',description:'商品に用いる識別力のある名前で、商標としての保護要件を満たすとします。短い名前自体の保護を選びます。',rights:['trademark'],explanation:'商品の出所を識別する名前には商標が関わります。短い名前そのものは通常、著作権の保護対象ではありません。'},
  recipe:{name:'非公開の製法',description:'一般に知られていない製法に経済的価値があり、秘密を保つ合理的な措置が取られ、営業秘密の要件を満たすとします。製法自体の保護を選びます。',rights:['secret'],explanation:'秘密であることに経済的価値があり、合理的に秘密管理された情報には営業秘密が関わります。'},
  emblem:{name:'創作された工房の紋章',description:'独創的な絵を固定し、同じ絵を商品の出所を識別する商標としても使い、双方の保護要件を満たすとします。絵と出所表示の両方を選びます。',rights:['copyright','trademark'],explanation:'独創的な絵の表現と、出所を示す標識という異なる側面に、著作権と商標が関わり得ます。'},
- public:{name:'広く知られた手順',description:'既に広く知られた単なる手順で、特許や商標はなく、秘密でもないとします。文章や図ではなく手順自体に、この４種類のどれが関わるか選びます。',rights:[],explanation:'この仮定では、手順自体は著作権の表現ではなく、特許・商標・秘密の条件もありません。何も選ばず確認できます。'}
+ public:{name:'広く知られた手順',description:'既に広く知られた単なる手順で、特許や商標はなく、秘密でもないとします。文章や図ではなく手順自体に、この4種類のどれが関わるか選びます。',rights:[],explanation:'この仮定では、手順自体は著作権の表現ではなく、特許・商標・秘密の条件もありません。何も選ばず確認できます。'}
 };
 export function ipCreate(){return {scenario:'story',selected:[],completed:[],last:null,reflection:null,material:null};}
 export function ipCheck(scenario,selected){if(!Object.hasOwn(ipCases,scenario)||!Array.isArray(selected)||new Set(selected).size!==selected.length||selected.some(k=>!Object.hasOwn(ipTypes,k)))throw new RangeError('条件が不正です。');const expected=ipCases[scenario].rights;return selected.length===expected.length&&expected.every(k=>selected.includes(k));}

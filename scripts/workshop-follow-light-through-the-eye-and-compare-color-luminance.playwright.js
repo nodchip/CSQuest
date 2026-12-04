@@ -41,8 +41,8 @@ async page=>{
    if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
    const trials=[
     [[["lens:fit","screen:ready","run"],"光の幅 0目盛り、光を受けた知らせ 中央に集まった"],[["lens:weak","run"],"光の幅 2目盛り、光を受けた知らせ 左右に広がった"],[["lens:fit","screen:off","run"],"幕がなく知らせは出ない"]],
-    [[["board:cream","size:small","run"],"字の目盛り 30、字と背景の明暗の比 2.94対１"],[["size:large","run"],"字の目盛り 66、字と背景の明暗の比 2.94対１"],[["board:night","run"],"字の目盛り 66、字と背景の明暗の比 5.04対１"]],
-    [[["mark:red","board:cream","run"],"字の明るさ 0.2126、字と背景の明暗の比 3.72対１"],[["mark:blue","run"],"字の明るさ 0.0722、字と背景の明暗の比 8対１"],[["mark:red","board:night","run"],"字の明るさ 0.2126、字と背景の明暗の比 3.97対１"],[["mark:blue","run"],"字の明るさ 0.0722、字と背景の明暗の比 1.85対１"]]
+    [[["board:cream","size:small","run"],"字の目盛り 30、字と背景の明暗の比 2.94対1"],[["size:large","run"],"字の目盛り 66、字と背景の明暗の比 2.94対1"],[["board:night","run"],"字の目盛り 66、字と背景の明暗の比 5.04対1"]],
+    [[["mark:red","board:cream","run"],"字の明るさ 0.2126、字と背景の明暗の比 3.72対1"],[["mark:blue","run"],"字の明るさ 0.0722、字と背景の明暗の比 8対1"],[["mark:red","board:night","run"],"字の明るさ 0.2126、字と背景の明暗の比 3.97対1"],[["mark:blue","run"],"字の明るさ 0.0722、字と背景の明暗の比 1.85対1"]]
    ];
    const illustrated=[0, 1, 2];
    const next=p.locator('#experiment-next');

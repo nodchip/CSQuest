@@ -1,6 +1,6 @@
 import {groupOnline,groupPeople,groupReplay} from './group-communication.js';
-export const mediatedLevel={id:'guild-mediated-messages',number:'1139',kind:'mediated-messages',name:'伝言の届き方を選ぶ',tag:'個人と集団の交流',title:'離れた見張りへ知らせよう',story:'橋の点検を、離れた３人に知らせます。個別の会話と集団への放送・掲示を試し、時間や見える相手の違いを比べましょう。'};
-export const mediatedModes={direct:'ベンへの個別伝言',live:'３人への生放送',board:'３人の掲示板'};
+export const mediatedLevel={id:'guild-mediated-messages',number:'1139',kind:'mediated-messages',name:'伝言の届き方を選ぶ',tag:'個人と集団の交流',title:'離れた見張りへ知らせよう',story:'橋の点検を、離れた3人に知らせます。個別の会話と集団への放送・掲示を試し、時間や見える相手の違いを比べましょう。'};
+export const mediatedModes={direct:'ベンへの個別伝言',live:'3人への生放送',board:'3人の掲示板'};
 export {groupPeople,groupOnline};
 export function mediatedReplay(mode,history){if(!Object.hasOwn(mediatedModes,mode)||!Array.isArray(history)||history.length>3)throw new RangeError('伝言の記録が不正です。');if(mode!=='direct')return groupReplay(mode,history);let slot=0;const sent=[],read=[];for(const a of history){if(a==='send'){if(sent.includes(slot))throw new RangeError('この時刻には送信済みです。');sent.push(slot);if(groupOnline[slot].includes('b'))read.push('b');}else if(a==='advance'&&slot===0)slot=1;else throw new RangeError('この順序では操作できません。');}return {slot,posted:false,read,sent};}
 export function mediatedCreate(){return {selected:'direct',histories:{direct:[],live:[],board:[]},answer:null,checked:false};}

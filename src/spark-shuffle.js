@@ -1,7 +1,7 @@
 export const sparkShuffleLevel={id:'archive-spark-shuffle',number:'1192',kind:'spark-shuffle',name:'色の記録を運ぶ精霊たち',tag:'Spark の遅延評価とシャッフル',title:'分散した記録を色ごとに集計する',story:'二つの村に分かれた依頼札を、書庫で色ごとに数えます。計画を組み、札を届けて結果を集めましょう。'};
 export const sparkRecords=[{id:'r0',partition:0,key:'red'},{id:'b0',partition:0,key:'blue'},{id:'r1',partition:0,key:'red'},{id:'r2',partition:1,key:'red'},{id:'g0',partition:1,key:'green'},{id:'b1',partition:1,key:'blue'}];
 export const sparkColors={red:'赤',blue:'青',green:'緑'};
-export const sparkPlan=[{name:'一札を色と１の組にする',correct:'map'},{name:'同じ色の数を足す変換を用意する',correct:'reduce'},{name:'結果を依頼主へ集める',correct:'collect'}];
+export const sparkPlan=[{name:'一札を色と1の組にする',correct:'map'},{name:'同じ色の数を足す変換を用意する',correct:'reduce'},{name:'結果を依頼主へ集める',correct:'collect'}];
 export function sparkCreate(){return {stage:0,routes:Array(sparkRecords.length).fill(null),shuffled:false,guess:null,guessChecked:false,answer:null,answerChecked:false};}
 export function sparkAdvance(q,action){if(!Number.isInteger(q?.stage)||q.stage<0||q.stage>=sparkPlan.length||sparkPlan[q.stage].correct!==action)return false;q.stage++;return true;}
 export function sparkRoutesCorrect(routes){return Array.isArray(routes)&&routes.length===sparkRecords.length&&sparkRecords.every((r,i)=>routes[i]===(r.key==='red'?'A':'B'));}

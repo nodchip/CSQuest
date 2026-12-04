@@ -13,6 +13,6 @@ test('restart loses unsaved working data while a completed save remains',()=>{
  const h=['draft','save','restart','read','check','draft','save','restart','read','check'];p=replayOs('storage',h);assert.equal(p.done,true);
 });
 test('the model denies the other job while allowing the owner after restart',()=>{
- const h=['draft','save','restart','read:B'];let p=replayOs('access',h);assert.equal(p.denied,true);assert.equal(p.read,null);assert.equal(p.durable,'Ａの荷札');
+ const h=['draft','save','restart','read:B'];let p=replayOs('access',h);assert.equal(p.denied,true);assert.equal(p.read,null);assert.equal(p.durable,'Aの荷札');
  assert.equal(replayOs('access',[...h,'check']),null);p=replayOs('access',[...h,'read:A','check']);assert.equal(p.done,true);
 });

@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=lanternRegisterArchitectureComparison;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["4点。入力と記録も調べ直す","1点。共有する記録と表示の境目で変更","表示計３回を変更と見積もる"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["4点。入力と記録も調べ直す","1点。共有する記録と表示の境目で変更","表示計3回を変更と見積もる"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["灯りの設定と条件を管理する","同じ設定を端末の用途に合わせて表示","入力を受けて、対応する更新を頼む"]);
 });
 

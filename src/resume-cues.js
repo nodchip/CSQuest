@@ -1,6 +1,6 @@
 export const resumeCuesLevel={id:'guild-resume-cues',number:'967',kind:'resume-cues',name:'中断された荷造り',tag:'記憶・注意・再開の手がかり',title:'手がかりから続きを探す',story:'薬の配達準備を中断した伝令が戻りました。荷物と記録から、次に進める作業を確かめましょう。'};
 export const resumeModes={hidden:'記録が見えない窓',checklist:'進捗が見える窓'};
-export const resumeStages={first:{name:'再開場面１',done:['label'],next:'pack',artifact:'送り先の札が付いた空箱。包みはまだありません。'},second:{name:'再開場面２',done:['label','pack'],next:'seal',artifact:'送り先の札が付き、中に包みが入った箱。封はまだありません。'}};
+export const resumeStages={first:{name:'再開場面1',done:['label'],next:'pack',artifact:'送り先の札が付いた空箱。包みはまだありません。'},second:{name:'再開場面2',done:['label','pack'],next:'seal',artifact:'送り先の札が付き、中に包みが入った箱。封はまだありません。'}};
 export const resumeSteps={label:'送り先の札を確かめる',pack:'包みを箱に入れる',seal:'箱に封をする'};
 export const resumeRequired=['hidden:first','hidden:second','checklist:first','checklist:second'];
 export function resumeCreate(){return {mode:'hidden',stage:'first',inspected:false,answer:null,checked:[],last:null,reflection:null};}

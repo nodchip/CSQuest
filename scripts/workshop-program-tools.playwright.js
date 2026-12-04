@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-program-tools",lesson="インタプリタは式を実行し、コンパイラは別の形式に変換します",trials=[[[["run"],"計算結果 20"],[["tool:punch","run"],"帯に入る刻み 2 1 2 1 3 3 4"],[["tool:check","run"],"掛け算に使うのはどちらも数"],[["tool:copy","run"],"数を一つ受け取り、数を一つ返す"]],[[["run"],"受け取った数 ×（２ ＋ ３）"],[["format:branches","run"],"外側は掛け算"],[["format:band","run"],"帯を機械へ渡した結果 20"],[["format:crate","run"],"箱から巻物を開き、４を渡した結果 20"]],[[["run"],"掛け算に使うのはどちらも数"],[["sample:wrong","run"],"「はい」は掛け算に使えない"],[["sample:missing","run"],"受け取っていない数を使っている"]],[[["run"],"元の帯 20、刻み 7個、短くした帯 20、刻み 4個"],[["amount:7","run"],"元の帯 35、刻み 7個、短くした帯 35、刻み 4個"]]];
+   const id="workshop-program-tools",lesson="インタプリタは式を実行し、コンパイラは別の形式に変換します",trials=[[[["run"],"計算結果 20"],[["tool:punch","run"],"帯に入る刻み 2 1 2 1 3 3 4"],[["tool:check","run"],"掛け算に使うのはどちらも数"],[["tool:copy","run"],"数を一つ受け取り、数を一つ返す"]],[[["run"],"受け取った数 ×（2 ＋ 3）"],[["format:branches","run"],"外側は掛け算"],[["format:band","run"],"帯を機械へ渡した結果 20"],[["format:crate","run"],"箱から巻物を開き、4を渡した結果 20"]],[[["run"],"掛け算に使うのはどちらも数"],[["sample:wrong","run"],"「はい」は掛け算に使えない"],[["sample:missing","run"],"受け取っていない数を使っている"]],[[["run"],"元の帯 20、刻み 7個、短くした帯 20、刻み 4個"],[["amount:7","run"],"元の帯 35、刻み 7個、短くした帯 35、刻み 4個"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-program-tools.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("帯を短くしても、４を渡すと20、７を渡すと35。渡す数が変わっても同じ答えが出たわ。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("帯を短くしても、4を渡すと20、7を渡すと35。渡す数が変わっても同じ答えが出たわ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -2,7 +2,7 @@ import {createMvcLantern,restoreMvcLantern,mvcLanternComplete,createArchitecture
 export const eventsLevel={id:'event-lantern',number:'92',kind:'events',name:'印を聞く灯り',tag:'イベントと処理の登録',title:'灯りに反応を教えよう',story:'精霊の灯りに太陽と月の印が届きます。印ごとの処理を登録し、出来事を受け取って順に動かしましょう。'};
 export const eventCases={resetLast:{name:'最後に月',events:['sun','sun','moon'],target:0},increaseLast:{name:'最後に太陽',events:['moon','sun','sun'],target:2}};
 export const eventSymbols={sun:'太陽',moon:'月'};
-export const eventHandlers={none:'何もしない',increment:'灯りを１増やす',reset:'灯りを０に戻す'};
+export const eventHandlers={none:'何もしない',increment:'灯りを1増やす',reset:'灯りを0に戻す'};
 export function createEventTrial(id,handlers={sun:'none',moon:'none'}){
   if(!Object.hasOwn(eventCases,id)||!handlers||Object.keys(eventSymbols).some(s=>!Object.hasOwn(eventHandlers,handlers[s])))throw new RangeError('登録が不正です。');
   return {id,handlers:{sun:handlers.sun,moon:handlers.moon},sent:0,queue:[],value:0,processed:[],history:[],message:'印の処理を登録して、出来事を送ります。'};

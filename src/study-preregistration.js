@@ -1,7 +1,7 @@
 import {pairedSum,pairedExtremeMask,pairedCount} from './paired-permutation.js';
 export const preregLevel={id:'guild-study-preregistration',number:'530',kind:'study-preregistration',name:'調査の約束を封じる',tag:'評価計画と事前登録',title:'記録を見る前に計画を残そう',story:'ギルドは二つの案内板を四人に試してもらいます。依頼529の検定を行う前に、何を調べるかを封じておきましょう。'};
-export const preregCases={planned:{name:'計画どおりに報告',goal:'時間・４人・両側検定を封じ、記録を開いて計画どおり報告する'},changed:{name:'分析を変更して報告',goal:'同じ計画を封じて記録を開き、片側検定に変更したことを明示する'}};
-export const preregFields={measure:{name:'調べるもの',options:{time:'所要時間の差',errors:'誤操作数の差'}},sample:{name:'参加人数',options:{four:'４人で終了',until:'結果を見ながら追加を決める'}},analysis:{name:'検定の向き',options:{two:'両側：どちらの差も調べる',one:'片側：Ｂが速い方向だけ調べる'}}};
+export const preregCases={planned:{name:'計画どおりに報告',goal:'時間・4人・両側検定を封じ、記録を開いて計画どおり報告する'},changed:{name:'分析を変更して報告',goal:'同じ計画を封じて記録を開き、片側検定に変更したことを明示する'}};
+export const preregFields={measure:{name:'調べるもの',options:{time:'所要時間の差',errors:'誤操作数の差'}},sample:{name:'参加人数',options:{four:'4人で終了',until:'結果を見ながら追加を決める'}},analysis:{name:'検定の向き',options:{two:'両側：どちらの差も調べる',one:'片側：Bが速い方向だけ調べる'}}};
 export function newPreregTrial(){return {current:{measure:null,sample:null,analysis:null},sealed:null,revealed:false,disclosed:false,checked:false};}
 export function preregReady(plan){return !!plan&&Object.entries(preregFields).every(([key,v])=>Object.hasOwn(v.options,plan[key]));}
 export function preregChanges(t){if(!t.sealed)return [];return Object.keys(preregFields).filter(key=>t.current[key]!==t.sealed[key]);}

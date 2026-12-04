@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {newEntrances} from '../src/new-entrances.js';
 import {fourQuests} from '../src/four-regions.js';
-import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
+import {getWorkshopExperiment,replayWorkshopExperiment} from '../src/workshop-experiments.js';
+import {gatheringQuest,questDefinitions} from '../src/quest-registry.js';
 import {runArchiveStyleTrial} from '../src/archive-style-trial.js';
 import {runGateLedgerPolicy} from '../src/gate-ledger-policy.js';
 import {runDataKinds,runNestedSchema} from '../src/valley-document-model.js';
@@ -19,6 +20,41 @@ test('quest headings and introductions follow the game’s Japanese notation',()
  for(const [id,quest] of Object.entries(newEntrances)){
   for(const field of fields){
    assert.doesNotMatch(quest[field]??'',/[０-９Ａ-Ｚａ-ｚ]|。{2,}|揃え|片付け/u,`${id}.${field}`);
+  }
+ }
+});
+
+const irregularNotation=/[０-９Ａ-Ｚａ-ｚ]|。{2,}|揃[えういっわ]|片付[けく]|たしかめ|出来(?:る|ます)/u;
+
+test('all registered titles and active scenario controls follow Japanese notation',()=>{
+ for(const {id,title} of [...questDefinitions.values(),gatheringQuest]){
+  assert.doesNotMatch(title,irregularNotation,id);
+ }
+ for(const [id,quest] of Object.entries(newEntrances)){
+  const experiment=getWorkshopExperiment(id);
+  for(const [index,scene] of quest.scenarios.entries()){
+   const view=experiment?.prompts[index]?replayWorkshopExperiment(id,index,[]):null;
+   const choices=view?Object.values(view.controls):scene.choices.map((choice,i)=>quest.choiceLabels?.[index]?.[i]??choice);
+   const texts=view?[view.prompt,...view.conditions,...choices]:[
+    scene.prompt,scene.hint,...(scene.conditions??[]),...choices,
+    ...(scene.choiceGroups??[]).map(group=>group.label),...Object.values(quest.choiceFeedback?.[index]??{}),
+   ];
+   for(const text of texts){
+    if(typeof text==='string')assert.doesNotMatch(text,irregularNotation,`${id}, scene ${index+1}`);
+   }
+  }
+ }
+});
+
+test('number-writing quests use the same blackboard vocabulary in the experiment and outcome',()=>{
+ for(const id of ['workshop-rules-and-storage','workshop-parts-of-a-computer']){
+  const quest=newEntrances[id];
+  const first=replayWorkshopExperiment(id,0,['run']);
+  const texts=[quest.title,quest.intro,quest.resultThanks,first.prompt,...Object.values(first.controls),...first.readings.flat()];
+  assert.match(quest.title,/黒板/u,id);
+  assert.match(first.prompt,/黒板/u,id);
+  for(const text of texts){
+   if(typeof text==='string')assert.doesNotMatch(text,/箱|封印/u,id);
   }
  }
 });

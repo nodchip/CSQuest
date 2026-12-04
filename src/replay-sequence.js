@@ -1,6 +1,6 @@
 export const replayLevel={id:'castle-replay-sequence',number:'263',kind:'replay-sequence',name:'伝令の番号を守る',tag:'再送と認証された番号',title:'古い伝令の再利用を防ごう',story:'依頼262の受け手に番号の記録を加え、伝令を一度ずつ受け取ります。'};
 export const replayModes={unbound:'番号を印に含めない',bound:'番号も印に含める'};
-export const replayActions={one:'番号１の正しい伝令',two:'番号２の正しい伝令',forged:'番号１を２に書き換えた伝令'};
+export const replayActions={one:'番号1の正しい伝令',two:'番号2の正しい伝令',forged:'番号1を2に書き換えた伝令'};
 // Both authentic messages request one packet. The forged message retains
 // message 1's tag. A tag protects the number only in the bound model.
 export function replayRun(mode,history){

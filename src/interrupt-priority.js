@@ -1,5 +1,5 @@
 export const priorityInterruptLevel={id:'workshop-interrupt-priority',number:'984',kind:'interrupt-priority',name:'二つの鐘と割込みの順番',tag:'割込み・優先順位・ベクタ',title:'二つの知らせに応じよう',story:'工房の水鐘と火鐘が順に鳴りました。処理を中断できるかどうかで、知らせへの応答と戻り先を比べましょう。'};
-export const priorityInterruptModes={flat:'処理中は新しい割込みを受けない',nested:'高い優先度なら処理中でも受ける',queued:'受付を止めて２件を待機させる'};
+export const priorityInterruptModes={flat:'処理中は新しい割込みを受けない',nested:'高い優先度なら処理中でも受ける',queued:'受付を止めて2件を待機させる'};
 export const priorityInterruptDevices={low:{name:'水鐘',vector:32,priority:1},high:{name:'火鐘',vector:48,priority:2}};
 export function priorityInterruptReplay(mode,history){
  if(!Object.hasOwn(priorityInterruptModes,mode)||!Array.isArray(history)||history.length>(mode==='queued'?8:7))throw new RangeError('記録が不正です');

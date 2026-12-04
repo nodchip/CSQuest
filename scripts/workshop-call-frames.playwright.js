@@ -47,7 +47,7 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='compare native frame state, control return, and lexical links';
-   await answer([1]);await mustShow('中の机に２を足す仕事が残っています');await check();
+   await answer([1]);await mustShow('中の机に2を足す仕事が残っています');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('returned past the immediate caller');
    stage='verify returning to the immediate caller';
    await choice(1).click();await answer([0]);await mustShow('入口の机に戻る');await check();

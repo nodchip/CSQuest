@@ -55,7 +55,7 @@ async page=>{
    stage='resume and compare';
    await choice(1).click();await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection not restored');
-   await trial();await mustShow('Ａが２／４、Ｂが３／４');await check();
+   await trial();await mustShow('Aが2／4、Bが3／4');await check();
    await choice(0).click();await trial();await mustShow('夜道に不慣れな旅人でも違いが出るか');await check();
    if(!(await p.locator('#new-step').innerText()).includes('6 / 6'))throw Error('unsupported conclusion accepted');
    await choice(0).click();await answer(2);

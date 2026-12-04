@@ -1,5 +1,5 @@
 export const fanoutBranchLevel={id:'workshop-fanout-branch',number:'926',kind:'fanout-branch',name:'六つの灯りをつなぐ',tag:'ファンインとファンアウト',title:'信号の負荷を分ける',story:'一つの信号で工房の灯りを動かします。出力の負荷を調べ、必要なら中継器に分けましょう。'};
-export const fanoutBranchCases={four:{name:'４つの灯り',count:4},six:{name:'６つの灯り',count:6}};
+export const fanoutBranchCases={four:{name:'4つの灯り',count:4},six:{name:'6つの灯り',count:6}};
 export function fanoutBranchEvaluate(id,branches){
  if(!Object.hasOwn(fanoutBranchCases,id)||!Array.isArray(branches)||branches.length!==6||branches.some(x=>typeof x!=='boolean'))throw new RangeError('設定が不正です。');
  const count=fanoutBranchCases[id].count,bufferLoad=branches.slice(0,count).filter(Boolean).length,direct=count-bufferLoad,rootLoad=direct+(bufferLoad?1:0);

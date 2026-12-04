@@ -24,9 +24,9 @@ test('different workloads make all three sets of indexes optimal once maintenanc
 test('copying names trades 12 reads for four extra writes and all copies must agree',()=>{
  assert.deepEqual(denormalizationCosts(),[{reads:36,writes:2,total:38},{reads:24,writes:6,total:30}]);
  assert.match(runCopyingChoice([2]).lines.at(-1),/古い名前/);
- assert.match(runCopyingUpdate([0]).lines[0],/新森。注文１　森。注文２　森/);
- assert.match(runCopyingUpdate([1]).lines[0],/新森。注文１　新森。注文２　森/);
- assert.match(runCopyingUpdate([2]).lines[0],/新森。注文１　新森。注文２　新森/);
+ assert.match(runCopyingUpdate([0]).lines[0],/新森。注文1　森。注文2　森/);
+ assert.match(runCopyingUpdate([1]).lines[0],/新森。注文1　新森。注文2　森/);
+ assert.match(runCopyingUpdate([2]).lines[0],/新森。注文1　新森。注文2　新森/);
 });
 
 test('all seven stages require choosing one correct approach',()=>{
@@ -47,7 +47,7 @@ test('all seven stages require choosing one correct approach',()=>{
 
 test('trial results determine advancement',()=>{
  const id="valley-index-tuning";
- const trials=[[[["run"],"元の帳面を開く頁数 2"],[["pages:named","run"],"元の帳面を開く頁数 0"],[["pages:namesOnly","run"],"名前からしか引けない"]],[[["run"],"開く頁数 0"],[["seal:part","run"],"開く頁数 1"],[["seal:none","run"],"開く頁数 2"]],[[["run"],"合計で触れた頁 50"],[["books:one","run"],"合計で触れた頁 34"],[["books:both","run"],"合計で触れた頁 18"]],[[["run"],"合計で触れた頁 32"],[["books:one","run"],"合計で触れた頁 18"],[["books:both","run"],"合計で触れた頁 19"]],[[["run"],"合計で触れた頁 16"],[["books:one","run"],"合計で触れた頁 21"],[["books:both","run"],"合計で触れた頁 26"]],[[["run"],"合計で触れた行 38"],[["mode:copied","run"],"合計で触れた行 30"],[["rate:often","run"],"合計で触れた行 48"],[["mode:separate","run"],"合計で触れた行 44"]],[[["run"],"前の名前が注文に残った"],[["write:one","run"],"次の注文の村名 森"],[["write:all","run"],"三か所の名前が揃った"]]];
+ const trials=[[[["run"],"元の帳面を開く頁数 2"],[["pages:named","run"],"元の帳面を開く頁数 0"],[["pages:namesOnly","run"],"名前からしか引けない"]],[[["run"],"開く頁数 0"],[["seal:part","run"],"開く頁数 1"],[["seal:none","run"],"開く頁数 2"]],[[["run"],"合計で触れた頁 50"],[["books:one","run"],"合計で触れた頁 34"],[["books:both","run"],"合計で触れた頁 18"]],[[["run"],"合計で触れた頁 32"],[["books:one","run"],"合計で触れた頁 18"],[["books:both","run"],"合計で触れた頁 19"]],[[["run"],"合計で触れた頁 16"],[["books:one","run"],"合計で触れた頁 21"],[["books:both","run"],"合計で触れた頁 26"]],[[["run"],"合計で触れた行 38"],[["mode:copied","run"],"合計で触れた行 30"],[["rate:often","run"],"合計で触れた行 48"],[["mode:separate","run"],"合計で触れた行 44"]],[[["run"],"前の名前が注文に残った"],[["write:one","run"],"次の注文の村名 森"],[["write:all","run"],"三か所の名前がそろった"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

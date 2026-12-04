@@ -19,7 +19,7 @@ const anomalies=measurement('谷で講座を開きます。講座と申込を同
   return [['結果',decisions[result.outcome]],['その後の控え',(result.courses??result.rows).join(' ／ ')]];
  },Object.keys(changes).flatMap(change=>[{mode:'combined',change},{mode:'split',change}]));
 const herbs=[['薄荷',5],['セージ',2]];
-const atomic=measurement('東の村に薄荷５束とセージ２束が届きます。二つをひとまとめに書く場合と、一行ずつに書く場合で、セージの束数だけを一欄から読めるか比べよう。',
+const atomic=measurement('東の村に薄荷5束とセージ2束が届きます。二つをひとまとめに書く場合と、一行ずつに書く場合で、セージの束数だけを一欄から読めるか比べよう。',
  [['rows','帳面の書き方',{joined:'二つを同じ欄に書く',single:'薬草一種類に一行を使う'}]],
  ({rows})=>{
   const page=rows==='joined'?[[herbs.map(([name])=>name),herbs.map(([,amount])=>amount)]]:herbs;

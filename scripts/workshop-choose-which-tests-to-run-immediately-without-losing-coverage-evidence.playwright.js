@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence",lesson="フィードバックを早めるときは、差分に関係する試験の選択や、独立した環境での並行実行を検討します",trials=[[[["run"],"返事が揃うまで 2分"],[["plan:main","run"],"返事が揃うまで 8分"],[["mode:parallel","run"],"返事が揃うまで 6分"],[["plan:everything","run"],"返事が揃うまで 20分"]],[[["run"],"今回の机は未確認"],[["evidence:new","run"],"幅や操作はまだ試していない"],[["evidence:full","run"],"今回の印で幅と操作も試した"]]];
+   const id="workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence",lesson="フィードバックを早めるときは、差分に関係する試験の選択や、独立した環境での並行実行を検討します",trials=[[[["run"],"返事がそろうまで 2分"],[["plan:main","run"],"返事がそろうまで 8分"],[["mode:parallel","run"],"返事がそろうまで 6分"],[["plan:everything","run"],"返事がそろうまで 20分"]],[[["run"],"今回の机は未確認"],[["evidence:new","run"],"幅や操作はまだ試していない"],[["evidence:full","run"],"今回の印で幅と操作も試した"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

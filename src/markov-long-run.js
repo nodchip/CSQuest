@@ -18,11 +18,11 @@ export function markovLongRunAct(s,action){
  if(/^q:[0-4]$/.test(action)||/^r:[0-4]$/.test(action)){const [key,value]=action.split(':');n[key]=Number(value);n.trace=[{n:markovStarts[s.start].n,d:markovStarts[s.start].d}];message='移る割合を変え、最初の日に戻しました。';}
  else if(action.startsWith('start:')&&Object.hasOwn(markovStarts,action.slice(6))){n.start=action.slice(6);const p=markovStarts[n.start];n.trace=[{n:p.n,d:p.d}];message='最初の光を選びました。';}
  else if(action==='step'){
-  if(s.trace.length>=9)return {ok:false,message:'この試行は８日までです。最初の光を選び直して試せます。'};
-  n.trace.push(markovLongStep(s.trace.at(-1),s.q,s.r));message='１日進めました。';
+  if(s.trace.length>=9)return {ok:false,message:'この試行は8日までです。最初の光を選び直して試せます。'};
+  n.trace.push(markovLongStep(s.trace.at(-1),s.q,s.r));message='1日進めました。';
  }
  else if(action==='observe'){
-  if(s.trace.length<3)return {ok:false,message:'２日以上進めて変化を観察しましょう。'};
+  if(s.trace.length<3)return {ok:false,message:'2日以上進めて変化を観察しましょう。'};
   const key=`${s.q}:${s.r}:${s.start}`;if(!n.seen.includes(key))n.seen.push(key);message='この条件の変化を記録しました。';
  }
  else if(['answer:limits','answer:always','answer:unique'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}

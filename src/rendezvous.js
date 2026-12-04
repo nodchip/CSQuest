@@ -1,4 +1,4 @@
-export const rendezvousLevel={id:'forge-send-deadlock',number:'131',kind:'senddeadlock',name:'向かい合う二人の伝令',tag:'同期送信とデッドロック',title:'伝言の行き違い',story:'二人の精霊が互いに伝言を渡そうとしています。順序の違う２つの手順を試し、両方の伝言を届けましょう。'};
+export const rendezvousLevel={id:'forge-send-deadlock',number:'131',kind:'senddeadlock',name:'向かい合う二人の伝令',tag:'同期送信とデッドロック',title:'伝言の行き違い',story:'二人の精霊が互いに伝言を渡そうとしています。順序の違う2つの手順を試し、両方の伝言を届けましょう。'};
 export const rendezvousModes={blocked:{name:'両方が先に送る',program:{a:['send','receive'],b:['send','receive']}},ordered:{name:'片方が先に受け取る',program:{a:['send','receive'],b:['receive','send']}}};
 export const rendezvousActors={a:'アオ',b:'ベニ'};
 export function createRendezvousTrial(id){if(!Object.hasOwn(rendezvousModes,id))throw new RangeError('手順が不正です。');return {id,pc:{a:0,b:0},waiting:{a:null,b:null},received:{a:false,b:false},history:[],status:'playing',message:'精霊を選んで次の操作を始めましょう。'};}

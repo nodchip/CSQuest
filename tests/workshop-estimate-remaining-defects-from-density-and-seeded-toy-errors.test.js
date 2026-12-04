@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=estimateRemainingBugCountsFromTwoModels;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["５×４個","発見率と同じと仮定し、８÷0.4個","全体から見つけた８個を引く"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["5×4個","発見率と同じと仮定し、8÷0.4個","全体から見つけた8個を引く"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["発見率で割れない。試験方法を見直す","見積もりが偏る場合","重要な経路、見つけた問題の重大さと未確認を調べる"]);
 });
 

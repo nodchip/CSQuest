@@ -118,7 +118,7 @@ const copies=changingConditions([
     },[{count:8,cycles:2,soften:'off'},{count:8,cycles:6,soften:'off'},
       {count:16,cycles:6,soften:'off'},{count:8,cycles:6,soften:'on'}],
     settings=>swatches(grays(sampled(settings).map(n=>128+100*n)),Number(settings.count),'左から順に、測った場所の明暗。',14)),
-  measurement('絵の四区画に、明るさが奇数・偶数・奇数・偶数になるよう工房の印を入れます。そのまま写す場合と、明るさを四目盛りごとに揃えて写す場合で、印を読めるか試しましょう。',
+  measurement('絵の四区画に、明るさが奇数・偶数・奇数・偶数になるよう工房の印を入れます。そのまま写す場合と、明るさを四目盛りごとにそろえて写す場合で、印を読めるか試しましょう。',
     [['embed','絵の支度',{off:'そのまま',on:'工房の印を入れる'}],['copy','写し方',{exact:'同じ明るさで写す',four:'四目盛りごとに切り下げる'}]],settings=>{
       const values=marked(settings);
       return [['写した明るさ',values.join('、')],['読めた並び',values.map(n=>n%2?'奇':'偶').join('、')],

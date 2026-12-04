@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=gameRotationRecurrence;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["その回の角度を使ってcosとsinを計算","一定の角度のcos・sinを用意し、前の座標に回転を掛ける","256回ごとに長さを１へ戻し、位置の違いを調べる"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["その回の角度を使ってcosとsinを計算","一定の角度のcos・sinを用意し、前の座標に回転を掛ける","256回ごとに長さを1へ戻し、位置の違いを調べる"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["時間の中央値1.433ms","中央値0.194ms。成分の最大差は約3.6×10⁻¹⁴","同じ刻み・入力・実行環境で比較。機器や角度が違う場合は別に確認"]);
 });
 

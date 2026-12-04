@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-automate-checks-for-a-small-project-and-report-which-stage-failed",lesson="自動化ではソース・依存関係・設定の版、構文検査と生成、作成物を使った実行試験の順を揃えます",trials=[[[["run"],"窓口の試しを完了"],[["attempt:writing","run"],"組み立てた机と窓口の動き"],[["attempt:mismatch","run"],"窓口の返事が期待と違った"]],[[["run"],"どの机かは分からない"],[["note:trace","version:different","run"],"結果は前の机のもの"],[["version:same","run"],"試した控えはこの机のものと分かった"]]];
+   const id="workshop-automate-checks-for-a-small-project-and-report-which-stage-failed",lesson="自動化ではソース・依存関係・設定の版、構文検査と生成、作成物を使った実行試験の順をそろえます",trials=[[[["run"],"窓口の試しを完了"],[["attempt:writing","run"],"組み立てた机と窓口の動き"],[["attempt:mismatch","run"],"窓口の返事が期待と違った"]],[[["run"],"どの机かは分からない"],[["note:trace","version:different","run"],"結果は前の机のもの"],[["version:same","run"],"試した控えはこの机のものと分かった"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

@@ -80,7 +80,7 @@ test('庭園と観測所の依頼は重複せず発展依頼の条件を保つ',
   assert.equal(visible(needs),true,id);
  }
 });
-test('分散の依頼は統計の異なる２件の後に開き、地図の全達成にも含まれる',()=>{
+test('分散の依頼は統計の異なる2件の後に開き、地図の全達成にも含まれる',()=>{
  const ids=['observatory-statistics-frequency','observatory-statistics-center','observatory-statistics-spread'];
  const base=['observatory-variance-deviation','observatory-variance-variance'],advanced='observatory-variance-compare';
  const group=(done,endgame=true)=>lateRegionQuestGroups('observatory',done,endgame).find(g=>g.id==='variance');

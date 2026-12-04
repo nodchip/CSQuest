@@ -1,11 +1,11 @@
-export const transformSpaceLevel={id:'ruin-transform-space',number:'640',kind:'transform-space',name:'三軸の星門',tag:'２次元から３次元の変換',title:'二つの星を門の印へ導こう',story:'星門には３方向に動く二つの星が封じられています。回転と移動を組み合わせ、４つの印を灯しましょう。'};
+export const transformSpaceLevel={id:'ruin-transform-space',number:'640',kind:'transform-space',name:'三軸の星門',tag:'2次元から3次元の変換',title:'二つの星を門の印へ導こう',story:'星門には3方向に動く二つの星が封じられています。回転と移動を組み合わせ、4つの印を灯しましょう。'};
 export const spaceOperations=['rz','rx','ry','tx'];
-export const spaceLabels={rz:'z 軸の正回転 90°',rx:'x 軸の正回転 90°',ry:'y 軸の正回転 90°',tx:'x 方向へ１移動'};
+export const spaceLabels={rz:'z 軸の正回転 90°',rx:'x 軸の正回転 90°',ry:'y 軸の正回転 90°',tx:'x 方向へ1移動'};
 export const spaceTargets={
- flat:{label:'平面から始める',points:[[0,1,0],[-1,0,1]],hint:'z 軸の正回転を１回。'},
- tilt:{label:'奥行きへ回す',points:[[1,0,0],[0,-1,1]],hint:'x 軸の正回転を１回。'},
- sideways:{label:'横から回す',points:[[0,0,-1],[1,1,0]],hint:'y 軸の正回転を１回。'},
- order:{label:'回してから動かす',points:[[1,1,0],[0,0,1]],hint:'z 軸の正回転の後、x 方向へ１移動。'}
+ flat:{label:'平面から始める',points:[[0,1,0],[-1,0,1]],hint:'z 軸の正回転を1回。'},
+ tilt:{label:'奥行きへ回す',points:[[1,0,0],[0,-1,1]],hint:'x 軸の正回転を1回。'},
+ sideways:{label:'横から回す',points:[[0,0,-1],[1,1,0]],hint:'y 軸の正回転を1回。'},
+ order:{label:'回してから動かす',points:[[1,1,0],[0,0,1]],hint:'z 軸の正回転の後、x 方向へ1移動。'}
 };
 export const spaceInitial=[[1,0,0],[0,1,1]];
 export function spaceTransform(points,op){

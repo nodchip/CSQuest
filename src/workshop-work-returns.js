@@ -51,7 +51,7 @@ const link=measurement('12番から別の係の28番へ仕事を頼みます。�
   },[{tag:'next'},{tag:'there'}]);
 const nestingStart=()=>({space:256,tag:256,slots:{},value:6,spot:0,borrowed:false,returned:false});
 const nesting={
-  prompt:'ひとつ目の係は、元の棚を帰り札に書いて仕事を始めます。札を取っておかずに二人目に頼むと、どこへ戻るでしょう。控えの枠を取り、戻ったら札を読み、使った枠を片付けよう。',
+  prompt:'ひとつ目の係は、元の棚を帰り札に書いて仕事を始めます。札を取っておかずに二人目に頼むと、どこへ戻るでしょう。控えの枠を取り、戻ったら札を読み、使った枠を片づけよう。',
   controls:{take:'16枠の置き場を取る',keep:'帰り札を控えに写す',call:'二人目の係に頼む',inside:'二人目が1を足して戻る',restore:'帰り札を控えから戻す',tidy:'使った枠を元に戻す',finish:'最初の依頼人へ戻る',reset:'最初の仕事からやり直す'},
   start:nestingStart,
   send(s,a){
@@ -64,13 +64,13 @@ const nesting={
       const saved=s.slots[s.space+12];
       return saved===undefined?{...s,note:'いまの置き場には帰り札の控えがありません。'}:{...s,tag:saved,note:'控えから最初の依頼人の棚を写し直しました。'};
     }
-    if(a==='tidy'&&s.spot===16)return {...s,space:256,note:'使った枠を片付けました。'};
+    if(a==='tidy'&&s.spot===16)return {...s,space:256,note:'使った枠を片づけました。'};
     if(a==='finish'&&s.spot===16)return {...s,spot:s.tag,returned:true,note:'帰り札に書いた棚に行きました。'};
     return {...s,note:'いまの棚で進められる仕事を選びましょう。'};
   },
   read:s=>[['いまいる棚',s.spot+'番'],['控えを置く枠の先頭',s.space+'番'],['帰り札',s.tag+'番'],['仕事で出た数',s.value]],
   checks:{'帰り札を控えなかった仕事がどこへ戻るか':s=>s.returned&&s.spot===16,
-    '帰り札を戻し、枠を片付け、最初の依頼へ戻る':s=>s.returned&&s.spot===256&&s.space===256&&s.value===10},
+    '帰り札を戻し、枠を片づけ、最初の依頼へ戻る':s=>s.returned&&s.spot===256&&s.space===256&&s.value===10},
 };
 const paths=measurement('最初に6を渡すと、一人目が3、二人目が1を足します。二人分の仕事が終わったあと、どこからどの数が返るか照合しよう。',
   [['method','帰り札を扱う人',{save:'一人目が自分の帰り札を取っておく',skip:'一人目が帰り札を残さない'}]],({method})=>{
@@ -155,7 +155,7 @@ const artifact=measurement('仕掛けを組んでもらったときの見本を�
     const [slot,content]=data[entry];
     return [['見つけた欄',slot],['動かし始めたとき',content]];
   },['order','constant','initial','zero'].map(entry=>({entry})));
-const lifetime=measurement('長い伝票の数字27を、あとで別の係も読みます。机を片付けたあと、借りた場所を返したあと、作業を始め直したあとで、どこからなら読めるか試そう。',
+const lifetime=measurement('長い伝票の数字27を、あとで別の係も読みます。机を片づけたあと、借りた場所を返したあと、作業を始め直したあとで、どこからなら読めるか試そう。',
   [['store','伝票の置き場所',{fixed:storeLabels.fixed,scratch:storeLabels.scratch,rent:storeLabels.rent,archive:storeLabels.archive}],
     ['event','伝票を置いたあとで',{finish:'一人目の仕事が終わる',release:'借りた場所を返す',restart:'作業を始め直す'}]],({store,event})=>{
     const retained={finish:['fixed','rent','archive'],release:['fixed','archive'],restart:['archive']};

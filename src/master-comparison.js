@@ -1,5 +1,5 @@
 export const masterComparisonLevel={id:'archive-master-comparison',number:'410',kind:'master-comparison',name:'三つの仕事の木',tag:'マスター定理と再帰木の比較',title:'分割後の仕事を比べよう',story:'同じ分割でも、各仕事に加わる作業の量は異なります。三種類の木をたどり、全体の増え方を比べましょう。'};
-export const masterCases={constant:{name:'各仕事に１回',power:0,growth:'linear'},linear:{name:'各仕事に冊数分',power:1,growth:'nlog'},square:{name:'各仕事に冊数の二乗分',power:2,growth:'quadratic'}};
+export const masterCases={constant:{name:'各仕事に1回',power:0,growth:'linear'},linear:{name:'各仕事に冊数分',power:1,growth:'nlog'},square:{name:'各仕事に冊数の二乗分',power:2,growth:'quadratic'}};
 export const masterLevels=[{tasks:1,size:8},{tasks:2,size:4},{tasks:4,size:2},{tasks:8,size:1}];
 export function masterLevelCost(id,depth){if(!Object.hasOwn(masterCases,id)||!Number.isInteger(depth)||depth<0||depth>=4)throw new RangeError('条件が不正です');const l=masterLevels[depth];return l.tasks*(l.size**masterCases[id].power);}
 export function createMasterTrial(){return {levels:[],choice:null,total:false,growth:null,done:false};}

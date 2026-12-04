@@ -21,7 +21,7 @@ const phase=measurement('窓口に返事を出すまでには、同じ札で困�
   fixed:'机を直した。別の係の試しはこれから',verified:'直した机で三枚を確認し、控えを渡せる'}[phase]]],
  [{phase:'reproduced'},{phase:'fixed'},{phase:'verified'}]);
 
-const load = measurement('使う机と札は同じにして、旅人が少ない時と混む時の処理を比べます。机を準備する時間も含めるかを揃えて、返事までどのくらい待ったか見よう。',
+const load = measurement('使う机と札は同じにして、旅人が少ない時と混む時の処理を比べます。机を準備する時間も含めるかをそろえて、返事までどのくらい待ったか見よう。',
  [['load','旅人の人数',{little:'一人ずつ来る',busy:'先に三人が並ぶ'}],
   ['setup','窓口の机',{first:'札を詰めてから使う時間も数える',ready:'先に札を詰めておく'}]],
  ({load,setup})=>{

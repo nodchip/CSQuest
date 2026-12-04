@@ -32,7 +32,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-check-the-room-before-sending-the-key";
- const trials=[[[["run"],"鍵を用意して仕事を頼める"],[["case:paused","run"],"部屋に入れる いいえ"],[["case:unclear","run"],"証拠が揃うまで鍵を保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["report:origin","run"],"合わないところ 報告の発行元"],[["report:query","run"],"合わないところ 今回の照会の印"],[["report:config","run"],"合わないところ 部屋と道具の記録"],[["report:revision","run"],"合わないところ 部品の版"],[["report:recipient","run"],"合わないところ 鍵を受け取る部屋"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["room:different","run"],"鍵の受け渡し 保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["evidence:old","run"],"今回の照会の印"],[["evidence:moved","run"],"部屋と道具の記録"]]];
+ const trials=[[[["run"],"鍵を用意して仕事を頼める"],[["case:paused","run"],"部屋に入れる いいえ"],[["case:unclear","run"],"証拠がそろうまで鍵を保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["report:origin","run"],"合わないところ 報告の発行元"],[["report:query","run"],"合わないところ 今回の照会の印"],[["report:config","run"],"合わないところ 部屋と道具の記録"],[["report:revision","run"],"合わないところ 部品の版"],[["report:recipient","run"],"合わないところ 鍵を受け取る部屋"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["room:different","run"],"鍵の受け渡し 保留"]],[[["run"],"鍵の受け渡し 月の部屋へ渡す"],[["evidence:old","run"],"今回の照会の印"],[["evidence:moved","run"],"部屋と道具の記録"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

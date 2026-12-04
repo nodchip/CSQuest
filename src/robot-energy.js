@@ -17,7 +17,7 @@ export function energyStep(state,action){
   const cell=energyCell(state.id,x,y);if(cell==='wall')return {...state,message:'そこには障害物があります。'};
   const cost=cell==='water'?2:1;if(state.energy<cost)return {...state,message:`その地形を進むには力が ${cost} 必要です。別の道を選ぶか、やり直しましょう。`};
   const energy=state.energy-cost,history=[...state.history,action],status=cell==='goal'?'found':energy===0&&cell!=='charger'||history.length>=ENERGY_MAX_ACTIONS?'failed':'playing';
-  return {...state,x,y,energy,history,status,message:status==='found'?'薬草を届けました！':status==='failed'?'力または操作回数を使い切りました。道を考えて再挑戦しましょう。':cell==='charger'?'充電所に着きました。必要なら充電できます。':cell==='water'?'川を渡り、力を２使いました。':'一歩進み、力を１使いました。'};
+  return {...state,x,y,energy,history,status,message:status==='found'?'薬草を届けました！':status==='failed'?'力または操作回数を使い切りました。道を考えて再挑戦しましょう。':cell==='charger'?'充電所に着きました。必要なら充電できます。':cell==='water'?'川を渡り、力を2使いました。':'一歩進み、力を1使いました。'};
 }
 export function createEnergySet(){return {selected:'upper',states:{upper:createEnergy('upper'),lower:createEnergy('lower')}};}
 export function restoreEnergy(saved){

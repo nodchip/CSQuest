@@ -2,7 +2,7 @@ import {changingConditions,measurement} from './workshop-measurements.js';
 
 const worktables={
  layers:['窓口から受付、受付から棚へ','各係を順に渡って、席を一つ受け付けた'],
- extracts:['書式を揃え、行き先を抜き出し、数をまとめる','荷札三枚から東二件と西一件をまとめた'],
+ extracts:['書式をそろえ、行き先を抜き出し、数をまとめる','荷札三枚から東二件と西一件をまとめた'],
  views:['旅人の操作を受ける係、帳面を持つ係、見せる係','帳面を一件変え、同じ控えを窓口と広場で見られた'],
  request:['旅人の台から、共通の台帳を持つ係へ頼む','旅人の台は返事を受け取り、今の空きを示した'],
  resources:['便を示す札を選び、いつも同じ開き方で読む','東へ行く便の札から、出発時刻と空きだけを受け取った'],
@@ -65,7 +65,7 @@ function tryBooking(plan,room) {
 }
 const pair=measurement('旅人は一席と、荷物を置く場所を一つ頼みました。両方を受け付けられる時、片方が空いていない時に、どんな返事が届くか試そう。',
  [['room','荷物を置く所',{space:'空きがある',full:'空きがない'}],
-  ['plan','席と荷物の頼み方',{together:'同じ帳面で両方揃ったら確定',back:'先に席を押さえ、荷物が無理なら席を戻す',
+  ['plan','席と荷物の頼み方',{together:'同じ帳面で両方そろったら確定',back:'先に席を押さえ、荷物が無理なら席を戻す',
     wait:'席を押さえ、戻せたか確かめられるまで待つ'}]],({room,plan})=>{
    const result=tryBooking(plan,room);
    return [['旅人への返事',result.confirmed?'席と荷物の両方を確定した':result.waiting?

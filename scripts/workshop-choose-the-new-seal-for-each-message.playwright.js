@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-choose-the-new-seal-for-each-message",lesson="ML-KEMは鍵カプセル化で共有秘密を確立する方式で、ML-DSAはデジタル署名方式です",trials=[[[["run"],"仕事を引き受けられるか 用意できる"],[["job:verify","run"],"この道具では足りない"],[["tool:author","run"],"仕事を引き受けられるか 用意できる"],[["job:hide","tool:notice","run"],"仕事を引き受けられるか 用意できる"]],[[["run"],"送った包みの大きさ 1088"],[["example:bad","run"],"二人の印が違い"],[["check:author","run"],"文と印が合わず"],[["example:good","run"],"書いた人の印の大きさ 3309"]],[[["run"],"保管の短い便は次"],[["parcel:kept","run"],"受取先と道具が揃わなかった"],[["there:ready","run"],"同じ封を両側で確認した"],[["parcel:daily","run"],"保管の短い便は次"]]];
+   const id="workshop-choose-the-new-seal-for-each-message",lesson="ML-KEMは鍵カプセル化で共有秘密を確立する方式で、ML-DSAはデジタル署名方式です",trials=[[[["run"],"仕事を引き受けられるか 用意できる"],[["job:verify","run"],"この道具では足りない"],[["tool:author","run"],"仕事を引き受けられるか 用意できる"],[["job:hide","tool:notice","run"],"仕事を引き受けられるか 用意できる"]],[[["run"],"送った包みの大きさ 1088"],[["example:bad","run"],"二人の印が違い"],[["check:author","run"],"文と印が合わず"],[["example:good","run"],"書いた人の印の大きさ 3309"]],[[["run"],"保管の短い便は次"],[["parcel:kept","run"],"受取先と道具がそろわなかった"],[["there:ready","run"],"同じ封を両側で確認した"],[["parcel:daily","run"],"保管の短い便は次"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-the-new-seal-for-each-message.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("同じ印を揃える道具に、書いた人を確かめる仕事まで頼めないんだね。便ごとに何を確かめたか帳面へ残そう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("同じ印をそろえる道具に、書いた人を確かめる仕事まで頼めないんだね。便ごとに何を確かめたか帳面へ残そう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

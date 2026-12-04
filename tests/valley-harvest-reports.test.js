@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=valleyHarvestReportsTrials;
  assert.deepEqual(Object.values(trials).map(trial=>trial.answer),[1,[0,1,2],2,0]);
- assert.deepEqual(trials.rebuild.run([1]).plot.rows.map(row=>[row[1],row[3]]),[['東の畑・版１・西の畑・版１','15かご'],['東の畑・版１・西の畑・版２','12かご']]);
+ assert.deepEqual(trials.rebuild.run([1]).plot.rows.map(row=>[row[1],row[3]]),[['東の畑・版1・西の畑・版1','15かご'],['東の畑・版1・西の畑・版2','12かご']]);
  for(let mask=0;mask<16;mask++){
   const selected=Array.from({length:4},(_,index)=>index).filter(index=>mask&(1<<index));
   assert.equal(trials.fields.run(selected).ok,mask===7);

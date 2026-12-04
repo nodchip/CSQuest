@@ -12,7 +12,7 @@ const factors=measurement('工房は古い道案内の本を紹介する会を�
      passage:'見せたい一節と、本の中心になる地図は別',readers:'多く載せると新しい本で用が済む人もいる'}[book]],
  ],Object.keys(lenses).map(book=>({book})));
 
-const quote=measurement('紹介の冊子に、道の説明をたしかめる一節を入れる場合と、地図と本文のほとんどを入れる場合を比べよう。',
+const quote=measurement('紹介の冊子に、道の説明を確かめる一節を入れる場合と、地図と本文のほとんどを入れる場合を比べよう。',
  [['plan','冊子に入れるもの',{small:'批評で取り上げた説明の一節',large:'本にある地図と道順のほとんど'}],
   ['guest','冊子を受け取った人',{review:'批評で何を比べたか知りたい人',travel:'もとの道順を全部知りたい人'}]],({plan,guest})=>[
   ['読んだ人ができたこと',guest==='review'?'批評で見た文を確かめられた':plan==='small'?

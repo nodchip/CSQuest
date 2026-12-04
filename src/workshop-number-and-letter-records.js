@@ -72,7 +72,7 @@ const specialFloat=measurement('正負、目盛り、目盛りをいくつ進む
       ['帯から読み返した数',Object.is(value,-0)?'−0':Number.isFinite(value)?value:label]];
   },[{sign:0,exp:0,steps:0},{sign:1,exp:0,steps:0},{sign:0,exp:0,steps:1},{sign:0,exp:255,steps:0},{sign:0,exp:255,steps:1}]);
 const bookNames={stock:'倉庫に残った品物',pay:'小銭まで数える代金',height:'高い所から低い所まで測った記録'};
-const inkNames={count:'端数のない数だけ記す',coins:'小銭一枚を一目盛りにする',float:'数の大きさに合わせて目盛りを変える'};
+const inkNames={count:'整数だけ記す',coins:'小銭一枚を一目盛りにする',float:'数の大きさに合わせて目盛りを変える'};
 const chooseBook=measurement('倉庫の品物はきっちり数え、お金は小銭一枚の違いも残します。高さは、大きさが違う二つの数を、わずかな誤差は許して同じ帳面に記します。各帳面の書き方で必要な数が残るか試そう。',
   [['book','帳面を付ける仕事',bookNames],['method','数字の書き方',inkNames]],({book,method})=>{
     const values={stock:[4096],pay:[0.1,12.35],height:[0.00008,40000]}[book];
@@ -101,17 +101,17 @@ const extraWidths=measurement('八つの灯りが付いた帯を、十六の灯�
       ['長い帯から読んだ数',decimalText(next)],['読み比べた結果',old===next?'同じ数':'違う数']];
   },Object.keys(signTakes).flatMap(sign=>['dark','lit'].map(fill=>({sign,fill}))));
 const moveFraction=measurement('短い帯に、3.25の高さを記録した印があります。印をそのまま長い帯に写す場合と、いったん数として読んでから長い帯へ写す場合を比べてね。',
-  [['copy','印の写し方',{plain:'印をそのまま写す',decode:'数に戻してから写す',count:'端数のない札で写す'}]],({copy})=>{
+  [['copy','印の写し方',{plain:'印をそのまま写す',decode:'数に戻してから写す',count:'整数だけ書ける札に写す'}]],({copy})=>{
     const value=0x34/16;
-    if(copy==='count')return [['元の高さ',value],['写した後','端数があるためそのまま書けない']];
+    if(copy==='count')return [['元の高さ',value],['写した後','小数部があるので、整数だけの札には書けません']];
     const box=new DataView(new ArrayBuffer(4));
     if(copy==='plain')box.setUint32(0,0x34);
     else box.setFloat32(0,value);
     return [['元の高さ',value],['長い帯の印',box.getUint32(0).toString(16).toUpperCase().padStart(8,'0')],
       ['写した後',box.getFloat32(0)],['読み比べた結果',box.getFloat32(0)===value?'同じ高さ':'高さが変わった']];
   },['plain','decode','count'].map(copy=>({copy})));
-const roundTransfer=measurement('書き換えるとき、3.75を端数なしで記す二つの方法を比べます。13.25を細かい目盛りに移すときは、短い帯の端を越えないかも見てね。',
-  [['value','写す数',{fraction:'3.75',large:'13.25'}],['method','移し先の決まり',{nearest:'いちばん近い端数なしの数',trunc:'小さい位の端数を落とす',small:'短い帯の細かい目盛り',wide:'長い帯の細かい目盛り'}]],({value,method})=>{
+const roundTransfer=measurement('書き換えるとき、3.75を整数に直す2つの方法を比べます。13.25を細かい目盛りに移すときは、短い帯の端を越えないかも見てね。',
+  [['value','写す数',{fraction:'3.75',large:'13.25'}],['method','移し先の決まり',{nearest:'いちばん近い整数に丸める',trunc:'小数部を切り落とす',small:'短い帯の細かい目盛り',wide:'長い帯の細かい目盛り'}]],({value,method})=>{
     const before=value==='fraction'?3.75:13.25;
     if(method==='small'||method==='wide'){
       const width=method==='small'?8:16;

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records",lesson="関連性は取得や利用権限と別です",trials=[[[["run"],"日と目的が許しの札に揃う"],[["paper:other","run"],"保管場所と資料が許しの札の外"],[["paper:more","run"],"許された日が違う"]],[[["run"],"照合に使った方法"],[["place:elsewhere","run"],"支流の提出の決まり"]]];
+   const id="workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records",lesson="関連性は取得や利用権限と別です",trials=[[[["run"],"日と目的が許しの札にそろう"],[["paper:other","run"],"保管場所と資料が許しの札の外"],[["paper:more","run"],"許された日が違う"]],[[["run"],"照合に使った方法"],[["place:elsewhere","run"],"支流の提出の決まり"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

@@ -42,7 +42,7 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='difference quotient and derivative function';
-   await answer(1);await mustShow('分母が０になる値を最初に入れると');
+   await answer(1);await mustShow('分母が0になる値を最初に入れると');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('division by zero advanced');
    await choice(1).click();
    await choice(0).click();await choice(2).click();await choice(3).click();await trial();await check();
@@ -60,7 +60,7 @@ async page=>{
    await choice(0).click();await answer(1);
    await answer(1);await mustShow('商全体を微分する場合');
    await choice(1).click();await choice(2).click();await trial();await mustShow('t=1 では 1/2');await check();
-   await answer(1);await mustShow('倍率２');
+   await answer(1);await mustShow('倍率2');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
    await mustShow('位置は 0、速度は 7、加速度は -1');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('加速度'))throw Error('lesson missing');

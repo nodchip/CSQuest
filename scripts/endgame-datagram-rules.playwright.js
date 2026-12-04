@@ -37,7 +37,7 @@ async page=>{
    await open();
    await quest.click();
    await answer([0,1,2]);
-   if(!(await p.locator('#new-status').innerText()).includes('８番が遅れて'))throw Error('datagram feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('8番が遅れて'))throw Error('datagram feedback missing');
    await choice(2).click();
    await choice(4).focus();
    await p.keyboard.press('Space');

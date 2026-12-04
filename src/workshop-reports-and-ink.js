@@ -12,7 +12,7 @@ const openEmployment=measurement('よその土地の帳面を借りました。�
   },['town','all'].flatMap(scope=>['jobs','pay'].map(what=>({scope,what}))));
 const changePlans={fast:'明日から一気に仕事を替える',taught:'教わる時間を勤務の中に入れて替える',pilot:'一つの仕事から試し、要望を聞く'};
 const teamList=Array.from({length:12},(_,i)=>({job:i<8?'sort':'wrap',available:i%3!==0}));
-const testEmployment=measurement('台の数が増えると品物は早く揃いますが、仕事が変わる人もいます。手順を覚える時間と、要望を伝える道を用意した場合に、何人が教わる時間を取れるか比べよう。',
+const testEmployment=measurement('台の数が増えると品物は早くそろいますが、仕事が変わる人もいます。手順を覚える時間と、要望を伝える道を用意した場合に、何人が教わる時間を取れるか比べよう。',
   [['plan','粉ひき場での進め方',changePlans]],({plan})=>{
     const affected=teamList.filter(worker=>worker.job==='sort').slice(0,plan==='pilot'?3:8);
     const access=affected.filter(worker=>plan==='taught'||plan==='pilot'||worker.available);
@@ -30,7 +30,7 @@ const sources={cart:'荷台の目の記録',keeper:'見守る人の帳面',guild
 const reported={
   cart:['歩いてくる人と置いてある荷を取り違えた','荷台の目の見え方を調べる'],
   keeper:['仕事が重なり、道を見続けられなかった','見守る人の負担と手順を調べる'],
-  guild:['新しい道に出る前の点検が揃っていなかった','粉ひき場の係が行う点検を調べる'],
+  guild:['新しい道に出る前の点検がそろっていなかった','粉ひき場の係が行う点検を調べる'],
 };
 const inspectIncident=measurement('荷台が止まるのが遅れた日について、三つの帳面を照合します。どの道具や人が何を見ていたか調べ、同じ出来事でも証拠の役目を分けよう。',
   [['paper','開く帳面',sources]],({paper})=>{

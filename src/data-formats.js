@@ -1,7 +1,7 @@
 // These examples describe the same two deliveries using three different representations.
 export const dataFormatCases={
   table:{name:'配達表',lines:['村｜品｜束数','北村｜薬草｜2','南村｜薬草｜3'],kind:'structured',method:'columns',explanation:'決まった列の束数を読み、数を足せます。'},
-  documents:{name:'配達札',lines:['札１：村＝北村、品＝薬草、束数＝2、手段＝徒歩','札２：村＝南村、品＝薬草、束数＝3'],kind:'semi',method:'fields',explanation:'名前付きの項目を読みます。手段のように片方にない項目にも注意します。'},
+  documents:{name:'配達札',lines:['札1：村＝北村、品＝薬草、束数＝2、手段＝徒歩','札2：村＝南村、品＝薬草、束数＝3'],kind:'semi',method:'fields',explanation:'名前付きの項目を読みます。手段のように片方にない項目にも注意します。'},
   story:{name:'配達日誌',lines:['北村には薬草を二束届けた。','南村へは三束の薬草を運んだ。'],kind:'unstructured',method:'interpret',explanation:'文章の意味を読み取り、村・品・数を対応づけてから集計します。'}
 };
 export const dataFormatKinds={structured:'構造化',semi:'半構造化',unstructured:'非構造化'};

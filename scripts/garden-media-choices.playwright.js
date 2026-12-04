@@ -64,7 +64,7 @@ async page=>{
    await choose([1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('render strategy not restored');
    await trial();await claim('589,824 バイト','20 バイト','記憶量の上限は96,000バイト');await check();
-   await choose([0]);await trial();await claim('１枚 2 ミリ秒','１枚 8 ミリ秒','４ミリ秒');
+   await choose([0]);await trial();await claim('1枚 2 ミリ秒','1枚 8 ミリ秒','4ミリ秒');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('PNG は画素や透明度を可逆に保存'))throw Error('lesson missing');

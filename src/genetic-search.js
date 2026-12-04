@@ -1,4 +1,4 @@
-export const geneticLevel={id:'forest-genetic-search',number:'374',kind:'genetic-search',name:'星の紋章を育てる',tag:'遺伝的アルゴリズム',title:'紋章を組み合わせて星を灯そう',story:'精霊たちは４つの灯りを持つ紋章を集め、星を多く灯す組合せを探します。親の紋章を交ぜ、変化させ、良い紋章を残しましょう。'};
+export const geneticLevel={id:'forest-genetic-search',number:'374',kind:'genetic-search',name:'星の紋章を育てる',tag:'遺伝的アルゴリズム',title:'紋章を組み合わせて星を灯そう',story:'精霊たちは4つの灯りを持つ紋章を集め、星を多く灯す組合せを探します。親の紋章を交ぜ、変化させ、良い紋章を残しましょう。'};
 export const oldPopulation=['1111','1100','0011','0000'];
 export const parents=['1100','0011'];
 export const fitness=bits=>[...bits].filter(x=>x==='1').length;

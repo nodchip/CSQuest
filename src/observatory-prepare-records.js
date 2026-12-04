@@ -20,9 +20,9 @@ const heldOut=[
 ];
 
 export const prepScaleCards=[
- '最小値と最大値で変換すると、訓練の最小値が０、最大値が１になる',
+ '最小値と最大値で変換すると、訓練の最小値が0、最大値が1になる',
  '標準化では、訓練の平均を引いて、訓練の標準偏差で割る',
- '訓練にない大きな値は、最小値と最大値で変換すると１を越えることがある',
+ '訓練にない大きな値は、最小値と最大値で変換すると1を越えることがある',
  '新しい記録が来るたびに、尺度の基準をその記録を含めて作り直す',
 ];
 export const prepMissingCards=[
@@ -32,8 +32,8 @@ export const prepMissingCards=[
  '場所や測り方が変わると、欠損の印が予測に役立つかどうかも変わることがある',
 ];
 export const prepColorCards=[
- '赤・青・緑はそれぞれ別の列を作り、当てはまる列を１にする',
- '赤を１、青を２、緑を３にすれば、数字の差を色の近さとして使える',
+ '赤・青・緑はそれぞれ別の列を作り、当てはまる列を1にする',
+ '赤を1、青を2、緑を3にすれば、数字の差を色の近さとして使える',
  '未登録の色を表す列と、色の記録自体が欠けている列を分ける',
  'テストに未登録の色が現れたら、その色を使って分類器を学び直す',
 ];
@@ -47,8 +47,8 @@ export const prepFlowCards=[
 export const prepResultCards=[
  '二つの分類器を同じテスト用の記録と正解で比べる',
  '最近傍は一番近い手本を、中心を使う方法は各種類の訓練データの平均を手がかりにする',
- 'この６件でよりよい方法なら、どこで採った記録でもよいと分かる',
- 'テストで間違った項目の正解を使って調整したら、同じ６件を未使用のテストと呼べる',
+ 'この6件でよりよい方法なら、どこで採った記録でもよいと分かる',
+ 'テストで間違った項目の正解を使って調整したら、同じ6件を未使用のテストと呼べる',
 ];
 
 const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
@@ -113,10 +113,10 @@ export function runPrepScale(choice){
 export function runPrepMissing(choice){
  const fit=fitRecordPreparation(training);
  const lines=[
-  '訓練の光の平均は '+fit.fillGlow+'。光が欠けた欄にこの値を入れ、欠損の印を１にします。測定した欄は０です。',
+  '訓練の光の平均は '+fit.fillGlow+'。光が欠けた欄にこの値を入れ、欠損の印を1にします。測定した欄は0です。',
   ...['north','south'].map(village=>{
    const fill=missingIndicatorEvaluation(village,'fill'),flag=missingIndicatorEvaluation(village,'flag');
-   return (village==='north'?'北':'南')+'の４件では、補完だけで '+fill.correct+' 件、欠損の印も使う規則で '+flag.correct+' 件正解。';
+   return (village==='north'?'北':'南')+'の4件では、補完だけで '+fill.correct+' 件、欠損の印も使う規則で '+flag.correct+' 件正解。';
   }),
   'この例では北と南で、欠損と正解の種類の関係が違います。',
  ];
@@ -124,8 +124,8 @@ export function runPrepMissing(choice){
 }
 
 export function runPrepColor(choice){
- const lines=Object.entries(encodingRows).map(([key,name])=>name+'。３列では '+encodeCategory('zero',key).join(' ')+
-  '。未登録と欠損を分けた５列では '+encodeCategory('reserved',key).join(' ')+'。');
+ const lines=Object.entries(encodingRows).map(([key,name])=>name+'。3列では '+encodeCategory('zero',key).join(' ')+
+  '。未登録と欠損を分けた5列では '+encodeCategory('reserved',key).join(' ')+'。');
  lines.push('列は赤、青、緑、未登録、欠損の順です。色の番号に大小関係はありません。');
  return {ok:exact(choice,[0,2]),lines};
 }
@@ -148,6 +148,6 @@ export function runPrepResults(choice){
  return {ok:exact(choice,[0,1]),lines:[
   ...rows.map(row=>row.id+'。最近傍 '+classNames[row.nearest]+'、中心方式 '+classNames[row.centroid]+'、正解 '+classNames[row.truth]+'。'),
   '最近傍は '+correct('nearest')+' / '+rows.length+'、中心方式は '+correct('centroid')+' / '+rows.length+' 件正解。',
-  'この６件では、個々の近い例を使う方式と、種類ごとの中心を使う方式で結果が変わりました。',
+  'この6件では、個々の近い例を使う方式と、種類ごとの中心を使う方式で結果が変わりました。',
  ]};
 }

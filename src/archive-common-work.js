@@ -108,10 +108,10 @@ export function runCommonTrace(choices){
  const first='ABC',second='ACB',rows=commonTable(first,second);
  const above=restoreCommon(first,second,rows,true),left=restoreCommon(first,second,rows,false);
  return {ok:select(choices,[0,1]),lines:[
-  `右下の長さは ${rows[3][3]}。末尾 C と B は違います。上と左はともに長さ２です。`,
+  `右下の長さは ${rows[3][3]}。末尾 C と B は違います。上と左はともに長さ2です。`,
   `上を優先すると ${above.moves.join(' → ')}。拾った順を逆に読み、${above.subsequence}。`,
   `左を優先すると ${left.moves.join(' → ')}。拾った順を逆に読み、${left.subsequence}。`,
-  '長さを保てる方向が２つあるので、どちらの道順も使えます。',
+  '長さを保てる方向が2つあるので、どちらの道順も使えます。',
  ]};
 }
 
@@ -122,8 +122,8 @@ export function runCommonMemory(choices){
   return `${x} と ${y}。答えは長さ ${cached.length}。再計算では ${repeated.calls} 回、答えを記録すると ${cached.calls} 回の問い合わせで、うち ${cached.reused} 回は表の答えを使います。`;
  });
  return {ok:select(choices,[0,1,2]),lines:[...lines,
-  '残りの合計が３文字でも、AB と A なら長さ１、ABC と空なら０です。どちらの巻物を何文字使うかが必要です。',
+  '残りの合計が3文字でも、AB と A なら長さ1、ABC と空なら0です。どちらの巻物を何文字使うかが必要です。',
   '表を全部埋める方法では、m 文字と n 文字で調べる組が m×n 個あります。',
-  `この７文字と６文字の例は、空の行と列を含めて表が56マスです。長さだけなら２行 ${rolling.slots} マスで長さ ${rolling.length} を求められます。この表を使って道順も戻すときは、以前の行も残します。`,
+  `この7文字と6文字の例は、空の行と列を含めて表が56マスです。長さだけなら2行 ${rolling.slots} マスで長さ ${rolling.length} を求められます。この表を使って道順も戻すときは、以前の行も残します。`,
  ]};
 }

@@ -1,6 +1,6 @@
-export const latencyBottleneckLevel={id:'forge-latency-bottlenecks',number:'1053',kind:'latency-bottlenecks',name:'三つの工房の遅れ',tag:'計算・帯域・遅延',title:'どの道具を改良する？',story:'鉱石の工房では依頼によって待ちの原因が違います。同じ予算で１つの道具を改良し、最も早く作業を終えましょう。'};
+export const latencyBottleneckLevel={id:'forge-latency-bottlenecks',number:'1053',kind:'latency-bottlenecks',name:'三つの工房の遅れ',tag:'計算・帯域・遅延',title:'どの道具を改良する？',story:'鉱石の工房では依頼によって待ちの原因が違います。同じ予算で1つの道具を改良し、最も早く作業を終えましょう。'};
 export const latencyJobs={compute:{name:'計算の多い宝石',compute:12,transfer:2,wait:1},bandwidth:{name:'荷物の多い宝石',compute:2,transfer:12,wait:1},latency:{name:'返事待ちの宝石',compute:2,transfer:2,wait:12}};
-export const latencyUpgrades={compute:'計算を２倍速く',bandwidth:'転送帯域を２倍に',latency:'固定の返事待ちを半分に'};
+export const latencyUpgrades={compute:'計算を2倍速く',bandwidth:'転送帯域を2倍に',latency:'固定の返事待ちを半分に'};
 export function latencyResult(job,upgrade){
  if(!Object.hasOwn(latencyJobs,job)||!(upgrade==='none'||Object.hasOwn(latencyUpgrades,upgrade)))throw new RangeError('計画が不正です。');
  const x=latencyJobs[job],compute=x.compute/(upgrade==='compute'?2:1),transfer=x.transfer/(upgrade==='bandwidth'?2:1),wait=x.wait/(upgrade==='latency'?2:1);

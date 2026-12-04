@@ -1,5 +1,5 @@
 // The fixed query selects the names of three matching entries on two heap pages.
-export const coveringCases={baseVisible:{name:'名前なし・両頁の可視性は確認済み',included:false,visible:{P1:true,P2:true}},basePartial:{name:'名前なし・頁２の可視性は未確認',included:false,visible:{P1:true,P2:false}},coverVisible:{name:'名前あり・両頁の可視性は確認済み',included:true,visible:{P1:true,P2:true}},coverPartial:{name:'名前あり・頁２の可視性は未確認',included:true,visible:{P1:true,P2:false}}};
+export const coveringCases={baseVisible:{name:'名前なし・両頁の可視性は確認済み',included:false,visible:{P1:true,P2:true}},basePartial:{name:'名前なし・頁2の可視性は未確認',included:false,visible:{P1:true,P2:false}},coverVisible:{name:'名前あり・両頁の可視性は確認済み',included:true,visible:{P1:true,P2:true}},coverPartial:{name:'名前あり・頁2の可視性は未確認',included:true,visible:{P1:true,P2:false}}};
 export const coveringEntries=[{id:'B',name:'月草',page:'P1'},{id:'C',name:'星草',page:'P1'},{id:'D',name:'風草',page:'P2'}];
 export function coveringResult(id){if(!Object.hasOwn(coveringCases,id))throw new RangeError('索引が不正です。');const c=coveringCases[id],heapPages=[...new Set(coveringEntries.filter(e=>!c.included||!c.visible[e.page]).map(e=>e.page))];return {heapPages,names:coveringEntries.map(e=>e.name)};}
 export function createCoveringIndex(){return {selected:'baseVisible',choices:Object.fromEntries(Object.keys(coveringCases).map(id=>[id,{pages:null,checked:false}]))};}

@@ -52,7 +52,7 @@ async page=>{
     if(!await choice(index).isChecked())throw Error('partial policy not restored');
    }
    await choose([0]);await check();
-   if(!(await p.locator('#new-status').innerText()).includes('６つの操作で試す'))throw Error('unexecuted policy accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('6つの操作で試す'))throw Error('unexecuted policy accepted');
    await trial();
    const outcome=await report.innerText();
    if(!outcome.includes('記録係が書く」場合、門番は操作を通しました')||!outcome.includes('本人確認ができない')||!outcome.includes('操作が規則にない'))throw Error('normal and refused requests not reported');

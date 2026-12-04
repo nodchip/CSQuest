@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopTextureSampling;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.magnify.run([trials.magnify.answer].flat()).plot.rows.map(r=>r[2]),["1","0"]);
- assert.deepEqual(trials.minify.run([trials.minify.answer].flat()).plot.rows.map(r=>r[2]),["0.5を候補とする","０か１。動くと値が急に変わり得る"]);
+ assert.deepEqual(trials.minify.run([trials.minify.answer].flat()).plot.rows.map(r=>r[2]),["0.5を候補とする","0か1。動くと値が急に変わり得る"]);
  assert.deepEqual(trials.levels.run([trials.levels.answer].flat()).plot.rows.map(r=>r[2]),["3/4","1/4"]);
 });
 

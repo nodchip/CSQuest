@@ -1,5 +1,5 @@
 export const eventOriginsLevel={id:'village-event-origins',number:'1092',kind:'event-origins',name:'二つの灯りと届く知らせ',tag:'イベントの発生源と引数',title:'灯りへ届く知らせをたどる',story:'村の青と赤の灯りに知らせが届きます。外からの印と仕組みが予約する知らせの順番を調べましょう。'};
-export const originCases={queued:{name:'２つの印を先に送る',expected:['left','right','timer']},interleaved:{name:'青を先に処理する',expected:['left','timer','right']}};
+export const originCases={queued:{name:'2つの印を先に送る',expected:['left','right','timer']},interleaved:{name:'青を先に処理する',expected:['left','timer','right']}};
 export const originNames={left:'青い板',right:'赤い板',timer:'仕組み'};
 export function originReplay(history){
  if(!Array.isArray(history)||history.length>5)throw new RangeError('知らせの記録が不正です');

@@ -1,12 +1,12 @@
 import {dbArchDirect} from './parallel-db-architecture.js';
 import {combinePairs,pairFor,pairMean} from './parallel-average.js';
 
-export const scanAssignmentCards=['１・３・５頁と２・４・６頁に分ける','両方が１〜６頁を読む','１人目は１〜３頁、２人目は３〜５頁を読む'];
-export const gatherMeanCards=['担当ごとの平均を足して２で割る','担当ごとの合計と件数を合わせてから割る','件数の多い担当の平均を使う'];
+export const scanAssignmentCards=['1・3・5頁と2・4・6頁に分ける','両方が1〜6頁を読む','1人目は1〜3頁、2人目は3〜5頁を読む'];
+export const gatherMeanCards=['担当ごとの平均を足して2で割る','担当ごとの合計と件数を合わせてから割る','件数の多い担当の平均を使う'];
 export const shuffleJoinCards=['同じ配送番号を両方の台帳で同じ担当に集める','台帳を棚から移さず、各担当の手元だけで照合する','両方の台帳の全件を各担当に渡し、全ての結果を合わせる'];
 export const skewJoinCards=['今の振り分けを使い続ける','集中した番号の荷物札だけを分け、対応する受取札を両方へ渡す','荷物札と受取札の両方を分け、同じ机に届いた札だけを照合する'];
 export const architectureCards=['共有メモリ','共有ディスク','共有なし'];
-export const scheduleCards=['１頁だけの日に２人で進める','６頁の日に２人で進める','どちらの日も１人で進める'];
+export const scheduleCards=['1頁だけの日に2人で進める','6頁の日に2人で進める','どちらの日も1人で進める'];
 
 const pages=[[2,6],[1,2],[8,1],[1,2],[10,13],[1,9]];
 const pageAssignments=[
@@ -79,7 +79,7 @@ export function parallelSkewJoin(method){
  return localJoinResults(left,right);
 }
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 const numberOfPairs=workers=>workers.reduce((count,worker)=>count+worker.pairs.length,0);
 const joinReport=workers=>workers.map((worker,id)=>
  '担当 '+(id+1)+'。荷物 '+worker.left+' 行、受取 '+worker.right+' 行から '+worker.pairs.length+' 組。');
@@ -87,7 +87,7 @@ export function runPageAssignment(choice){
  if(choice.length!==1)return oneCard;
  const [index]=choice,workers=parallelPageQuery(index);
  return {ok:index===0,lines:[
-  ...workers.map((worker,id)=>'担当 '+(id+1)+'。'+worker.pages.join('・')+' 頁を読み、８以上が '+
+  ...workers.map((worker,id)=>'担当 '+(id+1)+'。'+worker.pages.join('・')+' 頁を読み、8以上が '+
    (worker.selected.join('・')||'なし')+'。'),
   '並列走査では、担当を分けて各頁をちょうど一度読みます。結果を合わせると、全体を一人で読んだときと同じ行がそろいます。',
  ]};
@@ -98,9 +98,9 @@ export function runGatherMean(choice){
  const parts=parallelPageQuery(0),merged=combinePairs(...parts),means=parts.map(pairMean);
  const outputs=[pairMean(pairFor(means)),pairMean(merged),means[0]];
  return {ok:choice[0]===1,lines:[
-  '担当１は合計 '+parts[0].sum+'・件数 '+parts[0].count+'。担当２は合計 '+parts[1].sum+'・件数 '+parts[1].count+'。',
+  '担当1は合計 '+parts[0].sum+'・件数 '+parts[0].count+'。担当2は合計 '+parts[1].sum+'・件数 '+parts[1].count+'。',
   '選んだ集計は '+outputs[choice[0]].toFixed(2)+'。全体では '+merged.sum+' を '+merged.count+' で割って '+pairMean(merged)+' です。',
-  '担当によって件数が違うときは、平均だけを持ち寄ると元の件数が分かりません。合計と件数の２つを送り、集めた先で平均を出します。',
+  '担当によって件数が違うときは、平均だけを持ち寄ると元の件数が分かりません。合計と件数の2つを送り、集めた先で平均を出します。',
  ]};
 }
 
@@ -142,8 +142,8 @@ export function runShelfSchedule(choice){
  if(choice.length!==1)return oneCard;
  const small=compareShelfSchedule(1),large=compareShelfSchedule(6);
  return {ok:choice[0]===1,lines:[
-  '１頁なら１人で '+small.serial+' 刻、２人で '+small.parallel+' 刻。',
-  '６頁なら１人で '+large.serial+' 刻、２人で '+large.parallel+' 刻。',
+  '1頁なら1人で '+small.serial+' 刻、2人で '+small.parallel+' 刻。',
+  '6頁なら1人で '+large.serial+' 刻、2人で '+large.parallel+' 刻。',
   '同時に作業すると読取りは一番多く担当した人の時間で決まります。分担の準備と結果を集める時間も足します。',
  ]};
 }

@@ -23,7 +23,7 @@ export const databaseBufferCards=[
  '必要なページがバッファにあれば、そこから読める',
  'バッファにページを置くことが、その注文の変更を確定する操作に当たる',
  'バッファになければ保存先から読み込み、場所がいっぱいなら古いページを外すことがある',
- '同じ処理の２回目でも、前に読んだページが残っているかで読み込み回数が変わる',
+ '同じ処理の2回目でも、前に読んだページが残っているかで読み込み回数が変わる',
 ];
 export const databaseJournalCards=[
  '在庫を変更してから注文の記録に失敗した場合、在庫だけを減らしたまま確定する',
@@ -57,7 +57,7 @@ export function herbalView(layout){
 
 export function checkLedgerRequest(columns,min){
  if(columns.some(column=>!publicColumns.includes(column)))return '窓口に存在しない列';
- if(!Number.isSafeInteger(min)||min<0)return '数量の条件は０以上の整数';
+ if(!Number.isSafeInteger(min)||min<0)return '数量の条件は0以上の整数';
  return '';
 }
 
@@ -120,7 +120,7 @@ export function runDatabasePlans(choice){
    ' 枚、返す札 '+plan.returned.map(row=>row.id).join('・')+'。';
  }));
  return {ok:exact(choice,[0,2,3]),lines:[...lines,
-  'この模型では索引の読み込みに１ページかかります。候補が多くて全ページを読むときは、その分だけ余計に読みます。',
+  'この模型では索引の読み込みに1ページかかります。候補が多くて全ページを読むときは、その分だけ余計に読みます。',
  ]};
 }
 
@@ -129,18 +129,18 @@ export function runDatabaseBuffer(choice){
  const lines=['scan','combined'].map(mode=>{
   const {visits}=ledgerAccessPlan(mode,rows,'薬草',10);
   const first=ledgerReadPages(visits,[],4),second=ledgerReadPages(visits,first.cache,4);
-  return planNames[mode]+'。１回目の保存先からの読み込みは '+first.reads.length+' 枚、２回目は '+second.reads.length+' 枚。';
+  return planNames[mode]+'。1回目の保存先からの読み込みは '+first.reads.length+' 枚、2回目は '+second.reads.length+' 枚。';
  });
  return {ok:exact(choice,[0,2,3]),lines:[
-  '作業場所には４ページまで置け、使っていない期間が最も長いページから外します。',...lines,
-  '索引と３つのデータページが残っていると、同じ問い合わせは保存先を読み直さなくて済みます。',
+  '作業場所には4ページまで置け、使っていない期間が最も長いページから外します。',...lines,
+  '索引と3つのデータページが残っていると、同じ問い合わせは保存先を読み直さなくて済みます。',
  ]};
 }
 
 export function runDatabaseJournal(choice){
  const results=[false,true].map(orderWritten=>{
   const {stock,orders,committed}=ledgerReservation(12,4,orderWritten);
-  return '４束を引き当て、注文記録に'+(orderWritten?'成功':'失敗')+'。'+(committed?'取引を確定':'取引を取り消し')+
+  return '4束を引き当て、注文記録に'+(orderWritten?'成功':'失敗')+'。'+(committed?'取引を確定':'取引を取り消し')+
    '、公開する在庫 '+stock+' 束、確定した注文 '+orders.length+' 件。';
  });
  return {ok:exact(choice,[1,2,3]),lines:[...results,

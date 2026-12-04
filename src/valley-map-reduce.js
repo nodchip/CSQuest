@@ -30,14 +30,14 @@ export const mapStageCards=[
  'Shuffle。薬草名が同じ値を、同じ集計係へ送る',
  '入力分割。別々の束に分け、複数の係へ配る',
  'Reduce。薬草ごとに合計と件数を足す',
- 'Map。各配達の薬草名をキーにし、束数と件数１を付ける',
+ 'Map。各配達の薬草名をキーにし、束数と件数1を付ける',
 ];
 const stageOrder=[1,3,0,2];
 export const combineCards=['出発した係ごとの平均を同じ重みで平均する','束数の合計と件数を両方足し、最後に割る','束数の合計だけ送り、集計係の人数で割る'];
 export const secondPassCards=['初めに薬草だけで合計し、あとで村の欄を付ける','村と薬草の組でまとめ、次に村をキーにして小計を足す','すべての村を一つにして平均を出す'];
-export const incrementalCards=['遅れて届いた２件をそのまま両方足す','以前の集計は捨てて、遅れて届いた２件だけで合計を作る','処理済みの札番号を除き、追加された１件の小計を合計と件数に足す'];
+export const incrementalCards=['遅れて届いた2件をそのまま両方足す','以前の集計は捨てて、遅れて届いた2件だけで合計を作る','処理済みの札番号を除き、追加された1件の小計を合計と件数に足す'];
 export const parallelScaleCards=['同じ量を早く終えるのがスピードアップ。入力量と係の数を同じ比率で増やしても時間が同じならスケールアップ','同じ量でも、係が二人なら必ず時間が半分になる','係の数と入力の量を増やすと、どのキーに札が集まっても時間は変わらない'];
-export const batchFitCards=['窓口の１件取得は番号をキーにした保存先、全体集計は分割した記録に対する MapReduce を使う','窓口で１件取るたびに、全ての棚を MapReduce で走査する','全体集計は、最後に届いた１枚の控えだけを取得して代用する'];
+export const batchFitCards=['窓口の1件取得は番号をキーにした保存先、全体集計は分割した記録に対する MapReduce を使う','窓口で1件取るたびに、全ての棚を MapReduce で走査する','全体集計は、最後に届いた1枚の控えだけを取得して代用する'];
 
 export function farmAggregation(){
  const parts=gatheredBatches.map(group=>collectPairs(group,herbKey));
@@ -81,7 +81,7 @@ export function parallelFarmWork(workers,days=1,separateDays=false){
  return {mapperLoads,reducerLoads,ticks:Math.max(...mapperLoads)+Math.max(...reducerLoads)};
 }
 
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 const pairsText=group=>[...group].map(([key,part])=>key+' '+part.sum+'束・'+part.count+'件').join(' ／ ');
 export function runMapStages(choice){
  const done=choice.findIndex((step,i)=>step!==stageOrder[i]);
@@ -89,7 +89,7 @@ export function runMapStages(choice){
  const {full}=farmAggregation();
  return {ok:true,lines:[
   '入力分割　東側の束は '+gatheredBatches[0].length+' 件、西側の束は '+gatheredBatches[1].length+' 件。',
-  'Map　各係が独立して薬草名、束数、件数１を札に写し、合計 '+gathered.length+' 枚を作ります。',
+  'Map　各係が独立して薬草名、束数、件数1を札に写し、合計 '+gathered.length+' 枚を作ります。',
   'Shuffle　薄荷 '+full.get('薄荷').count+' 枚を一つの係へ、セージ '+full.get('セージ').count+' 枚を別の係へ送ります。',
   'Reduce　'+pairsText(full)+'。入力の束を別々に処理し、同じ薬草については全員分を集めます。',
  ]};
@@ -103,7 +103,7 @@ export function runMapCombine(choice){
  const average=[(pairMean(given[0])+pairMean(given[1]))/2,pairMean(full.get('薄荷')),full.get('薄荷').sum/parts.length][index];
  return {ok:index===1,lines:[
   '薄荷の部分集計　'+given.map(part=>part.sum+'束・'+part.count+'件').join(' ／ ')+'。',
-  '選んだ方法の薄荷の平均　約 '+mean(average)+' 束。20束を４件で割った平均は 5 束。',
+  '選んだ方法の薄荷の平均　約 '+mean(average)+' 束。20束を4件で割った平均は 5 束。',
   '規則が合う集計では、それぞれの係で小計を作る結合（Combiner）が使えます。この模型の送信は '+gathered.length+' 枚から '+cut+' 枚に減ります。',
   '各係の合計と件数をそれぞれ足す操作なら、手元で先に一部を足しても結果が変わりません。',
  ]};
@@ -114,7 +114,7 @@ export function runMapSecondPass(choice){
  const [index]=choice,{first,second}=villageSmallTotals();
  const stages=[
   ['薬草だけでまとめると、'+pairsText(farmAggregation().full)+'。','村ごとの小計は得られませんでした。'],
-  ['１回目。村と薬草でまとめると、'+pairsText(first)+'。','２回目。村をキーとしてまとめると、'+pairsText(second)+'。'],
+  ['1回目。村と薬草でまとめると、'+pairsText(first)+'。','2回目。村をキーとしてまとめると、'+pairsText(second)+'。'],
   ['全体の平均は約 '+mean(pairMean(pairFor(gathered.map(row=>row[3]))))+' 束。','村ごとの小計は得られませんでした。'],
  ];
  return {ok:index===1,lines:[...stages[index],
@@ -128,7 +128,7 @@ export function runMapIncrement(choice){
  return {ok:index===2,lines:[
   '遅れて届いた札　'+lateCards.map(([id])=>id).join('・')+'。今回足すために処理した札　'+processed.map(([id])=>id).join('・')+'。',
   '選んだ方法の小計　'+pairsText(totals)+'。',
-  'ここでは新しい配達だけが追加されます。以前の札も再送されるので、処理した番号を残して２重に足さないようにします。',
+  'ここでは新しい配達だけが追加されます。以前の札も再送されるので、処理した番号を残して2重に足さないようにします。',
   '古い札の変更や削除、集計を保存する途中の停止には、元の値との差分と処理済み番号を一緒に管理する仕組みが必要です。',
  ]};
 }
@@ -137,10 +137,10 @@ export function runMapScale(choice){
  if(choice.length!==1)return needOne;
  const one=parallelFarmWork(1),two=parallelFarmWork(2),large=parallelFarmWork(4,2,true),skew=parallelFarmWork(4,2,false);
  return {ok:choice[0]===0,lines:[
-  '７枚を集計する模型では、１係で '+one.ticks+' 刻、２係で '+two.ticks+' 刻。仕事量を変えずに時間を縮めます。',
-  '記録を14枚、係を４人にし、日と薬草の組で担当を分けた場合は '+large.ticks+' 刻。入力量と係の数を倍にしても時間は同じです。',
+  '7枚を集計する模型では、1係で '+one.ticks+' 刻、2係で '+two.ticks+' 刻。仕事量を変えずに時間を縮めます。',
+  '記録を14枚、係を4人にし、日と薬草の組で担当を分けた場合は '+large.ticks+' 刻。入力量と係の数を倍にしても時間は同じです。',
   '14枚を薬草名だけで振り分けると、薄荷の札が一人に '+Math.max(...skew.reducerLoads)+' 枚集まって '+skew.ticks+' 刻。仕事の偏りは時間を延ばします。',
-  '全部の Map が終わってから Reduce を行い、各札はどちらの段階も１刻とする模型です。実際には通信と待ち時間もかかります。',
+  '全部の Map が終わってから Reduce を行い、各札はどちらの段階も1刻とする模型です。実際には通信と待ち時間もかかります。',
  ]};
 }
 
@@ -148,8 +148,8 @@ export function runMapFit(choice){
  if(choice.length!==1)return needOne;
  return {ok:choice[0]===0,lines:[
   '番号 P5 を取得　'+gathered.find(row=>row[0]==='P5').slice(1).join('・')+'。この模型で読む控えは '+(choice[0]===1?gathered.length:1)+' 件。',
-  choice[0]===2?'最後の１件だけでは、全体の各薬草の束数を集計できません。':
+  choice[0]===2?'最後の1件だけでは、全体の各薬草の束数を集計できません。':
    '全体集計は '+gathered.length+' 件を分担し、'+pairsText(farmAggregation().full)+'。',
-  '大きな記録の全体処理を並列化する場合と、よく行う１件の取得をキーで速くする場合は、目的に合わせて保存や処理の方法を選べます。',
+  '大きな記録の全体処理を並列化する場合と、よく行う1件の取得をキーで速くする場合は、目的に合わせて保存や処理の方法を選べます。',
  ]};
 }

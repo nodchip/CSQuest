@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=immersiveComfortAndBoundary;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.timing.run([trials.timing.answer].flat()).plot.rows.map(r=>r[2]),["実際には頭が回っている","体は止まっている","人と内容によって感じ方が違う"]);
- assert.deepEqual(trials.room.run([trials.room.answer].flat()).plot.rows.map(r=>r[2]),["見学の範囲を確かめ、障害物を片付ける","境界と停止の合図、すぐに外して戻れる操作","座った体験や静止した表示を選べる"]);
+ assert.deepEqual(trials.room.run([trials.room.answer].flat()).plot.rows.map(r=>r[2]),["見学の範囲を確かめ、障害物を片づける","境界と停止の合図、すぐに外して戻れる操作","座った体験や静止した表示を選べる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

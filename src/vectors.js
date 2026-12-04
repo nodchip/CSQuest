@@ -4,7 +4,7 @@ export const rays={sun:{name:'太陽',vector:[1,0]},moon:{name:'月',vector:[1,-
 export const vectorCases={positive:{name:'同じ側に向く',sign:'positive'},zero:{name:'直角に向く',sign:'zero'},negative:{name:'反対側に向く',sign:'negative'}};
 export const dotOptions=[-5,0,2,5];
 export function dot(a,b){
-  if(!Array.isArray(a)||!Array.isArray(b)||a.length!==2||b.length!==2||![...a,...b].every(Number.isFinite))throw new RangeError('２次元の数の組が必要です。');
+  if(!Array.isArray(a)||!Array.isArray(b)||a.length!==2||b.length!==2||![...a,...b].every(Number.isFinite))throw new RangeError('2次元の数の組が必要です。');
   return a[0]*b[0]+a[1]*b[1];
 }
 export function checkVector(id,choice){

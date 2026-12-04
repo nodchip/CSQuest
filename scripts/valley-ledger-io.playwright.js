@@ -48,7 +48,7 @@ async page=>{
    await check();
    await choose([1]);await check();
    await choose([0]);await check();
-   if(!(await p.locator('#new-status').innerText()).includes('在庫０の知らせとは分けましょう'))throw Error('missing evidence for the wrong storage assumption');
+   if(!(await p.locator('#new-status').innerText()).includes('在庫0の知らせとは分けましょう'))throw Error('missing evidence for the wrong storage assumption');
    if(!(await p.locator('#new-step').innerText()).includes('3 / 8'))throw Error('an absent record was accepted as zero');
    await choose([0,2]);await check();
    await choose([4,3,2]);await trial();

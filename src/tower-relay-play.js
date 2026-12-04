@@ -1,7 +1,7 @@
 import {changingConditions,measurement,playEvents} from './workshop-measurements.js';
 
-const waiting=measurement('書庫に毎刻８通届きます。西と東で一刻に５通ずつ扱えます。三刻分の知らせを、どちらに何通ずつ渡すか変えて試そう。',
- [['split','西と東への割り振り',{allWest:'西８通、東０通',equal:'西４通、東４通',westTwo:'西２通、東６通'}]],
+const waiting=measurement('書庫に毎刻8通届きます。西と東で一刻に5通ずつ扱えます。三刻分の知らせを、どちらに何通ずつ渡すか変えて試そう。',
+ [['split','西と東への割り振り',{allWest:'西8通、東0通',equal:'西4通、東4通',westTwo:'西2通、東6通'}]],
  ({split})=>{
   const west={allWest:8,equal:4,westTwo:2}[split];
   const arrivals=[west,8-west];
@@ -11,8 +11,8 @@ const waiting=measurement('書庫に毎刻８通届きます。西と東で一�
   }
   return [['西の待ち',remainder[0]+'通'],['東の待ち',remainder[1]+'通']];
  },[{split:'allWest'},{split:'equal'},{split:'westTwo'}]);
-const outage=measurement('西の窓口が閉まりました。東で扱えるのは一刻に５通です。西にも送り続ける場合、残りを全部東へ送る場合、東に渡す数を制限する場合を三刻ずつ試そう。',
- [['plan','渡し方',{both:'西と東へ４通ずつ',east:'全部を東へ送る',limit:'５通まで受け付けて東へ送る'}]],
+const outage=measurement('西の窓口が閉まりました。東で扱えるのは一刻に5通です。西にも送り続ける場合、残りを全部東へ送る場合、東に渡す数を制限する場合を三刻ずつ試そう。',
+ [['plan','渡し方',{both:'西と東へ4通ずつ',east:'全部を東へ送る',limit:'5通まで受け付けて東へ送る'}]],
  ({plan})=>{
   const [west,east,rejected]={both:[4,4,0],east:[0,8,0],limit:[0,5,3]}[plan];
   const ticks=3;
@@ -24,7 +24,7 @@ const copies=measurement('村に、書庫の地図を写した控えを置きま
  ({request})=>{
   const canUseCopy=request==='map';
   return [['渡したもの',canUseCopy?'村にある地図':'書庫から取り寄せた記録'],
-   ['書庫への往復',canUseCopy?'０回':'１回']];
+   ['書庫への往復',canUseCopy?'0回':'1回']];
  },[{request:'map'},{request:'record'}]);
 const returns=new Map([['12','村の西の窓口'],['18','村の東の窓口']]);
 const doorway=measurement('二つの窓口が村の門を使います。返事の外には受付番号があります。元の頼みの控えから届け先を見つけ、封が閉じている場合に門でどこまで読めるか試そう。',
@@ -32,8 +32,8 @@ const doorway=measurement('二つの窓口が村の門を使います。返事�
  ({number,envelope})=>[['届け先',returns.get(number)??'届け先の控えがない'],
   ['本文',envelope==='closed'?'門では読めない':'本文を確かめられる']],
  [{number:12,envelope:'closed'},{number:18,envelope:'closed'},{number:99,envelope:'closed'},{number:18,envelope:'open'}]);
-const checkBell=measurement('中継塔の鐘は一刻に６通を超えると鳴ります。市の日は多く届くので、記録には８通を見込んでいます。普段の日と市の日で、同じ８通が来た場合を比べよう。',
- [['day','日',{ordinary:'普段の日',market:'市の日'}],['count','届いた通数',{four:'４通',eight:'８通'}]],
+const checkBell=measurement('中継塔の鐘は一刻に6通を超えると鳴ります。市の日は多く届くので、記録には8通を見込んでいます。普段の日と市の日で、同じ8通が来た場合を比べよう。',
+ [['day','日',{ordinary:'普段の日',market:'市の日'}],['count','届いた通数',{four:'4通',eight:'8通'}]],
  ({day,count})=>{
   const received=count==='eight'?8:4,expected=day==='market'?8:4;
   return [['鐘',received>6?'鳴った':'鳴らなかった'],

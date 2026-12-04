@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk";
- const trials=[[[["run"],"次の印 1.4.3"],[["change:add","run"],"次の印 1.5.0"],[["change:break","run"],"次の印 2.0.0"]],[[["run"],"揃えた版で試す"],[["change:large","run"],"内部の小さな直しと分ける"],[["change:trial","run"],"前の頼み方が保たれるかは別"]]];
+ const trials=[[[["run"],"次の印 1.4.3"],[["change:add","run"],"次の印 1.5.0"],[["change:break","run"],"次の印 2.0.0"]],[[["run"],"そろえた版で試す"],[["change:large","run"],"内部の小さな直しと分ける"],[["change:trial","run"],"前の頼み方が保たれるかは別"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

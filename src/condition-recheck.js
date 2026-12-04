@@ -1,6 +1,6 @@
 export const conditionRecheckLevel={id:'forge-condition-recheck',number:'629',kind:'condition-recheck',name:'二人の精霊と届いた品',tag:'条件変数と再確認',title:'目覚めたら箱を確かめよう',story:'二人の精霊が空の箱に品が届くのを待っています。知らせを受けた後の取り扱いを比べましょう。'};
 export const conditionModes={once:'一度だけ条件を確認',loop:'目覚めるたびに条件を確認'};
-export const conditionActions={waitA:'A が空箱を確認して待つ',waitB:'B が空箱を確認して待つ',put:'品を１つ入れて知らせる',wakeA:'A が鍵を取って目覚める',takeA:'A が品を取って鍵を返す',wakeB:'B が鍵を取って目覚める',checkB:'B が目覚めた後を進める',takeB:'B が品を取って鍵を返す'};
+export const conditionActions={waitA:'A が空箱を確認して待つ',waitB:'B が空箱を確認して待つ',put:'品を1つ入れて知らせる',wakeA:'A が鍵を取って目覚める',takeA:'A が品を取って鍵を返す',wakeB:'B が鍵を取って目覚める',checkB:'B が目覚めた後を進める',takeB:'B が品を取って鍵を返す'};
 export function conditionSequence(mode){if(!Object.hasOwn(conditionModes,mode))throw new RangeError('方式が不正です。');const first=['waitA','waitB','put','wakeA','takeA','wakeB','checkB'];return mode==='once'?first:[...first,'put','wakeB','checkB','takeB'];}
 export function conditionReplay(mode,history){
  const seq=conditionSequence(mode);if(!Array.isArray(history)||history.length>seq.length||history.some((a,i)=>a!==seq[i]))throw new RangeError('操作履歴が不正です。');

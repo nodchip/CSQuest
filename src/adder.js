@@ -17,7 +17,7 @@ export function applyGate(kind,a,b){
 }
 export function fullAdder(parts,a,b,carryIn){
   if(!parts||slots.some(({key})=>!Object.hasOwn(adderGates,parts[key])))throw new RangeError('回路部品が不正です。');
-  if(![a,b,carryIn].every(x=>x===0||x===1))throw new RangeError('信号は０か１です。');
+  if(![a,b,carryIn].every(x=>x===0||x===1))throw new RangeError('信号は0か1です。');
   const p=applyGate(parts.p,a,b),ab=applyGate(parts.ab,a,b),pc=applyGate(parts.pc,p,carryIn);
   return {sum:applyGate(parts.sum,p,carryIn),carry:applyGate(parts.carry,ab,pc)};
 }

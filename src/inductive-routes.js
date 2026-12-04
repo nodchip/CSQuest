@@ -1,6 +1,6 @@
 export const inductiveRoutesLevel={id:'forest-inductive-routes',number:'1239',kind:'inductive-routes',name:'道の手本から約束を探す',tag:'帰納論理と評価',title:'手本から道の約束を選ぼう',story:'森の配達員が知っている道と手本を残しました。どの約束が手本を説明するか調べ、まだ使っていない例で比べましょう。'};
 export const inductiveEdges=[['A','B'],['B','C'],['C','D'],['A','E'],['E','F']];
-export const inductiveRules={direct:'直接１本の道がある',two:'２本の道を続けて進める',memorized:'手本の２組だけを覚える'};
+export const inductiveRules={direct:'直接1本の道がある',two:'2本の道を続けて進める',memorized:'手本の2組だけを覚える'};
 export const inductiveTraining=[{a:'A',b:'C',truth:true},{a:'B',b:'D',truth:true},{a:'A',b:'B',truth:false},{a:'C',b:'B',truth:false}];
 export const inductiveTests={AF:{a:'A',b:'F',truth:true},AD:{a:'A',b:'D',truth:false},CF:{a:'C',b:'F',truth:false}};
 export function inductivePredict(rule,a,b){if(!Object.hasOwn(inductiveRules,rule)||!['A','B','C','D','E','F'].includes(a)||!['A','B','C','D','E','F'].includes(b))throw new RangeError('問いが不正です。');const edge=(x,y)=>inductiveEdges.some(e=>e[0]===x&&e[1]===y);if(rule==='direct')return edge(a,b);if(rule==='memorized')return (a==='A'&&b==='C')||(a==='B'&&b==='D');return inductiveEdges.some(([x,y])=>x===a&&edge(y,b));}

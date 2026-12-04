@@ -2,7 +2,7 @@ export const sharedOwnershipLevel={id:'forge-shared-ownership',number:'1003',kin
 export const ownershipCases={raw:{name:'生の参照を後で確保'},locked:{name:'鍵で取得を守る'},before:{name:'一体の取得が先'},after:{name:'共有欄から外れた後'}};
 export const ownershipActions={lock:'読み手が鍵を取る',read:'読み手が生の参照を見る',retain:'読み手が所有権を増やす',unlock:'読み手が鍵を返す',remove:'回収係が共有欄から外す',acquire:'欄の読取りと所有権取得を一体で行う',touch:'所有した札を読む',release:'読み手が所有権を返す'};
 const plans={raw:['read','remove','retain'],locked:['lock','read','retain','unlock','remove','touch','release'],before:['acquire','remove','touch','release'],after:['remove','acquire']};
-export function ownershipInitial(id){if(!Object.hasOwn(ownershipCases,id))throw new RangeError('不正な場面');return {id,index:0,slot:true,count:1,freed:false,lock:false,raw:false,owned:false,empty:false,unsafe:false,touched:false,message:'共有欄は札Ａを一つ所有しています。'};}
+export function ownershipInitial(id){if(!Object.hasOwn(ownershipCases,id))throw new RangeError('不正な場面');return {id,index:0,slot:true,count:1,freed:false,lock:false,raw:false,owned:false,empty:false,unsafe:false,touched:false,message:'共有欄は札Aを一つ所有しています。'};}
 function applyOwnership(s,action){if(action!==plans[s.id][s.index])throw new RangeError('次に行う仕事を確かめましょう。');
  if(action==='lock'){s.lock=true;s.message='読み手が鍵を取りました。この間、回収係は共有欄を変更できません。';}
  else if(action==='read'){s.raw=true;s.message='読み手は札の位置を見ましたが、まだ所有権はありません。';}

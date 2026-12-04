@@ -44,7 +44,7 @@ export function staffTransactions(level){
  return {northSaw,southSaw,conflict,beforeRetry,final:conflict?leave(beforeRetry,'南',beforeRetry):beforeRetry};
 }
 
-const oneLevel=['分離水準を１つ選びましょう。'];
+const oneLevel=['分離水準を1つ選びましょう。'];
 const report=(ok,lines)=>({ok,lines});
 export function runAcidRules(choice){
  const cases=selectedAcidRules(choice);
@@ -69,10 +69,10 @@ export function runSnapshot(choice,answer){
  if(choice.length!==1)return report(false,oneLevel);
  const [level]=choice,{quantities,ranges}=snapshotTimeline(level);
  return report(level===answer,[
-  isolationLevelCards[level]+'。札 S1 は１回目 '+quantities[0]+' 束、２回目 '+quantities[1]+' 束。',
-  '３束以上の札は１回目 '+ranges[0].join('・')+'、２回目 '+ranges[1].join('・')+'。',
+  isolationLevelCards[level]+'。札 S1 は1回目 '+quantities[0]+' 束、2回目 '+quantities[1]+' 束。',
+  '3束以上の札は1回目 '+ranges[0].join('・')+'、2回目 '+ranges[1].join('・')+'。',
   'READ COMMITTED の読み取りは、文の開始時ごとに確定済みのデータを見ます。同じ行の値が変わる場合は反復不能読取り、範囲に新しい行が見える場合はファントムです。',
-  'PostgreSQL の REPEATABLE READ は同じ取引で同じスナップショットを使い、この２つを防ぎます。SQL 標準の最低条件では REPEATABLE READ にファントムが許されています。',
+  'PostgreSQL の REPEATABLE READ は同じ取引で同じスナップショットを使い、この2つを防ぎます。SQL 標準の最低条件では REPEATABLE READ にファントムが許されています。',
  ]);
 }
 
@@ -83,7 +83,7 @@ export function runStaffTransactions(choice){
  return report(level===3,[
   '北と南がそれぞれ休憩を判断するとき、どちらも '+showStaff(trial.northSaw)+' を見ました。',
   trial.conflict?'この試行では北が休憩を確定し、南の取引は直列化できず取り消しました。':'二つの取引が別々の行を変え、両方で休憩が確定しました。',
-  '確定後の窓口　'+showStaff(trial.beforeRetry)+'。'+(trial.conflict?'南が取引を最初からやり直すと、自分しかいないので休憩せず、担当が残ります。':'どちらかが先にすべて終われば、他方は１人しかいないと分かり、持ち場に残るはずです。'),
+  '確定後の窓口　'+showStaff(trial.beforeRetry)+'。'+(trial.conflict?'南が取引を最初からやり直すと、自分しかいないので休憩せず、担当が残ります。':'どちらかが先にすべて終われば、他方は1人しかいないと分かり、持ち場に残るはずです。'),
   'このように両方が休憩する結果はどの直列順でも起きません。SERIALIZABLE はそのような確定を防ぎます。',
  ]);
 }

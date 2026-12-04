@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopRenderingEquation;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.contribution.run([trials.contribution.answer].flat()).plot.rows.map(r=>r[3]),["1 sr","1 sr"]);
- assert.deepEqual(trials.emission.run([trials.emission.answer].flat()).plot.rows.map(r=>r[2]),["Aから３、Bから１","Aから０、Bから１"]);
+ assert.deepEqual(trials.emission.run([trials.emission.answer].flat()).plot.rows.map(r=>r[2]),["Aから3、Bから1","Aから0、Bから1"]);
  assert.deepEqual(trials.many.run([trials.many.answer].flat()).plot.rows.map(r=>r[2]),["光源が見えるか","その面に入って出た光も求める","実際の照明は二方向だけでない"]);
 });
 

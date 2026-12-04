@@ -1,6 +1,6 @@
 export const ensembleLevel={id:'castle-watch-ensemble',number:'496',kind:'watch-ensemble',name:'三人の見張りと多数決',tag:'アンサンブルと誤りの重なり',title:'見張りを組み合わせよう',story:'王城の三人の見張りは、それぞれ六つの記録を調べました。一人で判断するときと多数決を使うときで、見逃しと誤警報がどう変わるか比べましょう。'};
 export const ensembleModes={different:'誤りが別々の組',same:'誤りが重なる組'};
-export const ensembleTeams={A:'見張りＡだけ',B:'見張りＢだけ',C:'見張りＣだけ',all:'３人の多数決'};
+export const ensembleTeams={A:'見張りAだけ',B:'見張りBだけ',C:'見張りCだけ',all:'3人の多数決'};
 export const ensembleTruth=[true,true,true,false,false,false];
 const first=[false,true,true,true,false,false];
 export const ensembleVotes={different:[first,[true,false,true,false,true,false],[true,true,false,false,false,true]],same:[first,first,first]};

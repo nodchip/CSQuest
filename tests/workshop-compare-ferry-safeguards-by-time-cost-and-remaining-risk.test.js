@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=engineeringProtectionTradeoff;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["20％×100枚＝20枚","５％×100枚＝５枚","10％×80枚＝８枚"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["大雨までＡを完全には導入できない","代替の案内と確認。残る危険と期限を責任者へ示す","導入後に新しい条件で待ち時間、復旧と停止時の記録を確認"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["20％×100枚＝20枚","5％×100枚＝5枚","10％×80枚＝8枚"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["大雨までAを完全には導入できない","代替の案内と確認。残る危険と期限を責任者へ示す","導入後に新しい条件で待ち時間、復旧と停止時の記録を確認"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

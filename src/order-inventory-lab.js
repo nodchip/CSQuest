@@ -7,7 +7,7 @@ export function orderLabEdit(q,action,value){
  if(action==='append'&&Object.hasOwn(herbNames,value)&&q.orders.length<4)q.orders.push(value);
  else if(action==='remove'&&q.orders.length)q.orders.pop();
  else if(action==='stock'&&value&&Object.hasOwn(herbNames,value.key)&&['missing','0','1','2'].includes(value.amount)){if(value.amount==='missing')delete q.stock[value.key];else q.stock[value.key]=Number(value.amount);}
- else throw new RangeError('注文は４件までです。操作を確認しましょう。');
+ else throw new RangeError('注文は4件までです。操作を確認しましょう。');
 }
 export function orderLabAct(q,a){const h=[...q.history,a],s=orderInventoryReplayCase({orders:q.orders,stock:q.stock},h);q.history=h;if(s.done){q.seen.empty||=q.orders.length===0;q.seen.missing||=s.results.some(r=>r.result==='missing');q.seen.depleted||=s.results.some((r,i)=>r.result==='empty'&&s.results.slice(0,i).some(prev=>prev.key===r.key&&prev.result==='take'));}return s;}
 export function orderLabNew(q){q.orders=[];q.history=[];q.stock={sun:1,moon:1};q.checked=false;}

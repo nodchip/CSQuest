@@ -1,4 +1,4 @@
-export const gpLevel={id:'archive-gaussian-process',number:'1159',kind:'gaussian-process',name:'霧の谷の光を測る',tag:'ガウス過程回帰',title:'観測から谷の光を予測する',story:'霧の谷にある３か所の観測塔を調べ、塔の間の光を予測します。観測と仮定を変えて、予測の幅を比べましょう。'};
+export const gpLevel={id:'archive-gaussian-process',number:'1159',kind:'gaussian-process',name:'霧の谷の光を測る',tag:'ガウス過程回帰',title:'観測から谷の光を予測する',story:'霧の谷にある3か所の観測塔を調べ、塔の間の光を予測します。観測と仮定を変えて、予測の幅を比べましょう。'};
 export const gpPoints=[{x:0,y:1},{x:2,y:-1},{x:4,y:1}];
 export const gpLengths={short:{label:'短い影響範囲',value:0.6},long:{label:'長い影響範囲',value:1.5}};
 export const gpNoise=0.1;

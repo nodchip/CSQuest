@@ -1,7 +1,7 @@
 import {dctTransform,dctInverse} from './image-dct.js';
 export const watermarkLevel={id:'ruin-watermark',number:'813',kind:'image-watermark',name:'絵巻の隠れた印',tag:'画像の透かしと耐性',title:'印が残るか確かめよう',story:'絵巻の四つの画素に印を入れ、届け先で読み取ります。変更や変換を受けた絵巻、別の絵巻を試しましょう。'};
 export const watermarkBase=[8,12,8,12],watermarkBits=[1,0,1,0];
-export const watermarkCases={plain:'そのまま届ける',change:'１画素の最下位ビットを反転',quantize:'DCT の模様を刻み８で量子化',forge:'別の絵巻に同じ印を入れる'};
+export const watermarkCases={plain:'そのまま届ける',change:'1画素の最下位ビットを反転',quantize:'DCT の模様を刻み8で量子化',forge:'別の絵巻に同じ印を入れる'};
 export function watermarkSet(value,bit){if(!Number.isInteger(value)||value<0||value>255||![0,1].includes(bit))throw new RangeError('画素またはビットが不正です');return Math.floor(value/2)*2+bit;}
 export function watermarkEmbed(pixels,bits){if(!Array.isArray(pixels)||pixels.length!==4||!Array.isArray(bits)||bits.length!==4)throw new RangeError('絵巻が不正です');return pixels.map((value,i)=>watermarkSet(value,bits[i]));}
 export function watermarkRead(pixels){if(!Array.isArray(pixels)||pixels.length!==4||pixels.some(x=>!Number.isInteger(x)||x<0||x>255))throw new RangeError('絵巻が不正です');return pixels.map(x=>x%2);}

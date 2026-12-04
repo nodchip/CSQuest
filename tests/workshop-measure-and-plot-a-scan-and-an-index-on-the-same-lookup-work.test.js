@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=benchmarkScanAndIndexedLookup;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["同じ8192件の札と2048件の問い合わせ","両方で1024件を見つける","調べる時間。ここでは索引を作る時間は別"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[2]),["同じ2048件の確認","同じ2048件の確認。索引は事前に作成","全８回と中央値を併記"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[2]),["同じ2048件の確認","同じ2048件の確認。索引は事前に作成","全8回と中央値を併記"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -19,7 +19,7 @@ test('draft validation rejects unknown evidence and choices',()=>{
 });
 test('the organisation question identifies the source of the conflicting counts',()=>{
  assert.match(wannacryEvidence.scope.text,/本文.*少なくとも80/);
- assert.match(wannacryEvidence.scope.text,/３つは後に感染ではなく/);
+ assert.match(wannacryEvidence.scope.text,/3つは後に感染ではなく/);
  assert.match(wannacryEvidence.scope.text,/紹介ページ.*少なくとも81/);
  assert.match(wannacryQuestions.scope.choices.minimum,/本文.*少なくとも80/);
 });

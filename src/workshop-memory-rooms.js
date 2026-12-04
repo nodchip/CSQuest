@@ -53,7 +53,7 @@ const released=refStep(createRefTrial('cycle'),'release');
 const afterA=refStep(released,'A');
 const counts=refCounts(afterA);
 const areas={
- caption:'片付けの手間と、いつ消してよいか',
+ caption:'片づけの手間と、いつ消してよいか',
  columns:['方式','回収の時点','使う条件'],
  rows:[
   ['手動の確保・解放','使う側が役目を終えた場所を返す','残る参照が無いことを使う側で確かめる'],

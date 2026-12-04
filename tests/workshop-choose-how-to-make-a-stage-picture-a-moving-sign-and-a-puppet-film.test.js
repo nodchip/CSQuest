@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.dimensions.run([trials.dimensions.answer].flat()).plot.rows.map(r=>r[2]),["横からの輪郭は別に描く","見る位置に合わせて画面へ写す"]);
  assert.deepEqual(trials.sign.run([trials.sign.answer].flat()).plot.rows.map(r=>r[2]),["地図で受け取り所を探す","出発時刻を読む","内容の邪魔をしない"]);
- assert.deepEqual(trials.stop.run([trials.stop.answer].flat()).plot.rows.map(r=>r[2]),["同じ動きで１秒"]);
+ assert.deepEqual(trials.stop.run([trials.stop.answer].flat()).plot.rows.map(r=>r[2]),["同じ動きで1秒"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

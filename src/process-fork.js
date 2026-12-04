@@ -1,6 +1,6 @@
 import {createSignalLab,signalLabComplete,restoreSignalLab} from './process-signal-lab.js';
 export const processForkLevel={id:'forge-process-fork',number:'386',kind:'process-fork',name:'親子の精霊と一冊の巻物',tag:'プロセス生成・実行・終了',title:'親子の仕事を追いかけよう',story:'親の精霊は巻物を開いたまま子を作り、別の仕事を頼みます。手元の記録と巻物の読取り位置、子の終了を調べましょう。'};
-export const forkActions={fork:'子を作る',childWrite:'子の手元を「星」に変える',parentInspect:'親の手元を調べる',childRead:'子が２バイト読む',parentRead:'親が２バイト読む',exec:'子が別の仕事に切り替える',wait:'親が子の状態を待たずに確認',exit:'子が終了する'};
+export const forkActions={fork:'子を作る',childWrite:'子の手元を「星」に変える',parentInspect:'親の手元を調べる',childRead:'子が2バイト読む',parentRead:'親が2バイト読む',exec:'子が別の仕事に切り替える',wait:'親が子の状態を待たずに確認',exit:'子が終了する'};
 export function createProcessFork(){return {child:'none',program:null,parentNote:'月',childNote:null,offset:0,marks:{fork:false,childWrite:false,parentInspect:false,childRead:false,parentRead:false,exec:false,waitRunning:false,exit:false,reaped:false},history:[],last:null,answers:{memory:null,lifecycle:null},checked:false,signals:createSignalLab()};}
 export function processForkStep(s,action){if(!Object.hasOwn(forkActions,action))throw new RangeError('操作が不正です');if(s.history.length>=60)return null;const n={...s,marks:{...s.marks},history:[...s.history,action],checked:false};const live=s.child==='running';n.last={type:'unavailable'};
  if(action==='fork'&&s.child==='none'){n.child='running';n.program='scribe';n.childNote=s.parentNote;n.marks.fork=true;n.last={type:'fork'};}

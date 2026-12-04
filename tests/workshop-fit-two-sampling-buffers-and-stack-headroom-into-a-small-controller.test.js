@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=embeddedRamBudget;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["２×64×２バイト","256＋512バイト","2,048バイト"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["２×512×２＝2,048バイト","状態と作業の768バイトがさらに必要","必要な分だけ取り、処理の間隔と最悪時間を確かめる"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["2×64×2バイト","256＋512バイト","2,048バイト"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2×512×2＝2,048バイト","状態と作業の768バイトがさらに必要","必要な分だけ取り、処理の間隔と最悪時間を確かめる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -1,7 +1,7 @@
 export const auctionAgentsLevel={id:'forest-agent-auction',number:'1078',kind:'agent-auction',name:'精霊たちの競り',tag:'複数主体と競売',title:'灯石の競りに挑む',story:'森の交易所で一つの灯石を二体の精霊が競ります。相手と競りの規則を変え、入札と利得を比べましょう。'};
 export const auctionBids=[2,5,6,10];
 export const auctionRivals=[4,6,8];
-export const auctionModes={second:'２番目の額を支払う',first:'自分の入札額を支払う'};
+export const auctionModes={second:'2番目の額を支払う',first:'自分の入札額を支払う'};
 export const auctionRequired=['second:4:2','second:4:5','second:4:6','second:4:10','second:6:2','second:6:5','second:6:6','second:6:10','second:8:2','second:8:5','second:8:6','second:8:10','first:4:5','first:4:6'];
 export function auctionResult(mode,rival,bid){
  if(!Object.hasOwn(auctionModes,mode)||!auctionRivals.includes(rival)||!auctionBids.includes(bid))throw new RangeError('競りの条件が不正です');

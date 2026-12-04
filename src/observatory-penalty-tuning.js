@@ -1,25 +1,25 @@
 export const penaltyObjectiveCards=[
- 'λ が０のときは、訓練の平均二乗誤差だけで係数を決める',
+ 'λ が0のときは、訓練の平均二乗誤差だけで係数を決める',
  'L1 の罰則には、係数の絶対値の和を使う',
  'L2 の罰則には、係数の二乗の和を使う',
  'この装置では、基準の明るさを表す切片も罰する',
 ];
 export const penaltyCoefficientCards=[
- 'λ が１なら、この例の L1 は風の係数を０にする',
- 'λ が１なら、この例の L2 は風の係数を０にする',
+ 'λ が1なら、この例の L1 は風の係数を0にする',
+ 'λ が1なら、この例の L2 は風の係数を0にする',
  'この例では、独立に振った温度と風の係数を一つずつ計算できる',
  '同じ手本でも、L1 と L2 で温度の係数が変わる',
 ];
 export const penaltyScaleCards=[
- '風を10倍の目盛で表すと、同じ予測でも風の係数は10分の１になる',
+ '風を10倍の目盛で表すと、同じ予測でも風の係数は10分の1になる',
  '罰則の計算には係数の大きさが関わるので、目盛をそろえる意味がある',
  '温度と風が連動すると、一方の係数を変えて残った誤差が、もう一方の係数に影響する',
  '温度と風が連動しても、それぞれの係数を独立に求める式がそのまま使える',
 ];
 export const penaltyValidationCards=[
  '罰則をかけない予測を選ぶ。訓練誤差だけを使う',
- 'L1 で λ が１の予測を選ぶ。検証の平均二乗誤差を使う',
- 'L1 で λ が３の予測を選ぶ。係数を小さくできるほど検証誤差も小さくなる',
+ 'L1 で λ が1の予測を選ぶ。検証の平均二乗誤差を使う',
+ 'L1 で λ が3の予測を選ぶ。係数を小さくできるほど検証誤差も小さくなる',
  '選んだ予測を、係数の調整にも方式の選択にも使わなかった観測で調べる',
 ];
 
@@ -80,24 +80,24 @@ export function runPenaltyObjective(choice){
  const noPenalty=fitPenaltyModel(training,'l1',0);
  const lines=training.map(recordLine);
  lines.push('予測値は、基準の明るさ ＋ 温度の係数 × 温度 ＋ 風の係数 × 風です。');
- lines.push('罰則なしで適合すると、'+coefficientLine(noPenalty)+'。この予測の訓練誤差は０です。');
+ lines.push('罰則なしで適合すると、'+coefficientLine(noPenalty)+'。この予測の訓練誤差は0です。');
  lines.push('最小にする式は、平均二乗誤差の半分に罰則を足した値です。λ は罰則の強さで、切片には罰則をかけません。');
  for(const method of ['l1','l2']){
   const cost=penaltyErrors(training,noPenalty,method,1);
-  lines.push(method==='l1'?'λ が１の L1。|3| ＋ |1| で、罰則は '+cost.penalty+'。':
-   'λ が１の L2。二乗和 (3² ＋ 1²) の半分で、罰則は '+cost.penalty+'。');
+  lines.push(method==='l1'?'λ が1の L1。|3| ＋ |1| で、罰則は '+cost.penalty+'。':
+   'λ が1の L2。二乗和 (3² ＋ 1²) の半分で、罰則は '+cost.penalty+'。');
  }
  return {ok:exact(choice,[0,1,2]),lines};
 }
 
 export function runPenaltyCoefficients(choice){
- const lines=['この手本では温度と風の積の平均が０、各特徴の二乗の平均が１です。罰則がないときの係数をそれぞれに使えます。'];
+ const lines=['この手本では温度と風の積の平均が0、各特徴の二乗の平均が1です。罰則がないときの係数をそれぞれに使えます。'];
  for(const method of ['l1','l2']){
   const model=fitPenaltyModel(training,method,1),cost=penaltyErrors(training,model,method,1);
-  lines.push(method.toUpperCase()+' で λ が１。'+coefficientLine(model)+'。誤差の半分 '+round(cost.mse/2)+
+  lines.push(method.toUpperCase()+' で λ が1。'+coefficientLine(model)+'。誤差の半分 '+round(cost.mse/2)+
    '、罰則 '+round(cost.penalty)+'、合計 '+round(cost.total)+'。');
  }
- lines.push('L1 は係数の大きさから１を引き、残りがなければ０にします。L2 は係数を (1 ＋ 1) で割ります。');
+ lines.push('L1 は係数の大きさから1を引き、残りがなければ0にします。L2 は係数を (1 ＋ 1) で割ります。');
  return {ok:exact(choice,[0,2,3]),lines};
 }
 
@@ -105,13 +105,13 @@ export function runPenaltyScale(choice){
  const oldUnits=fitPenaltyModel(training,'l1',1),newUnits=fitPenaltyModel(changedUnits,'l1',1);
  const l1=fitPenaltyModel(correlated,'l1',0.5),l2=fitPenaltyModel(correlated,'l2',1);
  return {ok:exact(choice,[0,1,2]),lines:[
-  '風の目盛だけを10倍にすると、同じ予測をするには風の係数を10分の１にします。',
-  '実際に L1 で学習し直すと、λ が１でも風の係数は元の目盛で '+round(oldUnits.weights[1])+
+  '風の目盛だけを10倍にすると、同じ予測をするには風の係数を10分の1にします。',
+  '実際に L1 で学習し直すと、λ が1でも風の係数は元の目盛で '+round(oldUnits.weights[1])+
    '、10倍の目盛で '+round(newUnits.weights[1])+'（元の目盛に戻すと '+round(10*newUnits.weights[1])+'）です。',
   '次は風が温度と連動する四つの記録です。',
   ...correlated.map(recordLine),
-  '風が温度と連動する別の記録では、温度と風の積の平均が１です。片方を固定して残りの誤差からもう片方を直し、交互に繰り返します。',
-  '連動した記録で、L1 の λ が 0.5 なら'+coefficientLine(l1)+'。L2 の λ が１なら'+coefficientLine(l2)+'。',
+  '風が温度と連動する別の記録では、温度と風の積の平均が1です。片方を固定して残りの誤差からもう片方を直し、交互に繰り返します。',
+  '連動した記録で、L1 の λ が 0.5 なら'+coefficientLine(l1)+'。L2 の λ が1なら'+coefficientLine(l2)+'。',
  ]};
 }
 
@@ -123,9 +123,9 @@ export function runPenaltyValidation(choice){
   lines.push((strength===0?'罰則なし':method.toUpperCase()+' で λ が '+strength)+
    '。訓練の平均二乗誤差 '+round(train.mse)+'、検証の平均二乗誤差 '+round(valid.mse)+'。');
  }
- lines.push('この検証では L1 で λ が１の予測が最小です。λ が３では、温度の違いまで予測に使えなくなります。');
+ lines.push('この検証では L1 で λ が1の予測が最小です。λ が3では、温度の違いまで予測に使えなくなります。');
  const selected=fitPenaltyModel(training,'l1',1);
  const testError=penaltyErrors(heldOut,selected,'l1',1).mse;
- lines.push('検証は罰則の選択に使いました。選んだ予測を最後に別の観測４件だけで試すと、平均二乗誤差は '+round(testError)+' でした。');
+ lines.push('検証は罰則の選択に使いました。選んだ予測を最後に別の観測4件だけで試すと、平均二乗誤差は '+round(testError)+' でした。');
  return {ok:exact(choice,[1,3]),lines};
 }

@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopGaussianPrediction;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
  assert.deepEqual(trials.mean.run([trials.mean.answer].flat()).plot.rows.map(r=>r[2]),["0.6","0"]);
- assert.deepEqual(trials.variance.run([trials.variance.answer].flat()).plot.rows.map(r=>r[2]),["0.75","０"]);
+ assert.deepEqual(trials.variance.run([trials.variance.answer].flat()).plot.rows.map(r=>r[2]),["0.75","0"]);
  assert.deepEqual(trials.dimensions.run([trials.dimensions.answer].flat()).plot.rows.map(r=>r[2]),["25","15,625"]);
 });
 

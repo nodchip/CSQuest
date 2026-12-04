@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-recover-a-permitted-note-from-a-verified-training-disk-image",lesson="検証済みディスクイメージを読み取り専用で扱い、許可ディレクトリーだけを検索します",trials=[[[["run"],"読んだ行 2行"],[["item:west","run"],"読んだ行 1行"],[["item:other","run"],"調べる許しがない"]],[[["run"],"「再開」を含む行 0件"],[["place:all","run"],"東の掲示の帳面の2行目：09:12"]]];
+   const id="workshop-recover-a-permitted-note-from-a-verified-training-disk-image",lesson="検証済みディスクイメージを読み取り専用で扱い、許可ディレクトリーだけを検索します",trials=[[[["run"],"読んだ行 2行"],[["item:west","run"],"読んだ行 1行"],[["item:other","run"],"調べる許可がない"]],[[["run"],"「再開」を含む行 0件"],[["place:all","run"],"東の掲示の帳面の2行目：09:12"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

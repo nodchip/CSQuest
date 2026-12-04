@@ -19,11 +19,11 @@ test('零、加算、実数倍の判定と、固定例からの反例を区別�
 });
 
 test('有限と無限の基底、独立な組を拡張する理由を比べる',()=>{
- assert.match(subspaceTrials.finite.run([0]).lines[0],/0 は他の札をすべて０倍/);
+ assert.match(subspaceTrials.finite.run([0]).lines[0],/0 は他の札をすべて0倍/);
  assert.equal(subspaceTrials.finite.run([1]).ok,false);
  assert.match(subspaceTrials.infinite.run([1]).lines[0],/必要な次数の札だけ/);
  assert.equal(subspaceTrials.infinite.run([0]).ok,false);
- assert.match(subspaceTrials.maximal.run([2]).lines.join(' '),/係数が０でなければ.*ツォルンの補題/);
+ assert.match(subspaceTrials.maximal.run([2]).lines.join(' '),/係数が0でなければ.*ツォルンの補題/);
  assert.equal(subspaceTrials.maximal.run([1]).ok,false);
 });
 

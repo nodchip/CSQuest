@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=reuseTrainedInkRecognition;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.layers.run([trials.layers.answer].flat()).plot.rows.map(r=>r[2]),["８×８×１","６×６×８","３×３×８","３・５・８"]);
+ assert.deepEqual(trials.layers.run([trials.layers.answer].flat()).plot.rows.map(r=>r[2]),["8×8×1","6×6×8","3×3×8","3・5・8"]);
  assert.deepEqual(trials.learn.run([trials.learn.answer].flat()).plot.rows.map(r=>r[2]),["25、24","29、30","学習は別の300枚"]);
 });
 

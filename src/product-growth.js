@@ -1,4 +1,4 @@
-export const growthCases={large:{name:'１秒後',h:1},small:{name:'0.1秒後',h:0.1}};
+export const growthCases={large:{name:'1秒後',h:1},small:{name:'0.1秒後',h:0.1}};
 export function growthResult(id){if(!Object.hasOwn(growthCases,id))throw new RangeError('時間幅が不正です。');const h=growthCases[id].h;return {horizontal:Math.round(3*h*100)/100,vertical:Math.round(2*h*100)/100,corner:Math.round(h*h*100)/100,average:Math.round((5+h)*10)/10};}
 export function createGrowth(){return {trials:Object.fromEntries(Object.keys(growthCases).map(id=>[id,{horizontal:'',vertical:'',corner:'',average:'',checked:false}])),instant:'',checked:false};}
 export function growthCorrect(id,t){const r=growthResult(id);return !!t?.checked&&['horizontal','vertical','corner','average'].every(k=>t[k]===String(r[k]));}

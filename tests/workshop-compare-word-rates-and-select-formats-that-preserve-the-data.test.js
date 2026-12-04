@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopTextFormats;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.words.run([trials.words.answer].flat()).plot.rows.map(r=>r[2]),["８","12"]);
+ assert.deepEqual(trials.words.run([trials.words.answer].flat()).plot.rows.map(r=>r[2]),["8","12"]);
  assert.deepEqual(trials.context.run([trials.context.answer].flat()).plot.rows.map(r=>r[2]),["増水を否定","増水を理由にした"]);
  assert.deepEqual(trials.formats.run([trials.formats.answer].flat()).plot.rows.map(r=>r[2]),["列の名と並び","項目と配列","座標、形と属性","画素と地理参照","多次元配列と付加情報"]);
 });

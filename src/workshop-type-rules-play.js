@@ -6,7 +6,7 @@ const kinds={number:'数',light:'灯の状態'};
 const samples={
  good:['両方の場合に数を返す',ruleExamples.branch.term],
  mixed:['片方は数、もう片方は灯の状態を返す',ruleExamples.different.term],
- addition:['灯の状態に１を足す',ruleExamples.badPlus.term],
+ addition:['灯の状態に1を足す',ruleExamples.badPlus.term],
 };
 const nested=measurement('灯の状態で使う札を二つに分ける巻物があります。両方の道でどんな札ができるかを、受付の台に確かめさせよう。',
  [['case','使う巻物',Object.fromEntries(Object.entries(samples).map(([key,[label]])=>[key,label]))]],

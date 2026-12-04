@@ -102,7 +102,7 @@ function runCards(mode,indices){
  const labels=union?regexUnionCards:regexOptionalCards;
  const compiled=compileScrollCards(mode,indices);
  const lines=words.map(word=>`${word} は${result(traceScroll(compiled,word).matched)}。`);
- const note=union?'括弧で B と CD を一組の選択肢にすると、C だけで繰り返すことはできません。':'? は直前の印が０回か１回、+ は１回以上です。角括弧はその中から１文字を選びます。';
+ const note=union?'括弧で B と CD を一組の選択肢にすると、C だけで繰り返すことはできません。':'? は直前の印が0回か1回、+ は1回以上です。角括弧はその中から1文字を選びます。';
  return {ok:ordered(indices,union?[0,1,2]:[0,1,2,3]),lines:[`組み立てた規則 ${indices.map(i=>labels[i]).join(' ')}。巻物全体を調べます。`,...lines,note]};
 }
 export const runRegexUnion=indices=>runCards('union',indices);

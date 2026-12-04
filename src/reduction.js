@@ -1,6 +1,6 @@
-export const reductionLevel={id:'forge-reduction',number:'130',kind:'reduction',name:'二人の精霊の集計',tag:'データ分割と集約',title:'宝石の数を集める',story:'工房の２人の精霊が４つの箱の宝石を数えます。箱を分け、各自の結果を集めて合計を出しましょう。'};
+export const reductionLevel={id:'forge-reduction',number:'130',kind:'reduction',name:'二人の精霊の集計',tag:'データ分割と集約',title:'宝石の数を集める',story:'工房の2人の精霊が4つの箱の宝石を数えます。箱を分け、各自の結果を集めて合計を出しましょう。'};
 export const reductionBoxes=[2,1,3,2];
-export const reductionCases={even:{name:'２箱ずつ分ける',counts:[2,2]},uneven:{name:'３箱と１箱に分ける',counts:[3,1]}};
+export const reductionCases={even:{name:'2箱ずつ分ける',counts:[2,2]},uneven:{name:'3箱と1箱に分ける',counts:[3,1]}};
 export const reductionWorkers={a:'アオの精霊',b:'ベニの精霊'};
 export function newReductionTrial(){return {assigned:[null,null,null,null],processed:{a:false,b:false},operation:'',checked:false};}
 export function createReduction(){return {selected:'even',trials:{even:newReductionTrial(),uneven:newReductionTrial()}};}

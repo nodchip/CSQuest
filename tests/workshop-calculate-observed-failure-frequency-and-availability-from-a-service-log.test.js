@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=readObservedReliabilityAndAvailability;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["2","3","5"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["条件が揃うと誤った動作につながり得る","利用者に必要な動作を続けられなかった","条件や長さ、その範囲でのモデルを別に決める"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["条件がそろうと誤った動作につながり得る","利用者に必要な動作を続けられなかった","条件や長さ、その範囲でのモデルを別に決める"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

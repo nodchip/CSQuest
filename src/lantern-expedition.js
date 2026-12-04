@@ -17,10 +17,10 @@ export function expeditionAct(s,action){
   if(s.place!=='bridge')return {ok:false,message:'灯りを操作できるのは橋の門です。'};const i=Number(action.at(-1));next.lamps[i]=!next.lamps[i];message=next.lamps[0]!==next.lamps[1]?'片方だけが点き、橋の門が開きました。':'橋の門は閉じています。';
  }else if(action==='send:0'||action==='send:1'){
   if(s.place!=='tower')return {ok:false,message:'知らせを送れるのは伝令塔です。'};
-  if(action==='send:0'&&s.phase===0){next.phase=1;next.delivered=1;message='知らせ０は届きましたが、確認の返事が嵐で失われました。';}
-  else if(action==='send:0'&&s.phase===1){next.phase=2;message='知らせ０を再送。受け手は重複を渡さず、確認の返事を再送しました。';}
-  else if(action==='send:1'&&s.phase===2){next.phase=3;next.delivered=2;message='知らせ１が届き、確認の返事も戻りました。';}
-  else return {ok:false,message:s.phase===1?'確認の返事がないので、知らせ０を送り直しましょう。':s.phase===0?'まず知らせ０を送ります。':s.phase===2?'次は知らせ１を送ります。':'二つとも届いています。'};
+  if(action==='send:0'&&s.phase===0){next.phase=1;next.delivered=1;message='知らせ0は届きましたが、確認の返事が嵐で失われました。';}
+  else if(action==='send:0'&&s.phase===1){next.phase=2;message='知らせ0を再送。受け手は重複を渡さず、確認の返事を再送しました。';}
+  else if(action==='send:1'&&s.phase===2){next.phase=3;next.delivered=2;message='知らせ1が届き、確認の返事も戻りました。';}
+  else return {ok:false,message:s.phase===1?'確認の返事がないので、知らせ0を送り直しましょう。':s.phase===0?'まず知らせ0を送ります。':s.phase===2?'次は知らせ1を送ります。':'二つとも届いています。'};
  }else return {ok:false,message:'その操作はできません。'};
  next.history.push(action);return {ok:true,state:next,message};
 }

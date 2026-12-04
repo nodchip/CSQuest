@@ -43,15 +43,15 @@ async page=>{
    await choose([0]);await p.locator('#garden-viewing-geometry-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('高さ -1','網膜に像を結び');await check();
-   await choose([2]);await trial();await claim('Ａ （1・2・1）','Ｂ （0.25・0.5・1）');await check();
+   await choose([2]);await trial();await claim('A （1・2・1）','B （0.25・0.5・1）');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 9'))throw Error('inverse projection accepted');
    await choose([2,1]);await trial();
    const projection=report.locator('canvas.garden-projection-example');
    if(await projection.count()!==1||await projection.getAttribute('aria-hidden')!=='true')throw Error('canvas or text alternative missing');
    if(!await projection.evaluate(canvas=>canvas.getContext('2d').getImageData(72,82,1,1).data[3]))throw Error('projection diagram blank');
    await claim('選んだ答えの位置');await check();
-   await choose([0]);await trial();await claim('Ａ （2・4・2）','Ｂ （0.5・1・2）');await check();
-   await choose([1]);await trial();await claim('Ａ （0.5・1・1）、Ｂ （0.5・1・1）、Ｃ （1・1・1）');await check();
+   await choose([0]);await trial();await claim('A （2・4・2）','B （0.5・1・2）');await check();
+   await choose([1]);await trial();await claim('A （0.5・1・1）、B （0.5・1・1）、C （1・1・1）');await check();
    await choose([1]);await trial();await claim('カメラからの右・上・前は （-2・1・4）');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 9'))throw Error('wrong camera transform accepted');
    await choose([1,2]);await resume();

@@ -15,7 +15,7 @@ export const reductionBuildCards=[
  '新しい門に 0 以外が来たら、その場で拒否する',
  '0 が来たら、元の手順を固定した入力で模倣する',
  '元の手順が、受理でも拒否でも、停止した時点で 0 を受理する',
- '２手で止まらなければ、元の手順を打ち切り、0 を拒否する',
+ '2手で止まらなければ、元の手順を打ち切り、0 を拒否する',
 ];
 export const reductionDirectionCards=[
  '元の手順と入力の記述から、元の停止を待たずに門の記述を作る',
@@ -49,9 +49,9 @@ export function runReductionBuild(choice){
  if(mode==='full'&&!exact(choice,[0,1,2]))return {ok:false,lines:['0 以外、0 が来たとき、元の手順が停止したときの規則をそろえましょう。']};
  return {ok:exact(choice,[0,1,2]),lines:[
   '新しい門に 1 を入れると'+statusText[reducedGateTrial('late','1',5,mode)]+'。0 だけが模倣を開始します。',
-  '元が５手で止まる例で、２手目の 0 は'+statusText[reducedGateTrial('late','0',2,mode)]+'。',
-  mode==='full'?'５手目の 0 は'+statusText[reducedGateTrial('late','0',5)]+'。元が停止すると 0 を受理します。':
-   '２手で打ち切ると、あとで停止する元の手順でも 0 を拒否してしまいます。',
+  '元が5手で止まる例で、2手目の 0 は'+statusText[reducedGateTrial('late','0',2,mode)]+'。',
+  mode==='full'?'5手目の 0 は'+statusText[reducedGateTrial('late','0',5)]+'。元が停止すると 0 を受理します。':
+   '2手で打ち切ると、あとで停止する元の手順でも 0 を拒否してしまいます。',
   '止まらない例では、0 でも模倣が続き、この門が受理する巻物はありません。',
  ]};
 }

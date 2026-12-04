@@ -1,4 +1,4 @@
-export const informationExtractionLevel={id:'forest-message-extraction',number:'1080',kind:'information-extraction',name:'伝言から作る配送台帳',tag:'情報抽出と文脈',title:'森の伝言を台帳にまとめる',story:'旅人から届いた３枚の伝言を読み、配送の台帳を作りましょう。名前だけでなく、実行されたかどうかにも気をつけます。'};
+export const informationExtractionLevel={id:'forest-message-extraction',number:'1080',kind:'information-extraction',name:'伝言から作る配送台帳',tag:'情報抽出と文脈',title:'森の伝言を台帳にまとめる',story:'旅人から届いた3枚の伝言を読み、配送の台帳を作りましょう。名前だけでなく、実行されたかどうかにも気をつけます。'};
 export const extractionCases={done:{name:'届いた知らせ',text:'ミラは港に薬草を届けた。',answer:{actor:'mira',place:'port',status:'done'}},negated:{name:'届かなかった知らせ',text:'ミラは港に薬草を届けなかった。',answer:{actor:'mira',place:'port',status:'negated'}},planned:{name:'これからの知らせ',text:'ノノは塔に薬草を届ける予定だ。',answer:{actor:'nono',place:'tower',status:'planned'}}};
 export const extractionChoices={actor:{mira:'ミラ',nono:'ノノ'},place:{port:'港',tower:'塔'},status:{done:'届けた',negated:'届けなかった',planned:'届ける予定'}};
 export function extractionCreate(){return {case:'done',runs:Object.fromEntries(Object.keys(extractionCases).map(id=>[id,{actor:null,place:null,status:null,checked:false}])),reflection:null};}

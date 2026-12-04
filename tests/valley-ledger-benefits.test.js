@@ -14,7 +14,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
   assert.equal(trials.protections.run(selected).ok,mask===27);
  }
  assert.equal(trials.protections.run([4,3,1,0]).ok,true);
- assert.deepEqual(trials.protections.run([0,1,3,4]).plot.rows.map(row=>row[2]),['登録は拒否される','読み取りは拒否される','復旧後は10束と２束','最後は２']);
+ assert.deepEqual(trials.protections.run([0,1,3,4]).plot.rows.map(row=>row[2]),['登録は拒否される','読み取りは拒否される','復旧後は10束と2束','最後は2']);
  assert.match(trials.atomic.run([1]).lines[0],/12束/);
  assert.match(trials.concurrent.run([2]).lines[0],/0、1、2/);
  assert.match(trials.choose.run([1]).lines[0],/更新と費用/);

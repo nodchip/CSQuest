@@ -6,7 +6,7 @@ export function bvReplay(id,history){
  if(!Object.hasOwn(bvCases,id)||!Array.isArray(history)||history.length>6)throw new RangeError('記録が不正です。');
  const secret=bvCases[id],steps=['left','right','prepare','oracle',`guess:${secret}`,'hadamard'];let amplitudes=[1,0,0,0];
  for(let i=0;i<history.length;i++){
-  if(history[i]!==steps[i])throw new RangeError('次の操作、または２回の答えと符号の並びを確かめましょう。');
+  if(history[i]!==steps[i])throw new RangeError('次の操作、または2回の答えと符号の並びを確かめましょう。');
   if(history[i]==='prepare')amplitudes=[.5,.5,.5,.5];
   if(history[i]==='oracle')amplitudes=amplitudes.map((x,j)=>bvFunction(secret,bvInputs[j])?-x:x);
   if(history[i]==='hadamard')amplitudes=bvInputs.map(y=>amplitudes.reduce((sum,a,j)=>sum+(bvFunction(y,bvInputs[j])?-a:a),0)/2);

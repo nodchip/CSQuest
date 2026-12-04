@@ -2,7 +2,7 @@ import { changingConditions, measurement } from './workshop-measurements.js';
 import { fitPenaltyModel, penaltyErrors, training, validation, correlated, changedUnits } from './observatory-penalty-tuning.js';
 
 const names={l1:'数の大きさをそのまま足す',l2:'数を二乗して足した半分'};
-const strengthOptions={off:'０',gentle:'0.5',normal:'１',strong:'３'};
+const strengthOptions={off:'0',gentle:'0.5',normal:'1',strong:'3'};
 const strengths={off:0,gentle:0.5,normal:1,strong:3};
 const show=value=>String(Number(value.toFixed(4)));
 const sliders=[
@@ -15,7 +15,7 @@ const objective=measurement('水晶の明るさを予測します。温度や風
   const test=fitPenaltyModel(training,'l1',0);
   const {penalty,total}=penaltyErrors(training,test,method,strengths[strength]);
   return [['同じ予測との差を抑える目盛り',show(penalty)],['予測の違いと、抑える分の合計',show(total)],
-   ['温度も風も０の時の明るさ',show(test.baseline)]];
+   ['温度も風も0の時の明るさ',show(test.baseline)]];
  },
  [{method:'l1',strength:'off'},{method:'l1',strength:'normal'},{method:'l2',strength:'normal'}]);
 const weights=measurement('つまみを変えると、温度や風の影響を予測にどれだけ使うかも変わります。同じ手本から、二つの方法の数字を作って比べよう。',

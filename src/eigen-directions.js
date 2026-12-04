@@ -1,5 +1,5 @@
 export const eigenLevel={id:'ruin-eigen-directions',number:'298',kind:'eigen-directions',name:'向きを保つ鏡',tag:'固有ベクトルと固有値',title:'鏡に映して向きを調べよう',story:'遺跡の四枚の鏡は光の矢印を変えます。どの矢印が変換後も自分の定数倍になるか探しましょう。'};
-export const eigenModes={stretch:{name:'横に２倍',matrix:[[2,0],[0,1]]},flatten:{name:'横軸への射影',matrix:[[1,0],[0,0]]},shear:{name:'横にずらす',matrix:[[1,1],[0,1]]},turn:{name:'左へ90度回転',matrix:[[0,-1],[1,0]]}};
+export const eigenModes={stretch:{name:'横に2倍',matrix:[[2,0],[0,1]]},flatten:{name:'横軸への射影',matrix:[[1,0],[0,0]]},shear:{name:'横にずらす',matrix:[[1,1],[0,1]]},turn:{name:'左へ90度回転',matrix:[[0,-1],[1,0]]}};
 export const eigenVectors={x:{name:'東',value:[1,0]},y:{name:'北',value:[0,1]},diagonal:{name:'北東',value:[1,1]},zero:{name:'零ベクトル',value:[0,0]}};
 export const eigenChoices={zero:'零ベクトルなので対象外',none:'固有ベクトルではない','0':'固有値 0','1':'固有値 1','2':'固有値 2'};
 export function eigenApply(mode,vector){if(!Object.hasOwn(eigenModes,mode)||!Array.isArray(vector)||vector.length!==2||!vector.every(Number.isFinite))throw new RangeError('入力が不正です');return eigenModes[mode].matrix.map(row=>row[0]*vector[0]+row[1]*vector[1]);}

@@ -23,7 +23,7 @@ const transfer=measurement('配達の控えを三枚受け取りました。「�
   }));
 
 const reports={box:'箱は川門に着いた',oil:'油は川門に着かなかった',wick:'芯は朝、川門に着く予定'};
-const arrival=measurement('川門に荷が揃うまで、係は控えを受け取ります。「着いた」と「着かなかった」と「着く予定」を一枚ずつ読み、どの荷を取りに行けるか確かめよう。',
+const arrival=measurement('川門に荷がそろうまで、係は控えを受け取ります。「着いた」と「着かなかった」と「着く予定」を一枚ずつ読み、どの荷を取りに行けるか確かめよう。',
   [['note','読む控え',reports]],
   ({note})=>{
     const line=reports[note],phrase=line.slice(line.lastIndexOf('川門に')+3);

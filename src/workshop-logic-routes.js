@@ -46,7 +46,7 @@ const marks={bridge:places.bridge,forest:places.forest};
 const leg=(from,to)=>facts.some(([start,end])=>start===from&&end===to);
 const route=(first,second,to)=>leg('mill',first)&&first===second&&leg(second,to);
 const finalLegs={bridge:'gate',forest:'market'};
-const build=measurement('二枚の道の札をつなぎ、水車から二歩で進める道を作ります。一歩目が終わる場所と二歩目が始まる場所を揃えたとき、どこに着くか確かめてね。',
+const build=measurement('二枚の道の札をつなぎ、水車から二歩で進める道を作ります。一歩目が終わる場所と二歩目が始まる場所をそろえたとき、どこに着くか確かめてね。',
   [['first','一歩目の終わり',marks],['second','二歩目の道',{bridge:'橋から門',forest:'森から広場'}]],
   ({first,second})=>{
     const to=finalLegs[second];

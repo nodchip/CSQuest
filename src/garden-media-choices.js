@@ -15,7 +15,7 @@ export function frameStore(perFrameLimit,capacity){
  return methods.map(method=>({...method,possible:method.bytes<=capacity&&method.ms<=perFrameLimit}));
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 const jp=number=>number.toLocaleString('ja-JP');
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>choice.length===1?
@@ -49,7 +49,7 @@ export const mediaTrials={
  ],'二通りの絵を重ね、うしろが見えるところを比べる'),
  banner:formatTrial('banner',['jpeg','gif','mp4'],[
   '影絵の色札は一枚につき最大256色です。色札を使う順番は、届けた先でも同じ順番に戻せます。',
-  '見本を４色の表に減らすと、元の明るさ '+paletteSample().map(item=>item.value).join('・')+' は '+paletteSample().map(item=>item.restored).join('・')+' になります。色を減らした時点で元の差の一部が失われます。',
+  '見本を4色の表に減らすと、元の明るさ '+paletteSample().map(item=>item.value).join('・')+' は '+paletteSample().map(item=>item.restored).join('・')+' になります。色を減らした時点で元の差の一部が失われます。',
  ]),
  song:formatTrial('song',['mp4','gif','mp3'],[
   '歌だけの巻物なら絵は付きません。この見本は60 KBで、相手の道具で聞けます。',
@@ -57,7 +57,7 @@ export const mediaTrials={
  story:formatTrial('story',['gif','mp4','mp3'],[
   '絵と声を一つの巻物に収めても、相手の道具で両方を取り出せるかは、入れ方によって変わります。',
  ]),
- vector:trial(['角の位置と辺を記し、旗の大きさに合わせて描き直す','４×４の色の升目を残し、各升目を16倍の面積へ広げる','４×４の色の升目に、絵の幅と高さだけを書き添える'],0,index=>{
+ vector:trial(['角の位置と辺を記し、旗の大きさに合わせて描き直す','4×4の色の升目を残し、各升目を16倍の面積へ広げる','4×4の色の升目に、絵の幅と高さだけを書き添える'],0,index=>{
   const output=emblemGrids(4);
   const cells=index===0?output.vector:output.raster;
   return {lines:[
@@ -69,15 +69,15 @@ export const mediaTrials={
  capacity:trial(['圧縮しない12枚をすべて置く','三角の形と各コマの位置を持ち、表示するときに描き直す','記憶量は比べず、いつも同じ方法を選ぶ'],1,()=>{
   const methods=frameStore(10,96000);
   return {lines:[
-   ...methods.map(({name,bytes,ms,possible})=>name+'。容量 '+jp(bytes)+' バイト、１枚 '+ms+' ミリ秒。条件に '+(possible?'収まる':'収まらない')+'。'),
-   '記憶量の上限は96,000バイト、計算時間は１枚10ミリ秒です。絵の材料と位置だけを残す方がこの条件に合います。',
+   ...methods.map(({name,bytes,ms,possible})=>name+'。容量 '+jp(bytes)+' バイト、1枚 '+ms+' ミリ秒。条件に '+(possible?'収まる':'収まらない')+'。'),
+   '記憶量の上限は96,000バイト、計算時間は1枚10ミリ秒です。絵の材料と位置だけを残す方がこの条件に合います。',
   ]};
  }),
  time:trial(['12枚を先に描いて保存し、表示するときに読み出す','三角の形と各コマの位置だけを持ち、表示ごとに描き直す','どちらも同じ時間なので、材料もコマも保存しない'],0,()=>{
   const methods=frameStore(4,1000000);
   return {lines:[
-   ...methods.map(({name,bytes,ms,possible})=>name+'。容量 '+jp(bytes)+' バイト、１枚 '+ms+' ミリ秒。条件に '+(possible?'収まる':'収まらない')+'。'),
-   '記憶量は1,000,000バイトまで、１枚４ミリ秒が上限です。先に描くと表示時に計算する量が減ります。形を変えた場合には作り直します。',
+   ...methods.map(({name,bytes,ms,possible})=>name+'。容量 '+jp(bytes)+' バイト、1枚 '+ms+' ミリ秒。条件に '+(possible?'収まる':'収まらない')+'。'),
+   '記憶量は1,000,000バイトまで、1枚4ミリ秒が上限です。先に描くと表示時に計算する量が減ります。形を変えた場合には作り直します。',
   ]};
  }),
 };

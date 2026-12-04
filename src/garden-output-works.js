@@ -24,7 +24,7 @@ export function printSample(level){
  return {dots,darkArea:25*dots.filter(Boolean).length};
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>{
   if(choice.length!==1)return singleSelection;
@@ -40,7 +40,7 @@ export const outputTrials={
  lcd:trial(['白い背後の灯を消し、どの小窓も光を通す設定にする','背後の灯をつけ、赤と緑の小窓を通し、青を遮る','背後の灯をつけ、赤を遮り、緑と青の小窓を通す'],1,index=>{
   const channels=lcdOutput(index>0,[[false,false,false],[false,false,true],[true,false,false]][index]);
   return {lines:[
-   '通った光は、赤 '+channels[0]+'・緑 '+channels[1]+'・青 '+channels[2]+' です。１は通す、０は遮る状態です。',
+   '通った光は、赤 '+channels[0]+'・緑 '+channels[1]+'・青 '+channels[2]+' です。1は通す、0は遮る状態です。',
    'この液晶では、電圧で液晶の向きが変わり、偏光板を通る光が変わります。通った光の色を決めるのは赤・緑・青のフィルターです。',
    '背後の灯を消すと、開いている小窓も光りません。赤と緑の両方を通すと、この模型では黄に見えます。',
   ],plot:{columns:3,samples:subpixels(channels),caption:'左から赤・緑・青の小窓。通る光 '+channels.join('・')+'。'}};
@@ -52,10 +52,10 @@ export const outputTrials={
    ['液晶では光の通り具合を変えます。ここで比べた RGB の有機 EL では、光の成分を発する小窓を制御します。','発光する小窓を持つ方式では、背後の灯を使うとは限りません。','左と右の働きが逆です。左の小窓は背後から来た光を通し、右の小窓は自分で光ります。'][index],
   ],
  })),
- print:trial(['４か所全部を黒で埋める','４か所全部を白のままにする','４か所のうち離れた２か所に黒点を置く'],2,index=>{
+ print:trial(['4か所全部を黒で埋める','4か所全部を白のままにする','4か所のうち離れた2か所に黒点を置く'],2,index=>{
   const {dots,darkArea}=printSample([4,0,2][index]);
   return {lines:[
-   '出力は白い紙と黒点です。黒点の面積は '+darkArea+' %。４か所を遠くから見ると、黒で覆った面積によって濃淡が変わります。',
+   '出力は白い紙と黒点です。黒点の面積は '+darkArea+' %。4か所を遠くから見ると、黒で覆った面積によって濃淡が変わります。',
    'プリンターは紙の上に点を置きます。網点で濃さを表すこの模型は、光る小窓を調節して見せる方法と条件が違います。',
   ],plot:{columns:2,samples:dots.map(dot=>dot?ink:paper),
    caption:'黒点は '+dots.filter(Boolean).length+' 個。上段 '+dots.slice(0,2).map(x=>x?'黒':'白').join('・')+'、下段 '+dots.slice(2).map(x=>x?'黒':'白').join('・')+'。'}};
@@ -68,16 +68,16 @@ export const outputTrials={
   return {lines:[
    '明るい区画は元の絵で '+original.filter(Boolean).length+' か所、ネガで '+filmImage(original,'negative').filter(Boolean).length+' か所です。',
    '選んだ工程で見えた明るい区画は '+count+' か所です。',
-   'この白黒の例では、記録装置が絵を光にし、感光する膜に記録します。ネガとそこから焼き付ける正像で明暗が２回反転します。',
+   'この白黒の例では、記録装置が絵を光にし、感光する膜に記録します。ネガとそこから焼き付ける正像で明暗が2回反転します。',
   ],plot:{columns:3,samples:output.map(bit=>bit?paper:ink),
    caption:'出力の明暗。明るい区画 '+count+'、暗い区画 '+(9-count)+'。'}};
  }),
- density:trial(['幅３インチで150 ppi、幅６インチで300 ppi','幅３インチで300 ppi、幅６インチで150 ppi','プリンターが600 dpi なので、どちらも600 ppi'],1,index=>{
+ density:trial(['幅3インチで150 ppi、幅6インチで300 ppi','幅3インチで300 ppi、幅6インチで150 ppi','プリンターが600 dpi なので、どちらも600 ppi'],1,index=>{
   const small=printResolution(3,2),large=printResolution(6,4);
   return {lines:[
-   '幅３インチは '+small.pixelsPerInch+' ppi、幅６インチは '+large.pixelsPerInch+' ppi。画像はどちらも '+large.original.toLocaleString('ja-JP')+' 画素です。',
-   '幅６インチ×高さ４インチの紙に600 dpi で打てる点の位置は '+large.dotSites.join(' × ')+'。画像の１画素と印刷機の１点は数え方が別です。',
-   ['同じ画像を大きくするほど、１インチに入る画像の画素数は減ります。','紙の大きさを変えても元の画像の画素数は変わりません。','600 dpi は機械が紙に点を置く密度です。'][index],
+   '幅3インチは '+small.pixelsPerInch+' ppi、幅6インチは '+large.pixelsPerInch+' ppi。画像はどちらも '+large.original.toLocaleString('ja-JP')+' 画素です。',
+   '幅6インチ×高さ4インチの紙に600 dpi で打てる点の位置は '+large.dotSites.join(' × ')+'。画像の1画素と印刷機の1点は数え方が別です。',
+   ['同じ画像を大きくするほど、1インチに入る画像の画素数は減ります。','紙の大きさを変えても元の画像の画素数は変わりません。','600 dpi は機械が紙に点を置く密度です。'][index],
   ]};
  }),
  fit:trial(['窓の幅と高さに合わせて引き伸ばす','形を保って窓全体を覆い、はみ出した部分は切る','元の形を保って窓の中にすべて収める'],2,index=>{

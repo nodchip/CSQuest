@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-restore-the-record-and-resume-safely",lesson="トランザクションの原子性とは、複数の変更を全部反映するか、どれも反映しないかを揃える性質です",trials=[[[["run"],"空き 4、予約済み 0"],[["stop:after","run"],"空き 1、予約済み 3"]],[[["open","run"],"返事 現場の様子が分からないので止めた"],[["inspect","open","run"],"返事 前に舟がいるので止めた"],[["clear","inspect","open","run"],"返事 水門を開いた"]],[[["run"],"見張りの判定 3刻で止めた"],[["wait:five","run"],"見張りの判定 5刻で止めた"],[["job:slow","run"],"見張りの判定 進んだ合図を受け取った"],[["wait:three","run"],"見張りの判定 3刻で止めた"]],[[["run"],"台帳の仕事 予約を再開できる、水門の仕事 現場の合図を待つ"],[["field:clear","run"],"台帳の仕事 予約を再開できる、水門の仕事 水門を開けられる"],[["record:unchecked","run"],"台帳の仕事 数を照合してから受付を開く"]]];
+   const id="workshop-restore-the-record-and-resume-safely",lesson="トランザクションの原子性とは、複数の変更を全部反映するか、どれも反映しないかをそろえる性質です",trials=[[[["run"],"空き 4、予約済み 0"],[["stop:after","run"],"空き 1、予約済み 3"]],[[["open","run"],"返事 現場の様子が分からないので止めた"],[["inspect","open","run"],"返事 前に舟がいるので止めた"],[["clear","inspect","open","run"],"返事 水門を開いた"]],[[["run"],"見張りの判定 3刻で止めた"],[["wait:five","run"],"見張りの判定 5刻で止めた"],[["job:slow","run"],"見張りの判定 進んだ合図を受け取った"],[["wait:three","run"],"見張りの判定 3刻で止めた"]],[[["run"],"台帳の仕事 予約を再開できる、水門の仕事 現場の合図を待つ"],[["field:clear","run"],"台帳の仕事 予約を再開できる、水門の仕事 水門を開けられる"],[["record:unchecked","run"],"台帳の仕事 数を照合してから受付を開く"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

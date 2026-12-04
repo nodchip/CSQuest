@@ -1,5 +1,5 @@
 export const semanticsLevel={id:'workshop-operational-semantics',number:'281',kind:'operational-semantics',name:'命令と箱の移り変わり',tag:'操作的意味論',title:'次の状態を導こう',story:'精霊が残した命令の規則を使い、箱と残りの命令がどう変わるかを調べましょう。'};
-export const semanticsCases={low:{name:'初めの X が０',x:0},high:{name:'初めの X が１',x:1}};
+export const semanticsCases={low:{name:'初めの X が0',x:0},high:{name:'初めの X が1',x:1}};
 export const semanticsRules={inc:'X ← X + 1',copy:'Y ← X',branch:'もし Y ≥ 2 なら X ← Y + 1、そうでなければ X ← 0',plus:'X ← Y + 1',zero:'X ← 0'};
 export function semanticsInitial(id){if(!Object.hasOwn(semanticsCases,id))throw new RangeError('試行が不正です');return {x:semanticsCases[id].x,y:0,commands:['inc','copy','branch']};}
 export function semanticsNext(state){const [command,...rest]=state.commands;let {x,y}=state;if(!command)return null;if(command==='inc')x++;else if(command==='copy')y=x;else if(command==='branch')return {x,y,commands:[y>=2?'plus':'zero',...rest]};else if(command==='plus')x=y+1;else if(command==='zero')x=0;else throw new RangeError('命令が不正です');return {x,y,commands:rest};}

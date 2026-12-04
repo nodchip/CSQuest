@@ -1,4 +1,4 @@
-export const scaleLevel={id:'ruin-grover-scale',number:'861',kind:'grover-scale',name:'扉の数と量子探索の回数',tag:'量子探索の設計',title:'扉の数に合う探索を選ぼう',story:'遺跡には４・８・16枚の扉の部屋があります。１つだけある印を、依頼820で学んだ反転を使って探す計画を立てましょう。'};
+export const scaleLevel={id:'ruin-grover-scale',number:'861',kind:'grover-scale',name:'扉の数と量子探索の回数',tag:'量子探索の設計',title:'扉の数に合う探索を選ぼう',story:'遺跡には4・8・16枚の扉の部屋があります。1つだけある印を、依頼820で学んだ反転を使って探す計画を立てましょう。'};
 export const scaleSizes=[4,8,16];
 export const scaleBest={4:'1',8:'2',16:'3'};
 export function scaleReplay(size,history){

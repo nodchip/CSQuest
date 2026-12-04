@@ -45,7 +45,7 @@ async page=>{
    if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
    const trials=[
     [[["edge:first","run"],"円の中に別の点が入る三角形 0"],[["edge:second","run"],"円の中に別の点が入る三角形 2"]],
-    [[["marks:1","run"],"点を置いた辺 ＡとＢ、ＡとＣ、ＡとＤ、張った三角形 1"],[["marks:3","run"],"張った三角形 2"],[["marks:15","run"],"点を置いた辺 なし、張った三角形 0"]],
+    [[["marks:1","run"],"点を置いた辺 AとB、AとC、AとD、張った三角形 1"],[["marks:3","run"],"張った三角形 2"],[["marks:15","run"],"点を置いた辺 なし、張った三角形 0"]],
     [[["join:apart","run"],"両側で同じになる点 2、記した点 6、境を別々のまま残した点 2"],[["join:same","run"],"両側で同じになる点 2、記した点 4、境を別々のまま残した点 0"]],
     [[["amount:0","hold:yes","run"],"中央の高さ 3、縁の三点の高さ 0、1、2"],[["amount:0.5","run"],"中央の高さ 2、縁の三点の高さ 0、1、2"],[["hold:no","run"],"中央の高さ 2、縁の三点の高さ 1.5、2、2.5"]]
    ];

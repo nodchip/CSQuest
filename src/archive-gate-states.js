@@ -109,7 +109,7 @@ export function runGateEquivalence(selection){
  const compare=compareGateTables(table,copied,alphabet),same=compareGateTables(table,archiveGateDirect,alphabet);
  const nfa=traceScroll(archiveGateNfa,compare.counterexample);
  return {ok:pick(selection,[0,1,2]),lines:[
-  `候補から作った表と、a が１つ以上続いてから b が一つ来る規則を直接書いた表をたどると、到達できる ${same.examined} 組で同じ受理結果になります。`,
+  `候補から作った表と、a が1つ以上続いてから b が一つ来る規則を直接書いた表をたどると、到達できる ${same.examined} 組で同じ受理結果になります。`,
   `{B, C} も誤って受理にした表では、最短の反例は ${compare.counterexample}。元の分かれ道では ${nfa.matched?'通ります':'通りません'}。書き換えた表では通ります。`,
   '組が再び出たら調べ直す必要はありません。同じ組から始めれば、残りの印でたどる行も同じです。',
  ]};

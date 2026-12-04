@@ -18,7 +18,7 @@ test('すべての設定で投影した候補と独立した逆算が一致す�
  }
  assert.throws(()=>renderPipelineScene(2,0,'on'),RangeError);
 });
-test('３観察と振り返りが必要で、途中状態を検証して復元する',()=>{
+test('3観察と振り返りが必要で、途中状態を検証して復元する',()=>{
  const s=createRenderPipeline();s.observed=[...pipelineRequired];s.answer='order';assert.equal(renderPipelineComplete(s),false);s.checked=true;assert.equal(renderPipelineComplete(s),true);
  const restored=restoreRenderPipeline(s);restored.observed.pop();assert.equal(s.observed.length,3);
  for(const p of [{stage:6},{camera:2},{observed:['1,2,on']},{observed:['0,0,on','0,0,on']},{answer:'bad'},{checked:1}])assert.throws(()=>restoreRenderPipeline({...s,...p}),RangeError);

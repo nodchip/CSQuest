@@ -1,4 +1,4 @@
-export const quantEnergyLevel={id:'forge-quantization-energy',number:'1084',kind:'quantization-energy',name:'小さな札と丸めの代償',tag:'８ビット量子化と費用',title:'水晶の値を小さな札に写す',story:'工房は32ビットの値を８ビットの札に写して運びます。精度と運搬・変換の費用を比べましょう。'};
+export const quantEnergyLevel={id:'forge-quantization-energy',number:'1084',kind:'quantization-energy',name:'小さな札と丸めの代償',tag:'8ビット量子化と費用',title:'水晶の値を小さな札に写す',story:'工房は32ビットの値を8ビットの札に写して運びます。精度と運搬・変換の費用を比べましょう。'};
 export const quantScales={'half':0.5,'one':1};
 export const quantInputs=[-70,-0.8,1.2,70,-0.25,0.25];
 export const quantOptions=[-128,-70,-2,-1,0,1,2,70,127];

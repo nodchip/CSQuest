@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopParametricAndImplicit;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.curve.run([trials.curve.answer].flat()).plot.rows.map(r=>r[2]),["(x,y)=(t,t²)","x²−y=0"]);
- assert.deepEqual(trials.surface.run([trials.surface.answer].flat()).plot.rows.map(r=>r[2]),["u,vは０から１","x,yも０から１に制限","等式は満たす"]);
+ assert.deepEqual(trials.surface.run([trials.surface.answer].flat()).plot.rows.map(r=>r[2]),["u,vは0から1","x,yも0から1に制限","等式は満たす"]);
  assert.deepEqual(trials.choose.run([trials.choose.answer].flat()).plot.rows.map(r=>r[2]),["同じ間隔の値を式へ渡す","陰的な式や符号で判断する"]);
 });
 

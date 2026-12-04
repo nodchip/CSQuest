@@ -5,7 +5,7 @@ import {householdPowerCoverage,householdPowerMinutes,householdPowerSums} from '.
 const hourSamples={full:'2010-07-01T00',one:'2010-07-15T14',many:'2010-08-17T21'};
 const formatAverage=n=>(n/60000).toFixed(4);
 const summarizeHour=measurement('一分ずつ測った灯りの記録を、一時間分にまとめます。読めなかった分を空けておく場合と、ゼロと書いた場合で、帳面を比べよう。',
-  [['sample','見たい一時間',{full:'七月、記録の揃った一時間',one:'七月、一分だけ印がない時間',many:'八月、印がほとんどない時間'}],
+  [['sample','見たい一時間',{full:'七月、記録のそろった一時間',one:'七月、一分だけ印がない時間',many:'八月、印がほとんどない時間'}],
    ['missing','印がない分の扱い',{keep:'分からないと示す',zero:'使った量をゼロと見なす'}]],({sample,missing})=>{
     const readings=householdPowerMinutes[hourSamples[sample]];
     const present=readings.filter(([,value])=>value!==null);
@@ -46,7 +46,7 @@ function display(groups,method){
   return [['比べられた時間',r.count],['ずれの大きさの平均',formatAverage(r.mae)],
     ['見込みから実際を引いた平均',formatAverage(r.bias)],['実際より少なく見込んだ時間',r.low+'／'+r.count]];
 }
-const compareMonths=measurement('六月の帳面で二つの方法を比べ、あとから届いた七月にも同じ方法を当てます。記録と両方の見込みが揃った時間で比べよう。',
+const compareMonths=measurement('六月の帳面で二つの方法を比べ、あとから届いた七月にも同じ方法を当てます。記録と両方の見込みがそろった時間で比べよう。',
   [['period','調べる帳面',periodsChoice],['method','使った予想',methodsChoice]],
   ({period,method})=>display(observed({period,scope:'all'}),method),
   [{period:'learn',method:'day'},{period:'learn',method:'week'},{period:'test',method:'week'},{period:'test',method:'day'}]);

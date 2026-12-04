@@ -1,10 +1,10 @@
-export const functionScopeLevel={id:'workshop-function-scope',number:'199',kind:'function-scope',name:'精霊への小さな依頼',tag:'関数・引数・スコープ',title:'呼び出し先の箱を調べよう',story:'工房の精霊に数を一つ渡し、１増やした結果を返してもらいます。呼び出し元の箱と精霊の箱がどう変わるか確かめましょう。'};
-export const functionScopeCases={two:{name:'２を渡す',input:2},four:{name:'４を渡す',input:4}};
+export const functionScopeLevel={id:'workshop-function-scope',number:'199',kind:'function-scope',name:'精霊への小さな依頼',tag:'関数・引数・スコープ',title:'呼び出し先の箱を調べよう',story:'工房の精霊に数を一つ渡し、1増やした結果を返してもらいます。呼び出し元の箱と精霊の箱がどう変わるか確かめましょう。'};
+export const functionScopeCases={two:{name:'2を渡す',input:2},four:{name:'4を渡す',input:4}};
 export const functionScopeValues=[0,1,2,3,4,5];
 export function createFunctionScopeTrial(id){if(!Object.hasOwn(functionScopeCases,id))throw new RangeError('試行が不正です。');return {id,phase:'enter',caller:functionScopeCases[id].input,local:null,result:null,choice:{value:0,caller:0,available:'yes'},history:[],message:'呼び出し元の x の値を、関数の x に渡しましょう。'};}
 export function functionScopeStep(s,action){if(!Array.isArray(action))throw new RangeError('操作が不正です。');const n={...s,choice:{...s.choice},history:s.history.slice()};
  if(s.phase==='enter'&&action.length===2&&action[0]==='enter'&&functionScopeValues.includes(action[1])){if(action[1]!==s.caller)return {...s,message:'引数として渡す、呼び出し元の x を確認しましょう。'};n.local=action[1];n.phase='increment';n.message='関数の x に値の写しを作りました。';}
- else if(s.phase==='increment'&&action.length===2&&action[0]==='increment'&&functionScopeValues.includes(action[1])){if(action[1]!==s.local+1)return {...s,message:'関数の x を１増やしましょう。'};n.local=action[1];n.phase='return';n.message='関数の x を１増やしました。呼び出し元の x は変わりません。';}
+ else if(s.phase==='increment'&&action.length===2&&action[0]==='increment'&&functionScopeValues.includes(action[1])){if(action[1]!==s.local+1)return {...s,message:'関数の x を1増やしましょう。'};n.local=action[1];n.phase='return';n.message='関数の x を1増やしました。呼び出し元の x は変わりません。';}
  else if(s.phase==='return'&&action.length===3&&action[0]==='return'&&functionScopeValues.includes(action[1])&&functionScopeValues.includes(action[2])){if(action[1]!==s.local||action[2]!==s.caller)return {...s,message:'返す関数の x と、呼び出し元に残る x を別々に確認しましょう。'};n.result=action[1];n.local=null;n.phase='after';n.message='結果を y に受け取り、関数の呼び出しが終わりました。';}
  else if(s.phase==='after'&&action.length===2&&action[0]==='after'&&['yes','no'].includes(action[1])){if(action[1]!=='no')return {...s,message:'この模型では、関数のローカルな箱は呼び出し元から直接使えません。'};n.phase='done';n.message='呼び出し前後の箱を確認しました。';}
  else return {...s,message:'今の段階で使う操作を選びましょう。'};n.history.push(action);return n;}

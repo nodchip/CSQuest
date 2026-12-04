@@ -1,4 +1,4 @@
-export const materialDurations={3:'３年間',6:'６年間'};
+export const materialDurations={3:'3年間',6:'6年間'};
 export const materialStrategies={repair:'部品を交換して使い続ける',replace:'本体ごと交換する'};
 export const materialChoices=[10,12,20];
 export function materialResult(duration,strategy){if(!Object.hasOwn(materialDurations,duration)||!Object.hasOwn(materialStrategies,strategy))throw new RangeError('条件が不正です');const event=Number(duration)===6;return {initial:10,extra:event?(strategy==='repair'?2:10):0,total:10+(event?(strategy==='repair'?2:10):0),events:event?1:0};}

@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopProceduralForms;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.koch.run([trials.koch.answer].flat()).plot.rows.map(r=>r[2]),["１","４","16"]);
+ assert.deepEqual(trials.koch.run([trials.koch.answer].flat()).plot.rows.map(r=>r[2]),["1","4","16"]);
  assert.deepEqual(trials.grammar.run([trials.grammar.answer].flat()).plot.rows.map(r=>r[2]),["F → F[+F]F[−F]","次のFの向きを変える","別の枝を同じ幹からやり直せる"]);
  assert.deepEqual(trials.build.run([trials.build.answer].flat()).plot.rows.map(r=>r[2]),["括弧の外を幹、括弧の中を枝にする","各枝や幹からさらに線が出る"]);
 });

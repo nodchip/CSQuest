@@ -49,13 +49,13 @@ const access={
 };
 
 const lookups={
-  prompt:'棚のどこに帳面があるかを控えた札と、帳面の中身を控えた札があります。初めて読む場合、続けて読む場合、中身の控えだけを片付けたあとに読む場合を比べよう。その後、帳面がまだ棚にない場合と、読む許しだけで書く場合も試しましょう。',
-  controls:{read:'帳面を読む',clear:'中身の控えだけを片付ける',missing:'まだ届かない帳面を選ぶ',seal:'読むことだけ許された帳面を選ぶ',
+  prompt:'棚のどこに帳面があるかを控えた札と、帳面の中身を控えた札があります。初めて読む場合、続けて読む場合、中身の控えだけを片づけたあとに読む場合を比べよう。その後、帳面がまだ棚にない場合と、読む許しだけで書く場合も試しましょう。',
+  controls:{read:'帳面を読む',clear:'中身の控えだけを片づける',missing:'まだ届かない帳面を選ぶ',seal:'読むことだけ許された帳面を選ぶ',
     write:'帳面に印を書けるか確かめる',reset:'棚の案内と中身の控えを空にする'},
   start:()=>({resident:true,writable:true,path:false,cached:false,last:null}),
   send(s,a){
     if(a==='reset')return {...lookups.start(),note:'二つの控えを空にしました。'};
-    if(a==='clear')return {...s,cached:false,last:null,note:'中身の控えだけを片付けました。'};
+    if(a==='clear')return {...s,cached:false,last:null,note:'中身の控えだけを片づけました。'};
     if(a==='missing'||a==='seal')return {...lookups.start(),resident:a==='seal',writable:false,note:'別の帳面を選びました。'};
     const path=s.path?'案内の控えを使った':'棚の案内で調べた';
     if(!s.resident)return {...s,last:{path,data:'まだ棚にない'},note:'案内はありますが帳面は届いていません。'};

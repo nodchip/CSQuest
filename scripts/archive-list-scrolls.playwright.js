@@ -49,7 +49,7 @@ async page=>{
    if(!(await report.innerText()).includes('帳面に載った順は b・aa'))throw Error('fair scheduler should list early words');
    await check();
    await choose([1,2]);await trial.click();
-   if(!(await report.innerText()).includes('５巡の時点で bb はまだ見つからない。'))throw Error('limited evidence missing');
+   if(!(await report.innerText()).includes('5巡の時点で bb はまだ見つからない。'))throw Error('limited evidence missing');
    if(!(await report.innerText()).includes('aaaa は 17 巡目、より短い bbb はその後の 18 巡目'))throw Error('nonshortlex output missing');
    await check();
    await choose([1,0,2]);await trial.click();

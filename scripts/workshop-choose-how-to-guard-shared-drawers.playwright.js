@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-choose-how-to-guard-shared-drawers",lesson="ロックの粒度を細かくすると、異なる対象への操作を並行に進められる場合があります",trials=[[[["run"],"二人が終わるまで 4刻"],[["mode:fine","run"],"二人が終わるまで 2刻"],[["job:same","run"],"二人が終わるまで 4刻"],[["mode:coarse","run"],"二人が終わるまで 4刻"]],[[["A","B","A","B","run"],"二人の仕事 鍵を待ったまま"],[["ordered","A","B","A","A","B","B","B","run"],"二人の仕事 完了"]],[[["observe","next","popA","popB","pushA","compare","run"],"山の先頭 星の札"],[["tagged","observe","next","popA","popB","pushA","compare","run"],"控えとの照合 読み直し"],[["refresh","compare","run"],"山の先頭 札なし"]],[[["read","retire","scan","touch","run"],"読み手 読めない"],[["protected","read","publish","validate","retire","scan","touch","run"],"外した札 片付け待ち"],[["clear","scan","run"],"外した札 片付け済み"]]];
+   const id="workshop-choose-how-to-guard-shared-drawers",lesson="ロックの粒度を細かくすると、異なる対象への操作を並行に進められる場合があります",trials=[[[["run"],"二人が終わるまで 4刻"],[["mode:fine","run"],"二人が終わるまで 2刻"],[["job:same","run"],"二人が終わるまで 4刻"],[["mode:coarse","run"],"二人が終わるまで 4刻"]],[[["A","B","A","B","run"],"二人の仕事 鍵を待ったまま"],[["ordered","A","B","A","A","B","B","B","run"],"二人の仕事 完了"]],[[["observe","next","popA","popB","pushA","compare","run"],"山の先頭 星の札"],[["tagged","observe","next","popA","popB","pushA","compare","run"],"控えとの照合 読み直し"],[["refresh","compare","run"],"山の先頭 札なし"]],[[["read","retire","scan","touch","run"],"読み手 読めない"],[["protected","read","publish","validate","retire","scan","touch","run"],"外した札 片づけ待ち"],[["clear","scan","run"],"外した札 片づけ済み"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-how-to-guard-shared-drawers.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("別々の引き出しなら一緒に片付けられるね。札も、読み終わるまで取っておけるよ。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("別々の引き出しなら一緒に片づけられるね。札も、読み終わるまで取っておけるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

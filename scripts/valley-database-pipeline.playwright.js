@@ -48,7 +48,7 @@ async page=>{
    if(!(await choice(3).innerText()).startsWith('2番'))throw Error('partial sequence not restored');
    await choose([2,4,0]);await trial();await claim('窓口に存在しない列','札 4、北の村、11 束');await check();
    await choose([0,2,3]);await trial();await claim('読むページ 4 枚、返す札 1・4・6','読むページ 6 枚、返す札 1・3・4・6・8・10・12');await check();
-   await choose([0,2,3]);await trial();await claim('１回目の保存先からの読み込みは 4 枚、２回目は 0 枚');await check();
+   await choose([0,2,3]);await trial();await claim('1回目の保存先からの読み込みは 4 枚、2回目は 0 枚');await check();
    await choose([1,2,3]);await trial();await claim('取引を取り消し、公開する在庫 12 束','取引を確定、公開する在庫 8 束');await check();
    await choose([0,1,3]);await trial();await claim('前の結果は 札 1','新しい結果は 札 1');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');

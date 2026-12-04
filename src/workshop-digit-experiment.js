@@ -35,7 +35,7 @@ export const digitCardExperiment=changingConditions([
       const {sample,side}=cardStage(settings);
       return ink(sample,side);
     }),
-  measurement('練習用の札を片付け、別の書き手の試験札を出します。同じ試験札を、練習前と練習後の道具に読ませて比べます。数字ごとの正解も調べましょう。',
+  measurement('練習用の札を片づけ、別の書き手の試験札を出します。同じ試験札を、練習前と練習後の道具に読ませて比べます。数字ごとの正解も調べましょう。',
     [['practice','使う道具',{before:'練習前の道具',after:'練習後の道具'}],labels],score,
     [{practice:'before',digit:3},{practice:'after',digit:3},{practice:'after',digit:5},{practice:'after',digit:8}]),
 ]);

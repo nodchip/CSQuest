@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-design-a-reservation-system-with-visible-ownership-and-community-impact";
- const trials=[[[["run"],"通った予約 1"],[["lists:separate","request:two","run"],"同じ席を二人に渡してしまった"],[["lists:shared","run"],"席数を超えずに返事できた"]],[[["run"],"舟の控えに残った"],[["desk:keeper","run"],"舟の台帳と窓口の控えで揃った"],[["desk:help","run"],"何を直し、いつ見直すか分かる"]]];
+ const trials=[[[["run"],"通った予約 1"],[["lists:separate","request:two","run"],"同じ席を二人に渡してしまった"],[["lists:shared","run"],"席数を超えずに返事できた"]],[[["run"],"舟の控えに残った"],[["desk:keeper","run"],"舟の台帳と窓口の控えでそろった"],[["desk:help","run"],"何を直し、いつ見直すか分かる"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

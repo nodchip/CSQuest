@@ -1,5 +1,5 @@
-export const controlSchemes={chord:'２つを同時に押す',sequence:'順に押す設定'};
-export const controlLimits={one:'一度に１つだけ',two:'２つ同時も可能'};
+export const controlSchemes={chord:'2つを同時に押す',sequence:'順に押す設定'};
+export const controlLimits={one:'一度に1つだけ',two:'2つ同時も可能'};
 
 // Virtual press/release events; they do not emulate a real input device.
 export function controlReplay(scheme,limit,history){

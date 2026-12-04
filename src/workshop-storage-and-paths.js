@@ -14,45 +14,48 @@ function stages(scenes){
   };
 }
 const readActions=['read','add','write'];
-const readLabels={read:'灯りの札が指す箱を読み取る',add:'控えに1を足す',write:'足した数を箱に記す'};
-const needAction={read:'もう一度読むときは最初に戻す',add:'箱から数を読んでから足す',write:'足した数を出してから書く'};
+const readLabels={read:'「lamp」の黒板の数を読む',add:'読んだ数に1を足す',write:'計算した数を黒板に書き戻す'};
+const needAction={read:'もう一度読むには、作業を最初に戻します',add:'まず黒板の数を読みます',write:'書き戻す前に、1を足します'};
 const assignmentStart=()=>({step:0,box:null,number:null,memory:{A:3,B:8},blocked:null});
 const storage=stages([
-  condition(measurement('灯りの箱の数に1を足し、同じ箱に書く札を作ります。どの箱に書くか、書き込む印、足す前の数がそろうか調べよう。まだ箱の数は変えません。',
-    [['sign','書き込む印',{skip:'付けない',include:'付ける'}],['expression','足す前の数',{full:'灯りの箱の数を使う',missing:'書かない'}]],
+  condition(measurement('「lamp」の黒板の数に1を足す指示を書きます。「=」と、足す前の数の名前を入れるか選び、指示が通るか試しましょう。この場面では黒板を書き換えません。',
+    [['sign','書き戻す印「=」',{skip:'付けない',include:'付ける'}],['expression','足す前の数',{full:'「lamp」の数を使う',missing:'書かない'}]],
     ({sign,expression})=>{
       const instruction='lamp '+(sign==='include'?'= ':'')+(expression==='full'?'lamp ':'')+'+ 1';
-      const result=form.test(instruction)?'合う':sign==='skip'?'書き込む印が足りない':'足す前の数が足りない';
-      return [['札の形',result],['箱に書かれた数','3のまま']];
+      const result=form.test(instruction)?'合う':sign==='skip'?'書き戻す印「=」が足りない':'足す前の数が足りない';
+      return [['指示の書き方',result],['黒板に書かれた数','3のまま']];
     },[{sign:'skip',expression:'full'},{sign:'include',expression:'full'},{sign:'include',expression:'missing'}])),
   event({
-    prompt:'札の書き方がそろいました。先に箱へ書こうとするとどうなるかな。灯りの札から箱を探して数を読み、1を足してから記そう。',
+    prompt:'「lamp」の黒板の数を1増やします。数を読む、1を足す、黒板に書き戻す操作があります。どんな順番で行うか試しましょう。',
     controls:{...readLabels,reset:'最初の数に戻す'},
     start:assignmentStart,
     send(s,a){
-      if(a==='reset')return {...assignmentStart(),note:'箱を最初の記録に戻した。'};
-      if(s.step===3)return {...s,note:'箱に記録し終えた。'};
+      if(a==='reset')return {...assignmentStart(),note:'黒板を最初の数に戻しました。'};
+      if(s.step===3)return {...s,note:'黒板に答えを書き戻しました。'};
       if(a!==readActions[s.step])return {...s,blocked:a,note:needAction[a]};
-      const next={...s,step:s.step+1,blocked:null,note:'札に従って一手進めた。'};
+      const next={...s,step:s.step+1,blocked:null,note:'指示を1つ進めました。'};
       if(a==='read')return {...next,box:environment.lamp,number:s.memory[environment.lamp]};
       if(a==='add')return {...next,number:s.number+1};
       return {...next,memory:{...s.memory,[s.box]:s.number}};
     },
-    read:s=>[['今の控え',s.number??'まだ読んでいない'],['灯りの箱',s.memory.A],['予備の箱',s.memory.B],
+    read:s=>[['手元の数',s.number??'まだ読んでいない'],['黒板A',s.memory.A],['黒板B',s.memory.B],
       ['記録の状態',s.blocked?needAction[s.blocked]:s.step===3?'書いた':'作業中']],
     checks:{
       '計算前に書こうとして止まる':s=>s.blocked==='write'&&s.step===0,
-      '箱を読み、1を足した控えを作る':s=>s.step===2,
-      '計算した数を灯りの箱に書く':s=>s.step===3,
+      '黒板から読んだ数に1を足す':s=>s.step===2,
+      '計算した数を黒板Aに書き戻す':s=>s.step===3,
     },
   }),
-  condition(measurement('灯りの箱に4、予備の箱に8が入っています。奥の部屋では灯りの札だけが予備の箱を指します。部屋を替え、灯りの札と共通の札で読んでね。',
-    [['room','札を使う部屋',{outside:'手前の部屋',inside:'奥の部屋'}]],({room})=>{
+  condition(measurement(['部屋を変え、「lamp」と「shared」でどの数を読むか比べましょう。',
+    '黒板Aには4、黒板Bには8が書いてあります。',
+    '手前の部屋では「lamp」も「shared」も黒板Aを使います。',
+    '奥の部屋では「lamp」が黒板Bを使い、「shared」は引き続き黒板Aを使います。'],
+    [['room','黒板を使う部屋',{outside:'手前の部屋',inside:'奥の部屋'}]],({room})=>{
       const binding={...environment,lamp:room==='inside'?environment.reserve:environment.lamp};
       const memory={A:4,B:8};
-      return [['灯りの札で読んだ数',memory[binding.lamp]],['共通の札で読んだ数',memory[binding.shared]]];
+      return [['「lamp」で読んだ数',memory[binding.lamp]],['「shared」で読んだ数',memory[binding.shared]]];
     },[{room:'outside'},{room:'inside'}])),
-  condition(measurement('箱の数が0より大きい間だけ、数を1ずつ減らします。初めに2が入る場合と、初めから0の場合で、何回減らしたか比べよう。',
+  condition(measurement('黒板に書いた数が0より大きい間、1ずつ引きます。初めが2の場合と0の場合で、何回引くか比べましょう。',
     [['start','最初の数',{two:'2から始める',empty:'0から始める'}]],({start})=>{
       const trace=countdown(start==='two'?2:0);
       return [['通った数',trace.map(row=>row[0]).join(' → ')],['減らした回数',(trace.length-1)+'回']];

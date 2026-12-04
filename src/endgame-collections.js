@@ -1,12 +1,12 @@
 export const librarySteps={
  list:[
-  {op:'insert',index:1,value:'A',prompt:'１番目に札 A を入れる'},
-  {op:'insert',index:2,value:'B',prompt:'２番目に札 B を入れる'},
-  {op:'insert',index:3,value:'A',prompt:'３番目にもう一枚の札 A を入れる'},
-  {op:'read',index:2,prompt:'２番目の札を読む'},
-  {op:'delete',index:2,prompt:'２番目の札を取り除く'},
-  {op:'read',index:4,prompt:'４番目を読もうとする'},
-  {op:'read',index:2,prompt:'今の２番目の札を読む'}
+  {op:'insert',index:1,value:'A',prompt:'1番目に札 A を入れる'},
+  {op:'insert',index:2,value:'B',prompt:'2番目に札 B を入れる'},
+  {op:'insert',index:3,value:'A',prompt:'3番目にもう一枚の札 A を入れる'},
+  {op:'read',index:2,prompt:'2番目の札を読む'},
+  {op:'delete',index:2,prompt:'2番目の札を取り除く'},
+  {op:'read',index:4,prompt:'4番目を読もうとする'},
+  {op:'read',index:2,prompt:'今の2番目の札を読む'}
  ],
  map:[
   {op:'put',key:'11',value:'moon',prompt:'番号11に「月の本」を登録する'},

@@ -1,7 +1,7 @@
-export const linearStoryLevel={id:'ruin-linear-story',number:'1202',kind:'linear-story',name:'救援の荷を数える',tag:'文章題と連立方程式',title:'物資の報告を式にしよう',story:'遺跡に向かう救援隊は２種類の袋を受け取ります。袋の数を知らせる２つの報告を整理し、それぞれ何袋か確かめましょう。'};
+export const linearStoryLevel={id:'ruin-linear-story',number:'1202',kind:'linear-story',name:'救援の荷を数える',tag:'文章題と連立方程式',title:'物資の報告を式にしよう',story:'遺跡に向かう救援隊は2種類の袋を受け取ります。袋の数を知らせる2つの報告を整理し、それぞれ何袋か確かめましょう。'};
 export const linearStoryCases={
- bridge:{name:'橋の補修',story:'青い袋１つには木材が２束と縄が１巻。赤い袋１つには木材が１束と縄が２巻。届いた合計は木材８束と縄７巻です。',rows:[[2,1,8],[1,2,7]],units:['木材','縄']},
- shelter:{name:'避難所の準備',story:'青い袋１つには毛布が３枚と灯油が１瓶。赤い袋１つには毛布が１枚と灯油が２瓶。届いた合計は毛布６枚と灯油７瓶です。',rows:[[3,1,6],[1,2,7]],units:['毛布','灯油']}
+ bridge:{name:'橋の補修',story:'青い袋1つには木材が2束と縄が1巻。赤い袋1つには木材が1束と縄が2巻。届いた合計は木材8束と縄7巻です。',rows:[[2,1,8],[1,2,7]],units:['木材','縄']},
+ shelter:{name:'避難所の準備',story:'青い袋1つには毛布が3枚と灯油が1瓶。赤い袋1つには毛布が1枚と灯油が2瓶。届いた合計は毛布6枚と灯油7瓶です。',rows:[[3,1,6],[1,2,7]],units:['毛布','灯油']}
 };
 export function linearStoryCreate(){return {selected:'bridge',trials:Object.fromEntries(Object.keys(linearStoryCases).map(k=>[k,{coeff:[0,0,0,0],x:0,y:0,checked:false}]))};}
 export function linearStoryResult(id,t){const c=linearStoryCases[id];if(!c)throw new RangeError('依頼が不正です。');const correct=c.rows.every((r,i)=>t.coeff[i*2]===r[0]&&t.coeff[i*2+1]===r[1]);const actual=c.rows.map(r=>r[0]*t.x+r[1]*t.y);return {correct,actual,solved:correct&&actual.every((v,i)=>v===c.rows[i][2])};}

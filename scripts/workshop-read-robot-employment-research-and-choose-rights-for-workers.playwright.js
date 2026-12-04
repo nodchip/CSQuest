@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-read-robot-employment-research-and-choose-rights-for-workers.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("品物を早く揃えられても、仕事が変わる人全員がすぐ教われるわけじゃなかったね。本人に尋ねる時間も取ろう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("品物を早くそろえられても、仕事が変わる人全員がすぐ教われるわけじゃなかったね。本人に尋ねる時間も取ろう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

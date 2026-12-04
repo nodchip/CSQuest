@@ -1,4 +1,4 @@
-export const rasterLevel={id:'mosaic-triangle',number:'83',kind:'raster',name:'紋章を映す小さな石',tag:'ラスタ化と標本化',title:'紋章を画素に映そう',story:'遺跡の紋章を、５×５の光る石に映します。石の中心や複数の小さな点を調べ、境界の映り方を比べましょう。'};
+export const rasterLevel={id:'mosaic-triangle',number:'83',kind:'raster',name:'紋章を映す小さな石',tag:'ラスタ化と標本化',title:'紋章を画素に映そう',story:'遺跡の紋章を、5×5の光る石に映します。石の中心や複数の小さな点を調べ、境界の映り方を比べましょう。'};
 export const gridSize=5;
 // Triangle vertices (0,0), (4.7,0), (0,4.7); origin is top left.
 export function inTriangle(x,y){return x>=0&&y>=0&&x+y<4.7;}

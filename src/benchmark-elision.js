@@ -10,9 +10,9 @@ export function benchmarkAct(s,action){
  else if(action.startsWith('use:')&&Object.hasOwn(benchmarkUses,action.slice(4))){n.use=action.slice(4);n.last=null;n.checked=false;message='結果の扱いを選びました。';}
  else if(action==='run'){const key=`${s.mode}:${s.use}`;if(!n.seen.includes(key))n.seen.push(key);n.last={mode:s.mode,use:s.use,...benchmarkResult(s.mode,s.use)};n.checked=false;message='測定結果を記録しました。';}
  else if(['answer:elision','answer:faster','answer:safe'].includes(action)){n.answer=action.slice(7);n.checked=false;message='測定結果の解釈を選びました。';}
- else if(action==='check'){n.checked=true;message='４条件と解釈を確かめました。';}
+ else if(action==='check'){n.checked=true;message='4条件と解釈を確かめました。';}
  else if(['batch:1','batch:10'].includes(action)){n.batch=Number(action.slice(6));n.batchLast=null;n.batchChecked=false;message='繰り返し回数を選びました。';}
- else if(action==='batch:run'){n.batchLast=batchMeasurement(s.batch);if(!n.batchSeen.includes(s.batch))n.batchSeen.push(s.batch);n.batchChecked=false;message='測定の合計と１回あたりを記録しました。';}
+ else if(action==='batch:run'){n.batchLast=batchMeasurement(s.batch);if(!n.batchSeen.includes(s.batch))n.batchSeen.push(s.batch);n.batchChecked=false;message='測定の合計と1回あたりを記録しました。';}
  else if(['batch:answer:overhead','batch:answer:faster','batch:answer:perfect'].includes(action)){n.batchAnswer=action.slice(13);n.batchChecked=false;message='平均の違いを選びました。';}
  else if(action==='batch:check'){n.batchChecked=true;message='繰り返しの比較を確かめました。';}
  else return {ok:false,message:'操作を確認しましょう。'};

@@ -1,4 +1,4 @@
-export const setsLevel={id:'guild-sets',number:'46',kind:'sets',name:'ギルドの仲間を集めよう',tag:'集合と数え方',title:'二つの印と仲間たち',story:'ギルドの７人には薬草の印と魔法の印があります。依頼の条件に合う仲間を選んで、隊を作りましょう。'};
+export const setsLevel={id:'guild-sets',number:'46',kind:'sets',name:'ギルドの仲間を集めよう',tag:'集合と数え方',title:'二つの印と仲間たち',story:'ギルドの7人には薬草の印と魔法の印があります。依頼の条件に合う仲間を選んで、隊を作りましょう。'};
 export const members=[
   {id:'A',name:'アオ',herb:true,magic:true},{id:'B',name:'ビオ',herb:true,magic:false},
   {id:'C',name:'クル',herb:true,magic:true},{id:'D',name:'ディ',herb:true,magic:false},
@@ -9,7 +9,7 @@ export const setCases={
   union:{name:'どちらかの印',description:'薬草の印か魔法の印を少なくとも一つ持つ仲間を選ぶ。'},
   intersection:{name:'両方の印',description:'薬草と魔法の印を両方持つ仲間を選ぶ。'},
   difference:{name:'薬草だけ',description:'薬草の印は持ち、魔法の印は持たない仲間を選ぶ。'},
-  complement:{name:'魔法以外',description:'７人の中から、魔法の印を持たない仲間を選ぶ。'}
+  complement:{name:'魔法以外',description:'7人の中から、魔法の印を持たない仲間を選ぶ。'}
 };
 export function setMembers(id){
   if(!Object.hasOwn(setCases,id))throw new RangeError('未知の依頼です。');

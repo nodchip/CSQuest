@@ -1,7 +1,7 @@
 import {unifyStep,unifyNext,unifyFormat} from './unification.js';
 export const narrowingLevel={id:'ruin-narrowing',number:'776',kind:'narrowing',name:'未知の石と二つの規則',tag:'ナローイングと待機',title:'未知の石を調べよう',story:'遺跡の門は、まだ決まっていない石の数を調べます。外から数が決まるのを待つ方法と、規則に合う形を探索する方法を比べましょう。'};
-export const narrowingCases={waitZero:{name:'待って０を受け取る',mode:'wait',external:'zero'},waitSucc:{name:'待って後続を受け取る',mode:'wait',external:'succ'},narrowLight:{name:'点灯する条件を探す',mode:'narrow',goal:true},narrowDark:{name:'消灯する条件を探す',mode:'narrow',goal:false}};
-const pattern=kind=>kind==='zero'?{type:'atom',name:'０'}:{type:'term',name:'後続',args:[{type:'var',name:'Y'}]};
+export const narrowingCases={waitZero:{name:'待って0を受け取る',mode:'wait',external:'zero'},waitSucc:{name:'待って後続を受け取る',mode:'wait',external:'succ'},narrowLight:{name:'点灯する条件を探す',mode:'narrow',goal:true},narrowDark:{name:'消灯する条件を探す',mode:'narrow',goal:false}};
+const pattern=kind=>kind==='zero'?{type:'atom',name:'0'}:{type:'term',name:'後続',args:[{type:'var',name:'Y'}]};
 export function narrowingUnify(kind){if(!['zero','succ'].includes(kind))throw new RangeError('規則が不正です。');let u={equations:[[{type:'var',name:'X'},pattern(kind)]],env:{},status:'playing',history:[],message:''};for(const action of ['bind','success']){if(unifyNext(u)!==action)throw new Error('単一化の規則が不正です。');u=unifyStep(u,action);}return {term:unifyFormat(u.env.X),status:u.status};}
 const fresh=()=>({suspended:false,binding:null,evaluated:false,result:null,checked:false,branches:{zero:{stage:0,result:null,checked:false},succ:{stage:0,result:null,checked:false}}});
 export function narrowingReplay(id,history){

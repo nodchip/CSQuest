@@ -1,7 +1,7 @@
 export const objectDesignLevel={id:'village-object-design',number:'1108',kind:'object-design',name:'二つの薬棚の約束',tag:'オブジェクト指向の分析と設計',title:'棚ごとの状態と操作を設計する',story:'村の受付が二つの薬棚から薬草を渡します。棚ごとの数を守れるよう、持ち物と操作を設計しましょう。'};
 export const objectStores={separate:'棚ごとに在庫を持つ',shared:'二つの棚で同じ在庫を使う'};
 export const objectAccess={method:'棚の操作を通す',direct:'受付が数を直接変更'};
-export const objectActions={takeA:'甲から１個取り出す',takeB:'乙から１個取り出す',addB:'乙へ１個補充する'};
+export const objectActions={takeA:'甲から1個取り出す',takeB:'乙から1個取り出す',addB:'乙へ1個補充する'};
 export function objectDesignReplay(store,access,history){
  if(!Object.hasOwn(objectStores,store)||!Object.hasOwn(objectAccess,access)||!Array.isArray(history)||history.length>6)throw new RangeError('設計や履歴が不正です。');
  const counts=store==='separate'?{A:1,B:0}:{shared:1},trace=[];

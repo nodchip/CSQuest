@@ -6,9 +6,9 @@ export function netAggReplay(mode,actions){
  const received=[],delivered=[];let combined=false;
  for(const action of actions){
   if(action.startsWith('receive:')){const id=action.slice(8);if(!Object.hasOwn(netAggReports,id)||received.includes(id))throw new RangeError('未着の村を選びましょう。');received.push(id);}
-  else if(action==='combine'){if(mode!=='aggregate'||received.length!==4||combined)throw new RangeError('４村すべての報告を受け取ってから合計します。');combined=true;}
+  else if(action==='combine'){if(mode!=='aggregate'||received.length!==4||combined)throw new RangeError('4村すべての報告を受け取ってから合計します。');combined=true;}
   else if(action.startsWith('send:')){const id=action.slice(5);if(mode!=='direct'||!received.includes(id)||delivered.includes(id))throw new RangeError('届いていて未転送の報告を選びましょう。');delivered.push(id);}
-  else if(action==='send-sum'){if(mode!=='aggregate'||!combined||delivered.length)throw new RangeError('先に４村の合計を作りましょう。');delivered.push('sum');}
+  else if(action==='send-sum'){if(mode!=='aggregate'||!combined||delivered.length)throw new RangeError('先に4村の合計を作りましょう。');delivered.push('sum');}
   else throw new RangeError('操作が不正です。');
  }
  const sum=Object.values(netAggReports).reduce((a,b)=>a+b,0),done=mode==='direct'?delivered.length===4:delivered.includes('sum');

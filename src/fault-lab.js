@@ -1,4 +1,4 @@
-export const faultCases={software:'門の条件の書き間違い',hardware:'記憶の上限が壊れる',exception:'０による割り算'};
+export const faultCases={software:'門の条件の書き間違い',hardware:'記憶の上限が壊れる',exception:'0による割り算'};
 export const faultModes={raw:'そのまま動かす',guard:'検出して代替処理'};
 export function faultResult(id,input,mode){
  if(!Object.hasOwn(faultCases,id)||![0,1,2,3].includes(input)||!Object.hasOwn(faultModes,mode))throw new RangeError('条件が不正です。');

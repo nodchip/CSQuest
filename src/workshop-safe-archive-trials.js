@@ -35,7 +35,7 @@ const sealPurpose=measurement('出した知らせには、内緒にしたいも�
     return [['その場で照らし合わせるもの',want==='secret'?'受け手が預かった鍵と封の印':want==='public'?'送り手の印と、以前に届けられた見本':'訪ねる窓口の名前と、信用できる目録']];
   },[{want:'secret'},{want:'public'},{want:'name'}]);
 const examineEnvelope=measurement('四通の見本の封に、それぞれ開けた結果が残っています。鍵、宛先、受け取った中身のどこが違う封か選んで、照合の結果を読もう。',
-  [['trial','受け取った見本の封',{same:'届いた封と、鍵と宛先が揃う',copy:'封の中身の写しが違う',address:'宛先の控えが違う',key:'用意しておいた別の鍵を使う'}]],({trial})=>{
+  [['trial','受け取った見本の封',{same:'届いた封と、鍵と宛先がそろう',copy:'封の中身の写しが違う',address:'宛先の控えが違う',key:'用意しておいた別の鍵を使う'}]],({trial})=>{
     const results={same:'封を開けられた',copy:'封を開けられなかった',address:'封を開けられなかった',key:'封を開けられなかった'};
     return [['前に行った照合の記録',results[trial]],['受け手が読めたもの',trial==='same'?'元の知らせ':'中身を渡さなかった']];
   },[{trial:'same'},{trial:'copy'},{trial:'address'},{trial:'key'}]);

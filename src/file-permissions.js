@@ -1,4 +1,4 @@
-export const filePermissionsLevel={id:'archive-file-permissions',number:'740',kind:'file-permissions',name:'書庫の扉と巻物の権限',tag:'ファイルとディレクトリの権限',title:'巻物を守る扉の印',story:'書庫の扉と巻物には別々の権限があります。仲間が巻物を読んだり片付けたりできる条件を調べましょう。'};
+export const filePermissionsLevel={id:'archive-file-permissions',number:'740',kind:'file-permissions',name:'書庫の扉と巻物の権限',tag:'ファイルとディレクトリの権限',title:'巻物を守る扉の印',story:'書庫の扉と巻物には別々の権限があります。仲間が巻物を読んだり片づけたりできる条件を調べましょう。'};
 export const permissionRoles=['owner','group','other'];
 export const permissionActions=['read','write','delete'];
 export function filePermissionsCreate(){return {dir:[7,5,0],file:[6,4,0],role:'group',action:'read',guess:'',seen:[],answer:'',checked:false};}

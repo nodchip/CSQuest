@@ -1,6 +1,6 @@
-export const nearLevel={id:'workshop-near-memory',number:'874',kind:'near-memory',name:'魔石庫で集める数',tag:'メモリ近傍での処理',title:'記録を運ぶ前に集計しよう',story:'魔石庫の８枚の記録を使い、合計と全記録をギルドへ届けます。計算する場所を選び、運ぶ量を比べましょう。'};
+export const nearLevel={id:'workshop-near-memory',number:'874',kind:'near-memory',name:'魔石庫で集める数',tag:'メモリ近傍での処理',title:'記録を運ぶ前に集計しよう',story:'魔石庫の8枚の記録を使い、合計と全記録をギルドへ届けます。計算する場所を選び、運ぶ量を比べましょう。'};
 export const nearValues=[2,5,1,4,3,1,2,6];
-export const nearCases={sum:'合計だけ届ける',all:'８枚すべて届ける'};
+export const nearCases={sum:'合計だけ届ける',all:'8枚すべて届ける'};
 export const nearModes={cpu:'ギルド側で調べる',near:'魔石庫の近くで調べる'};
 export function nearReplay(scenario,mode,actions){
  if(!Object.hasOwn(nearCases,scenario)||!Object.hasOwn(nearModes,mode)||!Array.isArray(actions))throw new RangeError('条件が不正です。');

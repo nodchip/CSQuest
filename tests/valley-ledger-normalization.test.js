@@ -15,7 +15,7 @@ test('結合で復元できることと元の規則が保たれることを分�
  assert.equal(parcelLayoutRows(1).spurious.length,0);
 });
 
-test('２行で同じ列の全パターンから無損失性と従属性保存を照合する',()=>{
+test('2行で同じ列の全パターンから無損失性と従属性保存を照合する',()=>{
  const masks=Array.from({length:32},(_,i)=>i);
  const subset=(a,b)=>(a&b)===a;
  const legal=masks.filter(equal=>parcelRules.every(({left,right})=>!subset(left,equal)||subset(right,equal)));
@@ -29,7 +29,7 @@ test('２行で同じ列の全パターンから無損失性と従属性保存�
  }
 });
 
-test('第３正規形の表を無損失の BCNF に分けても元の規則が一つ失われる',()=>{
+test('第3正規形の表を無損失の BCNF に分けても元の規則が一つ失われる',()=>{
  const result=shelfNormalForm();
  assert.equal(result.highest,'3NF');
  assert.deepEqual(result.keys,[3,5]);
@@ -41,7 +41,7 @@ test('第３正規形の表を無損失の BCNF に分けても元の規則が�
  assert.deepEqual(split.missing.map(({left,right})=>({left,right})),[{left:3,right:4}]);
 });
 
-test('第１・第２・第３正規形の理由をそれぞれ試す',()=>{
+test('第1・第2・第3正規形の理由をそれぞれ試す',()=>{
  assert.equal(runParcelAtomic([2]).ok,false);
  assert.equal(runParcelNormal([1]).ok,true);
  assert.equal(runSingleKeyNormal([3]).ok,true);
@@ -49,7 +49,7 @@ test('第１・第２・第３正規形の理由をそれぞれ試す',()=>{
  assert.equal(runShelfNormal([0]).ok,true);
 });
 
-test('７段階の試行と達成判定が正答を受理し、未選択は受理しない',()=>{
+test('7段階の試行と達成判定が正答を受理し、未選択は受理しない',()=>{
  const id='valley-ledger-normalization',steps=newEntrances[id].scenarios;
  const trials=[runParcelAnomalies,runParcelAtomic,runParcelNormal,runSingleKeyNormal,runParcelLayout,runShelfNormal,runShelfLayout];
  assert.equal(steps.length,trials.length);

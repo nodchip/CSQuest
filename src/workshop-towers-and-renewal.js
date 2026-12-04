@@ -30,11 +30,11 @@ const fixtureSeal=measurement('別の工房で試した知らせの帳面です�
 const migrateSeal=measurement('港の案内札は毎日取り替えます。封を長く保つ帳面と、受取りの道具が古い宛先もあります。先に試す便を選び、受取先の用意ができてから新しい封を届けよう。',
   [['parcel','届ける便',{daily:'今日だけの案内',kept:'何年か預ける帳面'}],['there','受取先の道具',{old:'前までの道具だけ',ready:'新しい封も点検済み'}]],({parcel,there})=>{
     return [['封を確かめる順',parcel==='kept'?'先に調べる':'保管の短い便は次'],
-      ['試した便',there==='ready'?'同じ封を両側で確認した':'受取先と道具が揃わなかった']];
+      ['試した便',there==='ready'?'同じ封を両側で確認した':'受取先と道具がそろわなかった']];
   },[{parcel:'kept',there:'old'},{parcel:'kept',there:'ready'},{parcel:'daily',there:'ready'}]);
 
 const towerLinks={both:'西も東もつなぐ',west:'西と中央だけつなぐ',east:'東と中央だけつなぐ'};
-const prepareTower=measurement('中央の塔は、西へ渡した光と、東へ渡した光の片方ずつを預かります。西か東の片方だけ届いたとき、中央でいくつ揃うか数えよう。',
+const prepareTower=measurement('中央の塔は、西へ渡した光と、東へ渡した光の片方ずつを預かります。西か東の片方だけ届いたとき、中央でいくつそろうか数えよう。',
   [['link','光をつないだ場所',towerLinks]],({link})=>{
     const copies=[link!=='east',link!=='west'].filter(Boolean).length;
     return [['中央にそろった光',copies],['中央の見方',copies===2?'二つを一緒に読める':'もう片方を待つ']];

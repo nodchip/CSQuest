@@ -1,4 +1,4 @@
-export const cubeLevel={id:'ruin-webgl-cube',number:'871',kind:'webgl-cube',name:'立体を映す三つの道具',tag:'WebGL と３次元描画',title:'水晶の立方体を映そう',story:'遺跡の水晶を立体に映すには、形の点・点のつなぎ方・色を決める術式が必要です。道具を用意して描き、深さの判定を比べましょう。'};
+export const cubeLevel={id:'ruin-webgl-cube',number:'871',kind:'webgl-cube',name:'立体を映す三つの道具',tag:'WebGL と3次元描画',title:'水晶の立方体を映そう',story:'遺跡の水晶を立体に映すには、形の点・点のつなぎ方・色を決める術式が必要です。道具を用意して描き、深さの判定を比べましょう。'};
 export const cubeParts={vertices:'頂点の座標と色',indices:'三角形の索引',shader:'頂点と色のシェーダー'};
 export const cubeRequired=['face:0:on','solid:0:on','solid:45:on','solid:0:off'];
 export function cubeCreate(){return {shape:'face',angle:0,depth:true,parts:{vertices:false,indices:false,shader:false},observed:[],answer:null};}

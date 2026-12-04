@@ -13,7 +13,7 @@ export function distributedJourneyReplay(history){
   else if(s.place==='villages'&&!s.joined&&a.startsWith('method:')){const method=a.slice(7);if(!Object.hasOwn(distributedMethods,method))throw new RangeError('方法が不正です。');s.method=method;s.last='結合方法を選びました。';}
   else if(s.place==='villages'&&!s.joined&&a.startsWith('join:')){const old=s.trials[s.method],next=distributedStep(old,a.slice(5));if(next.history.length===old.history.length)throw new RangeError(next.message);s.trials[s.method]=next;s.last=next.message;}
   else if(s.place==='villages'&&!s.joined&&a.startsWith('choice:')){const choice=a.slice(7);if(!Object.hasOwn(distributedMethods,choice))throw new RangeError('方法が不正です。');s.choice=choice;s.last='届ける方法を選びました。';}
-  else if(s.place==='villages'&&!s.joined&&a==='confirm'){if(Object.values(s.trials).some(t=>t.phase!=='done'))throw new RangeError('両方の方法で結合を終えましょう。');if(s.choice!=='semi')s.last='２方式の伝令の数を比較し、少ない方を選びましょう。';else{s.joined=true;s.last='同じ３行を得て、伝令が少ない方法を選びました。';}}
+  else if(s.place==='villages'&&!s.joined&&a==='confirm'){if(Object.values(s.trials).some(t=>t.phase!=='done'))throw new RangeError('両方の方法で結合を終えましょう。');if(s.choice!=='semi')s.last='2方式の伝令の数を比較し、少ない方を選びましょう。';else{s.joined=true;s.last='同じ3行を得て、伝令が少ない方法を選びました。';}}
   else if(s.place==='guild'&&a==='report'&&s.connected&&s.joined){s.won=true;s.last='問い合わせの結果を届けました。';}
   else throw new RangeError('今いる場所と操作を確認しましょう。');
  }

@@ -6,17 +6,17 @@ const columns={read:1,prepared:2,received:3,adapt:4};
 const prepare=measurement('作業台を一つずつ見て、いつ巻物から作業の札を作るかを調べよう。工房の札を受け取る台では、リラが準備を済ませてあります。',
  [['method','見る台',methods]],
  ({method})=>[
-  ['始める前',{read:'札を作らない',prepared:'札を10刻で作り、２刻で台へ置く',received:'届いた札を２刻で台へ置く',adapt:'札を作らない'}[method]],
-  ['仕事が始まったら',{read:'そのたびに巻物を５刻で読み解く',prepared:'用意した札で１回１刻',received:'届いた札で１回１刻',adapt:'３回までは巻物を読む。４回目の前に札を４刻で作る'}[method]],
+  ['始める前',{read:'札を作らない',prepared:'札を10刻で作り、2刻で台へ置く',received:'届いた札を2刻で台へ置く',adapt:'札を作らない'}[method]],
+  ['仕事が始まったら',{read:'そのたびに巻物を5刻で読み解く',prepared:'用意した札で1回1刻',received:'届いた札で1回1刻',adapt:'3回までは巻物を読む。4回目の前に札を4刻で作る'}[method]],
  ],[{method:'read'},{method:'prepared'},{method:'received'},{method:'adapt'}]);
 const priced=measurement('同じ仕事を一度頼む日と、二十回頼む日があります。毎回巻物を読む台、先に札を用意する台、よく使う手順だけ途中で札にする台を比べよう。用意した札を受け取る場合も試せます。',
- [['method','仕事を頼む台',methods],['times','頼む回数',{'1':'１回','20':'20回'}]],
+ [['method','仕事を頼む台',methods],['times','頼む回数',{'1':'1回','20':'20回'}]],
  ({method,times})=>[['台の仕事',methods[method]],['頼む回数',times+'回'],['全部終わるまで',costs(Number(times))[columns[method]]+'刻']],
  [{method:'read',times:'1'},{method:'prepared',times:'1'},{method:'received',times:'1'},{method:'adapt',times:'1'},
   {method:'read',times:'20'},{method:'prepared',times:'20'},{method:'adapt',times:'20'}]);
 
-const booking=measurement('いま手元にある札で、刻限までに終えられる台を探そう。市の小仕事は１回で、刻限は４刻です。屋根の大仕事は20回で、使えるのは37刻です。',
- [['method','台',methods],['job','頼む仕事',{small:'市で１回',large:'屋根で20回'}]],
+const booking=measurement('いま手元にある札で、刻限までに終えられる台を探そう。市の小仕事は1回で、刻限は4刻です。屋根の大仕事は20回で、使えるのは37刻です。',
+ [['method','台',methods],['job','頼む仕事',{small:'市で1回',large:'屋根で20回'}]],
  ({method,job})=>{
   const times=job==='small'?1:20,limit=job==='small'?4:37;
   const available=job==='small'||method!=='received';
@@ -27,7 +27,7 @@ const booking=measurement('いま手元にある札で、刻限までに終え�
 
 const sequence=playEvents([{
  prompt:'同じ形の受け皿を三度渡そう。次も同じ形なら専用の札を用意して速く数えられます。そのあと飾りつきの受け皿を渡し、数え方を確かめよう。',
- controls:{plain:'豆が３粒の丸い受け皿を渡す',decorated:'豆が７粒の飾りつきの受け皿を渡す'},
+ controls:{plain:'豆が3粒の丸い受け皿を渡す',decorated:'豆が7粒の飾りつきの受け皿を渡す'},
  start:()=>({plain:0,special:false,time:0,returned:null,fallback:false}),
  send(state,action){
   const plain=action==='plain',made=plain&&state.plain>=3&&!state.special;

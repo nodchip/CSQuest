@@ -2,7 +2,7 @@ export const bridgeTeamLevel={id:'village-bridge-team',number:'650',kind:'bridge
 export const bridgeAgenda={hear:'関係者の事情を聞く',constraints:'安全と時間の制約を整理する',options:'代替案を比べる',roles:'担当と次の確認を決める'};
 export const bridgeAgendaOrder=['hear','constraints','options','roles'];
 export const bridgePeople={
- engineer:{name:'ラウル（橋の技師）',message:'橋は安全上、修理中の３時間は通れません。作業員は９〜16時に働けます。安全確認は私が担当できます。'},
+ engineer:{name:'ラウル（橋の技師）',message:'橋は安全上、修理中の3時間は通れません。作業員は9〜16時に働けます。安全確認は私が担当できます。'},
  courier:{name:'ミラ（薬の伝令）',message:'薬の荷車は10時に橋を渡る必要があります。代替の小舟には荷車を載せられません。通行の案内は私が担当できます。'},
  resident:{name:'ナギ（通行者）',message:'私は車いすで13時に渡る必要があります。昇降機付きの小舟が使えれば試したいです。予約と訓練済みの係を確認してください。私の経験が全員の事情を代表するとは限りません。'}
 };

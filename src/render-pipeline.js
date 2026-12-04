@@ -1,4 +1,4 @@
-export const renderPipelineLevel={id:'ruin-render-pipeline',number:'639',kind:'render-pipeline',name:'灯りを映す５つの門',tag:'描画パイプライン',title:'遺跡の窓に景色を映そう',story:'遺跡の窓に映る旗が、遠い壁に隠されてしまいました。光の通り道を一段ずつ通し、正しい景色を取り戻しましょう。'};
+export const renderPipelineLevel={id:'ruin-render-pipeline',number:'639',kind:'render-pipeline',name:'灯りを映す5つの門',tag:'描画パイプライン',title:'遺跡の窓に景色を映そう',story:'遺跡の窓に映る旗が、遠い壁に隠されてしまいました。光の通り道を一段ずつ通し、正しい景色を取り戻しましょう。'};
 export const pipelineStages=['transform','project','raster','shade','depth'];
 export const pipelineLabels={transform:'物体とカメラの位置',project:'投影と画面端での切取り',raster:'画素候補を作る',shade:'候補に色を付ける',depth:'深度を比べて画面に残す'};
 export const pipelineRequired=['0,0,on','-1,1,off','-1,1,on'];

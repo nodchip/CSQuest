@@ -2,7 +2,7 @@ export const ipcOptions={pipe:'親子が引き継ぐ一方向パイプ',shared:'
 export const ipcPrecautions={ends:'不要な書込み口を閉じ、終端まで読む',sync:'共有領域を読む・更新する順序を同期する',framing:'接続の失敗とバイト列の区切りを扱う'};
 export const ipcChoiceCases={
   child:{name:'親から子への伝令',goal:'親が起動した子へ、一方向のバイト列を、引き継いだ口から送り終端を知らせる。',method:'pipe',precaution:'ends',detail:'書込み口が残ると空でも終端になりません。'},
-  local:{name:'同じ棚を使う工房',goal:'同じ端末の２つの工房が、同じ記憶領域を直接読み書きする。',method:'shared',precaution:'sync',detail:'共有領域への同時アクセスは、適切な同期なしには安全になりません。'},
+  local:{name:'同じ棚を使う工房',goal:'同じ端末の2つの工房が、同じ記憶領域を直接読み書きする。',method:'shared',precaution:'sync',detail:'共有領域への同時アクセスは、適切な同期なしには安全になりません。'},
   remote:{name:'遠方の工房との接続',goal:'別端末の工房へ、接続型のバイト列として依頼と返事を届ける。',method:'socket',precaution:'framing',detail:'TCP のバイト列にはメッセージの境界がなく、接続エラーも扱います。'}
 };
 export function createIpcChoices(){return {selected:'child',trials:Object.fromEntries(Object.keys(ipcChoiceCases).map(id=>[id,{method:null,precaution:null,checked:false}]))};}

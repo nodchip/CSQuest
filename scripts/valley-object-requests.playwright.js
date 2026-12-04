@@ -48,7 +48,7 @@ async page=>{
    await quest.click();
    stage='select typed fields in nested responses';
    await answer([1]);await mustShow('複数の欄を持つ');await check();
-   await answer([0]);await mustShow('中の項目を１つ以上');await check();
+   await answer([0]);await mustShow('中の項目を1つ以上');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('missing child selection accepted');
    await choice(0).click();await choice(1).click();await choice(2).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('request selection not saved');

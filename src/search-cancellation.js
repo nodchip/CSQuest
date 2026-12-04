@@ -1,6 +1,6 @@
 export const cancelSearchLevel={id:'forge-search-cancellation',number:'502',kind:'search-cancellation',name:'二つの探索隊と帰還の合図',tag:'並列探索と協調的な中止',title:'探索隊の帰還を確かめよう',story:'二つの探索隊が別々の道で鍵を探します。一方が鍵を見つけた時や道具が故障した時に、もう一方をどうするか比べましょう。'};
-export const searchEvents={found:'Ａが鍵を発見',error:'Ａの距離計算でゼロ除算'};
-export const searchPolicies={cancel:'知らせを受けたらＢに中止を依頼',continue:'Ｂの探索を続ける'};
+export const searchEvents={found:'Aが鍵を発見',error:'Aの距離計算でゼロ除算'};
+export const searchPolicies={cancel:'知らせを受けたらBに中止を依頼',continue:'Bの探索を続ける'};
 export function searchMaxTicks(policy){if(!Object.hasOwn(searchPolicies,policy))throw new RangeError('方針が不正です。');return policy==='cancel'?3:4;}
 export function searchSnapshot(event,policy,ticks){
  if(!Object.hasOwn(searchEvents,event)||!Object.hasOwn(searchPolicies,policy)||!Number.isInteger(ticks)||ticks<0||ticks>searchMaxTicks(policy))throw new RangeError('条件または時刻が不正です。');

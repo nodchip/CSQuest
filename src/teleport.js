@@ -19,7 +19,7 @@ export function teleportAct(s,action){
  const n={...s,solved:[...s.solved],history:[...s.history],checked:false};let message='';
  if(action.startsWith('case:')&&Object.hasOwn(teleportCases,action.slice(5))){n.selected=action.slice(5);n.phase='ready';n.x=false;n.z=false;n.report=null;message='別の場面を用意しました。';}
  else if(action==='measure'&&s.phase==='ready'){n.phase='measured';n.report=null;message='この場面の測定結果を確認しました。受け手にはまだ届いていません。';}
- else if(action==='send'&&s.phase==='measured'){n.phase='delivered';message='２つの古典ビットが受け手に届きました。';}
+ else if(action==='send'&&s.phase==='measured'){n.phase='delivered';message='2つの古典ビットが受け手に届きました。';}
  else if((action==='x'||action==='z')&&s.phase==='delivered'){n[action]=!s[action];n.report=null;message='受け手の修正を切り替えました。';}
  else if(action==='verify'&&s.phase==='delivered'){
   const c=teleportCases[s.selected],branch=teleportBranch(c.input,c.bits),after=teleportCorrect(branch.before,s.x,s.z),same=teleportSame(after,teleportInputs[c.input].vector),rule=s.x===(c.bits[1]==='1')&&s.z===(c.bits[0]==='1');
@@ -27,7 +27,7 @@ export function teleportAct(s,action){
   message=rule&&same?'測定結果に合う修正で元の状態を再現しました。':same?'この入力では一致しましたが、他の入力にも使える修正規則を確認しましょう。':'状態が一致しません。測定結果に応じた修正を見直しましょう。';
  }
  else if(['answer:classical','answer:copy','answer:instant'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}
- else if(action==='check'){n.checked=true;message='４場面と振り返りを確認しました。';}
+ else if(action==='check'){n.checked=true;message='4場面と振り返りを確認しました。';}
  else return {ok:false,message:'測定と伝言を順に進めましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }

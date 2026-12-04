@@ -1,6 +1,6 @@
-export const messageBenchmarkLevel={id:'forest-message-benchmark',number:'1286',kind:'message-benchmark',name:'伝令のまとめ方を測る',tag:'通信とスループット',title:'伝令を何回に分ける？',story:'森の工房は別の作業係に札を送り、結果を受け取ります。１枚ずつ送る方法と16枚ずつ送る方法を、このブラウザで測ってみましょう。'};
+export const messageBenchmarkLevel={id:'forest-message-benchmark',number:'1286',kind:'message-benchmark',name:'伝令のまとめ方を測る',tag:'通信とスループット',title:'伝令を何回に分ける？',story:'森の工房は別の作業係に札を送り、結果を受け取ります。1枚ずつ送る方法と16枚ずつ送る方法を、このブラウザで測ってみましょう。'};
 export const messageSizes=[64,256];
-export const messageBatches={single:{name:'１枚ずつ',size:1},batch:{name:'16枚ずつ',size:16}};
+export const messageBatches={single:{name:'1枚ずつ',size:1},batch:{name:'16枚ずつ',size:16}};
 export const messageExpected=n=>n*(n+1)*(2*n+1)/6;
 export function messageTrial({size,mode,createWorker,now,signal,timeoutMs=15000}){
  if(!messageSizes.includes(size)||!Object.hasOwn(messageBatches,mode)||typeof createWorker!=='function'||typeof now!=='function')return Promise.reject(new RangeError('条件が不正です。'));

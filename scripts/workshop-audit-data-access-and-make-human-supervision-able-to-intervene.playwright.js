@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-audit-data-access-and-make-human-supervision-able-to-intervene.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("係が読むだけでは案内が掲示されてしまったね。止める権限と、あとから理由を辿れる帳面を揃えよう。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("係が読むだけでは案内が掲示されてしまったね。止める権限と、あとから理由を辿れる帳面をそろえよう。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

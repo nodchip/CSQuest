@@ -1,5 +1,5 @@
-export const instructionCardsLevel={id:'workshop-instruction-cards',number:'643',kind:'instruction-cards',name:'門番の命令札',tag:'条件分岐と機械語の対応',title:'門番の約束を命令札にしよう',story:'門番は、封印が０ならそのまま、それ以外なら２を足す約束です。命令札を並べ替え、０と３の両方で確かめましょう。'};
-export const instructionCards={load:{label:'封印を読む',op:'読む',code:0,arg:12},jump:{label:'０なら４番へ進む',op:'０なら分岐',code:3,arg:4},add:{label:'２を足す',op:'足す',code:1,arg:13},store:{label:'封印に書き戻す',op:'書戻し',code:2,arg:12},halt:{label:'止まる',op:'停止',code:4,arg:0}};
+export const instructionCardsLevel={id:'workshop-instruction-cards',number:'643',kind:'instruction-cards',name:'門番の命令札',tag:'条件分岐と機械語の対応',title:'門番の約束を命令札にしよう',story:'門番は、封印が0ならそのまま、それ以外なら2を足す約束です。命令札を並べ替え、0と3の両方で確かめましょう。'};
+export const instructionCards={load:{label:'封印を読む',op:'読む',code:0,arg:12},jump:{label:'0なら4番へ進む',op:'0なら分岐',code:3,arg:4},add:{label:'2を足す',op:'足す',code:1,arg:13},store:{label:'封印に書き戻す',op:'書戻し',code:2,arg:12},halt:{label:'止まる',op:'停止',code:4,arg:0}};
 export const instructionInitial=['load','add','jump','store','halt'];
 export function instructionEncode(id){if(!Object.hasOwn(instructionCards,id))throw new RangeError('命令札が不正です。');const c=instructionCards[id];return (c.code<<5)|c.arg;}
 export function instructionBits(id){const n=instructionEncode(id);return `${(n>>>5).toString(2).padStart(3,'0')} ${(n&31).toString(2).padStart(5,'0')}`;}

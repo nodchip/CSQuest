@@ -46,7 +46,7 @@ async page=>{
    await choose([1,0]);await trial();await claim('新しい根の境目 20','［10］ → ［20・30］');await check();
    await choose([1]);await trial();await claim('見つかった鍵　20・30・40・50');await check();
    await choose([1]);await trial();await claim('新しい境目は 30','根は不要になります');await check();
-   await choose([2]);await trial();await claim('８番の行は見つかりません');
+   await choose([2]);await trial();await claim('8番の行は見つかりません');
    await choose([2,1]);await trial();await claim('［0・4］ → ［8・2］','8・樹皮');await check();
    await choose([1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('partial hash selection not restored');

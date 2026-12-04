@@ -45,12 +45,12 @@ async page=>{
    stage='ack';await seq(recovered);await resume();
    if(!(await p.locator('#retryeffect-status').innerText()).includes('返事が消えました'))throw Error('lost ack did not resume');
    await seq(['timeout',...recovered,'next-case']);
-   if(!(await p.locator('body').innerText()).includes('Ｂに到着 2 回、Ｂが利用者へ渡した回数 1 回'))throw Error('duplicate was counted as delivery');
+   if(!(await p.locator('body').innerText()).includes('Bに到着 2 回、Bが利用者へ渡した回数 1 回'))throw Error('duplicate was counted as delivery');
    await act('review:data');
    if(!(await p.locator('#retryeffect-status').innerText()).includes('時間切れ'))throw Error('wrong review feedback missing');
    await seq(['review:unknown','review:roles']);
    if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');
-   if(!(await p.locator('#success-dialog').innerText()).includes('Ｂは利用者へ手紙を１回'))throw Error('delivery summary missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('Bは利用者へ手紙を1回'))throw Error('delivery summary missing');
    await p.locator('#retryeffect-finish').click();
    await p.waitForFunction(()=>document.activeElement.id==='retryeffect-heading',null,{timeout:3000});
    await resume();

@@ -1,4 +1,4 @@
-export const groupDirections={rows:'横の２組',columns:'縦の２組'};
+export const groupDirections={rows:'横の2組',columns:'縦の2組'};
 export const groupCoordinates={rows:[[70,45],[110,45],[70,145],[110,145]],columns:[[40,65],[140,65],[40,105],[140,105]]};
 export function groupDiagram(near,shape){if(!Object.hasOwn(groupDirections,near)||!Object.hasOwn(groupDirections,shape))throw new RangeError('配置が不正です');return groupCoordinates[near].map(([x,y],i)=>({x,y,shape:(shape==='rows'?i<2:i%2===0)?'circle':'square'}));}
 export function groupCreate(){return {near:'rows',shape:'rows',distanceGuess:'',shapeGuess:'',checked:false,seen:[]};}

@@ -21,7 +21,7 @@ function move(state,action) {
 const eventDescription = state => state.last==='held'?'押し続けの合図では進まなかった':
   state.last?.endsWith('-edge')?'盤の端なので進まなかった':atFlag(state)?'旗に着いた':'駒を動かした';
 function board(state) {
-  return picture('左上が１列目、１行目。旗は３列目、２行目',ctx=>{
+  return picture('左上が1列目、1行目。旗は3列目、2行目',ctx=>{
     for(let y=0;y<4;y++)for(let x=0;x<4;x++){
       ctx.fillStyle=(x+y)%2?'#f5e8cf':'#e4d4b4';
       ctx.fillRect(82+39*x,9+39*y,38,38);
@@ -38,7 +38,7 @@ function board(state) {
 const missing = (stage,state) => conditions[stage].filter(([label])=>!state.checked.includes(label));
 const quest = {
   prompts:[
-    '駒を左上から旗まで運ぼう。旗は左から３列目、上から２行目です。操作のボタンに移ったら、矢印キーでも動かせます。',
+    '駒を左上から旗まで運ぼう。旗は左から3列目、上から2行目です。操作のボタンに移ったら、矢印キーでも動かせます。',
     '駒を右端まで運び、さらに右へ動かしてみよう。矢印キーを押し続けるか、「押し続けの合図を試す」を押し、動かずに同じマスに残ることも確認します。',
   ],
   controls:stage=>stage===0?controls:{...controls,held:'押し続けの合図を試す'},

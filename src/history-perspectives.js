@@ -1,7 +1,7 @@
 export const historyPerspectivesLevel={id:'guild-history-perspectives',number:'1305',kind:'history-perspectives',name:'消えた名を探す旅',tag:'計算の歴史・史料と視点',title:'展示に残る物語を見直そう',story:'ギルドの展示には、巨大な計算機を設計した二人の名しかありません。資料庫を巡り、機械を動かした人々の記録も探しましょう。'};
 export const historySources={
  design:{name:'機械の記録',text:'Computer History Museum の年表は、ENIAC の製作に携わった設計者 Mauchly と Eckert、真空管や配線を紹介しています。機械の設計や構造に焦点が当たります。',url:'https://www.computerhistory.org/timeline/1946/'},
- program:{name:'プログラマーの記録',text:'同館の Jean Bartik の紹介によると、Bartik ら６人は機械の図面から動作を学び、配線とスイッチでプログラムを設定しました。プログラムを作る人々の仕事が見えます。',url:'https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/'}
+ program:{name:'プログラマーの記録',text:'同館の Jean Bartik の紹介によると、Bartik ら6人は機械の図面から動作を学び、配線とスイッチでプログラムを設定しました。プログラムを作る人々の仕事が見えます。',url:'https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/'}
 };
 export function historyPerspectivesReplay(history){
  if(!Array.isArray(history)||history.length>20)throw new RangeError('旅の記録が不正です。');

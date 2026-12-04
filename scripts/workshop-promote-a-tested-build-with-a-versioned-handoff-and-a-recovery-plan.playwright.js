@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan",lesson="リリース管理では、試験した同一の成果物と設定・バージョン、旧データの移行条件を揃え、段階導入で観測します",trials=[[[["run"],"前の記録で使える"],[["release:candidate","run"],"旧い記録を移した結果がまだない"],[["release:checked","run"],"この机の印と一致"]],[[["run"],"案内をまた出せる"],[["stored:b","run"],"机を戻しても帳面が開かない"],[["option:both","run"],"最初の控え以降に受けた用件"]]];
+   const id="workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan",lesson="リリース管理では、試験した同一の成果物と設定・バージョン、旧データの移行条件をそろえ、段階導入で観測します",trials=[[[["run"],"前の記録で使える"],[["release:candidate","run"],"旧い記録を移した結果がまだない"],[["release:checked","run"],"この机の印と一致"]],[[["run"],"案内をまた出せる"],[["stored:b","run"],"机を戻しても帳面が開かない"],[["option:both","run"],"最初の控え以降に受けた用件"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

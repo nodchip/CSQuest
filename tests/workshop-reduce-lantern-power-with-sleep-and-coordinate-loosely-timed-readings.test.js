@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=embeddedDutyCycleAndSynchronization;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["40mWを５％の時間","1mWを95％の時間","状態を変える時の費用や他の部品は含めない"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["40mWを5％の時間","1mWを95％の時間","状態を変える時の費用や他の部品は含めない"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["少し遅れても、時点と番号を保持して正しい順で扱う","書く途中の値を読まず、準備できたものだけ渡す","まとめる処理より早い締切があり、別に確認する"]);
 });
 

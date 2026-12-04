@@ -2,7 +2,7 @@ import {witnessCases} from './subset-witness.js';
 export const tableLevel={id:'ruin-subset-table',number:'337',kind:'subset-table',name:'灯りの合計を記す表',tag:'部分和と動的計画法',title:'一つ前の結果を使おう',story:'二つの門で全組合せを調べた鑑定士が、すでに作れた合計を表に残す方法を試します。'};
 const limitMask=(1<<10)-1;
 export function tableNext(previous,stone){if(!Number.isInteger(previous)||previous<0||previous>limitMask||!Number.isInteger(stone)||stone<1||stone>9)throw new RangeError('表が不正です');return (previous|(previous<<stone))&limitMask;}
-export function newTableTrial(){return {rows:[1],draft:1,message:'合計０だけ作れるところから始めます。'};}
+export function newTableTrial(){return {rows:[1],draft:1,message:'合計0だけ作れるところから始めます。'};}
 export function tableAdvance(id,t){if(!Object.hasOwn(witnessCases,id)||!t||!Array.isArray(t.rows))throw new RangeError('門が不正です');const i=t.rows.length-1;if(i>=witnessCases[id].values.length)return {...t,message:'この表は完成しています。'};const expected=tableNext(t.rows.at(-1),witnessCases[id].values[i]);if(t.draft!==expected){const missing=expected&~t.draft,extra=t.draft&~expected;return {...t,message:`印を見直しましょう。足りない合計：${maskLabels(missing)}。余分な合計：${maskLabels(extra)}。`};}return {rows:[...t.rows,expected],draft:expected,message:'一つ前の結果から次の行を作りました。'};}
 export function maskLabels(mask){const values=Array.from({length:10},(_,i)=>i).filter(i=>mask&(1<<i));return values.length?values.join('・'):'なし';}
 export function createSubsetTable(){return {selected:'open',trials:{open:newTableTrial(),closed:newTableTrial()},answer:null,checked:false};}

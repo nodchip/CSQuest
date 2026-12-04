@@ -45,7 +45,7 @@ test('only the correct selection is accepted in all four stages',()=>{
  }
  const validation=runPenaltyValidation([1,3]).lines;
  assert.deepEqual(validation.slice(0,5).map(line=>line.match(/検証の平均二乗誤差 ([\d.]+)。$/)?.[1]),['2','0.5','0','4','0.5']);
- assert.match(validation.at(-1),/観測４件.*二乗誤差は 0\.25/);
+ assert.match(validation.at(-1),/観測4件.*二乗誤差は 0\.25/);
 });
 
 test('trial results determine advancement',()=>{

@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=embeddedFormalDeadlineVerification;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[3]),["10ms","８ms","３ms"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["計算１〜２ms。他の範囲は同じ","合計が８より大きい組は解なし。各時間の上限の合計は８","待ち、割込み、測定器の遅れが範囲に入っていない場合は別に確認"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[3]),["10ms","8ms","3ms"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["計算1〜2ms。他の範囲は同じ","合計が8より大きい組は解なし。各時間の上限の合計は8","待ち、割込み、測定器の遅れが範囲に入っていない場合は別に確認"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

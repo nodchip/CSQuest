@@ -1,5 +1,5 @@
 export const emptinessReductionLevel={id:'archive-emptiness-reduction',number:'648',kind:'emptiness-reduction',name:'空の書庫への帰着',tag:'停止問題と空言語の決定不能性',title:'受け取る手紙のない門を調べよう',story:'書庫には、どんな手紙を受け取るかを決める門があります。停止するか分からない機械から門を作り、受理する手紙が存在するかを考えましょう。'};
-export const reductionCases={early:{name:'２手で停止',haltAt:2},late:{name:'５手で停止',haltAt:5},loop:{name:'同じ状態を繰り返す',haltAt:null}};
+export const reductionCases={early:{name:'2手で停止',haltAt:2},late:{name:'5手で停止',haltAt:5},loop:{name:'同じ状態を繰り返す',haltAt:null}};
 export const reductionModes=['full','cutoff'];
 export const reductionRequired=['full,early,0,2','full,early,1,2','full,late,0,2','cutoff,late,0,2','full,late,0,5','full,loop,0,2'];
 export function reductionTrace(mode,program,probe,steps){

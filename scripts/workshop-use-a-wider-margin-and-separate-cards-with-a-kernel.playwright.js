@@ -42,7 +42,7 @@ async page=>{
    if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
    const trials=[
     [[["divider:right","run"],"狭い方の間隔 0.5"],[["divider:center","run"],"狭い方の間隔 1"]],
-    [[["scale:position","boundary:half","run"],"反対側に入った札 2枚"],[["boundary:mid","run"],"反対側に入った札 3枚"],[["scale:square","boundary:mid","run"],"反対側に入った札 0枚、目盛り２と３を変換して掛けた値 36"]],
+    [[["scale:position","boundary:half","run"],"反対側に入った札 2枚"],[["boundary:mid","run"],"反対側に入った札 3枚"],[["scale:square","boundary:mid","run"],"反対側に入った札 0枚、目盛り2と3を変換して掛けた値 36"]],
     [[["cost:light","run"],"古い札の仕分け違い 1枚、別便の札の仕分け違い 0枚"],[["cost:high","run"],"古い札の仕分け違い 0枚、別便の札の仕分け違い 2枚"]]
    ];
    const illustrated=[0];

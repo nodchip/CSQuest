@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-joined-batches",lesson="fork/join では作業を分けて始め、両方の結果が揃ってから合流します",trials=[[[["start","left","join","run"],"全体の広さ 控えが足りない"],[["right","join","run"],"全体の広さ 204"]],[[["measure","run"],"二人の控えの合計 60"],[["split","measure","run"],"二人の控えの合計 204"]],[[["test","run"],"求めた広さ 204"],[["odd","drop","test","run"],"求めた広さ 91"],[["keep","test","run"],"求めた広さ 140"],[["empty","test","run"],"求めた広さ 0"]],[[["add","run"],"計算した数 204"],[["right","add","run"],"計算した数 204"],[["subtract","run"],"計算した数 144"],[["left","subtract","run"],"計算した数 -144"]]];
+   const id="workshop-joined-batches",lesson="fork/join では作業を分けて始め、両方の結果がそろってから合流します",trials=[[[["start","left","join","run"],"全体の広さ 控えが足りない"],[["right","join","run"],"全体の広さ 204"]],[[["measure","run"],"二人の控えの合計 60"],[["split","measure","run"],"二人の控えの合計 204"]],[[["test","run"],"求めた広さ 204"],[["odd","drop","test","run"],"求めた広さ 91"],[["keep","test","run"],"求めた広さ 140"],[["empty","test","run"],"求めた広さ 0"]],[[["add","run"],"計算した数 204"],[["right","add","run"],"計算した数 204"],[["subtract","run"],"計算した数 144"],[["left","subtract","run"],"計算した数 -144"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-joined-batches.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("二人の控えを揃えてから足せば、どの区画も調べたことが分かるね。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("二人の控えをそろえてから足せば、どの区画も調べたことが分かるね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

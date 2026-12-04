@@ -19,7 +19,7 @@ export function journeyStep(s,action){
     if(action==='T'&&(!s.key||!s.guardian))return {...s,message:'塔へは鍵と守護者の突破が必要です。'};
     n.place=action;n.energy--;if(action==='K')n.key=true;if(action==='H')n.health=Math.min(2,n.health+1);
     n.status=action==='T'?'won':n.energy===0?'lost':'playing';
-    n.message=n.status==='won'?'鍵を使って塔に到着しました！':n.status==='lost'?'旅の灯りが尽きました。道を見直しましょう。':action==='K'?'祭壇で鍵を手に入れました。':action==='H'?'泉で体力を１回復しました。':action==='G'&&!n.guardian?'守護者が現れました。灯りを見ましょう。':`${journeyPlaces[action]}へ進みました。`;
+    n.message=n.status==='won'?'鍵を使って塔に到着しました！':n.status==='lost'?'旅の灯りが尽きました。道を見直しましょう。':action==='K'?'祭壇で鍵を手に入れました。':action==='H'?'泉で体力を1回復しました。':action==='G'&&!n.guardian?'守護者が現れました。灯りを見ましょう。':`${journeyPlaces[action]}へ進みました。`;
   }
   n.history.push(action);return n;
 }

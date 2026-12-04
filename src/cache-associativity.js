@@ -1,5 +1,5 @@
 export const assocLevel={id:'forge-cache-associativity',number:'795',kind:'cache-associativity',name:'巻物棚の組を選ぶ',tag:'キャッシュの連想度',title:'四つの棚で巻物を守ろう',story:'工房の精霊が、四つの棚を二通りに分けて巻物を探します。見つかるかを予想し、正しい棚へ置きましょう。'};
-export const assocModes={direct:{name:'直接対応：４組×１棚',sets:4,ways:1},two:{name:'２ウェイ：２組×２棚',sets:2,ways:2}};
+export const assocModes={direct:{name:'直接対応：4組×1棚',sets:4,ways:1},two:{name:'2ウェイ：2組×2棚',sets:2,ways:2}};
 export const assocTraces={alternating:{name:'二つの巻物を交互',blocks:[0,4,0,4,0,4,0,4]},partition:{name:'三つの巻物を偏って使用',blocks:[0,0,0,0,2,0,4,2]}};
 export function assocInitial(mode,trace){if(!Object.hasOwn(assocModes,mode)||!Object.hasOwn(assocTraces,trace))throw new RangeError('場面が不正です');const m=assocModes[mode];return {mode,trace,index:0,sets:Array.from({length:m.sets},()=>Array(m.ways).fill(null)),phase:'set',hits:0,misses:0,last:null};}
 export function assocCurrent(s){if(s.index===assocTraces[s.trace].blocks.length)return null;const block=assocTraces[s.trace].blocks[s.index],set=block%assocModes[s.mode].sets,row=s.sets[set],match=row.findIndex(x=>x?.block===block);return {block,set,hit:match!==-1,match};}

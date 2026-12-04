@@ -70,7 +70,7 @@ const dispenser=changingConditions([
     },[{link:'hall',gateway:'near'},{link:'relay',gateway:'near'},{link:'relay',gateway:'far'}],
     settings=>routePicture([delivery(settings).connected?'ok':'cut'])),
   measurement('箱は31番の頼まれごとで札を一枚出しましたが、受け取りの返事が来ません。箱を動かし直す場合と、控えを送り直す場合で、札が何枚出るか比べましょう。箱の控えが読めない場合も試します。',
-    [['policy','返事が来ないとき',{repeat:'箱をもう一度動かす',ledger:'箱の控えをたしかめる'}],
+    [['policy','返事が来ないとき',{repeat:'箱をもう一度動かす',ledger:'箱の控えを確かめる'}],
       ['known','札を出した記録',{yes:'一枚出した控えがある',unknown:'控えを読めない'}]],settings=>{
       const {count,notice}=receipt(settings);
       return [['札を出した枚数',count===null?'不明':count+'枚'],['箱が次にしたこと',notice]];

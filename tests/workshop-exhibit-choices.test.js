@@ -6,7 +6,7 @@ test('workshop-compare-two-exhibits-and-work-out-what-affects-presence compares 
   const id='workshop-compare-two-exhibits-and-work-out-what-affects-presence';
   const scenes=[
     [[["field:narrow","delay:slow","run"],"窓の外から見ているように感じた"],[["field:wide","delay:fast","run"],"部屋の中にいるように感じた"],[["delay:slow","run"],"この組み合わせでは、まだ感想を聞いていない"]],
-    [[["order:same","run"],"感想の平均 2.5 / ５、目印に届いた回数 12 / 20、早くまねる窓 感想の平均 4 / ５"],[["order:mixed","run"],"感想の平均 3 / ５、目印に届いた回数 14 / 20、早くまねる窓 感想の平均 3.5 / ５"]]
+    [[["order:same","run"],"感想の平均 2.5 / 5、目印に届いた回数 12 / 20、早くまねる窓 感想の平均 4 / 5"],[["order:mixed","run"],"感想の平均 3 / 5、目印に届いた回数 14 / 20、早くまねる窓 感想の平均 3.5 / 5"]]
   ];
   for(const [stage,scene] of scenes.entries()){
     const actions=[];

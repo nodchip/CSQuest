@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.forward.run([trials.forward.answer].flat()).plot.rows.map(r=>r[2]),["(1,1)","(1,1)","(2,0)"]);
  assert.deepEqual(trials.inverse.run([trials.inverse.answer].flat()).plot.rows.map(r=>r[2]),["(0°,90°)、(90°,−90°)","届く候補がない"]);
- assert.deepEqual(trials.grip.run([trials.grip.answer].flat()).plot.rows.map(r=>r[2]),["耐える","耐える","壺に許される１本あたり 7 を超える"]);
+ assert.deepEqual(trials.grip.run([trials.grip.answer].flat()).plot.rows.map(r=>r[2]),["耐える","耐える","壺に許される1本あたり 7 を超える"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

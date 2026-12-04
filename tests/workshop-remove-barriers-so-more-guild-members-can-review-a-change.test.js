@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=includeDifferentPeopleInTeamReview;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["横に隠れた確認を見つけられない","二つの操作名が同じで区別できない","夕方に資料を読める。昼の会議では意見を出せない"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["自分で話せる方法と資料を揃える","意見を試験条件へ反映し、反映できなかった理由も記録する","会議に参加した人数のほか、どんな条件が試されたかを調べる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["自分で話せる方法と資料をそろえる","意見を試験条件へ反映し、反映できなかった理由も記録する","会議に参加した人数のほか、どんな条件が試されたかを調べる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

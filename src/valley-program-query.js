@@ -13,9 +13,9 @@ export const hostBindCards=[
 ];
 
 export const hostLoopCards=[
- 'fetchone() を１回だけ呼び、返った束数を足す',
- '行を１件ずつ取り、終端まで各行の束数を足す',
- '行を１件ずつ取り、束数のかわりに行数を数える',
+ 'fetchone() を1回だけ呼び、返った束数を足す',
+ '行を1件ずつ取り、終端まで各行の束数を足す',
+ '行を1件ずつ取り、束数のかわりに行数を数える',
 ];
 
 export const hostFlowCards=[
@@ -39,7 +39,7 @@ export const hostCorrelationCards=[
 ];
 
 const showRows=rows=>rows.length?rows.map(row=>row.join('・')).join(' ／ '):'行なし';
-const needOne={ok:false,lines:['試す札を１枚選びましょう。']};
+const needOne={ok:false,lines:['試す札を1枚選びましょう。']};
 
 export function rowsForOrder(town,minimum){
  return stockRows.filter(row=>row[1]===town&&row[3]>=minimum).map(([id,,,quantity])=>[id,quantity]);
@@ -74,7 +74,7 @@ export function runHostBind(choice){
    return town+' 村・'+minimum+' 束以上。値 ('+args.join(', ')+') → '+
     (rows?showRows(rows):'値の個数が合わず、実行できません。');
   }),
-  '文と値は別々に渡します。１番目の ? に村番号、２番目の ? に最低の束数を結び付けます。',
+  '文と値は別々に渡します。1番目の ? に村番号、2番目の ? に最低の束数を結び付けます。',
  ]};
 }
 
@@ -88,13 +88,13 @@ export function runHostLoop(choice){
    return town+' 村・'+minimum+' 束以上。取得 '+showRows(taken)+'。計算した合計 '+total+
     (taken.length!==rows.length?'。残りの行はまだ読んでいません。':'。');
   }),
-  '行がなくなるまで繰り返し、各行の数量を加えます。行が０件なら、初期値の０が合計です。',
+  '行がなくなるまで繰り返し、各行の数量を加えます。行が0件なら、初期値の0が合計です。',
   'Python の sqlite3 ではカーソルを for で反復できます。fetchone() を使う場合は、None で終端を判定します。',
  ]};
 }
 
 export function runHostFlow(choice){
- if(choice.length!==hostFlowCards.length)return {ok:false,lines:['４つの操作を順に並べましょう。']};
+ if(choice.length!==hostFlowCards.length)return {ok:false,lines:['4つの操作を順に並べましょう。']};
  const expected=[0,1,2,3];
  const mismatch=choice.findIndex((index,step)=>index!==expected[step]);
  if(mismatch!==-1){
@@ -133,7 +133,7 @@ export function runHostCorrelation(choice,answer){
  const {sql,rows}=correlateStock(index),empty=correlateStock(index,true).rows;
  return {ok:index===answer,lines:[
   sql,
-  '４束以上がある台帳　'+showRows(rows)+'。空の台帳　'+showRows(empty)+'。',
+  '4束以上がある台帳　'+showRows(rows)+'。空の台帳　'+showRows(empty)+'。',
   '内側の SELECT が外側の村 t.id を参照すると相関します。t.id が IN の左側にだけ出る場合、内側の SELECT は外側を参照しません。',
   '村ごとに EXISTS で調べる式と、先に作った村番号の集合に入るかを調べる式は、この台帳では同じ村を返します。',
  ]};

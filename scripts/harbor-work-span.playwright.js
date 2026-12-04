@@ -40,8 +40,8 @@ async page=>{
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('cycle accepted');
    await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('ＣはＤにつながります');
-   await mustShow('Ｄの計算結果は 31');
+   await mustShow('CはDにつながります');
+   await mustShow('Dの計算結果は 31');
    const table=report.getByRole('table',{name:'仕事の始まりと終わり'});
    if(await table.getByRole('rowheader').count()!==4)throw Error('schedule row headers missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('diagram overflow');

@@ -1,4 +1,4 @@
-export const parallelVectorLevel={id:'forge-vector-add',number:'1083',kind:'parallel-vector-add',name:'八人の精霊と六組の宝石',tag:'並列ベクトル加算',title:'宝石の列を並列に足す',story:'２列の宝石を同じ位置どうしで足します。２組の精霊に役割を割り当て、列の終わりも確かめましょう。'};
+export const parallelVectorLevel={id:'forge-vector-add',number:'1083',kind:'parallel-vector-add',name:'八人の精霊と六組の宝石',tag:'並列ベクトル加算',title:'宝石の列を並列に足す',story:'2列の宝石を同じ位置どうしで足します。2組の精霊に役割を割り当て、列の終わりも確かめましょう。'};
 export const vectorLeft=[1,2,4,3,5,7];
 export const vectorRight=[2,4,1,5,2,3];
 export const vectorKeys=Array.from({length:2},(_,b)=>Array.from({length:4},(_,l)=>`${b}:${l}`)).flat();

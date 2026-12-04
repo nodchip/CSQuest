@@ -3,7 +3,7 @@ import {changingConditions,measurement,playEvents} from './workshop-measurements
 
 const building={
   prompt:'東の書庫にする範囲を空けて記そう。それから棚を整えて本に名前を付け、工房の扉につなぎましょう。',
-  controls:{reserve:'東半分を取り置く',arrange:'東に棚と本の名札を揃える',connect:'扉から東の書庫へ道を通す',reset:'はじめに戻す'},
+  controls:{reserve:'東半分を取り置く',arrange:'東に棚と本の名札をそろえる',connect:'扉から東の書庫へ道を通す',reset:'はじめに戻す'},
   start:()=>({step:0}),
   send(s,a){
     if(a==='reset')return {step:0,note:'どの範囲もまだ取り置いていません。'};

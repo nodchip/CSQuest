@@ -11,7 +11,7 @@ export function confidentialReplay(id,history){
    if(!s.signatureChecked)throw new RangeError('先に証拠の署名を検証しましょう');if(!c.signature)throw new RangeError('署名が無効なため内容を信用できません');if(s.checked.includes(action))throw new RangeError('この項目は確認済みです');s.checked.push(action);continue;
   }
   if(action==='release'||action==='hold'){
-   if(!s.signatureChecked)throw new RangeError('先に証拠の署名を検証しましょう');if(c.signature&&s.checked.length!==4)throw new RangeError('署名が有効なら４項目を確かめましょう');
+   if(!s.signatureChecked)throw new RangeError('先に証拠の署名を検証しましょう');if(c.signature&&s.checked.length!==4)throw new RangeError('署名が有効なら4項目を確かめましょう');
    const release=c.signature&&Object.keys(confidentialClaims).every(k=>c[k]);if((action==='release')!==release)throw new RangeError(release?'すべての条件に一致しています。許可を検討しましょう':'確認できない条件があります。秘密を渡せません');s.decision=action;continue;
   }
   throw new RangeError('証拠の操作が不正です');

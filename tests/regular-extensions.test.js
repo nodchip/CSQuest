@@ -11,7 +11,7 @@ test('後方参照の一致を同じ長さの前半と後半の比較と照合�
  for(const word of backrefWords){const half=word.length/2;assert.equal(backrefMatch(word),Number.isInteger(half)&&word.slice(0,half)===word.slice(half));}
  for(let i=0;i<6;i++)for(let j=0;j<6;j++){const prefix='a'.repeat(i)+'b',other='a'.repeat(j)+'b',same=prefix+prefix,different=other+prefix;const isSquare=w=>w.length%2===0&&w.slice(0,w.length/2)===w.slice(w.length/2);assert.equal(isSquare(same),true);assert.equal(isSquare(different),i===j);}
 });
-test('３条件と４観察と振り返りを検査して復元する',()=>{
+test('3条件と4観察と振り返りを検査して復元する',()=>{
  const s=createRegularExtensions();for(const id of Object.keys(formalCases))s.trials[id]={group:'either',repeat:'star',tail:formalCases[id].suffix,checked:true};s.seen=[...backrefRequired];s.answer='extension';assert.equal(regularExtensionsComplete(s),false);s.checked=true;assert.equal(regularExtensionsComplete(s),true);
  const r=restoreRegularExtensions(s);r.trials.all.tail='a';assert.equal(s.trials.all.tail,'none');
  for(const p of [{selected:'bad'},{word:6},{seen:[0,0]},{answer:'bad'},{checked:1},{trials:{...s.trials,all:{group:'bad',repeat:'one',tail:'none',checked:true}}}])assert.throws(()=>restoreRegularExtensions({...s,...p}),RangeError);

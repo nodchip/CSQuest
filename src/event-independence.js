@@ -1,4 +1,4 @@
-export const eventIndependenceLevel={id:'village-event-independence',number:'430',kind:'event-independence',name:'晴れの日と鐘の印',tag:'事象の独立と条件付き確率',title:'二つの印を比べよう',story:'村には晴れと鐘の記録を表す８枚の札があります。晴れと分かったとき、鐘の割合が変わるか調べましょう。'};
+export const eventIndependenceLevel={id:'village-event-independence',number:'430',kind:'event-independence',name:'晴れの日と鐘の印',tag:'事象の独立と条件付き確率',title:'二つの印を比べよう',story:'村には晴れと鐘の記録を表す8枚の札があります。晴れと分かったとき、鐘の割合が変わるか調べましょう。'};
 export const eventCases={balanced:{name:'印の配置 A',overlap:2},linked:{name:'印の配置 B',overlap:3},disjoint:{name:'印の配置 C',overlap:0}};
 export function eventCards(id){if(!Object.hasOwn(eventCases,id))throw new RangeError('場面が不正です');const overlap=eventCases[id].overlap;return Array.from({length:8},(_,i)=>({sun:i<4,bell:i<overlap||i>=4&&i<8-overlap}));}
 export function eventIntersection(id){return eventCards(id).flatMap((c,i)=>c.sun&&c.bell?[i]:[]);}

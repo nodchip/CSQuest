@@ -29,7 +29,7 @@ const oneSeat=measurement('渡し舟にはあと一席しかありません。�
  },[{lists:'shared',request:'one'},{lists:'separate',request:'two'},{lists:'shared',request:'two'}]);
 const accountable=measurement('広場に来られない人から、前の予約を取り消してほしいと頼まれました。次の職人が理由と結果を見直せるよう、どの係が控えるか考えよう。',
  [['desk','予約を取り消す方法',{person:'聞いた人にその場で直してもらう',keeper:'共通の控えを直せる舟の係に知らせる',help:'舟の係と窓口を決め、変更の理由と後で読む日も残す'}]],({desk})=>[
-  ['前の予約が残っているか',desk==='person'?'広場の控えだけ直り、舟の控えに残った':'舟の台帳と窓口の控えで揃った'],
+  ['前の予約が残っているか',desk==='person'?'広場の控えだけ直り、舟の控えに残った':'舟の台帳と窓口の控えでそろった'],
   ['数日後に見直すときの手がかり',desk==='help'?'だれがいつ、何を直し、いつ見直すか分かる':'いつ誰が改めて確認するかは分からない']
  ],[{desk:'person'},{desk:'keeper'},{desk:'help'}]);
 

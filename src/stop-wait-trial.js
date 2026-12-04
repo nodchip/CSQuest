@@ -2,9 +2,9 @@ const first=7;
 const last=8;
 const cases=[
  {title:'障害なし'},
- {title:'８番の最初の送信が消える',dataLost:8},
- {title:'７番の最初の確認が消える',ackLost:7},
- {title:'８番が消えた直後に古い７番の確認が届く',dataLost:8,staleAck:7}
+ {title:'8番の最初の送信が消える',dataLost:8},
+ {title:'7番の最初の確認が消える',ackLost:7},
+ {title:'8番が消えた直後に古い7番の確認が届く',dataLost:8,staleAck:7}
 ];
 
 function runCase(sender,receiver,trial){

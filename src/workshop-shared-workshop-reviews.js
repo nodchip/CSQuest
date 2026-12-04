@@ -58,7 +58,7 @@ const access=measurement('道を案内する台には、道の様子と、旅人
     return [['道の案内','作れる'],['相談の内容が控えに残るか',readsStory?'含まれる場合がある':'相談の帳面は使っていない'],
       ['案内を開ける人',actor==='public'?'広間の利用者':'係']];
   },[{ledger:'everything',actor:'workers'},{ledger:'everything',actor:'public'},{ledger:'routes',actor:'public'}]);
-const intervention=measurement('橋が閉まったという便が来たとき、台は開いているという案内を掲示しようとしました。係が間に合う段取りと、あとで確かめられる記録を揃えよう。',
+const intervention=measurement('橋が閉まったという便が来たとき、台は開いているという案内を掲示しようとしました。係が間に合う段取りと、あとで確かめられる記録をそろえよう。',
   [['timing','係の確認が入る時点',{late:'掲示してから知らせる',before:'掲示する前に確認する'}],
    ['response','係が使える手段',{see:'読むだけ',modify:'止めて原簿を照合し、理由を残す'}]],({timing,response})=>{
     const guard=response==='modify';

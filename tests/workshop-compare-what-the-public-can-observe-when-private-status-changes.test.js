@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=ferryNoninterference;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["８時05分","８時00分"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["８時00分、８時05分","８時00分、８時05分","この二つの時刻の可能性。頻度は調べていない"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["8時05分","8時00分"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["8時00分、8時05分","8時00分、8時05分","この二つの時刻の可能性。頻度は調べていない"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -1,6 +1,6 @@
 export const playBreakLevel={id:'guild-play-break',number:'398',kind:'play-break',name:'休める冒険の設計',tag:'ゲーム設計と遊ぶ人の選択',title:'冒険を休めるようにしよう',story:'ギルドの訓練用ゲームで、旅人が途中で休みたいときの表示と進捗を比べましょう。'};
 export const breakDesigns={deadline:'制限時間と固定の通知',flexible:'中断保存と選べる通知'};
-export const breakActions={rest:'ここで休む',play:'もう１回遊ぶ'};
+export const breakActions={rest:'ここで休む',play:'もう1回遊ぶ'};
 export function playBreakOutcome(design,action){if(!Object.hasOwn(breakDesigns,design)||!Object.hasOwn(breakActions,action))throw new RangeError('条件が不正です');return {progress:action==='play'?4:design==='deadline'?0:3,reminder:design==='deadline'?'固定':'選べる'};}
 export function createPlayBreak(){return {design:'deadline',action:'rest',observed:[],answer:null,checked:false};}
 export function observePlayBreak(s){const key=`${s.design}:${s.action}`;return {...s,observed:s.observed.includes(key)?[...s.observed]:[...s.observed,key],checked:false};}

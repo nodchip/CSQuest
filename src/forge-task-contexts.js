@@ -8,15 +8,15 @@ export const waitingTaskCards=['A を材料待ちに移し、B を次に動か�
 export const sliceTaskCards=['材料を待っている A を先に動かす','B を実行待ちの末尾に戻し、C を次に動かす','B の作業を完了として記録する'];
 export const wakeTaskCards=['材料が届いたら A の作業も完了とする','A を材料待ちから実行待ちの末尾に移す','A は材料待ちのまま、C が終わるまで通知を調べない'];
 export const contextRestoreCards=['保存した記録を使わず、A を最初から動かす','A の次の命令番号とレジスタの値を復元する','今の B の命令番号とレジスタを A のものとして使う'];
-export const protectedPageCards=['番号が同じなので、B も７を読む','別々の番地表で B は別の枠につながり、０を読む','B が読むごとに A の枠を勝手に選んでよい'];
-export const threadPurposeCards=['同じプロセスの２つのスレッドで記録を使う','別々のプロセスにし、記録は交換しない','別々のプロセスで、必要な値だけをメッセージで送る'];
+export const protectedPageCards=['番号が同じなので、B も7を読む','別々の番地表で B は別の枠につながり、0を読む','B が読むごとに A の枠を勝手に選んでよい'];
+export const threadPurposeCards=['同じプロセスの2つのスレッドで記録を使う','別々のプロセスにし、記録は交換しない','別々のプロセスで、必要な値だけをメッセージで送る'];
 export const schedulerRoleCards=[
  '長期が受付、短期が実行、中期が退避と復帰、I/O が装置への要求を選ぶ',
  '長期が実行、短期が退避と復帰、中期が装置への要求、I/O が受付を選ぶ',
  '長期が装置への要求、短期が受付、中期が実行、I/O が退避と復帰を選ぶ',
 ];
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 const joinIds=ids=>ids.join('・')||'なし';
 
 export function taskQueueSnapshots(){
@@ -83,8 +83,8 @@ export function runForgeProtectedPages(choice){
  if(choice.length!==1)return oneCard;
  const [separate,shared]=forgeTaskMemory();
  return {ok:choice[0]===1,lines:[
-  '別々に割り当てたとき。A の頁０は物理枠 '+separate.aFrame+'、B の頁０は物理枠 '+separate.bFrame+
-   '。A が７を書いても、B が読む値は '+separate.value+'。',
+  '別々に割り当てたとき。A の頁0は物理枠 '+separate.aFrame+'、B の頁0は物理枠 '+separate.bFrame+
+   '。A が7を書いても、B が読む値は '+separate.value+'。',
   'OS が同じ物理枠 '+shared.aFrame+' を共有させたとき。B が読む値は '+shared.value+'。',
   '保護された番地表がプロセスごとにあるので、同じ頁番号でも枠は別にできます。同じプロセスのスレッド同士は番地空間を共有します。',
  ]};

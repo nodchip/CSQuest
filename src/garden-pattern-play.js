@@ -70,12 +70,12 @@ function samplePicture(restored){
  }
  return {width,height,pixels,caption:'左は元の絵。右は選んだ枚数の控えから戻した絵。'};
 }
-const cards=measurement('八枚の絵には一枚ずつ12マスあります。濃さの変わり方を一つ、二つ、三つと控えに残し、戻した絵のずれを調べよう。ずれを１以下にしながら、控えの数を減らしたいの。',
+const cards=measurement('八枚の絵には一枚ずつ12マスあります。濃さの変わり方を一つ、二つ、三つと控えに残し、戻した絵のずれを調べよう。ずれを1以下にしながら、控えの数を減らしたいの。',
  [['keep','残す控え',{one:'一枚分',two:'二枚分',three:'三枚分'}]],
  ({keep})=>{
   const count={one:1,two:2,three:3}[keep],result=compressImageSamples(count);
   return [['一枚の絵の控え',count+'枚'],['戻した絵のずれ',result.errors[0]],
-   ['ずれを１以下にできたか',result.errors.every(error=>error<=1)?'できた':'まだ大きい']];
+   ['ずれを1以下にできたか',result.errors.every(error=>error<=1)?'できた':'まだ大きい']];
  },[{keep:'one'},{keep:'two'},{keep:'three'}],({keep})=>samplePicture(compressImageSamples({one:1,two:2,three:3}[keep]).restored[0]));
 export const gardenPatternPlay={
  'garden-compress-patterns':changingConditions([stretch,directions,preserve,center,line,cards]),

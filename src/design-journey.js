@@ -17,7 +17,7 @@ export function designJourneyAct(s,action){
  else if(s.place==='workshop'&&action.startsWith('design:')&&Object.hasOwn(designVariants,action.slice(7))){n.variant=action.slice(7);n.oldReport=null;n.newReport=null;message='設計を選びました。現在と変更後を試し直しましょう。';}
  else if(s.place==='workshop'&&(action==='test:old'||action==='test:new')){
   const changed=action==='test:new',report=designSuite(s.variant,changed);n[changed?'newReport':'oldReport']=report;const failures=report.filter(r=>!r.pass).length;
-  message=failures?`${failures} 件が約束と違います。料金、在庫や両方の受付を見直しましょう。`:'７つの試験では約束どおりです。他の入力の正しさまでは保証しません。';
+  message=failures?`${failures} 件が約束と違います。料金、在庫や両方の受付を見直しましょう。`:'7つの試験では約束どおりです。他の入力の正しさまでは保証しません。';
  }
  else if(s.place==='desk'&&action.startsWith('mig:')){
   const a=action.slice(4);if(!['survey','addNew','screen','desk','traveler','removeOld','restoreOld','test'].includes(a))return {ok:false,message:'引継ぎの操作を確認しましょう。'};

@@ -59,7 +59,7 @@ function timingFigure({method,phase}){
   },
  };
 }
-const repetition = measurement('一枚の札を探す時間は、時計に差が出ないことがあります。札をまとめて探すことと、棚を揃える時間を入れるかを選び、測る範囲を変えよう。',
+const repetition = measurement('一枚の札を探す時間は、時計に差が出ないことがあります。札をまとめて探すことと、棚をそろえる時間を入れるかを選び、測る範囲を変えよう。',
  [['method','測る札の枚数',Object.fromEntries(Object.entries(bench).map(([name,{label}])=>[name,label]))],
   ['phase','棚を用意する時間',{include:'棚をそろえ始めてから測る',separate:'棚をそろえた後に計る'}]],
  ({method,phase})=>[

@@ -11,7 +11,7 @@ test('札番号・参照先・必須欄・束数・組の一意性を別々に�
  assert.deepEqual(probeStockSchema([0,1,2,4]).probes.slice(5,7).map(({error})=>error),['','']);
 });
 
-test('INSERT は０束の札を保存し、未知の村と重複を拒否する',()=>{
+test('INSERT は0束の札を保存し、未知の村と重複を拒否する',()=>{
  assert.deepEqual([0,1,2].map(index=>stockInsert(index).rows.length),[3,4,3]);
  assert.deepEqual(stockInsert(1).rows.at(-1),['S4','B','sage',0]);
 });
@@ -36,7 +36,7 @@ test('束数の変更時だけ OLD と NEW を記録し、削除時は OLD を�
  assert.deepEqual(stockDeleteTrigger(0).rows.map(row=>row[0]),['S1','S3']);
 });
 
-test('６段階の判定と試行は、それぞれ未選択を拒否する',()=>{
+test('6段階の判定と試行は、それぞれ未選択を拒否する',()=>{
  const id='valley-schema-cards',steps=newEntrances[id].scenarios;
  const trials=[runSchemaCards,runStockInsert,runStockUpdate,runStockCondition,runStockQuantityTrigger,runStockDeleteTrigger];
  assert.equal(steps.length,trials.length);

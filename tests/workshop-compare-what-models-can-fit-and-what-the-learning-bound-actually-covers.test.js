@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopLearningTheoryBound;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.capacity.run([trials.capacity.answer].flat()).plot.rows.map(r=>r[2]),["表せない","両端を含める区間は中央も含む"]);
- assert.deepEqual(trials.bound.run([trials.bound.answer].flat()).plot.rows.map(r=>r[2]),["16×0.9²⁰。１を超える","16×0.9¹⁰⁰。約0.000425"]);
+ assert.deepEqual(trials.bound.run([trials.bound.answer].flat()).plot.rows.map(r=>r[2]),["16×0.9²⁰。1を超える","16×0.9¹⁰⁰。約0.000425"]);
  assert.deepEqual(trials.trade.run([trials.trade.answer].flat()).plot.rows.map(r=>r[2]),["新しい用途に近いデータでも試す","候補の範囲、最初に決めた評価","使う構造、手順と試験での性能"]);
 });
 

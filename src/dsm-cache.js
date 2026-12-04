@@ -5,9 +5,9 @@ const plans={delayed:['write','read','invalidate','read'],synchronous:['start','
 export function dsmInitial(id){if(!Object.hasOwn(dsmCases,id))throw new RangeError('不正な場面');return {id,index:0,home:0,cache:0,pending:false,complete:false,reads:[],message:'まず場面の手順を確認しましょう。'};}
 function apply(s,action){if(action!==plans[s.id][s.index])throw new RangeError('操作順が不正です');
  if(action==='start'){s.pending=true;s.message='書込みは開始しましたが、まだ完了していません。';}
- if(action==='write'){s.home=1;s.complete=true;s.message='元の記録が１になりました。手元の写しはまだ０です。';}
+ if(action==='write'){s.home=1;s.complete=true;s.message='元の記録が1になりました。手元の写しはまだ0です。';}
  if(action==='invalidate'){s.cache=null;s.message='手元の写しを無効にしました。次の読取りは元の記録を取得します。';}
- if(action==='finish'){s.home=1;s.pending=false;s.complete=true;s.message='無効化を待ってから元の記録を１にし、書込みを完了しました。';}
+ if(action==='finish'){s.home=1;s.pending=false;s.complete=true;s.message='無効化を待ってから元の記録を1にし、書込みを完了しました。';}
  if(action==='read'){if(s.cache===null)s.cache=s.home;s.reads.push({value:s.cache,afterCompletion:s.complete});s.message=`読み取った値は ${s.cache}。${s.complete?'書込み完了後':'書込み完了前'}の読取りです。`;}
  s.index++;return s;}
 export function dsmReplay(id,history){if(!Array.isArray(history)||history.length>5)throw new RangeError('不正な履歴');const s=dsmInitial(id);for(const action of history)apply(s,action);return s;}

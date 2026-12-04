@@ -29,7 +29,7 @@ export function initiativeAct(s,action){
   else {const key=`${s.mode}:${s.closed?'closed':'open'}`;if(!n.seen.includes(key))n.seen.push(key);if(s.mode==='mixed'&&!n.mixedSources.includes(s.plan.source))n.mixedSources.push(s.plan.source);message='通れる道で村へ到着しました。';}
  }
  else if(['answer:shared','answer:auto','answer:human'].includes(action)){n.answer=action.slice(7);message='振り返りの答えを選びました。';}
- else if(action==='check'){n.checked=true;message='６条件、途中の閉鎖と答えを確認しました。';}
+ else if(action==='check'){n.checked=true;message='6条件、途中の閉鎖と答えを確認しました。';}
  else return {ok:false,message:'進め方と操作を確認しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }

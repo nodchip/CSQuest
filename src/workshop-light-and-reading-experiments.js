@@ -67,12 +67,12 @@ const seeing = changingConditions([
     },[{lens:'fit',screen:'ready'},{lens:'weak',screen:'ready'},{lens:'fit',screen:'off'}],({lens,screen})=>eyePicture(lens,screen)),
   measurement('「橋」の字を、薄い紙と夜色の板に描きます。同じ灰色の字を、小さく描いた場合と大きくした場合で見比べよう。大きさを変えたとき、背景との明暗の比も変わるかな。',
     [board,['size','橋の字',{small:'小さく描く',large:'大きく描く'}]],
-    ({board,size})=>[['字の目盛り',size==='large'?66:30],['字と背景の明暗の比',number(contrast('pale',board))+'対１']],
+    ({board,size})=>[['字の目盛り',size==='large'?66:30],['字と背景の明暗の比',number(contrast('pale',board))+'対1']],
     [{board:'cream',size:'small'},{board:'cream',size:'large'},{board:'night',size:'large'}],
     ({board,size})=>wordPicture('pale',board,size)),
-  measurement('今度は赤と青の字です。白を１とした明るさの目安と、実際に使う板との明暗の比を比べよう。薄い紙と夜色の板では、どちらの色の差が大きいかな。',
+  measurement('今度は赤と青の字です。白を1とした明るさの目安と、実際に使う板との明暗の比を比べよう。薄い紙と夜色の板では、どちらの色の差が大きいかな。',
     [['mark','字の色',{red:'赤い墨',blue:'青い墨'}],board],
-    ({mark,board})=>[['白を１とした字の明るさ',number(light(mark),4)],['字と背景の明暗の比',number(contrast(mark,board))+'対１']],
+    ({mark,board})=>[['白を1とした字の明るさ',number(light(mark),4)],['字と背景の明暗の比',number(contrast(mark,board))+'対1']],
     [{mark:'red',board:'cream'},{mark:'blue',board:'cream'},{mark:'red',board:'night'},{mark:'blue',board:'night'}],
     ({mark,board})=>wordPicture(mark,board,'large')),
 ]);
@@ -120,7 +120,7 @@ function testTrial(order) {
   return ['full','cut'].map(view=>{
     const time = pairs.reduce((total,{row,cutFirst})=>total+row[view]-(cutFirst===(view==='full')?4:0),0)/pairs.length;
     const correct = pairs.filter(({row})=>row[view+'Right']).length;
-    return [view==='full'?'０からの図':'45からの図',correct+' / '+pairs.length+'人が正答、平均'+time+'拍'];
+    return [view==='full'?'0からの図':'45からの図',correct+' / '+pairs.length+'人が正答、平均'+time+'拍'];
   });
 }
 const trialOrder = ['order','図を読む順',{same:'全員が同じ順',balanced:'半数は逆の順'}];
@@ -130,12 +130,12 @@ const reports = changingConditions([
       [['各日の箱の数',daily.join('、')],purpose==='worker' ? ['一番少ない日',daily.indexOf(Math.min(...daily))+1+'日目'] :
         ['最初の日からの変化',(daily.at(-1)-daily[0])+'箱増えた']],
     [{purpose:'worker'},{purpose:'neighbor'},{purpose:'festival'}],({purpose})=>purpose==='neighbor'?storagePicture(0):stockHistory(purpose==='festival')),
-  measurement('西には48箱、東には50箱あります。棒の始まりを０か45にして描こう。倉の箱の比と、図で伸びている部分の長さの比を見比べます。箱そのものは動かしません。',
-    [['start','棒が始まる目盛り',{0:'０から',45:'45から'}]],
+  measurement('西には48箱、東には50箱あります。棒の始まりを0か45にして描こう。倉の箱の比と、図で伸びている部分の長さの比を見比べます。箱そのものは動かしません。',
+    [['start','棒が始まる目盛り',{0:'0から',45:'45から'}]],
     ({start})=>{const lengths=stores.map(([,value])=>value-Number(start));return [['示す箱の数','西48箱、東50箱'],['棒の長さ',lengths.join('と')],
       ['東の棒は西の何倍か',number(lengths[1]/lengths[0])+'倍']];},
     [{start:0},{start:45}],({start})=>storagePicture(start)),
-  measurement('四人の読み手を想定した練習をします。同じ「西と東は何箱違うか」という問いを二枚の図で読みます。同じ問いを二度読むと、慣れて二度目が４拍早くなるとします。全員が同じ順の場合と、半数が逆の順の場合で、正答数と時間を集計しよう。',
+  measurement('四人の読み手を想定した練習をします。同じ「西と東は何箱違うか」という問いを二枚の図で読みます。同じ問いを二度読むと、慣れて二度目が4拍早くなるとします。全員が同じ順の場合と、半数が逆の順の場合で、正答数と時間を集計しよう。',
     [trialOrder],({order})=>testTrial(order),[{order:'same'},{order:'balanced'}]),
   measurement('読み手に渡す報告を作ります。箱の差を読んだ試験の結果と、箱が減った日を探す報告の両方を開こう。試したことと、次に試すことを分けて書きます。',
     [['task','報告に書く問い',{difference:'東西の箱の差',trend:'箱が少ない日'}]],

@@ -1,4 +1,4 @@
-export const safetyConditionsLevel={id:'castle-safety-conditions',number:'1076',kind:'safety-conditions',name:'水門の三つの安全条件',tag:'安全重視システムと試験',title:'水門が開く条件を確かめる',story:'水門は開門要求、水位が安全、センサーが有効の３条件を確認します。条件を変えて門を試し、不具合を直しましょう。'};
+export const safetyConditionsLevel={id:'castle-safety-conditions',number:'1076',kind:'safety-conditions',name:'水門の三つの安全条件',tag:'安全重視システムと試験',title:'水門が開く条件を確かめる',story:'水門は開門要求、水位が安全、センサーが有効の3条件を確認します。条件を変えて門を試し、不具合を直しましょう。'};
 export const safetyCases={good:'正しい門',sensor:'有効確認を飛ばす門',level:'水位確認を飛ばす門',stuck:'常に開く門'};
 export const safetyBaseMasks=[7,6,5,3];
 export function safetyOutput(id,mask,repaired=false){

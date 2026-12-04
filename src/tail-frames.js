@@ -1,6 +1,6 @@
-export const tailFramesLevel={id:'workshop-tail-frames',number:'784',kind:'tail-frames',name:'枠を重ねる階段と末尾の道',tag:'末尾呼出しと呼出し枠',title:'階段の合計と枠の数を比べよう',story:'精霊は１から３までの灯を足します。戻ってから足す方法と、先に合計を運ぶ方法で呼出し枠をたどりましょう。'};
+export const tailFramesLevel={id:'workshop-tail-frames',number:'784',kind:'tail-frames',name:'枠を重ねる階段と末尾の道',tag:'末尾呼出しと呼出し枠',title:'階段の合計と枠の数を比べよう',story:'精霊は1から3までの灯を足します。戻ってから足す方法と、先に合計を運ぶ方法で呼出し枠をたどりましょう。'};
 export const tailModes={ordinary:'戻ってから足す',tailStack:'先に足す・枠を積む',tailReuse:'先に足す・枠を再利用'};
-export const tailActions={call:'新しい枠で呼ぶ',replace:'今の枠を再利用して呼ぶ',base:'０の答えを返す',add:'戻った答えに今の数を足す',return:'戻った答えをそのまま返す'};
+export const tailActions={call:'新しい枠で呼ぶ',replace:'今の枠を再利用して呼ぶ',base:'0の答えを返す',add:'戻った答えに今の数を足す',return:'戻った答えをそのまま返す'};
 export function tailInitial(mode,n=3){if(!Object.hasOwn(tailModes,mode)||!Number.isInteger(n)||n<0||n>8)throw new RangeError('場面が不正です');return {mode,stack:[{n,acc:0,phase:'enter'}],peak:1,result:null};}
 export function tailExpected(s){const f=s.stack.at(-1);if(!f)return null;if(f.phase==='enter')return f.n===0?'base':s.mode==='tailReuse'?'replace':'call';if(f.phase==='add')return 'add';if(f.phase==='return')return 'return';throw new RangeError('枠の状態が不正です');}
 export function tailExecute(s,action){if(!action||action!==tailExpected(s))throw new RangeError('今の枠と残る仕事を確かめましょう');const f=s.stack.at(-1);const send=value=>{s.stack.pop();const parent=s.stack.at(-1);if(!parent){s.result=value;return;}if(parent.phase!=='waiting')throw new RangeError('戻り先が不正です');parent.child=value;parent.phase=s.mode==='ordinary'?'add':'return';};

@@ -4,7 +4,7 @@ export const stringCases={
   {input:'港||森',goal:'区切り「|」で分け、空欄を残して [港, 空欄, 森] にする。',wanted:['split']}
  ],
  replace:[
-  {input:'赤・赤',goal:'「赤」を左から最初の１つだけ「青」に替え、青・赤 にする。',wanted:['first']},
+  {input:'赤・赤',goal:'左から最初の「赤」だけを「青」に替え、青・赤にします。',wanted:['first']},
   {input:'赤・赤',goal:'「赤」をすべて「青」に替え、青・青 にする。',wanted:['all']},
   {input:'森・港',goal:'「赤」をすべて「青」に替えた結果を確かめる。',wanted:['all']}
  ],

@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=pointerCardPressFlow;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.gesture.run([trials.gesture.answer].flat()).plot.rows.map(r=>r[2]),["+10 CSS画素","+55 CSS画素","縦の絶対値より横が大きい"]);
- assert.deepEqual(trials.cancel.run([trials.cancel.answer].flat()).plot.rows.map(r=>r[2]),["まだ札は変えない","規則を満たすときだけ札を変える","触れた状態を片付ける"]);
+ assert.deepEqual(trials.cancel.run([trials.cancel.answer].flat()).plot.rows.map(r=>r[2]),["まだ札は変えない","規則を満たすときだけ札を変える","触れた状態を片づける"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

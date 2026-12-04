@@ -1,5 +1,5 @@
 export const cookLevel={id:'archive-cook-tableau',number:'867',kind:'cook-tableau',name:'計算の記録を論理の門へ',tag:'Cook–Levin の定理',title:'計算の記録を条件に変えよう',story:'書庫の精霊は、分かれ道のある計算を論理の門に写します。受理できる道があるときだけ、すべての条件が満たされるか調べましょう。'};
-export const cookCases={pass:{name:'入力１・受理条件あり',input:1,goal:true},block:{name:'入力０・受理条件あり',input:0,goal:true},noGoal:{name:'入力０・受理条件なし',input:0,goal:false}};
+export const cookCases={pass:{name:'入力1・受理条件あり',input:1,goal:true},block:{name:'入力0・受理条件あり',input:0,goal:true},noGoal:{name:'入力0・受理条件なし',input:0,goal:false}};
 export const cookBits=[['X',8],['C',4],['A',2],['R',1]];
 export function cookEvaluate(id,mask){
  if(!Object.hasOwn(cookCases,id)||!Number.isInteger(mask)||mask<0||mask>15)throw new RangeError('条件が不正です。');

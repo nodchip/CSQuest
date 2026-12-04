@@ -1,4 +1,4 @@
-export const learningAssumptionsLevel={id:'archive-learning-assumptions',number:'706',kind:'learning-assumptions',name:'見えない札と学びの仮定',tag:'学習と仮定・No Free Lunch',title:'手本だけで未来を決められる？',story:'精霊は三つの札のうち二つだけ色を知っています。見えない札を予測する２つの方針と、世界に置く仮定を比べましょう。'};
+export const learningAssumptionsLevel={id:'archive-learning-assumptions',number:'706',kind:'learning-assumptions',name:'見えない札と学びの仮定',tag:'学習と仮定・No Free Lunch',title:'手本だけで未来を決められる？',story:'精霊は三つの札のうち二つだけ色を知っています。見えない札を予測する2つの方針と、世界に置く仮定を比べましょう。'};
 export function learningAssumptionsResult(first,second,assumption,rule){
  if(![0,1].includes(first)||![0,1].includes(second)||!['any','same','opposite'].includes(assumption)||!['same','opposite'].includes(rule))throw new RangeError('条件が不正です。');
  const prediction=rule==='same'?first:1-first,possible=assumption==='any'?[0,1]:[assumption==='same'?first:1-first],worlds=possible.map(hidden=>({first,second,hidden,prediction,correct:hidden===prediction}));

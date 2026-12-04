@@ -1,8 +1,8 @@
 import {deepTrain,deepForward} from './deep-features.js';
 export const featureTransferLevel={id:'archive-feature-transfer',number:'1029',kind:'feature-transfer',name:'鑑定鏡の知識を運ぶ',tag:'固定特徴と転移',title:'覚えた特徴を別の依頼へ',story:'鑑定士は以前の二層の鏡を別の依頼にも使います。元の印と鏡の特徴を比べ、どの記録が近いか調べましょう。'};
-export const transferViews={raw:'元の２つの印',initial:'訓練前の鏡',trained:'訓練後の鏡'};
-export const transferTasks={xor:'２つの印が異なるか',first:'横の印が１か'};
-export const transferTests={t01:{name:'横０・縦１',input:[0,1]},t11:{name:'横１・縦１',input:[1,1]}};
+export const transferViews={raw:'元の2つの印',initial:'訓練前の鏡',trained:'訓練後の鏡'};
+export const transferTasks={xor:'2つの印が異なるか',first:'横の印が1か'};
+export const transferTests={t01:{name:'横0・縦1',input:[0,1]},t11:{name:'横1・縦1',input:[1,1]}};
 const trainInputs=[[0,0],[1,0]];
 const label=(task,input)=>task==='xor'?input[0]^input[1]:input[0];
 const memo={};

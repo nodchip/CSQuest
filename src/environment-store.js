@@ -1,5 +1,5 @@
 export const envStoreLevel={id:'workshop-environment-store',number:'791',kind:'environment-store',name:'名前の札と二つの箱',tag:'環境・ストア・左辺値',title:'同じ名前と同じ箱を見分けよう',story:'工房の精霊は名前の札から箱を探します。内側の同名の札と、同じ箱を指す別名を使って更新を確かめましょう。'};
-export const envStoreActions={enter:'内側の部屋へ入る','loc:A':'箱Ａを選ぶ','loc:B':'箱Ｂを選ぶ','loc:none':'書換え先はない','write:9':'選んだ箱に９を書く','read:2':'Ｙの値は２','read:4':'Ｙの値は４',leave:'内側の部屋を出る','write:4':'選んだ箱に４を書く',reject:'定数への書込みを断る'};
+export const envStoreActions={enter:'内側の部屋へ入る','loc:A':'箱Aを選ぶ','loc:B':'箱Bを選ぶ','loc:none':'書換え先はない','write:9':'選んだ箱に9を書く','read:2':'Yの値は2','read:4':'Yの値は4',leave:'内側の部屋を出る','write:4':'選んだ箱に4を書く',reject:'定数への書込みを断る'};
 export function envStoreInitial(){return {stage:0,inner:false,store:{A:2},target:null};}
 export function envStoreBinding(s,name){if(name==='X')return {loc:s.inner?'B':'A'};if(name==='Y')return {loc:'A'};if(name==='C')return {value:5};throw new RangeError('名前が不正です');}
 export function envStoreExpected(s){switch(s.stage){case 0:return 'enter';case 1:return `loc:${envStoreBinding(s,'X').loc}`;case 2:return 'write:9';case 3:return `read:${s.store[envStoreBinding(s,'Y').loc]}`;case 4:return 'leave';case 5:return `loc:${envStoreBinding(s,'X').loc}`;case 6:return 'write:4';case 7:return `read:${s.store[envStoreBinding(s,'Y').loc]}`;case 8:return 'loc:none';case 9:return 'reject';default:return null;}}

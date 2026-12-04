@@ -1,5 +1,5 @@
 export const imitationRoomLevel={id:'guild-imitation-room',number:'686',kind:'imitation-room',name:'幕の向こうの対話',tag:'チューリングテスト・中国語の部屋',title:'対話と理解の違いを考えよう',story:'ギルドの記録係が二人の返答を幕の向こうに隠しました。対話の記録と記号の部屋を調べ、何が分かり、何が議論に残るか考えましょう。'};
-export const imitationPrompts={festival:{label:'祭りを尋ねる',a:'屋台の灯りを見るのが楽しみです。',b:'灯りと音楽がある祭りが好きです。'},number:{label:'２と３の合計を尋ねる',a:'５です。',b:'５です。'},rain:{label:'雨の日の支度を尋ねる',a:'外なら傘を持って行きます。',b:'濡れないように傘を用意します。'}};
+export const imitationPrompts={festival:{label:'祭りを尋ねる',a:'屋台の灯りを見るのが楽しみです。',b:'灯りと音楽がある祭りが好きです。'},number:{label:'2と3の合計を尋ねる',a:'5です。',b:'5です。'},rain:{label:'雨の日の支度を尋ねる',a:'外なら傘を持って行きます。',b:'濡れないように傘を用意します。'}};
 export const roomInputs={sun:{symbol:'☀',answer:'star'},moon:{symbol:'☾',answer:'circle'}};
 export const roomOutputs={star:'◆',circle:'●'};
 export const modalityInputs={image:'絵だけ',text:'文字だけ',both:'絵と文字'};
@@ -18,7 +18,7 @@ export function imitationRoomAct(s,action){
  }
  else if(['guess:a','guess:b','guess:unknown'].includes(action)){n.guess=action.slice(6);message='正体についての予想を選びました。';}
  else if(action==='reveal'){
-  if(s.seen.length<6||!s.guess)return {ok:false,message:'両方に３つの問いを送り、予想を選んでから確認しましょう。'};
+  if(s.seen.length<6||!s.guess)return {ok:false,message:'両方に3つの問いを送り、予想を選んでから確認しましょう。'};
   n.revealed=true;message='この架空の実験で設定した正体を明かしました。予想の正誤は達成条件ではありません。';
  }
  else if(action.startsWith('input:')&&Object.hasOwn(roomInputs,action.slice(6))&&s.revealed){n.input=action.slice(6);n.choice=null;n.report=null;message='部屋に渡す記号を選びました。';}

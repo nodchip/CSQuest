@@ -55,14 +55,14 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('3 / 6'))throw Error('instruction resumed before the page table changed');
    await choose([1,3,0,2,4]);await choose([1,3,0,4,2]);await resume();
    if(!(await choice(4).innerText()).startsWith('4番'))throw Error('page fault recovery order not restored');
-   await trial();await claim('古い変換が残っていれば無効','物理枠８から値15');await check();
+   await trial();await claim('古い変換が残っていれば無効','物理枠8から値15');await check();
    await choose([0,1,2]);await trial();await claim('頁の割当て');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 6'))throw Error('missing frame management accepted');
    await choose([3]);await trial();await check();
-   await choose([0]);await trial();await claim('土台１が必要な道具は この土台では動きません');await check();
+   await choose([0]);await trial();await claim('土台1が必要な道具は この土台では動きません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 6'))throw Error('single incompatible kernel accepted');
-   await choose([0,1]);await trial();await claim('土台１が必要な道具は 動きます','土台２が必要な道具は 動きます');await check();
-   await choose([0]);await trial();await claim('Ａは 1 個、Ｂは 3 個','Ａは 2 個、Ｂは 0 個、使わなかった枠は 2 個','Ａは 2 個、Ｂは 2 個','棚の空き');
+   await choose([0,1]);await trial();await claim('土台1が必要な道具は 動きます','土台2が必要な道具は 動きます');await check();
+   await choose([0]);await trial();await claim('Aは 1 個、Bは 3 個','Aは 2 個、Bは 0 個、使わなかった枠は 2 個','Aは 2 個、Bは 2 個','棚の空き');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('二段階の変換'))throw Error('lesson missing');

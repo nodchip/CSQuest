@@ -1,6 +1,6 @@
-export const arrayMachineLevel={id:'workshop-array-machine',number:'1086',kind:'array-machine',name:'薬草棚を巡る命令札',tag:'配列と機械の繰り返し',title:'棚の薬草を数え上げる',story:'棚に並ぶ薬草の合計を小さな機械に数えさせます。命令札を並べ替え、２種類の棚で確かめましょう。'};
-export const arrayMachineCards={read:'現在の番地から値を読む',add:'読んだ値を合計に足す',advance:'番地を１進める',branch:'まだ棚の中なら先頭に戻る',halt:'停止する'};
-export const arrayMachineCases={three:{name:'３つの棚',values:[3,1,2]},two:{name:'２つの棚',values:[4,0]}};
+export const arrayMachineLevel={id:'workshop-array-machine',number:'1086',kind:'array-machine',name:'薬草棚を巡る命令札',tag:'配列と機械の繰り返し',title:'棚の薬草を数え上げる',story:'棚に並ぶ薬草の合計を小さな機械に数えさせます。命令札を並べ替え、2種類の棚で確かめましょう。'};
+export const arrayMachineCards={read:'現在の番地から値を読む',add:'読んだ値を合計に足す',advance:'番地を1進める',branch:'まだ棚の中なら先頭に戻る',halt:'停止する'};
+export const arrayMachineCases={three:{name:'3つの棚',values:[3,1,2]},two:{name:'2つの棚',values:[4,0]}};
 export const arrayMachineInitial=['advance','read','add','branch','halt'];
 export function arrayMachineValid(order){return Array.isArray(order)&&order.length===5&&new Set(order).size===5&&order.every(k=>Object.hasOwn(arrayMachineCards,k));}
 export function arrayMachineRun(order,id,steps){

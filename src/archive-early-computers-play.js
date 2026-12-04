@@ -9,7 +9,7 @@ const evidence=measurement('西の書庫に、古い印を読むための道具�
  [['record','開く帳面',Object.fromEntries(Object.entries(archive).map(([key,[label]])=>[key,label]))]],
  ({record})=>[['この帳面で分かること',archive[record][1]]],Object.keys(archive).map(record=>({record})));
 
-const preparation=measurement('工房では、石の数を二つの籠から集める台を試します。二つ目の籠の札も読むよう、台の手順を誰かが揃える必要があります。',
+const preparation=measurement('工房では、石の数を二つの籠から集める台を試します。二つ目の籠の札も読むよう、台の手順を誰かがそろえる必要があります。',
  [['method','台に渡す指示',{loose:'一つ目の籠の数を読むだけ',wired:'両方の籠を読み、二つの数を足す',twice:'一つ目の籠を読み直し、同じ数を二度足す'}]],
  ({method})=>{
   const baskets={first:3,second:2};

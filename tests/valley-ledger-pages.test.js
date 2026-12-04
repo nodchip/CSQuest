@@ -45,7 +45,7 @@ test('一致と範囲の結果は一致し、読む頁数は条件と索引で�
  assert.equal(wide.index+wide.data,17);
 });
 
-test('６段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
+test('6段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
  const id='valley-ledger-pages',steps=newEntrances[id].scenarios;
  const trials=[runPageParts,runPageRoom,runHeapPage,runBufferMove,runBufferPolicy,runStorageChoice];
  assert.equal(steps.length,trials.length);

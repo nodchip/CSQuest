@@ -18,7 +18,7 @@ const fullLife=measurement('灯りを使う刻だけ数えると、作ったと�
 const power=measurement('案内を届ける明るさと三年間はそのままにして、灯りの力を作る町を替えます。同じ力を作るとき、負担の目盛りが0.2の町と0.5の町で、少ない方が変わるか見てみよう。',
  [['town','灯りの力を作る町',{low:'水車の町（0.2）',high:'別の町（0.5）'}]],
  ({town})=>lampTotals(town==='low'?0.2:0.5,true),[{town:'low'},{town:'high'}]);
-const shared=measurement('入口の板は５、知らせを通す中継所は９、遠くの工房は12の目盛りを使います。中継所と工房のうち、この案内が使うのはそれぞれ三分の一です。入口だけ、設備を丸ごと、この案内の分だけを比べよう。',
+const shared=measurement('入口の板は5、知らせを通す中継所は9、遠くの工房は12の目盛りを使います。中継所と工房のうち、この案内が使うのはそれぞれ三分の一です。入口だけ、設備を丸ごと、この案内の分だけを比べよう。',
  [['scope','帳面に載せる範囲',{board:'案内板だけ',all:'共用分も全部',share:'この案内の分'}]],
  ({scope})=>{
   const fraction={board:0,all:1,share:1/3}[scope];
@@ -31,7 +31,7 @@ const trade=measurement('新しい道具は近くで使う力が少なくなり�
   const records={
    power:[['修理して使う',300],['交換して使う',120]],
    water:[['交換用の材料',5],['今の灯りの材料を残す',1]],
-   workers:[['部品を磨く時に粉が舞い、別の場所で作業した日','２日'],['当番が変わってからの様子','まだ聞いていない']],
+   workers:[['部品を磨く時に粉が舞い、別の場所で作業した日','2日'],['当番が変わってからの様子','まだ聞いていない']],
    returns:[['窓口で引き取った',4],['直せた',2],['行き先を調べている',2]],
   };
   return records[record];
@@ -70,10 +70,10 @@ const homeOrDelivery=measurement('仕事を家でする日と、店へ行かず�
  [['case','くらしの変化',{home:'仕事を家でする',order:'買い物の荷を届けてもらう'}],
   ['scope','見た仕事',{travel:'移動だけ',all:'移動と他の仕事'}]],
  ({case:change,scope})=>{
-  const travel=change==='home'?['通勤','６目盛り減る']:['店への往復','４目盛り減る'];
-  const extra=change==='home'?['家と職場を暖める','７目盛り増える']:['梱包と積み直し','３目盛り増える'];
+  const travel=change==='home'?['通勤','6目盛り減る']:['店への往復','4目盛り減る'];
+  const extra=change==='home'?['家と職場を暖める','7目盛り増える']:['梱包と積み直し','3目盛り増える'];
   return [travel,scope==='all'?extra:['残り','まだ見ていない'],
-   ['この例の差',scope!=='all'?'決められない':change==='home'?'１目盛り増える':'１目盛り減る']];
+   ['この例の差',scope!=='all'?'決められない':change==='home'?'1目盛り増える':'1目盛り減る']];
  },[{case:'home',scope:'travel'},{case:'home',scope:'all'},{case:'order',scope:'travel'},{case:'order',scope:'all'}]);
 const approval=measurement('町どうしで帳面を確かめます。六人に同じ計算を競ってもらう場合と、預けた印をもとに当番を選び、全員が結果を確かめる場合の仕事の数を比べよう。',
  [['plan','帳面を確かめる方法',{race:'六人が計算を競う',duty:'印を預けた一人を当番にする'}]],
@@ -83,7 +83,7 @@ const approval=measurement('町どうしで帳面を確かめます。六人に�
    ['送った知らせ',calculators+witnesses+'通']];
  },[{plan:'race'},{plan:'duty'}]);
 const answering=measurement('見本で練習してから旅人の質問に答える台です。答える回数を変え、端末だけを調べた場合と、遠くの台を動かす負担や冷やす負担も入れた場合を比べよう。',
- [['visits','質問の数',{two:'２回',ten:'10回'}],['scope','数えたところ',{reader:'手元だけ',all:'手元と遠くの台'}]],
+ [['visits','質問の数',{two:'2回',ten:'10回'}],['scope','数えたところ',{reader:'手元だけ',all:'手元と遠くの台'}]],
  ({visits,scope})=>{
   const count=visits==='two'?2:10;
   const remote=scope==='all';
@@ -93,11 +93,11 @@ const answering=measurement('見本で練習してから旅人の質問に答え
 const displaced=measurement('町で受け付けていた案内を、遠くの工房にも頼むことにしました。町の負担と工房へ移った仕事の量を比べ、旅人の相談と働く人の話も別の控えで確かめよう。',
  [['scope','読む帳面',{one:'町だけ',both:'町と遠くの工房',people:'旅人と当番の話'}]],
  ({scope})=>scope==='people'?[
-  ['遠くから相談できた旅人','６人'],['町の窓口を訪ねた旅人','４人減った'],
+  ['遠くから相談できた旅人','6人'],['町の窓口を訪ねた旅人','4人減った'],
   ['工房の新しい当番','夕方も返事をする'],
- ]:[['町の手入れの負担','７目盛り減る'],
-  ['遠くの工房と、長く知らせを送る負担',scope==='one'?'未確認':'９目盛り増える'],
-  ['二つを数えた結果',scope==='one'?'未確認':'２目盛り増える']],
+ ]:[['町の手入れの負担','7目盛り減る'],
+  ['遠くの工房と、長く知らせを送る負担',scope==='one'?'未確認':'9目盛り増える'],
+  ['二つを数えた結果',scope==='one'?'未確認':'2目盛り増える']],
  [{scope:'one'},{scope:'both'},{scope:'people'}]);
 export const guideEcoPlay={
  'guide-lantern-lifecycle':changingConditions([service,fullLife,power,shared,trade,report,upkeep]),

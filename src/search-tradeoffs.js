@@ -1,7 +1,7 @@
-export const tradeoffsLevel={id:'archive-search-tradeoffs',number:'980',kind:'search-tradeoffs',name:'書庫の探索方法を選ぶ',tag:'探索・準備・記憶・開発時間',title:'条件に合う探し方を選ぼう',story:'鑑定士は８冊の巻物から番号を探します。依頼ごとの制限と、探す回数に合わせて方法を選びましょう。'};
+export const tradeoffsLevel={id:'archive-search-tradeoffs',number:'980',kind:'search-tradeoffs',name:'書庫の探索方法を選ぶ',tag:'探索・準備・記憶・開発時間',title:'条件に合う探し方を選ぼう',story:'鑑定士は8冊の巻物から番号を探します。依頼ごとの制限と、探す回数に合わせて方法を選びましょう。'};
 export const tradeoffRecords=[4,1,8,3,6,2,7,5];
 export const tradeoffPlans={scan:{name:'順に探す',prep:0,slots:0,days:0},sorted:{name:'整列した索引と二分探索',prep:8,slots:8,days:1},hash:{name:'ハッシュ索引',prep:8,slots:16,days:3}};
-export const tradeoffCases={single:{name:'一度だけ',queries:[4],slots:16,days:3},limited:{name:'４回・追加領域が少ない',queries:[5,7,5,7],slots:8,days:3},deadline:{name:'４回・準備期限が短い',queries:[5,7,5,7],slots:16,days:1},repeated:{name:'４回・余裕がある',queries:[5,7,5,7],slots:16,days:3},missing:{name:'ない番号を２回',queries:[9,9],slots:8,days:3}};
+export const tradeoffCases={single:{name:'一度だけ',queries:[4],slots:16,days:3},limited:{name:'4回・追加領域が少ない',queries:[5,7,5,7],slots:8,days:3},deadline:{name:'4回・準備期限が短い',queries:[5,7,5,7],slots:16,days:1},repeated:{name:'4回・余裕がある',queries:[5,7,5,7],slots:16,days:3},missing:{name:'ない番号を2回',queries:[9,9],slots:8,days:3}};
 export function tradeoffTrace(target,plan){
  if(!Number.isInteger(target)||!Object.hasOwn(tradeoffPlans,plan))throw new RangeError('探索の条件が不正です');
  if(plan==='hash')return {compared:[],count:1,found:tradeoffRecords.includes(target)};

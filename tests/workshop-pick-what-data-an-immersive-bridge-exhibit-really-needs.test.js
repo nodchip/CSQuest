@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs";
- const trials=[[[["run"],"必要な動きを受け取れなかった"],[["supply:enough","run"],"頭と手の動き"],[["view:overlay","run"],"机の目印の位置"],[["view:move","run"],"机の目印の位置、手の動き"],[["supply:all","run"],"周りにいる人の姿や声"]],[[["run"],"新しく記録した場面 2"],[["plan:stop","run"],"前の控えを片付けた"],[["plan:paper","run"],"紙に橋の場所が書いてある"]]];
+ const trials=[[[["run"],"必要な動きを受け取れなかった"],[["supply:enough","run"],"頭と手の動き"],[["view:overlay","run"],"机の目印の位置"],[["view:move","run"],"机の目印の位置、手の動き"],[["supply:all","run"],"周りにいる人の姿や声"]],[[["run"],"新しく記録した場面 2"],[["plan:stop","run"],"前の控えを片づけた"],[["plan:paper","run"],"紙に橋の場所が書いてある"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

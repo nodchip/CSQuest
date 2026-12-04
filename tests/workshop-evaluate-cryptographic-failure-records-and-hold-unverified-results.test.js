@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=cryptographicThreatReview;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["他の人が、選んだ既知の文章の署名を見られる場合がある","適切な前提の下で、許可されていない別の文章の署名は認められない","受け付ける文と署名する目的を決め、結果と履歴を確認"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["８分の１","１×７／８×６／８＝42／64","１−42／64＝22／64"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["8分の1","1×7／8×6／8＝42／64","1−42／64＝22／64"]);
  assert.deepEqual(trials.apply.run([trials.apply.answer].flat()).plot.rows.map(r=>r[1]),["秘密の値に応じた違いを減らす実装を選び、対象の環境で確認","結果を再検証し、保護条件が不明なら渡さない","用途に合い、考慮した脅威と評価の範囲が分かる方式と実装を使う"]);
 });
 

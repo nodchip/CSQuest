@@ -22,7 +22,7 @@ test('重複する行の零空間と、平行移動された解の集合を確�
   assert.deepEqual(nullspaceOutput(1,[a,-a,b]),[0,0]);
   assert.deepEqual(nullspaceOutput(1,[1+a,-a,b]),[1,2]);
  }
- assert.match(gateLightTrials.plane.run([2]).lines[2],/次元は１.*次元は２/);
+ assert.match(gateLightTrials.plane.run([2]).lines[2],/次元は1.*次元は2/);
  assert.match(gateLightTrials.shifted.run([1]).lines[0],/\(1, 2\).*\(0, 0\)/);
  assert.match(gateLightTrials.dimension.run([2]).lines[1],/どちらの基底も二本/);
 });

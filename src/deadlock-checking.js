@@ -1,18 +1,18 @@
 export const deadlockModelLevel={id:'forge-deadlock-checking',number:'244',kind:'deadlock-checking',name:'二つの鍵の行き止まり',tag:'状態探索とデッドロック',title:'鍵を待つ道を調べよう',story:'二人の精霊が二つの鍵を使って作業します。鍵を取る順序を変え、誰も進めなくなる状態がないか調べましょう。'};
-export const deadlockOrders={opposite:'Ａは赤→青、Ｂは青→赤',same:'ＡもＢも赤→青'};
-export const retryModes={together:'二人とも譲って同時に再挑戦',yield:'Ｂが譲り、Ａの終了を待つ'};
+export const deadlockOrders={opposite:'Aは赤→青、Bは青→赤',same:'AもBも赤→青'};
+export const retryModes={together:'二人とも譲って同時に再挑戦',yield:'Bが譲り、Aの終了を待つ'};
 // Each step in this deliberately synchronized schedule may represent two actions.
 export function retryState(mode,step){
  if(!Object.hasOwn(retryModes,mode)||!Number.isInteger(step)||step<0||step>8)throw new RangeError('再挑戦の記録が不正です。');
  const start={a:'なし',b:'なし',finished:0,message:'二人とも鍵を持たず、作業は未完了です。'};
- const conflict={a:'赤',b:'青',finished:0,message:'Ａは赤、Ｂは青を持ち、互いの鍵が必要です。'};
+ const conflict={a:'赤',b:'青',finished:0,message:'Aは赤、Bは青を持ち、互いの鍵が必要です。'};
  if(mode==='together')return step===0?start:step%2?conflict:{...start,message:'二人とも鍵を返し、同じ初期状態に戻りました。'};
- return [start,conflict,{a:'赤',b:'なし',finished:0,message:'Ｂが青を返し、Ａの終了を待ちます。'},
- {a:'赤・青',b:'なし',finished:0,message:'Ａが青も取得しました。'},
- {a:'なし',b:'なし',finished:1,message:'Ａが作業を終えて両方を返しました。'},
- {a:'なし',b:'青',finished:1,message:'Ｂが青を取得しました。'},
- {a:'なし',b:'赤・青',finished:1,message:'Ｂが赤も取得しました。'},
- {a:'なし',b:'なし',finished:2,message:'Ｂも作業を終えて両方を返しました。'}][Math.min(step,7)];
+ return [start,conflict,{a:'赤',b:'なし',finished:0,message:'Bが青を返し、Aの終了を待ちます。'},
+ {a:'赤・青',b:'なし',finished:0,message:'Aが青も取得しました。'},
+ {a:'なし',b:'なし',finished:1,message:'Aが作業を終えて両方を返しました。'},
+ {a:'なし',b:'青',finished:1,message:'Bが青を取得しました。'},
+ {a:'なし',b:'赤・青',finished:1,message:'Bが赤も取得しました。'},
+ {a:'なし',b:'なし',finished:2,message:'Bも作業を終えて両方を返しました。'}][Math.min(step,7)];
 }
 const order=(mode,who)=>who==='b'&&mode==='opposite'?['青','赤']:['赤','青'];
 const stateKey=s=>`${s.a},${s.b}`;

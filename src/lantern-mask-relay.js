@@ -7,7 +7,7 @@ const available=stage=>stage===0?['A','B','C']:['A','B','C','U'];
 export function maskRelayApply(q){
  if(![0,1].includes(q.stage)||!available(q.stage).includes(q.left)||!available(q.stage).includes(q.right)||![0,1].includes(q.constant))throw new RangeError('操作が不正です。');
  const result=majorityColumns(maskRows[q.left],maskRows[q.right],Array(4).fill(q.constant)),pair=[q.left,q.right].sort().join(':'),expected=q.stage===0?'A:B':'C:U',constant=q.stage===0?1:0;
- if(pair!==expected||q.constant!==constant)return {ok:false,result,message:'この結果では依頼の２枚と操作を満たしません。使う札と定数を見直しましょう。'};
+ if(pair!==expected||q.constant!==constant)return {ok:false,result,message:'この結果では依頼の2枚と操作を満たしません。使う札と定数を見直しましょう。'};
  if(q.stage===0){q.passed.push(0);q.stage=1;q.left='U';q.right='C';q.constant=1;return {ok:true,result,message:'遺跡と森を合わせた U を作りました。次は許可 C を重ねます。'};}
  q.passed.push(1);q.stage=2;return {ok:true,result,message:'許可された灯り 0 1 1 0 ができました。門へ届けましょう。'};
 }

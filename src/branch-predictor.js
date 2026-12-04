@@ -1,5 +1,5 @@
 export const branchPredictorLevel={id:'workshop-branch-predictor',number:'159',kind:'branch-predictor',name:'分かれ道を読む魔導機械',tag:'分岐予測',title:'次の道を予想しよう',story:'魔導機械が次に進む道を先読みします。予測の仕組みを動かし、道の変化にどのくらい対応できるか比べましょう。'};
-export const predictorCases={earlyFixed:{name:'前半は分岐・固定',series:'early',mode:'fixed'},earlyAdaptive:{name:'前半は分岐・２ビット',series:'early',mode:'adaptive'},lateFixed:{name:'後半は分岐・固定',series:'late',mode:'fixed'},lateAdaptive:{name:'後半は分岐・２ビット',series:'late',mode:'adaptive'}};
+export const predictorCases={earlyFixed:{name:'前半は分岐・固定',series:'early',mode:'fixed'},earlyAdaptive:{name:'前半は分岐・2ビット',series:'early',mode:'adaptive'},lateFixed:{name:'後半は分岐・固定',series:'late',mode:'fixed'},lateAdaptive:{name:'後半は分岐・2ビット',series:'late',mode:'adaptive'}};
 export const branchSeries={early:[true,true,false,false,false,false],late:[false,false,true,true,true,true]};
 export const predictorLabels=['強く分岐しない','弱く分岐しない','弱く分岐する','強く分岐する'];
 export function createPredictorTrial(id){if(!Object.hasOwn(predictorCases,id))throw new RangeError('条件が不正です。');return {id,index:0,counter:2,correct:0,history:[],message:'予測の規則を見て、次の予測を選びましょう。'};}

@@ -1,6 +1,6 @@
-export const signedFormatsLevel={id:'ruin-signed-formats',number:'461',kind:'signed-formats',name:'二つの符号の灯り',tag:'符号と絶対値・２の補数',title:'負の数を二通りに記そう',story:'遺跡には同じ４つの灯りを違う規則で読む門が二つあります。それぞれの門に合う灯りを選びましょう。'};
-export const signedFormatsCases={minus:{name:'−３の門',targets:{sign:{value:-3},twos:{value:-3}}},zero:{name:'特別な０と−８の門',targets:{sign:{value:0,negativeZero:true},twos:{value:-8}}},limit:{name:'−８の門',targets:{sign:{value:-8},twos:{value:-8}}}};
-export const signedFormatNames={sign:'符号と絶対値',twos:'２の補数'};
+export const signedFormatsLevel={id:'ruin-signed-formats',number:'461',kind:'signed-formats',name:'二つの符号の灯り',tag:'符号と絶対値・2の補数',title:'負の数を二通りに記そう',story:'遺跡には同じ4つの灯りを違う規則で読む門が二つあります。それぞれの門に合う灯りを選びましょう。'};
+export const signedFormatsCases={minus:{name:'−3の門',targets:{sign:{value:-3},twos:{value:-3}}},zero:{name:'特別な0と−8の門',targets:{sign:{value:0,negativeZero:true},twos:{value:-8}}},limit:{name:'−8の門',targets:{sign:{value:-8},twos:{value:-8}}}};
+export const signedFormatNames={sign:'符号と絶対値',twos:'2の補数'};
 export function decodeSignedFormat(mask,format){if(!Number.isInteger(mask)||mask<0||mask>15||!Object.hasOwn(signedFormatNames,format))throw new RangeError('灯りか規則が不正です。');if(format==='twos')return {value:mask>=8?mask-16:mask,negativeZero:false};const magnitude=mask&7,negative=Boolean(mask&8);return {value:negative&&magnitude?-magnitude:magnitude,negativeZero:negative&&magnitude===0};}
 export function encodeSignedFormat(value,format,negativeZero=false){if(!Number.isInteger(value)||!Object.hasOwn(signedFormatNames,format)||typeof negativeZero!=='boolean'||negativeZero&&(format!=='sign'||value!==0))throw new RangeError('数か規則が不正です。');if(format==='sign'){if(value< -7||value>7)return null;return value<0?8+Math.abs(value):negativeZero?8:value;}if(value< -8||value>7)return null;return value<0?value+16:value;}
 export function createSignedTrial(){return {choices:{sign:{mask:0,none:false},twos:{mask:0,none:false}},checked:false};}

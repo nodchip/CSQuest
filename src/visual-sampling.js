@@ -1,5 +1,5 @@
 export const sampleSeries={steady:{name:'なだらかな川',values:[2,4,6,4,6,4,2,4]},spike:{name:'一瞬だけ増える川',values:[2,2,2,9,2,2,2,2]}};
-export const sampleModes={all:'８点すべて',alternate:'１点おき（１・３・５・７番）'};
+export const sampleModes={all:'8点すべて',alternate:'1点おき（1・3・5・7番）'};
 export const samplePeaks=[2,6,9];
 export const sampleCounts=[4,8];
 export function sampleView(series,mode){if(!Object.hasOwn(sampleSeries,series)||!Object.hasOwn(sampleModes,mode))throw new RangeError('条件が不正です');const data=sampleSeries[series].values,indices=data.map((_,i)=>i).filter(i=>mode==='all'||i%2===0),values=indices.map(i=>data[i]);return {indices,peak:Math.max(...values),count:values.length,actual:Math.max(...data)};}

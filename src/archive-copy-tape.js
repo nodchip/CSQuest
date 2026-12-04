@@ -99,7 +99,7 @@ export function runTapeExtend(choice){
    const result=traceTapeCopy(word);
    return word+'# → '+result.output+'（'+result.steps+' 手）。';
   }),
-  'ab# の最初の３マスだけに書けるとき、区切りの右で止まり '+confined.output+' が残ります。',
+  'ab# の最初の3マスだけに書けるとき、区切りの右で止まり '+confined.output+' が残ります。',
   'この機械は、印を一つ写すたびに末尾と先頭の間を往復します。',
  ]};
 }

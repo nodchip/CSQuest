@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=PowerForecastProblem;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2,1]);
- assert.deepEqual(trials.goal.run([trials.goal.answer].flat()).plot.rows.map(r=>r[2]),["その１時間が始まる時刻","年の始め","供給を決める時刻"]);
+ assert.deepEqual(trials.goal.run([trials.goal.answer].flat()).plot.rows.map(r=>r[2]),["その1時間が始まる時刻","年の始め","供給を決める時刻"]);
  assert.deepEqual(trials.features.run([trials.features.answer].flat()).plot.rows.map(r=>r[2]),["基準の予測に使える","曜日の繰り返しを比べる","正解としてだけ使う"]);
  assert.deepEqual(trials.cost.run([trials.cost.answer].flat()).plot.rows.map(r=>r[2]),["高い時間帯の見逃しを調べる","過大予測の回数や幅を調べる","絶対誤差の平均を比べる"]);
 });

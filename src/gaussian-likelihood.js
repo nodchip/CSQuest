@@ -1,5 +1,5 @@
 export const gaussianLikelihoodLevel={id:'crystal-gaussian-likelihood',number:'432',kind:'gaussian-likelihood',name:'水晶の記録と尤度の線',tag:'正規誤差・最小二乗と最尤推定',title:'ずれと尤度を比べよう',story:'鑑定士が集めた水晶の記録に、どの直線が合うか調べます。'};
-export const gaussianCases={first:{name:'記録１：1・3・5',values:[1,3,5]},second:{name:'記録２：2・4・6',values:[2,4,6]}};
+export const gaussianCases={first:{name:'記録1：1・3・5',values:[1,3,5]},second:{name:'記録2：2・4・6',values:[2,4,6]}};
 export const gaussianModels={A:{label:'A：y = 1 + 2x',intercept:1,slope:2},B:{label:'B：y = 1 + x',intercept:1,slope:1},C:{label:'C：y = 2 + 2x',intercept:2,slope:2}};
 export function gaussianResult(id,model){const c=gaussianCases[id],m=gaussianModels[model];if(!c||!m)throw new RangeError('記録か候補が不正です');const rows=c.values.map((y,x)=>{const predicted=m.intercept+m.slope*x,residual=y-predicted;return {x,y,predicted,residual,squared:residual**2};});const sse=rows.reduce((sum,row)=>sum+row.squared,0);return {rows,sse,relative:Math.exp(-sse/2)};}
 export function createGaussianTrial(){return {candidate:'A',tested:[],done:false};}

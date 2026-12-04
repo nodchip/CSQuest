@@ -7,19 +7,19 @@ import {changingConditions,measurement} from './workshop-measurements.js';
 
 const round=value=>Number(value.toFixed(3));
 const end=value=>round(value)+' 刻';
-const light=measurement('アカリの灯りが３メートル先の石に届く間、二台の時計で何回印を打てるか見よう。二台目は一台目の倍の速さで印を打ちます。',
+const light=measurement('アカリの灯りが3メートル先の石に届く間、二台の時計で何回印を打てるか見よう。二台目は一台目の倍の速さで印を打ちます。',
  [['timer','使う時計',{'1':'ふつうの時計','2':'二倍の速さの時計'}]],
  ({timer})=>{
   const duration=lightNanoseconds(3);
   return [['光が渡るまでの短い刻み',round(duration)],['その間に時計が打つ印',Math.round(duration*Number(timer))+'回ほど']];
  },[{timer:'1'},{timer:'2'}]);
-const route=measurement('手元の記録箱から読むか、谷の先の塔へお願いするか迷っています。塔の前が空いているときと、４刻待つときの受け取りを比べよう。',
- [['queue','塔での順番',{free:'すぐ読んでもらえる',wait:'４刻待つ'}]],
+const route=measurement('手元の記録箱から読むか、谷の先の塔へお願いするか迷っています。塔の前が空いているときと、4刻待つときの受け取りを比べよう。',
+ [['queue','塔での順番',{free:'すぐ読んでもらえる',wait:'4刻待つ'}]],
  ({queue})=>{
   const result=deliveryTimes({queue:queue==='free'?0:4});
   return [['谷の先の塔から届くまで',end(result.network)],['手元の箱から届くまで',end(result.disk)],
    ['箱と塔のうち早く受け取れる所',result.network<result.disk?'谷の先の塔':'手元の箱'],
-   ['作業中の大棚から読む時間',Math.round(result.memory*1e6)+' 小刻み（100万で１刻）']];
+   ['作業中の大棚から読む時間',Math.round(result.memory*1e6)+' 小刻み（100万で1刻）']];
  },[{queue:'free'},{queue:'wait'}]);
 const width=measurement('同じ量の知らせを同じ塔へ届けます。一度に線へ乗せられる印を増やすと、何にかかる時間が短くなるか調べよう。',
  [['link','線に乗せられる印の数',{'1':'今まで通り','2':'一刻に二倍'}]],
@@ -37,7 +37,7 @@ const locate=measurement('計算を始めるには、使う札が手元に要り
   return [['探した場所の順',places.slice(1,found+1).join(' → ')],['見つけた札を移す先',places[0]]];
  },[{place:'near'},{place:'middle'},{place:'whole'},{place:'store'}]);
 const shelfOptions={sram:'速い灯り石の棚',dram:'安く多く置ける灯り石の棚'};
-const cells=measurement('手元に４枠と、大きな倉に12枠を作ります。手元は１刻で読み、銅貨は合わせて30枚まで。両方の棚を替え、４刻後にも同じ印が残るか試そう。',
+const cells=measurement('手元に4枠と、大きな倉に12枠を作ります。手元は1刻で読み、銅貨は合わせて30枚まで。両方の棚を替え、4刻後にも同じ印が残るか試そう。',
  [['fast','手元の棚',shelfOptions],['large','倉の棚',shelfOptions],
   ['care','倉の印をなぞり直すか',{none:'書いたままにする',refresh:'二刻ごとになぞる'}]],
  row=>{
@@ -46,7 +46,7 @@ const cells=measurement('手元に４枠と、大きな倉に12枠を作りま�
   return [['銅貨',cost],['手元を読む時間',end(latency)],['倉の四刻後の印',record.known?'残った':'残っているか分からない'],
    ['速さと費用の条件',ok?'そろった':'そろわない']];
  },[{fast:'sram',large:'sram'},{fast:'sram',large:'dram',care:'none'},{fast:'sram',large:'dram',care:'refresh'},{fast:'dram',large:'dram'}]);
-const grouping=measurement('手元に置けるのは４頁です。隣を順に読む場合と、一頁飛ばしで読む場合に、一頁ずつ運ぶ方法と隣の頁まで一緒に運ぶ方法を試そう。',
+const grouping=measurement('手元に置けるのは4頁です。隣を順に読む場合と、一頁飛ばしで読む場合に、一頁ずつ運ぶ方法と隣の頁まで一緒に運ぶ方法を試そう。',
  [['pattern','ページを読む順',{sequential:'隣を順に読む',stride:'一頁ずつ飛び越す'}],
   ['size','一度に運ぶ頁',{'1':'欲しい頁だけ','2':'隣の頁も一緒に'}]],
  ({pattern,size})=>{
@@ -85,7 +85,7 @@ const address=measurement('記録を四つずつ一組にして、棚を四区�
   return [['表の組番号',result.block],['棚の区画',result.index],['組の中の位置',result.offset],['区画の札に書く印',result.tag]];
  },[{address:'54'},{address:'22'},{address:'55'}]);
 const page=measurement('同じ四つの番号から二度ずつ読みます。欲しい四枚だけ取り寄せる方法と、隣も含め八枚ずつ取り寄せる方法で、書庫への往復と時間を比べよう。',
- [['size','一度に運ぶ枚数',{'4':'４枚ずつ','8':'８枚ずつ'}]],
+ [['size','一度に運ぶ枚数',{'4':'4枚ずつ','8':'8枚ずつ'}]],
  ({size})=>{
   const n=Number(size),requests=[0,4,8,12,0,4,8,12].map(number=>['D',number]);
   const result=traceDirectCache(requests,{blockBytes:n,capacity:16,penalty:8+n});
@@ -100,11 +100,11 @@ function trays(pattern,prompt){
     ['全部を読む刻み',result.time],['一回あたりの刻み',round(result.mean)]];
   },[{shelf:'all'},{shelf:'own'}]);
 }
-const mixed=trays('A','０番の指示と８番の記録を交互に読みます。二つが同じ場所に置かれるとよけることになります。置く棚を共通にする時と、別にする時を試そう。');
-const instructions=trays('B','今度は指示０と４を交互に三度読んでから、記録８と指示４を読みます。記録より指示を読む回数が多い仕事で、同じ棚と別々の棚を比べよう。');
-const banks=measurement('一つの塔にお願いすると、受け取るまで４刻です。担当の塔を四つに増やし、違う塔に届く番号と、ひとつの塔へ集まる番号の列で、八件を運んでみよう。',
+const mixed=trays('A','0番の指示と8番の記録を交互に読みます。二つが同じ場所に置かれるとよけることになります。置く棚を共通にする時と、別にする時を試そう。');
+const instructions=trays('B','今度は指示0と4を交互に三度読んでから、記録8と指示4を読みます。記録より指示を読む回数が多い仕事で、同じ棚と別々の棚を比べよう。');
+const banks=measurement('一つの塔にお願いすると、受け取るまで4刻です。担当の塔を四つに増やし、違う塔に届く番号と、ひとつの塔へ集まる番号の列で、八件を運んでみよう。',
  [['banks','使う塔の数',{'1':'一つ','4':'四つ'}],
-  ['pattern','八件の順',{sequential:'番号がひとつずつ続く',stride:'番号が４つずつ飛ぶ',dependent:'次は前の返事が来てから頼む'}]],
+  ['pattern','八件の順',{sequential:'番号がひとつずつ続く',stride:'番号が4つずつ飛ぶ',dependent:'次は前の返事が来てから頼む'}]],
  ({banks,pattern})=>{
   const result=bankSchedule(pattern,Number(banks));
   return [['使った塔の数',new Set(result.map(row=>row.bank)).size],

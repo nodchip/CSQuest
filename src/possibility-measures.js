@@ -1,8 +1,8 @@
-export const possibilityLevel={id:'village-possibility-measures',number:'1061',kind:'possibility-measures',name:'三色の水晶と可能性',tag:'確率・可能性・必然性',title:'不確かさの表し方を比べる',story:'水晶は赤・青・緑のいずれか１色です。複数の候補について、確率と可能性がどう違う形で集まるか調べましょう。'};
+export const possibilityLevel={id:'village-possibility-measures',number:'1061',kind:'possibility-measures',name:'三色の水晶と可能性',tag:'確率・可能性・必然性',title:'不確かさの表し方を比べる',story:'水晶は赤・青・緑のいずれか1色です。複数の候補について、確率と可能性がどう違う形で集まるか調べましょう。'};
 export const possibilityColors=['赤','青','緑'];
 // Values are exact tenths; the two kinds of distribution are independently specified examples.
-export const probabilityProfiles={first:{name:'確率の記録１',values:[5,3,2]},second:{name:'確率の記録２',values:[4,4,2]}};
-export const possibilityProfiles={narrow:{name:'可能性の記録１',values:[10,7,2]},wide:{name:'可能性の記録２',values:[10,9,6]}};
+export const probabilityProfiles={first:{name:'確率の記録1',values:[5,3,2]},second:{name:'確率の記録2',values:[4,4,2]}};
+export const possibilityProfiles={narrow:{name:'可能性の記録1',values:[10,7,2]},wide:{name:'可能性の記録2',values:[10,9,6]}};
 export function possibilityValues(probability,possibility,mask){
  if(!Object.hasOwn(probabilityProfiles,probability)||!Object.hasOwn(possibilityProfiles,possibility)||!Number.isInteger(mask)||mask<0||mask>7)throw new RangeError('記録の条件が不正です。');
  const p=probabilityProfiles[probability].values,pi=possibilityProfiles[possibility].values;let probabilitySum=0,maximum=0,complementMaximum=0;

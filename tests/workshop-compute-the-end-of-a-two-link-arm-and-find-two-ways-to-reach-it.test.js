@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=twoLinkRobotKinematics;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["右へ２、上は０","右へ０、上へ１","(0,0)"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(0度,90度) と (約53.13度,−90度) の両方で届く","原点から距離４。二つの長さの合計３より遠い","肘の位置、障害物、関節が曲がれる範囲も確認"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["右へ2、上は0","右へ0、上へ1","(0,0)"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(0度,90度) と (約53.13度,−90度) の両方で届く","原点から距離4。二つの長さの合計3より遠い","肘の位置、障害物、関節が曲がれる範囲も確認"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

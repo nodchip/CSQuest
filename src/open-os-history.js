@@ -2,7 +2,7 @@ export const openOsLevel={id:'archive-open-os-history',number:'857',kind:'open-o
 export const openOsEvents={gnu:{name:'GNU 計画の発表',year:1983},linux:{name:'Linux 0.01 の公開',year:1991},gpl:{name:'Linux の GNU 条件への移行',year:1992}};
 export const openOsOrder=['gnu','linux','gpl'];
 export const openOsPlans={community:{name:'共同体版',source:true,cost:0,response:false,tool:false},support:{name:'支援契約付き版',source:true,cost:6,response:true,tool:false},proprietary:{name:'専用版',source:false,cost:6,response:false,tool:true}};
-export const openOsCases={budget:{name:'小さな工房',description:'予算０。ソースを調べたいが、応答の約束は求めない。',correct:'community'},service:{name:'診療所の記録係',description:'ソースを調べられ、２日以内の問い合わせ応答が必要。予算６を使える。',correct:'support'},tool:{name:'専用台帳の書庫',description:'専用版でしか動かない架空の台帳が必須。予算６を使える。',correct:'proprietary'}};
+export const openOsCases={budget:{name:'小さな工房',description:'予算0。ソースを調べたいが、応答の約束は求めない。',correct:'community'},service:{name:'診療所の記録係',description:'ソースを調べられ、2日以内の問い合わせ応答が必要。予算6を使える。',correct:'support'},tool:{name:'専用台帳の書庫',description:'専用版でしか動かない架空の台帳が必須。予算6を使える。',correct:'proprietary'}};
 export function openOsCreate(){return {order:[],timelineChecked:false,trials:Object.fromEntries(Object.keys(openOsCases).map(id=>[id,{choice:null,checked:false}])),open:null,service:null};}
 export function openOsTimelineCorrect(order){return Array.isArray(order)&&order.length===openOsOrder.length&&order.every((id,i)=>id===openOsOrder[i]);}
 export function openOsAdd(q,id){if(!Object.hasOwn(openOsEvents,id)||q.order.includes(id)||q.order.length>=3)return false;q.order.push(id);q.timelineChecked=false;return true;}

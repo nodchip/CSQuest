@@ -6,11 +6,11 @@ export const includedColumnCards=[
  '種類と値段を鍵にして、村名も索引に載せる',
  '品名だけを索引に載せる',
 ];
-export const visibilityPageCards=['０頁','１頁','２頁'];
+export const visibilityPageCards=['0頁','1頁','2頁'];
 export const indexWorkloadCards=[
  '追加の索引は作らない',
  '種類 → 値段の索引に品名を載せる',
- '種類 → 値段と、値段 → 種類の２冊の索引に品名を載せる',
+ '種類 → 値段と、値段 → 種類の2冊の索引に品名を載せる',
 ];
 export const copyingChoiceCards=[
  '村名は村台帳で管理し、注文一覧を読むときに結合する',
@@ -19,11 +19,11 @@ export const copyingChoiceCards=[
 ];
 export const copyingUpdateCards=[
  '村台帳だけを更新する',
- '村台帳と最初の１件の写しを更新する',
- '村台帳と２件の写しを一つの取引で更新する',
+ '村台帳と最初の1件の写しを更新する',
+ '村台帳と2件の写しを一つの取引で更新する',
 ];
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 const workload={
  reads:[6,6,2],
  mixed:[6,1,4],
@@ -61,7 +61,7 @@ export function runCoveringDesign(choice){
  return {ok:index===0,lines:[
   required[index],
   '返す品名は '+covering.names.join('・')+'。通常の索引では台帳を '+base.heapPages.length+
-   ' 頁読みます。３列がそろい、可視性を確認済みなら台帳は '+covering.heapPages.length+' 頁です。',
+   ' 頁読みます。3列がそろい、可視性を確認済みなら台帳は '+covering.heapPages.length+' 頁です。',
   'PostgreSQL では種類と値段を検索の鍵にし、INCLUDE (name) で品名だけを載せる指定ができます。',
  ]};
 }
@@ -101,7 +101,7 @@ export function runCopyingUpdate(choice){
  if(choice.length!==1)return oneCard;
  const result=denormResult('copied',[1,3,7][choice[0]]);
  return {ok:result.updated,lines:[
-  '村台帳の名前　'+result.master+'。注文１　'+result.orders[0]+'。注文２　'+result.orders[1]+'。',
+  '村台帳の名前　'+result.master+'。注文1　'+result.orders[0]+'。注文2　'+result.orders[1]+'。',
   result.consistent?'村台帳と両方の写しで名前が一致します。':'変更していない写しに古い名前が残っています。',
   '村台帳とすべての写しを一つの取引で更新し、途中で失敗したらまとめて取り消します。',
  ]};

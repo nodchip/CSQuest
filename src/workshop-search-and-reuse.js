@@ -4,8 +4,8 @@ import {inductivePredict,inductiveScore,inductiveTests} from './inductive-routes
 import {changingConditions,measurement,playEvents} from './workshop-measurements.js';
 
 const keeper={
-  prompt:'一回の作業で二枚の札を書きます。四回分を取っておくときと、終えた作業の札を片付けるときで、棚に何枚残るか比べよう。',
-  controls:{archive:'四回分を棚に取っておく',reuse:'作業のたびに前の札を片付ける',write:'次の二枚に印を付ける',
+  prompt:'一回の作業で二枚の札を書きます。四回分を取っておくときと、終えた作業の札を片づけるときで、棚に何枚残るか比べよう。',
+  controls:{archive:'四回分を棚に取っておく',reuse:'作業のたびに前の札を片づける',write:'次の二枚に印を付ける',
     restart:'空の棚からやり直す'},
   start:()=>({mode:'archive',round:0,records:[]}),
   send(s,a){
@@ -16,7 +16,7 @@ const keeper={
   },
   read:s=>[['終えた作業',s.round+'回'],['棚にある札',s.records.length+'枚'],['残っている札',s.records.join('、')||'なし']],
   checks:{'四回分の札を保管して棚を確かめる':s=>s.mode==='archive'&&s.round===4,
-    '前の札を片付けて同じ棚を使い、四回終える':s=>s.mode==='reuse'&&s.round===4},
+    '前の札を片づけて同じ棚を使い、四回終える':s=>s.mode==='reuse'&&s.round===4},
 };
 
 const answer={

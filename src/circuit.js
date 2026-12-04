@@ -5,13 +5,13 @@ export const circuitLevel = {
 };
 
 export const gates = {
-  AND: { label: '両方（AND）', description: '両方が１のときだけ１を出す。' },
-  OR: { label: 'どちらか（OR）', description: '少なくとも一方が１なら１を出す。' },
-  NAND: { label: '両方でなければ（NAND）', description: '両方が１のときだけ０を出す。' },
+  AND: { label: '両方（AND）', description: '両方が1のときだけ1を出す。' },
+  OR: { label: 'どちらか（OR）', description: '少なくとも一方が1なら1を出す。' },
+  NAND: { label: '両方でなければ（NAND）', description: '両方が1のときだけ0を出す。' },
 };
 
 export function gate(kind, a, b) {
-  if ((a !== 0 && a !== 1) || (b !== 0 && b !== 1)) throw new TypeError('信号は０か１です。');
+  if ((a !== 0 && a !== 1) || (b !== 0 && b !== 1)) throw new TypeError('信号は0か1です。');
   if (kind === 'AND') return a & b;
   if (kind === 'OR') return a | b;
   if (kind === 'NAND') return 1 - (a & b);

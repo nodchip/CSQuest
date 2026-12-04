@@ -21,7 +21,7 @@ const storeMix=measurement('締め切りまでに数だけの列と、数と備�
       rack==='numbers'?'数として足せる':rack==='marked'?'札の印で数か区別してから足す':'使うときに何の札か確かめてから足す']];
   },[{rack:'numbers',card:'text'},{rack:'numbers',card:'number'},{rack:'marked',card:'text'},{rack:'mixed',card:'text'}]);
 const missing=measurement('「火を弱める」という名前の仕事札を使う道がありますが、仕事札はまだ用意されていません。その道を通るときと通らないときで止まる場所を見よう。',
-  [['bench','使う台',benches],['route','旅人の選んだ道',{left:'使う仕事札が揃った道',right:'まだない仕事札を使う道'}]],({bench,route})=>{
+  [['bench','使う台',benches],['route','旅人の選んだ道',{left:'使う仕事札がそろった道',right:'まだない仕事札を使う道'}]],({bench,route})=>{
     return [['台が知らせたこと',bench==='early'?'動く前に、仕事札が見つからないと分かった':route==='right'?'仕事を頼んだ所で札が見つからなかった':'札の要らない道なので最後まで動いた']];
   },[{bench:'early',route:'left'},{bench:'late',route:'left'},{bench:'late',route:'right'}]);
 const checkOutput=measurement('二つの数を足すという形は合っていても、頼まれた灯りの数と違うかもしれません。用意する前の点検と、数を渡して動かす場合でどこまで確かめられるでしょう。',
@@ -44,7 +44,7 @@ const deliver=measurement('頼まれたのは、届けば台に取り付けら�
   },[{needs:'put',output:'part'},{needs:'change',output:'part'},{needs:'change',output:'scroll'}]);
 const foundNames=measurement('灯りを五倍にする札と、くみ上げる数を二倍にする札を、別の職人の書き方で写します。仕事の名前、受け取る数の札と掛ける数を写せるか確かめよう。',
   [['job','どの札を写すか',{lamp:'灯りを増やす',pump:'くみ上げる量を増やす'}],
-   ['copy','写す内容',{stamp:'元の印の形をそのまま写す',terms:'名前、受け取る場所、掛ける数を相手の書き方で写す',single:'二枚とも灯りを五倍にする札へ揃える'}]],({job,copy})=>{
+   ['copy','写す内容',{stamp:'元の印の形をそのまま写す',terms:'名前、受け取る場所、掛ける数を相手の書き方で写す',single:'二枚とも灯りを五倍にする札へそろえる'}]],({job,copy})=>{
     const n=job==='lamp'?5:2;
     return [['数の3を受け取った結果',copy==='stamp'?'相手の台が読めなかった':3*(copy==='single'?5:n)],['元と同じ仕事か',copy==='terms'||copy==='single'&&job==='lamp'?'元と同じ':'元と違う']];
   },[{job:'lamp',copy:'stamp'},{job:'lamp',copy:'terms'},{job:'pump',copy:'terms'},{job:'pump',copy:'single'}]);

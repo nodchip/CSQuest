@@ -7,7 +7,7 @@ import {harborQuestGroups} from '../src/harbor-quest-groups.js';
 const edges=[['A','C'],['B','C'],['C','D']];
 const id='harbor-work-span';
 
-test('仕事量は８刻、２人の完了時刻とクリティカルパスは７刻',()=>{
+test('仕事量は8刻、2人の完了時刻とクリティカルパスは7刻',()=>{
  assert.equal(runLanternSchedule(edges,1).time,8);
  for(const workers of [2,3,4])assert.deepEqual(runLanternSchedule(edges,workers),{
   time:7,timeline:[{id:'A',start:0,end:4},{id:'B',start:0,end:1},{id:'C',start:4,end:6},{id:'D',start:6,end:7}],waiting:[],premature:[],

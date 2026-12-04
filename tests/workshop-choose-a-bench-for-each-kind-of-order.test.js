@@ -32,7 +32,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-choose-a-bench-for-each-kind-of-order";
- const trials=[[[["run"],"最後の小計 14"],[["job:chain","run"],"最後の小計 16"],[["method:early","run"],"B の値が揃わない"]],[[["run"],"第1刻 A・B"],[["wait:delayed","run"],"第1刻 待つ"],[["method:ready","run"],"第1刻 B"]],[[["run"],"全部の時間 3"],[["bench:special","run"],"全部の時間 4.5"],[["size:80","run"],"全部の時間 12"],[["bench:usual","run"],"全部の時間 40"]],[[["run"],"期限 過ぎた"],[["large:special","run"],"期限 間に合った"]]];
+ const trials=[[[["run"],"最後の小計 14"],[["job:chain","run"],"最後の小計 16"],[["method:early","run"],"B の値がそろわない"]],[[["run"],"第1刻 A・B"],[["wait:delayed","run"],"第1刻 待つ"],[["method:ready","run"],"第1刻 B"]],[[["run"],"全部の時間 3"],[["bench:special","run"],"全部の時間 4.5"],[["size:80","run"],"全部の時間 12"],[["bench:usual","run"],"全部の時間 40"]],[[["run"],"期限 過ぎた"],[["large:special","run"],"期限 間に合った"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

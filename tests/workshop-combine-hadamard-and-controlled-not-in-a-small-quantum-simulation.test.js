@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=compareQuantumMeasurements;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["00","最初の目盛りで０と１の振幅が等しくなる","最初が１の成分で、二つ目も１になる"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["０と１が各1/2","最後に測ると０が確率１","各試行は一つの結果。有限回の観測数は確率どおりに割り切れないことがある"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["00","最初の目盛りで0と1の振幅が等しくなる","最初が1の成分で、二つ目も1になる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["0と1が各1/2","最後に測ると0が確率1","各試行は一つの結果。有限回の観測数は確率どおりに割り切れないことがある"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

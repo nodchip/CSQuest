@@ -11,14 +11,14 @@ export const mountainTreeCards=connections.map(edgeLabel);
 export const mountainTreeMap=mountainTreeCards.join('、');
 export const mountainSeparateMap=separated.map(edgeLabel).join('、');
 export const mountainTreeCompareCards=[
- '全部の集落をつなぐ建設費の最小は７で、A—D の直通路は選ばない',
- 'A から D だけを最短で移動するなら、費用５の直通路を使う',
- '全体の工事費を最小にすれば、どの２地点を行き来するときも必ず最短になる',
+ '全部の集落をつなぐ建設費の最小は7で、A—D の直通路は選ばない',
+ 'A から D だけを最短で移動するなら、費用5の直通路を使う',
+ '全体の工事費を最小にすれば、どの2地点を行き来するときも必ず最短になる',
 ];
 export const mountainForestCards=[
  'A から道を広げると、A・B・C をつないだところで、外へ伸ばせる道がなくなる',
  '安い道から輪を作らずにつなぐと、A・B・C と D・E の二つの集まりがそれぞれつながる',
- '費用が最小の辺を選び続ければ、地図にない辺で２つの集まりをつなげる',
+ '費用が最小の辺を選び続ければ、地図にない辺で2つの集まりをつなげる',
 ];
 
 const roadPairs=chosen=>chosen.map(([id])=>({a:id[0],b:id[1]}));
@@ -80,7 +80,7 @@ export function runMountainTreeCompare(selection){
  return {ok:isPair(selection,0,1),lines:[
   `木の例 ${list(prim.chosen.map(([id])=>id))} と ${list(another.chosen.map(([id])=>id))} は、どちらも総建設費が ${prim.total} です。`,
   `最初の木の中で A から D へ進むと ${treeRoute.path.join('→')} で費用 ${treeRoute.cost}。全候補なら ${fullRoute.path.join('→')} で費用 ${fullRoute.cost}。`,
-  'ここでは建設費と移動費に同じ数字を使っています。建設費の合計を小さくする方法と、２地点の移動費を小さくする方法では、何を足すかが違います。',
+  'ここでは建設費と移動費に同じ数字を使っています。建設費の合計を小さくする方法と、2地点の移動費を小さくする方法では、何を足すかが違います。',
  ]};
 }
 

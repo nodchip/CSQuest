@@ -5,10 +5,10 @@ export const pairActions={normal:'通常の条件を試す',edge:'問題が現�
 export function pairReplay(mode,history){
  if(!Object.hasOwn(pairModes,mode)||!Array.isArray(history)||history.length>40)throw new RangeError('作業記録が不正です。');const m=pairModes[mode],s={round:0,draft:[],fixed:[],heard:0,repaired:false,done:false,last:''};
  for(const a of history){if(!Object.hasOwn(pairActions,a)||s.done)throw new RangeError('操作が不正です。');const i=m.cases[s.round],c=reviewCases[i];if(a==='normal'||a==='edge'){const version=s.repaired?'fixed':'draft',list=s.repaired?s.fixed:s.draft;if(list.includes(a))throw new RangeError('その条件は確認済みです。');list.push(a);const r=reviewRun(i,version,a);s.last=`期待：${r.expected}。結果：${r.actual}。${r.pass?'一致します。':'約束と違います。'}`;}
- else if(a==='listen'){if(s.repaired||s.draft.length!==2||s.heard>=m.members.length-1)throw new RangeError('まず修正前の２条件を試し、まだ聞いていない仲間を確認しましょう。');s.heard++;const speaker=m.members.filter((_,n)=>n!==s.round)[s.heard-1];s.last=s.heard===1?`${speaker}：${c.issue}`:`${speaker}：修正後も通常の条件を確かめましょう。`;}
- else if(a==='dismiss'){if(s.repaired||s.draft.length!==2||s.heard!==m.members.length-1)throw new RangeError('まず２条件と仲間の意見を確認しましょう。');s.last='問題が残ったままです。修正して再試験しましょう。';}
- else if(a==='repair'){if(s.repaired||s.draft.length!==2||s.heard!==m.members.length-1)throw new RangeError('まず２条件と仲間の意見を確認しましょう。');s.repaired=true;s.last='操作役が修正しました。２条件をもう一度試します。';}
- else if(a==='rotate'){if(!s.repaired||s.fixed.length!==2)throw new RangeError('修正後の２条件を試してから交代しましょう。');if(s.round===m.cases.length-1){s.done=true;s.last='この人数での作業を終えました。';}else{s.round++;s.draft=[];s.fixed=[];s.heard=0;s.repaired=false;s.last='操作役を交代しました。';}}}
+ else if(a==='listen'){if(s.repaired||s.draft.length!==2||s.heard>=m.members.length-1)throw new RangeError('まず修正前の2条件を試し、まだ聞いていない仲間を確認しましょう。');s.heard++;const speaker=m.members.filter((_,n)=>n!==s.round)[s.heard-1];s.last=s.heard===1?`${speaker}：${c.issue}`:`${speaker}：修正後も通常の条件を確かめましょう。`;}
+ else if(a==='dismiss'){if(s.repaired||s.draft.length!==2||s.heard!==m.members.length-1)throw new RangeError('まず2条件と仲間の意見を確認しましょう。');s.last='問題が残ったままです。修正して再試験しましょう。';}
+ else if(a==='repair'){if(s.repaired||s.draft.length!==2||s.heard!==m.members.length-1)throw new RangeError('まず2条件と仲間の意見を確認しましょう。');s.repaired=true;s.last='操作役が修正しました。2条件をもう一度試します。';}
+ else if(a==='rotate'){if(!s.repaired||s.fixed.length!==2)throw new RangeError('修正後の2条件を試してから交代しましょう。');if(s.round===m.cases.length-1){s.done=true;s.last='この人数での作業を終えました。';}else{s.round++;s.draft=[];s.fixed=[];s.heard=0;s.repaired=false;s.last='操作役を交代しました。';}}}
  return s;
 }
 export function pairCreate(){return {mode:'pair',runs:{pair:[],group:[]},benefit:null,risk:null,checked:false};}

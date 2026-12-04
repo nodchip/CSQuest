@@ -15,11 +15,11 @@ export const confusionComparison=[
  {action:'recall:wide'},
  {action:'precision:narrow'},
  {action:'accuracy:baseline',title:'修理が少ないときの正解率',prompt:'正解率は全件のうち、必要・不要を正しく判定した割合です。正解率が高いのはどちらですか？',
-  options:[['accuracy:baseline','予測Ｃ'],['accuracy:detector','予測Ｄ'],['accuracy:equal','どちらも同じ']]},
+  options:[['accuracy:baseline','予測C'],['accuracy:detector','予測D'],['accuracy:equal','どちらも同じ']]},
  {action:'recall:detector',title:'見逃しを減らす予測を選ぶ',prompt:'修理が必要なものを見逃さないことを優先します。どちらの予測を選びますか？',
-  options:[['recall:baseline','予測Ｃ'],['recall:detector','予測Ｄ']]},
- {action:'precision:undefined',title:'「修理が必要」という予測が一つもない場合',prompt:'予測Ｃの適合率はいくつですか？',
-  options:[['precision:zero','０％'],['precision:undefined','分母が０なので定義できない'],['precision:ninety','90％']]}
+  options:[['recall:baseline','予測C'],['recall:detector','予測D']]},
+ {action:'precision:undefined',title:'「修理が必要」という予測が一つもない場合',prompt:'予測Cの適合率はいくつですか？',
+  options:[['precision:zero','0％'],['precision:undefined','分母が0なので定義できない'],['precision:ninety','90％']]}
 ];
 export function replayConfusionCards(kind,history){
  if(!['narrow','wide','compare'].includes(kind)||!Array.isArray(history)||history.length>30)return null;

@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=PowerSeriesCleaned;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.parse.run([trials.parse.answer].flat()).plot.rows.map(r=>r[2]),["日・月・年の順で読み、時刻と結ぶ","１分の平均値","値が分からないとする"]);
+ assert.deepEqual(trials.parse.run([trials.parse.answer].flat()).plot.rows.map(r=>r[2]),["日・月・年の順で読み、時刻と結ぶ","1分の平均値","値が分からないとする"]);
  assert.deepEqual(trials.distribution.run([trials.distribution.answer].flat()).plot.rows.map(r=>r[2]),["全体では約1.25%","ほとんど残っている","欠測がまとまっている"]);
  assert.deepEqual(trials.population.run([trials.population.answer].flat()).plot.rows.map(r=>r[2]),["他の家、設備、時期の資料","欠けた時間がどう違うかの確認"]);
 });

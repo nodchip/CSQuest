@@ -43,7 +43,7 @@ test('a marked cache preserves reading without reporting unchecked conditions as
  const outage=serviceDuringOutage('mark');
  assert.deepEqual(outage.map(record=>record.writes),[true,false,false,true]);
  assert.deepEqual(outage.map(record=>record.route),['東口','東口','東口','東口']);
- assert.equal(outage[1].status,'時刻０の地図・通行状況は未確認');
+ assert.equal(outage[1].status,'時刻0の地図・通行状況は未確認');
  assert.equal(serviceDuringOutage('closed')[1].route,'なし');
  assert.equal(serviceDuringOutage('pretend')[1].status,'最新');
 });

@@ -1,7 +1,7 @@
 export const propagationLevel={id:'forest-label-propagation',number:'501',kind:'label-propagation',name:'森の道を伝う印',tag:'グラフと半教師あり学習',title:'少ない手本から印を広げよう',story:'森の六つの石のうち、両端の印だけが確認されています。道と手本を変え、印の見込みがどう伝わるか調べましょう。'};
 export const propagationLinks={joined:'中央の道がある',split:'中央の道がない'};
 export const propagationSeeds={opposite:'右端は青',same:'右端も赤'};
-export const stoneNames=['Ａ','Ｂ','Ｃ','Ｄ','Ｅ','Ｆ'];
+export const stoneNames=['A','B','C','D','E','F'];
 export function propagationState(link,seed,round){
  if(!Object.hasOwn(propagationLinks,link)||!Object.hasOwn(propagationSeeds,seed)||!Number.isInteger(round)||round<0||round>4)throw new RangeError('条件または手順が不正です。');
  const edges=[[0,1],[1,2],...(link==='joined'?[[2,3]]:[]),[3,4],[4,5]];let values=[1,0,0,0,0,seed==='same'?1:-1];

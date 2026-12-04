@@ -8,6 +8,6 @@ export function spikeFrame(pattern,mode,ticks){
 }
 export function spikeCreate(){return {pattern:[1,1,0,0],mode:'leak',ticks:0,observed:[],answer:null};}
 export function spikeKey(pattern,mode){spikeFrame(pattern,mode,0);return mode+':'+pattern.join('');}
-export function spikeAdvance(q){if(q.ticks>=4)throw new RangeError('４刻みが終わりました。');q.ticks++;if(q.ticks===4){const key=spikeKey(q.pattern,q.mode);if(!q.observed.includes(key))q.observed.push(key);}}
+export function spikeAdvance(q){if(q.ticks>=4)throw new RangeError('4刻みが終わりました。');q.ticks++;if(q.ticks===4){const key=spikeKey(q.pattern,q.mode);if(!q.observed.includes(key))q.observed.push(key);}}
 export function spikeComplete(q){return ['leak:1100','leak:1001','hold:1100','hold:1001'].every(k=>q.observed.includes(k))&&q.answer==='timing';}
 export function spikeRestore(q){if(!q||!Array.isArray(q.observed)||new Set(q.observed).size!==q.observed.length||q.observed.some(k=>typeof k!=='string'||!/^(leak|hold):[01]{4}$/.test(k))||![null,'timing','count','always'].includes(q.answer))throw new RangeError('記録が不正です。');spikeFrame(q.pattern,q.mode,q.ticks);return {pattern:[...q.pattern],mode:q.mode,ticks:q.ticks,observed:[...q.observed],answer:q.answer};}

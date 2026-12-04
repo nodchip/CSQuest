@@ -125,8 +125,8 @@ const dependencies=measurement('次の工房に来ました。受付を開く、
 
 const startMove=()=>({copy:null,arrived:false,adapted:false,checked:false,mismatch:false,moved:false});
 const move={
-  prompt:'台帳の写しを取り、次の工房へ運んで開こう。古い印が読めない場合はその結果を記します。印の読み方を揃えてもう一度開き、同じ数が読めてから受付を移そう。',
-  controls:{save:'台帳の写しを取る',bring:'写しを次の工房へ運ぶ',read:'次の工房で台帳の写しを読む',adapt:'古い印の読み方を揃える',switch:'次の工房へ受付を移す',reset:'移す前に戻す'},
+  prompt:'台帳の写しを取り、次の工房へ運んで開こう。古い印が読めない場合はその結果を記します。印の読み方をそろえてもう一度開き、同じ数が読めてから受付を移そう。',
+  controls:{save:'台帳の写しを取る',bring:'写しを次の工房へ運ぶ',read:'次の工房で台帳の写しを読む',adapt:'古い印の読み方をそろえる',switch:'次の工房へ受付を移す',reset:'移す前に戻す'},
   start:startMove,
   send(s,a){
     if(a==='reset')return {...startMove(),note:'台帳を移す前に戻しました。'};

@@ -19,7 +19,7 @@ export function scheduleLabAct(s,action){
  const n={...s,seen:{open:[...s.seen.open],locked:[...s.seen.locked]},history:[...s.history],checked:false};let message='';
  if(['mode:open','mode:locked'].includes(action)){n.mode=action.slice(5);n.report=null;message='試す仕組みを切り替えました。';}
  else if(action.startsWith('path:')&&schedulePaths.includes(action.slice(5))){n.path=action.slice(5);n.report=null;message='試す順序を選びました。';}
- else if(action==='run'){const r=runSchedule(s.path,s.mode==='locked');if(s.mode==='open'&&s.path==='ABAB'&&s.seen.open.includes('ABAB'))n.repeated=true;if(!n.seen[s.mode].includes(s.path))n.seen[s.mode].push(s.path);n.report=r;message=`記録は ${r.value} 個。期待は２個なので${r.pass?'一致':'不一致'}です。`;}
+ else if(action==='run'){const r=runSchedule(s.path,s.mode==='locked');if(s.mode==='open'&&s.path==='ABAB'&&s.seen.open.includes('ABAB'))n.repeated=true;if(!n.seen[s.mode].includes(s.path))n.seen[s.mode].push(s.path);n.report=r;message=`記録は ${r.value} 個。期待は2個なので${r.pass?'一致':'不一致'}です。`;}
  else if(['answer:controlled','answer:repeat','answer:proof'].includes(action)){n.answer=action.slice(7);message='試験計画を選びました。';}
  else if(action==='check'){n.checked=true;message='試験記録と答えを確認しました。';}
  else return {ok:false,message:'試験条件を確認しましょう。'};

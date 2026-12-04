@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=robotDynamicsLoadComparison;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["力６を質量２で割る","力６を質量３で割る","車体を含む全質量。正味の力は一定と設定"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["力6を質量2で割る","力6を質量3で割る","車体を含む全質量。正味の力は一定と設定"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["摩擦、滑り、段差や向き","車を含めた質量と、使える力","指示してから加速したか、いつ速度を読み取ったか"]);
 });
 

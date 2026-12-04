@@ -1,5 +1,5 @@
 import {createStringStorage,restoreStringStorage} from './string-storage.js';
-export const utfLevel={id:'archive-utf8',number:'93',kind:'utf8',name:'文字を運ぶ八つの灯り',tag:'文字と UTF-8',title:'文字をバイトに分けよう',story:'書庫は文字を８個の灯りの組で運びます。文字の符号位置とバイトの並びを比べ、伝言を正しく組み立てましょう。'};
+export const utfLevel={id:'archive-utf8',number:'93',kind:'utf8',name:'文字を運ぶ八つの灯り',tag:'文字と UTF-8',title:'文字をバイトに分けよう',story:'書庫は文字を8個の灯りの組で運びます。文字の符号位置とバイトの並びを比べ、伝言を正しく組み立てましょう。'};
 export const utfCases={ascii:{name:'英字',text:'A'},kana:{name:'ひらがな',text:'あ'},composed:{name:'合成済みの é',text:'é'},decomposed:{name:'e と結合アクセント',text:'e\u0301'},emoji:{name:'顔の記号',text:'😀'}};
 export const bytePalette=['41','65','80','81','82','98','9F','A9','C3','CC','E3','F0'];
 export const pointOptions=[1,2,3,4];

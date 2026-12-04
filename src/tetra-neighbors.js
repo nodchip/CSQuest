@@ -1,6 +1,6 @@
 import {tetraEdges,tetraMesh} from './tetra-surface.js';
 
-export const neighborNames=['Ａ','Ｂ','Ｃ','Ｄ','Ｅ'];
+export const neighborNames=['A','B','C','D','E'];
 export const neighborSharedEdges=[[0,1],[0,2],[1,2]];
 const cells=[[0,1,2,3],[0,1,2,4]];
 const edgeKey=(a,b)=>[a,b].sort((x,y)=>x-y).join(':');

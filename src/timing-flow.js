@@ -1,5 +1,5 @@
 export const timingFlowLevel={id:'castle-timing-flow',number:'972',kind:'timing-flow',name:'鐘の間隔が語る秘密',tag:'情報フロー・時間の観測',title:'結果と時間を別々に調べる',story:'依頼971の掲示板を使う門で、同じ答えでも鐘が鳴るまでの長さが違うことに気付きました。秘密の札を変え、見える結果と時間を調べましょう。'};
-export const timingModes={variable:'秘密によって処理時間が変わる門',fixed:'どちらの秘密でも３刻みの門'};
+export const timingModes={variable:'秘密によって処理時間が変わる門',fixed:'どちらの秘密でも3刻みの門'};
 export const timingChannels={value:'公開結果の値',time:'結果が出るまでの刻み'};
 export function timingRun(mode,secret,pub){if(!Object.hasOwn(timingModes,mode)||![0,1].includes(secret)||![0,1].includes(pub))throw new RangeError('入力が不正です。');return {value:pub,time:mode==='variable'?(secret===0?1:3):3};}
 export function timingCompare(mode,channel,pub){if(!Object.hasOwn(timingChannels,channel))throw new RangeError('観測対象が不正です。');return [0,1].map(secret=>timingRun(mode,secret,pub)[channel]);}

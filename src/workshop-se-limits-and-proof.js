@@ -58,7 +58,7 @@ const stages=playEvents([{
   return {...state,ready:[...new Set([...state.ready,action])],looked:true,note:'準備の札が届きました。'};
  },
  read:state=>[['準備を知らせた係',state.ready.map(id=>id==='north'?'北':'南').join('、')||'どちらもいない'],
-  ['次の仕事',state.ready.length===2?'両方の準備が揃った':state.mode==='wait'?'相手の札を待つため、どちらも進めない':'まだ準備を知らせられる係がいる']],
+  ['次の仕事',state.ready.length===2?'両方の準備がそろった':state.mode==='wait'?'相手の札を待つため、どちらも進めない':'まだ準備を知らせられる係がいる']],
  checks:{'最初の取り決めで互いに待って止まる':s=>s.mode==='wait'&&s.looked,
   '北の係だけ準備を知らせた':s=>s.ready.length===1,'二人とも準備を知らせた':s=>s.ready.length===2},
 },{

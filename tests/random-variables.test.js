@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {variableCases,variableStats,variableTrialCorrect,createRandomVariables,randomVariablesComplete,restoreRandomVariables} from '../src/random-variables.js';
 
-test('３例の同時分布・独立性・共分散を確認する',()=>{
+test('3例の同時分布・独立性・共分散を確認する',()=>{
  const i=variableCases.independent,d=variableCases.dependent,c=variableCases.covariance;
  assert.equal(variableStats(i.x,i.y).independent,true);assert.equal(variableStats(i.x,i.y).cov16,0);
  assert.equal(variableStats(d.x,d.y).independent,false);assert.equal(variableStats(d.x,d.y).cov16,2);

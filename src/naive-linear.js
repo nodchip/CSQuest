@@ -1,5 +1,5 @@
 export const naiveLinearLevel={id:'archive-naive-linear',number:'1027',kind:'naive-linear',name:'二つの印と鑑定式',tag:'ナイーブベイズと線形模型',title:'二つの道で鑑定する',story:'鑑定士は二つの印から水晶の種類を推測します。条件ごとの記録を掛け合わせる道と、点数を足す道を比べましょう。'};
-export const naivePriors={equal:{name:'赤と青が同数',negativeFactor:1},rare:{name:'赤が４分の１',negativeFactor:3}};
+export const naivePriors={equal:{name:'赤と青が同数',negativeFactor:1},rare:{name:'赤が4分の1',negativeFactor:3}};
 export const naiveAnswers=['1/28','1/10','1/4','1/2','3/4','9/10'];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 export function naiveLinearResult(prior,x,y){

@@ -1,5 +1,5 @@
 export const softMarginLevel={id:'archive-soft-margin',number:'904',kind:'soft-margin',name:'揺らぐ境界と罰則',tag:'ソフトマージン SVM',title:'例外を含む魔石を分ける',story:'鑑定士の魔石の記録には、同じ値でも種類の異なる例があります。余裕と記録への罰則の重みを選び、判定を比べましょう。'};
-export const softMarginCases={clean:{name:'４個の記録',points:[{id:'A',x:-2,y:-1},{id:'B',x:-1,y:-1},{id:'C',x:1,y:1},{id:'D',x:2,y:1}]},conflict:{name:'同じ値で種類が異なる記録を追加',points:[{id:'A',x:-2,y:-1},{id:'B',x:-1,y:-1},{id:'E',x:-1,y:1},{id:'C',x:1,y:1},{id:'D',x:2,y:1}]}};
+export const softMarginCases={clean:{name:'4個の記録',points:[{id:'A',x:-2,y:-1},{id:'B',x:-1,y:-1},{id:'C',x:1,y:1},{id:'D',x:2,y:1}]},conflict:{name:'同じ値で種類が異なる記録を追加',points:[{id:'A',x:-2,y:-1},{id:'B',x:-1,y:-1},{id:'E',x:-1,y:1},{id:'C',x:1,y:1},{id:'D',x:2,y:1}]}};
 export const softMarginCosts={low:{label:'罰則係数 0.08',value:.08},high:{label:'罰則係数 0.4',value:.4}};
 export const softMarginWeights=[.4,.44,.48,.5,.6,.8,1];
 export function softMarginEvaluate(id,cost,w){if(!Object.hasOwn(softMarginCases,id)||!Object.hasOwn(softMarginCosts,cost)||!Number.isFinite(w)||w<0||w>2)throw new RangeError('条件が不正です。');const rows=softMarginCases[id].points.map(p=>{const signed=p.y*w*p.x,hinge=Math.max(0,1-signed);return {...p,signed,hinge};}),regularizer=w*w/2,hinge=rows.reduce((s,p)=>s+p.hinge,0),total=regularizer+softMarginCosts[cost].value*hinge;return {rows,regularizer,hinge,total};}

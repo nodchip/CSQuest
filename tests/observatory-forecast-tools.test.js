@@ -14,7 +14,7 @@ test('同じ箱に入る確率と、特定の箱に入る確率の違いを確�
 test('四つの塔の橋を数え、三回まで試す成功確率を確かめる',()=>{
  assert.match(forecastToolTrials.assignment.run([0]).lines[0],/橋は 0 本/);
  assert.match(forecastToolTrials.assignment.run([2]).lines[0],/橋は 3 本。B–C、C–A、C–D/);
- assert.match(forecastToolTrials.expectation.run([0]).lines[0],/０本が 2\/16.*３本が 6\/16.*４本が 0\/16/);
+ assert.match(forecastToolTrials.expectation.run([0]).lines[0],/0本が 2\/16.*3本が 6\/16.*4本が 0\/16/);
  assert.deepEqual([0,1,2,3].map(bridgeRetryProbability),[0,3/8,39/64,387/512]);
  assert.match(forecastToolTrials.retry.run([1]).lines[2],/387\/512/);
 });

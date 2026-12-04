@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=checkReservationRequirementProperties;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["必要な判断と表示を確かめられる","満員の時にAと同時に守れない","条件・時間・通信なしの場合が決まっていない"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["申込みを記録して、残りを１減らす","受付を変えてはいけない。次の便を必ず案内","文章でも地図でもよい。両方を表示することも許す"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["申込みを記録して、残りを1減らす","受付を変えてはいけない。次の便を必ず案内","文章でも地図でもよい。両方を表示することも許す"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

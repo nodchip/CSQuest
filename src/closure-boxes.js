@@ -1,5 +1,5 @@
 export const closureBoxesLevel={id:'workshop-closure-boxes',number:'591',kind:'closure-boxes',name:'封印が分け合う箱',tag:'クロージャと変更可能な束縛',title:'封印の箱を読み解こう',story:'精霊が二組の封印を作りました。同じ組の封印が箱を分け合うか、別の組はどうなるか調べましょう。'};
-export const closureActions={incA:'Ａを１増やして読む',readA:'Ａを読む',incB:'Ｂを１増やして読む',readB:'Ｂを読む',roomA:'部屋からＡを読む'};
+export const closureActions={incA:'Aを1増やして読む',readA:'Aを読む',incB:'Bを1増やして読む',readB:'Bを読む',roomA:'部屋からAを読む'};
 export const closureSequence=['incA','readB','incA','incB','readA','roomA'];
 export function closureBoxRun(actions){
  if(!Array.isArray(actions)||actions.length>12)throw new RangeError('操作列が不正です。');

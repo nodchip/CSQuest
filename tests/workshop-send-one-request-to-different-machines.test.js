@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,2,1,2]);
  assert.deepEqual(trials.layers.run([trials.layers.answer].flat()).plot.rows.map(r=>r[0]),["アプリと共通の入出力窓口","OSの装置管理や共通化する層","ドライバー","装置の制御回路"]);
  assert.deepEqual(trials.bridge.run([trials.bridge.answer].flat()).plot.rows.map(r=>r[1]),["点灯","ドライバーなし","権限で拒否","点灯"]);
- assert.deepEqual(trials.lifetime.run([trials.lifetime.answer].flat()).plot.rows.map(r=>r[0]),["新しい仕事を止める","進行中の依頼を中止する","終わったことをそろえる","箱を片付ける"]);
+ assert.deepEqual(trials.lifetime.run([trials.lifetime.answer].flat()).plot.rows.map(r=>r[0]),["新しい仕事を止める","進行中の依頼を中止する","終わったことをそろえる","箱を片づける"]);
  assert.deepEqual(trials.testing.run([trials.testing.answer].flat()).plot.rows.map(r=>r[0]),["正常、非対応、権限なし","実行途中の切断と完了が前後","実機と制御回路の模型"]);
 });
 

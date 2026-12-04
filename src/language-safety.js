@@ -1,6 +1,6 @@
-export const safeLanguageLevel={id:'workshop-language-safety',number:'1013',kind:'language-safety',name:'三つの工房と安全な札',tag:'安全な言語・境界・寿命',title:'札の扱いを比べよう',story:'三つの工房が同じ品を扱います。箱の端、持ち主の片付け、同時作業で何が起きるか調べましょう。'};
+export const safeLanguageLevel={id:'workshop-language-safety',number:'1013',kind:'language-safety',name:'三つの工房と安全な札',tag:'安全な言語・境界・寿命',title:'札の扱いを比べよう',story:'三つの工房が同じ品を扱います。箱の端、持ち主の片づけ、同時作業で何が起きるか調べましょう。'};
 export const safeLanguageModes={c:'C11 の配列とポインター',java:'Java の配列と参照',rust:'安全な Rust の配列と参照'};
-export const safeLanguageCases={bounds:{name:'３枠の外へ書く',story:'長さ３の配列へ実行時に位置３を指定して書き込みます。Rust は通常の添字演算を使い、値は実行時に決まります。'},lifetime:{name:'持ち主の後に使う',story:'品を指す別の札を残して持ち主を片付け、その後も札を使います。C は free、Java は元の変数を null にし、Rust は借用が後で使われる状態で所有者を drop します。'},parallel:{name:'二人が同時に書く',story:'同じ数へ２人が同期せずに書き込みます。C と Java は通常の共有変数、Rust は両方が生きて使われる２つの可変参照を作ろうとします。'}};
+export const safeLanguageCases={bounds:{name:'3枠の外へ書く',story:'長さ3の配列へ実行時に位置3を指定して書き込みます。Rust は通常の添字演算を使い、値は実行時に決まります。'},lifetime:{name:'持ち主の後に使う',story:'品を指す別の札を残して持ち主を片づけ、その後も札を使います。C は free、Java は元の変数を null にし、Rust は借用が後で使われる状態で所有者を drop します。'},parallel:{name:'二人が同時に書く',story:'同じ数へ2人が同期せずに書き込みます。C と Java は通常の共有変数、Rust は両方が生きて使われる2つの可変参照を作ろうとします。'}};
 export const safeLanguageAnswers={undefined:'未定義動作',exception:'実行時の例外・パニック',compile:'コンパイル時に拒否',alive:'残った参照から品を使える',race:'同期のない競合が起こり得る'};
 const outcomes={bounds:{c:'undefined',java:'exception',rust:'exception'},lifetime:{c:'undefined',java:'alive',rust:'compile'},parallel:{c:'undefined',java:'race',rust:'compile'}};
 export function safeLanguageOutcome(id,mode){if(!Object.hasOwn(safeLanguageCases,id)||!Object.hasOwn(safeLanguageModes,mode))throw new RangeError('不正な条件');return outcomes[id][mode];}

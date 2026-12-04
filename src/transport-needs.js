@@ -12,11 +12,11 @@ export function createTransportTrial(mode){if(!Object.hasOwn(transportModes,mode
 export function transportTrialStep(s){
  if(!s||s.tick>=4)return {ok:false,message:'この方式の観察は終わっています。必要ならやり直しましょう。'};
  const n={...s,delivered:[...s.delivered],buffered:[...s.buffered],timeline:[...s.timeline],history:[...s.history],tick:s.tick+1};let message='';
- if(n.tick===1){n.delivered.push(1);message='１番が届き、受け取り手に渡りました。';}
- else if(n.tick===2)message='２番は途中で失われました。';
- else if(n.tick===3){if(s.mode==='stream'){n.buffered.push(3);message='３番は届きましたが、順序を守るため２番を待ちます。';}else{n.delivered.push(3);message='３番は届いたので受け取り手に渡りました。２番は欠けたままです。';}}
- else if(s.mode==='stream'){n.delivered.push(2,...n.buffered);n.buffered=[];message='この例では２番の再送が届き、２番と待っていた３番を順に渡しました。';}
- else message='この例では送り直しを行わず、２番は欠けたままです。';
+ if(n.tick===1){n.delivered.push(1);message='1番が届き、受け取り手に渡りました。';}
+ else if(n.tick===2)message='2番は途中で失われました。';
+ else if(n.tick===3){if(s.mode==='stream'){n.buffered.push(3);message='3番は届きましたが、順序を守るため2番を待ちます。';}else{n.delivered.push(3);message='3番は届いたので受け取り手に渡りました。2番は欠けたままです。';}}
+ else if(s.mode==='stream'){n.delivered.push(2,...n.buffered);n.buffered=[];message='この例では2番の再送が届き、2番と待っていた3番を順に渡しました。';}
+ else message='この例では送り直しを行わず、2番は欠けたままです。';
  n.timeline.push({tick:n.tick,delivered:[...n.delivered],buffered:[...n.buffered]});n.history.push('step');return {ok:true,state:n,message};
 }
 export function createTransportNeeds(){return {links:createLinks(),selected:'stream',trials:{stream:createTransportTrial('stream'),datagram:createTransportTrial('datagram')},letter:null,beacon:null,udp:null,checked:false,recovery:{mode:'stream',appRetry:false,success:true,appOrder:false}};}

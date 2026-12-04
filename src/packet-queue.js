@@ -1,8 +1,8 @@
 export const packetQueueLevel={id:'forest-packet-queue',number:'271',kind:'packet-queue',name:'橋を待つ三通の伝令',tag:'パケットと待ち行列',title:'混み合う橋を渡そう',story:'森の中継塔は、一刻に一通だけ橋へ送れます。'};
-export const packetQueueModes={burst:'３通を同時に到着',spaced:'１通ずつ到着'};
+export const packetQueueModes={burst:'3通を同時に到着',spaced:'1通ずつ到着'};
 export function packetQueueTrace(mode,ticks){
  if(!Object.hasOwn(packetQueueModes,mode)||!Number.isInteger(ticks)||ticks<0||ticks>3)throw new RangeError('条件が不正です。');
- const arrivals=mode==='burst'?[['Ａ','Ｂ','Ｃ'],[],[]]:[['Ａ'],['Ｂ'],['Ｃ']];let queue=[],delivered=[],dropped=[];const events=[];
+ const arrivals=mode==='burst'?[['A','B','C'],[],[]]:[['A'],['B'],['C']];let queue=[],delivered=[],dropped=[];const events=[];
  for(let t=0;t<ticks;t++){const accepted=[],lost=[];for(const name of arrivals[t]){if(queue.length<2){queue.push(name);accepted.push(name);}else{dropped.push(name);lost.push(name);}}const sent=queue.shift()??null;if(sent)delivered.push(sent);events.push({time:t,arrivals:[...arrivals[t]],accepted,lost,sent,waiting:[...queue]});}
  return {events,queue,delivered,dropped};
 }

@@ -33,7 +33,7 @@ export function baseRateAct(s,action){
   message=correct?'観測した集団のうち故障している割合を選べました。':'まず観測に合う全体を選び、その中の故障を数えましょう。';
  }
  else if(['answer:prior','answer:same','answer:certain'].includes(action)){n.answer=action.slice(7);message='振り返りの答えを選びました。';}
- else if(action==='check'){n.checked=true;message='４場面と答えを確認しました。';}
+ else if(action==='check'){n.checked=true;message='4場面と答えを確認しました。';}
  else return {ok:false,message:'操作を確認しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }

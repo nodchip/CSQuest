@@ -1,4 +1,4 @@
-export const witnessLevel={id:'ruin-subset-witness',number:'336',kind:'subset-witness',name:'九つの灯りをともす門',tag:'候補の検証と解の探索',title:'石の組合せを探そう',story:'遺跡には、選んだ石の合計が９のときに開く二つの門があります。候補を試し、どのように結果を確かめられるか調べましょう。'};
+export const witnessLevel={id:'ruin-subset-witness',number:'336',kind:'subset-witness',name:'九つの灯りをともす門',tag:'候補の検証と解の探索',title:'石の組合せを探そう',story:'遺跡には、選んだ石の合計が9のときに開く二つの門があります。候補を試し、どのように結果を確かめられるか調べましょう。'};
 export const witnessCases={open:{name:'色の違う石の門',values:[1,3,4,6],target:9},closed:{name:'偶数の石の門',values:[2,4,6,8],target:9}};
 export function witnessSum(id,mask){if(!Object.hasOwn(witnessCases,id)||!Number.isInteger(mask)||mask<0||mask>=2**witnessCases[id].values.length)throw new RangeError('選択が不正です');return witnessCases[id].values.reduce((sum,value,i)=>sum+((mask&(1<<i))?value:0),0);}
 export function witnessSearch(id){if(!Object.hasOwn(witnessCases,id))throw new RangeError('門が不正です');const c=witnessCases[id],solutions=[];for(let mask=0;mask<2**c.values.length;mask++)if(witnessSum(id,mask)===c.target)solutions.push(mask);return {candidates:2**c.values.length,solutions};}

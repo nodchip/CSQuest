@@ -16,10 +16,10 @@ const tally=(order)=>{
  return [['最初の決まりを預けたか',sealed?'預けた':'まだ預けていない'],
   ['案内を試した記録を見ずに決めたか',canCheckPlan?'窓口の受け取り順で分かる':'記録を開いた後なので確かめられない']];
 };
-const register=measurement('マルタは、初めて来た人が２分以内に一人で行き先へ着くかを調べます。試す人数と比べ方を書いた札を、結果の封を開く前と後に預けて、窓口で見える違いを確かめよう。',
+const register=measurement('マルタは、初めて来た人が2分以内に一人で行き先へ着くかを調べます。試す人数と比べ方を書いた札を、結果の封を開く前と後に預けて、窓口で見える違いを確かめよう。',
  [['order','窓口の手順',{planFirst:'決まりを預けてから封を開く',recordFirst:'結果を開いてから決まりを預ける'}]],
  ({order})=>tally(order),[{order:'planFirst'},{order:'recordFirst'}]);
-const measured=measurement('案Ａと案Ｂを６人ずつ試しました。「助けなしで２分以内」に着いた人を分けます。助けを受けた人を表から除いた時、何が変わるか試そう。',
+const measured=measurement('案Aと案Bを6人ずつ試しました。「助けなしで2分以内」に着いた人を分けます。助けを受けた人を表から除いた時、何が変わるか試そう。',
  [['people','人数の数え方',{all:'始めた人を全員数える',noHelp:'道を教えてもらった人を除く'}]],
  ({people})=>Object.entries(outcomes).map(([sign,entries])=>{
   const recorded=people==='all'?entries:entries.filter(outcome=>outcome!=='help');
@@ -32,18 +32,18 @@ function compare({direction}){
  return [['二組への分け方',read.total+'通り'],['今回と同じか、それ以上の差が出る分け方',extreme+'通り'],
   ['当てはまる割合',percent(extreme,read.total)]];
 }
-const reshuffle=measurement('Ａでは１人、Ｂでは５人が着きました。同じ人が別の札を使っても成績が変わらないと仮に考え、六人ずつの組を入れ替えます。どちらかが４人以上多い場合と、Ｂだけが４人以上多い場合を数えよう。',
- [['direction','４人以上多く着く案',{two:'Ａが多い場合も、Ｂが多い場合も数える',one:'Ｂが多い場合だけ数える'}]],
+const reshuffle=measurement('Aでは1人、Bでは5人が着きました。同じ人が別の札を使っても成績が変わらないと仮に考え、六人ずつの組を入れ替えます。どちらかが4人以上多い場合と、Bだけが4人以上多い場合を数えよう。',
+ [['direction','4人以上多く着く案',{two:'Aが多い場合も、Bが多い場合も数える',one:'Bが多い場合だけ数える'}]],
  compare,[{direction:'two'},{direction:'one'}]);
-const criteria=measurement('最初に「両方の向きを数え、５％より少ない場合に、案の違いを調べる根拠にする」と預けました。今から片側だけ数える場合と、最初どおりに数える場合で、報告の答えを比べよう。',
- [['direction','採用する数え方',{two:'最初に預けた両方の向き',one:'後から、Ｂが多い向きだけ'}]],
+const criteria=measurement('最初に「両方の向きを数え、5％より少ない場合に、案の違いを調べる根拠にする」と預けました。今から片側だけ数える場合と、最初どおりに数える場合で、報告の答えを比べよう。',
+ [['direction','採用する数え方',{two:'最初に預けた両方の向き',one:'後から、Bが多い向きだけ'}]],
  ({direction})=>{
   const reached=compare({direction});
   const read=reassignSignResults(results);
   const matches=(direction==='two'?read.twoSided:read.improvement)/read.total<0.05;
-  return [...reached,['５％を下回るか',matches?'下回る':'下回らない'],['最初に決めた結果として出せるか',direction==='two'?'出せる':'後で選んだ方法なのでそのまま出せない']];
+  return [...reached,['5％を下回るか',matches?'下回る':'下回らない'],['最初に決めた結果として出せるか',direction==='two'?'出せる':'後で選んだ方法なのでそのまま出せない']];
  },[{direction:'two'},{direction:'one'}]);
-const report=measurement('Ｂが多い場合だけを見ると、小さな数になりました。後で見つけた数で報告書を入れ替える場合と、二つの読み方を分けて報告する場合では、次の人が何をたどれますか？',
+const report=measurement('Bが多い場合だけを見ると、小さな数になりました。後で見つけた数で報告書を入れ替える場合と、二つの読み方を分けて報告する場合では、次の人が何をたどれますか？',
  [['method','窓口へ出す報告',{replace:'後から数えた方だけを書く',separate:'初めの記録と後からの結果を別々に書く'}]],
  ({method})=>{
   const read=reassignSignResults(results),before=percent(read.twoSided,read.total),later=percent(read.improvement,read.total);

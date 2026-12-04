@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {textureCoords,textureMethods,textureSample,textureRequired,createTextureFilter,textureFilterComplete,restoreTextureFilter} from '../src/texture-filter.js';
 
-test('２つの方法で３×３の標本を比較する',()=>{
+test('2つの方法で3×3の標本を比較する',()=>{
  const expected={nearest:[[0,0,80],[0,0,80],[160,160,240]],linear:[[0,40,80],[80,120,160],[160,200,240]]};
  for(const m of textureMethods)for(const [j,v] of textureCoords.entries())for(const [i,u] of textureCoords.entries())assert.equal(textureSample(m,u,v),expected[m][j][i]);
  assert.equal(textureSample('linear',37.5,62.5),140);

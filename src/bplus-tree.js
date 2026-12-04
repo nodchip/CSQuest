@@ -30,7 +30,7 @@ export function bplusAct(s,action){
  else if(action==='run'&&s.inserted.length===bplusKeys.length){const q=bplusQueries[s.query],result=findBplus(s.tree,q.lo,q.hi);n.results[s.query]=result;n.trace=result.trace;message=`見つかった札：${result.found.join('・')}。索引では ${result.pages.length} 頁を読みました。`;}
  else if(['answer:tradeoff','answer:always','answer:no-leaves'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}
  else if(action==='check'){n.checked=true;message='索引と探索の記録を確認しました。';}
- else return {ok:false,message:'６枚の札を追加してから探索しましょう。'};
+ else return {ok:false,message:'6枚の札を追加してから探索しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }
 export function restoreBplusQuest(saved){if(!saved||!Array.isArray(saved.history)||saved.history.length>128)throw new RangeError('途中記録が不正です。');let s=createBplusQuest();for(const a of saved.history){if(typeof a!=='string')throw new RangeError('途中記録が不正です。');const r=bplusAct(s,a);if(!r.ok)throw new RangeError('途中記録が不正です。');s=r.state;}return s;}

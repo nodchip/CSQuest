@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=valleyProcedureCallsTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,1]);
- assert.deepEqual(trials.allowed.run([1]).plot.rows.map(row=>row[2]),['２束を届け、残り３束','在庫不足で届けず、残り５束','呼び出せず、残り５束','呼び出せず、残り５束']);
+ assert.deepEqual(trials.allowed.run([1]).plot.rows.map(row=>row[2]),['2束を届け、残り3束','在庫不足で届けず、残り5束','呼び出せず、残り5束','呼び出せず、残り5束']);
  assert.equal(trials.call.run([0]).plot.rows[1][1],'CALL reserve_herbs(2)');
 });
 
@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="valley-procedure-calls";
- const trials=[[[["run"],"残り３束"],[["request:look","run"],"取り置きの依頼が届かず"],[["request:write","run"],"書きかけ"]],[[["run"],"残り３束"],[["amount:large","run"],"在庫不足で届けず"]],[[["run"],"呼び出せず、残り５束"],[["amount:large","run"],"呼び出せず、残り５束"]],[[["run"],"三束しかないのに四束を約束した"],[["mode:finish","run"],"受付の控えが揃った"]]];
+ const trials=[[[["run"],"残り3束"],[["request:look","run"],"取り置きの依頼が届かず"],[["request:write","run"],"書きかけ"]],[[["run"],"残り3束"],[["amount:large","run"],"在庫不足で届けず"]],[[["run"],"呼び出せず、残り5束"],[["amount:large","run"],"呼び出せず、残り5束"]],[[["run"],"三束しかないのに四束を約束した"],[["mode:finish","run"],"受付の控えがそろった"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

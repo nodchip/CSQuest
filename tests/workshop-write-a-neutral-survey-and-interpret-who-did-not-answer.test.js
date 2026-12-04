@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=surveyQuestionAndNonresponse;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.question.run([trials.question.answer].flat()).plot.rows.map(r=>r[2]),["見つけた／見つけられなかった／調べなかった","はい／いいえ","はい／いいえ"]);
- assert.deepEqual(trials.nonresponse.run([trials.nonresponse.answer].flat()).plot.rows.map(r=>r[2]),["回答８人、６人","回答２人、１人","回答10人、７人"]);
+ assert.deepEqual(trials.nonresponse.run([trials.nonresponse.answer].flat()).plot.rows.map(r=>r[2]),["回答8人、6人","回答2人、1人","回答10人、7人"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

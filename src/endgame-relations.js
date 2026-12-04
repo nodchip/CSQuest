@@ -8,8 +8,8 @@ export const relationCases={
   {left:flowers,right:['ナギ','ノノ'],expected:['0:0','1:0','2:1'],request:'赤い花と青い花はナギ、白い花はノノが世話をします。'},
   {left:flowers,right:['ナギ','ノノ'],expected:['0:1','1:0','2:0'],request:'今度は赤い花をノノ、青い花と白い花をナギが世話します。'}],
  composition:[
-  {left:flowers,right:['棚Ａ','棚Ｂ'],expected:['0:0','1:0','2:1'],request:'花と世話役は、赤→ナギ、青→ナギ、白→ノノ。世話役と棚は、ナギ→棚Ａ、ノノ→棚Ｂです。'},
-  {left:flowers,right:['棚Ａ','棚Ｂ'],expected:['0:1','1:0','2:0'],request:'今度の花と世話役は、赤→ナギ、青→ノノ、白→ノノ。世話役と棚は、ナギ→棚Ｂ、ノノ→棚Ａです。'}]
+  {left:flowers,right:['棚A','棚B'],expected:['0:0','1:0','2:1'],request:'花と世話役は、赤→ナギ、青→ナギ、白→ノノ。世話役と棚は、ナギ→棚A、ノノ→棚Bです。'},
+  {left:flowers,right:['棚A','棚B'],expected:['0:1','1:0','2:0'],request:'今度の花と世話役は、赤→ナギ、青→ノノ、白→ノノ。世話役と棚は、ナギ→棚B、ノノ→棚Aです。'}]
 };
 export function replayRelation(kind,history){
  const cases=relationCases[kind];if(!cases||!Array.isArray(history))return null;

@@ -31,7 +31,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-parts-of-a-computer";
- const trials=[[[["run"],"箱に残った数 3"],[["route:store","run"],"箱に残った数 5"]],[[["advance","run"],"途中の数 3、箱の数 3"],[["advance","advance","run"],"途中の数 5、箱の数 3"],[["advance","advance","run"],"途中の数 5、箱の数 5"]],[[["high","run"],"今の入力 1、残した数 0"],[["tick","run"],"今の入力 1、残した数 1"],[["low","lock","tick","run"],"今の入力 0、残した数 1"]],[[["run"],"計算の答え 5"],[["design:stored","run"],"計算の答え 5"],[["design:compact","run"],"計算の答え 5"]]];
+ const trials=[[[["run"],"黒板の数 3"],[["route:store","run"],"黒板の数 5"]],[[["advance","run"],"途中の数 3、黒板の数 3"],[["advance","advance","run"],"途中の数 5、黒板の数 3"],[["advance","advance","run"],"途中の数 5、黒板の数 5"]],[[["high","run"],"今の入力 1、残した数 0"],[["tick","run"],"今の入力 1、残した数 1"],[["low","lock","tick","run"],"今の入力 0、残した数 1"]],[[["run"],"計算の答え 5"],[["design:stored","run"],"計算の答え 5"],[["design:compact","run"],"計算の答え 5"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

@@ -1,4 +1,4 @@
-export const probabilityAxiomsLevel={id:'village-probability-axioms',number:'1063',kind:'probability-axioms-lab',name:'六つの宝石と確率の約束',tag:'確率の公理と事象',title:'重なりを数え直す',story:'６つの宝石から１つを選ぶ儀式で、色の条件を組み合わせます。宝石を動かし、確率の約束がどう成り立つか調べましょう。'};
+export const probabilityAxiomsLevel={id:'village-probability-axioms',number:'1063',kind:'probability-axioms-lab',name:'六つの宝石と確率の約束',tag:'確率の公理と事象',title:'重なりを数え直す',story:'6つの宝石から1つを選ぶ儀式で、色の条件を組み合わせます。宝石を動かし、確率の約束がどう成り立つか調べましょう。'};
 export const probabilityAxiomsColors=['赤','青','緑'];
 export const probabilityAxiomsMarkers=['empty','whole','disjoint','overlap','changed'];
 export function probabilityAxiomsValidCounts(counts){return Array.isArray(counts)&&counts.length===3&&counts.every(x=>Number.isInteger(x)&&x>=0)&&counts.reduce((a,b)=>a+b,0)===6;}

@@ -1,4 +1,4 @@
-export const timingGatesLevel={id:'castle-timing-gates',number:'617',kind:'timing-gates',name:'二つの門と漏れる足音',tag:'時間差の側信道',title:'門の足音から秘密を守ろう',story:'王城の二つの門には、４つの灯りからなる秘密の印があります。門を試し、比較の足音が何を伝えるか調べましょう。'};
+export const timingGatesLevel={id:'castle-timing-gates',number:'617',kind:'timing-gates',name:'二つの門と漏れる足音',tag:'時間差の側信道',title:'門の足音から秘密を守ろう',story:'王城の二つの門には、4つの灯りからなる秘密の印があります。門を試し、比較の足音が何を伝えるか調べましょう。'};
 export const timingDoors={sun:'太陽の門',moon:'月の門'};
 const secrets={sun:0b1011,moon:0b0110};
 export function inspectTimingGate(door,mode,guess){

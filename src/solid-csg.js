@@ -1,4 +1,4 @@
-export const solidModes = {union:'ＡまたはＢ', intersection:'ＡかつＢ', aMinusB:'ＡからＢを引く', bMinusA:'ＢからＡを引く'};
+export const solidModes = {union:'AまたはB', intersection:'AかつB', aMinusB:'AからBを引く', bMinusA:'BからAを引く'};
 
 // A = [0,1]^3、B = 中心(1,1,1)、半径１の球。境界も各集合に含める。
 export function solidContains(x,y,z) {

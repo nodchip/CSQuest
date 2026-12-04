@@ -70,25 +70,25 @@ const withResult=(query,ok,notes)=>({ok,lines:['実行した文　'+query.sql,'�
 
 export function runQueryJoin(choice){
  const query=joinedQuery(choice);
- if(!query)return {ok:false,lines:['文を実行できません。SELECT、FROM、結び方、WHERE の順に１枚ずつ置きましょう。']};
+ if(!query)return {ok:false,lines:['文を実行できません。SELECT、FROM、結び方、WHERE の順に1枚ずつ置きましょう。']};
  return withResult(query,sameChoice(choice,[2,1,3,0]),[
   '実行時には FROM と JOIN で対応する行を組にし、WHERE で行を選択してから、SELECT で必要な列を射影します。',
-  'CROSS JOIN は村４行と配達５行の全20組を作ります。同じ村番号という条件を加えた結合では５組です。',
+  'CROSS JOIN は村4行と配達5行の全20組を作ります。同じ村番号という条件を加えた結合では5組です。',
   'AS は表や列に別名を付けます。数量が NULL（不明）の行は、この比較を満たすと判断できません。',
  ]);
 }
 
 export function runQueryProjection(choice){
- if(choice.length!==1)return {ok:false,lines:['列の取り出し方を１枚選びましょう。']};
+ if(choice.length!==1)return {ok:false,lines:['列の取り出し方を1枚選びましょう。']};
  const [index]=choice;
  return withResult(projectedQuery(index),index===1,[
-  '村名だけを取り出して重複を残すと５行、DISTINCT で重複を除くと３行です。村名と薬草名の組で重複を除くと４行です。',
+  '村名だけを取り出して重複を残すと5行、DISTINCT で重複を除くと3行です。村名と薬草名の組で重複を除くと4行です。',
   '集合を扱う関係代数の射影では重複を除きます。SQL の SELECT では、DISTINCT を指定しなければ同じ行も残ります。',
  ]);
 }
 
 export function runQuerySet(choice,answer){
- if(choice.length!==1)return {ok:false,lines:['朝夕の表の合わせ方を１枚選びましょう。']};
+ if(choice.length!==1)return {ok:false,lines:['朝夕の表の合わせ方を1枚選びましょう。']};
  const [index]=choice;
  return withResult(setQuery(index),index===answer,[
   'UNION はどちらかにある村の和、INTERSECT は両方にある村の共通部分、EXCEPT は左にあり右にない村の差です。',
@@ -97,12 +97,12 @@ export function runQuerySet(choice,answer){
 }
 
 export function runQueryDivision(choice){
- if(choice.length!==1)return {ok:false,lines:['必要な薬草が届いたかを調べる条件を１枚選びましょう。']};
+ if(choice.length!==1)return {ok:false,lines:['必要な薬草が届いたかを調べる条件を1枚選びましょう。']};
  const [index]=choice;
  const empty=divisionQuery(index,true);
  return withResult(divisionQuery(index),index===1,[
-  '２つの NOT EXISTS で「その村に届いていない必需品が一つもない」を表します。必要な薬草をすべて受け取った村を求める、関係代数の除算に対応する考え方です。',
-  '必需品を０種類にすると、同じ文の結果は '+showRows(empty.rows)+'。すべて届いたかを調べる文では、候補の村がすべて当てはまります。',
-  'この文は村の表を候補にするため、配達が１件もない丘の村もその場合は含みます。',
+  '2つの NOT EXISTS で「その村に届いていない必需品が一つもない」を表します。必要な薬草をすべて受け取った村を求める、関係代数の除算に対応する考え方です。',
+  '必需品を0種類にすると、同じ文の結果は '+showRows(empty.rows)+'。すべて届いたかを調べる文では、候補の村がすべて当てはまります。',
+  'この文は村の表を候補にするため、配達が1件もない丘の村もその場合は含みます。',
  ]);
 }

@@ -4,7 +4,7 @@ import {createControlTrial,restoreControlTrial} from './game-control-alternative
 import {gameHardwareCreate,gameHardwareRestore} from './game-hardware.js';
 export const captionsLevel={id:'guardian-captions',number:'117',kind:'gamecaptions',name:'音の合図と守護者',tag:'ゲームの字幕と情報',title:'見える合図を作ろう',story:'守護者の試練では、音で危険を知らせています。音を使えない条件でも行動を選べるよう、合図の伝え方を比べましょう。'};
 export const captionModes={none:{name:'字幕なし'},generic:{name:'音がするだけ'},specific:{name:'内容と位置を示す'}};
-export const captionScenes={arrow:{name:'場面１',cue:'右から矢が飛ぶ',action:'duck'},bridge:{name:'場面２',cue:'前の橋が崩れる',action:'back'}};
+export const captionScenes={arrow:{name:'場面1',cue:'右から矢が飛ぶ',action:'duck'},bridge:{name:'場面2',cue:'前の橋が崩れる',action:'back'}};
 export const captionAnswers={duck:'しゃがむ',back:'引き返す',unknown:'表示だけでは判別できない'};
 export function captionExpected(mode,scene){if(!Object.hasOwn(captionModes,mode)||!Object.hasOwn(captionScenes,scene))throw new RangeError('試験条件が不正です。');return mode==='specific'?captionScenes[scene].action:'unknown';}
 export function createCaptions(){return {mode:'none',scene:'arrow',choices:Object.fromEntries(Object.keys(captionModes).map(mode=>[mode,Object.fromEntries(Object.keys(captionScenes).map(scene=>[scene,{answer:'',checked:false}]))])),control:createControlTrial(),hardware:gameHardwareCreate(),design:designRulesCreate(),playtest:playtestCreate()};}

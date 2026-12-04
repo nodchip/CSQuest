@@ -1,5 +1,5 @@
 export const clockMemoryLevel={id:'workshop-clocked-memory',number:'265',kind:'clocked-memory',name:'刻を待つ記憶石',tag:'クロックと状態の保持',title:'合図で灯りを記憶しよう',story:'工房の記憶石は入力をすぐには写さず、刻の合図で覚えます。'};
-export const clockMemoryActions={zero:'入力を０にする',one:'入力を１にする',clock:'クロックの立上り'};
+export const clockMemoryActions={zero:'入力を0にする',one:'入力を1にする',clock:'クロックの立上り'};
 export function clockMemoryRun(history){
  if(!Array.isArray(history)||history.length>40||!history.every(a=>Object.hasOwn(clockMemoryActions,a)))throw new RangeError('操作が不正です。');
  let input=0,output=0,stage=0;const events=[];

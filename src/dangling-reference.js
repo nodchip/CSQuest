@@ -1,4 +1,4 @@
-export const danglingLevel={id:'workshop-dangling-reference',number:'203',kind:'dangling-reference',name:'二つの札と消えた箱',tag:'別名と解放後の参照',title:'箱を指す札を確かめよう',story:'精霊は同じ箱を指す二枚の札を使っています。箱を片付けた後、残った札が何を指すか確かめましょう。'};
+export const danglingLevel={id:'workshop-dangling-reference',number:'203',kind:'dangling-reference',name:'二つの札と消えた箱',tag:'別名と解放後の参照',title:'箱を指す札を確かめよう',story:'精霊は同じ箱を指す二枚の札を使っています。箱を片づけた後、残った札が何を指すか確かめましょう。'};
 export const danglingCases={dangling:{name:'札を残す',clear:false},cleared:{name:'先に札を外す',clear:true}};
 export const danglingAnswers={live:'使える箱を指す',dangling:'解放済みの箱を指す',empty:'何も指さない'};
 export function createDanglingTrial(id){if(!Object.hasOwn(danglingCases,id))throw new RangeError('試行が不正です。');return {id,phase:'prepare',q:'A',alive:true,choice:'live',history:[],message:'P と Q は同じ箱 A を指しています。'};}

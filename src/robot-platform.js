@@ -1,4 +1,4 @@
-export const robotPlatformLevel={id:'forest-robot-platform',number:'691',kind:'robot-platform',name:'三つの道と自動人形',tag:'ロボットの機体・センサー・動作器',title:'道に合う人形を組んで届けよう',story:'薬師の村へ、暗い通路、切れた床、低い門を通る３つの荷物があります。人形の移動方法と観測器を選び、前方を確かめながら届けましょう。'};
+export const robotPlatformLevel={id:'forest-robot-platform',number:'691',kind:'robot-platform',name:'三つの道と自動人形',tag:'ロボットの機体・センサー・動作器',title:'道に合う人形を組んで届けよう',story:'薬師の村へ、暗い通路、切れた床、低い門を通る3つの荷物があります。人形の移動方法と観測器を選び、前方を確かめながら届けましょう。'};
 export const robotPlatformScenes={night:{name:'暗い通路',dark:true,hazard:null},gap:{name:'切れた床',dark:false,hazard:'gap'},tunnel:{name:'低い門',dark:false,hazard:'low'}};
 export const robotPlatformDrives={wheel:{name:'車輪型',cost:1},fly:{name:'飛行型',cost:2}};
 export const robotPlatformSensors={camera:'光を使う観測器',range:'距離を測る観測器'};
@@ -31,7 +31,7 @@ export function robotPlatformAct(s,action){
  else if(action.startsWith('grip-force:')&&gripForces.includes(Number(action.slice(11)))){n.gripForce=Number(action.slice(11));n.gripReport=null;message='左右それぞれの押す力を選びました。';}
  else if(action==='grip:run'){const key=`${s.gripItem}:${s.gripForce}`,outcome=gripOutcome(s.gripItem,s.gripForce);if(!n.gripSeen.includes(key))n.gripSeen.push(key);n.gripReport={item:s.gripItem,force:s.gripForce,...outcome};message='固定された把持の条件を試しました。';}
  else if(['answer:fit','answer:universal','answer:sensor'].includes(action)){n.answer=action.slice(7);message='振り返りを選びました。';}
- else if(action==='check'){n.checked=true;message='３つの道と観察、答えを確認しました。';}
+ else if(action==='check'){n.checked=true;message='3つの道と観察、答えを確認しました。';}
  else return {ok:false,message:'人形と道の操作を確認しましょう。'};
  n.history.push(action);return {ok:true,state:n,message};
 }

@@ -1,4 +1,4 @@
-export const frameAspectLevel={id:'ruin-frame-aspect',number:'947',kind:'frame-aspect',name:'動く月と横長の窓',tag:'縦横比とフレームレート',title:'絵の形と動く速さを比べる',story:'遺跡の窓に動く月の絵を映します。表示枠に合わせる方法と、１秒間に切り替える絵の枚数を調べましょう。'};
+export const frameAspectLevel={id:'ruin-frame-aspect',number:'947',kind:'frame-aspect',name:'動く月と横長の窓',tag:'縦横比とフレームレート',title:'絵の形と動く速さを比べる',story:'遺跡の窓に動く月の絵を映します。表示枠に合わせる方法と、1秒間に切り替える絵の枚数を調べましょう。'};
 export const frameRates=[2,4],frameTimes=[0,250,500,750];
 export const aspectScreens={square:'正方形の窓',wide:'16:9 の窓'},aspectFits={contain:'形を保って収める',stretch:'窓いっぱいに伸ばす'};
 export function frameIndex(fps,ms){if(!frameRates.includes(fps)||!Number.isFinite(ms)||ms<0||ms>=1000)throw new RangeError('時刻または速度が不正です。');return Math.floor(fps*ms/1000);}

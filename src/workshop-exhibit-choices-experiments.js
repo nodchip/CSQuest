@@ -34,7 +34,7 @@ function presenceTrial(order) {
     });
     const mean=responses.reduce((sum,row)=>sum+row.rating,0)/guests.length;
     const hits=responses.reduce((sum,row)=>sum+row.hits,0);
-    return [index?'早くまねる窓':'遅くまねる窓','感想の平均 '+fmt(mean)+' / ５、目印に届いた回数 '+hits+' / 20'];
+    return [index?'早くまねる窓':'遅くまねる窓','感想の平均 '+fmt(mean)+' / 5、目印に届いた回数 '+hits+' / 20'];
   });
 }
 const presence = changingConditions([
@@ -42,7 +42,7 @@ const presence = changingConditions([
     [windowSize,responseTime],({field,delay})=>[['試した窓',field==='narrow'?'狭い':'広い'],['影がまねるまで',delay==='fast'?'一つ数える':'三つ数える'],
       ['来客の感想',experience[field+':'+delay]??'この組み合わせでは、まだ感想を聞いていない']],
     [{field:'narrow',delay:'slow'},{field:'wide',delay:'fast'},{field:'wide',delay:'slow'}],({field,delay})=>hands(field,delay)),
-  measurement('窓の幅をそろえ、影が早いときと遅いときに、同じ五つの目印へ手を伸ばす試しを考えます。四人の来客を仮定し、二度目は慣れて感想が１点、目印に届く回数が１回増えるとします。試す順を入れ替えて結果を見よう。',
+  measurement('窓の幅をそろえ、影が早いときと遅いときに、同じ五つの目印へ手を伸ばす試しを考えます。四人の来客を仮定し、二度目は慣れて感想が1点、目印に届く回数が1回増えるとします。試す順を入れ替えて結果を見よう。',
     [order],({order})=>presenceTrial(order),[{order:'same'},{order:'mixed'}]),
 ]);
 

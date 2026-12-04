@@ -3,19 +3,19 @@ import {spanningCases,spanningExpected} from './spanning-tree-election.js';
 import {vlanRun} from './vlan-separation.js';
 import {changingConditions,measurement,playEvents} from './workshop-measurements.js';
 
-const groups=measurement('ＡからＣへ手紙を送ります。ＡとＣが同じ青の組にいる時と、Ｃを赤へ移した時に、どの口から出て届くか比べよう。',
- [['group','Ｃがいる組',{blue:'Ａと同じ青',red:'別の赤'}]],
+const groups=measurement('AからCへ手紙を送ります。AとCが同じ青の組にいる時と、Cを赤へ移した時に、どの口から出て届くか比べよう。',
+ [['group','Cがいる組',{blue:'Aと同じ青',red:'別の赤'}]],
  ({group})=>{
   const event=vlanRun(group==='red'?['toggle','ac']:['ac']).events.at(-1);
-  return [['手紙が出た口',event.out.join('と')],['Ｃへの手紙',event.delivered?'届いた':'別の組なので届かない']];
+  return [['手紙が出た口',event.out.join('と')],['Cへの手紙',event.delivered?'届いた':'別の組なので届かない']];
  },[{group:'blue'},{group:'red'}]);
-const learned=measurement('ＢからＡへ返事を送ります。中継する箱が一通も見ていない場合と、Ａが先に知らせを出して口を覚えた場合を比べよう。',
- [['seen','箱が先に受け取った知らせ',{none:'何もない',before:'口１からＡの知らせを受けた'}]],
+const learned=measurement('BからAへ返事を送ります。中継する箱が一通も見ていない場合と、Aが先に知らせを出して口を覚えた場合を比べよう。',
+ [['seen','箱が先に受け取った知らせ',{none:'何もない',before:'口1からAの知らせを受けた'}]],
  ({seen})=>{
   const trial=vlanRun(seen==='before'?['ac','ba']:['ba']);
   const event=trial.events.at(-1);
-  return [['Ａを覚えていたか',event.known===null?'まだ覚えていなかった':'口'+event.known+'を覚えていた'],
-   ['返事が出た口',event.out.join('と')],['今の控えにあるＢ',trial.table.blue.B]];
+  return [['Aを覚えていたか',event.known===null?'まだ覚えていなかった':'口'+event.known+'を覚えていた'],
+   ['返事が出た口',event.out.join('と')],['今の控えにあるB',trial.table.blue.B]];
  },[{seen:'none'},{seen:'before'}]);
 const bundled=measurement('二つの学び舎が同じ線を使います。入口の学び舎の札を付けてから渡す場合と、札がなかったり別の番号だったりする場合に、出口がどこへ渡すか見よう。',
  [['tag','入口で付ける札',{ten:'10番',twenty:'20番',missing:'付けない'}]],
@@ -23,21 +23,21 @@ const bundled=measurement('二つの学び舎が同じ線を使います。入�
   const assignment={ten:'10番の学び舎',twenty:'20番の学び舎',missing:'どの学び舎か判別できず預かる'};
   return [['出口の渡し先',assignment[tag]],['机まで運ぶときの札',tag==='missing'?'机へは出さない':'組の札を外す']];
  },[{tag:'ten'},{tag:'twenty'},{tag:'missing'}]);
-const paths=measurement('Ａ、Ｂ、Ｃの塔を三角に結びます。番号の一番小さい塔を起点にして、同じ知らせが回り続けないよう、一か所の出口を止めます。小さい番号を付ける塔を替えて、止まる口を比べよう。',
- [['order','一番小さい番号',{first:'Ａの番号１',second:'Ｂの番号１'}]],
+const paths=measurement('A、B、Cの塔を三角に結びます。番号の一番小さい塔を起点にして、同じ知らせが回り続けないよう、一か所の出口を止めます。小さい番号を付ける塔を替えて、止まる口を比べよう。',
+ [['order','一番小さい番号',{first:'Aの番号1',second:'Bの番号1'}]],
  ({order})=>{
   const {ids,mask}=spanningCases[order],tree=spanningExpected(ids,mask);
   const blocked=Object.entries(tree.roles).find(([,role])=>role==='blocked')?.[0];
   return [['起点',tree.root],['止まる口',blocked]];
  },[{order:'first'},{order:'second'}]);
-const alternate=measurement('最初はＡからＣへの近道があり、ＣからＢへの口は使いません。ＡからＣへの道を使えなくして、Ｃの口を選び直す場合と決まりを変えない場合を比べよう。',
+const alternate=measurement('最初はAからCへの近道があり、CからBへの口は使いません。AからCへの道を使えなくして、Cの口を選び直す場合と決まりを変えない場合を比べよう。',
  [['rules','止める口の決まり',{stale:'故障の前のまま',revised:'道路を見て決め直す'}]],
  ({rules})=>{
   const {ids,mask}=spanningCases.failure;
   const tree=spanningExpected(ids,rules==='revised'?mask:spanningCases.first.mask);
   const canCross=tree.roles['BC:C']==='root';
-  return [['ＣからＢへ進めるか',canCross?'進める':'待機したまま'],
-   ['Ｃが使える道',canCross?'Ｃ→Ｂ→Ａ':'切れた道の手前で止まる']];
+  return [['CからBへ進めるか',canCross?'進める':'待機したまま'],
+   ['Cが使える道',canCross?'C→B→A':'切れた道の手前で止まる']];
  },[{rules:'stale'},{rules:'revised'}]);
 const steps=['local','merge','central'];
 const relayNames={local:'机のそばの箱',merge:'学び舎を束ねる塔',central:'地域を結ぶ塔'};
@@ -61,8 +61,8 @@ const failure=measurement('二つの学び舎は、一つのまとめ塔を通�
  [['fault','止まった所',{uplink:'書庫への道の片方',switch:'まとめる塔'}]],
  ({fault})=>Object.entries(campusReach('redundant',fault)).map(([name,reached])=>['学び舎'+name,reached?'書庫へ届く':'書庫へ届かない']),
  [{fault:'uplink'},{fault:'switch'}]);
-const capacity=measurement('二つの学び舎から四刻続けて知らせが届きます。書庫へ運べるのは一刻に10通。片方だけが毎刻６通の時と、両方から６通ずつ来る時で、残る知らせを数えよう。',
- [['sources','知らせを出す場所',{single:'学び舎Ａだけ',together:'ＡとＢの両方'}]],
+const capacity=measurement('二つの学び舎から四刻続けて知らせが届きます。書庫へ運べるのは一刻に10通。片方だけが毎刻6通の時と、両方から6通ずつ来る時で、残る知らせを数えよう。',
+ [['sources','知らせを出す場所',{single:'学び舎Aだけ',together:'AとBの両方'}]],
  ({sources})=>{
   const arrivals=sources==='single'?6:12;
   const ticks=4;

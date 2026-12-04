@@ -40,7 +40,7 @@ test('循環にいる係の取消しと二つの鍵の順序で循環を除け�
  assert.equal(runVictim([2]).ok,true);
 });
 
-test('７段階の試行と達成判定が正答を受理し、未選択は受理しない',()=>{
+test('7段階の試行と達成判定が正答を受理し、未選択は受理しない',()=>{
  const id='valley-lock-orders',steps=newEntrances[id].scenarios;
  const trials=[runSerialOrder,runSerialCycle,runViewOrder,runGrowth,runWriteLock,runVictim,runLockOrder];
  assert.equal(steps.length,trials.length);

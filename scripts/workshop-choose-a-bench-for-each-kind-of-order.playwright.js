@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-choose-a-bench-for-each-kind-of-order",lesson="VLIWは依存と演算資源を踏まえてコンパイラが命令の束を作ります",trials=[[[["run"],"最後の小計 14"],[["job:chain","run"],"最後の小計 16"],[["method:early","run"],"B の値が揃わない"]],[[["run"],"第1刻 A・B"],[["wait:delayed","run"],"第1刻 待つ"],[["method:ready","run"],"第1刻 B"]],[[["run"],"全部の時間 3"],[["bench:special","run"],"全部の時間 4.5"],[["size:80","run"],"全部の時間 12"],[["bench:usual","run"],"全部の時間 40"]],[[["run"],"期限 過ぎた"],[["large:special","run"],"期限 間に合った"]]];
+   const id="workshop-choose-a-bench-for-each-kind-of-order",lesson="VLIWは依存と演算資源を踏まえてコンパイラが命令の束を作ります",trials=[[[["run"],"最後の小計 14"],[["job:chain","run"],"最後の小計 16"],[["method:early","run"],"B の値がそろわない"]],[[["run"],"第1刻 A・B"],[["wait:delayed","run"],"第1刻 待つ"],[["method:ready","run"],"第1刻 B"]],[[["run"],"全部の時間 3"],[["bench:special","run"],"全部の時間 4.5"],[["size:80","run"],"全部の時間 12"],[["bench:usual","run"],"全部の時間 40"]],[[["run"],"期限 過ぎた"],[["large:special","run"],"期限 間に合った"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

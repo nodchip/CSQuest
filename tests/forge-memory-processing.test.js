@@ -16,7 +16,7 @@ test('専用の作業行で AND と OR を作り、誤った定数や保存順�
  assert.equal(and.run(withOne).ok,false);
  assert.match(and.run(withOne).lines[1],/多数決は 1110.*求める値は 1000/);
  assert.equal(or.run([5,4,1,2,3]).ok,false);
- assert.match(memoryProcessingTrials.traffic.run([1]).lines[0],/３行、記憶の中では０行/);
+ assert.match(memoryProcessingTrials.traffic.run([1]).lines[0],/3行、記憶の中では0行/);
 });
 
 test('同じ数の番地を一度ずつたどり、どちらの順でも結果が一致する',()=>{
@@ -47,7 +47,7 @@ test('実測は計る順を交互にし、時間の逆転や不明な値を捨�
  assert.match(memoryProcessingTrials.penalty.run([1]).lines[1],/全体で 158 ns/);
 });
 
-test('６段階の判定は操作と一致し、記録の復旧を終えると開く',()=>{
+test('6段階の判定は操作と一致し、記録の復旧を終えると開く',()=>{
  const trials=[...Object.values(memoryProcessingPlans),...Object.values(memoryProcessingTrials)];
  const quest=newEntrances[id];
  assert.equal(quest.scenarios.length,6);

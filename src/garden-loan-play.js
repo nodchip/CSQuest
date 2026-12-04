@@ -28,22 +28,22 @@ const chain=measurement('袋を整えたことは確かめました。受取口�
   return [['台に出せたか',states.counter?'出せた':'まだ出せない'],['受取口に届ける予定か',states.pickup?'届ける予定':'予定を決められない']];
  },[{before:'prepare',after:'prepare'},{before:'reserve',after:'prepare'},{before:'prepare',after:'reserve'}]);
 
-const closed=measurement('道具が全て揃っていれば、道具箱のふたは閉まります。箱を閉められなかった場合と、ふたが閉まっていた場合で、どこまで言えますか？',
+const closed=measurement('道具が全てそろっていれば、道具箱のふたは閉まります。箱を閉められなかった場合と、ふたが閉まっていた場合で、どこまで言えますか？',
  [['lid','箱を見た時',{open:'ふたが閉まらなかった',closed:'ふたは閉まっていた'}]],
- ({lid})=>[['道具は全部揃っていたか',lid==='open'?'決まりから、揃っていなかったと分かる':'閉まっただけでは、道具が揃うとは限らない']],
+ ({lid})=>[['道具は全部そろっていたか',lid==='open'?'決まりから、そろっていなかったと分かる':'閉まっただけでは、道具がそろうとは限らない']],
  [{lid:'open'},{lid:'closed'}]);
 const scenarios={
- ready:['道具が揃い、箱も閉まる',true,true],
+ ready:['道具がそろい、箱も閉まる',true,true],
  gap:['道具が足りないが、箱は閉まる',false,true],
- stuck:['道具が揃っているのに、箱が閉まらない',true,false],
+ stuck:['道具がそろっているのに、箱が閉まらない',true,false],
  unpacked:['道具が足りず、箱も閉まらない',false,false],
 };
-const reasoning=measurement('「道具が揃えば箱は閉まる」という決まりを使います。閉まったことから道具が揃うと言えるか、実際の組を見て確かめよう。',
+const reasoning=measurement('「道具がそろえば箱は閉まる」という決まりを使います。閉まったことから道具がそろうと言えるか、実際の組を見て確かめよう。',
  [['sample','試す箱',Object.fromEntries(Object.entries(scenarios).map(([key,[label]])=>[key,label]))]],
  ({sample})=>{
   const [,ready,closed]=scenarios[sample];
   return [['箱の決まりに合うか',!ready||closed?'合う':'合わない'],
-   ['ふたが閉まれば道具も揃ったと言えるか',closed&&!ready?'閉まっていても道具が足りない箱がある':'この箱からは逆向きの決まりまで言えない']];
+   ['ふたが閉まれば道具もそろったと言えるか',closed&&!ready?'閉まっていても道具が足りない箱がある':'この箱からは逆向きの決まりまで言えない']];
  },[{sample:'ready'},{sample:'gap'},{sample:'stuck'},{sample:'unpacked'}]);
 
 const witness=measurement('窓口へ出せる袋が一つあると伝えたいそうです。乾き具合と札を確かめ、広場へ持っていける見本を探そう。',
@@ -54,11 +54,11 @@ const witness=measurement('窓口へ出せる袋が一つあると伝えたい�
    ['貸せる見本になるか',canLend(item)?'この袋を貸せる':'この袋だけでは貸せる見本にならない']];
  },[{bag:'blue'},{bag:'white'},{bag:'green'}]);
 const same=measurement('白い袋は乾いています。緑の袋には札があります。二つの条件を満たす同じ袋があるか、帳面で数えて確かめよう。',
- [['check','同じ袋にあるもの',{separate:'乾いた袋と、札のある袋を別々に数える',same:'一つの袋で両方揃うものを探す'}]],
+ [['check','同じ袋にあるもの',{separate:'乾いた袋と、札のある袋を別々に数える',same:'一つの袋で両方そろうものを探す'}]],
  ({check})=>{
   const seen=[samples.white,samples.green];
   return check==='separate'?[['乾いた袋',seen.filter(bag=>bag.dry).length+'個'],['札がある袋',seen.filter(bag=>bag.tag).length+'個']]:
-   [['両方揃う袋',seen.filter(canLend).length+'個']];
+   [['両方そろう袋',seen.filter(canLend).length+'個']];
  },[{check:'separate'},{check:'same'}]);
 
 const verify=measurement('最後の袋に札はあります。乾いたかはまだ控えにありません。袋を確かめる前と、触って確かめた後の答えを比べよう。',

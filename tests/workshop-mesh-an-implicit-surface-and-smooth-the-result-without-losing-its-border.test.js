@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(trials.generate.run([trials.generate.answer].flat()).plot.rows.map(r=>r[2]),["細長い三角形を避ける方向に働く","必要なら境界の条件も加える"]);
  assert.deepEqual(trials.iso.run([trials.iso.answer].flat()).plot.rows.map(r=>r[2]),["−1","+1","+1","+1"]);
  assert.deepEqual(trials.stitch.run([trials.stitch.answer].flat()).plot.rows.map(r=>r[2]),["符号だけではつなぎ方が複数になる配置","共有する辺や面で同じ交点を使う"]);
- assert.deepEqual(trials.smooth.run([trials.smooth.answer].flat()).plot.rows.map(r=>r[2]),["隣の平均は１","動かさずに形を保つ"]);
+ assert.deepEqual(trials.smooth.run([trials.smooth.answer].flat()).plot.rows.map(r=>r[2]),["隣の平均は1","動かさずに形を保つ"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

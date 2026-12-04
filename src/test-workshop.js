@@ -1,5 +1,5 @@
 export const testWorkshopLevel={id:'village-test-workshop',number:'660',kind:'test-workshop',name:'倉庫と試験の巻物',tag:'製品の処理とテスト',title:'薬の受け渡しと試験を組み立てよう',story:'村の薬倉庫に新しい受け渡しの仕組みが届きました。倉庫を動かす仕組みと、それを確かめる試験の巻物を別々に選んで調べましょう。'};
-export const testVersions={correct:'約束どおりの倉庫',double:'２個減らす変更',empty:'空でも渡す変更'};
+export const testVersions={correct:'約束どおりの倉庫',double:'2個減らす変更',empty:'空でも渡す変更'};
 export function warehouseOutcome(version,initial){
  if(!Object.hasOwn(testVersions,version)||![0,3].includes(initial))throw new RangeError('倉庫の条件が不正です。');
  if(initial===0)return version==='empty'?{status:'issued',remaining:-1}:{status:'refused',remaining:0};

@@ -1,4 +1,4 @@
-export const sampleDependenceLevel={id:'archive-sample-dependence',number:'1268',kind:'sample-dependence',name:'同じ石を重ねた手本',tag:'学習理論と標本の独立性',title:'手本の数だけ確かになる？',story:'書庫の鑑定士は４種類の石で判定を試します。誤りを見落とす確率が、石の選び方によってどう変わるか調べましょう。'};
+export const sampleDependenceLevel={id:'archive-sample-dependence',number:'1268',kind:'sample-dependence',name:'同じ石を重ねた手本',tag:'学習理論と標本の独立性',title:'手本の数だけ確かになる？',story:'書庫の鑑定士は4種類の石で判定を試します。誤りを見落とす確率が、石の選び方によってどう変わるか調べましょう。'};
 export const sampleStones={sun:'太陽',moon:'月',star:'星',cloud:'雲'};
 export const sampleModes={independent:'毎回独立に選ぶ',repeat:'最初の石を繰り返す'};
 export function sampleSequences(mode,n){if(!Object.hasOwn(sampleModes,mode)||![2,3].includes(n))throw new RangeError('条件が不正です。');const ids=Object.keys(sampleStones);if(mode==='repeat')return ids.map(x=>Array(n).fill(x));let paths=[[]];for(let i=0;i<n;i++)paths=paths.flatMap(path=>ids.map(x=>[...path,x]));return paths;}

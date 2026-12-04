@@ -97,7 +97,7 @@ function select(choices,answer,describe){
   choices,answer,
   run(selection){
    if(selection.length!==1||choices[selection[0]]===undefined){
-    return {ok:false,lines:['試す札を１枚選びましょう。']};
+    return {ok:false,lines:['試す札を1枚選びましょう。']};
    }
    return {ok:selection[0]===answer,lines:describe(selection[0])};
   },
@@ -128,9 +128,9 @@ export const gardenDisplayTrials={
  usb:select([
   '絵を送れる箱と、その絵の合図を運べる線を選ぶ',
   '箱の差し口が同じなので、灯を補うだけの線を選ぶ',
-  '絵の合図を運ぶ線だけを揃え、箱は手元にあるものを使う',
+  '絵の合図を運ぶ線だけをそろえ、箱は手元にあるものを使う',
  ],0,index=>[
-  index===0?'絵を送れる箱と、絵を運べる線が揃いました。板に絵が届きます。':
+  index===0?'絵を送れる箱と、絵を運べる線がそろいました。板に絵が届きます。':
    '差し口が同じ形でも、箱が絵を送れたり、線が絵を運べたりするとは限りません。',
   '箱が出す合図と、線が運べる合図を説明書で照らし合わせます。',
  ]),
@@ -140,7 +140,7 @@ export const gardenDisplayTrials={
    return [
     modeLabel(modes[index])+' で、絵を送るには毎秒 '+rate.toFixed(2)+' 目盛り必要です。',
     '絵の細かさを同じ決まりで数え、途中の道具が一秒に送れる量は15目盛りとします。',
-    '２つの大きさから高い解像度を選ぶ場合でも、毎秒に送る画面が増えると必要な容量も増えます。',
+    '2つの大きさから高い解像度を選ぶ場合でも、毎秒に送る画面が増えると必要な容量も増えます。',
    ];
   },
  ),

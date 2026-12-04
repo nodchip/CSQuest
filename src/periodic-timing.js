@@ -1,5 +1,5 @@
-export const periodicTimingLevel={id:'workshop-periodic-timing',number:'420',kind:'periodic-timing',name:'時を刻む灯台',tag:'周期実行とずれ',title:'合図の時刻を守ろう',story:'灯台の精霊は３刻ごとに合図を出します。仕事が終わってから待つ方法と、決めた時刻を待つ方法を比べましょう。'};
-export const periodicModes={relative:'終了後に３刻待つ',absolute:'基準時刻から３刻ごと',overrun:'基準時刻・最初の仕事が超過'};
+export const periodicTimingLevel={id:'workshop-periodic-timing',number:'420',kind:'periodic-timing',name:'時を刻む灯台',tag:'周期実行とずれ',title:'合図の時刻を守ろう',story:'灯台の精霊は3刻ごとに合図を出します。仕事が終わってから待つ方法と、決めた時刻を待つ方法を比べましょう。'};
+export const periodicModes={relative:'終了後に3刻待つ',absolute:'基準時刻から3刻ごと',overrun:'基準時刻・最初の仕事が超過'};
 export const periodicDurations=[1,2,1];
 export function periodicDurationsFor(mode){if(!Object.hasOwn(periodicModes,mode))throw new RangeError('試行が不正です');return mode==='overrun'?[4,2,1]:[...periodicDurations];}
 export function periodicNext(mode,starts){const durations=periodicDurationsFor(mode);if(!Array.isArray(starts)||starts.length>=durations.length)throw new RangeError('試行が不正です');if(starts.length===0)return 0;const i=starts.length,finish=starts[i-1]+durations[i-1];return mode==='relative'?finish+3:Math.max(i*3,finish);}

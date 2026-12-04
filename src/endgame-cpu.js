@@ -14,7 +14,7 @@ export function replayCpu(kind,history){
   if(phase==='decode'){phase='execute';last=`番地${irAddress}の命令を解読しました。`;continue;}
   const [op,n]=ir;
   if(op==='load')acc=n;else if(op==='read')acc=task.data;else if(op==='add')acc+=n;else if(op==='zero'&&acc===0)pc=n;else if(op==='out'){output=acc;halted=true;}
-  last=op==='out'?`結果${output}を表示して終了しました。`:op==='zero'?`値が${acc===0?'０なので分岐':'０ではないので次へ進み'}、次の位置は${pc}です。`:`実行後の値は${acc}です。`;
+  last=op==='out'?`結果${output}を表示して終了しました。`:op==='zero'?`値が${acc===0?'0なので分岐':'0ではないので次へ進み'}、次の位置は${pc}です。`:`実行後の値は${acc}です。`;
   phase='fetch';
  }
  return {scene,pc,acc,phase,ir,irAddress,output,halted,done,results,last};

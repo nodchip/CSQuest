@@ -1,6 +1,6 @@
 export const composeSealsLevel={id:'workshop-compose-seals',number:'592',kind:'compose-seals',name:'魔法をつなぐ封印',tag:'高階関数と関数合成',title:'二つの魔法を封印に渡そう',story:'工房の装置に二つの魔法を渡すと、その順に魔法をかける新しい封印が生まれます。順番を変えた二つの封印を作り、使い比べましょう。'};
-export const sealSpells={double:{name:'２倍',apply:x=>2*x},increment:{name:'１を足す',apply:x=>x+1},square:{name:'２乗',apply:x=>x*x}};
-export const composeTrials={forward:{name:'２倍してから１を足す',first:'double',second:'increment'},reverse:{name:'１を足してから２倍',first:'increment',second:'double'}};
+export const sealSpells={double:{name:'2倍',apply:x=>2*x},increment:{name:'1を足す',apply:x=>x+1},square:{name:'2乗',apply:x=>x*x}};
+export const composeTrials={forward:{name:'2倍してから1を足す',first:'double',second:'increment'},reverse:{name:'1を足してから2倍',first:'increment',second:'double'}};
 export const sealInputs=[1,3];
 export function composeOperations(first,second){
  return input=>second(first(input));

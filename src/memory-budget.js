@@ -1,9 +1,9 @@
 export const hierarchyLabLevel={id:'archive-memory-budget',number:'489',kind:'memory-budget',name:'精霊の棚と予算',tag:'記憶階層の費用と性能',title:'予算に合う棚を選ぼう',story:'書庫の精霊は高価な速い棚を増やすか迷っています。読まれる頁の巡りと予算に合わせ、待ち時間と費用を比べましょう。'};
 export const shelfSizes=[1,2,4];
 export const shelfCases={
- pair:{name:'２頁を交互に読む',requests:['A','B','A','B','A','B'],budget:8},
- tripleTight:{name:'３頁を巡る・予算８',requests:['A','B','C','A','B','C'],budget:8},
- tripleWide:{name:'３頁を巡る・予算12',requests:['A','B','C','A','B','C'],budget:12}
+ pair:{name:'2頁を交互に読む',requests:['A','B','A','B','A','B'],budget:8},
+ tripleTight:{name:'3頁を巡る・予算8',requests:['A','B','C','A','B','C'],budget:8},
+ tripleWide:{name:'3頁を巡る・予算12',requests:['A','B','C','A','B','C'],budget:12}
 };
 export function shelfRun(id,size){
  if(!Object.hasOwn(shelfCases,id)||!shelfSizes.includes(size))throw new RangeError('依頼または棚の大きさが不正です。');

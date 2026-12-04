@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=eventDrivenFlagGame;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.dispatch.run([trials.dispatch.answer].flat()).plot.rows.map(r=>r[2]),["列を1増やす","列を1増やす","行を1増やす","端を越えない"]);
- assert.deepEqual(trials.repeat.run([trials.repeat.answer].flat()).plot.rows.map(r=>r[2]),["押すたびに１マスなら繰り返しを区別する","列は４を越えない","盤の中だけで矢印操作。Tabはそのまま使う"]);
+ assert.deepEqual(trials.repeat.run([trials.repeat.answer].flat()).plot.rows.map(r=>r[2]),["押すたびに1マスなら繰り返しを区別する","列は4を越えない","盤の中だけで矢印操作。Tabはそのまま使う"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

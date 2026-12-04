@@ -1,5 +1,5 @@
 export const riceLevel={id:'archive-rice-property',number:'695',kind:'rice-property',name:'門の意味を見極める',tag:'Rice の定理と帰着',title:'門の性質を調べよう',story:'書庫の門には、手紙を受理するものと、受理せず動き続けるものがあります。門が受け取る手紙の性質と、門の見た目の性質を区別しましょう。'};
-export const riceProperties={zero:{name:'０という手紙を受理する',category:'rice'},empty:{name:'受理する手紙が一つもない',category:'rice'},states:{name:'門の状態がちょうど１つ',category:'syntax'},trivial:{name:'受理する手紙の集まりは集合である',category:'trivial'}};
+export const riceProperties={zero:{name:'0という手紙を受理する',category:'rice'},empty:{name:'受理する手紙が一つもない',category:'rice'},states:{name:'門の状態がちょうど1つ',category:'syntax'},trivial:{name:'受理する手紙の集まりは集合である',category:'trivial'}};
 export function createRice(){return {choices:Object.fromEntries(Object.keys(riceProperties).map(id=>[id,null])),checked:[],halt:null,loop:null,direction:null,proofChecked:false};}
 export function ricePropertyCorrect(s,id){return Object.hasOwn(riceProperties,id)&&s.checked.includes(id)&&s.choices[id]===riceProperties[id].category;}
 export function riceComplete(s){return Object.keys(riceProperties).every(id=>ricePropertyCorrect(s,id))&&s.halt==='yes'&&s.loop==='no'&&s.direction==='halting'&&s.proofChecked;}

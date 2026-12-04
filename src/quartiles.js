@@ -1,7 +1,7 @@
 import {histogramCases} from './histogram.js';
 export const quartileLevel={id:'harvest-quartiles',number:'114',kind:'quartiles',name:'収穫札の四分位',tag:'四分位範囲と外れ値',title:'中央の広がりを調べる',story:'収穫札を小さい順に並べ、中央付近の広がりと、離れた札があるかを調べましょう。'};
 export const quartileCases={wide:{name:'元の記録',values:histogramCases.wide.values.slice().sort((a,b)=>a-b)},extreme:{name:'大きな値のある記録',values:histogramCases.wide.values.map((v,i)=>i===9?30:v).sort((a,b)=>a-b)}};
-export const fenceOptions=[8,12,16,30];export const outlierOptions={none:'該当なし',seven:'７',thirty:'30'};
+export const fenceOptions=[8,12,16,30];export const outlierOptions={none:'該当なし',seven:'7',thirty:'30'};
 export function quartileStats(id){if(!Object.hasOwn(quartileCases,id))throw new RangeError('未知の記録です。');const values=quartileCases[id].values,q1=values[2],q3=values[7],iqr=q3-q1,lower=q1-1.5*iqr,upper=q3+1.5*iqr;return {q1,q3,iqr,lower,upper,outliers:values.filter(v=>v<lower||v>upper)};}
 export function quartileCorrect(id,choice){const stats=quartileStats(id),outlier=stats.outliers.length?stats.outliers.join(','):'none';return choice.checked&&choice.q1===2&&choice.q3===7&&choice.fence===stats.upper&&({none:'none',seven:'7',thirty:'30'}[choice.outlier]===outlier);}
 export function createQuartiles(){return {selected:'wide',slot:'q1',choices:Object.fromEntries(Object.keys(quartileCases).map(id=>[id,{q1:null,q3:null,fence:null,outlier:'',checked:false}]))};}

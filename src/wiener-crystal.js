@@ -1,6 +1,6 @@
 export const wienerLevel={id:'ruin-wiener-crystal',number:'810',kind:'wiener-crystal',name:'曇りをほどく水晶',tag:'Wiener フィルタと平均二乗誤差',title:'雑音の強さに合わせて波を戻そう',story:'絵巻の波を読む水晶に雑音が混じっています。波の強さを調節し、四つの観測で平均の誤差を比べましょう。'};
 export const wienerCases={low:{name:'弱い雑音',noise:1},high:{name:'強い雑音',noise:3}};
-export const wienerGains={zero:{name:'０',n:0,d:1},small:{name:'４／13',n:4,d:13},half:{name:'１／２',n:1,d:2},large:{name:'４／５',n:4,d:5},one:{name:'１',n:1,d:1}};
+export const wienerGains={zero:{name:'0',n:0,d:1},small:{name:'4／13',n:4,d:13},half:{name:'1／2',n:1,d:2},large:{name:'4／5',n:4,d:5},one:{name:'1',n:1,d:1}};
 export function wienerSamples(id,gain){if(!Object.hasOwn(wienerCases,id)||!Object.hasOwn(wienerGains,gain))throw new RangeError('条件が不正です');const {n,d}=wienerGains[gain],noise=wienerCases[id].noise;return [-2,2].flatMap(signal=>[-noise,noise].map(error=>{const observed=signal+error,estimate=observed*n/d;return {signal,noise:error,observed,estimate,squared:(estimate-signal)**2};}));}
 export function wienerMse(id,gain){const rows=wienerSamples(id,gain);return rows.reduce((sum,r)=>sum+r.squared,0)/rows.length;}
 export function wienerOptimal(id){if(!Object.hasOwn(wienerCases,id))throw new RangeError('条件が不正です');return id==='low'?'large':'small';}

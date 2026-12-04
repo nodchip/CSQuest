@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=mobileAsynchronousNoticeCallbacks;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["１番。旅人は結果を待つ間も西を選べた","２番。現在は西を選んでいる","２番の西09:35、次に１番の東09:10"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["1番。旅人は結果を待つ間も西を選べた","2番。現在は西を選んでいる","2番の西09:35、次に1番の東09:10"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["使えないと知らせて、再試行などを表す","現在の西に影響しない","閉じた画面の状態を古い応答で変えない"]);
  assert.deepEqual(trials.apply.run([trials.apply.answer].flat()).plot.rows.map(r=>r[1]),["西を先、東を後に届ける","現在の失敗を表示し、閉じた後の返事は無視","待っただけで届いたと決めず、指定した返事と結果を照合"]);
 });

@@ -1,7 +1,7 @@
 export const scopeLevel={id:'workshop-scope-resolution',number:'308',kind:'scope-resolution',name:'二つの光の名前',tag:'静的・動的スコープ',title:'精霊が読む箱を探そう',story:'工房と作業部屋に、同じ「光」という名前の箱があります。精霊をどこから呼ぶか、どの規則を使うかで、読む箱を調べましょう。'};
 export const scopeRules={lexical:{name:'定義元をたどる（静的）'},dynamic:{name:'呼び出し元をたどる（動的）'}};
 export const scopeCalls={direct:{name:'工房から呼ぶ'},room:{name:'作業部屋から呼ぶ'}};
-export const scopeAnswers={workshop:{name:'工房の箱：１',value:1},room:{name:'作業部屋の箱：２',value:2}};
+export const scopeAnswers={workshop:{name:'工房の箱：1',value:1},room:{name:'作業部屋の箱：2',value:2}};
 export function scopeResult(rule,call){if(!Object.hasOwn(scopeRules,rule)||!Object.hasOwn(scopeCalls,call))throw new RangeError('入力が不正です');return rule==='dynamic'&&call==='room'?'room':'workshop';}
 export function createScope(){return {rule:'lexical',call:'direct',trials:Object.fromEntries(Object.keys(scopeRules).map(rule=>[rule,Object.fromEntries(Object.keys(scopeCalls).map(call=>[call,{choice:null,checked:false}]))]))};}
 export function scopeCorrect(rule,call,t){return t.choice===scopeResult(rule,call);}

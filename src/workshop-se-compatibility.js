@@ -11,10 +11,10 @@ const dispatch=playEvents([{
   if(state.expired)return {...state,note:'期限を過ぎた控えは、次の便の分に使えません。'};
   const received=[...state.received,signal];
   const confirmed=received.includes('a')&&received.includes('b')?1:0;
-  return {received,confirmed,expired:false,note:confirmed?'控えが揃いました。':'もう一枚の控えを待っています。'};
+  return {received,confirmed,expired:false,note:confirmed?'控えがそろいました。':'もう一枚の控えを待っています。'};
  },
  read:state=>[['届いた順',state.received.map(value=>signalNames[value]).join(' → ')||'なし'],
-  ['出した印',state.confirmed+'枚'],['旅人への返事',state.confirmed?'受付済み':state.expired?'時間までに控えが揃わず、未確認':'控えを確認中']],
+  ['出した印',state.confirmed+'枚'],['旅人への返事',state.confirmed?'受付済み':state.expired?'時間までに控えがそろわず、未確認':'控えを確認中']],
  checks:{
   '桟橋の控えが先に届いた':state=>state.received.join('')==='ab'&&state.confirmed===1,
   '窓口の控えが先に届いた':state=>state.received.join('')==='ba'&&state.confirmed===1,
@@ -22,7 +22,7 @@ const dispatch=playEvents([{
   '片方が来ないまま時間が過ぎた':state=>state.expired&&state.received.length===1&&state.confirmed===0,
  },
 },{
- prompt:'今の道具を別の係も試せるように、届いた便と刻を控えます。両方揃った日、一枚が重なった日、片方が来なかった日の紙を見比べよう。',
+ prompt:'今の道具を別の係も試せるように、届いた便と刻を控えます。両方そろった日、一枚が重なった日、片方が来なかった日の紙を見比べよう。',
  controls:{complete:'通常の日の控え',double:'同じ札が重なった日の控え',missing:'片方が来なかった日の控え'},
  start:()=>({recent:null,note:'まだ読み返していない。'}),
  send(state,recent){return {recent,note:'控えを開きました。'};},
@@ -49,7 +49,7 @@ const follow = measurement('手引きと窓口の札を並べました。申し�
    ['実際の窓口で見える札',task==='book'?'申込みを確認':task==='full'?'満員。次の便を選ぶ':'前の日と同じ申込の番号']];
  },[{book:'old',case:'book'},{book:'new',case:'book'},{book:'new',case:'full'},{book:'new',case:'resume'}]);
 
-const exercise = measurement('旅人が初めて手引きを読みます。窓口の札と名前が揃うか確かめ、手引きに沿って満員のときも次の便へ行けるか、旅人として試そう。',
+const exercise = measurement('旅人が初めて手引きを読みます。窓口の札と名前がそろうか確かめ、手引きに沿って満員のときも次の便へ行けるか、旅人として試そう。',
  [['book','読む手引き',{old:'前の手引き',new:'札の名前と満員の案内を更新した手引き'}],
   ['reader','読む人',{clerk:'窓口の札を前に作った係',guest:'初めて来た旅人'}]],
  ({book,reader})=>{

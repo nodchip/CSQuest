@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-restarted-routes";
- const trials=[[[["run"],"記録する → 片付ける"],[["card:torn","run"],"問題を知らせる → 片付ける"]],[[["first","run"],"これまでの記録 11"],[["again","run"],"これまでの記録 11、14"],[["more","run"],"これまでの記録 11、14、17"]],[[["run"],"一つ使った結果 0、次の計算の値 10"],[["stock:empty","run"],"一つ使った結果 値なし、次の計算の値 値なし"]],[[["run"],"片付ける"],[["job:resume","run"],"受付の控え 11、14"],[["job:empty","run"],"次の仕事を頼んだ回数 0"]]];
+ const trials=[[[["run"],"記録する → 片づける"],[["card:torn","run"],"問題を知らせる → 片づける"]],[[["first","run"],"これまでの記録 11"],[["again","run"],"これまでの記録 11、14"],[["more","run"],"これまでの記録 11、14、17"]],[[["run"],"一つ使った結果 0、次の計算の値 10"],[["stock:empty","run"],"一つ使った結果 値なし、次の計算の値 値なし"]],[[["run"],"片づける"],[["job:resume","run"],"受付の控え 11、14"],[["job:empty","run"],"次の仕事を頼んだ回数 0"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=modelCheckAsynchronousCircularWait;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["初めの一状態でデッドロック","異なる３状態、デッドロックなし","終了と、途中の停止を区別"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["初めの一状態でデッドロック","異なる3状態、デッドロックなし","終了と、途中の停止を区別"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["この模型は遅れ、紛失や再起動を加えていない","どの条件で相手へ伝わるか。待ち続ける場合も検査","モデルに入れた動きと実際の仕組みを対応させる"]);
 });
 
@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc";
- const trials=[[[["north","run"],"どちらも進めない"],[["begin","north","run"],"準備を知らせた係 北"],[["south","run"],"両方の準備が揃った"]],[[["usual","run"],"終わった状態のまま"],[["late","run"],"待つ時間を試す"],[["lost","run"],"別の知らせが必要か"]]];
+ const trials=[[[["north","run"],"どちらも進めない"],[["begin","north","run"],"準備を知らせた係 北"],[["south","run"],"両方の準備がそろった"]],[[["usual","run"],"終わった状態のまま"],[["late","run"],"待つ時間を試す"],[["lost","run"],"別の知らせが必要か"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

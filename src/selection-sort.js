@@ -1,5 +1,5 @@
 export const selectionSortLevel={id:'archive-selection-sort',number:'713',kind:'selection-sort',name:'最小の魔石を選ぶ',tag:'選択ソート',title:'書庫の魔石を並べる',story:'鑑定士と一緒に残りの魔石を比べ、最小のものを順に棚へ置きましょう。'};
-export const selectionCases={stones:{name:'４つの魔石',items:[{id:'A',value:4},{id:'B',value:2},{id:'C',value:3},{id:'D',value:1}]},ties:{name:'同じ値の魔石',items:[{id:'A',value:2},{id:'B',value:2},{id:'C',value:1}]}};
+export const selectionCases={stones:{name:'4つの魔石',items:[{id:'A',value:4},{id:'B',value:2},{id:'C',value:3},{id:'D',value:1}]},ties:{name:'同じ値の魔石',items:[{id:'A',value:2},{id:'B',value:2},{id:'C',value:1}]}};
 export function selectionStart(id){if(!Object.hasOwn(selectionCases,id))throw new RangeError('未知の棚です。');return {id,...startSelectionCards(selectionCases[id].items)};}
 
 export function startSelectionCards(items){

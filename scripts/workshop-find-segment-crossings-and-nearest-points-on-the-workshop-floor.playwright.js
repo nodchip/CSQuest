@@ -89,7 +89,7 @@ async page=>{
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
    }
-   if(!(await p.locator('#success-dialog').innerText()).includes("２次元の線分では"))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes("2次元の線分では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

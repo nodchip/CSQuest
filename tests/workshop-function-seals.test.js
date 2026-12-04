@@ -42,7 +42,7 @@ test('公開された集計は窓口ごとの基準を保持し、公開しな�
  assert.equal(water.summarize([3,1,5]),8);
 });
 
-test('４段階の判定が一致し、前の版を残す依頼の後に開く',()=>{
+test('4段階の判定が一致し、前の版を残す依頼の後に開く',()=>{
  const trials=Object.values(functionSealTrials),quest=newEntrances[id];
  assert.equal(quest.scenarios.length,4);
  for(const [index,trial] of trials.entries()){

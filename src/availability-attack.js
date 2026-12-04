@@ -1,12 +1,12 @@
 export const availabilityLevel={id:'castle-availability',number:'492',kind:'availability-attack',name:'伝令が押し寄せる門',tag:'サービス不能と回数制限',title:'押し寄せる依頼から受付を守ろう',story:'王城の受付には毎刻、村からの依頼と大量の妨害が届きます。門番の制限と送信元の違いを調べ、村の依頼が届くか確かめましょう。'};
 export const availabilityCases={single:'一つの送信元から妨害',distributed:'三つの送信元から妨害',shared:'村と妨害が同じ送信元を共有'};
-export const availabilityPolicies={none:'制限なし',limit:'送信元ごとに一刻１通'};
+export const availabilityPolicies={none:'制限なし',limit:'送信元ごとに一刻1通'};
 export function availabilityTrace(id,policy,ticks){
  if(!Object.hasOwn(availabilityCases,id)||!Object.hasOwn(availabilityPolicies,policy)||!Number.isInteger(ticks)||ticks<0||ticks>4)throw new RangeError('試行条件が不正です。');
  let queue=[],served=[],dropped=[],events=[];
  for(let t=1;t<=ticks;t++){
-  const attacks=[0,1,2].map(i=>({name:`妨${t}-${i+1}`,source:id==='distributed'?['Ｘ','Ｙ','Ｚ'][i]:'Ｘ',kind:'attack'}));
-  const legitimate={name:`村${t}`,source:id==='shared'?'Ｘ':'村',kind:'village'},arrivals=[...attacks,legitimate],counts={},accepted=[],lost=[];
+  const attacks=[0,1,2].map(i=>({name:`妨${t}-${i+1}`,source:id==='distributed'?['X','Y','Z'][i]:'X',kind:'attack'}));
+  const legitimate={name:`村${t}`,source:id==='shared'?'X':'村',kind:'village'},arrivals=[...attacks,legitimate],counts={},accepted=[],lost=[];
   for(const request of arrivals){const source=request.source;counts[source]=(counts[source]||0)+1;let reason=null;
    if(policy==='limit'&&counts[source]>1)reason='制限';else if(queue.length===4)reason='満杯';
    if(reason){const item={...request,reason};lost.push(item);dropped.push(item);}else{queue.push(request);accepted.push(request);}

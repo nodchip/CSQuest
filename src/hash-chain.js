@@ -1,5 +1,5 @@
 export const hashChainLevel={id:'castle-hash-chain',number:'606',kind:'hash-chain',name:'書き換えられた連なる台帳',tag:'ハッシュ連鎖と信頼',title:'台帳の足跡を確かめよう',story:'王城に届いた三枚の台帳。影が書き換えた記録と、前の台帳につながる印を調べます。'};
-export const hashChainRecords=[['北の村へ薬草２箱','北の村へ薬草９箱'],['東の村へ水３桶','東の村へ水８桶'],['西の村へ麦４袋','西の村へ麦７袋']];
+export const hashChainRecords=[['北の村へ薬草2箱','北の村へ薬草9箱'],['東の村へ水3桶','東の村へ水8桶'],['西の村へ麦4袋','西の村へ麦7袋']];
 const genesis='0'.repeat(64);
 const encode=new TextEncoder();
 export async function chainDigest(subtle,number,record,previous){

@@ -1,4 +1,4 @@
-export const realTimeRescueLevel={id:'forge-realtime-rescue',number:'763',kind:'realtime-rescue',name:'水門を守る二つの約束',tag:'期限・優先度・頁管理の応用',title:'急ぎの合図で水門を閉じる',story:'水位が上がり、時刻２に急ぎの閉門指示が届きます。仕事の切替えと頁の準備を選び、水門を時刻４までに閉じましょう。'};
+export const realTimeRescueLevel={id:'forge-realtime-rescue',number:'763',kind:'realtime-rescue',name:'水門を守る二つの約束',tag:'期限・優先度・頁管理の応用',title:'急ぎの合図で水門を閉じる',story:'水位が上がり、時刻2に急ぎの閉門指示が届きます。仕事の切替えと頁の準備を選び、水門を時刻4までに閉じましょう。'};
 function freshRun(){return {time:0,low:4,urgent:'waiting',resident:true,loadUntil:null,allowHigh:false,finished:null,steps:[]};}
 export function rescueCreate(){return {policy:'cooperative',pin:false,run:freshRun(),succeeded:false,failed:false,history:[],answer:'',checked:false};}
 export function rescueAct(s,event){

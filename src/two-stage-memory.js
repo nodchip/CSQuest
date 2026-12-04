@@ -5,7 +5,7 @@ export function twoStageCreate(){return {guest:'a',page:0,trial:twoStageTrial()}
 export function twoStageTranslate(guest,page,bMap,action){if(!['a','b'].includes(guest)||![0,1].includes(page)||![1,3].includes(bMap)||!['read','write'].includes(action))throw new RangeError('要求が不正です。');const gp=1-page,frame=guest==='a'?gp:gp===0?2:bMap,guestWrite=!(guest==='a'&&page===1),hostWrite=!(guest==='b'&&gp===0);return {gp,frame,blocked:action==='write'&&!guestWrite?'guest':action==='write'&&!hostWrite?'host':null};}
 export function twoStageStep(t,event){
  if(!event||!['map','read','write'].includes(event.action)||t.history.length>=100)throw new RangeError('操作が不正です。');
- if(event.action==='map'){if(![1,3].includes(event.frame))throw new RangeError('対応先が不正です。');t.bMap=event.frame;t.message=event.frame===1?'塔Ｂのゲスト物理頁１を共通の枠１へ対応させました。':'塔Ｂのゲスト物理頁１を枠３へ戻しました。';t.history.push({action:'map',frame:event.frame});return;}
+ if(event.action==='map'){if(![1,3].includes(event.frame))throw new RangeError('対応先が不正です。');t.bMap=event.frame;t.message=event.frame===1?'塔Bのゲスト物理頁1を共通の枠1へ対応させました。':'塔Bのゲスト物理頁1を枠3へ戻しました。';t.history.push({action:'map',frame:event.frame});return;}
  const {guest,page,action}=event,r=twoStageTranslate(guest,page,t.bMap,action);let flag='';
  if(r.blocked){t.message=`ゲスト仮想頁${page} → ゲスト物理頁${r.gp} → 物理枠${r.frame}。${r.blocked==='guest'?'ゲスト':'門番'}の地図で書込みが拒まれました。`;flag=r.blocked==='guest'?'guestDenied':'hostDenied';}
  else if(action==='write'){const value=guest==='a'?7:9;t.frames[r.frame]=value;t.message=`ゲスト仮想頁${page} → ゲスト物理頁${r.gp} → 物理枠${r.frame}。値${value}を書きました。`;if(guest==='a'&&page===0&&t.bMap===3)flag='safeWrite';if(guest==='b'&&page===0&&t.bMap===1&&t.flags.includes('aliasRead'))flag='aliasWrite';}

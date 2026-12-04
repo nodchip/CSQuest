@@ -45,7 +45,7 @@ async page=>{
    await claim('準備 3 刻、合図から完了まで 4 刻');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('unpinned page accepted');
    await choose([2,1]);await trial();await claim('準備 3 刻、合図から完了まで 1 刻');await check();
-   await choose([1]);await trial();await claim('時刻 2','書込みを先にすると時刻５');await check();
+   await choose([1]);await trial();await claim('時刻 2','書込みを先にすると時刻5');await check();
    await choose([1]);await trial();await claim('時刻 3 に再起動','時刻 5 に再起動');await check();
    await choose([1]);await trial();await claim('進捗 0','6刻まで再起動 なし','確認が途絶えて 3 刻');await check();
    await choose([0]);await trial();await claim('表示は「準備できた」');await check();

@@ -22,8 +22,8 @@ const progress=measurement('古い道具は、数を読む前に同じ仕事へ�
    ['読み取り',trial.ok?'最後まで読めた':rule==='old'?'最初の数の手前で進み方が分かれた':'引く相手の数がない'],
    ['止まるまでに読んだ印',trial.rows.filter(row=>row.at(-1).includes('照合')).length+'個']];
  },[{rule:'old',scroll:'three'},{rule:'new',scroll:'three'},{rule:'new',scroll:'broken'}]);
-const calculate=measurement('巻物の並びは「８から３を引いて２を引く」です。右から先に組む場合と、左の答えから次の数を引く場合、最後に残る数を比べよう。',
- [['work','先にまとめる所',{left:'８から３を引くところ',right:'３から２を引くところ'}]],
+const calculate=measurement('巻物の並びは「8から3を引いて2を引く」です。右から先に組む場合と、左の答えから次の数を引く場合、最後に残る数を比べよう。',
+ [['work','先にまとめる所',{left:'8から3を引くところ',right:'3から2を引くところ'}]],
  ({work})=>[['始めに出る答え',work==='left'?numbers[0]-numbers[1]:numbers[1]-numbers[2]],
   ['最後に残る数',work==='left'?left(numbers):right(numbers)]],
  [{work:'left'},{work:'right'}]);

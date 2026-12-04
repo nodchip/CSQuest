@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=defendEvidenceIntegrity;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["１番と３番があり、２番がない","その間に同じ受付に関する記録が一件ある","窓口は二つの時計を使う。時計のずれは未確認"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["1番と3番があり、2番がない","その間に同じ受付に関する記録が一件ある","窓口は二つの時計を使う。時計のずれは未確認"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["番号の穴や記録が届かなくなることに気づく","同じ権限だけで記録と比較値を両方変えられないようにする","誤差を記録し、同じ事象の根拠を比べる"]);
 });
 

@@ -164,10 +164,10 @@ export function runProgramTools(tool,sample='ok'){
   result.startsWith('未定義')?'受け取っていない数を使っている':'「はい」は掛け算に使えない']];
 }
 export function inspectProgramTool(format){
- if(format==='ink')return [['巻物の文','受け取った数 ×（２ ＋ ３）']];
- if(format==='branches')return [['札の組','外側は掛け算、右の札は２と３の足し算']];
+ if(format==='ink')return [['巻物の文','受け取った数 ×（2 ＋ 3）']];
+ if(format==='branches')return [['札の組','外側は掛け算、右の札は2と3の足し算']];
  if(format==='band')return [['帯を機械へ渡した結果',String(machine(bytecode,4))]];
- return [['箱から巻物を開き、４を渡した結果',String(interpret(received.body,new Map([['n',4]])))]];
+ return [['箱から巻物を開き、4を渡した結果',String(interpret(received.body,new Map([['n',4]])))]];
 }
 export function compareProgramTools(amount){
  return [['元の帯',machine(bytecode,amount)+'、刻み '+bytecode.length+'個'],

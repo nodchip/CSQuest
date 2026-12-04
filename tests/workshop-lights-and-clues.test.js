@@ -24,8 +24,8 @@ test('workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class
   const id='workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class';
   const scenes=[
     [[["clues:none","run"],"港へ届ける荷の見込み 50%"],[["clues:moon","run"],"港へ届ける荷の見込み 80%"],[["clues:both","run"],"港へ届ける荷の見込み 85.71%"]],
-    [[["clues:moon","run"],"合計の点 1.386、港の荷と丘の荷の比 4対１"],[["clues:star","run"],"合計の点 0.405、港の荷と丘の荷の比 1.5対１"],[["clues:both","run"],"合計の点 1.792、港の荷と丘の荷の比 6対１"]],
-    [[["mix:half","run"],"見込み 85.71%、月と星の印がある荷の届け先の比（港と丘） 6対１、作った12枚のうち港へ行く札 9枚"],[["mix:low","run"],"見込み 66.67%、月と星の印がある荷の届け先の比（港と丘） 2対１、作った12枚のうち港へ行く札 2枚"]]
+    [[["clues:moon","run"],"合計の点 1.386、港の荷と丘の荷の比 4対1"],[["clues:star","run"],"合計の点 0.405、港の荷と丘の荷の比 1.5対1"],[["clues:both","run"],"合計の点 1.792、港の荷と丘の荷の比 6対1"]],
+    [[["mix:half","run"],"見込み 85.71%、月と星の印がある荷の届け先の比（港と丘） 6対1、作った12枚のうち港へ行く札 9枚"],[["mix:low","run"],"見込み 66.67%、月と星の印がある荷の届け先の比（港と丘） 2対1、作った12枚のうち港へ行く札 2枚"]]
   ];
   for(const [stage,scene] of scenes.entries()){
     const actions=[];

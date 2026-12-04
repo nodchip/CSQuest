@@ -16,7 +16,7 @@ export const sortingCostCards=[
  '逆順の挿入ソートは、新しい札を左端まで動かす',
  '昇順の挿入ソートは、新しい札を左隣と一度ずつ比べる',
  '選択ソートは、逆順のときだけ比較を多く行う',
- '両手順とも、逆順で札が２倍になると比較も２倍になる',
+ '両手順とも、逆順で札が2倍になると比較も2倍になる',
 ];
 
 export function traceInsertionWork(cards,moveEqual=false){
@@ -51,7 +51,7 @@ const ties=[
 ];
 
 export function runInsertionWork(selection){
- if(selection.length!==2||!selection.includes(0)||(!selection.includes(1)&&!selection.includes(2)))return {ok:false,lines:['左端で止まる動きと、値を比べるときの動きを１つずつ選びましょう。']};
+ if(selection.length!==2||!selection.includes(0)||(!selection.includes(1)&&!selection.includes(2)))return {ok:false,lines:['左端で止まる動きと、値を比べるときの動きを1つずつ選びましょう。']};
  const keepsOrder=selection.includes(1);
  const cards=ties[0],trial=traceInsertionWork(cards,!keepsOrder);
  return {ok:keepsOrder,lines:[
@@ -62,10 +62,10 @@ export function runInsertionWork(selection){
 }
 
 export function runSelectionWork(selection){
- if(selection.length!==1||!Object.hasOwn(ties,selection[0]))return {ok:false,lines:['反例を探す列を１つ選びましょう。']};
+ if(selection.length!==1||!Object.hasOwn(ties,selection[0]))return {ok:false,lines:['反例を探す列を1つ選びましょう。']};
  const index=selection[0],cards=ties[index],trial=traceSelectionWork(cards);
  const message=[
-  '同じ値の2A・2Bが逆順になりました。１と先頭の2Aを交換したときに、2Aが2Bを追い越しています。',
+  '同じ値の2A・2Bが逆順になりました。1と先頭の2Aを交換したときに、2Aが2Bを追い越しています。',
   'この列はすでに昇順で、同じ値の2A・2Bの順も変わりませんでした。',
   '同じ値の札がないので、同じ値の順序を保つかはこの列から分かりません。',
  ][index];
@@ -79,6 +79,6 @@ export function runSortingCosts(selection){
   const selectionAscending=traceSelectionWork(ascending).comparisons,selectionDescending=traceSelectionWork(descending).comparisons;
   return `${size}枚。挿入ソートは昇順 ${insertionAscending}回、逆順 ${insertionDescending}回。選択ソートは昇順 ${selectionAscending}回、逆順 ${selectionDescending}回。`;
  });
- const explanation='選択ソートは残りの札を n−1枚、n−2枚、…、１枚と比べます。逆順の挿入ソートも１回、２回、…、n−1回と比べます。合計はいずれも n(n−1)/2 回です。札が増えると、比較回数はおおむね枚数の二乗に比例して増えます。';
+ const explanation='選択ソートは残りの札を n−1枚、n−2枚、…、1枚と比べます。逆順の挿入ソートも1回、2回、…、n−1回と比べます。合計はいずれも n(n−1)/2 回です。札が増えると、比較回数はおおむね枚数の二乗に比例して増えます。';
  return {ok:selection.length===3&&[0,1,2].every(card=>selection.includes(card)),lines:[...measurements,explanation]};
 }

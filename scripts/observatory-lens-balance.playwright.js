@@ -28,7 +28,7 @@ async page=>{
     }
     throw Error('lens group missing');
    };
-   const id="observatory-lens-balance",lesson="最適化では近くの局所最小値と全体の大域最小値を区別します",trials=[[[["run"],"ぼやけ 24"],[["mark:center","run"],"ぼやけ 0"],[["mark:right","run"],"ぼやけ 24"]],[[["mark:-1","run"],"高さ -0.4167"],[["mark:0","run"],"高さ 0"],[["mark:2","run"],"高さ -2.6667"]],[[["run"],"1歩目 横 2・奥 2、ぼやけ 4"],[["step:0.75","run"],"1歩目 横 6・奥 6、ぼやけ 36"]],[[["run"],"合計が６か 合計 8"],[["way:balance","run"],"腕を保つ重りの量 24"],[["way:reverse","run"],"腕を保つ重りの量 36"]],[[["run"],"必要な重り 72"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"必要な重り 24"],[["x:6","run"],"必要な重り 36"]],[[["run"],"必要な重り 72"],[["x:2","run"],"必要な重り 36"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"横の腕が３を越える"]]];
+   const id="observatory-lens-balance",lesson="最適化では近くの局所最小値と全体の大域最小値を区別します",trials=[[[["run"],"ぼやけ 24"],[["mark:center","run"],"ぼやけ 0"],[["mark:right","run"],"ぼやけ 24"]],[[["mark:-1","run"],"高さ -0.4167"],[["mark:0","run"],"高さ 0"],[["mark:2","run"],"高さ -2.6667"]],[[["run"],"1歩目 横 2・奥 2、ぼやけ 4"],[["step:0.75","run"],"1歩目 横 6・奥 6、ぼやけ 36"]],[[["run"],"合計が6か 合計 8"],[["way:balance","run"],"腕を保つ重りの量 24"],[["way:reverse","run"],"腕を保つ重りの量 36"]],[[["run"],"必要な重り 72"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"必要な重り 24"],[["x:6","run"],"必要な重り 36"]],[[["run"],"必要な重り 72"],[["x:2","run"],"必要な重り 36"],[["x:3","run"],"必要な重り 27"],[["x:4","run"],"横の腕が3を越える"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

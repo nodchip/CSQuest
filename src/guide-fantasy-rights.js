@@ -17,7 +17,7 @@ const available=measurement('案内の道具を受け取る工房から、自分
 const bridge=measurement('橋の工房の曲がり札を直しました。元の名前、約束、改めた所、それから元から入っていた別の知らせを、箱へ一緒に入れる必要があります。',
  [['bundle','付ける札',{names:'名前と約束だけ',repair:'名前・約束と、変えた箇所',all:'名前、約束、変えた箇所と元の知らせ'}],
   ['part','使う発明',{included:'曲がり札を作った人がその札で許した仕掛け',other:'別の工房の別の仕掛け'}]],({bundle,part})=>{
-  return [['渡す箱の控え',bundle==='all'?'必要な札が揃った':bundle==='repair'?'元から入っていた知らせがない':'改めた所と元の知らせがない'],
+  return [['渡す箱の控え',bundle==='all'?'必要な札がそろった':bundle==='repair'?'元から入っていた知らせがない':'改めた所と元の知らせがない'],
    ['仕掛けを使えるか',part==='included'?'この札の許しの範囲':'別の工房の許しが要る']];
  },[{bundle:'names',part:'included'},{bundle:'repair',part:'included'},{bundle:'all',part:'included'},{bundle:'all',part:'other'}]);
 
@@ -39,8 +39,8 @@ const versions=measurement('山の巻物の約束が二種類あります。「�
   ['edition','今回、一緒に使う版',{two:'第二版を選ぶ',three:'第三版を選ぶ'}]],({notice,edition})=>{
   const component=notice==='later'||edition==='two',workshop=edition==='three';
   return [['山の作者が許している版か',component?'許している':'許していない'],
-   ['組み合わせる道具の約束に合うか',workshop?'第三版で揃う':'一緒に使う条件と合わない'],
-   ['配る前に確認が取れたか',component&&workshop?'両方の札で確認できた':'同じ版で二つは揃わなかった']];
+   ['組み合わせる道具の約束に合うか',workshop?'第三版でそろう':'一緒に使う条件と合わない'],
+   ['配る前に確認が取れたか',component&&workshop?'両方の札で確認できた':'同じ版で二つはそろわなかった']];
  },[{notice:'only',edition:'two'},{notice:'only',edition:'three'},{notice:'later',edition:'three'}]);
 
 const art=measurement('風車の絵を描いた二人から、使っていいと札を受け取りました。片方は売る地図にも使えます。もう片方は、銅貨を受け取らない案内に使えます。',

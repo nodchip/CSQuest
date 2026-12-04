@@ -45,7 +45,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('wrong order was not persisted');
    await choose([1,0,2,3,0,1,2,3]);await trial.click();await check();
    await choose([0,2,3]);await trial.click();
-   if(!(await report.innerText()).includes('p が３の場合は 6 通り'))throw Error('regular cuts missing');
+   if(!(await report.innerText()).includes('p が3の場合は 6 通り'))throw Error('regular cuts missing');
    await check();
    await choose([0,1,2]);await trial.click();
    if(!(await report.innerText()).includes('0 通りで三色が同数のまま'))throw Error('context-free cuts missing');

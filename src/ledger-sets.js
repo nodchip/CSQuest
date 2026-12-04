@@ -1,8 +1,8 @@
 import {createRosterProjection,restoreRosterProjection,rosterProjectionComplete} from './roster-projection.js';
-export const ledgerSetsLevel={id:'guild-ledger-sets',number:'125',kind:'ledgersets',name:'二つの受付名簿',tag:'問い合わせの集合演算と重複',title:'名簿を組み合わせる',story:'ギルドの２つの受付から冒険者の名前が届きました。依頼に合わせて、重複の扱いを選びながら名簿をまとめましょう。'};
+export const ledgerSetsLevel={id:'guild-ledger-sets',number:'125',kind:'ledgersets',name:'二つの受付名簿',tag:'問い合わせの集合演算と重複',title:'名簿を組み合わせる',story:'ギルドの2つの受付から冒険者の名前が届きました。依頼に合わせて、重複の扱いを選びながら名簿をまとめましょう。'};
 export const rosterNames={ao:'アオ',beni:'ベニ',kuro:'クロ'};
 export const rosters={first:['ao','beni','beni'],second:['beni','kuro']};
-export const ledgerSetModes={union:{name:'両方を合わせる・重複なし',description:'どちらかの受付にある名前を１回ずつ出します。'},unionAll:{name:'両方を合わせる・重複あり',description:'両方の受付の行をそのまますべて出します。'},intersection:{name:'両方にある名前',description:'両方に現れる名前を１回ずつ出します。'},difference:{name:'１つ目だけの名前',description:'１つ目にはあり、２つ目にはない名前を１回ずつ出します。'}};
+export const ledgerSetModes={union:{name:'両方を合わせる・重複なし',description:'どちらかの受付にある名前を1回ずつ出します。'},unionAll:{name:'両方を合わせる・重複あり',description:'両方の受付の行をそのまますべて出します。'},intersection:{name:'両方にある名前',description:'両方に現れる名前を1回ずつ出します。'},difference:{name:'1つ目だけの名前',description:'1つ目にはあり、2つ目にはない名前を1回ずつ出します。'}};
 export function resultCounts(mode){if(!Object.hasOwn(ledgerSetModes,mode))throw new RangeError('操作が不正です。');return Object.fromEntries(Object.keys(rosterNames).map(id=>{const a=rosters.first.filter(x=>x===id).length,b=rosters.second.filter(x=>x===id).length;return [id,mode==='unionAll'?a+b:mode==='union'?Number(a+b>0):mode==='intersection'?Number(a>0&&b>0):Number(a>0&&b===0)];}));}
 export function ledgerSetCorrect(mode,c){const expected=resultCounts(mode);return c.checked&&Object.keys(rosterNames).every(id=>c.counts[id]===expected[id]);}
 export function createLedgerSets(){return {mode:'union',choices:Object.fromEntries(Object.keys(ledgerSetModes).map(mode=>[mode,{counts:{ao:null,beni:null,kuro:null},checked:false}])),projection:createRosterProjection()};}

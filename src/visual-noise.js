@@ -1,6 +1,6 @@
 export const visualNoiseLevel={id:'ruin-visual-noise',number:'891',kind:'visual-noise',name:'霧の中の印を探す',tag:'視覚とノイズ',title:'見逃しと空振りを比べよう',story:'霧に包まれた遺跡の絵から小さな印を探します。装置の判断を比べ、印の見逃しと空振りを調べましょう。'};
 export const visualNoiseTrials={clear:{label:'静かな背景',absent:[-2,-1,0,1],present:[2,3,4,5]},noisy:{label:'ゆらぐ背景',absent:[-2,-1,0,1],present:[0,1,2,3]}};
-export const visualNoiseThresholds={low:{label:'境界１以上で印あり',value:1},high:{label:'境界２以上で印あり',value:2}};
+export const visualNoiseThresholds={low:{label:'境界1以上で印あり',value:1},high:{label:'境界2以上で印あり',value:2}};
 export function visualNoiseMeasure(scene,threshold){if(!Object.hasOwn(visualNoiseTrials,scene)||!Object.hasOwn(visualNoiseThresholds,threshold))throw new RangeError('条件が不正です。');const {absent,present}=visualNoiseTrials[scene],t=visualNoiseThresholds[threshold].value,hits=present.filter(x=>x>=t).length,falseAlarms=absent.filter(x=>x>=t).length;return {hits,misses:present.length-hits,falseAlarms,correctRejections:absent.length-falseAlarms};}
 const visualNoiseKeys=['clear:low','clear:high','noisy:low','noisy:high'];
 export function visualNoiseCreate(){return {scene:'clear',threshold:'low',seen:[],last:null,tradeoff:null,conclusion:null};}

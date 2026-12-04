@@ -18,7 +18,7 @@ export const processPlanCards=[
  'シグナルだけで子の初期設定と結果のすべてを伝える',
 ];
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 export function forgePipeReads(){
  const withWriter=['writeA','closeA','block'];
  const drained=['writeA','writeB','closeA','closeB','block','block'];
@@ -102,7 +102,7 @@ export function runForgeSharedUse(choice){
  if(choice.length!==1)return oneCard;
  const [method]=choice,{copied}=forgeSharedHandOff(1);
  return {ok:method===0,lines:[
-  '共有した１か所の記録から '+copied.join('・')+' を読みました。',
+  '共有した1か所の記録から '+copied.join('・')+' を読みました。',
   method===1?'全体を別の箱へ写す場合、受け渡しのたびに記録をコピーします。':
    method===2?'子の起動時の設定だけでは、書き変わる記録を読み続けられません。':
    '同じ端末の別プロセスが一つの共有領域に対応づければ、記録全体をメッセージで送り直さずに済みます。',
@@ -115,7 +115,7 @@ export function runForgeSharedOrder(choice){
  const {copied,ready}=forgeSharedHandOff(choice[0]);
  return {ok:choice[0]===1,lines:[
   '受け取った値　'+copied.join('・')+'。合図 '+(ready?'あり':'なし')+'。',
-  '書込み途中では７だけが更新され、後ろに古い０が残ります。二つとも書いてから同期の合図を渡し、その後で読むと、新しい７・９がそろいます。',
+  '書込み途中では7だけが更新され、後ろに古い0が残ります。二つとも書いてから同期の合図を渡し、その後で読むと、新しい7・9がそろいます。',
  ]};
 }
 
@@ -143,10 +143,10 @@ export function runForgeMediaCompare(choice){
  if(choice.length!==1)return oneCard;
  const {deliveries,sharedReads,mapReads}=compareForgeMedia();
  return {ok:choice[0]===0,lines:[
-  '伝言 X。最初に '+deliveries[0]+' を受け取り、２回目は '+(deliveries[1]===null?'伝言なし':'伝言あり')+'。',
+  '伝言 X。最初に '+deliveries[0]+' を受け取り、2回目は '+(deliveries[1]===null?'伝言なし':'伝言あり')+'。',
   '共有変数 X。読取りのたびに '+sharedReads.join('・')+' を返します。',
   '分散した記録のキー X。分館では更新が届く前に '+mapReads[0]+'、届いた後に '+mapReads.slice(1).join('・')+' を返します。',
-  'どの方法も１を伝えられます。受け取ったら消えるか、名前を使って読み直せるか、別の場所への更新を待つかが変わります。',
+  'どの方法も1を伝えられます。受け取ったら消えるか、名前を使って読み直せるか、別の場所への更新を待つかが変わります。',
  ]};
 }
 

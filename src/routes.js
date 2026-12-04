@@ -12,7 +12,7 @@ export const labels = { S:'出発地', A:'峠', B:'泉', G:'山の村' };
 
 export function createRouteSearch(graph=roads,start='S') {
   const distances=Object.fromEntries(Object.keys(graph).map(id=>[id,id===start?0:null]));
-  return { distances, parents:{[start]:null}, settled:[], status:'playing', message:'出発地の時間を０として始めます。' };
+  return { distances, parents:{[start]:null}, settled:[], status:'playing', message:'出発地の時間を0として始めます。' };
 }
 
 export function settlePlace(state, place, graph=roads, goal='G') {

@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=integratedHumanCenteredRouteProject;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["移動、照明、通信が違う場面を見る","誰がどの場面で同じ用件を分かるか","達成、迷い、支援の必要性を記録"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["６人中５人が使える道を見つけた","読めなかったという報告が二つ","前の版のまま残る場合があった"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["6人中5人が使える道を見つけた","読めなかったという報告が二つ","前の版のまま残る場合があった"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

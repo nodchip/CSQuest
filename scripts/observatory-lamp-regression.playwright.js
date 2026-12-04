@@ -55,11 +55,11 @@ async page=>{
    if(!(await report.innerText()).includes('平均は 4.67 目盛'))throw Error('nearest regression estimate missing');
    await check();
    await choose([0,1,2]);await trial.click();
-   if(!(await report.innerText()).includes('平均絶対誤差なら０、平均二乗誤差なら３'))throw Error('metric ranking missing');
+   if(!(await report.innerText()).includes('平均絶対誤差なら0、平均二乗誤差なら3'))throw Error('metric ranking missing');
    await check();
    await choose([0,1,3]);await trial.click();
    const tested=await report.innerText();
-   if(!tested.includes('平均絶対誤差 0.38')||!tested.includes('４時間の予測は 10.00'))throw Error('held-out extrapolation missing');
+   if(!tested.includes('平均絶対誤差 0.38')||!tested.includes('4時間の予測は 10.00'))throw Error('held-out extrapolation missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('近傍回帰'))throw Error('lesson missing');

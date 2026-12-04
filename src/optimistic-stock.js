@@ -1,6 +1,6 @@
 export const optimisticLevel={id:'village-optimistic-stock',number:'818',kind:'optimistic-stock',name:'二人の薬草注文',tag:'楽観的な競合検出',title:'古い台帳で注文を確定しないようにしよう',story:'二人の旅人が同じ薬草を一束ずつ注文します。台帳の版を確かめ、競合後の在庫を読み直しましょう。'};
 export const optimisticPolicies={unchecked:'版を確認しない',versioned:'版を確認する'};
-export const optimisticStocks={two:{name:'在庫２束',stock:2},one:{name:'在庫１束',stock:1}};
+export const optimisticStocks={two:{name:'在庫2束',stock:2},one:{name:'在庫1束',stock:1}};
 export const optimisticActions={readA:'A が在庫と版を読む',readB:'B が在庫と版を読む',commitA:'A の注文を確定',commitB:'B の注文を確定',refreshB:'B が台帳を読み直す',retryB:'B が読み直した内容で再試行',unavailableB:'B を在庫不足として終了'};
 export function optimisticInitial(policy,stock){if(!Object.hasOwn(optimisticPolicies,policy)||!Object.hasOwn(optimisticStocks,stock))throw new RangeError('場面が不正です');return {policy,stockCase:stock,initial:optimisticStocks[stock].stock,stock:optimisticStocks[stock].stock,version:0,stage:'readA',snapshots:{A:null,B:null},orders:{A:'待機',B:'待機'},last:null};}
 export function optimisticExecute(s,action){if(typeof action!=='string')throw new RangeError('操作が不正です');const [op,guess,...extra]=action.split(':');if(extra.length||op!==s.stage||s.stage==='done')throw new RangeError('次に行う仕事を確かめましょう。');

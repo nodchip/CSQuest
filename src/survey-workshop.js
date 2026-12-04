@@ -1,9 +1,9 @@
 export const surveyWorkshopLevel={id:'guild-survey-workshop',number:'960',kind:'survey-workshop',name:'村の声を集める質問票',tag:'質問紙調査と回答の偏り',title:'届かなかった声を探す',story:'村の案内方法を改善するため、ギルドは質問票を作ります。尋ね方と届け方を比べ、集まった声を読み解きましょう。'};
 export const surveyQuestions={
- neutral:{label:'質問Ａ',text:'次の案内方法のうち、最初に使いたいものは？（掲示板／水晶／どちらも同じ／わからない／どちらも使わない／回答しない）',kind:'neutral',explanation:'一つの優先方法を尋ね、同じ場合や分からない場合、どちらも使わない場合、回答しない選択肢も示します。'},
- leading:{label:'質問Ｂ',text:'便利な水晶の案内を、もちろん使いたいですよね？（はい／いいえ）',kind:'leading',explanation:'「便利」「もちろん」は回答を誘導し得ます。'},
- double:{label:'質問Ｃ',text:'水晶は使いやすく、案内の時刻も正確ですか？（はい／いいえ）',kind:'double',explanation:'使いやすさと正確さの二つを一度に尋ねるため、片方だけ評価が異なる場合に答えにくくなります。'},
- forced:{label:'質問Ｄ',text:'どちらを最初に使いますか？（掲示板／水晶）',kind:'forced',explanation:'どちらも使わない人や回答したくない人の選択肢がありません。'}
+ neutral:{label:'質問A',text:'次の案内方法のうち、最初に使いたいものは？（掲示板／水晶／どちらも同じ／わからない／どちらも使わない／回答しない）',kind:'neutral',explanation:'一つの優先方法を尋ね、同じ場合や分からない場合、どちらも使わない場合、回答しない選択肢も示します。'},
+ leading:{label:'質問B',text:'便利な水晶の案内を、もちろん使いたいですよね？（はい／いいえ）',kind:'leading',explanation:'「便利」「もちろん」は回答を誘導し得ます。'},
+ double:{label:'質問C',text:'水晶は使いやすく、案内の時刻も正確ですか？（はい／いいえ）',kind:'double',explanation:'使いやすさと正確さの二つを一度に尋ねるため、片方だけ評価が異なる場合に答えにくくなります。'},
+ forced:{label:'質問D',text:'どちらを最初に使いますか？（掲示板／水晶）',kind:'forced',explanation:'どちらも使わない人や回答したくない人の選択肢がありません。'}
 };
 export const surveyKinds={neutral:'この目的に沿った選択肢がある',leading:'誘導する表現がある',double:'二つの異なることを同時に尋ねている',forced:'どちらも使わない人の選択肢がない'};
 // Fictional fixed population: A1–A4 prefer the board, B1–B4 the crystal.

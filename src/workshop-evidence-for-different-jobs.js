@@ -20,7 +20,7 @@ const findHomes=measurement('薪を必要とした家と、薪を買いに来た
   },[{clue:'buy'},{clue:'cold'}]);
 const readPower=measurement('七月の灯りの帳面を使って、前日と前週を頼りにした二つの見込みを比べます。灯りがたくさん必要だった時間も調べよう。',
   [['previous','どの見込みを試すか',{day:'前日の同じ刻',week:'先週の同じ刻'}],
-   ['scope','どの刻を調べるか',{all:'帳面が揃った刻全部',peak:'灯りを多く使った刻'}]],({previous,scope})=>{
+   ['scope','どの刻を調べるか',{all:'帳面がそろった刻全部',peak:'灯りを多く使った刻'}]],({previous,scope})=>{
     const rows=householdPowerSums.slice(888).map((actual,i)=>[actual,householdPowerSums[888+i-24],householdPowerSums[888+i-168]])
       .filter(r=>r.every(x=>x!==null)&&(scope==='all'||r[0]>=120000));
     const errors=rows.map(r=>(r[previous==='day'?1:2]-r[0])/60000);

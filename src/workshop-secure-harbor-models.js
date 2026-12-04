@@ -82,7 +82,7 @@ function measureCounter(plan,flow) {
  return [['二十人のうち遅い方から二番目の待ち時間',tail+'秒'],['札を残す期間',days+'日'],
   ['待ち時間60秒以内・保管2日以内',tail<=60&&days<=2?'両方を満たす':'どちらかの約束を満たさない']];
 }
-const counter=measurement('港の受付で二十人が待ちました。遅い方から二番目でも60秒以内を目指し、控えは2日以内に片付けます。三通りの窓口を開いてみよう。',
+const counter=measurement('港の受付で二十人が待ちました。遅い方から二番目でも60秒以内を目指し、控えは2日以内に片づけます。三通りの窓口を開いてみよう。',
  [['plan','窓口の控え',Object.fromEntries(Object.entries(counters).map(([key,{label}])=>[key,label]))]],
  ({plan})=>measureCounter(plan,'single'),Object.keys(counters).map(plan=>({plan})));
 

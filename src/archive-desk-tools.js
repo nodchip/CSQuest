@@ -3,7 +3,7 @@ import {changingConditions,measurement} from './workshop-measurements.js';
 const parts={
  motor:'数を動かす部品だけ',
  desk:'数を動かす部品、札を入れる口と結果を読む板',
- complete:'札と読む板、控えをしまう棚、仕事の決まりも揃える',
+ complete:'札と読む板、控えをしまう棚、仕事の決まりもそろえる',
 };
 const machine=measurement('一人の机で荷の数を足せる道具を組み立てます。数を動かす部品のほかに、札を受け取る所、答えを読む板、結果の控えを置く所が必要です。',
  [['parts','机に取り付けるもの',parts]],({parts})=>[

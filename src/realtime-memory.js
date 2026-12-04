@@ -1,4 +1,4 @@
-export const realTimeMemoryLevel={id:'forge-realtime-memory',number:'758',kind:'realtime-memory',name:'刻限と消える頁',tag:'リアルタイム処理とメモリ管理',title:'急ぎの合図に頁を備える',story:'灯台に届く合図は３刻以内に処理しなければなりません。必要な頁を事前に用意し、記憶の圧迫に備えましょう。'};
+export const realTimeMemoryLevel={id:'forge-realtime-memory',number:'758',kind:'realtime-memory',name:'刻限と消える頁',tag:'リアルタイム処理とメモリ管理',title:'急ぎの合図に頁を備える',story:'灯台に届く合図は3刻以内に処理しなければなりません。必要な頁を事前に用意し、記憶の圧迫に備えましょう。'};
 export const realTimeMemoryModes=['demand','preload','locked'];
 export function memoryTrial(){return {phase:'prepare',resident:false,locked:false,pressure:false,preparation:0,response:null,fault:false,history:[]};}
 export function memoryCreate(){return {mode:'demand',trials:Object.fromEntries(realTimeMemoryModes.map(m=>[m,memoryTrial()])),answer:'',checked:false};}

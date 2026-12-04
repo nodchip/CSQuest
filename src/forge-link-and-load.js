@@ -8,19 +8,19 @@ export const pipelineCards=[
  '文字を分けて構造と型を確かめる → 命令を生成・最適化する → リンクする → 読み込んで実行する',
  '命令を生成 → リンク → 実行 → 構造と型を確かめる',
 ];
-export const compileFoldCards=['先に ２＋３ を実行し、４倍した結果を使う','数２を積む命令だけにする','計算を済ませ、結果の14を積む命令にまとめる'];
-export const linkSymbolCards=['「灯を増やす」の定義を１件だけ選んで呼出しにつなぐ','呼出しを載せた部品だけでつなぐ','同じ名前の強い定義を２件とも持つ部品をつなぐ'];
+export const compileFoldCards=['先に 2＋3 を実行し、4倍した結果を使う','数2を積む命令だけにする','計算を済ませ、結果の14を積む命令にまとめる'];
+export const linkSymbolCards=['「灯を増やす」の定義を1件だけ選んで呼出しにつなぐ','呼出しを載せた部品だけでつなぐ','同じ名前の強い定義を2件とも持つ部品をつなぐ'];
 export const relativeCallCards=['100 から 200 までの差を入れる','呼出しの次の位置105から 200 までの差を入れる','仕事を頼む位置の200を、そのまま進む距離として入れる'];
 export const executableLoadCards=[
- 'ファイル全部を一つの書換え可能な箱に載せ、最初の１枠から動かす',
- '命令とデータを指定された場所へ別々に置き、続くデータを０にし、開始位置から動かす',
+ 'ファイル全部を一つの書換え可能な箱に載せ、最初の1枠から動かす',
+ '命令とデータを指定された場所へ別々に置き、続くデータを0にし、開始位置から動かす',
  '命令が最初に呼び出されるまで何も読み込まず、開始位置も作らない',
 ];
 export const sharedModuleCards=['静的に取り込んだ定義も、起動時に共有巻物で置き換わる','必要な名前を持つ互換な共有巻物を用意し、起動時に依存先を結ぶ','同じ名前のファイルなら、中に必要な定義がなくても起動できる'];
 export const lazyBindingCards=['遅延方式なら、必要な共有巻物がなくても必ず起動できる','起動時も最初の呼出し時も確認せず、本体の計算だけで代用する','共有巻物が存在するなら、最初の関数呼出しまで名前の確認を遅らせる方式がある'];
 export const sharedCodeCards=['命令と書換え可能な値をどちらも一つの箱で共有する','読取り専用の命令を共有し、書き換える値はそれぞれの仕事で持つ','命令も値もすべて二重に置かなければならない'];
 
-const oneCard={ok:false,lines:['試す札を１枚選びましょう。']};
+const oneCard={ok:false,lines:['試す札を1枚選びましょう。']};
 const arithmetic={
  '+':(left,right)=>left+right,
  '-':(left,right)=>left-right,
@@ -108,8 +108,8 @@ export function runForgePipeline(choice){
  const model=compileForgeExpression('2 + 3 * 4');
  const bad=compileForgeExpression('2 +');
  return {ok:choice[0]===1,lines:[
-  '文字を札に分ける　'+model.tokens.join('・')+'。構文では３と４を先に掛ける形になります。',
-  '２＋の形は '+(bad.error==='syntax'?'構文で止まります。':'成立します。')+' 数と真偽値の足し算は形が合っても '+
+  '文字を札に分ける　'+model.tokens.join('・')+'。構文では3と4を先に掛ける形になります。',
+  '2＋の形は '+(bad.error==='syntax'?'構文で止まります。':'成立します。')+' 数と真偽値の足し算は形が合っても '+
    (attributeExpected('bad','root')==='error'?'型の検査で止まります。':'型が合います。'),
   '生成した命令　'+showBytecode(model.bytecode)+'。',
   '必要なら型を検査し、命令生成や最適化を行います。ほかの部品とリンクしてから、実行する場所に読み込みます。',
@@ -158,7 +158,7 @@ export function runForgeExecutableLoad(choice){
   ...segments.map(segment=>segment.kind+'。先頭 '+segment.start+'。ファイル '+segment.file.join('・')+
    '。読込み後 '+segment.memory.join('・')+'。許可 '+segment.access+'。'),
   '最初の命令位置は '+entry+'。渡す数や戻る場所を置く作業枠を '+stack+' に用意して実行します。',
-  'ローダーは実行ファイルの配置情報から領域を用意し、ファイルのデータがない末尾を０で初期化します。',
+  'ローダーは実行ファイルの配置情報から領域を用意し、ファイルのデータがない末尾を0で初期化します。',
  ]};
 }
 

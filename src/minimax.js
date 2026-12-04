@@ -10,7 +10,7 @@ export function minimaxValue(id){
   return {east,west,best:east>west?'east':'west',guaranteed:Math.max(east,west)};
 }
 export function checkMinimax(id,choice){const value=minimaxValue(id);return {east:choice.east===value.east,west:choice.west===value.west,best:choice.best===value.best};}
-export const chanceCases={half:{name:'当たりが２分の１',numerator:1,denominator:2},fifth:{name:'当たりが５分の１',numerator:1,denominator:5}};
+export const chanceCases={half:{name:'当たりが2分の1',numerator:1,denominator:2},fifth:{name:'当たりが5分の1',numerator:1,denominator:5}};
 export function chanceValue(id){if(!Object.hasOwn(chanceCases,id))throw new RangeError('未知の試練です。');const c=chanceCases[id],east=10*c.numerator/c.denominator,west=4;return {east,west,best:east>west?'east':'west'};}
 export function checkChance(id,c){const v=chanceValue(id);return {east:c.east===v.east,best:c.best===v.best};}
 export const horizonExample={estimate:{east:8,west:5},terminal:{east:[0,9],west:[4,6]}};

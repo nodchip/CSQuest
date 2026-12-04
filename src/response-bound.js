@@ -1,5 +1,5 @@
-export const responseBoundLevel={id:'forge-response-bound',number:'762',kind:'response-bound',name:'刻限を数える工房',tag:'固定優先度の応答時間解析',title:'割込みを数えて期限を調べる',story:'急ぎの点検が４刻ごとに入り、別の仕事を中断します。二つの仕事量を変え、期限内に終わるか調べましょう。'};
-export const responseCases={a:{name:'急ぎ１・通常２',high:1,low:2},b:{name:'急ぎ１・通常３',high:1,low:3},c:{name:'急ぎ２・通常２',high:2,low:2},d:{name:'急ぎ２・通常３',high:2,low:3}};
+export const responseBoundLevel={id:'forge-response-bound',number:'762',kind:'response-bound',name:'刻限を数える工房',tag:'固定優先度の応答時間解析',title:'割込みを数えて期限を調べる',story:'急ぎの点検が4刻ごとに入り、別の仕事を中断します。二つの仕事量を変え、期限内に終わるか調べましょう。'};
+export const responseCases={a:{name:'急ぎ1・通常2',high:1,low:2},b:{name:'急ぎ1・通常3',high:1,low:3},c:{name:'急ぎ2・通常2',high:2,low:2},d:{name:'急ぎ2・通常3',high:2,low:3}};
 export function responseTrial(id){if(!Object.hasOwn(responseCases,id))throw new RangeError('場面が不正です。');return {values:[responseCases[id].low],phase:'working',guess:null};}
 export function responseNext(id,trial){if(!Object.hasOwn(responseCases,id)||trial.phase!=='working')throw new RangeError('場面が不正です。');const c=responseCases[id],current=trial.values.at(-1),arrivals=Math.ceil(current/4);return {arrivals,total:c.low+arrivals*c.high};}
 export function responseStep(id,trial){if(trial.phase!=='working'||trial.guess===null)return false;const next=responseNext(id,trial).total;if(trial.guess!==next)return false;const previous=trial.values.at(-1);trial.values.push(next);trial.guess=null;if(next>6)trial.phase='late';else if(next===previous)trial.phase='stable';return true;}

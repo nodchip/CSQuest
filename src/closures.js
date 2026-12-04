@@ -1,5 +1,5 @@
 export const closuresLevel={id:'multiplier-seals',number:'52',kind:'closures',name:'倍率を覚える封印',tag:'クロージャ',title:'二つの封印を作ろう',story:'工房の装置は、そのとき選んだ倍率を覚える封印を作ります。設定を変えて別の封印を作っても、前の封印がどう働くか確かめましょう。'};
-export const closureCases={first:{name:'２倍と３倍の封印',oldFactor:2,newFactor:3,input:4},second:{name:'３倍と１倍の封印',oldFactor:3,newFactor:1,input:3}};
+export const closureCases={first:{name:'2倍と3倍の封印',oldFactor:2,newFactor:3,input:4},second:{name:'3倍と1倍の封印',oldFactor:3,newFactor:1,input:3}};
 export const factors=[1,2,3];
 export const predictions=[3,4,6,8,9,12];
 export function makeSeal(factor){

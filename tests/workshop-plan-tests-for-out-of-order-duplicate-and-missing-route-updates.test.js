@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates";
- const trials=[[[["a","b","run"],"届いた順 桟橋の控え → 窓口の控え"],[["reset","b","a","run"],"届いた順 窓口の控え → 桟橋の控え"],[["reset","a","a","b","run"],"出した印 1枚"],[["reset","a","wait","run"],"時間までに控えが揃わず、未確認"]],[[["complete","run"],"確認した番号"],[["double","run"],"同じ番号だったこと"],[["missing","run"],"どちらが届かず、いつまで待ったか"]]];
+ const trials=[[[["a","b","run"],"届いた順 桟橋の控え → 窓口の控え"],[["reset","b","a","run"],"届いた順 窓口の控え → 桟橋の控え"],[["reset","a","a","b","run"],"出した印 1枚"],[["reset","a","wait","run"],"時間までに控えがそろわず、未確認"]],[[["complete","run"],"確認した番号"],[["double","run"],"同じ番号だったこと"],[["missing","run"],"どちらが届かず、いつまで待ったか"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

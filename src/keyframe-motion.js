@@ -2,7 +2,7 @@ export const keyframeLevel={id:'ruin-keyframe-motion',number:'182',kind:'keyfram
 export const keyframeModes={linear:'一定の割合',smooth:'始めと終わりをゆっくり'};
 export const keyframeChoices=[0,1.25,2,4,6,6.75,8];
 export function keyframePosition(mode,time){if(!Object.hasOwn(keyframeModes,mode)||!Number.isFinite(time)||time<0||time>4)throw new RangeError('時刻が不正です。');const t=time/4,u=mode==='linear'?t:3*t*t-2*t*t*t;return 8*u;}
-export function createKeyframeTrial(id){if(!Object.hasOwn(keyframeModes,id))throw new RangeError('方式が不正です。');return {id,positions:[0],choice:0,history:[],message:'時刻１の位置を選びましょう。'};}
+export function createKeyframeTrial(id){if(!Object.hasOwn(keyframeModes,id))throw new RangeError('方式が不正です。');return {id,positions:[0],choice:0,history:[],message:'時刻1の位置を選びましょう。'};}
 export function keyframeStep(s,value){if(!keyframeChoices.includes(value))throw new RangeError('位置が不正です。');const time=s.positions.length;if(time>4)return {...s,message:'この動きは完成しています。'};if(value!==keyframePosition(s.id,time))return {...s,message:'経過した時間の割合と、選んだ動きの表を見直しましょう。'};const n={...s,positions:[...s.positions,value],history:[...s.history,value],message:time===4?'到着点まで動きがつながりました。':`時刻 ${time} の位置を記録しました。`};return n;}
 // Equal time intervals; the first sequence briefly moves away from the destination.
 export const anticipationPaths={windup:[0,-1,0,4,8],direct:[0,0,2,5,8]};

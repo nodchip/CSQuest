@@ -16,28 +16,28 @@ const measureError=measurement('水晶の明るさを五回測りました。見
    ['ずれの大きさを足す',sumAbs(result.residuals)],['ずれを二乗して足す',result.sse]];
  },[{shape:'with'},{shape:'without'}]);
 const adjustment=measurement('基準の明るさ、時刻が進むと増える分、明るさの曲がり方を別々のつまみで調整します。三通りのつまみの組のどれなら、五回測った控えに近いでしょうか。',
- [['shape','つまみの組',{whole:'基準５、時刻２、曲がり１',without:'基準５、時刻２、曲がり０',large:'基準25、時刻20、曲がり14'}]],
+ [['shape','つまみの組',{whole:'基準5、時刻2、曲がり1',without:'基準5、時刻2、曲がり0',large:'基準25、時刻20、曲がり14'}]],
  ({shape})=>{
   const result=calibrationResult(coefficients[shape]);
   return [['五回の見立て',rows(result.fitted)],['ずれを二乗して足す',result.sse]];
  },[{shape:'whole'},{shape:'without'},{shape:'large'}]);
 const leftover=measurement('つまみの組を変えます。明るすぎるのと暗すぎるのが同じだけあっても、曲がり方が合うとは限りません。差の中に、どのつまみでまだ変えられる分があるか確かめよう。',
- [['shape','つまみの組',{whole:'基準５、時刻２、曲がり１',without:'基準５、時刻２、曲がり０'}]],
+ [['shape','つまみの組',{whole:'基準5、時刻2、曲がり1',without:'基準5、時刻2、曲がり0'}]],
  ({shape})=>{
   const result=calibrationResult(coefficients[shape]);
   return [['五回のずれ',rows(result.residuals)],...sameSigns(result.innerProducts),
    ['ずれを二乗して足す',result.sse]];
  },[{shape:'whole'},{shape:'without'}]);
 const charge=measurement('セナは、強く曲げた見立てには確かめ直す印を付けたいそうです。曲がりの目盛りを二乗し、その14倍を帳面の点に足す場合と、足さない場合を比べよう。',
- [['shape','曲がりの目盛り',{one:'１',half:'0.5'}],['cost','曲がりを調べ直す分',{off:'足さない',on:'足す'}]],
+ [['shape','曲がりの目盛り',{one:'1',half:'0.5'}],['cost','曲がりを調べ直す分',{off:'足さない',on:'足す'}]],
  ({shape,cost})=>{
   const curve=shape==='one'?1:0.5;
   const reading=calibrationResult([5,2,curve]);
   const extra=cost==='on'?14*curve**2:0;
   return [['測った値とのずれの二乗和',reading.sse],['曲がりの大きさで足した点',extra],['帳面の点',reading.sse+extra]];
  },[{shape:'one',cost:'off'},{shape:'one',cost:'on'},{shape:'half',cost:'on'}]);
-const balance=measurement('測った明るさとのずれと、曲がりを大きくする分を合わせます。曲がりに加える点を０、14、28に替え、点が一番小さくなるつまみの組を求めよう。',
- [['cost','曲がりを調べ直す目盛り',{zero:'０',medium:'14',high:'28'}]],
+const balance=measurement('測った明るさとのずれと、曲がりを大きくする分を合わせます。曲がりに加える点を0、14、28に替え、点が一番小さくなるつまみの組を求めよう。',
+ [['cost','曲がりを調べ直す目盛り',{zero:'0',medium:'14',high:'28'}]],
  ({cost})=>{
   const fit=calibrationFit({zero:0,medium:14,high:28}[cost]);
   return [...sameSigns(fit.coefficients.map(value=>Number(value.toFixed(2)))),['帳面の点',Number(fit.loss.toFixed(2))]];

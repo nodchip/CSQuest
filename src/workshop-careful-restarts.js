@@ -2,8 +2,8 @@ import {createTransaction,stepTransaction} from './transaction.js';
 import {watchdogStep,watchdogTrial} from './watchdog-recovery.js';
 import {changingConditions,measurement,playEvents} from './workshop-measurements.js';
 
-const reservation=measurement('空きは四つ、予約済みはありません。三つを予約するとき、二つの数を揃える前に止まる場合と、揃えて保存した後に止まる場合を比べよう。',
-  [['stop','止まった時点',{before:'二つの数を揃える前',after:'揃った数を保存した後'}]],({stop})=>{
+const reservation=measurement('空きは四つ、予約済みはありません。三つを予約するとき、二つの数をそろえる前に止まる場合と、そろえて保存した後に止まる場合を比べよう。',
+  [['stop','止まった時点',{before:'二つの数をそろえる前',after:'そろった数を保存した後'}]],({stop})=>{
     const before={...createTransaction('atomic'),committed:{A:4,B:0}};
     const actions=stop==='before'?['begin','debit','crash']:['begin','debit','crash','recover','begin','debit','credit','commit','crash'];
     const {committed}=actions.reduce(stepTransaction,before);

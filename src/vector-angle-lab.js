@@ -1,4 +1,4 @@
-export const vectorAngleLevel={id:'ruin-vector-angle-lab',number:'1069',kind:'vector-angle-lab',name:'二本の光と角度',tag:'ベクトルの演算と角度',title:'光の矢印を動かそう',story:'遺跡の２つの光源を動かし、矢印の和と向きの関係を調べましょう。角度が決まらない場合もあるようです。'};
+export const vectorAngleLevel={id:'ruin-vector-angle-lab',number:'1069',kind:'vector-angle-lab',name:'二本の光と角度',tag:'ベクトルの演算と角度',title:'光の矢印を動かそう',story:'遺跡の2つの光源を動かし、矢印の和と向きの関係を調べましょう。角度が決まらない場合もあるようです。'};
 export const angleMarkers=['same','acute','right','obtuse','opposite','zero'];
 export function vectorAngle(a,b,k){
  if(!Array.isArray(a)||!Array.isArray(b)||a.length!==2||b.length!==2||![...a,...b,k].every(Number.isFinite))throw new RangeError('ベクトルの値が不正です。');

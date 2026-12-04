@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-collection-tradeoffs",lesson="ガベージコレクションで根から参照をたどる方式と参照カウントは、外から到達できない循環の扱いが異なります",trials=[[[["run"],"入口から届く箱 A、B、C、D"],[["shelf:cycle","run"],"入口から届かない箱 C、D、E"]],[[["run"],"BとCに目印が残る"],[["step:loose","run"],"Bに1本、Cに1本"],[["sort:path","run"],"輪の二箱 入口から届かない"]],[[["run"],"止めるたびに行う仕事 7手"],[["batch:two","run"],"2、2、2、1手"],[["batch:four","run"],"4、3手"]],[[["run"],"片付ける時まで待つ"],[["policy:close","run"],"台が空き、引き継げる"]]];
+   const id="workshop-collection-tradeoffs",lesson="ガベージコレクションで根から参照をたどる方式と参照カウントは、外から到達できない循環の扱いが異なります",trials=[[[["run"],"入口から届く箱 A、B、C、D"],[["shelf:cycle","run"],"入口から届かない箱 C、D、E"]],[[["run"],"BとCに目印が残る"],[["step:loose","run"],"Bに1本、Cに1本"],[["sort:path","run"],"輪の二箱 入口から届かない"]],[[["run"],"止めるたびに行う仕事 7手"],[["batch:two","run"],"2、2、2、1手"],[["batch:four","run"],"4、3手"]],[[["run"],"片づける時まで待つ"],[["policy:close","run"],"台が空き、引き継げる"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

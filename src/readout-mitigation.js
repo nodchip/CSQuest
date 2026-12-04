@@ -1,4 +1,4 @@
-export const mitigationLevel={id:'workshop-readout-mitigation',number:'1217',kind:'readout-mitigation',name:'揺れる読取りの鏡',tag:'量子測定の読取り誤差',title:'較正して灯りの割合を見直そう',story:'工房の鏡は時々０と１を読み違えます。基準の札で鏡を較正し、届いた記録の割合を見直しましょう。'};
+export const mitigationLevel={id:'workshop-readout-mitigation',number:'1217',kind:'readout-mitigation',name:'揺れる読取りの鏡',tag:'量子測定の読取り誤差',title:'較正して灯りの割合を見直そう',story:'工房の鏡は時々0と1を読み違えます。基準の札で鏡を較正し、届いた記録の割合を見直しましょう。'};
 export const mitigationCases={low:{name:'青い記録',observed:275,answer:'250'},high:{name:'赤い記録',observed:625,answer:'750'},outside:{name:'揺らいだ記録',observed:50,answer:'outside'}};
 export const mitigationAnswers={'250':'約25%','750':'約75%',outside:'この模型のままでは確率の範囲外'};
 export function mitigationForward(trueOne){if(!Number.isFinite(trueOne)||trueOne<0||trueOne>1)throw new RangeError('確率が不正です。');return .1+.7*trueOne;}

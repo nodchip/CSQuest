@@ -1,7 +1,7 @@
 export const flickerStudyLevel={id:'ruin-flicker-study',number:'892',kind:'flicker-study',name:'ちらつく灯りの境界',tag:'視覚の時間分解能',title:'記録から境界を探そう',story:'遺跡の灯りが途切れず見える条件を調べます。観察記録を比べ、境界の決め方が結果にどう影響するか考えましょう。'};
 export const flickerStudyRates=[80,90,100,110];
 export const flickerStudyFields={small:{label:'小さい灯り',counts:[8,5,1,0]},large:{label:'大きい灯り',counts:[10,8,5,1]}};
-export const flickerStudyCriteria={half:{label:'10回中５回以下',limit:5},rare:{label:'10回中１回以下',limit:1}};
+export const flickerStudyCriteria={half:{label:'10回中5回以下',limit:5},rare:{label:'10回中1回以下',limit:1}};
 export function flickerStudyThreshold(field,criterion){if(!Object.hasOwn(flickerStudyFields,field)||!Object.hasOwn(flickerStudyCriteria,criterion))throw new RangeError('条件が不正です。');const i=flickerStudyFields[field].counts.findIndex(n=>n<=flickerStudyCriteria[criterion].limit);return i<0?null:flickerStudyRates[i];}
 const flickerStudyKeys=['small:half','small:rare','large:half','large:rare'];
 export function flickerStudyCreate(){return {field:'small',criterion:'half',answers:{},reflection:null};}

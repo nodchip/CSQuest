@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=SupportRecordsPreparation;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
- assert.deepEqual(trials.clean.run([trials.clean.answer].flat()).plot.rows.map(r=>r[2]),["日を基準に数える","２日相当に換算","不明の印を残す"]);
+ assert.deepEqual(trials.clean.run([trials.clean.answer].flat()).plot.rows.map(r=>r[2]),["日を基準に数える","2日相当に換算","不明の印を残す"]);
  assert.deepEqual(trials.split.run([trials.split.answer].flat()).plot.rows.map(r=>r[2]),["入力候補","評価や訓練の正解","評価する前に訓練分だけで決める"]);
  assert.deepEqual(trials.cover.run([trials.cover.answer].flat()).plot.rows.map(r=>r[3]),["16","4"]);
 });

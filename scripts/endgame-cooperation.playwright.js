@@ -34,7 +34,7 @@ async page=>{
    await press(['A','send','plan:forest']);
    if(!(await status.innerText()).includes('灯台'))throw Error('first task counterexample missing');
    await press(['plan:count']);
-   if(!(await status.innerText()).includes('３回'))throw Error('duplicate notification counterexample missing');
+   if(!(await status.innerText()).includes('3回'))throw Error('duplicate notification counterexample missing');
    await p.locator('[data-coop="plan:all"]').focus();
    await p.keyboard.press('Enter');
    const heading=p.locator('#coop-join-stage');

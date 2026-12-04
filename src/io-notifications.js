@@ -3,21 +3,21 @@ export const ioCases={multiplex:{name:'二つの伝令路'},stale:{name:'通知�
 export function ioInitial(id){if(!Object.hasOwn(ioCases,id))throw new RangeError('不正な場面');return {polls:0,received:[],competed:false,wouldBlock:false,arrived:false,submitted:false,pendingSeen:false,worked:false,time:0,done:false};}
 function apply(id,s,action){
  if(id==='multiplex'){
-  if(action==='poll'&&s.polls===0){s.polls=1;return 'ＡとＢに読むものがあると通知されました。';}
-  if((action==='read-a'||action==='read-b')&&s.polls){const name=action==='read-a'?'Ａ':'Ｂ';if(s.received.includes(name))return null;s.received.push(name);s.done=s.received.length===2;return `${name}の手紙を読みました。`;}
+  if(action==='poll'&&s.polls===0){s.polls=1;return 'AとBに読むものがあると通知されました。';}
+  if((action==='read-a'||action==='read-b')&&s.polls){const name=action==='read-a'?'A':'B';if(s.received.includes(name))return null;s.received.push(name);s.done=s.received.length===2;return `${name}の手紙を読みました。`;}
  }else if(id==='stale'){
-  if(action==='poll'&&s.polls===0){s.polls=1;return 'Ａに読むものがあると通知されました。';}
-  if(action==='compete'&&s.polls===1&&!s.competed){s.competed=true;return '別の読み手がＡの手紙を先に受け取りました。';}
-  if(action==='read-a'&&s.competed&&!s.wouldBlock&&!s.arrived){s.wouldBlock=true;return 'Ａは空になっており、非ブロッキング読取りは一時的にできません。';}
-  if(action==='advance'&&s.wouldBlock&&!s.arrived){s.arrived=true;return '次の刻にＡへ新しい手紙が届きました。';}
-  if(action==='poll'&&s.arrived&&s.polls===1){s.polls=2;return 'Ａが再び読み取り可能と通知されました。';}
-  if(action==='read-a'&&s.polls===2&&!s.done){s.received.push('Ａ');s.done=true;return '新しい手紙を読みました。';}
+  if(action==='poll'&&s.polls===0){s.polls=1;return 'Aに読むものがあると通知されました。';}
+  if(action==='compete'&&s.polls===1&&!s.competed){s.competed=true;return '別の読み手がAの手紙を先に受け取りました。';}
+  if(action==='read-a'&&s.competed&&!s.wouldBlock&&!s.arrived){s.wouldBlock=true;return 'Aは空になっており、非ブロッキング読取りは一時的にできません。';}
+  if(action==='advance'&&s.wouldBlock&&!s.arrived){s.arrived=true;return '次の刻にAへ新しい手紙が届きました。';}
+  if(action==='poll'&&s.arrived&&s.polls===1){s.polls=2;return 'Aが再び読み取り可能と通知されました。';}
+  if(action==='read-a'&&s.polls===2&&!s.done){s.received.push('A');s.done=true;return '新しい手紙を読みました。';}
  }else{
-  if(action==='submit'&&!s.submitted){s.submitted=true;return '空のＡへの読取りを依頼しました。まだ完了していません。';}
+  if(action==='submit'&&!s.submitted){s.submitted=true;return '空のAへの読取りを依頼しました。まだ完了していません。';}
   if(action==='check'&&s.submitted&&!s.pendingSeen&&s.time===0){s.pendingSeen=true;return '操作は保留中です。結果はまだありません。';}
   if(action==='work'&&s.pendingSeen&&!s.worked){s.worked=true;return '待つ間に別の仕事を進めました。';}
-  if(action==='advance'&&s.worked&&s.time<2){s.time++;return s.time===1?'Ａに手紙が届きました。この模型ではまだ完了通知を受けていません。':'読取りの完了通知が届きました。';}
-  if(action==='collect'&&s.time===2&&!s.done){s.received.push('Ａ');s.done=true;return '完了した読取りの結果を受け取りました。';}
+  if(action==='advance'&&s.worked&&s.time<2){s.time++;return s.time===1?'Aに手紙が届きました。この模型ではまだ完了通知を受けていません。':'読取りの完了通知が届きました。';}
+  if(action==='collect'&&s.time===2&&!s.done){s.received.push('A');s.done=true;return '完了した読取りの結果を受け取りました。';}
  }
  return null;
 }

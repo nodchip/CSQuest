@@ -15,11 +15,11 @@ export const frameIssueCases={
  invalid:{name:'本文に不正な印',chunks:[[0,2,1,9]]}
 };
 export const frameInputs={
- raw:{name:'札Ａ',frame:[0,4,1,2,1,2]},
- compressed:{name:'札Ｂ',frame:[1,4,4,1,2,2]},
- length:{name:'札Ｃ',frame:[0,6,1,2]},
- odd:{name:'札Ｄ',frame:[1,3,2,1,1]},
- expansion:{name:'札Ｅ',frame:[1,2,9,1]}
+ raw:{name:'札A',frame:[0,4,1,2,1,2]},
+ compressed:{name:'札B',frame:[1,4,4,1,2,2]},
+ length:{name:'札C',frame:[0,6,1,2]},
+ odd:{name:'札D',frame:[1,3,2,1,1]},
+ expansion:{name:'札E',frame:[1,2,9,1]}
 };
 export function frameEncode(symbols,mode){
  if(!Array.isArray(symbols)||symbols.length>8||symbols.some(x=>x!==1&&x!==2)||!frameModes.includes(mode))throw new RangeError('不正な入力');

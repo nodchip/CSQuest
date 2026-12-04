@@ -1,4 +1,4 @@
-export const strongInductionLevel={id:'ruin-strong-induction',number:'407',kind:'strong-induction',name:'石板の通路と帰納法',tag:'強い帰納法',title:'長い通路を組み立てよう',story:'遺跡には長さ２と３の石板があります。いくつかの通路を作り、どんな長さにも使える考え方を探しましょう。'};
+export const strongInductionLevel={id:'ruin-strong-induction',number:'407',kind:'strong-induction',name:'石板の通路と帰納法',tag:'強い帰納法',title:'長い通路を組み立てよう',story:'遺跡には長さ2と3の石板があります。いくつかの通路を作り、どんな長さにも使える考え方を探しましょう。'};
 export function createStrongInduction(){return {history:[],target:4,piece:2,answers:{base:null,step:null},checked:false};}
 export function inductionLengths(s){return [2,3,...s.history.map(x=>x[0])];}
 export function inductionBuild(s,target,piece){if(![4,5,6,7].includes(target)||![2,3].includes(piece)||inductionLengths(s).includes(target)||!inductionLengths(s).includes(target-piece))return null;return {...s,history:[...s.history,[target,piece]],checked:false};}

@@ -1,6 +1,6 @@
 export const chemicalSensesLevel={id:'workshop-chemical-senses',number:'934',kind:'chemical-senses',name:'香りを調べる二つの検知器',tag:'化学センサーと知覚',title:'反応の組から試料を推測する',story:'薬草師が試料を調べる二つの検知器を作りました。記録と反応を比べ、残る候補をすべて選びましょう。'};
 export const chemicalSamples={a:{name:'試料 A',signals:[1,0]},b:{name:'試料 B',signals:[1,1]},c:{name:'試料 C',signals:[0,1]},none:{name:'無香の基準試料',signals:[0,0]},x:{name:'別の試料 X',signals:[1,0]}};
-export const chemicalModes={first:'検知器１だけ',both:'検知器１と２'};
+export const chemicalModes={first:'検知器1だけ',both:'検知器1と2'};
 export const chemicalTasks=['a:first','a:both','b:first','b:both','c:both','none:both','x:both'];
 export function chemicalCandidates(scene,mode){if(!Object.hasOwn(chemicalSamples,scene)||!Object.hasOwn(chemicalModes,mode))throw new RangeError('条件が不正です。');const values=chemicalSamples[scene].signals;return Object.keys(chemicalSamples).filter(id=>chemicalSamples[id].signals[0]===values[0]&&(mode==='first'||chemicalSamples[id].signals[1]===values[1]));}
 const validSelection=s=>Array.isArray(s)&&new Set(s).size===s.length&&s.every(v=>Object.hasOwn(chemicalSamples,v));

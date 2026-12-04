@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=reviewInventoryBoundaryInAChange;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["承認、残り2","承認、残り0","承認、残り−2"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["承認して、残り２枚と０枚","断り、残り３枚","問題の条件と直した意図を確認し、結果を共有"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["承認して、残り2枚と0枚","断り、残り3枚","問題の条件と直した意図を確認し、結果を共有"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

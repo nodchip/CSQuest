@@ -54,7 +54,7 @@ async page=>{
      if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
      if(i===0&&j===2){
       const figure=p.locator('#experiment-picture');
-      const actual="東と西の控えに並んだ32個の数が、同じ順で揃いました";
+      const actual="東と西の控えに並んだ32個の数が、同じ順でそろいました";
       await figure.getByRole('button',{name:"東と西の試しの鍵を照らし合わせる"}).click();
       await figure.getByRole('status').filter({hasText:actual}).waitFor();
      }

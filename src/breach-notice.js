@@ -2,7 +2,7 @@ export const breachNoticeLevel={id:'castle-breach-notice',number:'1270',kind:'br
 export function breachCreate(){return {time:0,contained:false,content:null,initial:null,initialCountKnown:false,investigated:false,updated:false,people:false,sawLate:false,reflection:null,history:[]};}
 export function breachAct(q,action){if(!q||!Array.isArray(q.history)||q.history.length>=128)return {ok:false,message:'記録がいっぱいです。'};let n={...q,history:[...q.history]},message='';
  if(action==='contain'&&!n.contained){n.contained=true;n.time++;message='公開されていた入口を閉じました。';}
- else if(action==='wait'){n.time+=3;message='調査を待つ間に３刻が過ぎました。';}
+ else if(action==='wait'){n.time+=3;message='調査を待つ間に3刻が過ぎました。';}
  else if(['content:known','content:guess'].includes(action)){n.content=action.slice(8);message='初報の内容を選びました。';}
  else if(action==='initial'&&n.contained&&n.initial===null&&n.content==='known'){n.time++;n.initial=n.time;n.initialCountKnown=n.investigated;if(n.time>3)n.sawLate=true;message=n.time<=3?'その時点の判明分と未確定事項を初報として記録しました。':'初報は架空の期限を過ぎました。やり直して比べましょう。';}
  else if(action==='investigate'&&!n.investigated){n.time++;n.investigated=true;message='追加調査で影響件数が分かりました。';}

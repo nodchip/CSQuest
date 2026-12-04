@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original";
- const trials=[[[["run"],"朝に板に残っていた"],[["record:archive","run"],"板の時刻と揃っていない"],[["record:locked","run"],"確認の範囲に含めない"]],[[["run"],"朝の板に出発"],[["source:second","run"],"昼の棚に到着"],[["source:both","run"],"朝の板に出発、昼の棚に到着"]]];
+ const trials=[[[["run"],"朝に板に残っていた"],[["record:archive","run"],"板の時刻とそろっていない"],[["record:locked","run"],"確認の範囲に含めない"]],[[["run"],"朝の板に出発"],[["source:second","run"],"昼の棚に到着"],[["source:both","run"],"朝の板に出発、昼の棚に到着"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

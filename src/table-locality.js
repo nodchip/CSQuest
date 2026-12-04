@@ -1,5 +1,5 @@
 export const localityLabLevel={id:'archive-table-locality',number:'488',kind:'table-locality',name:'星図を読む順番',tag:'表の走査と頁の局所性',title:'星図の合計を効率よく調べよう',story:'星図の数字の合計を調べる精霊は、何度も頁を取り寄せています。同じ星図を異なる順番で読み、頁を使いやすい順を探しましょう。'};
-export const traversalModes={rows:'行ごと',columns:'列ごと',tiles:'２×２の区画ごと'};
+export const traversalModes={rows:'行ごと',columns:'列ごと',tiles:'2×2の区画ごと'};
 export function traversal(mode){
  if(!Object.hasOwn(traversalModes,mode))throw new RangeError('巡り方が不正です。');
  const coords=[];

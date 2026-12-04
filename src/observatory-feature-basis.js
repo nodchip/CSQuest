@@ -83,8 +83,8 @@ export function runBasisShapes(choice){
  return {ok:exact(choice,[0,2,3]),lines:[
   ...Object.entries(sampleShape).map(([name,cells])=>'札 '+name+'。塗ったマスは '+shapeFeature('area',cells)+
    ' 個。囲む長方形は '+shapeFeature('bounds',cells)+'。位置は '+shapeFeature('position',cells)+'。'),
-  '同じ正方形の札ＡとＢは位置が違います。囲む長方形の幅と高さなら、ＡとＢを同じにして、一列のＣと区別できます。',
-  '幅と高さだけでは、２マスだけ塗ったＤもＡ・Ｂと同じです。塗ったマスの数も加えると、この４枚を目的に合わせて分けられます。',
+  '同じ正方形の札AとBは位置が違います。囲む長方形の幅と高さなら、AとBを同じにして、一列のCと区別できます。',
+  '幅と高さだけでは、2マスだけ塗ったDもA・Bと同じです。塗ったマスの数も加えると、この4枚を目的に合わせて分けられます。',
  ]};
 }
 
@@ -105,7 +105,7 @@ export function runBasisCurve(choice){
   ...curveRecords.map(({temperature,light})=>'温度 '+temperature+'。二乗 '+temperature**2+'。明るさ '+light+'。'),
   '訓練から、元の温度だけなら「'+line.baseline+' ＋ '+line.weights[0]+' × 温度」。二乗を足すと「'+
    curve.baseline+' ＋ '+curve.weights[0]+' × 温度 ＋ '+curve.weights[1]+' × 温度の二乗」です。',
-  '別の３件で平均二乗誤差は、元の温度だけで '+number(line.validation)+'、二乗を足すと '+number(curve.validation)+'。',
+  '別の3件で平均二乗誤差は、元の温度だけで '+number(line.validation)+'、二乗を足すと '+number(curve.validation)+'。',
   '係数を掛けて足す計算は同じでも、特徴の列に二乗があると、元の温度の変化に対して曲がった形を表せます。',
  ]};
 }
@@ -115,8 +115,8 @@ export function runBasisProduct(choice){
  return {ok:exact(choice,[0,1,3]),lines:[
   ...productRecords.map(({temperature,wind,light})=>'温度 '+temperature+'、風 '+wind+'、積 '+temperature*wind+'、明るさ '+light+'。'),
   '温度と風だけなら、係数は '+line.weights.join('・')+' です。積も使うと温度・風・積の係数は '+mixed.weights.join('・')+'。',
-  '積を使った式では、温度の効き方が 2 ＋ 4 × 風 になります。風が −1 なら −2、１なら６です。',
-  '取り置いた２件で平均二乗誤差は、積なしで '+number(line.validation)+'、積ありで '+number(mixed.validation)+'。',
+  '積を使った式では、温度の効き方が 2 ＋ 4 × 風 になります。風が −1 なら −2、1なら6です。',
+  '取り置いた2件で平均二乗誤差は、積なしで '+number(line.validation)+'、積ありで '+number(mixed.validation)+'。',
  ]};
 }
 
@@ -125,10 +125,10 @@ export function runBasisAssumptions(choice){
  const tendencies=[0.75,0.125,0.125,0];
  const expected=entry=>entry.correct.reduce((total,count,index)=>total+count*tendencies[index],0);
  return {ok:exact(choice,[0,1,3]),lines:[
-  '２枚の未観測札に０か１の正解が付くとします。同じ手本であっても、未観測の正解は 00・01・10・11 のどれでもありえます。',
-  ...completion.map(({guess,correct})=>'予測 '+guess.join('')+' の正解数は、正解の４通りに対して '+correct.join('・')+
-   ' 件。４通りを同じ重みで見ると平均 '+mean(correct)+' / 2 件です。'),
-  '正解が 00 になる場合が４分の３を占める別の例では、予測 00 の平均は '+expected(completion[0])+
+  '2枚の未観測札に0か1の正解が付くとします。同じ手本であっても、未観測の正解は 00・01・10・11 のどれでもありえます。',
+  ...completion.map(({guess,correct})=>'予測 '+guess.join('')+' の正解数は、正解の4通りに対して '+correct.join('・')+
+   ' 件。4通りを同じ重みで見ると平均 '+mean(correct)+' / 2 件です。'),
+  '正解が 00 になる場合が4分の3を占める別の例では、予測 00 の平均は '+expected(completion[0])+
    ' / 2 件、予測 11 は '+expected(completion[3])+' / 2 件に変わります。',
   '見ていない札の正解の付き方に何も優先順位をつけない、この例での結果です。実際の資料では、どんな違いに意味があるかを考えます。',
  ]};

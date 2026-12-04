@@ -1,6 +1,6 @@
 export const expressionPartsLevel={id:'workshop-expression-parts',number:'525',kind:'expression-parts',name:'箱と計算の札を読む',tag:'識別子・演算子・オペランド',title:'式の札と箱の変化を確かめよう',story:'精霊が箱に数を入れ直す指示を持ってきました。札の役割を調べ、計算の前後で箱の数を比べましょう。'};
 export const expressionPartsCases={add:{name:'灯りを増やす',identifier:'灯り',initial:3,operator:'+',literal:2,result:5},subtract:{name:'薬草を使う',identifier:'薬草',initial:4,operator:'−',literal:1,result:3}};
-export const expressionRoleNames={identifiers:'識別子（箱を表す名前）',operators:'右側の式の算術演算子',operands:'右側の式の２つのオペランド（演算の対象）'};
+export const expressionRoleNames={identifiers:'識別子（箱を表す名前）',operators:'右側の式の算術演算子',operands:'右側の式の2つのオペランド（演算の対象）'};
 export const expressionAnswers={identifiers:[0,2],operators:[3],operands:[2,4]};
 export const expressionValueChoices=[1,3,5,6];
 export function expressionTokens(k){if(!Object.hasOwn(expressionPartsCases,k))throw new RangeError('式が不正です。');const c=expressionPartsCases[k];return [c.identifier,'←',c.identifier,c.operator,String(c.literal)];}

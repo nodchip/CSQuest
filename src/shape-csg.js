@@ -1,7 +1,7 @@
 import {solidCreate,solidRestore} from './solid-csg.js';
 export const csgLevel={id:'ruin-shape-combination',number:'143',kind:'shapecsg',name:'重なる二つの紋章',tag:'形の和・共通部分・差',title:'紋章を組み合わせる',story:'遺跡の二つの石板を組み合わせ、新しい紋章を作ります。重なる場所と、引く順序を確かめましょう。'};
 export const csgCells=Array.from({length:25},(_,i)=>`${Math.floor(i/5)}:${i%5}`);
-export const csgModes={union:{name:'ＡまたはＢ',description:'ＡかＢの少なくとも一方に含まれる画素。'},intersection:{name:'ＡかつＢ',description:'ＡとＢの両方に含まれる画素。'},aMinusB:{name:'ＡからＢを引く',description:'Ａに含まれ、Ｂには含まれない画素。'},bMinusA:{name:'ＢからＡを引く',description:'Ｂに含まれ、Ａには含まれない画素。'}};
+export const csgModes={union:{name:'AまたはB',description:'AかBの少なくとも一方に含まれる画素。'},intersection:{name:'AかつB',description:'AとBの両方に含まれる画素。'},aMinusB:{name:'AからBを引く',description:'Aに含まれ、Bには含まれない画素。'},bMinusA:{name:'BからAを引く',description:'Bに含まれ、Aには含まれない画素。'}};
 export function shapeContains(shape,row,col){if(!['a','b'].includes(shape)||!Number.isInteger(row)||!Number.isInteger(col)||row<0||row>=5||col<0||col>=5)throw new RangeError('位置が不正です。');return row>=1&&row<=3&&(shape==='a'?col<=2:col>=2);}
 export function csgExpected(mode){if(!Object.hasOwn(csgModes,mode))throw new RangeError('操作が不正です。');return csgCells.filter(key=>{const [row,col]=key.split(':').map(Number),a=shapeContains('a',row,col),b=shapeContains('b',row,col);return mode==='union'?a||b:mode==='intersection'?a&&b:mode==='aMinusB'?a&&!b:b&&!a;});}
 export function csgCorrect(mode,c){const expected=csgExpected(mode);return c.checked&&c.selected.length===expected.length&&expected.every(key=>c.selected.includes(key));}

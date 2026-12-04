@@ -138,7 +138,7 @@ const staffing={
   read:({present,incoming,note})=>[['仕事札','15枚'],['いま作業できる係',present+'人'],['到着を待つ係',incoming+'人'],
     ['目安','一人あたり平均5件以内'],['今回の結果',note]],
   checks:{'二人で受け持つ件数を確かめる':s=>s.measured==='initial','呼んだ係がまだ着いていない時に数える':s=>s.measured==='到着前は',
-    '三人揃ってから一人の分を数える':s=>s.measured==='到着後は'},
+    '三人そろってから一人の分を数える':s=>s.measured==='到着後は'},
 };
 
 const shortDip={

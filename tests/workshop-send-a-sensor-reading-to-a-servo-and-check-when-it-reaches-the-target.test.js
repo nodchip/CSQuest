@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=servoBridgeSample;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.target.run([trials.target.answer].flat()).plot.rows.map(r=>r[2]),["０°","（読取り−20）÷60×120°","120°","値を使わず、決めた待機状態を示す"]);
+ assert.deepEqual(trials.target.run([trials.target.answer].flat()).plot.rows.map(r=>r[2]),["0°","（読取り−20）÷60×120°","120°","値を使わず、決めた待機状態を示す"]);
  assert.deepEqual(trials.movement.run([trials.movement.answer].flat()).plot.rows.map(r=>r[2]),["センサーの値を換算","一刻あたり最大15°進む模型","届いたかを別に確認する"]);
 });
 

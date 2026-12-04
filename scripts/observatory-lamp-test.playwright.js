@@ -48,8 +48,8 @@ async page=>{
      [["times:20","run"],"違いの手がかりが出る割合 61.72％"],
     ],
     [
-     [["run"],"22.62％、五本全体で５％以下か 超える"],
-     [["rule:bonferroni","run"],"4.90％、五本全体で５％以下か 収まる"],
+     [["run"],"22.62％、五本全体で5％以下か 超える"],
+     [["rule:bonferroni","run"],"4.90％、五本全体で5％以下か 収まる"],
     ],
    ];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');

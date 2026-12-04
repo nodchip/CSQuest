@@ -23,14 +23,14 @@ const assignment={
 };
 
 const actions={allocate:'別の置き場に箱を用意する',call:'次の仕事を頼む',increment:'箱の札に1を足す',
-  return:'今の仕事から帰る',free:'箱を片付ける','judge:dangling':'棚の案内札がまだ何かを指しているか調べる',
+  return:'今の仕事から帰る',free:'箱を片づける','judge:dangling':'棚の案内札がまだ何かを指しているか調べる',
   clear:'棚の案内札を外す'};
 const towerRead=s=>[
   ['次の指示',actions[runtimeExpected(s)]??'指示はすべて終わった'],
   ['重なった作業枠',s.frames.map(frame=>frame.n).join(' → ')||'なし'],
   ['今の仕事から帰る先',s.frames.at(-1)?.returnTo??'なし'],
-  ['棚の案内札',s.global?(s.heap.alive?'数の箱を指す':'片付けた箱を指したまま'):'なし'],
-  ['数の箱',s.heap?(s.heap.alive?s.heap.value:'片付け済み'):'まだ用意していない'],
+  ['棚の案内札',s.global?(s.heap.alive?'数の箱を指す':'片づけた箱を指したまま'):'なし'],
+  ['数の箱',s.heap?(s.heap.alive?s.heap.value:'片づけ済み'):'まだ用意していない'],
 ];
 function runTower(prompt,setup,controls,checks){
   return {
@@ -47,7 +47,7 @@ function runTower(prompt,setup,controls,checks){
     read:s=>towerRead(s.state),checks,
   };
 }
-const calls=runTower('最初は番号2の仕事を頼みます。今の仕事を残したまま次の仕事を頼み、番号0の仕事から順に帰って枠を片付けよう。',
+const calls=runTower('最初は番号2の仕事を頼みます。今の仕事を残したまま次の仕事を頼み、番号0の仕事から順に帰って枠を片づけよう。',
   ['allocate'],{call:actions.call,increment:actions.increment,return:actions.return},{
     '番号2、1、0の作業枠を順に重ねる':s=>s.state.frames.length===3,
     '番号0から帰ると、番号1の作業枠に戻る':s=>s.last==='return'&&s.state.frames.length===2,
@@ -60,11 +60,11 @@ const execution=runTower('三つの仕事が同じ箱の案内札を使います
     '番号0は足さずに帰る':s=>s.last==='return'&&s.state.frames.length===2&&s.state.heap.value===2,
   });
 const returns=['allocate','call','increment','call','increment','call','return','return','return'];
-const clean=runTower('すべての仕事が本部へ帰りました。作業枠と、あとからも使える箱を確かめます。箱を片付けても案内札が残るので、何を指しているか確かめてから外そう。',
+const clean=runTower('すべての仕事が本部へ帰りました。作業枠と、あとからも使える箱を確かめます。箱を片づけても案内札が残るので、何を指しているか確かめてから外そう。',
   returns,{free:actions.free,'judge:dangling':actions['judge:dangling'],clear:actions.clear},{
     '仕事の枠はなく、箱と案内札は残る':s=>s.last==='inspect'&&s.state.phase==='after'&&s.state.heap.alive,
-    '箱を片付けても案内札は残る':s=>s.last==='free'&&s.state.global!==null&&!s.state.heap.alive,
-    '片付けた箱への案内札も外す':s=>s.state.phase==='done'&&s.state.global===null,
+    '箱を片づけても案内札は残る':s=>s.last==='free'&&s.state.global!==null&&!s.state.heap.alive,
+    '片づけた箱への案内札も外す':s=>s.state.phase==='done'&&s.state.global===null,
   });
 
 function start(input){return {n:input,sum:0,pc:0};}

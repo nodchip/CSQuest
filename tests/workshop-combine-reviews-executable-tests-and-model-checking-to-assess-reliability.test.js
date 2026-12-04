@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=combineEvidenceForReservationReliability;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["何を守るかと、取り消しの扱いが仕様にあるか","空き、満員、取り消しや保存の結果","二席の場合に到達する３状態を調べ、合計と範囲を確認"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(2,0)、(1,1)、(0,2)が到達可能","予約と取消。容量の合計を変えない","３つの異なる状態で不変条件。実際の作業場は別に検査"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["何を守るかと、取り消しの扱いが仕様にあるか","空き、満員、取り消しや保存の結果","二席の場合に到達する3状態を調べ、合計と範囲を確認"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["(2,0)、(1,1)、(0,2)が到達可能","予約と取消。容量の合計を変えない","3つの異なる状態で不変条件。実際の作業場は別に検査"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

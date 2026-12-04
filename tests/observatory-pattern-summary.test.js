@@ -19,7 +19,7 @@ test('相関と二つの分散、方向ごとに失う分散を計算する',()=
 test('中心付き移動平均では窓のない端を省き、短い山をならす',()=>{
  assert.deepEqual(windMovingAverages(3).map(({day,value})=>[day,value]),[[2,2],[3,4],[4,4],[5,4],[6,2]]);
  assert.deepEqual(windMovingAverages(5).map(({day,value})=>[day,value]),[[3,3.2],[4,3.2],[5,3.2]]);
- assert.match(patternSummaryTrials.live.run([2]).lines[1],/2、2、8.*平均は 4.*６日目/);
+ assert.match(patternSummaryTrials.live.run([2]).lines[1],/2、2、8.*平均は 4.*6日目/);
 });
 
 test('推定の二件のあとで開き、六つの場面で正答だけが進む',()=>{

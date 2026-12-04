@@ -1,5 +1,5 @@
 import {copyCreate,copyRestore} from './value-result.js';
-export const parameterLevel={id:'workshop-parameter-passing',number:'306',kind:'parameter-passing',name:'精霊と二つの箱',tag:'値渡しと参照渡し',title:'呼び出し元の箱を守ろう',story:'工房の精霊に箱の数を渡し、３増やしてもらいます。数を写す方法と、同じ箱を指す方法で、呼び出し元がどう変わるか調べましょう。'};
+export const parameterLevel={id:'workshop-parameter-passing',number:'306',kind:'parameter-passing',name:'精霊と二つの箱',tag:'値渡しと参照渡し',title:'呼び出し元の箱を守ろう',story:'工房の精霊に箱の数を渡し、3増やしてもらいます。数を写す方法と、同じ箱を指す方法で、呼び出し元がどう変わるか調べましょう。'};
 export const parameterModes={value:{name:'値の写しを渡す'},reference:{name:'箱への参照を渡す'}};
 export const parameterReceipts={discard:{name:'返り値を箱に入れない'},assign:{name:'返り値を箱に入れる'}};
 export const parameterValues=[2,5];

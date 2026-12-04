@@ -9,8 +9,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=restoreBackupPolicy;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["上限６時間。最後に使える写しは８時、停止は13時","上限45分。この訓練の受付は33分で再開","復元の状態と使える記録を確認する"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["写した後に３件目を追加し、元には３件","整合性検査はok。写した時点の２件がある","保存期限、写しの保護、委託先の権限、漏えい時の連絡も別に定める"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["上限6時間。最後に使える写しは8時、停止は13時","上限45分。この訓練の受付は33分で再開","復元の状態と使える記録を確認する"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["写した後に3件目を追加し、元には3件","整合性検査はok。写した時点の2件がある","保存期限、写しの保護、委託先の権限、漏えい時の連絡も別に定める"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

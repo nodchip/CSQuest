@@ -4,9 +4,9 @@ export const videoPreservationLevel={id:'ruin-video-preservation',number:'950',k
 // not an implementation of an analog video or codec.
 export const videoOriginal=[2.2,5.1,8.4,4.3];
 export const videoCases={
-  analog:{name:'アナログ信号を２回複製',before:videoOriginal,after:[2.6,4.7,8.8,3.9],answer:'changed',explanation:'この模型では、各複製で信号に誤差が加わり、値が変わりました。'},
-  exact:{name:'デジタルの値をそのまま２回複製',before:[2,5,8,4],after:[2,5,8,4],answer:'same',explanation:'標本化・量子化した値を、誤りなくそのままコピーしたので、記録された値は同じです。'},
-  transcode:{name:'デジタルを粗く再符号化',before:[2,5,8,4],after:[2,6,8,4],answer:'changed',explanation:'この再符号化は値を２刻みに丸めるため、５が６に変わりました。'},
+  analog:{name:'アナログ信号を2回複製',before:videoOriginal,after:[2.6,4.7,8.8,3.9],answer:'changed',explanation:'この模型では、各複製で信号に誤差が加わり、値が変わりました。'},
+  exact:{name:'デジタルの値をそのまま2回複製',before:[2,5,8,4],after:[2,5,8,4],answer:'same',explanation:'標本化・量子化した値を、誤りなくそのままコピーしたので、記録された値は同じです。'},
+  transcode:{name:'デジタルを粗く再符号化',before:[2,5,8,4],after:[2,6,8,4],answer:'changed',explanation:'この再符号化は値を2刻みに丸めるため、5が6に変わりました。'},
   damage:{name:'デジタル記録の一部を失う',before:[2,5,8,4],after:[2,5,null,4],answer:'missing',explanation:'この模型では記録の一部が失われ、その値を読めません。'}
 };
 export function videoCreate(){return {scenario:'analog',answer:null,checked:null,seen:[],reflection:null};}

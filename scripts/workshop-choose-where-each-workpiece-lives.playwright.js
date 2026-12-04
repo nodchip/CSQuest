@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-choose-where-each-workpiece-lives.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("机の番号だけ覚えても、片付けた札は読めないんだね。二十七の伝票は蔵に写したから、次の係にも渡せるよ。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("机の番号だけ覚えても、片づけた札は読めないんだね。二十七の伝票は蔵に写したから、次の係にも渡せるよ。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

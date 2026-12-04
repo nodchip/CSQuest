@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,0]);
  assert.deepEqual(trials.paths.run([trials.paths.answer].flat()).plot.rows.map(r=>r[2]),["影の柔らかさやぼけを平均から作る","さまざまな道を通る光の合計を見積もる"]);
  assert.deepEqual(trials.average.run([trials.average.answer].flat()).plot.rows.map(r=>r[2]),["1/2","1/4","1/4"]);
- assert.deepEqual(trials.properties.run([trials.properties.answer].flat()).plot.rows.map(r=>r[2]),["光路をカバーし、不偏","回数を増やしても寄与１を失う","標本数を増やしたときの一致性"]);
+ assert.deepEqual(trials.properties.run([trials.properties.answer].flat()).plot.rows.map(r=>r[2]),["光路をカバーし、不偏","回数を増やしても寄与1を失う","標本数を増やしたときの一致性"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

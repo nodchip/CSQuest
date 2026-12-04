@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 
 const id='guide-study-plan';
 
-test('６人ずつの割当を重複なく数え、両側と片側を区別する',()=>{
+test('6人ずつの割当を重複なく数え、両側と片側を区別する',()=>{
  const result=reassignSignResults({size:6,old:1,revised:5});
  assert.deepEqual(result.distribution.map(row=>row.ways),[1,36,225,400,225,36,1]);
  assert.deepEqual(result.distribution.filter(row=>row.atLeastAsFar).map(row=>row.count),[0,1,5,6]);
@@ -49,7 +49,7 @@ test('決めた手順と進行判定が一致し、案内の試用と報告の�
 
 test('trial results determine advancement',()=>{
  const id="guide-study-plan";
- const trials=[[[["run"],"窓口の受け取り順で分かる"],[["order:recordFirst","run"],"記録を開いた後なので確かめられない"]],[[["run"],"案Aの到着 1／6人、案Bの到着 5／6人"],[["people:noHelp","run"],"案Aの到着 1／4人、案Bの到着 5／5人"]],[[["run"],"二組への分け方 924通り、今回と同じか、それ以上の差が出る分け方 74通り、当てはまる割合 8.01％"],[["direction:one","run"],"37通り、当てはまる割合 4.00％"]],[[["run"],"５％を下回るか 下回らない、最初に決めた結果として出せるか 出せる"],[["direction:one","run"],"５％を下回るか 下回る、最初に決めた結果として出せるか 後で選んだ方法なのでそのまま出せない"]],[[["run"],"前から決めた方法の結果 載らない"],[["method:separate","run"],"前から決めた方法の結果 8.01％、後からの結果 参考として 4.00％"]]];
+ const trials=[[[["run"],"窓口の受け取り順で分かる"],[["order:recordFirst","run"],"記録を開いた後なので確かめられない"]],[[["run"],"案Aの到着 1／6人、案Bの到着 5／6人"],[["people:noHelp","run"],"案Aの到着 1／4人、案Bの到着 5／5人"]],[[["run"],"二組への分け方 924通り、今回と同じか、それ以上の差が出る分け方 74通り、当てはまる割合 8.01％"],[["direction:one","run"],"37通り、当てはまる割合 4.00％"]],[[["run"],"5％を下回るか 下回らない、最初に決めた結果として出せるか 出せる"],[["direction:one","run"],"5％を下回るか 下回る、最初に決めた結果として出せるか 後で選んだ方法なのでそのまま出せない"]],[[["run"],"前から決めた方法の結果 載らない"],[["method:separate","run"],"前から決めた方法の結果 8.01％、後からの結果 参考として 4.00％"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=stereoPanningAndSpatialCues;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["約0.195","約0.707","約0.981"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["２チャンネルの配分を変える","耳の位置や頭の形により手がかりが変わる","距離や前後・高さの判断に必要な場合がある"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2チャンネルの配分を変える","耳の位置や頭の形により手がかりが変わる","距離や前後・高さの判断に必要な場合がある"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

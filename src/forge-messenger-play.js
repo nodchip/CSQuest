@@ -28,7 +28,7 @@ const pipe=playEvents([{
    const trial=pipeEofReplay(history);
    const note=trial.last.replaceAll('印A','赤い印').replaceAll('印B','青い印')
     .replace('Aの書き口','アカリの書き口').replace('Bの書き口','仲間の書き口')
-    .replace('EAGAIN になります','手ぶらで戻ってきます').replace('EOF（戻り値０）です','これで読み終わりです');
+    .replace('EAGAIN になります','手ぶらで戻ってきます').replace('EOF（戻り値0）です','これで読み終わりです');
    return {history,trial,note};
   }catch(error){
    if(!(error instanceof RangeError))throw error;
@@ -50,8 +50,8 @@ const shared=measurement('二人で大きな地図を使います。別の箱へ
   return [['更新した地図の数',how==='send'?'出発の控えのまま':ready.join('・')],
    ['地図を丸ごと別の箱へ写した回数',how==='copy'?1:0]];
  },[{how:'box'},{how:'copy'},{how:'send'}]);
-const order=measurement('二人で読む控えに前の数０と０が残っています。７と９を書き足す途中、手が空いた書記が読みに来ます。どこで合図を出すか変えて、書記が読む数を調べよう。',
- [['timing','書記が読み始める時',{first:'７を書いたあと',finish:'７と９を書いてから',early:'９を書く前の合図で始める'}]],
+const order=measurement('二人で読む控えに前の数0と0が残っています。7と9を書き足す途中、手が空いた書記が読みに来ます。どこで合図を出すか変えて、書記が読む数を調べよう。',
+ [['timing','書記が読み始める時',{first:'7を書いたあと',finish:'7と9を書いてから',early:'9を書く前の合図で始める'}]],
  ({timing})=>{
   const result=forgeSharedHandOff({first:0,finish:1,early:2}[timing]);
   return [['読んだ控え',result.copied.join('・')],['読み始める合図',result.ready?'あり':'なし']];
@@ -71,7 +71,7 @@ const copies=measurement('一台目の道具を青い札で動かしたあとで
   const japanese={blue:'青',red:'赤'};
   return [['先に動かした道具',japanese[state.child.value]],['あとで動かした道具',japanese[state.second.value]]];
  },[{new:'blue'},{new:'red'}]);
-const media=measurement('職人が数字１を伝言箱と共用の箱と本館の台帳に残します。書記が二度読んだあと、分館に書き替えの知らせが届きます。何がいつ読めるか比べよう。',
+const media=measurement('職人が数字1を伝言箱と共用の箱と本館の台帳に残します。書記が二度読んだあと、分館に書き替えの知らせが届きます。何がいつ読めるか比べよう。',
  [['medium','書記が受け取る場所',{message:'一回で取り出す伝言箱',box:'二人で使う箱',archive:'分館にある台帳の写し'}]],
  ({medium})=>{
   const {deliveries,sharedReads,mapReads}=compareForgeMedia();

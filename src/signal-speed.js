@@ -1,6 +1,6 @@
 export const signalSpeedLevel={id:'workshop-signal-speed',number:'927',kind:'signal-speed',name:'光を待つ二つの塔',tag:'伝搬時間と光速',title:'信号の往復を見積もる',story:'二つの塔の間で合図と返事を交換します。道の長さと信号の速さを選び、返事が届くまでを調べましょう。'};
 export const signalSpeedDistances={near:{name:'0.9 m',tenths:9},middle:{name:'9 m',tenths:90},far:{name:'90 m',tenths:900}};
-export const signalSpeedMedia={vacuum:{name:'真空の光の近似',factor:1},wire:{name:'光速の６割の模型',factor:5/3}};
+export const signalSpeedMedia={vacuum:{name:'真空の光の近似',factor:1},wire:{name:'光速の6割の模型',factor:5/3}};
 export const signalSpeedTrips={one:{name:'片道',factor:1},round:{name:'往復',factor:2}};
 export const signalSpeedAnswers=[3,5,6,10,30,50,60,100,300,500,600,1000];
 export const signalSpeedTasks=[['near','vacuum','one'],['near','vacuum','round'],['near','wire','one'],['middle','vacuum','one'],['middle','wire','round'],['far','wire','round']];

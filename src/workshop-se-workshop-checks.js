@@ -25,7 +25,7 @@ const reviews = measurement('変更した係と、別の目で確かめる係に
  ({task})=>[['次に試すこと',concerns[task][1]]],Object.keys(concerns).map(task=>({task})));
 
 const assembly = {
- correct:['版の印が揃った組み立て', ['版の印を照合', '組み立てを完了', '窓口の試しを完了']],
+ correct:['版の印がそろった組み立て', ['版の印を照合', '組み立てを完了', '窓口の試しを完了']],
  writing:['札の書き方で止まった組み立て',['版の印を照合','札の書き方で停止']],
  mismatch:['机はできたが返事が合わなかった組み立て',['版の印を照合','組み立てを完了','窓口の返事が期待と違った']],
 };
@@ -75,7 +75,7 @@ const plan = measurement('帳面を直した後で、次の係は早く知らせ
   const times=running.map(item=>inspections[item].minutes);
   const total=mode==='serial'?times.reduce((sum,value)=>sum+value,0):Math.max(...times);
   const waiting=Object.keys(inspections).filter(item=>!running.includes(item)).map(item=>inspections[item].label);
-  return [['返事が揃うまで',total+'分'],['まだ試していないもの',waiting.join('、')||'この束では残っていない']];
+  return [['返事がそろうまで',total+'分'],['まだ試していないもの',waiting.join('、')||'この束では残っていない']];
  },[{plan:'only',mode:'serial'},{plan:'main',mode:'serial'},{plan:'main',mode:'parallel'},{plan:'everything',mode:'parallel'}]);
 const deferred = measurement('前に時間をかけて試した時の控えが届きました。次の係へ渡す机と同じ印か、幅の違う案内台でも試したかを読もう。',
  [['evidence','届いた控え',{old:'前の印の机で、全ての試しに合格',new:'今回の印で、短い試しに合格',full:'今回の印で、異なる幅や操作も試した'}]],

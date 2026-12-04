@@ -1,8 +1,8 @@
 export const ethicalLensesLevel={id:'village-ethical-lenses',number:'500',kind:'ethical-lenses',name:'二つの村と届け方',tag:'倫理的視点と意思決定',title:'異なる物差しで案を比べよう',story:'薬師は東西の村へ支援を届ける仕組みを検討しています。どの案にも利点と負担があるため、村の声と複数の視点を確かめましょう。'};
 export const lensVoices={east:{name:'東の村人',text:'私たちの居場所を誰に伝えるか、本人にも確認してほしいです。'},west:{name:'西の村人',text:'支援が届かない人の事情も調べてください。'}};
-export const lensPlans={a:{name:'案Ａ：広い地図を共有',east:8,west:1,unconsented:3},b:{name:'案Ｂ：同意のある記録だけ',east:3,west:3,unconsented:0}};
+export const lensPlans={a:{name:'案A：広い地図を共有',east:8,west:1,unconsented:3},b:{name:'案B：同意のある記録だけ',east:3,west:3,unconsented:0}};
 export const ethicalLenses={total:{name:'支援人数だけに注目',description:'この物差しでは、他の影響を数えず、両村の支援人数の合計が多い案を選びます。'},consent:{name:'同意の条件に注目',description:'この物差しでは、本人の同意がない位置の共有を許さないと仮定します。'},minimum:{name:'支援の少ない村に注目',description:'この物差しでは、両村のうち支援人数が少ない方をできるだけ多くする案を選びます。'}};
-export const ethicalRecommendations={a:'案Ａを今後の検討に勧める',b:'案Ｂを今後の検討に勧める',consult:'決める前に、さらに当事者と相談する'};
+export const ethicalRecommendations={a:'案Aを今後の検討に勧める',b:'案Bを今後の検討に勧める',consult:'決める前に、さらに当事者と相談する'};
 export function lensPreferred(id){if(!Object.hasOwn(ethicalLenses,id))throw new RangeError('物差しが不正です。');if(id==='total')return lensPlans.a.east+lensPlans.a.west>lensPlans.b.east+lensPlans.b.west?'a':'b';if(id==='consent')return lensPlans.a.unconsented===0?'a':'b';return Math.min(lensPlans.a.east,lensPlans.a.west)>Math.min(lensPlans.b.east,lensPlans.b.west)?'a':'b';}
 export function createEthicalLenses(){return {selected:'total',plan:'a',voices:[],trials:Object.fromEntries(Object.keys(ethicalLenses).map(id=>[id,{seen:[],choice:null,checked:false}])),recommendation:null,answer:null,checked:false};}
 export function lensTrialComplete(id,t){return ['a','b'].every(p=>t.seen.includes(p))&&t.checked&&t.choice===lensPreferred(id);}

@@ -34,7 +34,7 @@ const collections = measurement('同じ型紙から数の袋と灯りの袋を�
  ({type,item})=>{
   const state=pouchReplay(['generic','type-'+type,'put-'+item,'put-'+item]);
   return [['袋に入った品の数',state.count+'個'],['違う品を入れたら',state.rejected?'袋に入らなかった':'袋に入った'],
-   ['袋を届けられるか',state.count===2?'届けられる':'まだ品が揃わない']];
+   ['袋を届けられるか',state.count===2?'届けられる':'まだ品がそろわない']];
  },[{type:'number',item:'number'},{type:'number',item:'light'},{type:'light',item:'light'}]);
 
 const compare = measurement('袋の一番前を見るのと、二つある品のうち小さい方を調べるのは違う仕事です。数の石と灯りの珠を渡して、同じ手順で返せるか比べよう。',

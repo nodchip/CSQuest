@@ -1,6 +1,6 @@
 export const boundaryTestLevel={id:'guild-boundary-test-workshop',number:'1340',kind:'boundary-test-workshop',name:'門番の試験札',tag:'テスト・同値分割・境界値',title:'境界で門の仕掛けを試そう',story:'門は旅人の印の数を調べます。試験の札を選び、仕様から外れる仕掛けを見つけましょう。'};
 export const boundaryInputs=[-1,0,1,2,3,4,5,6];
-export const boundaryVariants={edge:'３を誤って閉じる仕掛け',low:'−１を誤って受け入れる仕掛け',high:'６を誤って受け入れる仕掛け'};
+export const boundaryVariants={edge:'3を誤って閉じる仕掛け',low:'−1を誤って受け入れる仕掛け',high:'6を誤って受け入れる仕掛け'};
 export function boundaryExpected(n){if(!boundaryInputs.includes(n))throw new RangeError('札が不正です。');return n<0||n>5?'invalid':n<3?'closed':'open';}
 export function boundaryObserved(variant,n){const expected=boundaryExpected(n);if(!Object.hasOwn(boundaryVariants,variant))throw new RangeError('仕掛けが不正です。');if(variant==='edge'&&n===3)return 'closed';if(variant==='low'&&n===-1)return 'closed';if(variant==='high'&&n===6)return 'open';return expected;}
 export function boundaryPartition(n){boundaryExpected(n);return n<0?'low':n<3?'closed':n<=5?'open':'high';}

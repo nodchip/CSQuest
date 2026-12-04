@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=routeTimeDotPlotAndEffectSizes;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[3]),["1.957","0.105"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["範囲をそろえ、単位、０の位置と方向を明記","平均差は秒、dz は平均差を差の標本標準偏差で割った値","含めた場合と、別の条件の場合を明示して比較"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["範囲をそろえ、単位、0の位置と方向を明記","平均差は秒、dz は平均差を差の標本標準偏差で割った値","含めた場合と、別の条件の場合を明示して比較"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

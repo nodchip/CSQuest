@@ -24,7 +24,7 @@ export function replayOffline(history){
   else if(stage===2&&action==='send:A'){recorded=['A'];stage=3;last='受付は記録、返事は届かない';}
   else if(stage===3&&action==='send:A'){pending=[];sent=['A'];stage=4;last='同じ番号の再送、受領を確認';}
   else if(stage===4&&action==='observe:B'){pending=['B'];stage=5;last='別の観測を保存';}
-  else if(stage===5&&action==='send:B'){pending=[];recorded=['A','B'];sent=['A','B'];stage=6;last='Ｂの受領を確認';}
+  else if(stage===5&&action==='send:B'){pending=[];recorded=['A','B'];sent=['A','B'];stage=6;last='Bの受領を確認';}
   else return null;
  }
  return {stage,pending,recorded,sent,online,last,done:stage===6};

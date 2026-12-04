@@ -1,6 +1,6 @@
 export const sustainabilityLevel={id:'workshop-lifecycle',number:'91',kind:'sustainability',name:'工房の装置を使い続ける',tag:'ライフサイクルと環境負荷',title:'装置の負荷を比べよう',story:'工房は装置を修理して使う案と新しい装置に替える案を検討します。利用期間と集計範囲を変え、架空の環境負荷を比べましょう。'};
 export const sustainPlans={repair:{name:'修理して使う',upfront:20,yearly:12},new:{name:'新しい装置',upfront:80,yearly:4}};
-export const sustainYears={one:{name:'１年使う',years:1},five:{name:'５年使う',years:5},ten:{name:'10年使う',years:10}};
+export const sustainYears={one:{name:'1年使う',years:1},five:{name:'5年使う',years:5},ten:{name:'10年使う',years:10}};
 export const sustainScopes={operation:'使用中だけ',lifecycle:'修理・製造と使用中'};
 export const sustainOptions={repair:'修理案が小さい',new:'新調案が小さい',equal:'同じ'};
 export function sustainImpact(plan,years,scope){

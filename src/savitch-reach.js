@@ -1,7 +1,7 @@
 export const savitchLevel={id:'archive-savitch-reach',number:'866',kind:'savitch-reach',name:'中継点で道を分ける',tag:'領域計算量と Savitch の定理',title:'限られた記録で道を調べよう',story:'書庫の五つの門を結ぶ道を、少ない記録を使って調べます。出発と到着の間に中継点を試し、短い問いに分けましょう。'};
 export const savitchNodes=['A','B','C','D','E'];
 export const savitchEdges=[['A','B'],['A','C'],['B','D'],['C','A'],['D','E']];
-export const savitchCases={short:{name:'AからEへ２歩以内',from:'A',to:'E',k:1},long:{name:'AからEへ４歩以内',from:'A',to:'E',k:2},back:{name:'EからAへ４歩以内',from:'E',to:'A',k:2}};
+export const savitchCases={short:{name:'AからEへ2歩以内',from:'A',to:'E',k:1},long:{name:'AからEへ4歩以内',from:'A',to:'E',k:2},back:{name:'EからAへ4歩以内',from:'E',to:'A',k:2}};
 export function savitchTrace(from,to,k){
  if(!savitchNodes.includes(from)||!savitchNodes.includes(to)||!Number.isInteger(k)||k<0||k>2)throw new RangeError('条件が不正です。');
  const events=[];let calls=0,peak=0;

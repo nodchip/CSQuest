@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=evaluateFairCartDecisions;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["２／100回＝２％","５／20回＝25％","人の動き、服、周囲の物、検査方法や検査した人が同じか"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["2／100回＝2％","5／20回＝25％","人の動き、服、周囲の物、検査方法や検査した人が同じか"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["判断に使う観測と止まる条件。確かめていない場所も示す","試した条件と数、調べること、確かめるまでの運用の制限","修正を確認する担当と、利用者からの連絡の受取先"]);
 });
 

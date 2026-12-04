@@ -1,5 +1,5 @@
 export const switchLevel={id:'forest-switch-learning',number:'273',kind:'switch-learning',name:'道を覚える中継器',tag:'スイッチの学習と転送',title:'宛先の場所を覚えよう',story:'三つの口を持つ中継器が、伝令の送り元から行き先を覚えます。'};
-export const switchActions={ab:'ＡからＢへ送る',ba:'ＢからＡへ送る',move:'Ａを口３へ移動'};
+export const switchActions={ab:'AからBへ送る',ba:'BからAへ送る',move:'Aを口3へ移動'};
 export function switchRun(history){
  if(!Array.isArray(history)||history.length>40||!history.every(a=>Object.hasOwn(switchActions,a)))throw new RangeError('操作が不正です。');
  let location={A:1,B:2},table={A:null,B:null},stage=0;const events=[];

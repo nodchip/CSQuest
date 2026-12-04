@@ -1,13 +1,13 @@
 export const designSmellsLevel={id:'village-design-smells',number:'680',kind:'design-smells',name:'二つの薬草受付',tag:'設計品質・重複・回帰試験',title:'二つの受付を直しやすくしよう',story:'村には店頭と配達の受付があります。どちらも動いていますが、同じ数量の約束を別々に持っています。動作を確かめながら、変更に強い形を選びましょう。'};
 export const designVariants={separate:'別々の数量確認',shared:'数量確認だけを共有',fee:'配達料も消して共通化',late:'先に在庫を引いて確認'};
 export const designCases=[
- {id:'shop1',name:'店頭・１個',channel:'shop',qty:1,stock:4},
- {id:'delivery1',name:'配達・１個',channel:'delivery',qty:1,stock:4},
- {id:'shop3',name:'店頭・３個',channel:'shop',qty:3,stock:4},
- {id:'delivery3',name:'配達・３個',channel:'delivery',qty:3,stock:4},
- {id:'zero',name:'配達・０個',channel:'delivery',qty:0,stock:4},
- {id:'four',name:'配達・４個',channel:'delivery',qty:4,stock:5},
- {id:'shortage',name:'配達・３個で在庫２個',channel:'delivery',qty:3,stock:2}
+ {id:'shop1',name:'店頭・1個',channel:'shop',qty:1,stock:4},
+ {id:'delivery1',name:'配達・1個',channel:'delivery',qty:1,stock:4},
+ {id:'shop3',name:'店頭・3個',channel:'shop',qty:3,stock:4},
+ {id:'delivery3',name:'配達・3個',channel:'delivery',qty:3,stock:4},
+ {id:'zero',name:'配達・0個',channel:'delivery',qty:0,stock:4},
+ {id:'four',name:'配達・4個',channel:'delivery',qty:4,stock:5},
+ {id:'shortage',name:'配達・3個で在庫2個',channel:'delivery',qty:3,stock:2}
 ];
 function expected(c,changed){const limit=changed?2:3;if(c.qty<1||c.qty>limit||c.qty>c.stock)return {accepted:false,stock:c.stock,cost:null};return {accepted:true,stock:c.stock-c.qty,cost:c.qty*10+(c.channel==='delivery'?3:0)};}
 export function runDesignCase(variant,changed,c){
@@ -29,7 +29,7 @@ export function designSmellsAct(s,action){
  else if(action==='old'||action==='new'){n.changed=action==='new';n.report=null;message='約束の時点を選びました。';}
  else if(action==='run'){
   n.report=designSuite(s.variant,s.changed);const key=`${s.variant}:${s.changed?'new':'old'}`;if(!n.seen.includes(key))n.seen.push(key);const failed=n.report.filter(x=>!x.pass).length;
-  message=failed?`${failed} 件で約束と違います。結果と在庫を確認しましょう。`:'７つの試験は約束どおりでした。これだけで他の入力も正しいとは限りません。';
+  message=failed?`${failed} 件で約束と違います。結果と在庫を確認しましょう。`:'7つの試験は約束どおりでした。これだけで他の入力も正しいとは限りません。';
  }
  else if(['answer:shared','answer:separate','answer:fee'].includes(action)){n.answer=action.slice(7);message='設計の選択を記録しました。';}
  else if(action==='check'){n.checked=true;message='比較記録と選択を確認しました。';}

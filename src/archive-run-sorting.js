@@ -8,7 +8,7 @@ export const runDetectionCards=[
  '大きい順の並びを裏返すとき、同じ値が続く部分も一緒に裏返す',
 ];
 export const mergeTieCards=['同じ値なら左の列から出す','同じ値なら右の列から出す'];
-export const mergeScheduleCards=['８枚の列と、その右の４枚の列','右に続く４枚の列どうし'];
+export const mergeScheduleCards=['8枚の列と、その右の4枚の列','右に続く4枚の列どうし'];
 export const mergeGrowthCards=[
  'マージソートでは、併合する段階が対数の速さで増え、各段階で全体の枚数分を書き戻す',
  'クイックソートは、分けた両側が同じくらいの大きさなら、各段階の仕事は全体の枚数以下になる',
@@ -118,7 +118,7 @@ export function runArchiveMergeSchedule(selection){
  const total=first.length+final.items.length;
  return {ok:index===1,lines:[
   `最初の併合で ${first.length} 枚、最後に ${final.items.length} 枚を書き戻しました。合計 ${total} 枚です。`,
-  index===0?'途中の列に12枚を書き戻しています。４枚どうしから始めると、この途中の作業を８枚に減らせます。':'先に短い２列を合わせると、８枚の列に８枚の列を合わせられます。',
+  index===0?'途中の列に12枚を書き戻しています。4枚どうしから始めると、この途中の作業を8枚に減らせます。':'先に短い2列を合わせると、8枚の列に8枚の列を合わせられます。',
   `完成した列 ${show(final.items)}。`,
  ]};
 }
@@ -143,7 +143,7 @@ export function runArchiveMergeGrowth(selection){
  const first=quickComparisonCount('first'),middle=quickComparisonCount('middle');
  return {ok:selection.length===4&&has(selection,[0,1,2,3]),lines:[...measurements,
   '並べた列を合わせるたびに、列はほぼ倍の長さになります。札の枚数が倍になると、合わせる段が一つ増えます。一段で書き戻すのは全部で札の枚数以下なので、上限は n log n に比例します。',
-  `小さい順の７枚を基準で分けるとき、毎回先頭を基準にすると ${first} 回、中央の札なら ${middle} 回分類します。位置を中央にしても、別の入力では値の偏りが生じます。`,
+  `小さい順の7枚を基準で分けるとき、毎回先頭を基準にすると ${first} 回、中央の札なら ${middle} 回分類します。位置を中央にしても、別の入力では値の偏りが生じます。`,
   '値が全部異なり、毎回どの札も同じ確率で基準に選ぶなら、平均の手間は Θ(n log n) です。片側だけに札が残り続けると、最悪は Θ(n²) です。',
   '整っている列を生かす方法でも、最も手間がかかるときの上限は O(n log n) です。どの列から合わせるか決めて同じ札を何度も書き戻すのを抑え、整っている部分はそのまま使います。',
  ]};

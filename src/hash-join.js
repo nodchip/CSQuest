@@ -9,7 +9,7 @@ export function hashJoinCurrent(s){const data=sides(s.mode);if(s.phase==='build'
 export function hashJoinTrialAct(s,action){
  if(!s||!Array.isArray(s.history)||s.history.length>=64||s.phase==='done')return {ok:false,message:'この方式の作業は終わっています。必要ならやり直しましょう。'};
  const data=sides(s.mode),current=hashJoinCurrent(s),n={...s,buckets:s.buckets.map(a=>a.map(x=>({...x}))),output:[...s.output],history:[...s.history]};let message='';
- if(s.phase==='build'&&(action==='bucket:0'||action==='bucket:1')){const bucket=Number(action.slice(-1));if(current.build.key%2!==bucket)return {ok:false,message:'番号を２で割った余りに合う桶を選びましょう。'};n.buckets[bucket].push({...current.build});n.buildIndex++;message=`${current.build.id} を桶 ${bucket} に入れました。`;if(n.buildIndex===data.build.length){n.phase='probe';message+=' 桶ができたので、もう一方を探します。';}}
+ if(s.phase==='build'&&(action==='bucket:0'||action==='bucket:1')){const bucket=Number(action.slice(-1));if(current.build.key%2!==bucket)return {ok:false,message:'番号を2で割った余りに合う桶を選びましょう。'};n.buckets[bucket].push({...current.build});n.buildIndex++;message=`${current.build.id} を桶 ${bucket} に入れました。`;if(n.buildIndex===data.build.length){n.phase='probe';message+=' 桶ができたので、もう一方を探します。';}}
  else if(s.phase==='probe'&&(action==='compare:equal'||action==='compare:different')){
   const equal=current.probe.key===current.candidate.key;if((action==='compare:equal')!==equal)return {ok:false,message:'桶が同じでも番号が同じとは限りません。二つの番号を比べましょう。'};
   n.comparisons++;if(equal){const person=s.mode==='people'?current.candidate:current.probe,order=s.mode==='people'?current.probe:current.candidate;n.output.push(`${person.id}・${order.id}`);message=`番号が一致し、${person.id}・${order.id} を結果に加えました。`;}else message='番号が異なるため結果に加えません。';

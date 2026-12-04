@@ -1,5 +1,5 @@
-export const modularWheelsLevel={id:'ruin-modular-wheels',number:'405',kind:'modular-wheels',name:'二つの巡る輪',tag:'合同算術の足し算と掛け算',title:'巡る紋章を合わせよう',story:'遺跡の二つの輪は５目盛りと７目盛りで一周します。数を余りに変え、足し算と掛け算の結果を導きましょう。'};
-export const modularCases={add5:{name:'５の輪で足す',modulus:5,operation:'add'},multiply5:{name:'５の輪で掛ける',modulus:5,operation:'multiply'},add7:{name:'７の輪で足す',modulus:7,operation:'add'},multiply7:{name:'７の輪で掛ける',modulus:7,operation:'multiply'}};
+export const modularWheelsLevel={id:'ruin-modular-wheels',number:'405',kind:'modular-wheels',name:'二つの巡る輪',tag:'合同算術の足し算と掛け算',title:'巡る紋章を合わせよう',story:'遺跡の二つの輪は5目盛りと7目盛りで一周します。数を余りに変え、足し算と掛け算の結果を導きましょう。'};
+export const modularCases={add5:{name:'5の輪で足す',modulus:5,operation:'add'},multiply5:{name:'5の輪で掛ける',modulus:5,operation:'multiply'},add7:{name:'7の輪で足す',modulus:7,operation:'add'},multiply7:{name:'7の輪で掛ける',modulus:7,operation:'multiply'}};
 export function modularExpected(id,step){const c=modularCases[id];if(!c||![0,1,2].includes(step))throw new RangeError('条件が不正です');if(step===0)return 8%c.modulus;if(step===1)return 9%c.modulus;return (c.operation==='add'?8+9:8*9)%c.modulus;}
 export function createModularTrial(){return {answers:[],choice:null};}
 export function modularStep(id,t,choice){if(!Object.hasOwn(modularCases,id)||!Number.isInteger(choice)||t.answers.length>=3||choice!==modularExpected(id,t.answers.length))return null;return {answers:[...t.answers,choice],choice:null};}

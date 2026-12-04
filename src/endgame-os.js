@@ -1,7 +1,7 @@
 export const osCases={
  queue:[{order:['A','B']},{order:['B','A']}],
  storage:[{value:'花の荷札'},{value:'灯りの荷札'}],
- access:[{value:'Ａの荷札'}]
+ access:[{value:'Aの荷札'}]
 };
 export function replayOs(kind,history){
  const cases=osCases[kind];if(!cases||!Array.isArray(history))return null;
@@ -22,8 +22,8 @@ export function replayOs(kind,history){
   if(action==='save'&&volatile!==null){durable=volatile;rebooted=false;read=null;denied=false;last='永続棚への保存が完了しました。';continue;}
   if(action==='restart'){volatile=null;rebooted=true;read=null;denied=false;last='再起動し、作業中メモリは空になりました。';continue;}
   if(kind==='storage'&&action==='read'&&rebooted){read=durable;last=durable===null?'棚に記録はありません。':`棚から「${durable}」を読みました。`;continue;}
-  if(kind==='access'&&action==='read:B'&&rebooted){denied=true;last='Ｂは許可がないため、読み取りを拒否されました。';continue;}
-  if(kind==='access'&&action==='read:A'&&rebooted){read=durable;last=durable===null?'棚に記録はありません。':`Ａは「${durable}」を読みました。`;continue;}
+  if(kind==='access'&&action==='read:B'&&rebooted){denied=true;last='Bは許可がないため、読み取りを拒否されました。';continue;}
+  if(kind==='access'&&action==='read:A'&&rebooted){read=durable;last=durable===null?'棚に記録はありません。':`Aは「${durable}」を読みました。`;continue;}
   return null;
  }
  return {scene,queue,arrivals,printed,volatile,durable,rebooted,read,denied,last,done};

@@ -29,7 +29,7 @@ export const uriReview=[
   prompt:`今開いている頁は ${uriBase} です。次の地図を指す札には ${uriExamples.relative.reference} とあります。札をたどると、どこを開きますか？`,
   options:{nested:resolveUriExample('nested').href,resolved:mapUri.href,base:uriBase},
   answer:'resolved',
-  explanation:`「../」はページのある /herbs/ から１段上へ戻ります。そこから ${mapUri.path} を開き、? の後ろにある条件と、# の後ろにある地図の中の目印も引き継ぎます。`
+  explanation:`「../」はページのある /herbs/ から1段上へ戻ります。そこから ${mapUri.path} を開き、? の後ろにある条件と、# の後ろにある地図の中の目印も引き継ぎます。`
  },
  {
   title:'書庫に頼む内容を選ぶ',

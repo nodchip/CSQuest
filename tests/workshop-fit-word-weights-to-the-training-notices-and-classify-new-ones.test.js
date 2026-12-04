@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.fit.run([trials.fit.answer].flat()).plot.rows.map(r=>r[3]),["訓練","訓練","訓練","訓練","試験","試験"]);
  assert.deepEqual(trials.neighbors.run([trials.neighbors.answer].flat()).plot.rows.map(r=>r[4]),["6.246","2.402"]);
- assert.deepEqual(trials.limits.run([trials.limits.answer].flat()).plot.rows.map(r=>r[2]),["四語が各１","四語が各１"]);
+ assert.deepEqual(trials.limits.run([trials.limits.answer].flat()).plot.rows.map(r=>r[2]),["四語が各1","四語が各1"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

@@ -9,8 +9,8 @@ export function weatherPlot(source){
 }
 
 const comparisons=[
- {label:'試験Ａ',different:200,falseMatch:2,same:100,missed:2},
- {label:'試験Ｂ',different:200,falseMatch:8,same:100,missed:12},
+ {label:'試験A',different:200,falseMatch:2,same:100,missed:2},
+ {label:'試験B',different:200,falseMatch:8,same:100,missed:12},
 ];
 
 export function exhibitMatchRates(){
@@ -24,7 +24,7 @@ function select(choices,answer,describe){
   choices,answer,
   run(selection){
    if(selection.length!==1||choices[selection[0]]===undefined){
-    return {ok:false,lines:['試す札を１枚選びましょう。']};
+    return {ok:false,lines:['試す札を1枚選びましょう。']};
    }
    return {ok:selection[0]===answer,...describe(selection[0])};
   },

@@ -31,7 +31,7 @@ export function relayAct(s,action){
   const id=action.slice(-1);if(s.trial.workers[id].stage==='done')return {ok:false,message:`${id} の作業は終わっています。もう一人を進めましょう。`};
   n.trial=s.mode==='open'?stepWorker(s.trial,id):stepLockedWorker(s.trial,id);
   message=n.trial.log[n.trial.log.length-1];
-  if(n.trial.done){if(n.trial.value===2&&s.mode==='locked'){n.seal=true;message+=' ２個の記録が完成し、通行の証を受け取りました。';}else message+=n.trial.value===2?' ２個になりました。鍵を使う仕組みでも試しましょう。':' 期待した２個と違います。順序と鍵を見直しましょう。';}
+  if(n.trial.done){if(n.trial.value===2&&s.mode==='locked'){n.seal=true;message+=' 2個の記録が完成し、通行の証を受け取りました。';}else message+=n.trial.value===2?' 2個になりました。鍵を使う仕組みでも試しましょう。':' 期待した2個と違います。順序と鍵を見直しましょう。';}
  }
  else if(action==='attack'||action==='guard'){
   if(s.place!=='gate'||s.guardian)return {ok:false,message:'守護者がいる間で選びましょう。'};

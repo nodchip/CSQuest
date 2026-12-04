@@ -1,6 +1,6 @@
 export const paradigmInventoryLevel={id:'village-paradigm-inventory',number:'593',kind:'paradigm-inventory',name:'薬草箱の三つの作り方',tag:'プログラミングパラダイムの比較',title:'薬草の数を三つの方法で守ろう',story:'薬師の箱には薬草を三つまで入れられます。同じ仕事を、三つの異なる作り方で試しましょう。'};
 export const inventoryDesigns={procedural:'共有箱と手続き',object:'非公開箱を持つ物体',functional:'変更しない値と関数'};
-export const inventoryActions={add:'薬草を１つ追加',direct:'箱に５を直接書く',old:'追加前の入口を読む'};
+export const inventoryActions={add:'薬草を1つ追加',direct:'箱に5を直接書く',old:'追加前の入口を読む'};
 export const inventorySequence=['add','add','direct','old'];
 export const inventoryPredictions=['3','full','5','blocked','2'];
 export function runParadigmInventory(mode,actions){
@@ -21,7 +21,7 @@ export function stepParadigmInventory(s){
  if(t.prediction!==expected)return {...s,message:`結果は「${predictionLabels[expected]}」です。予想が合うまで操作は行いません。仕組みを見て選び直しましょう。`};
  return {...s,trials:{...s.trials,[s.mode]:{history:[...t.history,action],prediction:null}},checked:false,message:`結果「${predictionLabels[expected]}」を確かめました。`};
 }
-export const predictionLabels={'3':'３','full':'満杯で追加できない','5':'５','blocked':'直接書き換えられない','2':'２'};
+export const predictionLabels={'3':'3','full':'満杯で追加できない','5':'5','blocked':'直接書き換えられない','2':'2'};
 export function paradigmInventoryComplete(s){return Object.keys(inventoryDesigns).every(k=>s.trials[k].history.length===inventorySequence.length)&&s.answer==='designs'&&s.checked;}
 export function restoreParadigmInventory(saved){
  if(!saved||!Object.hasOwn(inventoryDesigns,saved.mode)||!saved.trials||![null,'designs','always','identity'].includes(saved.answer)||typeof saved.checked!=='boolean')throw new RangeError('途中記録が不正です。');

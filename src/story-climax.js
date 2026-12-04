@@ -13,7 +13,7 @@ export const climaxSteps=[
  {quest:3,goal:'本人の希望する方法と、安全な場所を相談する',prompt:'本人は「文字で伝えたい」と希望しました。どこで確かめますか？',choices:[['square','人が行き交う広場'],['private','周囲から見えない静かな部屋']],answer:'private',hint:'文字も周りから読まれない場所を選びます。'},
  {quest:3,goal:'合言葉を確かめて、手紙を本人に渡す',prompt:'配達側は本人と事前に合言葉を共有しています。何を確かめますか？',choices:[['secret','本人が紙に書いた合言葉'],['name','封筒に書かれた名前'],['clothing','服の色']],answer:'secret',hint:'名前や服の色は周囲にも分かります。事前に共有した秘密を使います。'},
  {quest:3,goal:'合言葉を確かめて、手紙を本人に渡す',prompt:'部屋で確認すると、配達側の控えは「青い星」、本人が紙に書いた言葉も「青い星」でした。どう判断しますか？',choices:[['different','一致しないので、まだ渡さない'],['match','一致したので、本人と確かめられた']],answer:'match',hint:'本人の言葉と、事前に共有した配達側の控えを比べます。'},
- {quest:3,goal:'合言葉を確かめて、手紙を本人に渡す',prompt:'合言葉が一致しました。次にどうしますか？',choices:[['announce','合言葉を広場で発表する'],['deliver','紙を人目に触れないよう片付け、本人に手紙を渡す']],answer:'deliver',hint:'合言葉を他の人に知らせず、手紙を渡します。'},
+ {quest:3,goal:'合言葉を確かめて、手紙を本人に渡す',prompt:'合言葉が一致しました。次にどうしますか？',choices:[['announce','合言葉を広場で発表する'],['deliver','紙を人目に触れないよう片づけ、本人に手紙を渡す']],answer:'deliver',hint:'合言葉を他の人に知らせず、手紙を渡します。'},
 ];
 
 export function validClimaxHistory(history){

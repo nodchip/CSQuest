@@ -41,7 +41,7 @@ test('workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task com
   const id='workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task';
   const scenes=[
     [[["guest:seat","board:old","run"],"奥の展示品を選ぶ 今の方法ではできない"],[["board:list","run"],"奥の展示品を選ぶ できた"],[["guest:read","board:old","run"],"案内を読む 今の方法ではできない"],[["board:words","run"],"案内を読む できた"],[["guest:small","board:old","run"],"説明を開く 今の方法ではできない"],[["board:buttons","run"],"説明を開く できた"]],
-    [[["guest:seat","run"],"展示から出る できた、試した作業 ４件"],[["guest:read","run"],"展示から出る できた、試した作業 ４件"],[["guest:small","run"],"展示から出る できた、試した作業 ４件"]]
+    [[["guest:seat","run"],"展示から出る できた、試した作業 4件"],[["guest:read","run"],"展示から出る できた、試した作業 4件"],[["guest:small","run"],"展示から出る できた、試した作業 4件"]]
   ];
   for(const [stage,scene] of scenes.entries()){
     const actions=[];

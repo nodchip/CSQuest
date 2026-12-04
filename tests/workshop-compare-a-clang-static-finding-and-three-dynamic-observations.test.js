@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=clangStaticDynamicComparison;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["estimate の初期値を使う箇所がないと、Clang が指摘","１人は12字、８人は68字、９人は範囲外を示す０","１〜８人の数量と、範囲外の扱いを保つ"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["estimate の初期値を使う箇所がないと、Clang が指摘","1人は12字、8人は68字、9人は範囲外を示す0","1〜8人の数量と、範囲外の扱いを保つ"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["解析器が辿った条件や規則について指摘を得た","選んだ三つの値で出力を観測した","他の境界や、実装が採らない経路も対象を決めて調べる"]);
 });
 

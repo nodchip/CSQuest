@@ -31,7 +31,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-keep-the-quiet-work-on-a-separate-bench";
- const trials=[[[["run"],"隣の組と同じ作業台"],[["route:private","run"],"留め具を用意する棚 両方の台が共用"]],[[["run"],"九十五件が終わった刻 8"],[["bench:renewed","run"],"注文を預けられるか 条件が揃わない"],[["bench:ready","run"],"注文を預けられるか 預けられる"],[["bench:busy","run"],"九十五件が終わった刻 13"]],[[["run"],"約束を守れる"],[["event:move","run"],"割当て 共用"],[["event:busy","run"],"予定の時間 13"]]];
+ const trials=[[[["run"],"隣の組と同じ作業台"],[["route:private","run"],"留め具を用意する棚 両方の台が共用"]],[[["run"],"九十五件が終わった刻 8"],[["bench:renewed","run"],"注文を預けられるか 条件がそろわない"],[["bench:ready","run"],"注文を預けられるか 預けられる"],[["bench:busy","run"],"九十五件が終わった刻 13"]],[[["run"],"約束を守れる"],[["event:move","run"],"割当て 共用"],[["event:busy","run"],"予定の時間 13"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

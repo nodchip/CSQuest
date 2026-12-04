@@ -1,7 +1,7 @@
 export const fencingLevel={id:'forest-lease-fencing',number:'817',kind:'lease-fencing',name:'遅れて届いた書込み',tag:'分散リースとフェンシング',title:'古い鍵の書込みを見分けよう',story:'二人の配達人が離れた台帳を更新します。期限が切れた鍵と、保存先に届く番号の順序を調べましょう。'};
 export const fencingPolicies={open:'保存先は番号を検査しない',fenced:'保存先は古い番号を拒否'};
 export const fencingOrders={oldFirst:'古い A の要求が先',newFirst:'新しい B の要求が先'};
-export const fencingActions={issueA:'受付が A に鍵と番号１を渡す',expire:'A の鍵が期限切れ',issueB:'受付が B に鍵と番号２を渡す',deliverA:'A の要求を保存先へ届ける',deliverB:'B の要求を保存先へ届ける'};
+export const fencingActions={issueA:'受付が A に鍵と番号1を渡す',expire:'A の鍵が期限切れ',issueB:'受付が B に鍵と番号2を渡す',deliverA:'A の要求を保存先へ届ける',deliverB:'B の要求を保存先へ届ける'};
 export function fencingInitial(policy,order){if(!Object.hasOwn(fencingPolicies,policy)||!Object.hasOwn(fencingOrders,order))throw new RangeError('場面が不正です');return {policy,order,stage:'issueA',holder:null,highest:0,value:'初期',responses:{A:null,B:null},history:[]};}
 export function fencingExecute(s,action){if(typeof action!=='string')throw new RangeError('操作が不正です');const [op,guess,...extra]=action.split(':');if(extra.length||op!==s.stage||s.stage==='done')throw new RangeError('次に届ける仕事と順序を確認しましょう。');
  if(op==='issueA'){if(guess!==undefined)throw new RangeError('操作が不正です');s.holder='A';s.stage='expire';}

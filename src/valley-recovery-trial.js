@@ -25,7 +25,7 @@ function readLedger(id,rules){
  }finally{
   if(rules.always){
    locked=false;
-   trace.push('後片付けで鍵を返す');
+   trace.push('後片づけで鍵を返す');
   }
  }
  return {id,status,locked,trace};

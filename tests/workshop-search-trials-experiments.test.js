@@ -3,7 +3,7 @@ import test from 'node:test';
 import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 
 test('workshop-time-the-same-archive-queries-at-two-scales records computed observations before advancing',()=>{
-  const scenes=[[[["size:4096","target:first","run"],"左から順に調べる 1回"],[["target:absent","run"],"範囲を半分ずつ絞る 13回"],[["size:65536","run"],"左から順に調べる 65536回"]],[[["size:4096","run"],"1.494 ms"],[["size:65536","run"],"12.158 ms"]],[[["queries:same","prepare:omit","run"],"揃えていないもの なし"],[["queries:different","run"],"揃えていないもの 探す本"],[["queries:same","prepare:include","run"],"範囲を半分ずつ絞る 4109回"]]];
+  const scenes=[[[["size:4096","target:first","run"],"左から順に調べる 1回"],[["target:absent","run"],"範囲を半分ずつ絞る 13回"],[["size:65536","run"],"左から順に調べる 65536回"]],[[["size:4096","run"],"1.494 ms"],[["size:65536","run"],"12.158 ms"]],[[["queries:same","prepare:omit","run"],"そろえていないもの なし"],[["queries:different","run"],"そろえていないもの 探す本"],[["queries:same","prepare:include","run"],"範囲を半分ずつ絞る 4109回"]]];
   for(const [stage,trials] of scenes.entries()){
     const actions=[];
     assert.equal(replayWorkshopExperiment('workshop-time-the-same-archive-queries-at-two-scales',stage,actions).done,false);

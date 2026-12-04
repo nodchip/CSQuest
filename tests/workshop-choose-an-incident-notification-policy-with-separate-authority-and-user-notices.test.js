@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=breachNotificationPolicy;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["通知が必要な条件に当たる。認知から、可能なら72時間以内。遅れたら理由を示す","高いリスクがあり、例外なし。不当に遅滞せず通知","初めに揃わなければ、分かった情報を段階に分けて提供できる場合がある"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["通知が必要な条件に当たる。認知から、可能なら72時間以内。遅れたら理由を示す","高いリスクがあり、例外なし。不当に遅滞せず通知","初めにそろわなければ、分かった情報を段階に分けて提供できる場合がある"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["どんな漏えいか、問い合わせ先、考えられる影響、取った対応を分かる形で伝える","事実、判断の条件、行った対応、通知や続報の時刻を記録","漏えいした名簿そのものは通知に添えない"]);
 });
 

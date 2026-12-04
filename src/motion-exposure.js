@@ -1,5 +1,5 @@
 export const exposureLevel={id:'ruin-motion-exposure',number:'735',kind:'motion-exposure',name:'動く灯りの残像',tag:'時間標本とモーションブラー',title:'灯りの軌跡を写す',story:'窓の前を灯りが動いています。写す時刻を変え、どんな軌跡が残るか調べましょう。'};
-export const exposureCases={instant:{name:'一瞬を写す',times:[0]},sparse:{name:'始めと終わりの２時刻',times:[0,3]},dense:{name:'４時刻を写す',times:[0,1,2,3]}};export const exposureLevels=[0,25,50,100];
+export const exposureCases={instant:{name:'一瞬を写す',times:[0]},sparse:{name:'始めと終わりの2時刻',times:[0,3]},dense:{name:'4時刻を写す',times:[0,1,2,3]}};export const exposureLevels=[0,25,50,100];
 export function exposureFrame(time){if(!Number.isInteger(time)||time<0||time>3)throw new RangeError('時刻が不正です。');return [0,1,2,3].map(i=>Number(i===time));}
 export function exposureAverage(id){if(!Object.hasOwn(exposureCases,id))throw new RangeError('露光条件が不正です。');const times=exposureCases[id].times;return [0,1,2,3].map(i=>100*times.reduce((sum,t)=>sum+exposureFrame(t)[i],0)/times.length);}
 export const explorationSpeeds=[1,2,3,4,5,6,7];

@@ -7,7 +7,7 @@ export const indexPlanLevel={id:'herb-index-plan',number:'89',kind:'indexplan',n
 export const indexRows=[{id:'A',kind:'herb',price:2},{id:'B',kind:'herb',price:5},{id:'C',kind:'herb',price:7},{id:'D',kind:'herb',price:9},{id:'E',kind:'ore',price:1},{id:'F',kind:'ore',price:6},{id:'G',kind:'ore',price:8},{id:'H',kind:'ore',price:10}];
 export const indexKinds={herb:'薬草',ore:'鉱石'};
 export const indexMethods={scan:'索引なし',kind:'種類の索引',kindPrice:'種類 → 値段の索引',priceKind:'値段 → 種類の索引'};
-export const indexCases={both:{name:'薬草で５以上',kind:'herb',minimum:5},price:{name:'種類を問わず８以上',kind:null,minimum:8}};
+export const indexCases={both:{name:'薬草で5以上',kind:'herb',minimum:5},price:{name:'種類を問わず8以上',kind:null,minimum:8}};
 export function runIndex(id,method){
   if(!Object.hasOwn(indexCases,id)||!Object.hasOwn(indexMethods,method))throw new RangeError('未知の検索です。');
   const query=indexCases[id],rows=indexRows.slice();

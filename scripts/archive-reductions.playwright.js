@@ -37,11 +37,11 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([3]);await trial.focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   if(!(await report.innerText()).includes('２手で打ち切ると、あとで停止する元の手順でも 0 を拒否'))throw Error('cutoff counterexample missing');
+   if(!(await report.innerText()).includes('2手で打ち切ると、あとで停止する元の手順でも 0 を拒否'))throw Error('cutoff counterexample missing');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('cutoff accepted');
    await choose([3,0,1,2]);await trial.click();
-   if(!(await report.innerText()).includes('５手目の 0 は受理'))throw Error('full gate evidence missing');
+   if(!(await report.innerText()).includes('5手目の 0 は受理'))throw Error('full gate evidence missing');
    await check();
    await choose([0,2,3]);await trial.click();
    if(!(await report.innerText()).includes('その答えを逆にして元の停止を判定'))throw Error('mapping direction missing');

@@ -21,10 +21,10 @@ const sound=measurement('今度はどちらにも「普通の灯り」の札を�
  },[{lamp:'base'},{lamp:'fire'}]);
 
 const quantities={
- two:['普通の桁の２を渡す', ['small'],[['small'],['large']]],
- wide:['大きな桁の２を渡す',['large'],[['small'],['large']]],
- only:['普通の桁の２を、大きな桁だけの道具へ渡す',['small'],[['large']]],
- pair:['普通の桁の２を二つ渡す',['small','small'],[['large','small'],['small','large']]],
+ two:['普通の桁の2を渡す', ['small'],[['small'],['large']]],
+ wide:['大きな桁の2を渡す',['large'],[['small'],['large']]],
+ only:['普通の桁の2を、大きな桁だけの道具へ渡す',['small'],[['large']]],
+ pair:['普通の桁の2を二つ渡す',['small','small'],[['large','small'],['small','large']]],
 };
 function chooseSlot(amounts, slots){
  const possible=slots.map(items=>items.map((item,i)=>item===amounts[i]?0:item==='large'?1:Infinity)).filter(costs=>costs.every(Number.isFinite));

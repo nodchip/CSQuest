@@ -1,4 +1,4 @@
-export const aiKindsLevel={id:'workshop-ai-kinds',number:'375',kind:'ai-kinds',name:'三つの知恵の道具',tag:'AI・機械学習・深層学習',title:'精霊の道具を調べよう',story:'工房には道を探す人形、手本を覚える水晶、多層の魔導鏡があります。３つの道具を動かし、仕組みを比べましょう。'};
+export const aiKindsLevel={id:'workshop-ai-kinds',number:'375',kind:'ai-kinds',name:'三つの知恵の道具',tag:'AI・機械学習・深層学習',title:'精霊の道具を調べよう',story:'工房には道を探す人形、手本を覚える水晶、多層の魔導鏡があります。3つの道具を動かし、仕組みを比べましょう。'};
 export const aiKindsNames={rule:'道を探す人形',knn:'手本を覚える水晶',deep:'多層の魔導鏡'};
 export function aiKindsRoute(){const roads={S:['A','B'],A:['G'],B:['C'],C:['G'],G:[]},queue=[['S']],seen=new Set(['S']);while(queue.length){const p=queue.shift(),node=p.at(-1);if(node==='G')return p;for(const v of roads[node])if(!seen.has(v)){seen.add(v);queue.push([...p,v]);}}return null;}
 export function aiKindsNearest(query){if(![0,3].includes(query))throw new RangeError('入力が不正です');const examples=[{value:0,label:'月'},{value:3,label:'太陽'}];return examples.reduce((best,e)=>Math.abs(query-e.value)<Math.abs(query-best.value)?e:best).label;}

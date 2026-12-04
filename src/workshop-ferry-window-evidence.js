@@ -37,7 +37,7 @@ const proof = {
  notice:['知らせを希望した人にだけ送る',false,{ordinary:false,complete:true}],
 };
 const checkboxes = Object.fromEntries(Object.entries(proof).map(([key,[label]])=>[key,label]));
-const findings = measurement('新しく窓口を引き継ぐ前に、三つの約束を調べます。どう動くかを決めた紙と、実際に試した控えが揃っているかを一枚ずつ確かめよう。',
+const findings = measurement('新しく窓口を引き継ぐ前に、三つの約束を調べます。どう動くかを決めた紙と、実際に試した控えがそろっているかを一枚ずつ確かめよう。',
  [['rule','調べる約束',checkboxes]],
  ({rule})=>[['窓口の決め方',proof[rule][1]?'紙が見つかった':'まだ決まっていない'],
   ['試した控え',proof[rule][2].ordinary?'読める':'その約束を確かめる控えがない']],
@@ -46,7 +46,7 @@ const findings = measurement('新しく窓口を引き継ぐ前に、三つの�
 const retest = measurement('窓口の約束を書き直しました。新しい版について普段の動きだけ確かめた時と、満員や知らせが要らない時も試した後で、控えを見比べよう。',
  [['edition','使った控えの版',{old:'前の窓口で試した控え',new:'新しい窓口から持ち帰った控え'}],
   ['runSet','窓口へ渡した札',{ordinary:'空席がある便だけ',complete:'空席・満員、知らせの希望なし・あり・取り消し'}]],
- ({edition,runSet})=>[['今の窓口の動きについて控えが揃った約束',
+ ({edition,runSet})=>[['今の窓口の動きについて控えがそろった約束',
   edition==='old'?'新しい窓口の控えはない':Object.values(proof).filter(([, , results])=>results[runSet]).map(([label])=>label).join('、')],
   ['どちらの版で確かめたか',edition==='old'?'前の窓口':'新しい窓口']],
  [{edition:'old',runSet:'ordinary'},{edition:'new',runSet:'ordinary'},{edition:'new',runSet:'complete'}]);

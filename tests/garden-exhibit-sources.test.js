@@ -34,7 +34,7 @@ test('作品を使う許可、映像の来歴、知らせの内容をそれぞ�
  assert.match(exhibitSourceTrials.origin.run([1]).lines[0],/通常どおり通れます/);
 });
 
-test('展示の８工程で試した答えと進行判定が一致する',()=>{
+test('展示の8工程で試した答えと進行判定が一致する',()=>{
  const trials=Object.values(exhibitSourceTrials);
  const quest=newEntrances[id];
  assert.equal(quest.scenarios.length,8);

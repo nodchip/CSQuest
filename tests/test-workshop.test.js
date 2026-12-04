@@ -10,7 +10,7 @@ test('倉庫の実際と期待値の一致は独立して判定する',()=>{
  }
  assert.throws(()=>warehouseOutcome('other',3));assert.throws(()=>warehouseOutcome('correct',1));
 });
-test('誤期待の誤判定と２つの正しい試験、振り返りを要する',()=>{
+test('誤期待の誤判定と2つの正しい試験、振り返りを要する',()=>{
  let s=createTestWorkshop();for(const a of ['run','version:double','run','remaining:1','run','version:correct','run','initial:0','status:refused','remaining:0','run','version:empty','run','answer:separate'])s=act(s,a);
  assert.equal(testWorkshopComplete(s),false);s=act(s,'check');assert.equal(testWorkshopComplete(s),true);assert.deepEqual(restoreTestWorkshop(JSON.parse(JSON.stringify(s))),s);
 });

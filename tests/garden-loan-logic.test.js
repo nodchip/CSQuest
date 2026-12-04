@@ -34,7 +34,7 @@ test('配達の条件を学んだあとに開き、七つの場面で推論を�
 
 test('trial results determine advancement',()=>{
  const id="garden-loan-logic";
- const trials=[[[["run"],"白い袋 貸せないと答えた"],[["rule:some","run"],"白い袋 貸せると答えた"]],[[["run"],"台に出せたか 出せた"],[["before:reserve","run"],"予定を決められない"],[["before:prepare","after:reserve","run"],"受取口に届ける予定か 届ける予定"]],[[["run"],"揃っていなかったと分かる"],[["lid:closed","run"],"道具が揃うとは限らない"]],[[["run"],"箱の決まりに合うか 合う"],[["sample:gap","run"],"閉まっていても道具が足りない箱がある"],[["sample:stuck","run"],"箱の決まりに合うか 合わない"],[["sample:unpacked","run"],"箱の決まりに合うか 合う"]],[[["run"],"この袋を貸せる"],[["bag:white","run"],"この袋だけでは貸せる見本にならない"],[["bag:green","run"],"札があるか はい"]],[[["run"],"乾いた袋 1個、札がある袋 1個"],[["check:same","run"],"両方揃う袋 0個"]],[[["run"],"乾いたかを先に確かめる"],[["evidence:dry","run"],"貸せるか 貸せる"],[["evidence:wet","run"],"乾くまで貸さない"]]];
+ const trials=[[[["run"],"白い袋 貸せないと答えた"],[["rule:some","run"],"白い袋 貸せると答えた"]],[[["run"],"台に出せたか 出せた"],[["before:reserve","run"],"予定を決められない"],[["before:prepare","after:reserve","run"],"受取口に届ける予定か 届ける予定"]],[[["run"],"そろっていなかったと分かる"],[["lid:closed","run"],"道具がそろうとは限らない"]],[[["run"],"箱の決まりに合うか 合う"],[["sample:gap","run"],"閉まっていても道具が足りない箱がある"],[["sample:stuck","run"],"箱の決まりに合うか 合わない"],[["sample:unpacked","run"],"箱の決まりに合うか 合う"]],[[["run"],"この袋を貸せる"],[["bag:white","run"],"この袋だけでは貸せる見本にならない"],[["bag:green","run"],"札があるか はい"]],[[["run"],"乾いた袋 1個、札がある袋 1個"],[["check:same","run"],"両方そろう袋 0個"]],[[["run"],"乾いたかを先に確かめる"],[["evidence:dry","run"],"貸せるか 貸せる"],[["evidence:wet","run"],"乾くまで貸さない"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

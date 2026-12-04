@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=WorkshopCubeTessellation;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0,2]);
  assert.deepEqual(trials.faces.run([trials.faces.answer].flat()).plot.rows.map(r=>r[2]),["対角線ACでABCとACD"]);
- assert.deepEqual(trials.stitch.run([trials.stitch.answer].flat()).plot.rows.map(r=>r[1]),["8","12","１本ずつ、計６","各２枚、計12"]);
+ assert.deepEqual(trials.stitch.run([trials.stitch.answer].flat()).plot.rows.map(r=>r[1]),["8","12","1本ずつ、計6","各2枚、計12"]);
  assert.deepEqual(trials.normal.run([trials.normal.answer].flat()).plot.rows.map(r=>r[2]),["外積が +z","外積が −z"]);
 });
 

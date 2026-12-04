@@ -1,4 +1,4 @@
-export const conditionalExpectationLevel={id:'village-conditional-expectation',number:'429',kind:'conditional-expectation',name:'天気と宝石の札',tag:'条件付き期待値',title:'天気ごとの報酬を比べよう',story:'村には天気と宝石の数を書いた８枚の札があります。どの札も同じ確率で選ばれます。天気ごとの報酬と全体を比べましょう。'};
+export const conditionalExpectationLevel={id:'village-conditional-expectation',number:'429',kind:'conditional-expectation',name:'天気と宝石の札',tag:'条件付き期待値',title:'天気ごとの報酬を比べよう',story:'村には天気と宝石の数を書いた8枚の札があります。どの札も同じ確率で選ばれます。天気ごとの報酬と全体を比べましょう。'};
 export const expectationCards=[{weather:'sun',value:2},{weather:'sun',value:4},{weather:'rain',value:0},{weather:'rain',value:0},{weather:'rain',value:0},{weather:'rain',value:1},{weather:'rain',value:1},{weather:'rain',value:4}];
 export const conditionalCases={sun:{name:'晴れと分かった場合',weather:'sun'},rain:{name:'雨と分かった場合',weather:'rain'},all:{name:'天気が分からない場合',weather:null}};
 export function conditionalIndices(id){if(!Object.hasOwn(conditionalCases,id))throw new RangeError('場面が不正です');const weather=conditionalCases[id].weather;return expectationCards.flatMap((card,i)=>weather===null||card.weather===weather?[i]:[]);}

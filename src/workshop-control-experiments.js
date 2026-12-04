@@ -64,7 +64,7 @@ function sharedDesk(rule, holdTime) {
       timeline.push('台帳を使っていた係');
     } else {
       ordinary--;
-      timeline.push('片付けの係');
+      timeline.push('片づけの係');
     }
   }
   return timeline;
@@ -78,7 +78,7 @@ const resources = changingConditions([
       const missing = [time > minutes ? '時間' : '',count > slots ? '棚' : ''].filter(Boolean);
       return [['点検にかかる時間',time + '拍'],['棚に置く札',count + '枚'],['足りないもの',missing.join('と') || 'なし']];
     }, [{day:'calm',plan:'small'},{day:'busy',plan:'small'},{day:'busy',plan:'room'}]),
-  measurement('急ぎの係は、別の係が使っている台帳を待っています。台帳を持っている係は、片付けの係にも先を譲る決まりです。待たせている間だけ台帳を持つ係を優先する場合や、記入を短くする場合を試しましょう。',
+  measurement('急ぎの係は、別の係が使っている台帳を待っています。台帳を持っている係は、片づけの係にも先を譲る決まりです。待たせている間だけ台帳を持つ係を優先する場合や、記入を短くする場合を試しましょう。',
     [['rule','係に渡す順',{usual:'いつもの順',boost:'台帳を持つ係を先にする'}],
      ['hold','台帳を使い終えるまで',{'1':'一拍','2':'二拍'}]], ({rule,hold}) => {
       const trace = sharedDesk(rule,Number(hold));

@@ -1,7 +1,7 @@
 export const schedulingLevel={
   id:'workshop-scheduling', number:'14', kind:'scheduling', name:'魔法炉の順番', tag:'資源のスケジューリング',
   title:'ひとつの炉を分け合う',
-  story:'３人の職人が一つの魔法炉を使いたがっています。順番の決め方を変え、仕事がいつ終わるか比べましょう。',
+  story:'3人の職人が一つの魔法炉を使いたがっています。順番の決め方を変え、仕事がいつ終わるか比べましょう。',
 };
 
 export const jobs={ A:{name:'ランプ',duration:3}, B:{name:'鍵',duration:2}, C:{name:'鈴',duration:1} };
@@ -25,5 +25,5 @@ export function runJob(state,id) {
   if (remaining[id]===0) {queue.shift();completion[id]=time;}
   else if(state.policy==='rr') {queue.shift();queue.push(id);}
   const done=queue.length===0;
-  return {policy:state.policy,time,queue,remaining,completion,firstRun,history:[...state.history,id],message:remaining[id]===0?`${id} の仕事が終わりました。`:`${id} を１時間進めました。`,done};
+  return {policy:state.policy,time,queue,remaining,completion,firstRun,history:[...state.history,id],message:remaining[id]===0?`${id} の仕事が終わりました。`:`${id} を1時間進めました。`,done};
 }

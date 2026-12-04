@@ -16,7 +16,7 @@ const audience = measurement('三人が東の窓口、一人が西の窓口を�
    ['数えた人',place==='public'&&detail==='summary'?cases.length+'人。西だけの数字は掲示しない':'東 '+many+'人、西 '+few+'人'],
    ['読む範囲',{log:'道具を調べる係',export:'頼まれた人数を数える係',public:'広場へ来た旅人'}[place]]];
  },[{place:'log',detail:'all'},{place:'export',detail:'all'},{place:'export',detail:'summary'},{place:'public',detail:'summary'}]);
-const retention = measurement('掲示の名前は取り除きました。けれど、先月の写しはまだ違う棚にあります。係ごとに棚を確かめ、古い控えを片付ける前後で何が見えるか調べよう。',
+const retention = measurement('掲示の名前は取り除きました。けれど、先月の写しはまだ違う棚にあります。係ごとに棚を確かめ、古い控えを片づける前後で何が見えるか調べよう。',
  [['age','控えの状態',{old:'先月の全員の写しが保管棚に残っている',cleared:'期限の過ぎた先月の写しを処分した'}],
   ['role','棚を確かめる係',{clerk:'人数の集計を頼まれた係',keeper:'期限が来た写しを管理する係'}]],
  ({age,role})=>[

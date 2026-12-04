@@ -8,8 +8,8 @@ async page=>{
    const open=async()=>{await p.locator('#observatory-open-quests').click();for(let i=0;i<25;i++){const group=p.getByRole('button',{name:/晴れと鐘の印を比べる/});if(await group.count()){await group.click();return;}const next=p.getByRole('button',{name:'次の種類 →'});if(!await next.count())throw Error('category missing');await next.click();}throw Error('too many pages');};
    const act=async x=>p.locator(`[data-eventindependence-action="${x}"]`).click(),sequence=async xs=>{for(const x of xs)await act(x);};
    await open();if(await p.getByRole('button',{name:/重ならない印を調べる/}).count())throw Error('advanced opened early');
-   stage='balanced';await p.getByRole('button',{name:/印の配置Ａを調べる/}).click();await act('check');if(!(await p.locator('#eventindependence-status').innerText()).includes('両方'))throw Error('wrong selection hint missing');await p.locator('[data-eventindependence-action="toggle:0"]').focus();await p.keyboard.press('Enter');if(!(await p.locator('[data-eventindependence-action="toggle:0"]').evaluate(e=>document.activeElement===e)))throw Error('keyboard focus lost');await p.reload();await p.locator('#continue').click();if(await p.locator('[data-eventindependence-action="toggle:0"]').getAttribute('aria-pressed')!=='true')throw Error('partial state lost');await sequence(['toggle:1','check','relation:independent']);await p.locator('#eventindependence-finish').click();await p.locator('#eventindependence-back').click();await open();if(await p.getByRole('button',{name:/重ならない印を調べる/}).count())throw Error('advanced opened after one');
-   stage='linked';await p.getByRole('button',{name:/印の配置Ｂを調べる/}).click();await sequence(['toggle:0','toggle:1','toggle:2','check','relation:dependent']);await p.locator('#eventindependence-finish').click();await p.locator('#eventindependence-back').click();await open();
+   stage='balanced';await p.getByRole('button',{name:/印の配置Aを調べる/}).click();await act('check');if(!(await p.locator('#eventindependence-status').innerText()).includes('両方'))throw Error('wrong selection hint missing');await p.locator('[data-eventindependence-action="toggle:0"]').focus();await p.keyboard.press('Enter');if(!(await p.locator('[data-eventindependence-action="toggle:0"]').evaluate(e=>document.activeElement===e)))throw Error('keyboard focus lost');await p.reload();await p.locator('#continue').click();if(await p.locator('[data-eventindependence-action="toggle:0"]').getAttribute('aria-pressed')!=='true')throw Error('partial state lost');await sequence(['toggle:1','check','relation:independent']);await p.locator('#eventindependence-finish').click();await p.locator('#eventindependence-back').click();await open();if(await p.getByRole('button',{name:/重ならない印を調べる/}).count())throw Error('advanced opened after one');
+   stage='linked';await p.getByRole('button',{name:/印の配置Bを調べる/}).click();await sequence(['toggle:0','toggle:1','toggle:2','check','relation:dependent']);await p.locator('#eventindependence-finish').click();await p.locator('#eventindependence-back').click();await open();
    stage='disjoint';
    const challenge=p.getByRole('button',{name:/重ならない印を調べる/});
    await challenge.click();
@@ -49,7 +49,7 @@ async page=>{
    if(!await dialog.isVisible())throw Error('success missing');
    await p.keyboard.press('Escape');
    await assertFocused(heading);
-   if(!(await p.locator('main').innerText()).includes('分母が０'))throw Error('zero probability explanation missing');
+   if(!(await p.locator('main').innerText()).includes('分母が0'))throw Error('zero probability explanation missing');
    await assertFits();
    await p.locator('#eventindependence-back').click();
    await p.reload();

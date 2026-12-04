@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=queueOrderThroughputAndLatency;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["0.5秒に到着、4秒に終了","0.5秒に到着、8秒に終了","0秒から8秒に４人を完了"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["0.5秒に到着、4秒に終了","0.5秒に到着、8秒に終了","0秒から8秒に4人を完了"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["待ちの分布、行列の長さ、後から加わった人の影響","測定時間内に終えた数と、まだ待つ人を分ける","FIFOとLIFOで待ち方や公平さが変わる"]);
 });
 

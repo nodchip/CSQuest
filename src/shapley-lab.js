@@ -1,4 +1,4 @@
-export const shapleyLabLevel={id:'archive-shapley-lab',number:'1081',kind:'shapley-lab',name:'三つの手がかりの分け前',tag:'特徴の寄与と Shapley 値',title:'水晶の予測を分け合う',story:'鑑定士の水晶が３つの手がかりから得点を出します。加える順番を変えて各手がかりの増分を調べましょう。'};
+export const shapleyLabLevel={id:'archive-shapley-lab',number:'1081',kind:'shapley-lab',name:'三つの手がかりの分け前',tag:'特徴の寄与と Shapley 値',title:'水晶の予測を分け合う',story:'鑑定士の水晶が3つの手がかりから得点を出します。加える順番を変えて各手がかりの増分を調べましょう。'};
 export const shapleyFeatures={A:'光の強さ',B:'石の模様',C:'風の向き'};
 export const shapleyOrders=['ABC','ACB','BAC','BCA','CAB','CBA'];
 export const shapleyValues=[0,2,2,6,1,5,3,9];

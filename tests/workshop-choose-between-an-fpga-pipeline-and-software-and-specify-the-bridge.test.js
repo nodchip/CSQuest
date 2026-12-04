@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=embeddedFpgaAndCrossPlatform;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["固定の処理をパイプラインにし、初めに４周期、以後１周期ごとに結果","仕事の規則を変えやすい。別の処理も同じ計算機で動く","最初の遅れ、後の処理量、変更とつなぐ費用"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["固定の処理をパイプラインにし、初めに4周期、以後1周期ごとに結果","仕事の規則を変えやすい。別の処理も同じ計算機で動く","最初の遅れ、後の処理量、変更とつなぐ費用"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["符号の有無、幅、順序、単位と小数の扱い","値を渡した時と使える時、番号で対応づける","古い結果を今の入力と混同せず、停止や代替を伝える"]);
 });
 

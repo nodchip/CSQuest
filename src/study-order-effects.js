@@ -1,5 +1,5 @@
 export const studyOrderLevel={id:'guild-study-order',number:'531',kind:'study-order-effects',name:'案内板を試す順番',tag:'対応のある評価と順序効果',title:'四人の試す順番を決めよう',story:'ギルドは二つの案内板を同じ四人に試してもらいます。試す順番が記録に影響するか、割当を変えて調べましょう。'};
-export const studyOrderCases={same:{name:'全員がＡから',goal:'４人全員をＡ→Ｂに割り当て、平均時間を比べる'},balanced:{name:'順番を半分ずつ',goal:'Ａ→ＢとＢ→Ａを２人ずつ割り当て、平均時間を比べる'}};
+export const studyOrderCases={same:{name:'全員がAから',goal:'4人全員をA→Bに割り当て、平均時間を比べる'},balanced:{name:'順番を半分ずつ',goal:'A→BとB→Aを2人ずつ割り当て、平均時間を比べる'}};
 export const studyOrderPeople=[{name:'キラ',base:20},{name:'バスト',base:24},{name:'ノノ',base:28},{name:'レイ',base:32}];
 export function studyOrderResult(orders){if(!Array.isArray(orders)||orders.length!==4||orders.some(o=>!['AB','BA'].includes(o)))throw new RangeError('順番が不正です。');const rows=orders.map((order,i)=>{const p=studyOrderPeople[i];return {name:p.name,order,a:p.base-(order==='BA'?4:0),b:p.base-(order==='AB'?4:0)};});const a=rows.reduce((x,r)=>x+r.a,0)/4,b=rows.reduce((x,r)=>x+r.b,0)/4;return {rows,a,b,winner:a<b?'A':b<a?'B':'same'};}
 export function newStudyOrderTrial(){return {orders:[null,null,null,null],prediction:null,tested:false,checked:false};}

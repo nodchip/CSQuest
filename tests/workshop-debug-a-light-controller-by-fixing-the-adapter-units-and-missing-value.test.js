@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=embeddedAdapterDebugging;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["2500mVを返す契約","今は数の2500だけを渡す","Vで受け取り、条件に従って出力を決める"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2500mV → 2.5Vで決めた判断","値を０Vと誤って使わず、状態が未確認だと伝える","単位と丸め、更新の遅れで判断が変わるか確かめる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["2500mV → 2.5Vで決めた判断","値を0Vと誤って使わず、状態が未確認だと伝える","単位と丸め、更新の遅れで判断が変わるか確かめる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

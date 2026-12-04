@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const id="workshop-machine-trays",lesson="コード、スタックフレーム、大域のデータ、ヒープは異なる役割を持ちます",trials=[[[["box","wall","test","run"],"置き場所を見直すもの"],[["storage","rule","book","task","tray","tag","wall","test","run"],"置き場所を見直すもの なし"]],[[["call","increment","call","increment","call","run"],"重なった作業枠 2 → 1 → 0"],[["return","run"],"重なった作業枠 2 → 1"],[["return","return","run"],"重なった作業枠 なし"]],[[["step","step","step","run"],"数の箱 1"],[["step","step","run"],"数の箱 2"],[["step","step","run"],"重なった作業枠 2 → 1"]],[[["inspect","run"],"棚の案内札 数の箱を指す、数の箱 2"],[["free","run"],"棚の案内札 片付けた箱を指したまま"],[["judge:dangling","clear","run"],"棚の案内札 なし、数の箱 片付け済み"]]];
+   const id="workshop-machine-trays",lesson="コード、スタックフレーム、大域のデータ、ヒープは異なる役割を持ちます",trials=[[[["box","wall","test","run"],"置き場所を見直すもの"],[["storage","rule","book","task","tray","tag","wall","test","run"],"置き場所を見直すもの なし"]],[[["call","increment","call","increment","call","run"],"重なった作業枠 2 → 1 → 0"],[["return","run"],"重なった作業枠 2 → 1"],[["return","return","run"],"重なった作業枠 なし"]],[[["step","step","step","run"],"数の箱 1"],[["step","step","run"],"数の箱 2"],[["step","step","run"],"重なった作業枠 2 → 1"]],[[["inspect","run"],"棚の案内札 数の箱を指す、数の箱 2"],[["free","run"],"棚の案内札 片づけた箱を指したまま"],[["judge:dangling","clear","run"],"棚の案内札 なし、数の箱 片づけ済み"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-machine-trays.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("仕事が終わるときに外すものと、みんなが使い終えてから片付けるものを分けられたね。"))throw Error("quest ending missing");
+   if(!(await p.locator("#app").innerText()).includes("仕事が終わるときに外すものと、みんなが使い終えてから片づけるものを分けられたね。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

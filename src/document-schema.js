@@ -1,12 +1,12 @@
-export const schemaRules={village:'村を必須にする',count:'束数を必須にする',number:'束数を０以上の整数にする',note:'備考を必須にする'};
+export const schemaRules={village:'村を必須にする',count:'束数を必須にする',number:'束数を0以上の整数にする',note:'備考を必須にする'};
 export const schemaSamples={
-  full:{label:'村＝北村、束数＝２、備考＝急ぎ',value:{village:'北村',count:2,note:'急ぎ'}},
-  noNote:{label:'村＝南村、束数＝３（備考なし）',value:{village:'南村',count:3}},
-  noVillage:{label:'束数＝２（村なし）',value:{count:2}},
+  full:{label:'村＝北村、束数＝2、備考＝急ぎ',value:{village:'北村',count:2,note:'急ぎ'}},
+  noNote:{label:'村＝南村、束数＝3（備考なし）',value:{village:'南村',count:3}},
+  noVillage:{label:'束数＝2（村なし）',value:{count:2}},
   noCount:{label:'村＝北村（束数なし）',value:{village:'北村'}},
-  negative:{label:'村＝北村、束数＝−１',value:{village:'北村',count:-1}},
+  negative:{label:'村＝北村、束数＝−1',value:{village:'北村',count:-1}},
   fraction:{label:'村＝北村、束数＝1.5',value:{village:'北村',count:1.5}},
-  badNote:{label:'村＝北村、束数＝２、備考＝数の７',value:{village:'北村',count:2,note:7}}
+  badNote:{label:'村＝北村、束数＝2、備考＝数の7',value:{village:'北村',count:2,note:7}}
 };
 export function validateDocument(rules,doc){
   const errors=[];
@@ -15,7 +15,7 @@ export function validateDocument(rules,doc){
   if(rules.note&&!Object.hasOwn(doc,'note'))errors.push('備考がありません');
   if(Object.hasOwn(doc,'village')&&typeof doc.village!=='string')errors.push('村は文字です');
   if(Object.hasOwn(doc,'note')&&typeof doc.note!=='string')errors.push('備考は文字です');
-  if(rules.number&&Object.hasOwn(doc,'count')&&(!Number.isInteger(doc.count)||doc.count<0))errors.push('束数は０以上の整数です');
+  if(rules.number&&Object.hasOwn(doc,'count')&&(!Number.isInteger(doc.count)||doc.count<0))errors.push('束数は0以上の整数です');
   return errors;
 }
 export function createDocumentSchema(){return {rules:{village:false,count:false,number:false,note:false},selected:'full',answers:Object.fromEntries(Object.keys(schemaSamples).map(k=>[k,{prediction:null,checked:false}]))};}

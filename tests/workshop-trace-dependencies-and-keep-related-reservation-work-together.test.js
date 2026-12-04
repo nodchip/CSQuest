@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=reservationCouplingAndCohesionDependencies;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["３か所で書き直しが必要","公開操作の効果が同じなら、内部を変えた倉庫だけに変更を留められる","受付や倉庫の契約を変えると影響の範囲が変わる"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["3か所で書き直しが必要","公開操作の効果が同じなら、内部を変えた倉庫だけに変更を留められる","受付や倉庫の契約を変えると影響の範囲が変わる"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["同じ受付の規則が変わると影響","使う人への伝え方が変わると影響","保存の方法が変わると影響"]);
 });
 

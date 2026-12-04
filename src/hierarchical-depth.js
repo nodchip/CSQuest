@@ -1,6 +1,6 @@
 export const hierarchicalDepthLevel={id:'ruin-hierarchical-depth',number:'734',kind:'hierarchical-depth',name:'深さの地図で隠れた旗',tag:'階層的深度と遮蔽',title:'描かなくてよい旗を見つける',story:'遺跡の窓にすでに映った壁があります。奥に隠れた旗を見つけて、描く手間を省きましょう。'};
 export const depthGrid=[[2,2,4,4],[2,3,4,4],[1,3,8,8],[1,1,8,9]];export const depthTileNames=['左上','右上','左下','右下'];export const depthOptions=[1,3,4,9];
-export const depthBoundCases={equal:{name:'近い深さ３',near:3},middle:{name:'近い深さ５',near:5},far:{name:'近い深さ10',near:10}};
+export const depthBoundCases={equal:{name:'近い深さ3',near:3},middle:{name:'近い深さ5',near:5},far:{name:'近い深さ10',near:10}};
 export function hierarchicalTile(i){if(!Number.isInteger(i)||i<0||i>=4)throw new RangeError('領域が不正です。');const r=Math.floor(i/2)*2,c=(i%2)*2;return [depthGrid[r][c],depthGrid[r][c+1],depthGrid[r+1][c],depthGrid[r+1][c+1]];}
 export function hierarchicalMax(i){return Math.max(...hierarchicalTile(i));}
 export function hierarchicalRoot(){return Math.max(...depthTileNames.map((_,i)=>hierarchicalMax(i)));}

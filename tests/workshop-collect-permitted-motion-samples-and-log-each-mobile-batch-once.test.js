@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=sensorLoggingMobile;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["軸ごとの加速度。センサーの種類で重力の扱いが変わる","回転の速さ。端末の向きの変化を知る助け","時刻・間隔・取付けの向きが揃っているか"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["軸ごとの加速度。センサーの種類で重力の扱いが変わる","回転の速さ。端末の向きの変化を知る助け","時刻・間隔・取付けの向きがそろっているか"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["許可した値だけを、送る組の識別子とともに保存","同じ組の識別子に対して一回分を保存","保留を表示し、許された時と量で送る"]);
 });
 

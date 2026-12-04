@@ -9,7 +9,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=mobilePowerAndPerformance;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["10回の開始と10件の送信","１回の開始と10件の送信","まとめると、最初の記録を送るまで待つ"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["10回の開始と10件の送信","1回の開始と10件の送信","まとめると、最初の記録を送るまで待つ"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["少し待てる。再送や保存も考える","0.25秒の制約。端末で気づいて表示するまでの時間を測る","画面、回線、センサーの消費も測り、使用場面を分ける"]);
 });
 

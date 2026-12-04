@@ -1,5 +1,5 @@
 export const addressingLevel={id:'workshop-memory-addressing',number:'782',kind:'memory-addressing',name:'三つの読み方と二枚の札',tag:'直接・間接・添字アクセスと別名',title:'記憶の棚を正しくたどろう',story:'魔導機関は棚の番号と中身を使って宝石を探します。三つの読み方と、同じ箱を指す二枚の札を調べましょう。'};
-export const addressingCases={direct:{name:'直接読む',address:10,value:100},indirect:{name:'札をたどる',address:100,value:7},indexed:{name:'札から１つ先',address:101,value:12},alias:{name:'二枚の札と書換え',address:100,value:9}};
+export const addressingCases={direct:{name:'直接読む',address:10,value:100},indirect:{name:'札をたどる',address:100,value:7},indexed:{name:'札から1つ先',address:101,value:12},alias:{name:'二枚の札と書換え',address:100,value:9}};
 export const addressingAddresses=[10,11,100,101,102];
 export const addressingValues=[5,7,9,12,100];
 export function addressingCreate(){return {selected:'direct',trials:Object.fromEntries(Object.keys(addressingCases).map(k=>[k,{address:null,guess:null,wrote:false,checked:false}])),answer:null};}

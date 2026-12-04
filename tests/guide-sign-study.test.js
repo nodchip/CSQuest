@@ -11,10 +11,10 @@ test('成功時間の境界と助けの有無を分け、開始者全員を分�
   attempts:5,independent:1,assisted:1,unfinished:3,times:[120],
  });
  const report=signStudyTrials.count.run([1]).lines.join('\n');
- assert.match(report,/案Ａは、開始4人.*助けなしで到着2人.*助けありで到着1人.*時間切れ1人/);
- assert.match(report,/案Ｂは、開始4人.*助けなしで到着3人.*助けありで到着1人.*時間切れ0人/);
- assert.match(report,/Ａが２／４、Ｂが３／４/);
- assert.match(report,/40・65秒、Ｂが33・47・55秒/);
+ assert.match(report,/案Aは、開始4人.*助けなしで到着2人.*助けありで到着1人.*時間切れ1人/);
+ assert.match(report,/案Bは、開始4人.*助けなしで到着3人.*助けありで到着1人.*時間切れ0人/);
+ assert.match(report,/Aが2／4、Bが3／4/);
+ assert.match(report,/40・65秒、Bが33・47・55秒/);
 });
 
 test('誘導と学習効果を識別し、観察と発言から範囲を限った結論を出す',()=>{

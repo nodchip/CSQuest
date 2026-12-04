@@ -173,7 +173,7 @@ const whatToHear=measurement('二人が同じ知らせを言ったときと、�
 const listenFeatures=measurement('同じ音でも、鈴の強さ、ことばの順、誰の見本らしいかで残す印が違います。ミナ役とユリ役の音を切り替え、帳面に出る印を視てね。',
   [['example','読む音',{mina:examples.mina,yuri:examples.yuri,bell:examples.bell}],['ask','見比べる印',{bell:'鈴の音の数',words:'前と後のことば',tone:'見本を聞き分ける低い音'}]],({example,ask})=>{
     const r=soundFacts(example);
-    const value=ask==='bell'?r.bellCount:ask==='words'?r.tokens.join('、'):r.speaker==='確認中'?'声を表す印が揃わない':strongest(r.wave.subarray(0,beatLength),[120,200]);
+    const value=ask==='bell'?r.bellCount:ask==='words'?r.tokens.join('、'):r.speaker==='確認中'?'声を表す印がそろわない':strongest(r.wave.subarray(0,beatLength),[120,200]);
     return [['残した印',value]];
   },[{example:'bell',ask:'bell'},{example:'mina',ask:'words'},{example:'mina',ask:'tone'},{example:'yuri',ask:'tone'}]);
 const hearMissing=measurement('鈴がことばと重なった音を調べます。鈴は聞こえても、ことばの後ろが分かりません。分かったものと、もう一度聞きたいものを分けよう。',

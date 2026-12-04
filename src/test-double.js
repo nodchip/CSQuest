@@ -1,5 +1,5 @@
 export const doubleLevel={id:'village-test-double',number:'246',kind:'test-double',name:'伝令の代役',tag:'テストダブルと依存性の差し替え',title:'伝令が届かない時も試そう',story:'薬草の受取を伝令で知らせる倉庫を試します。伝令の代役を使い、成功と失敗を自由に再現しましょう。'};
-export const doubleInputs={valid:'２個の依頼',invalid:'０個の依頼'};
+export const doubleInputs={valid:'2個の依頼',invalid:'0個の依頼'};
 export const doubleFakes={success:'成功を返す代役',failure:'失敗を起こす代役'};
 export function doubleProcess(amount,send){let stock=3;if(amount<=0)return {status:'invalid',stock};try{send(amount);}catch{return {status:'failure',stock};}stock-=amount;return {status:'ok',stock};}
 export function doubleRun(input,fake){if(!Object.hasOwn(doubleInputs,input)||!Object.hasOwn(doubleFakes,fake))throw new RangeError('試験の設定が不正です。');const amount=input==='valid'?2:0,calls=[];const result=doubleProcess(amount,n=>{calls.push(n);if(fake==='failure')throw new Error('伝令の失敗');});return {...result,calls};}
