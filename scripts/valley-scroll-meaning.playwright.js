@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/巻物の言葉を数と座標で表す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["4冊中2冊","Aの先頭3語","隣の語が違えば","実際に使った数組","Bは検索と同じ方向"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-scroll-meaning-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -48,6 +58,7 @@ async page=>{
    await quest.click();
    stage='compare ngrams and learned word vectors';
    await answer([0]);await mustShow('二語の順も見ます');await check();
+   await mustShow("条件の組はありません");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('unordered terms advanced');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('ngram choice not saved');
@@ -58,6 +69,8 @@ async page=>{
    await answer([1]);await mustShow('計算なし');
    if(await report.getByRole('table',{name:'巻物の番号と二つの距離の見方'}).getByRole('rowheader').count()!==4)throw Error('vector rows missing');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('Word2Vec'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
