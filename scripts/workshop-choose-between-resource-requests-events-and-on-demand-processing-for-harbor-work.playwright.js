@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["時刻は尋ねられたときに返せますが、欠航の知らせは預けた時点ではまだ届きません","知らせを受けてから準備すると3拍と2拍で5拍かかり、4拍に間に合いません"];
    for(const [i,comparisons] of trials.entries()){
     if(i===1&&await p.locator('#experiment-conditions li').count()<2)throw Error('fixed conditions are not listed');
     for(const [j,[actions,expected]] of comparisons.entries()){
@@ -65,7 +66,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
