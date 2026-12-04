@@ -92,10 +92,11 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  assert.match(scenarios[0].choiceFeedback[1],/2469 kg.*2470 kg/u);
 });
 
-test('鍛冶場・庭・観測所で精読した試行は、各案が成り立つ条件を説明する',()=>{
+test('鍛冶場・庭・観測所・文庫で精読した試行は、各案が成り立つ条件を説明する',()=>{
  const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry',
   'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing',
-  'observatory-iris-fieldwork','observatory-lamp-regression','observatory-prepare-records','observatory-model-search'];
+  'observatory-iris-fieldwork','observatory-lamp-regression','observatory-prepare-records','observatory-model-search',
+  'archive-pumping','archive-halting-review','archive-nested-work','archive-models','archive-reductions'];
  let scenarios=0;
  for(const id of reviewed){
   const quest=newEntrances[id];
@@ -115,7 +116,7 @@ test('鍛冶場・庭・観測所で精読した試行は、各案が成り立�
    }
   }
  }
- assert.equal(scenarios,92);
+ assert.equal(scenarios,116);
 });
 
 test('花の分類方法を決める前に、同じ検証例での結果を読める',()=>{
