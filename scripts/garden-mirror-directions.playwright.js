@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/鏡を通る光の向きを調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["−1×0なので0","元の横の2倍","残りの横の量","2×2×2","横にyが足される","倍率が対応"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>p.locator('#garden-mirror-directions-trial').click();
    const report=p.locator('#garden-mirror-directions-trial-results');
    const mustShow=async phrase=>{
@@ -40,6 +50,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='characteristic polynomial';
    await answer(0);await mustShow('□を一つだけ掛ける数は 5');
+   await mustShow("足すと−5");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong polynomial accepted');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
    await mustShow('□を一つだけ掛ける数は -5');await check();
@@ -57,6 +68,8 @@ async page=>{
    await mustShow('(3, 0)、(0, 2)');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('result overflows');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('対角行列'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

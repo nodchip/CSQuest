@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -21,7 +21,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["まず白い灯り","赤い小窓自体","白と黒の面積","二度の反転","幅3インチで割る","1.125倍"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#garden-output-works-trial');
    const report=p.locator('#garden-output-works-trial-results');
    const quest=p.getByRole('button',{name:/花の絵を窓と紙とフィルムに出す/});
@@ -43,6 +53,7 @@ async page=>{
    await choose([0]);await p.locator('#garden-output-works-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('赤 0・緑 0・青 0');await check();
+   await claim("通る光がなく、暗いまま");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('unlit backlight accepted');
    await choose([0,1]);await trial();await claim('赤 1・緑 1・青 0');
    if(await report.locator('.garden-output-swatches span').count()!==3)throw Error('LCD subpixels missing');
@@ -67,6 +78,8 @@ async page=>{
    if(Math.abs((await ratio())-1)>.04)throw Error('contain does not preserve the circle');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('縦横比'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

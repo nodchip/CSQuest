@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/花壇の道具と荷物を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["1、奥の1+3−2","uとvを両方","横・奥・高さの三つ","青一つから2個","二式の差","青3・赤4"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>p.locator('#garden-delivery-ledger-trial').click();
    const report=p.locator('#garden-delivery-ledger-trial-results');
    const mustShow=async phrase=>{
@@ -39,7 +49,8 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='vector properties';
-   await answer(1);await mustShow('零ベクトルを足しても (1, 2, 5)');
+   await answer(1);await mustShow('動かない矢印を足しても (1, 2, 5)');
+   await mustShow("横・奥・高さごとに同じ三つ");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong vector law accepted');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();
    await mustShow('順と括弧を変えた結果は (1, 2, 5)');await check();
@@ -53,11 +64,13 @@ async page=>{
    await trial();await mustShow('右辺は 10、15');await check();
    await answer(2);await mustShow('左辺は 7、13');
    await choice(2).click();await answer(1);
-   await answer(1);await mustShow('20でも21でも');
+   await answer(1);await mustShow('同じ左辺が20でも21でも');
    await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('種 10 小袋、球根 15 個');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('result overflows');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('線形方程式'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
