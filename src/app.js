@@ -4606,7 +4606,7 @@ function ethicsLab(kind){
 function versionLab(kind){
  const key={snapshot:'versionSnapshotHistory',merge:'versionMergeHistory',release:'versionReleaseHistory'}[kind],id=`archive-version-${kind}`,title={snapshot:'記録した版を見比べる',merge:'二人の変更を合わせる',release:'公開する版を確かめる'}[kind],history=state[key]??[],p=replayVersioning(kind,history),index=Math.min(p.scene,1),name=v=>v==='v1'?'版1':'版2';let body='';
  if(kind==='snapshot'){
-  const c=snapshotCases[index];body=`<p>案内帳の記録した内容を「版」と呼びます。版1と版2をそれぞれ見て、${name(c.target)}の道を選びましょう。版を見るだけでは、今書いている内容を上書きしません。</p><p>書きかけ：${c.draft}。表示中：${p.current?`${name(p.current)}の道は「${c[p.current]}」`:'まだありません'}。見た版：${p.viewed.length?p.viewed.map(name).join('・'):'なし'}。</p>${p.done?'<p>二つの場面で記録を確認しました。</p>':`<div class="actions"><button data-version-action="view:v2">版2を見る</button><button data-version-action="view:v1">版1を見る</button></div><p>両方を見たら、尋ねられた版を選びましょう。</p><div class="actions"><button data-version-action="choose:v1">版1を選ぶ</button><button data-version-action="choose:v2">版2を選ぶ</button></div>`}`;
+  const c=snapshotCases[index];body=`<p>案内帳の記録した内容を「版」と呼びます。版1と版2を開き、道が違うことを確かめます。最後に、記録に使うよう頼まれた${name(c.target)}を選びます。版を見るだけでは、今書いている内容を上書きしません。</p><p>書きかけ：${c.draft}。表示中：${p.current?`${name(p.current)}の道は「${c[p.current]}」`:'まだありません'}。見た版：${p.viewed.length?p.viewed.map(name).join('・'):'なし'}。</p>${p.done?'<p>二つの場面で記録を確認しました。</p>':`<div class="actions"><button data-version-action="view:v2">版2を見る</button><button data-version-action="view:v1">版1を見る</button></div><p>両方を見たら、尋ねられた版を選びましょう。</p><div class="actions"><button data-version-action="choose:v1">版1を選ぶ</button><button data-version-action="choose:v2">版2を選ぶ</button></div>`}`;
  }else if(kind==='merge'){
   const c=mergeCases[index],changes=x=>[x.route?`道：${x.route}`:'',x.notice?`注意：${x.notice}`:''].filter(Boolean).join('、');body=`<p>二人は同じ元の版から別々に変更しました。元と二人の変更を比べ、両方を統合しましょう。この模型では別々の欄はそのまま合わせられますが、合わさった内容が常に正しいとは限りません。</p><p>共通の元：道「${c.base.route}」、注意「${c.base.notice}」。<br>アオの変更：${changes(c.a)}。<br>ボウの変更：${changes(c.b)}。</p><p>${index===0?'道と注意の両方の変更を残します。':'橋は修理中です。道の欄は舟の道を残し、注意は元のままにします。同じ欄を異なる内容に変えたため、この例では競合を選び直します。'}</p><p>統合中：道「${p.merged.route}」、注意「${p.merged.notice}」。取り込んだ変更：${p.applied.length?p.applied.map(x=>x==='a'?'アオ':'ボウ').join('・'):'なし'}。${p.pending?'道の欄が競合中です。':''}</p>${p.done?'<p>二つの変更を合わせました。</p>':`<div class="actions"><button data-version-action="merge:b" ${p.applied.includes('b')||p.pending?'disabled':''}>ボウの変更を取り込む</button><button data-version-action="merge:a" ${p.applied.includes('a')||p.pending?'disabled':''}>アオの変更を取り込む</button></div>${p.conflict?'<p>競合した道を選びます。選び直すこともできます。</p><div class="actions"><button data-version-action="resolve:a">橋の道を残す</button><button data-version-action="resolve:b">舟の道を残す</button></div>':''}<button data-version-action="check" class="primary">統合した内容を確かめる</button>`}`;
  }else if(p.scene>=releaseCases.length){
@@ -4614,14 +4614,57 @@ function versionLab(kind){
   const task=releaseReview[step];
   const heading=text=>`<h3 id="version-review-step" tabindex="-1">${text}</h3>`;
   body=p.done?`${heading('公開版の記録を確かめた結果')}<ol>${releaseReview.map(item=>`<li>${item.review}</li>`).join('')}</ol>`
-    :`${heading(task.title)}${step>0?`<p>${releaseReview[step-1].review}</p>`:''}<p>${task.prompt}</p>
+    :`${heading(task.title)}<p>${task.prompt}</p>
       <div class="actions">${task.choices.map(([key,label])=>`<button data-version-action="review:${key}">${label}</button>`).join('')}</div>`;
  }else{
   const c=releaseCases[index];body=`<p>版1の道は「森の道」、版2の道は「橋の道」です。今回、公開するのは${name(c.target)}です。</p><p>ここでは、道名が空でないことを確かめる一つの試験を行います。どちらの版もこの試験には合格します。試験結果は試した版に結びつき、別の版を試したことにはなりません。一つの試験の合格は、ほかの間違いがない保証ではありません。</p><p>合格を記録した版：${p.passed.map(name).join('・')}。</p>${p.done?'<p>公開するそれぞれの版を試しました。</p>':`<div class="actions"><button data-version-action="test:v2">版2を試す</button><button data-version-action="test:v1">版1を試す</button></div><p>指定された版の試験結果を確かめて公開しましょう。</p><div class="actions"><button data-version-action="release:v1">版1を公開</button><button data-version-action="release:v2">版2を公開</button></div>`}`;
  }
  const reviewing=kind==='release'&&p.scene>=releaseCases.length;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','みんなの案内帳を一緒に整えましょう。')}`,goal:`${kind==='snapshot'?'二つの場面で版を見比べる':kind==='merge'?'二つの場面で変更を合わせる':'公開する版を試し、後から分かるように記録する'}`,body:`<p>進み具合：${p.scene} / ${kind==='release'?releaseCases.length+releaseReview.length:2}</p>${body}<p id="version-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="version-restart">もう一度試す</button>':reviewing?'':'<button data-version-action="reset">この場面を最初から</button>'}${warning()}<p><button id="version-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"version-success",title:`${title}`,lesson:"版管理は変更の履歴を記録し、異なる作業の変更をまとめるのに使えます。公開に使った版まで記録しておくと、後から同じ状態を探せます。",body:`${dialogue('aoi','案内帳を整えてくれてありがとう！')}<button id="version-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayVersioning(kind,next);if(!value){const status=app.querySelector('#version-status');status.textContent=reviewing?'公開時に選んだ版と、その版から利用者に渡したものを思い出して選びましょう。':kind==='snapshot'?'二つの版を見て、求められた版を選びましょう。':kind==='merge'?'両方の変更と競合を確かめ、必要な道と注意を残しましょう。':'指定された版を試してから、その版を公開しましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);versionLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const step=app.querySelector('#version-review-step');if(step){step.focus();return;}const status=app.querySelector('#version-status');status.textContent=action.startsWith('choose:')||action.startsWith('release:')||action==='check'?'次の場面を確かめましょう。':action.startsWith('test:')?`${name(action.split(':')[1])}の道名は空でなく、この試験に合格しました。`:action==='reset'?'この場面を最初に戻しました。':value.pending?'同じ欄に異なる変更があり、競合しています。':'現在の状態を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#version-status');
+ const snapshotReason=`頼まれた${name(snapshotCases[index].target)}には「${snapshotCases[index][snapshotCases[index].target]}」が記録されています。版を開いても書きかけの「${snapshotCases[index].draft}」は変わりません。`;
+ const mergeReason=index===0?'アオが道、ボウが注意を変えました。変更した欄が別々なので、道を「橋の道」にしながら注意を「雨に注意」にできます。':
+  'アオとボウはどちらも道の欄を変えたので、二つの道を同じ欄には入れられません。橋は修理中なので舟の道を残し、誰も変えなかった注意は元のままです。';
+ if(p.done)addInlineCompletionReview(kind==='snapshot'?snapshotReason:kind==='merge'?mergeReason:releaseReview.at(-1).review,status);
+ const act=action=>{
+  const next=[...history,action],value=replayVersioning(kind,next);
+  const selected=action.split(':')[1],practice=reviewing?releaseReview[p.scene-releaseCases.length]:null;
+  if(!value){
+   if(practice)status.textContent=practice.feedback[selected];
+   else if(kind==='snapshot'){
+    const target=snapshotCases[index].target;
+    status.textContent=p.viewed.length<2?'二つの版を開くと、それぞれに記録された道と書きかけの道を比べられます。まだ開いていない版を見ましょう。':
+     `${name(selected)}には「${snapshotCases[index][selected]}」が記録されています。今回は、別の道を記録した${name(target)}が必要です。`;
+   }else if(kind==='merge'){
+    if(p.applied.length<2)status.textContent=`まだ${p.applied.includes('a')?'ボウ':'アオ'}の変更が入っていません。このままでは両方の記録を残せません。`;
+    else if(p.pending)status.textContent='道の欄に異なる二つの内容があります。どちらを残すか決めないと一つの案内にまとまりません。';
+    else status.textContent='橋の道を残すと、修理中の橋へ人を案内してしまいます。両方の変更を比べ、通れる舟の道を残します。';
+   }else{
+    const target=releaseCases[index].target;
+    status.textContent=selected===target?
+     `${name(target)}はまだ試していません。${p.passed.map(name).join('と')}の合格は、その版の道名が空でないことだけを示します。`:
+     `今回は${name(target)}を公開します。${name(selected)}を選ぶと、利用者へ別の道を載せた案内帳を渡すことになります。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);versionLab(kind);
+   if(value.done){focusCompletionReview();return;}
+   const step=app.querySelector('#version-review-step');
+   if(step){step.focus({preventScroll:true});return;}
+   const nextStatus=app.querySelector('#version-status');
+   nextStatus.textContent=action.startsWith('test:')?`${name(selected)}の道名は空でなく、この試験に合格しました。`:
+    action==='reset'?'この場面を最初に戻しました。':value.pending?'同じ欄に異なる変更があり、競合しています。':value.scene>p.scene?'次の場面を確かめましょう。':'現在の状態を表示しました。';
+   nextStatus.focus({preventScroll:true});
+  };
+  if(value.scene>p.scene&&!value.done){
+   const reason=practice?.review??(kind==='snapshot'?snapshotReason:kind==='merge'?mergeReason:
+    `${name(selected)}の名で合格が記録されています。別の版の合格を使わず、公開に使う版を試したので、その版の結果を確かめてから渡せます。`);
+   app.querySelectorAll('[data-version-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='version-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-version-action]').forEach(button=>button.onclick=()=>act(button.dataset.versionAction));app.querySelector('#version-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();versionLab(kind);app.querySelector('#version-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');if(reviewing)dialog?.addEventListener('close',()=>app.querySelector('#version-review-step').focus());app.querySelector('#version-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#version-back').onclick=()=>show('mid-archive');
 }
 function performanceLab(kind){
@@ -5903,11 +5946,39 @@ function quickStonesLab(kind){
 }
 function bayesScrollsLab(kind){
  const keys={training:'bayesScrollsTrainingHistory',classify:'bayesScrollsClassifyHistory',order:'bayesScrollsOrderHistory'},titles={training:'手本の言葉を数える',classify:'伝言を係へ仕分ける',order:'言葉の順序を比べる'},key=keys[kind],id=`archive-bayesscrolls-${kind}`,history=state[key]??[],p=replayBayesScrolls(kind,history),docs=['火係：火・火','火係：火・薬','薬係：薬・薬','薬係：薬・ない'];let body='';
- if(kind==='training')body=`<p>4つの手本を選んで確認します。確認 ${p.seen.length}／4。</p><div class="actions">${docs.map((d,i)=>`<button data-bayesscrolls-action="doc:${i}" ${p.seen.includes(i)||p.done?'disabled':''}>${d}${p.seen.includes(i)?'（確認済み）':''}</button>`).join('')}</div>${p.seen.length===4&&!p.done?'<p>火係の手本で「火」は3回。3語の語彙それぞれに1を加えると、火係の P(火) は？</p><div class="actions"><button data-bayesscrolls-action="answer:3/4">3／4</button><button data-bayesscrolls-action="answer:4/7">4／7</button><button data-bayesscrolls-action="answer:1/2">1／2</button></div>':''}`;
- else {const scene=kind==='classify'?['flame','medicine'][p.stage]:['order1','order2'][p.stage];if(scene){const text={flame:'火・火',medicine:'薬・薬',order1:'火・ない',order2:'ない・火'}[scene],scores=p.scores[scene].scores;body=`<p>新しい伝言：${text}。火係の値 ${Math.round(scores.fire*98)}／98、薬係の値 ${Math.round(scores.herb*98)}／98。</p><p>値の大きい係を選びます。これらは規格化前の比較用の値で、表示したまま事後確率とは限りません。</p><div class="actions"><button data-bayesscrolls-action="answer:herb">薬係</button><button data-bayesscrolls-action="answer:fire">火係</button></div>`;}else if(kind==='order'&&!p.done)body='<p>「火・ない」と「ない・火」の値を比べると？</p><div class="actions"><button data-bayesscrolls-action="answer:different">順序で変わる</button><button data-bayesscrolls-action="answer:same">同じ</button></div>';}
+ if(kind==='training')body=`<p>4つの手本を選んで確認します。確認 ${p.seen.length}／4。</p><div class="actions">${docs.map((d,i)=>`<button data-bayesscrolls-action="doc:${i}" ${p.seen.includes(i)||p.done?'disabled':''}>${d}${p.seen.includes(i)?'（確認済み）':''}</button>`).join('')}</div>${p.seen.length===4&&!p.done?'<p>火係の手本で「火」は3回。火係の手本は全4語です。火・薬・ないの三つの数に1ずつ足した後、「火」の割合は何分の何になりますか？</p><div class="actions"><button data-bayesscrolls-action="answer:3/4">3／4</button><button data-bayesscrolls-action="answer:4/7">4／7</button><button data-bayesscrolls-action="answer:1/2">1／2</button></div>':''}`;
+ else {const scene=kind==='classify'?['flame','medicine'][p.stage]:['order1','order2'][p.stage];if(scene){const text={flame:'火・火',medicine:'薬・薬',order1:'火・ない',order2:'ない・火'}[scene],scores=p.scores[scene].scores;body=`<p>新しい伝言：${text}。火係の値 ${Math.round(scores.fire*98)}／98、薬係の値 ${Math.round(scores.herb*98)}／98。</p><p>比べる値が大きいのはどちらの係ですか？ この値をそのまま「その係である確率」としては使いません。</p><div class="actions"><button data-bayesscrolls-action="answer:herb">薬係</button><button data-bayesscrolls-action="answer:fire">火係</button></div>`;}else if(kind==='order'&&!p.done)body='<p>「火・ない」と「ない・火」はどちらも「火」と「ない」が1回ずつです。この模型では、語順を入れ替えると値が変わりますか？</p><div class="actions"><button data-bayesscrolls-action="answer:different">順序で変わる</button><button data-bayesscrolls-action="answer:same">同じ</button></div>';}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('aoi','手本の語を数えて伝言を仕分けてみましょう。')}`,goal:`${kind==='training'?'手本の語から確率を調べる':kind==='classify'?'2つの伝言の係を選ぶ':'言葉の順序を比べる'}`,briefing:`<p>手本は火係「火・火」「火・薬」、薬係「薬・薬」「薬・ない」。係の手本は各2通なので事前確率は各1／2です。語彙は「火」「薬」「ない」の3種類だけです。</p><p>係ごとに、手本に出た「火」「薬」「ない」を数えます。それぞれの回数に1を足し、合計の7で割ります（加算1平滑化）。</p>${kind==='training'?'':'<ul><li>火係：火が4/7、薬が2/7、ないが1/7。</li><li>薬係：火が1/7、薬が4/7、ないが2/7。</li></ul>'}<p>薬係の手本に「火」はありませんが、調べる3語の1つなので回数に1を足します。</p><p>比較用の値は事前確率に各語の条件付き確率を回数だけ掛けます。これは語の発生を係を条件に独立とみなす模型です。語の順序は使わず、この少数例の結果が実際の精度や確率の校正を保証するわけではありません。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="bayesscrolls-restart">もう一度試す</button>':'<button data-bayesscrolls-action="reset">最初から</button>'}<p id="bayesscrolls-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'手本の語数と係ごとの値を確かめましょう。'}</p>${warning()}<p><button id="bayesscrolls-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"bayesscrolls-success",title:`${titles[kind]}`,lesson:"ナイーブベイズの文書分類は、各区分で単語が現れる見込みを学び、伝言がどの区分に属しそうかを比べます。この模型では単語を数えるため、語順は区別しません。",body:`<p>${kind==='training'?'火係の P(火) は4／7です。':kind==='classify'?'「火・火」は火係、「薬・薬」は薬係の値が大きくなります。':'この模型では語の順序が変わっても値は同じです。'}</p>${dialogue('aoi','伝言の仕分けを調べてくれてありがとう！')}<button id="bayesscrolls-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-bayesscrolls-action]:not(:disabled):not([data-bayesscrolls-action="reset"])')??app.querySelector('#bayesscrolls-status');
- const act=choice=>{const next=advanceBayesScrolls(kind,history,choice),v=next&&replayBayesScrolls(kind,next);if(!v){const status=app.querySelector('#bayesscrolls-status');status.textContent='手本の語数と係ごとの値を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);bayesScrollsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#bayesscrolls-status');
+ const trainingReason='火係の手本に「火」が3回あるので、1を足して4です。火・薬・ないの3種類すべてに1を足すため、全体は4から7に増え、火の割合は4/7です。';
+ const orderReason='語順が逆でも「火」と「ない」を1回ずつ使います。掛け合わせる値が同じなので、この模型では火係が4/98、薬係が2/98で、伝言を入れ替えても変わりません。';
+ const scene=kind==='classify'?['flame','medicine'][p.stage]:['order1','order2'][p.stage];
+ const reasonForScene=scene==='flame'?
+  '火係では「火」が一語につき4/7、薬係では1/7です。それぞれを2回掛けるので、火係は16/98、薬係は1/98になり、火係が大きくなります。':
+  scene==='medicine'?'薬係では「薬」が一語につき4/7、火係では2/7です。それぞれを2回掛けると、薬係は16/98、火係は4/98で、薬係が大きくなります。':
+   '火係の「火」は4/7、「ない」は1/7で、薬係では1/7と2/7です。どちらも同じ1/2から掛け合わせるので、結果は火係のほうが大きくなります。';
+ if(p.done)addInlineCompletionReview(kind==='training'?trainingReason:kind==='order'?orderReason:
+  '火の多い手本では「火・火」が、薬の多い手本では「薬・薬」が高い値になります。係ごとに同じ1/2から始めるため、今回の結果を分けたのは語ごとの見込みの違いです。',status);
+ const act=choice=>{
+  const next=advanceBayesScrolls(kind,history,choice),value=next&&replayBayesScrolls(kind,next);
+  if(!value){
+   if(kind==='training')status.textContent=choice==='answer:3/4'?
+    '3/4は手本を数えただけの割合です。3種類に1ずつ足すと、火の回数と全体の語数が両方変わります。':
+    '1/2は手本の伝言が火係か薬係かを数えたときの割合です。ここでは火係の手本の中で、全ての語のうち火が何回出るかを求めます。';
+   else status.textContent=scene?reasonForScene:orderReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);bayesScrollsLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(choice.startsWith('answer:')&&!value.done){
+   app.querySelectorAll('[data-bayesscrolls-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasonForScene,anchor:status,label:'次の場面へ',advance});
+   button.id='bayesscrolls-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-bayesscrolls-action]').forEach(b=>b.onclick=()=>act(b.dataset.bayesscrollsAction));app.querySelector('#bayesscrolls-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();bayesScrollsLab(kind);first().focus({preventScroll:true});});app.querySelector('#bayesscrolls-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#bayesscrolls-status').focus({preventScroll:true});});app.querySelector('#bayesscrolls-back').onclick=()=>show('mid-archive');
 }
 
@@ -5934,20 +6005,54 @@ function fileNamesLab(kind){
 function listJourneyLab(kind){
  const keys={mutable:'listJourneyMutableHistory',persistent:'listJourneyPersistentHistory',compare:'listJourneyCompareHistory'},titles={mutable:'同じ鎖を書き換える',persistent:'古い鎖を残して変える',compare:'二つの鎖の作り方を比べる'},key=keys[kind],id=`archive-listjourney-${kind}`,history=state[key]??[],p=replayListJourney(kind,history);
  const names={old:'古い版',front:'先頭に0を加えた版',changed:'2を9に変えた版'},fmt=x=>x.map(n=>`${n.value}（${n.id}）`).join(' → '),lists=p.model?Object.entries(p.model.lists).map(([k,v])=>`<li>${names[k]}：${fmt(v)}</li>`).join(''):'';
- let body=kind==='compare'?`<p>両方の方法を調べましょう。</p><div class="actions">${[['mutable','同じ節を変更'],['persistent','新しい節を作る']].map(([k,n])=>`<button data-listjourney-action="inspect:${k}" ${p.seen.includes(k)||p.done?'disabled':''}>${n}</button>`).join('')}</div>${p.seen.includes('mutable')?'<p>同じ B を9に変えると古い版も変わります。新しい節は0個です。</p>':''}${p.seen.includes('persistent')?'<p>古い A と B を残し、新しい P と D を作って C を共有します。新しい節は2個です。</p>':''}${p.seen.length===2&&!p.done?'<p>古い版を保ちながら何を共有できますか？</p><button data-listjourney-action="answer:share">変わらない後ろの C</button><button data-listjourney-action="answer:all">変更した B の値</button>':''}`:`<ol>${lists}</ol>${p.stage===0?'<button data-listjourney-action="front">先頭に0を加える</button>':p.stage===1?'<button data-listjourney-action="change">2を9に変えた版を作る</button>':!p.done?'<p>古い版の2はどうなりましたか？</p><button data-listjourney-action="answer:changed">9に変わった</button><button data-listjourney-action="answer:preserved">2のまま</button>':''}`;
+ let body=kind==='compare'?`<p>両方の方法を調べましょう。</p><div class="actions">${[['mutable','同じ節を変更'],['persistent','新しい節を作る']].map(([k,n])=>`<button data-listjourney-action="inspect:${k}" ${p.seen.includes(k)||p.done?'disabled':''}>${n}</button>`).join('')}</div>${p.seen.includes('mutable')?'<p>同じ B を9に変えると古い版も変わります。新しい節は0個です。</p>':''}${p.seen.includes('persistent')?'<p>古い A と B を残し、新しい P と D を作って C を共有します。新しい節は2個です。</p>':''}${p.seen.length===2&&!p.done?'<p>古い版のBに2を残し、新しい版ではDに9を入れます。値も次の行き先も変わらず、二つの版が同じ節を使えるのはどれですか？</p><button data-listjourney-action="answer:share">変わらない後ろの C</button><button data-listjourney-action="answer:all">変更した B の値</button>':''}`:`<ol>${lists}</ol>${p.stage===0?'<button data-listjourney-action="front">先頭に0を加える</button>':p.stage===1?'<button data-listjourney-action="change">2を9に変えた版を作る</button>':!p.done?'<p>古い版を先頭からたどると、2だった場所には今いくつ書かれていますか？</p><button data-listjourney-action="answer:changed">9に変わった</button><button data-listjourney-action="answer:preserved">2のまま</button>':''}`;
  const result=kind==='mutable'?'同じ B の値を変えたので、B を共有する古い版も変わります。':kind==='persistent'?'古い A・B はそのまま、新しい P・D を作り、変わらない C を共有します。':'この固定例では新しい節2個を作り、変わらない後ろの節を共有しました。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('aoi','二人の記録を見比べましょう。')}`,goal:`${titles[kind]}`,briefing:`<p>古い鎖は A(1) → B(2) → C(3) です。節の名前は同じ実体を表し、複数の版から同じ節を参照できます。各依頼は同じ初期状態から始まります。</p><p>先頭に0を加えると、新しい X が A を指します。この模型では、変更可能な方法は B 自体を変え、古い版を残す方法は先頭側の節 P・D を新たに作って C を共有します。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="listjourney-restart">もう一度試す</button>`:'<button data-listjourney-action="reset">最初から</button>'}<p id="listjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'各版がどの節を指すか確かめましょう。'}</p>${warning()}<p><button id="listjourney-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"listjourney-success",title:`${titles[kind]}`,lesson:"リストは要素の並びを保つデータ構造です。挿入・削除・参照の操作では、要素の値に加えてどの位置を指定するかが結果を決めます。",body:`<p>${result}</p>${dialogue('aoi','記録を調べてくれてありがとう！')}<button id="listjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-listjourney-action]:not(:disabled):not([data-listjourney-action="reset"])')??app.querySelector('#listjourney-status');
- const act=choice=>{const next=advanceListJourney(kind,history,choice),v=next&&replayListJourney(kind,next);if(!v){const status=app.querySelector('#listjourney-status');status.textContent='各版が指している節と値を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);listJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#listjourney-status');
+ const reason={
+  mutable:'古い版も変更した版もAから同じBを読みます。B自体を9へ書き換えたので、前の版から読んでも9になります。',
+  persistent:'古いAの指し先はBのままです。新しい版はPから9を書いたDを読むので、古い版はBの2を保てます。値が変わらないCは両方から使えます。',
+  compare:'古い版のBは2、新しい版のDは9なので、同じ節にはできません。新しいPからDへ進むようにつなぎ直し、その先のCは値と行き先がどちらも変わらないので共有できます。',
+ }[kind];
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceListJourney(kind,history,choice),value=next&&replayListJourney(kind,next);
+  if(!value){
+   status.textContent=kind==='compare'?'Bを共有して9にすると、古い版が読んでいた2まで消えます。Cは値3のままで、その後のつながりも同じです。':
+    kind==='mutable'?'古い版が指すBそのものが9になっています。古い版に2を残すには、別の節に9を書く必要があります。':
+     '9を書いたのはDです。古い版のAはDを指していないため、古い版からBを読むと2が残っています。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);listJourneyLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-listjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.listjourneyAction));app.querySelector('#listjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();listJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#listjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#listjourney-status').focus({preventScroll:true});});app.querySelector('#listjourney-back').onclick=()=>show('mid-archive');
 }
 function bloomJourneyLab(kind){
- const keys={register:'bloomJourneyRegisterHistory',absent:'bloomJourneyAbsentHistory',candidate:'bloomJourneyCandidateHistory'},titles={register:'登録した巻物の印を調べる',absent:'ない巻物を印で探す',candidate:'候補を原本で確かめる'},key=keys[kind],id=`archive-bloomjourney-${kind}`,history=state[key]??[],p=replayBloomJourney(kind,history),target={register:'moon',absent:'fire',candidate:'herb'}[kind],names={moon:'月草',antidote:'解毒',herb:'薬草',fire:'炎'},question={register:'月草について印から何が分かりますか？',absent:'炎について印から何が分かりますか？',candidate:'薬草は両方の印が点灯しています。次にどうしますか？'}[kind],answer={register:'answer:maybe',absent:'answer:absent',candidate:'answer:verify'}[kind];
+ const keys={register:'bloomJourneyRegisterHistory',absent:'bloomJourneyAbsentHistory',candidate:'bloomJourneyCandidateHistory'},titles={register:'登録した巻物の印を調べる',absent:'ない巻物を印で探す',candidate:'候補を原本で確かめる'},key=keys[kind],id=`archive-bloomjourney-${kind}`,history=state[key]??[],p=replayBloomJourney(kind,history),target={register:'moon',absent:'fire',candidate:'herb'}[kind],names={moon:'月草',antidote:'解毒',herb:'薬草',fire:'炎'},question={register:'月草の印を調べました。原本を見ず、印の点灯だけから言えるのはどちらですか？',absent:'炎に対応する3番と5番を調べました。登録すると必ず対応する印が点く場合、炎について何が分かりますか？',candidate:'薬草は両方の印が点灯しています。次にどうしますか？'}[kind];
  const result={register:'月草は候補です。原本に登録されています。',absent:'炎の印3と5は消えているので、原本にはありません。',candidate:'薬草の印は両方点灯していますが、原本にはありません。これは誤検知です。'}[kind];
  const options=kind==='candidate'?[['answer:present','必ずあると決める'],['answer:verify','原本を確かめる']]:[['answer:absent','ないと分かる'],['answer:maybe','あるかもしれない']];
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('aoi','印を使って巻物を探しましょう。')}`,goal:`${kind==='register'?'登録した巻物を調べる':kind==='absent'?'ない巻物を見つける':'候補を原本で照合する'}`,briefing:`<p>原本にあるのは月草と解毒の2語です。6つの印は初めすべて消えています。月草は0・2、解毒は1・4、薬草は0・4、炎は3・5の印に対応します。</p><p>登録時に対応する印を点灯します。調べる時も同じ位置を使い、登録は正常に完了し印は消えない模型です。一つでも消えていれば不在、すべて点灯していても候補にすぎず、存在の確定には原本を調べます。</p>`,body:`<p>今の印：${p.bits.map((b,i)=>`${i}番${b?'点灯':'消灯'}`).join('、')}。</p><div class="actions">${['moon','antidote'].map(k=>`<button data-bloomjourney-action="insert:${k}" ${p.inserted.includes(k)||p.done?'disabled':''}>${names[k]}を登録</button>`).join('')}</div>${p.inserted.length===2?`<p>調べる語：${names[target]}（${p.keys[target].bits.join('・')}）。</p><button data-bloomjourney-action="inspect:${target}" ${p.checked.includes(target)||p.done?'disabled':''}>${names[target]}の印を調べる</button>${p.checked.includes(target)?`<p>${names[target]}：${p.results[target]?'対応する印はすべて点灯':'消えた印があります'}。</p>`:''}${p.checked.includes(target)&&!p.done?`<p>${question}</p><div class="actions">${options.map(([action,label])=>`<button data-bloomjourney-action="${action}">${label}</button>`).join('')}</div>`:''}`:''}${p.done?`<p>${result}</p><button id="bloomjourney-restart">もう一度試す</button>`:'<button data-bloomjourney-action="reset">最初から</button>'}<p id="bloomjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'2語を登録してから印を調べましょう。'}</p>${warning()}<p><button id="bloomjourney-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"bloomjourney-success",title:`${titles[kind]}`,lesson:"ブルームフィルターでは、鍵に対応する複数の印を調べます。必要な印が一つでもなければ未登録ですが、そろっていても別の鍵が付けた印かもしれません。",body:`<p>${result}</p>${dialogue('aoi','巻物を調べてくれてありがとう！')}<button id="bloomjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-bloomjourney-action]:not(:disabled):not([data-bloomjourney-action="reset"])')??app.querySelector('#bloomjourney-status');
- const act=choice=>{const next=advanceBloomJourney(kind,history,choice),v=next&&replayBloomJourney(kind,next);if(!v){const status=app.querySelector('#bloomjourney-status');status.textContent='点灯した印だけで存在は確定しません。消えた印と原本も確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);bloomJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#bloomjourney-status');
+ const reasons={
+  register:'登録すると0番と2番が点きますが、ほかの語が同じ印を点けることもあります。印を見た段階では候補と分かります。原本では月草が登録されています。',
+  absent:'炎を登録していれば3番と5番が点きます。どちらも消えているので、印が消えないこの模型では炎は登録されていません。',
+  candidate:'薬草の0番は月草が、4番は解毒が点けました。違う語の印がそろっただけなので原本を調べる必要があり、この例では薬草はありません。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=choice=>{
+  const next=advanceBloomJourney(kind,history,choice),value=next&&replayBloomJourney(kind,next);
+  if(!value){
+   status.textContent=kind==='register'?'月草の0番と2番は両方点いています。消えている印がないので、不在とは決められません。':
+    kind==='absent'?'炎を登録する操作なら3番と5番が点きます。両方が消えたままなので、原本に炎がある候補にはなりません。':
+     '0番を点けたのは月草、4番を点けたのは解毒です。薬草を一度も登録していなくても両方点くので、原本を確かめましょう。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);bloomJourneyLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-bloomjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.bloomjourneyAction));app.querySelector('#bloomjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();bloomJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#bloomjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#bloomjourney-status').focus({preventScroll:true});});app.querySelector('#bloomjourney-back').onclick=()=>show('mid-archive');
 }
 function lowerBoundLab(kind){
