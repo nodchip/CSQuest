@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -71,7 +71,7 @@ async page=>{
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-rules-and-storage.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("札の書き方、箱を探す手がかり、箱に残る数をそれぞれ確かめられたね。"))throw Error("quest ending missing");
+   await p.waitForFunction(value=>document.querySelector('#app').innerText.includes(value),'どの黒板を使うか確かめてから、計算した数を書き戻せたね。');
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

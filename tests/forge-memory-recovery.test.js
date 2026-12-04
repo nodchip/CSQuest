@@ -47,8 +47,8 @@ test('短い符号から元の記録へ戻り、表を含めた容量の優劣�
  assert.equal(decodeForgePacked(packed,dictionary),'AAAAABBCCD');
  assert.equal(decodeForgePacked(packed+'1',dictionary),null);
  const format=forgeRecoveryTrials.format.run([0]);
- assert.match(format.lines[0],/26 ビット.*20 ビット/);
- assert.match(format.lines[1],/98 ビット.*100 ビット/);
+ assert.match(format.lines[0],/26個の印.*20個/);
+ assert.match(format.lines[1],/98個の印.*100個/);
 });
 
 test('7段階の選択と進行判定が一致し、記憶の行の依頼を終えると開く',()=>{

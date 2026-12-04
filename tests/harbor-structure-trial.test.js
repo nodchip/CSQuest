@@ -7,7 +7,7 @@ test('structure choices change order, repeated processing, and modeled lookup wo
  const correct=runHarborStructureTrial([4,1,3]);
  assert.equal(correct.ok,true);
  assert.match(correct.lines.at(-1),/受付順：A → B → C。荷物を探す操作：3回/);
- assert.match(correct.lines[2],/A は処理済み/);
+ assert.match(correct.lines[2],/Aはすでに受け付けたので、2回目の札は飛ばしました/);
  const stack=runHarborStructureTrial([0,1,3]);
  assert.equal(stack.ok,false);
  assert.match(stack.lines.at(-1),/受付順：C → A → B/);

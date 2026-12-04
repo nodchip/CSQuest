@@ -82,10 +82,13 @@ function testTotals({version,newLimit=false}){
  const examples=newLimit?[...manifestCases,['上限の10石の帳面',[10],10]]:manifestCases;
  const outputs=examples.map(([label,weights,expected])=> {
   const actual=compute(weights);
-  return [label,actual===expected,actual??'答えなし',expected];
+  return {label,actual,expected};
  });
- return [['合った試しの数',outputs.filter(([,passed])=>passed).length+' / '+outputs.length+'件'],
-  ['帳面、読んだ数、期待した数',outputs.map(([label,,actual,expected])=>label+' '+actual+' / '+expected).join('、')]];
+ return outputs.map(({label,actual,expected})=>[label,
+  actual===null?`合計を出せませんでした（この帳面の合計は${expected}石です）`:
+   actual===expected?`荷物の重さは合計${actual}石で、帳面と合っています`:
+    `道具が出した合計は${actual}石ですが、この帳面の合計は${expected}石です`,
+ ]);
 }
 const repeats = measurement('空の帳面は0、3石と4石を足すと7です。同じ二冊を修理前、直した後、書き方を整えた後に渡し、先に決めた答えが読めるか確かめよう。',
  [['version','調べる道具',labels(versions)]],testTotals,Object.keys(versions).map(version=>({version})));

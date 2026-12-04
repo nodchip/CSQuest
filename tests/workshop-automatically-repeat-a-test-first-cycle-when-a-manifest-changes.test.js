@@ -30,7 +30,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes";
- const trials=[[[["run"],"合った試しの数 1 / 2件"],[["version:fixed","run"],"合った試しの数 2 / 2件"],[["version:tidy","run"],"空の帳面 0 / 0"]],[[["run"],"合った試しの数 2 / 2件"],[["set:extra","run"],"上限の10石の帳面 10 / 10"]]];
+ const trials=[[[["run"],"合計を出せませんでした（この帳面の合計は0石です）"],[["version:fixed","run"],"荷物の重さは合計0石で、帳面と合っています"],[["version:tidy","run"],"空の帳面 荷物の重さは合計0石で、帳面と合っています"]],[[["run"],"荷物の重さは合計7石で、帳面と合っています"],[["set:extra","run"],"上限の10石の帳面 荷物の重さは合計10石で、帳面と合っています"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);

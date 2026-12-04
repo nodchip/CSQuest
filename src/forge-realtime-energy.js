@@ -6,9 +6,9 @@ import {realTimeModes,realTimeTrace} from './realtime-schedule.js';
 import {responseNext,responseStep,responseTrial} from './response-bound.js';
 
 export const realtimeKindCards=[
- '警告灯はハード、映像はソフト、平均が重要な検索は低遅延を目指す仕事',
- '警告灯はソフト、映像はハード、平均が重要な検索は低遅延を目指す仕事',
- '警告灯も映像も検索も、平均が短ければすべてハード',
+ '警告灯は毎回期限を守る。映像はたまの遅れを許し、検索は平均の待ち時間を短くする',
+ '警告灯はたまの遅れを許す。映像は毎回期限を守り、検索は平均の待ち時間を短くする',
+ '警告灯、映像、検索は、どれも平均の待ち時間が短ければよい',
 ];
 export const realtimeEvidenceCards=[
  '平均２刻の方法は最も速く、毎回３刻以内です',
@@ -16,7 +16,7 @@ export const realtimeEvidenceCards=[
  '平均２刻の方法は１回超過し、３刻ずつの方法は観察した４回では超過しません',
 ];
 export const realtimePolicyCards=['周期の短い A をいつも優先する','今待っている仕事のうち期限の早いものを優先する','どの仕事も時刻６になるまで手を付けない'];
-export const realtimeAdmissionCards=['優先順を変え、どの仕事もそのまま引き受ける','12刻に14刻ぶんの仕事があるので、負荷を減らしてから引き受ける','期限をすべて時刻12にそろえればそのまま動く'];
+export const realtimeAdmissionCards=['期限が近い仕事を先にして、両方を引き受ける','12刻では14刻分の作業を終えられない。作業を減らしてから引き受ける','最初のBの仕事を1刻遅らせて、両方を引き受ける'];
 export const realtimeDriftCards=['作業を終えるたびに３刻休む','最初の実行から、次の仕事が届くまで何もしない','時刻０を基準に、０、３、６刻の位置で始める'];
 export const realtimeResponseCards=['通常が２刻なら応答は４刻、通常が３刻なら６刻を超える','通常の仕事が２刻でも３刻でも、応答はその仕事の長さと同じ','急ぎの仕事は最初の１回だけ数え、通常が３刻でも５刻で終わる'];
 export const realtimeLockCards=['中くらいの仕事をさらに優先する','鍵を持つ仕事に、鍵を待つ急ぎの仕事の優先度を一時的に渡す','急ぎの仕事の順位を下げ、鍵が空くまで他の仕事をすべて先にする'];
@@ -105,7 +105,7 @@ export function runForgeAdmission(choice){
  const {window,requirements,total}=forgeWorkDemand();
  return {ok:choice[0]===1,lines:[
   '12刻に A が '+requirements[0]+' 刻、B が '+requirements[1]+' 刻必要です。',
-  '必要な作業は合計 '+total+' 刻。炉１つで使えるのは '+window+' 刻です。',
+  'AとBの作業を終えるには合計で'+total+'刻かかります。炉1つで使えるのは'+window+'刻です。',
   '同じ炉で両方を引き受ける前に、必要な仕事を減らすか、依頼の周期を変えて間を空けます。',
  ]};
 }

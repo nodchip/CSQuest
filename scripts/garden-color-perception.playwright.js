@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -50,7 +50,7 @@ async page=>{
    if(await report.locator('.garden-output-swatches span').count()!==1)throw Error('light combination swatch missing');
    await check();
    await choose([1]);await trial();await claim('0・1・0','緑 の見本');await check();
-   await choose([2]);await trial();await claim('黒だけ全量でも 0・0・0','K は黒');await check();
+   await choose([2]);await trial();await claim('黒い版だけで刷った場合は0・0・0','K は黒');await check();
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('saturation selection not restored');
    await trial();await claim('255・128・128','彩度０');

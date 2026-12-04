@@ -7,7 +7,7 @@ import {createTimerQueueLab,timerQueueAct} from './timer-queue-lab.js';
 export const firstResponseCards=['始めた仕事を終えてから、到着した順に進める','待っている仕事があれば１刻ごとに交代する','最後に届いた仕事を全ての仕事より優先し続ける'];
 export const shorterWorkCards=['始めた仕事を続け、次は短い仕事から選ぶ','新しく届いた仕事も含め、残り時間が最も短い仕事へ途中で交代できる','始めた仕事を続け、その後も先着順で進める'];
 export const feedbackQueueCards=['上の列で使った時間を、装置待ちの前後で合計する','装置待ちが終わるたびに、上の列で使った時間を０に戻す','新着も再開も下の列に置き、上の列は使わない'];
-export const fairnessCards=['急ぎの手紙の優先度を常に高く保つ','待ち時間に合わせて古い修理の優先度を上げる','１刻に必ず手紙も修理も１件ずつ終える'];
+export const fairnessCards=['手紙の列が空いてから、待っていた修理に手を付ける','待った刻数に応じて修理の札の優先度を上げる','手紙の優先度はそのままにして、古い手紙から先に扱う'];
 export const shareCards=['A を４刻、B を４刻','A を２刻、B を６刻','A を８刻、B を０刻'];
 export const timerOrderCards=['１つの時計をいちばん早い予定に設定し直す','そのまま時刻３の鐘が鳴るのを待つ','時刻７までの予定をまとめて一度だけ知らせる'];
 export const purposeCards=['優先度を期限の早さで決める','同じ時間ずつ順に交代する','短い仕事を最後に回す'];

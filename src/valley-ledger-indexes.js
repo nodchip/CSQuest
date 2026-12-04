@@ -14,7 +14,7 @@ export const leafStepsCards=[
 export const treeDeleteCards=[
  '葉が空なら案内を変えず、空の葉に他の札が来るのを待つ',
  '隣に余分な鍵があれば借りて境目を直す。余分がなければ結合して案内を直す',
- '隣の葉の札をすべて捨て、空いた葉も索引から外す',
+ '右の葉から鍵を借りる。右に鍵が1枚しかなくても借りる',
 ];
 export const staticBucketCards=[
  '満杯になった桶の札を新しい札で上書きする',
@@ -128,8 +128,8 @@ export function runTreeDeletion(choice){
  if(choice.length!==1)return needOne;
  const [index]=choice,borrow=repairLedgerLeaf(true),merge=repairLedgerLeaf(false);
  return {ok:index===1,lines:[
-  index===0?'空の葉を残すと、この模型で必要な最小１鍵を満たしません。':
-   index===2?'隣の葉の札まで捨てると、削除していない鍵も消えます。':'どちらの場合も、削除していない鍵を残します。',
+  index===0?'左の葉が空のままだと、葉に鍵を1枚以上置く決まりを守れません。':
+   index===2?'右に鍵20しかないときに借りると、今度は右の葉が空になります。':'どちらの場合も、削除していない鍵を残します。',
   '隣が ［20・30］ なら20を空の葉へ'+borrow.action+'。葉は ［'+borrow.leaves.map(keys=>keys.join('・')).join('］・［')+'］、新しい境目は '+borrow.separator+'。',
   '隣が ［20］ なら空の葉と'+merge.action+'。葉は ［'+merge.leaves[0].join('・')+'］、この２葉だけの根は不要になります。',
  ]};

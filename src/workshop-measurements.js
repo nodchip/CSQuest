@@ -38,7 +38,9 @@ export function changingConditions(scenes) {
       const readings = scene.measure(state.values);
       const labels = scene.fields.map(([name, , choices]) => choices[state.values[name]]);
       const result = readings.map(([label, value]) => label + ' ' + value).join('、');
-      return [{...state, trials: [...state.trials, state.values], readings}, labels.join('・') + ' → ' + result + '。'];
+      const message = labels.join('・') + ' → ' + result;
+      const summary = /[。！？]$/u.test(message) ? message : message + '。';
+      return [{...state, trials: [...state.trials, state.values], readings}, summary];
     },
     view(state, stage) {
       return [

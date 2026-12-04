@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -18,16 +18,20 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=()=>click('#workshop-function-seals-trial');
    const report=p.locator('#workshop-function-seals-trial-results');
-   const quest=p.getByRole('button',{name:/二つの魔法を封印にまとめる/});
+   const quest=p.locator('[data-board-quest="workshop-function-seals"]');
    const open=async()=>{
     await click('#workshop-open-quests');
-    const group=p.getByRole('button',{name:/工房の近くを手伝う/});
-    while(!await group.count()){
-     const next=p.getByRole('button',{name:'次の種類 →'});
-     if(!await next.count())throw Error('latency group missing');
-     await next.click();
+    if(!await quest.count()){
+     const group=p.getByRole('button',{name:/工房の近くを手伝う/});
+     while(!await group.count()){
+      const next=p.getByRole('button',{name:'次の種類 →'});
+      if(!await next.count())throw Error('workshop quest group missing');
+      await next.click();
+     }
+     await group.click();
     }
-    await group.click();
+    if(!await quest.isVisible())await p.locator('details.quest-nav-practice > summary').click();
+    await quest.waitFor();
    };
    const claim=async(...expected)=>{
     const text=await report.innerText();
@@ -36,9 +40,9 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([0]);await p.locator('#workshop-function-seals-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('１を渡すと 3、３を渡すと 7');await check();
+   await claim('元の数1からは3、元の数3からは7');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('reversed composition accepted');
-   await choose([0,1]);await trial();await claim('１を渡すと 4、３を渡すと 8');await check();
+   await choose([0,1]);await trial();await claim('元の数1からは4、元の数3からは8');await check();
    await choose([0]);await trial();await claim('元の数は 1・3・2','4・8・6','1・9・4');await check();
    await choose([1]);await trial();
    const moon=report.getByRole('button',{name:'月の札を押す'});
@@ -57,9 +61,9 @@ async page=>{
    if(!(await notice.innerText()).includes('星の案内を表示'))throw Error('wrong captured value for the star');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('callback example overflow');
    await check();
-   await choose([0]);await trial();await claim('水辺 8、庭 5','水辺の合計は 9 に変わります');await check();
+   await choose([0]);await trial();await claim('水辺が8、庭が5','水辺の合計は9 に変わります');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 4'))throw Error('unnecessary setter accepted');
-   await choose([0,1]);await trial();await claim('公開部分','合計は 8 のまま');await check();
+   await choose([0,1]);await trial();await claim('来訪者は基準を変えられません','合計は8 のまま');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('高階関数'))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

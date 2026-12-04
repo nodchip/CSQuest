@@ -33,7 +33,7 @@ function select(choices,answer,describe){
   choices,answer,
   run(selection){
    if(selection.length!==1||choices[selection[0]]===undefined){
-    return {ok:false,lines:['試す札を１枚選びましょう。']};
+    return {ok:false,lines:['試す手順を1つ選びましょう。']};
    }
    return {ok:selection[0]===answer,...describe(selection[0])};
   },
@@ -42,20 +42,20 @@ function select(choices,answer,describe){
 
 export const functionSealTrials={
  compose:select([
-  '先に２倍、次に１を足す。二つの作業をその順に行う封印を返す',
-  '先に１を足し、次に２倍する封印を返す',
-  '受け取った作業を使わず、最初に選んだ一つの数だけを返す',
+  '先に2倍し、次に1を足す手順を残す',
+  '先に1を足し、次に2倍する手順を残す',
+  '最初の数1で計算し、その結果の4を答えとして残す',
  ],1,index=>{
   const make=[composeOperations(double,increment),composeOperations(increment,double),()=>4];
   return {lines:[
-   '選んだ封印に１を渡すと '+make[index](1)+'、３を渡すと '+make[index](3)+' です。',
-   '関数を二つ受け取って、後から数を渡せる新しい関数を返します。「１を足す」を先にすると、足した１も２倍になります。',
+   '選んだ手順を使うと、元の数1からは'+make[index](1)+'、元の数3からは'+make[index](3)+' です。',
+   '手順として残しておくと、あとから別の数にも使えます。',
   ]};
  }),
  reuse:select([
-  '「１を足してから２倍」を渡し、すべての数に同じ順に適用する',
-  '二つのうち、最初に登録した作業だけを各数に呼ぶ',
-  '前の数を変えた結果を次の入力として使い、同じ数を順に変える',
+  '元の数それぞれに「1を足してから2倍」する手順を使う',
+  '元の数それぞれに「1を足す」操作だけを行う',
+  '最初の数を変え、その結果を次の計算の元の数にする',
  ],0,index=>{
   const amounts=[1,3,2];
   const composed=composeOperations(increment,double);
@@ -67,30 +67,30 @@ export const functionSealTrials={
   const result=amounts.map(transforms[index]);
   return {lines:[
    '元の数は '+amounts.join('・')+'。選んだ処理で出る数は '+result.join('・')+' です。',
-   '列の変換は、受け取った一つの関数を、元の各要素へそれぞれ呼びます。関数を替えれば同じ列処理を使い回せます。',
-   'たとえば「２乗」を渡すと '+amounts.map(square).join('・')+' になります。',
+   '使う手順を入れ替えると、元の数を変えずに別の計算を試せます。',
+   'たとえば「元の数を2乗する」手順を使うと、'+amounts.map(square).join('・')+' になります。',
   ]};
  }),
  register:select([
-  '登録のときに案内を一度実行し、その結果の文字だけ各札に置く',
-  '押されたら読む関数は作るが、各関数は同じ一つの名前欄を使う',
-  '各札に、その札の名前を覚えた関数を登録する。札が押されてから呼ぶ',
+  '登録のときに案内を一度出し、その文字だけを札に書いておく',
+  '押したら案内を出す手順を登録し、全ての札で同じ名前欄を見る',
+  'それぞれの札に、その札の名前で案内を出す手順を登録する',
  ],2,index=>{
   const mode=['immediate','shared','separate'][index];
   const handlers=createSignHandlers(mode);
   return {
    lines:[
-    '月・星・太陽を順に登録してから押すと、'+callbackOrder.map(sign=>readSign(handlers,sign)??'呼ぶ関数がない').join('・')+' と表示されます。',
-    '登録は仕事の関数を保存する操作です。札が押された知らせを受けて、そのとき保存されている関数を呼びます。',
-    '一つの名前欄を共有すると、後で登録した名前が他の札にも表示されます。',
+    '月・星・太陽を順に登録してから押すと、'+callbackOrder.map(sign=>readSign(handlers,sign)??'案内が出ない').join('・')+' と表示されます。',
+    '手順を登録した札は、押したときに案内を出します。',
+    '全ての札が同じ名前欄を見ると、最後に書いた名前がどの札にも表示されます。',
    ],
-   plot:{mode,caption:'実際に札を押して、登録した関数を呼ぶ見本'},
+   plot:{mode,caption:'登録後の案内札'},
   };
  }),
  boundary:select([
-  '工房の中の基準も、案内を返す関数も、どちらも外へ公開する',
-  '必要な集計を返す関数だけを外へ公開し、基準は作った関数の中に保つ',
-  '基準も操作も外へ出さない。外から注文されたときは常に０を返す',
+  '来訪者が合計を聞き、数える基準も変えられるようにする',
+  '来訪者は合計を聞ける。数える基準は窓口ごとに保つ',
+  '基準は窓口に置き、来訪者にはどの束でも合計0と答える',
  ],1,index=>{
   const mode=['editable','public-operation','fixed-answer'][index];
   const market=createSealModule(3,mode),garden=createSealModule(5,mode);
@@ -99,10 +99,10 @@ export const functionSealTrials={
   if(market.rewrite)market.rewrite(0);
   const second=market.summarize(values);
   return {lines:[
-   '水辺の窓口の基準は３、庭の窓口は５。３・１・５を渡すと、初めの合計は水辺 '+first+'、庭 '+garden.summarize(values)+' です。',
-   market.rewrite?'公開していた変更操作を使うと、水辺の合計は '+second+' に変わります。':
-    '外へ出した操作から基準は直接変更できません。水辺の合計は '+second+' のままです。',
-   '窓口を作るたび、そこで使う基準を控えておきます。この見本で外から頼めるのは「合計を受け取る」だけです。',
+   '水辺は3以上、庭は5以上の束を数えます。3、1、5の束を持ち込むと、最初の合計は水辺が'+first+'、庭が'+garden.summarize(values)+' です。',
+   market.rewrite?'来訪者が基準を0に変えると、水辺の合計は'+second+' に変わります。':
+    '来訪者は基準を変えられません。水辺の合計は'+second+' のままです。',
+   '窓口ごとの基準で数え、来訪者には合計を伝える窓口を作りましょう。',
   ]};
  }),
 };
@@ -125,7 +125,7 @@ export function drawSealCallbacks(report,plot){
   button.textContent=callbackSigns[sign]+'の札を押す';
   button.onclick=()=>{
    const value=readSign(handlers,sign);
-   status.textContent=callbackSigns[sign]+'の札。'+(value===null?'呼ぶ関数がありません。':value+'の案内を表示しました。');
+   status.textContent=callbackSigns[sign]+'の札。'+(value===null?'押しても案内が出ません。':value+'の案内を表示しました。');
   };
   actions.append(button);
  }

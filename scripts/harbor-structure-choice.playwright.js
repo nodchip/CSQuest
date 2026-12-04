@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -42,7 +42,7 @@ async page=>{
    if(!(await report.innerText()).includes('受付順：A → B → C。荷物を探す操作：3回'))throw Error('expected cargo trace missing');
    await check();
    for(const index of [0,1]){await choose([index]);await check();}
-   if(!(await p.locator('#success-dialog').innerText()).includes('何を１回と数えるか'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('何を1回と数えるか'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

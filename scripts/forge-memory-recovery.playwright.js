@@ -57,7 +57,7 @@ async page=>{
    await choose([2,1]);await trial();await claim('別の装置にあった検査済みの版 2','灯の油は7本');await check();
    await choose([1]);await trial();await claim('AAAAABBCCD に戻せます','18 ビット','20 ビット');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('bit report overflow');
-   await check();await choose([0]);await trial();await claim('26 ビット','98 ビット','100 ビット');await check();
+   await check();await choose([0]);await trial();await claim('26個の印','98個の印','100個');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('誤り訂正符号'))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

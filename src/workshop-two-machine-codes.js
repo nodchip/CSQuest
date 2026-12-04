@@ -19,7 +19,7 @@ const paths={
 };
 const linked={
  caption:'別々に用意した部品がつながったときの照合',
- columns:['入力','進む経路','期待値と実行結果'],
+ columns:['入力','進む経路','つないだ部品が返す数'],
  rows:[-1,0,4].map(value=>[String(value),value>0?'3を足す':'0を返す',String(value>0?value+3:0)]),
 };
 function step(choices,answer,feedback,plot){
@@ -50,7 +50,7 @@ export const workshopTwoMachineCodesTrials={
  linked:step([
   '呼出し名 shift を対応する部品につなぎ、−1・0・4で0・0・7になるか確かめます。',
   '呼出し名が未解決でも、実行を始めれば機械が同じ計算を作ります。',
-  '同じ名前の部品なら、中身が違っても期待値を確かめる必要はありません。',
+  '部品の名前が合えば、中身が違っても返す数を調べず使います。',
  ],0,[
   '名前を見つけることと、つないだ部品が意図した結果を返すことを確かめられました。',
   '必要な定義がなければ、通常のリンクで呼出しを解決できません。',

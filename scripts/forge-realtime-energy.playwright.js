@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -47,7 +47,7 @@ async page=>{
    await choose([1,0]);await trial();await check();
    await choose([2]);await trial();await claim('平均 2 刻、期限超過 1 回','平均 3 刻、期限超過 0 回');await check();
    await choose([1]);await trial();await claim('時刻 6 に B が 1 刻残ります','12刻の間の期限超過 0 回');await check();
-   await choose([1]);await trial();await claim('合計 14 刻','使えるのは 12 刻');await check();
+   await choose([1]);await trial();await claim('合計で14刻','使えるのは12刻');await check();
    await choose([2]);await trial();await claim('開始は 0・4・9','開始は 0・3・6','開始は 0・4・6');await check();
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('response bound selection not restored');

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {newEntrances} from '../src/new-entrances.js';
 import {fourQuests} from '../src/four-regions.js';
+import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {runArchiveStyleTrial} from '../src/archive-style-trial.js';
 import {runGateLedgerPolicy} from '../src/gate-ledger-policy.js';
 import {runDataKinds,runNestedSchema} from '../src/valley-document-model.js';
@@ -48,6 +49,12 @@ test('grouped questions assign each option and state how many answers belong in 
    }
   }
  }
+});
+
+test('experiment summaries end in a single punctuation mark',()=>{
+ const result=replayWorkshopExperiment('workshop-program-tools',0,['tool:copy','run']);
+ assert.match(result.observations.at(-1),/数を一つ返す。$/u);
+ assert.doesNotMatch(result.observations.at(-1),/。{2,}/u);
 });
 
 test('revised trials describe what happened without raw test output',()=>{

@@ -3,10 +3,10 @@ export const form=/^(lamp|reserve) = (lamp|reserve) \+ \d+$/;
 const syntax={
  caption:'決めた文の形に合うかを調べる',
  columns:['札に書いた文字','代入の構文に合うか','調べたこと'],
- rows:syntaxChoices.map(text=>[text,form.test(text)?'合う':'合わない','箱の値はまだ変えない']),
+ rows:syntaxChoices.map(text=>[text,form.test(text)?'合う':'合わない','黒板の数はまだ変えない']),
 };
 export const environment={lamp:'A',reserve:'B',shared:'A'};
-const below=['今の値に1を足す','求めた値を箱に記録する','名前から箱を探して今の値を読む'];
+const below=['読んだ数に1を足す','計算した数を同じ黒板に書く','名前から黒板を探し、今の数を読む'];
 function applyAssignment(selected){
  const memory={A:3,B:8};
  let address,oldValue,result;
@@ -20,22 +20,22 @@ function applyAssignment(selected){
   }else if(action===1&&result!==undefined){
    memory[address]=result;
   }else{
-   return {ok:false,lines:['読む、値を求める、書くの順が必要です。'],plot:assignment(rows)};
+   return {ok:false,lines:['まず黒板の数を読み、1を足してから、答えを同じ黒板に書きます。'],plot:assignment(rows)};
   }
   rows.push([below[action],String(memory.A),String(memory.B)]);
  }
  const ok=selected.length===3&&selected.join(',')==='2,0,1';
- return {ok,lines:[ok?'同じ箱を参照するsharedからも4を読めます。':'三つの操作を順に行います。'],plot:assignment(rows)};
+ return {ok,lines:[ok?'「shared」も同じ黒板を使うので、4を読みます。':'3つの操作を順に選びましょう。'],plot:assignment(rows)};
 }
 function assignment(rows){
- return {caption:'名前は箱を指し、記憶の箱が値を持つ',columns:['実行内容','箱 A','箱 B'],rows};
+ return {caption:'名前から使う黒板を探す',columns:['実行内容','黒板 A','黒板 B'],rows};
 }
 const environments={
- caption:'同じ名前でも、別の環境に入ると指し先が変わる場合',
- columns:['場面','名前の指し先','読む値'],
+ caption:'部屋が変わると、同じ名前で使う黒板が変わる',
+ columns:['場面','名前の指し先','読む数'],
  rows:[
-  ['名前 lamp と shared が箱 A を指す','どちらも A','代入の後は両方とも4'],
-  ['内側の環境で lamp を箱 B へ結び付ける','lamp は B、shared は A','lamp は8、shared は4'],
+  ['名前 lamp と shared が黒板 A を指す','どちらも A','代入の後は両方とも4'],
+  ['別の部屋では lamp が黒板Bを指す','lamp は B、shared は A','lamp は8、shared は4'],
  ],
 };
 export function countdown(initial){
@@ -61,19 +61,19 @@ function step(choices,answer,feedback,plot){
 }
 export const workshopRulesAndStorageTrials={
  syntax:step(syntaxChoices,0,[
-  '文の形と、箱をどう変えるかを分けられました。',
+  '文の形と、黒板をどう変えるかを分けられました。',
   '代入の文には、書込み先と代入を表す印が必要です。',
   'この文の形では、足す式の左にも値が必要です。',
  ],syntax),
  allocation:{choices:below,answer:[2,0,1],run:applyAssignment},
  environments:step([
-  'lampは名前が同じなので、どの環境でも必ず4を読みます。',
-  '内側のlampは箱Bから8を読み、sharedは箱Aから4を読みます。',
-  '内側の名前を変えると、箱Aと箱Bの記憶の値は両方0になります。',
+  '名前が同じ「lamp」は、どちらの部屋でも4を読みます。',
+  '別の部屋では「lamp」が黒板Bから8を、「shared」が黒板Aから4を読みます。',
+  '別の部屋に入ると、黒板Aも黒板Bも数が0になります。',
  ],1,[
   '名前の見た目だけで決めず、今の環境で指した先を調べます。',
-  'どの箱を読むかを環境で求め、箱の値を記憶から読めました。',
-  '名前と箱の結び付きを変えても、箱に書いた数字はそのままです。',
+  'その部屋で使う黒板を探し、書いてある数を読みます。',
+  '名前と黒板の結び付きを変えても、黒板に書いた数字はそのままです。',
  ],environments),
  loops:step([
   '条件を一度だけ調べて、2から一度引いたら終了します。',
