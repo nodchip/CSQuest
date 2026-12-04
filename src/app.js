@@ -6048,7 +6048,28 @@ function recoveryLab(){
  }else if(p.stage<=5){body=`<p>別の例では、控えは ${labels(trusted)}、届いた札は ${labels(twoErrors)} です。二枚が変わっています。</p>${buttons(twoErrors,false)}${p.stage===4?'<button data-recovery="inspect" class="primary">点灯数を検査する</button>':'<p>届いた札は点灯2枚で偶数なので規則に合いますが、控えとは違います。検査が偶数でも、必ず正しいと言えるでしょうか？</p><div class="actions"><button data-recovery="certain">必ず正しい</button><button data-recovery="uncertain">正しいとは限らない</button></div>'}`;
  }else body='<p>規則違反を見つけて利用を保留した後、信頼できる控えに合わせて訂正し、両方を再確認してから利用を再開しました。この例の復旧は利用の再開を指します。実際には控えから戻す作業を復旧と呼ぶこともあります。</p><p>偶数の検査だけでは誤りの場所を特定できず、二枚が変わると見逃すことがあります。この模型は控えが正しい前提で、実際の故障の再発防止や安全性を保証しません。</p>';
  app.innerHTML=questActivityLayout({title:`灯りの知らせを立て直す`,speech:`${dialogue('toma','灯りの知らせを読む前に確かめて、必要なら立て直したいんだ。手伝っておくれ。')}`,goal:`異常を見つけて立て直し、検査の限界を確かめる`,body:`<p>進み具合：${p.stage} / 6</p><p id="recovery-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札と規則を確かめましょう。'}</p>${body}${p.done?'<button id="recovery-restart">もう一度試す</button>':''}${warning()}<p><button id="recovery-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"recovery-success",title:`灯りの知らせを立て直す`,lesson:"障害から復旧するときは、異常を見つけ、使える状態に戻し、その後の動作を確かめます。検査項目に含まれない問題は見つからないことがあります。",body:`${dialogue('toma','知らせを確かめ、安心して使い直せるようになったよ。ありがとう。')}${dialogue('nono','検査に通っても、別の確かめ方が必要なこともあるんだね。')}<button id="recovery-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRecovery(next);if(!value){const status=app.querySelector('#recovery-status');status.textContent=p.stage===1?'規則違反の知らせは、利用を保留しましょう。':p.stage===2?'控えとの完全一致と、点灯数が偶数であることの両方を確かめましょう。':p.stage===5?'二枚が変わった場合の届いた札と控えを見比べましょう。':'今の段階を確かめましょう。';status.focus();return;}recordQuestProgress('windmill-recovery',{recoveryHistory:next},value.done);recoveryLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#recovery-status');status.textContent=action.startsWith('flip:')?`${Number(action.slice(5))+1}枚目を${value.lamps[Number(action.slice(5))]?'点灯':'消灯'}にしました。`:action==='inspect'?(p.stage===0?'点灯1枚、奇数で規則違反です。':'点灯2枚で偶数ですが、控えとは異なります。'):action==='hold'?'知らせの利用を保留しました。':action==='verify'?'控えとの一致と偶数を確認しました。':'利用を再開しました。';status.focus();}};
+ const status=app.querySelector('#recovery-status');
+ if(p.done)addInlineCompletionReview('控えと違う札を二枚にすると、一枚の点灯と一枚の消灯が入れ替わり、点灯数は2枚のままです。点灯数だけではこの違いを見つけられないので、控えの一枚ずつと比べます。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayRecovery(next);
+  if(!value){
+   if(p.stage===1)status.textContent='点灯は1枚で規則違反です。このまま使うと誤った知らせを配る恐れがあるので、控えを調べるまで利用を保留します。';
+   else if(p.stage===2){
+    const positions=p.lamps.flatMap((on,index)=>on===trusted[index]?[]:[`${index+1}枚目`]);
+    status.textContent=`点灯は${p.lamps.filter(Boolean).length}枚です。控えとは${positions.join('と')}が違います。偶数かどうかだけでなく、すべての札を控えと完全一致させます。`;
+   }else status.textContent='点灯数は控えと同じ2枚でも、届いた一枚目は消灯、二枚目は点灯に変わっています。数の検査に通ることだけでは正しさを決められません。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress('windmill-recovery',{recoveryHistory:next},value.done);recoveryLab();
+  if(value.done)focusCompletionReview();
+  else{
+   const nextStatus=app.querySelector('#recovery-status');
+   nextStatus.textContent=action.startsWith('flip:')?`${Number(action.slice(5))+1}枚目を${value.lamps[Number(action.slice(5))]?'点灯':'消灯'}にしました。`:
+    action==='inspect'?(p.stage===0?'点灯1枚、奇数で規則違反です。':'点灯2枚で偶数ですが、控えとは異なります。'):
+    action==='hold'?'知らせの利用を保留しました。':action==='verify'?'控えと一枚ずつ一致し、点灯2枚で偶数です。':'控えと同じ知らせを利用できるようにしました。';
+   nextStatus.focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-recovery]').forEach(b=>b.onclick=()=>act(b.dataset.recovery));app.querySelector('#recovery-restart')?.addEventListener('click',()=>{state.recoveryHistory=[];recordQuestProgress();recoveryLab();app.querySelector('#recovery-status').focus();});app.querySelector('#recovery-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#recovery-back').onclick=()=>show('mid-windmill');
 }
 function reliabilityLab(pipeline){
@@ -6063,8 +6084,54 @@ function reliabilityLab(pipeline){
   else body='<p>三枚のうち最大一枚だけが変わるという条件なら、多数の色から元の色を決められます。二枚が同じ誤りになる可能性があれば、多数決だけでは保証できません。この模型だけで、すべての故障や訂正方式を扱ったわけではありません。</p>';
  }
  const summaries=pipeline?p.results.map((r,i)=>`${i+1}つ目：全体 ${r.ticks.length}刻、最初の荷物が終わるまで ${r.first}刻。`):p.results.map((r,i)=>`${i+1}組目：${r.copies[0]==='red'?'赤':'青'}にそろえた。`),total=pipeline?pipelineCases.length:4;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('toma',pipeline?'二つの台で荷物を準備する。仕事の進め方を一緒に試そう。':'知らせの控えを三枚作ったが、一枚だけ色が変わることがある。調べておくれ。')}`,goal:`${pipeline?'三つの進め方を比べる':'三組の控えと条件を確かめる'}`,body:`<p>進み具合：${p.scene} / ${total}</p><p id="reliability-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'状態を見て試しましょう。'}</p>${summaries.length?`<h3>これまでの結果</h3><ul>${summaries.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${body}${p.done?'<button id="reliability-restart">もう一度試す</button>':''}${warning()}<p><button id="reliability-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"reliability-success",title:`${title}`,lesson:"同じ作業を複数の方法や記録で確かめると、失敗の見つけ方やその後の処理を比べられます。何を成功とするかは、照合する値や処理順の条件で決まります。",body:`<p>${summaries.at(-1)}</p>${dialogue('toma','丁寧に調べてくれて助かったよ。')}${dialogue('nono','条件を確かめると違いが分かるんだね。')}<button id="reliability-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=pipeline?replayPipeline(next):replayCopies(next);if(!value){const status=app.querySelector('#reliability-status');if(pipeline){const s=p.state;status.textContent=action==='check'?`確認済みは${s.finished.length}個、経過は${s.ticks.length}刻です。目標と違うときは最初から試せます。`:!s.choice.A&&!s.choice.B?'少なくとも一つの台に荷物を選びましょう。':s.choice.A&&s.prepared.includes(s.choice.A)?'準備台には、まだ準備していない荷物を選びましょう。':'確認台には前の刻までに準備済みで、まだ確認していない荷物を選びます。';}else status.textContent=p.scene===3?'二枚が変わる例で、多数の色と元の色を比べましょう。':'元は三枚とも同じ色で、変わったのは最大一枚です。最初の三枚を比べましょう。';status.focus();return;}recordQuestProgress(place,{[key]:next},value.done);reliabilityLab(pipeline);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#reliability-status');if(action==='check')status.textContent='確かめられました。次の場面へ進みましょう。';else if(action==='tick')status.textContent=`1刻進めました。経過は${value.state.ticks.length}刻です。`;else if(action==='reset')status.textContent='この場面を最初に戻しました。';else if(action.startsWith('flip:'))status.textContent=`${Number(action.slice(5))+1}枚目を${value.copies[Number(action.slice(5))]==='red'?'赤':'青'}にしました。`;else status.textContent='次の刻の作業を選びました。';status.focus();}};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('toma',pipeline?'二つの台で荷物を準備する。仕事の進め方を一緒に試そう。':'知らせの控えを三枚作ったが、一枚だけ色が変わることがある。調べておくれ。')}`,goal:`${pipeline?'三つの進め方を比べる':'三組の控えと条件を確かめる'}`,body:`<p>進み具合：${p.scene} / ${total}</p>${summaries.length?`<h3>これまでの結果</h3><ul>${summaries.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${body}<p id="reliability-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':''}</p>${p.done?'<button id="reliability-restart">もう一度試す</button>':''}${warning()}<p><button id="reliability-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"reliability-success",title:`${title}`,lesson:pipeline?'パイプラインは、別々の工程で異なる仕事を同時に進めます。最初の荷物には全工程が必要ですが、複数個を続けて処理する時間を短くできます。':'多数決で訂正する仕組みは、記録の過半数が正しいことを前提にします。控えが3枚なら1枚の誤りに耐えますが、2枚が同じ誤りを持つ場合は正しさを保証できません。',body:`<p>${summaries.at(-1)}</p>${dialogue('toma','丁寧に調べてくれて助かったよ。')}${dialogue('nono','条件を確かめると違いが分かるんだね。')}<button id="reliability-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#reliability-status'),colorName=color=>color==='red'?'赤':'青';
+ const majority=()=>copyScenes[p.scene].filter(color=>color==='red').length>=2?'red':'blue';
+ const pipelineReason=[
+  '三つの荷物を一つずつ用意して確認すると、それぞれ2刻かかり、3個で6刻です。最初の荷物が終わるのは2刻目です。',
+  '1刻目に準備した荷物を2刻目に確認しながら、準備台は次の荷物を扱えます。最初の荷物が終わるのは同じ2刻目ですが、3個全体は4刻で終わります。',
+  '荷物が一つだけなら、準備が終わるまで確認台は待ち、確認中に準備できる別の荷物もありません。そのため1刻ずつ、合計2刻かかります。',
+ ];
+ if(p.done)addInlineCompletionReview(pipeline?
+  '荷物が三つあると、準備と確認を重ねて全体を6刻から4刻に短くできます。最初の荷物も、荷物が一つしかない場合も、準備と確認の両方が必要なので2刻かかります。':
+  '元が赤でも、二枚が青に変わると青が多数になります。三枚のうち誤りが一枚までなら正しい二枚が残りますが、二枚まで変わると多数の色を元とは決められません。',status);
+ const act=action=>{
+  const next=[...history,action],value=pipeline?replayPipeline(next):replayCopies(next);
+  if(!value){
+   if(pipeline){
+    const s=p.state,{A,B}=s.choice,task=pipelineCases[p.scene];
+    if(action==='check')status.textContent=s.finished.length<task.count?
+     `確認済みは${s.finished.length}個です。まだ ${Array.from({length:task.count},(_,i)=>i+1).filter(n=>!s.finished.includes(n)).map(n=>`荷物${n}`).join('と')} の確認が残っています。`:
+     `全部終わりましたが、${task.target}刻が目標の場面で${s.ticks.length}刻かかりました。二つの台を使う時刻を考えてやり直せます。`;
+    else if(!A&&!B)status.textContent='両方の台が休みなので留まります。どちらかの台で扱う荷物を選んでください。';
+    else if(A&&s.prepared.includes(A))status.textContent=`荷物${A}はもう準備済みです。準備台にはまだ準備していない荷物を選びます。`;
+    else if(s.finished.includes(B))status.textContent=`荷物${B}はすでに確認済みです。確認台にはまだ確認していない荷物を選びます。`;
+    else status.textContent=`荷物${B}は前の刻までに準備済みではありません。同じ刻に準備を始めても、その刻には確認できません。`;
+   }else if(p.scene===3)status.textContent='青が二枚で多数ですが、元は赤です。二枚に同じ誤りが起きた場合は、多数の色が元の色とは限りません。';
+   else {
+    const expected=majority(),remaining=p.copies.flatMap((color,index)=>color===expected?[]:[`${index+1}枚目`]);
+    status.textContent=`最初の三枚で多かったのは${colorName(expected)}です。変わった控えは最大一枚なので、この色を元として、${remaining.join('と')}を${colorName(expected)}にそろえます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(place,{[key]:next},value.done);reliabilityLab(pipeline);
+   if(value.done){focusCompletionReview();return;}
+   const nextStatus=app.querySelector('#reliability-status');
+   if(action==='tick')nextStatus.textContent=`1刻進めました。経過は${value.state.ticks.length}刻です。`;
+   else if(action==='reset')nextStatus.textContent='この場面を最初に戻しました。';
+   else if(action.startsWith('flip:'))nextStatus.textContent=`${Number(action.slice(5))+1}枚目を${colorName(value.copies[Number(action.slice(5))])}にしました。`;
+   else if(action!=='check')nextStatus.textContent='次の刻の作業を選びました。';
+   nextStatus.focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   const explanation=pipeline?pipelineReason[p.scene]:
+    `最初の三枚には${colorName(majority())}が${copyScenes[p.scene].filter(color=>color===majority()).length}枚ありました。誤りは一枚までなので、多かった色にそろえると元の知らせに戻ります。`;
+   app.querySelectorAll('[data-reliability]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:explanation,anchor:status,label:'次の場面へ',advance});
+   button.id='reliability-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-reliability]').forEach(b=>b.onclick=()=>act(b.dataset.reliability));app.querySelector('#reliability-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();reliabilityLab(pipeline);app.querySelector('#reliability-status').focus();});app.querySelector('#reliability-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#reliability-back').onclick=()=>show('mid-windmill');
 }
 function regressionLab(){
