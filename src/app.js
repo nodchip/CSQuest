@@ -3470,7 +3470,48 @@ function countingLab(kind){
   body=`<p>${c.marks}個の印を ${c.boxes}個の箱へ配ります。印はそれぞれ必ず一つの箱に入れ、空の箱があっても構いません。${c.guaranteed?'好きなように全部配り、同じ箱に複数入ることを確かめましょう。':'同じ箱に二つ以上入らない配置を一つ作り、「必ず重なる」とは言えないことを示しましょう。'}</p><p>次に配る印：${p.assignment.length<c.marks?`${p.assignment.length+1}番`:'すべて配りました'}。</p><div class="actions">${Array.from({length:c.boxes},(_,i)=>`<button data-counting-action="put:${i}" ${p.assignment.length>=c.marks?'disabled':''}>箱${i+1}へ入れる</button>`).join('')}</div><p>${Array.from({length:c.boxes},(_,i)=>`箱${i+1}：${p.assignment.filter(x=>x===i).length}個`).join('、')}。</p><p>${p.assignment.length===c.marks?(overlap?'同じ箱に二つ以上入りました。':'どの箱にも二つ以上入っていません。'):'まだ配り終わっていません。'}</p><p>箱に一個ずつしか入らないなら、全部で最大 ${c.boxes} 個です。それより多い印を全部入れれば、必ずどこかに二個以上入ります。これを鳩の巣原理といいます。一つの重なった配置だけでは「必ず」の証明にはなりません。</p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','旅の準備にどんな選び方があるか、一緒に調べよう。')}`,goal:`${kind==='gear'?'組み合わせと便を重複なくすべて並べる':kind==='roles'?'役割がある場合とない場合を数える':'箱に印を配り、重なりを確かめる'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p>${p.done?'<p>すべての場面を確かめました。</p>':`${body}${kind!=='pigeon'?`<p>選んだ数：${p.selected.length} 通り。</p>`:''}<button data-counting-action="check" class="primary">選び方を確かめる</button>`}<p id="counting-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'一つずつ確かめましょう。'}</p>${p.done?'<button id="counting-restart">もう一度試す</button>':'<button data-counting-action="reset">この場面を最初から</button>'}${warning()}<p><button id="counting-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"counting-success",title:`${title}`,lesson:"組合せでは選ぶ順番を区別せず、役割が異なる割り当てでは区別します。箱より多くの印を配れば、二つ以上の印が入る箱が必ずできます。",body:`${dialogue('ren','選び方が分かったよ。ありがとう！')}<button id="counting-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayCounting(kind,next);if(!value){const status=app.querySelector('#counting-status');status.textContent=kind==='pigeon'?'印をすべて配り、重ならない配置が必要な場面では一箱ずつにしましょう。':'同じ選び方や同じ人を重ねず、まだ並べていない選び方を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);countingLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#counting-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':'選んだ内容を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#counting-status');
+ const total=kind==='gear'?(c.mode==='product'?c.a*c.b:c.a+c.b):kind==='roles'?c.n*(c.n-1)/(c.ordered?1:2):c.marks;
+ const roundReason=()=>{
+  if(kind==='gear')return c.mode==='product'?
+   `帽子を一つ選ぶごとに外套を${c.b}通り選べます。帽子が${c.a}種類なので、帽子と外套の組は重ならず${total}通りです。`:
+   `旅立つ便は一つで、船の${c.a}便と馬車の${c.b}便は重なりません。どちらを選ぶ場合も数えるので、合わせて${total}通りです。`;
+  if(kind==='roles')return c.ordered?`案内役を${c.n}人から選ぶと、同じ人は記録役にならないので残りは${c.n-1}人です。役を入れ替えると別の組になるため${total}通りあります。`:
+   `順に選ぶと同じ二人を前後入れ替えて二度数えます。役がない場合は一組で数えるため、${c.n*(c.n-1)}通りの半分の${total}通りです。`;
+  return c.guaranteed?`どの箱にも1個ずつなら、${c.boxes}箱には最大${c.boxes}個しか入りません。${c.marks}個を入れ終えるには、どこかの箱に2個目が必要です。`:
+   `${c.marks}個を別々の箱に一つずつ入れられました。少なくともこの配置なら重ならないため、いつも重なるとは言えません。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='gear'?
+  '帽子と外套は一つずつ両方選ぶので、帽子ごとの外套の数を掛けます。船か馬車の便を一つだけ選ぶときは、どの船便も馬車便とは別なので数を足します。':
+  kind==='roles'?'役が異なると、同じ二人でも案内役と記録役を替えると別の仕事になります。役がない場合は、その二通りを一つの組にまとめるので半分になります。':
+  '箱より印が多ければ、一箱一個では数が足りず、必ず重なります。箱と印が同じ数なら一箱ずつ入れる配置があるので、重ならない場合も作れます。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayCounting(kind,next);
+  if(!value){
+   if(kind==='pigeon'){
+    const remaining=c.marks-p.assignment.length;
+    const overlap=p.assignment.find((box,i)=>p.assignment.indexOf(box)!==i);
+    status.textContent=remaining?`まだ印が${remaining}個残っています。全部入れた配置で確かめます。`:
+     `箱${overlap+1}に印が重なっています。この場面では重ならない配置を探すので、やり直して一箱ずつ別に入れてください。`;
+   }else if(action==='check')status.textContent=`全部で${total}通りあります。これまでに選んだのは${p.selected.length}通りなので、残り${total-p.selected.length}通りがまだありません。`;
+   else if(kind==='roles'){
+    const [,a,b]=action.split(':').map(Number);
+    status.textContent=a===b?`${person(a)}を二回選ぶと、違う二人になりません。もう一人は別の人を選びます。`:
+     `${person(a)}と${person(b)}の組はもう選びました。${c.ordered?'役割も同じです。':'二人を選ぶ順を逆にしても同じ組です。'}`;
+   }else status.textContent='その選び方はもう記録しています。もう一度数えると、同じ便や同じ服の組が2通りになってしまいます。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);countingLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#counting-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-counting-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:roundReason(),anchor:status,label:'次の場面へ',advance});
+   button.id='counting-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-counting-action]').forEach(button=>button.onclick=()=>act(button.dataset.countingAction));app.querySelector('#counting-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();countingLab(kind);app.querySelector('#counting-status').focus({preventScroll:true});});app.querySelector('#counting-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#counting-back').onclick=()=>show('harbor');
 }
 function expressionLab(kind){
@@ -4101,7 +4142,52 @@ function deadlockLab(kind){
   const c=deadlockCases[kind][index],tools=[...new Set([...c.A,...c.B])];body=`<p>アオとボウが港で仕事をします。道具はどれも一つずつしかありません。</p><ul><li>アオが借りる順：${names(c.A)}</li><li>ボウが借りる順：${names(c.B)}</li><li>全部そろった人は仕事を終え、まとめて返します。</li><li>道具が使用中なら待ちます。返ってきたら、もう一度借りてください。</li></ul><p>仕事の途中で道具を返すことはありません。</p><p>${kind==='cycle'&&index===0?'アオが灯り、ボウが台車を持ち、互いの道具を要求する状態を作りましょう。':kind==='cycle'?'今度は同じ順です。先に一人が借り、もう一人が待つ場面を作ってから、二人とも仕事を終えましょう。':'同じ順で借ります。一人が最初の道具を持つ間にもう一人を待たせ、その後は返された道具を借り直して二人とも仕事を終えましょう。'}</p><p>${kind==='order'?'二人が同じ順で道具を借りるとき、先に道具を持った人が仕事を終えられるか確かめましょう。':''}</p>${p.done?'<p>二つの場面を確かめました。</p>':`${['A','B'].map(w=>`<fieldset><legend>${person(w)}</legend><p>持つ道具：${p.held[w].length?names(p.held[w]):'なし'}。待つ道具：${p.waiting[w]?toolNames[p.waiting[w]]:'なし'}。仕事：${p.finished[w]?'完了':'未完了'}。</p><div class="actions">${[...tools].reverse().map(t=>`<button data-deadlock-action="take:${w}:${t}" ${p.finished[w]?'disabled':''}>${person(w)}が${toolNames[t]}を借りる</button>`).join('')}<button data-deadlock-action="finish:${w}" ${p.finished[w]?'disabled':''}>${person(w)}が仕事を終え返す</button></div></fieldset>`).join('')}<p>一度でも道具を待った：${p.contended?'はい':'まだ'}。</p><button data-deadlock-action="check" class="primary">状態を確かめる</button>`}${kind==='cycle'&&index===1?'<p>前の場面では、アオがボウの道具を、ボウがアオの道具を待ち、二人とも返却へ進めませんでした。道具を返すには、先に相手の道具が必要でした。</p>':''}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','二人とも道具を使えるように、一緒に順番を考えよう。')}`,goal:`${kind==='cycle'?'待ちの輪と仕事が終わる順を比べる':kind==='order'?'二つと三つの道具で同じ順を試す':'二つの選び方を立場を変えて比べる'}`,body:`<p>進み具合：${p.scene} / 2</p>${body}<p id="deadlock-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="deadlock-restart">もう一度試す</button>':'<button data-deadlock-action="reset">この場面を最初から</button>'}${warning()}<p><button id="deadlock-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"deadlock-success",title:`${title}`,lesson:"互いに相手が持つ道具を待ち、全員が動けなくなる状態をデッドロックと呼びます。全員が同じ順番で道具を取れば、この実験で起きた循環待ちを防げます。片方がいつも先に道具を取り、もう片方に順番が来ない状態は飢餓です。3回の観察だけで無限の待ちを証明することはできませんが、同じ人を選び続ける規則なら、もう片方はいつまでたっても借りられません。",body:`${dialogue('ren','道具の待ち方を一緒に考えてくれてありがとう！')}<button id="deadlock-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDeadlock(kind,next);if(!value){const status=app.querySelector('#deadlock-status');status.textContent=kind==='fairness'?'先着順では列の先頭を選び、二人が使ったか確かめましょう。':'表示された借りる順と、持つ道具・待つ道具・仕事の状態を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);deadlockLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#deadlock-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':action.startsWith('take:')&&value.waiting[action.split(':')[1]]?'道具は使用中なので待ちます。':'現在の状態を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#deadlock-status'),displayTool=key=>toolNames[key],c=deadlockCases[kind]?.[index];
+ const roundReason=kind==='fairness'?'道具を持ち続けて止まった人はいませんでした。ただし毎回同じ人に貸すともう一人は借りられず、先着順なら返すたびに列の先頭へ順番が回ります。':
+  c.goal==='cycle'?'アオが灯りを持って台車を待ち、ボウが台車を持って灯りを待ちます。両方の道具がないと仕事が終わらず、二人とも持っている道具を返せません。':
+   `二人が同じ順で借りると、後から来た人は最初の${displayTool(c.A[0])}を待つ間に他の道具を押さえません。先に借りた人が残りを使って終え、返した道具を次の人が使えます。`;
+ if(p.done)addInlineCompletionReview(kind==='cycle'?
+  '違う順で借りたときは互いに相手の道具を待ちました。同じ順にすると一人が先に必要な道具をそろえられ、返したあとにもう一人も仕事を終えられます。':
+  kind==='order'?'借りる順をそろえると、遅れた人は早い段階で待つので、先の人がその後に必要とする道具を持ちません。道具が二つでも三つでも、先の人が終えてから後の人に渡せます。':
+   roundReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayDeadlock(kind,next);
+  if(!value){
+   const [step,who,tool]=action.split(':');
+   if(kind==='fairness')status.textContent=step==='serve'?
+    `列の先頭は${person(p.queue[0])}です。${person(who)}に貸すと、先に並んだ人を飛ばしてしまいます。`:
+    `先着順でまだ借りていないのは${['A','B'].filter(name=>!p.served.includes(name)).map(person).join('と')}です。どちらも借りられたか試します。`;
+   else if(step==='take'){
+    const expected=c[who][p.held[who].length];
+    status.textContent=expected?`${person(who)}は次に${displayTool(expected)}を借りる順です。${displayTool(tool)}は今の順番では借りられません。`:
+     `${person(who)}はすべての道具を持っています。もう借りず、仕事を終えて返す操作に進みます。`;
+   }
+   else if(step==='finish')status.textContent=`${person(who)}の仕事にはまだ${c[who].filter(needed=>!p.held[who].includes(needed)).map(displayTool).join('と')}が必要です。道具が全部そろってから仕事を終えます。`;
+   else if(c.goal==='cycle')status.textContent='互いに相手が持つ道具を待つところまで試します。まだ道具を持つだけで、相手の道具を両方が要求している状態にはなっていません。';
+   else status.textContent=!p.contended?'まだ一人が同じ道具を待たされた場面がありません。先に一人が借り、返す前にもう一人も借りる操作を試します。':
+    `まだ${['A','B'].filter(name=>!p.finished[name]).map(person).join('と')}の仕事が残っています。先に貸した道具が返ったら待っている人にも渡します。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);deadlockLab(kind);
+   if(value.done){focusCompletionReview();return;}
+   const nextStatus=app.querySelector('#deadlock-status');
+   const who=action.split(':')[1];
+   if(action.startsWith('take:')&&value.waiting[who]){
+    const other=who==='A'?'B':'A';
+    nextStatus.textContent=`${person(other)}が${displayTool(value.waiting[who])}を使っているので、${person(who)}はいまは借りられません。`;
+   }else if(kind==='fairness'&&action.startsWith('serve:')&&p.phase==='bias'&&value.streak===0){
+    const favorite=index===0?'A':'B';
+    nextStatus.textContent=`今回は${person(who)}に貸したので、${person(favorite)}に貸し続ける試行の回数は0に戻ります。`;
+   }
+   nextStatus.focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-deadlock-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:roundReason,anchor:status,label:'次の場面へ',advance});
+   button.id='deadlock-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-deadlock-action]').forEach(button=>button.onclick=()=>act(button.dataset.deadlockAction));app.querySelector('#deadlock-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();deadlockLab(kind);app.querySelector('#deadlock-status').focus({preventScroll:true});});app.querySelector('#deadlock-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#deadlock-back').onclick=()=>show('harbor');
 }
 function pixelWindowLab(kind){
@@ -4475,7 +4561,41 @@ function performanceLab(kind){
   body=`${intro}<p>荷物は全員に同じ個数ずつ分け、同時に数え始めます。${withOverhead?'人数が1人増えるごとに、数え始める前の打ち合わせが1分長くなります。':'この場面では打ち合わせの時間はかかりません。'}</p><p>同じ数の荷物なら、何人で数えると早く終わるでしょうか。</p>${p.done?`<p>${withOverhead?'6個では2人と3人がともに6分、12個では3人が8分で最短です。人数が増えると、打ち合わせにも時間がかかります。':'6個は2人で5分・3人で4分、12個は2人で8分・3人で6分です。準備は分担できず、時間に残ります。'}</p>`:`<p>荷物：${load}個。一人の所要時間：${base}分。${withOverhead?'2人・3人・6人を':'2人・3人を'}それぞれ試し、最も短い人数を選びましょう。同じ最短時間ならどちらでも構いません。</p><div class="actions">${[...workers].reverse().map(n=>`<button data-performance-action="try:${n}">${n}人で試す</button>`).join('')}</div><ul>${p.trials.map(n=>`<li>${n}人：一人あたり${load/n}個、準備2分${withOverhead?`＋打ち合わせ${n-1}分`:''}＋同時作業${load/n}分＝${elapsed(load,n,withOverhead)}分。1人で数えると${base}分です。</li>`).join('')}</ul><p>試したすべての人数から、最短を選びます。</p><div class="actions">${workers.map(n=>`<button data-performance-action="choose:${n}">${n}人を選ぶ</button>`).join('')}</div>`}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','荷物をみんなで運ぶ準備をしたいんだ。時間を一緒に確かめよう！')}`,goal:`${kind==='serial'?'二つの荷物数を一人で数える':kind==='parallel'?'二つの荷物数で分担を比べる':'調整時間を含めて二つの荷物数を比べる'}`,body:`<p>進み具合：${p.scene} / ${loads.length}</p>${body}<p id="performance-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="performance-restart">もう一度試す</button>':'<button data-performance-action="reset">この場面を最初から</button>'}${warning()}<p><button id="performance-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"performance-success",title:`${title}`,lesson:"仕事を分担すると同時に進められますが、分担の準備や結果の取りまとめにも時間がかかります。同じ仕事を一人で行った所要時間を、分担したときの所要時間で割った値を、速度向上比と呼びます。この依頼は準備と作業の時間を仮定した模型です。",body:`${dialogue('ren','荷物の時間を考えてくれてありがとう！')}<button id="performance-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayPerformance(kind,next);if(!value){const status=app.querySelector('#performance-status');status.textContent=kind==='serial'?'準備をして、すべての荷物を数えてから確かめましょう。':'すべての人数を試し、表示された所要時間が最も短いものを選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);performanceLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#performance-status');status.textContent=action.startsWith('choose:')||action==='check'?'次の荷物数を確かめましょう。':action.startsWith('try:')?'選んだ人数の時間を表示しました。':action==='reset'?'この場面を最初に戻しました。':'現在の作業を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#performance-status'),workers=withOverhead?[2,3,6]:[2,3];
+ const amount=n=>elapsed(load,n,withOverhead);
+ const best=()=>Math.min(...workers.map(amount));
+ const roundReason=choice=>{
+  if(kind==='serial')return `荷物${load}個を一人で数えるので${load}分かかります。先に一度だけ共通の準備をするため、2分を足して${2+load}分です。`;
+  const n=Number(choice.split(':')[1]);
+  return `${load}個を${n}人で同時に数えると、一人${load/n}個なので数える時間は${load/n}分です。共通の準備2分${withOverhead?`と打ち合わせ${n-1}分`:''}を足して${amount(n)}分になります。`;
+ };
+ if(p.done)addInlineCompletionReview({
+  serial:'荷物6個なら数える時間は6分、12個なら12分です。人数も作業の速さも同じなので、どちらも準備の2分を足し、8分と14分になります。',
+  parallel:'3人なら数える荷物を三等分でき、6個は2分、12個は4分で数えます。準備の2分は分担できないため、全部では4分と6分です。',
+  overhead:'6個では2人から3人に増やすと、数える時間は1分減る一方、打ち合わせは1分増えて同じ6分です。12個では3人で8分、6人では打ち合わせだけで5分かかり、合計9分になります。',
+ }[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayPerformance(kind,next);
+  if(!value){
+   if(kind==='serial')status.textContent=p.prepared?`まだ荷物を${load-p.packed}個数えていません。全部数えるまでの時間を確かめます。`:'数え始める前に共通の準備が2分必要です。まだ準備が済んでいません。';
+   else{
+    const missing=workers.filter(n=>!p.trials.includes(n)),n=Number(action.split(':')[1]);
+    status.textContent=missing.length?`まだ${missing.join('人と')}人の場合を試していません。全部の結果がそろうと最短を選べます。`:
+     `${roundReason(action)} ${workers.filter(n=>amount(n)===best()).join('人と')}人の場合は${best()}分で終わるので、${n}人より短くなります。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);performanceLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#performance-status').focus({preventScroll:true});
+  };
+  if(value.scene>p.scene&&!value.done){
+   app.querySelectorAll('[data-performance-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:roundReason(action),anchor:status,label:'次の場面へ',advance});
+   button.id='performance-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-performance-action]').forEach(button=>button.onclick=()=>act(button.dataset.performanceAction));app.querySelector('#performance-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();performanceLab(kind);app.querySelector('#performance-status').focus({preventScroll:true});});app.querySelector('#performance-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#performance-back').onclick=()=>show('harbor');
 }
 function confusionCardsLab(kind){
