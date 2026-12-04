@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [213,390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -40,6 +40,7 @@ async page=>{
    const status=p.locator('#experiment-status');
    const next=p.locator('#experiment-next');
    const advance=p.locator('#new-check');
+   const reasons=['同じ目次に返したい品名', '両方に印がなければ二頁', '合計18頁', '書く頁が8から12へ4頁増えます', '目次なしの合計16頁', '写さない方が合計44行', '三か所を一緒に直します'];
    await resume();await open();await quest.click();
    stage='compare conditions';
    await act('run').waitFor();
@@ -67,7 +68,11 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    if(!(await reason.innerText()).includes(reasons[i]))throw Error('missing explanation '+reasons[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

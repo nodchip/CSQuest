@@ -438,6 +438,24 @@ test('回転、関節、荷物を測る各場面は結果が変わる理由を�
  }
 });
 
+test('塔と谷の実験は、条件を変えて結果が変わる理由を場面ごとに示す',()=>{
+ const reviewed={
+  'tower-wired-wireless':[/届け先の印/u,/余白18ます/u,/元の印と異なる/u,/方向ごとに通り道/u,/残りは2刻/u,/相手が静か/u,/送り手だけでは区別/u,/今いる場所まで合図/u],
+  'tower-campus-lan':[/青の組の口/u,/口1だけ/u,/出口は札の番号/u,/Aを起点に/u,/B経由でA/u,/最初|まず学び舎の箱/u,/二本とも同じ塔/u,/四刻で8通/u,/毎刻18通/u],
+  'tower-mobile-handoff':[/3目盛り/u,/今いる区域を記/u,/北1と北2は同じ区域/u,/帳面の登録は北/u,/返事は北へ/u,/谷の奥では/u,/5刻から2刻/u,/9番に取り直す/u],
+  'tower-programmable-relay':[/毎刻3通/u,/三刻で9通/u,/村に使える控え/u,/控えにない99番/u,/普段は4通/u,/書庫への札は中継塔に残/u,/書庫への出口が分かりません/u,/200番を付ける/u,/学び舎100番/u,/到達だけでは見つからない/u],
+  'valley-program-query':[/束数を村名として/u,/5と2を足した7束/u,/途中で途切れた場合/u,/四束以上では5束/u,/B村にも印/u,/札がない日/u],
+  'valley-transaction-rules':[/途中で失敗/u,/確定していない一束/u,/途中では値が変わらず/u,/S4が加わっても/u,/二人とも休憩/u],
+  'valley-ledger-normalization':[/申込がなくても/u,/セージと一致する行/u,/村番号だけでは/u,/村名へ二段階/u,/元にない配達/u,/村までは決まりません/u,/二冊を合わせて/u],
+  'valley-index-tuning':[/返したい品名/u,/開く頁は0/u,/合計18頁/u,/8から12へ4頁/u,/目次なしの合計16頁/u,/合計44行/u,/三か所を一緒に/u],
+ };
+ for(const [id,expected] of Object.entries(reviewed)){
+  const {scenarios}=newEntrances[id];
+  assert.equal(scenarios.length,expected.length,id);
+  for(const [index,scene] of scenarios.entries())assert.match(scene.reason,expected[index],`${id} 場面${index+1}`);
+ }
+});
+
 test('実行した条件の結果は、その後に設定を変えても確認できる',()=>{
  const events=playEvents([{
   prompt:'灯りが点く条件を見つけよう。',
