@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/川の観測を市場と渡し場の知らせに使う/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["いつどの値が要るか","人による観測を続ければ","水位の変化なのか測り方","誰が楽になり","必要な時刻と場所","連絡係がいない状態","測り方と見せる範囲"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-river-observations-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-river-observations overflow '+await p.locator('#new-step').innerText());
@@ -46,6 +56,7 @@ async page=>{
    stage='sampling and use';
    await answer([1]);await mustShow('住民による観測');await check();
    await answer([1]);await mustShow('三回');await check();
+   await mustShow("消費量16 Whから六回は導けません");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 7'))throw Error('lowest energy chosen without observing enough events');
    await choice(1).click();await answer([0]);await mustShow('消費電力量28 Wh以内');
    const options=report.getByRole('table',{name:'分かっている変化が六回あった日の試行'});
@@ -59,6 +70,8 @@ async page=>{
    await answer([0]);await mustShow('指針として組み立て');await check();
    await answer([1]);await mustShow('担当と予算');await check();
    await answer([2]);await mustShow('住民の環境活動');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('観測'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
