@@ -106,9 +106,34 @@ const oldData={...midQuests,...mountainQuests,...expansionQuests,...towerGateQue
 
 const hits=text=>Object.fromEntries(Object.entries(patterns).map(([field,pattern])=>[field,text.match(pattern)?.[0]??'']));
 function dense(text){
- const sentence=inRunningText(text);
- const quantities=sentence.match(/[0-9０-９]+(?:[.:：][0-9０-９]+)?/gu)??[];
- return [...sentence].length>=100&&quantities.length>=3||[...sentence].length>=140&&(sentence.match(/[、。]/gu)??[]).length>=4;
+ return text.split(/<\/?(?:p|li|h[1-6]|div|fieldset|section|ul|ol|table|tr|th|td|br)\b[^>]*>/giu).some(part=>{
+  const block=inRunningText(part);
+  const quantities=block.match(/[0-9０-９]+(?:[.:：][0-9０-９]+)?/gu)??[];
+  return [...block].length>=100&&quantities.length>=3||[...block].length>=140&&(block.match(/[、。]/gu)??[]).length>=4;
+ });
+}
+
+function ungroupedControls(text){
+ return [...text.matchAll(/<div\b[^>]*class="[^"]*\bactions\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gu)].some(([,buttons])=>{
+  const groups=new Map();
+  for(const [,control] of buttons.matchAll(/<button\b[^>]*data-[\w-]+="([\w-]+):[\w-]+"[^>]*aria-pressed=/gu)){
+   groups.set(control,(groups.get(control)??0)+1);
+  }
+  const independent=[...groups.values()].filter(size=>size>1);
+  return independent.length>=2&&independent.reduce((sum,size)=>sum+size,0)>=6;
+ });
+}
+function experimentOptions(controls){
+ const axes=new Map();
+ for(const [action,label] of Object.entries(controls)){
+  const axis=action.match(/^([^:]+):[^:]+$/u)?.[1];
+  const topic=label.match(/^([^：]+)：/u)?.[1];
+  if(!axis||!topic)continue;
+  const options=axes.get(axis)??[];
+  options.push(topic);
+  axes.set(axis,options);
+ }
+ return [...axes.values()].filter(options=>options.length>1&&options.every(topic=>topic===options[0]));
 }
 const wide=/[０-９Ａ-Ｚａ-ｚ]/u;
 const ascii=/[0-9]|\b[A-Z]\b/u;
@@ -140,6 +165,8 @@ function audit(definition){
   if(experiment?.prompts?.[index]){
    const initial=replayWorkshopExperiment(id,index,[]);
    push(results,field+' 初期表示',initial.readings.flat());
+   const flatOptions=initial.groups?[]:experimentOptions(initial.controls);
+   if(flatOptions.length>1)grouped.push(field+'（実験条件） '+flatOptions.map(options=>options[0]).join('・'));
   }
   if(scene.operationTrial)results.push(...(operationTexts.get(scene.operationTrial)??[]));
   if(quest.choiceLabels?.[index]&&scene.choices?.some((choice,i)=>quest.choiceLabels[index][i]!==undefined&&quest.choiceLabels[index][i]!==choice)){
@@ -153,7 +180,10 @@ function audit(definition){
  const renderer=views.get(view);
  if(renderer&&activity!=='scenarios'){
   const code=appDeclarations.get(renderer);
-  adventure.push(...textNodes(code).map(row=>({...row,file:appSource,field:renderer})));
+  const sourceText=textNodes(code).map(row=>({...row,file:appSource,field:renderer}));
+  adventure.push(...sourceText);
+  const sharedChoices=evidence(ungroupedControls,sourceText);
+  if(sharedChoices)grouped.push(sharedChoices);
   results.push(...scopedRefs(code));
  }
  const shown=[...adventure,...results];
@@ -182,6 +212,7 @@ for(const fileName of readdirSync(new URL('src/',root)).filter(file=>file.endsWi
  for(const {text,line} of textNodes(syntax(raw))){
   const types=Object.entries(hits(text)).filter(([,value])=>value).map(([type])=>type);
   if(dense(text))types.push('dense');
+  if(!types.includes('flat')&&ungroupedControls(text))types.push('flat');
   if(pairs.some(pair=>pair.every(term=>text.includes(term))))types.push('vocab');
   if(wide.test(text)||text.includes('。。')||pairs.some(pair=>text.includes(pair[1])))types.push('notation');
   if(types.length)sourceRows.push({file,line,types:types.join(';'),text:text.replace(/\s+/gu,' ').slice(0,180)});

@@ -1,4 +1,5 @@
 export const workshopExperimentLimit = 24;
+export const experimentFields = Symbol('experimentFields');
 
 export function replayWorkshopTrial(experiment, stage, actions) {
   if (!experiment?.prompts[stage]) return null;
@@ -12,8 +13,16 @@ export function replayWorkshopTrial(experiment, stage, actions) {
     state = result[0];
     return {action, before, text: result[1]};
   });
+  const fields = controls[experimentFields];
+  const selected = fields?.values(state);
   return {
     prompt: experiment.prompts[stage], controls, history,
+    groups: fields?.options.map(([name, label, choices]) => ({
+      label,
+      options: Object.entries(choices).map(([value, label]) => ({
+        action: name + ':' + value, label, selected: selected?.[name] === value,
+      })),
+    })),
     swipe: experiment.swipe?.(stage,state),
     keys: experiment.keys, repeatKeyAction: experiment.repeatKeyAction?.(stage),
     observations: traces.map(trace => trace.text),

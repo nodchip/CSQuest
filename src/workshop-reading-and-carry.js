@@ -106,6 +106,8 @@ const adder=stages([
     },[{form:'short'},{form:'pairs'}])),
   event({
     prompt:'足し算の台に部品を取り付けます。今の組で八通りを調べ、合わない行があれば部品を替えよう。この桁と次の桁の両方が合えば修理できます。',
+    fields:Object.entries(wires).map(([slot,name])=>[slot,name,gateNames]),
+    values:state=>state.parts,
     controls:Object.fromEntries(Object.entries(wires).flatMap(([slot,name])=>Object.entries(gateNames).map(([gate,label])=>[slot+':'+gate,name+'：'+label]))),
     start:()=>({parts:startWires}),
     send(s,a){

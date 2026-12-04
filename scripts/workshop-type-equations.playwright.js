@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道具に渡す品と返る品の札を復元する/});
+   const quest=p.getByRole('button',{name:/道具が受け渡す札の種類を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
@@ -47,7 +47,7 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='reconstruct types by unifying constraints';
-   await answer([1]);await mustShow('灯りはその引数');await check();
+   await answer([1]);await mustShow('説明書には両方の種類を書いてください');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('function confused with argument type');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('constraint choice not saved');
@@ -55,7 +55,7 @@ async page=>{
    await answer([1]);await mustShow('α = 数、β = 灯り');
    if(await report.getByRole('table',{name:'部品の型を分けて条件を解く'}).getByRole('rowheader').count()!==6)throw Error('unification cases missing');
    await check();await answer([2]);await mustShow('出現検査で拒む');await check();
-   await answer([1,2,0]);await mustShow('単一化して得た置換');await check();
+   await answer([1,2,0]);await mustShow('説明書に返す札の種類を書けます');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('単一化'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

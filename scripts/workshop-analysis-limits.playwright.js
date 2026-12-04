@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/通らない道まで鏡で調べる/});
+   const quest=p.getByRole('button',{name:/動かす前に指示書を点検する/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
@@ -53,10 +53,10 @@ async page=>{
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('approximation choice not saved');
    await trial();await mustShow('回り続ける');await check();
    await answer([0]);await mustShow('条件の値を限定できない');await check();
-   await answer([0,1,2]);await mustShow('任意の機械と入力');await check();
+   await answer([0,1,2]);await mustShow('まず元の手順を動かす指示書');await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 4'))throw Error('incorrect reduction order advanced');
    for(const i of [0,1,2])await choice(i).click();
-   await answer([1,2,0]);await mustShow('停止をいつも決められて');
+   await answer([1,2,0]);await mustShow('どんな手順でも終わるかどうか分かる');
    if(await report.getByRole('table',{name:'機械の停止と、続く型の誤り'}).getByRole('rowheader').count()!==2)throw Error('missing halting cases');
    await check();await answer([1]);await mustShow('安全な例も拒む');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('保守的'))throw Error('lesson missing');

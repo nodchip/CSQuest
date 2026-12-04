@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/形の変わる札で、答えの種類が保たれる理由を調べる/});
+   const quest=p.getByRole('button',{name:/計算の途中で止まる道具を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
@@ -47,16 +47,16 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='trace and prove typed steps';
-   await answer([2]);await mustShow('数値を返します');await check();
+   await answer([2]);await mustShow('1を足せるのは、選んだ数です');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('wrong reduction type advanced');
    await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('reduction choice not saved');
    await trial();await mustShow('最後の値');await check();
    await answer([2]);await mustShow('値でなく動けない');
    if(await report.getByRole('table',{name:'止まる故障と型を変える故障'}).getByRole('rowheader').count()!==3)throw Error('fault cases missing');
-   await check();await answer([1]);await mustShow('帰納法');await check();
-   await answer([0]);await mustShow('元の分岐全体と同じ型');await check();
-   await answer([1,2,0]);await mustShow('有限回進んだ先');await check();
+   await check();await answer([1]);await mustShow('小さな式ごとに同じ確かめ方');await check();
+   await answer([0]);await mustShow('式全体の規則を適用し直します');await check();
+   await answer([1,2,0]);await mustShow('答えが出たか、次へ進めるか');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('保存'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

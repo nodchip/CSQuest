@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -72,8 +72,15 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    for(const [i,comparisons] of trials.entries()){
+    if(i===1){
+     const numeric=p.getByRole('group',{name:'数字の読み方',exact:true});
+     const scroll=p.getByRole('group',{name:'読む巻物',exact:true});
+     if(await numeric.getByRole('button').count()!==2||await scroll.getByRole('button').count()!==2)throw Error('experiment choices are not grouped');
+     if(await act('rule:single').getAttribute('aria-pressed')!=='true'||await act('text:same').getAttribute('aria-pressed')!=='true')throw Error('initial selections are unclear');
+    }
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
+      if(i===1&&action==='run'&&j===1&&(await act('rule:whole').getAttribute('aria-pressed')!=='true'||await act('text:same').getAttribute('aria-pressed')!=='true'))throw Error('changing one option disturbed the other group');
       if(action==='run'){
        await act(action).focus();
        await p.keyboard.press('Space');

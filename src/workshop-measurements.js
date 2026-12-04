@@ -1,3 +1,5 @@
+import {experimentFields} from './replay-workshop-trial.js';
+
 const options = entries => Object.fromEntries(entries.map(([value, label]) => [value, label]));
 const format = value => String(Number(value.toFixed(4)));
 const numberOf = (row, key) => Number(row[key]);
@@ -19,8 +21,10 @@ export function changingConditions(scenes) {
       };
     },
     controls(stage) {
+      const {fields} = scenes[stage];
       return {
-        ...Object.fromEntries(scenes[stage].fields.flatMap(([name, label, choices]) =>
+        [experimentFields]: fields.length > 1 ? {options: fields, values: state => state.values} : undefined,
+        ...Object.fromEntries(fields.flatMap(([name, label, choices]) =>
           Object.entries(choices).map(([value, text]) => [name + ':' + value, label + '：' + text]))),
         run: 'この条件で試す',
       };
@@ -68,7 +72,15 @@ export function playEvents(scenes) {
   const completed = (stage,state,event) => remaining(stage,state).filter(label=>scenes[stage].checks[label](event));
   return {
     prompts:scenes.map(scene=>scene.prompt),
-    controls:stage=>scenes[stage].disclosure?scenes[stage].controls:{...scenes[stage].controls,run:'今の結果を記す'},
+    controls(stage){
+      const scene=scenes[stage];
+      if(scene.disclosure)return scene.controls;
+      return {
+        ...scene.controls,
+        [experimentFields]:scene.fields?{options:scene.fields,values:state=>scene.values(state.event)}:undefined,
+        run:'今の結果を記す',
+      };
+    },
     start:stage=>({event:scenes[stage].start(),done:[],show:false}),
     apply(state,action,stage){
       const scene=scenes[stage];

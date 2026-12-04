@@ -5,6 +5,8 @@ const lamps = ['一番','二番','三番','四番'];
 const relayNames = {direct:'門から直接',left:'東の中継',right:'西の中継'};
 const wiring = {
   prompt:'門には二つの合図が入り、一つの出口から四つの灯りを動かします。出口一つにつき重さは6まで。各灯りをつないで、直接つなぐ場合と中継で分ける場合を記そう。',
+  fields:lamps.map((label,index)=>[index,label+'の灯り',relayNames]),
+  values:state=>state.branches,
   controls:Object.fromEntries(lamps.flatMap((label,index)=>Object.entries(relayNames)
     .map(([branch,name])=>[index+':'+branch,label+'の灯り：'+name]))),
   start:()=>({branches:lamps.map(()=> 'direct')}),

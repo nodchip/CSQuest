@@ -8,43 +8,43 @@ const texts={one:'ifx=12',two:'if x=12',same:'x=12',short:'x=1',double:'x==12',s
 const marks={ifx:'火灯',if:'火',x:'灯','@':'＊','=':'＝','(':'（',')':'）',a:'★',S:'□','$':'巻物の終わり'};
 const mark=value=>marks[value]??value;
 const scrolls={
- one:'「火灯＝12」',two:'「火 灯＝12」',same:'「灯＝12」',short:'「灯＝１」',
+ one:'「火灯＝12」',two:'「火 灯＝12」',same:'「灯＝12」',short:'「灯＝1」',
  double:'「灯＝＝12」',stray:'「灯＝12＊」',front:'「＊灯＝12」',
 };
 const readPieces=tokens=>tokens.map(({kind,text})=>mark(text)+'（'+(kind==='予約語'?'特別な印':kind)+'）').join('／');
 const works=tokens=>['名前:等号:数','予約語:名前:等号:数'].includes(tokens.map(({kind})=>kind).join(':'));
-const spell=measurement('リラの道具には「火」と「火灯」の印があります。隙間がない時と、間が空いた時で、一枚の札にする範囲を比べよう。',
- [['text','読み取る巻物',{one:scrolls.one,two:scrolls.two}]],
+const spell=measurement('巻物に「火灯」と続けて書いたときと、「火 灯」と間を空けて書いたときでは、できる札が変わります。2枚の巻物を読み、どこで札が分かれるか見てみましょう。',
+ [['text','読む巻物',{one:scrolls.one,two:scrolls.two}]],
  ({text})=>{
   const result=scan(texts[text]);
   return [['切り出した札',readPieces(result.tokens)],['切り出した枚数',result.tokens.length+'枚']];
  },[{text:'one'},{text:'two'}]);
-const codes=measurement('巻物の二桁の数を一枚の札にしたいの。今読んでいる位置から一桁で切る決まりと、数字が続く間は一枚にする決まりを試そう。',
- [['rule','数字の読み方',{single:'一文字ずつ',whole:'数字が続く間はまとめる'}],
+const codes=measurement('巻物に書かれた「12」を、1枚の数の札にできるでしょうか。読み方を変えて試しましょう。「1」と書いた巻物も、同じ読み方で試します。',
+ [['rule','数字の読み方',{single:'数字1文字につき1枚にする',whole:'続く数字を1枚にまとめる'}],
   ['text','読む巻物',{same:scrolls.same,short:scrolls.short}]],
  ({rule,text})=>{
   const result=scan(texts[text]);
   const counts=result.tokens.filter(token=>token.kind==='数').flatMap(({text})=>rule==='single'?[...text]:[text]);
   return [['数の札',counts.join('／')],['数の札の枚数',counts.length+'枚']];
  },[{rule:'single',text:'same'},{rule:'whole',text:'same'},{rule:'whole',text:'short'}]);
-const layers=measurement('巻物を一枚ずつ通します。文字を札に分けたあと、札が文の決まりに合えば、棚の札に数を書きます。読むだけの場合と、棚へ渡す場合とで、何が残るか見よう。',
+const layers=measurement('巻物の文字を札に分けます。そこで止める場合と、札の並びを調べ、合っていれば棚に数を書く場合を比べましょう。',
  [['task','どこまで行うか',{read:'文字から札を作るまで',write:'並びを調べて棚に書く'}],
-  ['text','巻物の指定',{same:scrolls.same,short:scrolls.short,double:scrolls.double}]],
+  ['text','読む巻物',{same:scrolls.same,short:scrolls.short,double:scrolls.double}]],
  ({task,text})=>{
   const {tokens}=scan(texts[text]),valid=works(tokens);
   return [['読めた札',readPieces(tokens)],
    ['棚に書かれた数',task==='write'&&valid?tokens.at(-1).text:'まだ何も書かれていない']];
  },[{task:'read',text:'same'},{task:'write',text:'same'},{task:'write',text:'short'},{task:'write',text:'double'}]);
-const handoff=measurement('同じ印が続いた巻物と、見慣れない印が混じった巻物が届きました。札を作る作業と、その札を文として並べる作業のどちらで止まるか、四枚を通してみよう。',
- [['text','機械に通す巻物',{same:scrolls.same,double:scrolls.double,stray:scrolls.stray,front:scrolls.front}]],
+const handoff=measurement('4枚の巻物を読みましょう。等号が2つ続く巻物と、見慣れない印が混じる巻物は、文字を札に分けるところと、札の並びを調べるところのどちらで止まるでしょうか。',
+ [['text','読む巻物',{same:scrolls.same,double:scrolls.double,stray:scrolls.stray,front:scrolls.front}]],
  ({text})=>{
   const {tokens,error}=scan(texts[text]);
   return [['読めた札',readPieces(tokens)||'なし'],
    ['途中で止まった所',error?'文字「'+mark(error)+'」を札にする所':works(tokens)?'最後まで読めた':'札を文として並べる所']];
  },[{text:'same'},{text:'double'},{text:'stray'},{text:'front'}]);
-const nested=measurement('同じ形の括りを横に並べる巻物と、括りの中にもう一つ括りを入れる巻物があります。外へ並べる決まりと、中へ重ねられる決まりに通して違いを見よう。',
- [['rule','用意する決まり',{flat:'括りを横に並べる',inside:'括りの中にも入れられる'}],
-  ['text','巻物の括り',{sequence:'横に二組',nested:'一組を中に入れる',broken:'閉じる印が一枚足りない'}]],
+const nested=measurement('括弧を横に並べた巻物と、括弧の中にもう一組の括弧を入れた巻物があります。横に並べるだけの決まりと、中に重ねてもよい決まりで、どこまで読めるか比べましょう。',
+ [['rule','括弧の読み方',{flat:'括弧を横に並べる',inside:'括弧の中にも入れられる'}],
+  ['text','読む巻物',{sequence:'横に二組',nested:'一組を中に入れる',broken:'閉じる印が一枚足りない'}]],
  ({rule,text})=>{
   const input=parserCases[text].text;
   const accepts=rule==='flat'?/^(?:\(\))*$/.test(input):parseParentheses(text,input);
