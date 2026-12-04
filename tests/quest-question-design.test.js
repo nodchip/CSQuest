@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {newEntrances} from '../src/new-entrances.js';
 import {climaxSteps} from '../src/story-climax.js';
 import {getWorkshopExperiment} from '../src/workshop-experiments.js';
+import {fourQuests} from '../src/four-regions.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
 import {experimentReviewReason,trialReviewReason} from '../src/quest-question-review.js';
@@ -109,6 +110,28 @@ test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件�
   }
  }
  assert.equal(scenarios,42);
+});
+
+test('四つの土地の専用設問には根拠があり、誤った札と順序を説明する',()=>{
+ for(const [id,{scenarios}] of Object.entries(fourQuests)){
+  for(const [index,scene] of scenarios.entries()){
+   const place=`${id} 場面${index+1}`;
+   assert.notEqual(scene.prompt,scene.hint,place);
+   assert.ok(!looksLikeHeading(scene.prompt),place);
+   assert.ok(scene.reason?.trim(),place);
+   assert.notEqual(scene.reason,scene.hint,place);
+   if(scene.mode==='sequence')assert.equal(scene.orderFeedback?.length,scene.answer.length,place);
+   if(id==='garden-logic')continue;
+   for(const [i,choice] of scene.choices.entries()){
+    if(scene.answer.includes(i)){
+     assert.notEqual(scene.reason,choice,place);
+    }else{
+     assert.ok(scene.choiceFeedback?.[i]?.trim(),`${place} 選択肢${i+1}`);
+     assert.notEqual(scene.choiceFeedback[i],choice,place);
+    }
+   }
+  }
+ }
 });
 
 test('実験の確認では到達条件を満たしたときの測定結果を比較する',()=>{

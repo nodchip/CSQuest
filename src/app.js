@@ -5398,13 +5398,16 @@ function fourQuest(){
  const gateTrials=gate?readGardenGateTrials(draft.length,state.gardenGateTrials?.[draft.length]):[];
  const visual=!done&&!gate?fourActivity(id,scenario,selected):'';
  const choices=done?'<p>すべての場面を終えました。</p>':gate?gardenGateExperimentMarkup(draft.length,gateTrials):`
-  <p>${scenario.prompt}</p>${groups?groupedChoicesMarkup(groups,selected):`<div class="actions task-choices">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>`}
+  <p>${scenario.prompt}</p>
+  ${scenario.conditions?.length?`<ul class="task-conditions">${scenario.conditions.map(condition=>`<li>${condition}</li>`).join('')}</ul>`:''}
+  ${groups?groupedChoicesMarkup(groups,selected):`<div class="actions task-choices">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>`}
   <div class="actions task-submit"><button id="four-check" class="primary">確かめる</button></div>
   <details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`;
  const task=`<div class="task-columns${visual?' has-task-visual':''}">
   ${visual?`<div class="task-visual">${visual}</div>`:''}
-  <div class="task-controls"><p>進み具合：${draft.length} / ${q.scenarios.length}</p>
+  <div class="task-controls"><p id="four-step" tabindex="-1">進み具合：${draft.length} / ${q.scenarios.length}</p>
    ${choices}<p id="four-status" role="status" tabindex="-1">${done?'目標を達成しました！':gate?'':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
+   ${scenario?taskReviewMarkup(draft.length+1===q.scenarios.length):''}
    ${warning()}<div class="actions task-secondary"><button id="four-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="four-back">${fourRegions[q.region].name}へ戻る</button></div>
   </div></div>`;
  app.innerHTML=questActivityLayout({title:q.title,speech:dialogue(person.id,q.intro),goal:q.goal,body:task,panelClass:'additional-quest',after:`${done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"four-success",title:`${q.title}`,lesson:fourResults[state.fourActive].lesson,body:`${dialogue(person.id,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
@@ -5431,7 +5434,31 @@ function fourQuest(){
   status.textContent=`${result.lamps}。${result.open?'門が開きました。':'門は閉じたままです。'}${known?' この組み合わせは記録済みです。':''}`;
   if(!known)app.querySelector('#garden-gate-test').focus({preventScroll:true});
  });
- app.querySelector('#four-check')?.addEventListener('click',()=>{const submission=gate&&gateTrials.length===4?scenario.answer:selected;if(!checkFourAnswer(id,draft.length,submission)){app.querySelector('#four-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#four-status').focus({preventScroll:true});return;}state.fourDrafts[id]=[...draft,[...submission]];state.fourSelections[id]=[];recordQuestProgress(id,{},state.fourDrafts[id].length===q.scenarios.length);fourQuest();if(state.fourDrafts[id].length===q.scenarios.length)showAdventureModal(app.querySelector('#success-dialog'));else{app.querySelector('#four-status').textContent='できました！ 次の場面へ進みましょう。';app.querySelector('#four-status').focus({preventScroll:true});}});
+ const check=app.querySelector('#four-check');
+ check?.addEventListener('click',()=>{
+  const submission=gate&&gateTrials.length===4?scenario.answer:selected;
+  const status=app.querySelector('#four-status');
+  if(!checkFourAnswer(id,draft.length,submission)){
+   const consequences=submission.map(index=>scenario.choiceFeedback?.[index]).filter(Boolean);
+   status.textContent=consequences.join(' ')||firstUnmetOrderRule(scenario,submission)||
+    (groups&&!groupedChoicesReady(groups,submission)?'各項目から1つずつ選んでください。':scenario.hint);
+   status.focus({preventScroll:true});
+   return;
+  }
+  status.textContent='';
+  check.parentElement.hidden=true;
+  for(const control of app.querySelectorAll('[data-four-choice], [data-group-choice], #garden-gate-test, #garden-gate-red, #garden-gate-blue'))control.disabled=true;
+  showTaskReview(`${gate?'観察結果。':'正解。'}${scenario.reason}`,()=>{
+   const next=[...draft,[...submission]];
+   const final=next.length===q.scenarios.length;
+   state.fourDrafts[id]=next;
+   state.fourSelections[id]=[];
+   recordQuestProgress(id,{},final);
+   fourQuest();
+   if(final)showAdventureModal(app.querySelector('#success-dialog'));
+   else app.querySelector('#four-step').focus();
+  });
+ });
  app.querySelector('#four-undo').onclick=()=>{state.fourDrafts[id]=draft.slice(0,-1);state.fourSelections[id]=[];if(gate&&state.gardenGateTrials)state.gardenGateTrials=state.gardenGateTrials.map((trials,scene)=>scene<draft.length-1?trials:[]);recordQuestProgress();fourQuest();app.querySelector('#four-status').focus({preventScroll:true});};app.querySelector('#four-back').onclick=()=>show(q.region);
  if(done){const dialog=app.querySelector('#success-dialog');app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#finish').onclick=()=>{dialog.close();show('four-result');};}
 }

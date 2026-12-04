@@ -1,7 +1,7 @@
 async page => {
   const results = [];
   for (const width of [390, 1280]) {
-    const context = await page.context().browser().newContext({viewport: {width, height: 900}});
+    const context = await page.context().browser().newContext({viewport: {width, height: width === 390 ? 844 : 800}});
     const p = await context.newPage();
     const errors = [];
     p.on('pageerror', error => errors.push(String(error)));
@@ -30,6 +30,12 @@ async page => {
           throw Error('The gate did not respond to the selected lamps: ' + status);
         }
       };
+      const record = async words => {
+        await p.locator('#four-check').click();
+        const result = await p.locator('#new-reason').innerText();
+        if (!result.startsWith('観察結果。') || !result.includes(words)) throw Error('Missing observation: ' + result);
+        await p.keyboard.press('Enter');
+      };
       await resume();
       if (await p.locator('#four-check').count()) throw Error('Can finish before running the experiment');
       await testGate(1, false);
@@ -37,9 +43,9 @@ async page => {
       await resume();
       if (!await p.getByRole('heading', {name: '試した組み合わせ（1 / 4）'}).count()) throw Error('The recorded trial was lost');
       for (const [setting, open] of [[3, true], [0, false], [2, false]]) await testGate(setting, open);
-      await p.locator('#four-check').click();
+      await record('二つとも点いたときだけ');
       for (const [setting, open] of [[3, true], [0, false], [2, true], [1, true]]) await testGate(setting, open);
-      await p.locator('#four-check').click();
+      await record('二つとも消えたときだけ');
       await p.locator('#success-dialog[open]').waitFor();
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error('The experiment overflows the screen');
       await p.locator('#finish').click();
