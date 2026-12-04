@@ -411,7 +411,7 @@ import {privacyCases,replayPrivacy} from './endgame-privacy.js';
 import {eventCases,replayEvents,drawCases,replayDraws} from './endgame-probability.js';
 import {weights,unsignedTargets,readingCases,additionCases,add4,signed4,replayIntegers} from './endgame-integers.js';
 import {vectorCases,replayVectors} from './endgame-vectors.js';
-import {statisticsCases,replayStatistics} from './endgame-statistics.js';
+import {statisticsCases,replayStatistics,summarize as summarizeDailyStatistics} from './endgame-statistics.js';
 import {varianceCases,mean,populationVariance,replayVariance} from './endgame-variance.js';
 import {interviewCards,stories,accessCases as requirementsAccessCases,replayRequirements} from './endgame-requirements.js';
 import {librarySteps,selectionCases,trialOperations,replayCollections} from './endgame-collections.js';
@@ -8823,7 +8823,49 @@ function varianceLab(kind){
   else body+=`<p>差の合計は ${p.answers.reduce((a,b)=>a+b,0)} です。正負が打ち消し合いました。</p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','観測記録のばらつきも一緒に調べよう。')}`,goal:`${cases.length}組の記録を調べる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${intro}</p><p>${method}</p>${body}<p id="variance-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'記録を見て選びましょう。'}</p>${p.done?'<button id="variance-restart">もう一度試す</button>':`<button data-variance-action="check" class="primary">確かめる</button><button data-variance-action="reset">この記録を最初から</button>`}${warning()}<p><button id="variance-back">夢見の観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"variance-success",title:`${title}`,lesson:"分散は、値と平均の差を二乗して平均した量です。平均の値が同じ二つの記録でも、値がどれだけ離れているかを比べられます。",body:`<p>${kind==='deviation'?'平均との差の正負は打ち消し合います。':kind==='variance'?'差の2乗を平均して、母分散を求めました。':'同じ平均でも分散が異なる記録を比べました。'}</p>${dialogue('sena','一緒に調べてくれてありがとう！')}<button id="variance-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayVariance(kind,next);if(!value){const status=app.querySelector('#variance-status');status.textContent=kind==='deviation'?'その日の数から平均を引きましょう。全部選んでから確かめます。':kind==='variance'?'平均との差の2乗を求め、合計を4で割りましょう。':'2乗の合計をそれぞれ4で割って比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);varianceLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#variance-status');status.textContent=action==='check'?'次の記録を調べましょう。':action==='reset'?'この記録を最初に戻しました。':'選びました。続きを調べましょう。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#variance-status');
+ const calc=values=>{
+  const avg=mean(values),squares=values.map(v=>(v-avg)**2);
+  return `(${squares.join(' + ')}) ÷ ${values.length} = ${populationVariance(values)}`;
+ };
+ const explain=example=>{
+  if(kind==='compare'){
+   const a=populationVariance(example.a),b=populationVariance(example.b);
+   return `平均との差を2乗してから平均すると、A は ${calc(example.a)}、B は ${calc(example.b)} です。${a===b?'どちらも同じなので、ばらつきは同じです。':`${a>b?'A':'B'} のほうが平均から離れている値が多いか、離れ方が大きいので、母分散が大きくなります。`}`;
+  }
+  if(kind==='variance')return `平均との差を2乗してから足し、4日分で割ると ${calc(example.values)} です。2乗するので、正負の差は打ち消し合いません。`;
+  const diffs=example.values.map(v=>v-mean(example.values));
+  return `この記録の平均は ${mean(example.values)} です。各日の数から平均を引くと ${diffs.join('、')} になり、大小の差が打ち消し合うので、合計は0です。`;
+ };
+ if(p.done)addInlineCompletionReview(explain(cases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayVariance(kind,next);
+  const [type,selected]=action.split(':');
+  const indexed=type==='diff'||type==='square';
+  const day=indexed&&p.answers.length;
+  const actual=indexed&&c.values[day];
+  const average=indexed&&mean(c.values);
+  const diff=indexed&&actual-average;
+  const reason=indexed?(type==='diff'?`${day+1} 日目の ${actual} から平均 ${average} を引きます。${actual} − ${average} = ${diff} です。`:
+   `平均との差は ${diff} です。2乗では同じ数を2回掛けるので、(${diff}) × (${diff}) = ${diff**2} です。`):explain(c);
+  if(!value){
+   status.textContent=type==='check'&&!p.judged&&p.answers.length<4&&kind!=='compare'?
+    `まだ ${p.answers.length} 日分しか記録していません。次は ${p.answers.length+1} 日目を選び、4日分そろえます。`:
+    (selected?`選んだ答えは ${selected==='equal'?'「同じ」':selected} です。`:'')+reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);varianceLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#variance-status').focus({preventScroll:true});
+  };
+  if(action!=='reset'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-variance-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:action==='check'?'次の記録へ':indexed?'次の計算へ':'記録を確かめる',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-variance-action]').forEach(b=>b.onclick=()=>act(b.dataset.varianceAction));app.querySelector('#variance-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();varianceLab(kind);app.querySelector('#variance-status').focus({preventScroll:true});});app.querySelector('#variance-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#variance-back').onclick=()=>show('observatory');
 }
 function statisticsLab(kind){
@@ -8841,7 +8883,50 @@ function statisticsLab(kind){
   body=`<h3>記録${p.scene+1}：札を棚へ分ける</h3><p>一日分の札を選び、同じ数の棚を押します。置き直すときも札を選べます。</p><div class="actions">${records.map((v,i)=>`<button data-statistics-pick="${i}" aria-pressed="${labSelection.statistics===i}">${i+1}日目：${v}（${p.placed[i]===undefined?'未分類':`${p.placed[i]}の棚`}）</button>`).join('')}</div><p>選択：${labSelection.statistics===null?'まだありません':`${labSelection.statistics+1}日目`}</p><div class="actions">${values.map(v=>`<button data-statistics-shelf="${v}">${v}の棚</button>`).join('')}</div><h4>棚にある札の数</h4><ul>${values.map(v=>`<li>${v}：${count(v)}日 ${'■'.repeat(count(v))}</li>`).join('')}</ul>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','観測した記録を整理したいの。一緒に調べてくれる？')}`,goal:`二つの記録を調べる`,body:`<p>進み具合：${p.scene} / 2</p><p>${intro}</p>${body}${records?`<p id="statistics-status" role="status" tabindex="-1">操作してから確かめましょう。</p><p><button id="statistics-check" class="primary">確かめる</button></p><p>${textResults}</p>`:''}${warning()}<p><button id="statistics-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"statistics-success",title:`${title}`,lesson:"平均や中央値は記録の中心、最小と最大の差などは広がりを表します。中心が似ている記録も、中心と広がりを合わせて見ると違いが分かります。",body:`${dialogue('sena','記録を一緒に調べてくれてありがとう！')}<button id="statistics-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayStatistics(kind,next);if(!v){const status=app.querySelector('#statistics-status');status.textContent=p.phase==='answer'?kind==='center'?'合計を日数で割った平均と、並べた中央の値を確かめましょう。':'最大の値から最小の値を引いてみましょう。':kind==='center'?'すべての札を小さい順に並べましょう。':'一日ごとの数と置いた棚を比べましょう。';status.focus();return;}state[key]=next;labSelection.statistics=null;recordQuestProgress(id,{},v.done);statisticsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='check'){const status=app.querySelector('#statistics-status');status.textContent=v.phase==='answer'?'整理できました。数を選びましょう。':'確かめました。次の記録に進みましょう。';status.focus();}else{const focus=[...app.querySelectorAll('[data-statistics-action]')].find(b=>b.dataset.statisticsAction===action);focus?.focus({preventScroll:true});}};
+ const status=app.querySelector('#statistics-status');
+ const reasonFor=values=>{
+  const sorted=[...values].sort((a,b)=>a-b),n=sorted.length,report=summarizeDailyStatistics(values),sum=values.reduce((a,b)=>a+b,0);
+  if(kind==='center')return `平均は ${sum} ÷ ${n} = ${report.mean} です。小さい順の ${sorted.join('、')} の真ん中にある ${report.median} が中央値です。`;
+  if(kind==='spread')return `最大は ${sorted.at(-1)}、最小は ${sorted[0]} です。端から端までの幅なので、${sorted.at(-1)} − ${sorted[0]} = ${report.range} です。`;
+  const counts=[...new Set(sorted)].map(v=>`${v} の棚に ${values.filter(n=>n===v).length} 日分`).join('、');
+  return `各日の札を記録と同じ数の棚に入れました。${counts}あるので、そのまま各数の度数を読めます。`;
+ };
+ if(p.done){
+  const [a,b]=p.results,conclusion=kind==='center'?`最大の値が10から5に変わったので、合計を日数で割る平均は ${a.mean} から ${b.mean} に変わりました。並べた真ん中は入れ替わらず、中央値は ${a.median} のままです。`:
+   kind==='spread'?`どちらも中心は3ですが、記録1は1から5、記録2は2から4です。最大と最小の離れ方が違うので、範囲は ${a.range} と ${b.range} で異なります。`:reasonFor(cases.at(-1));
+  addInlineCompletionReview(conclusion,status);
+ }
+ const act=action=>{
+  const next=[...history,action],value=replayStatistics(kind,next);
+  if(!value){
+   if(p.phase==='answer'){
+    const chosen=kind==='center'?`選んだ平均は ${p.mean??'未選択'}、中央値は ${p.median??'未選択'} です。`:`選んだ範囲は ${p.range??'未選択'} です。`;
+    status.textContent=chosen+reasonFor(records);
+   }else if(kind==='center'){
+    const inverted=p.ordered.findIndex((id,i)=>i&&records[p.ordered[i-1]]>records[id]);
+    status.textContent=inverted>=0?`${records[p.ordered[inverted-1]]} の後に ${records[p.ordered[inverted]]} が置かれています。小さい順なので後ろの札を前の札より先に置きます。`:`置いた札は ${p.ordered.length} 枚です。${records.length} 日分をすべて小さい順に並べます。`;
+   }else{
+    status.textContent=records.flatMap((value,i)=>p.placed[i]===value?[]:[p.placed[i]===undefined?
+     `${i+1} 日目の ${value} はまだ棚に置かれていません。`:`${i+1} 日目は ${value} ですが、${p.placed[i]} の棚にあります。同じ数の棚に移します。`]).join(' ');
+   }
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   state[key]=next;labSelection.statistics=null;recordQuestProgress(id,{},value.done);statisticsLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='check')app.querySelector('#statistics-status').focus();
+   else [...app.querySelectorAll('[data-statistics-action]')].find(button=>button.dataset.statisticsAction===action)?.focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-statistics-pick],[data-statistics-shelf],[data-statistics-action],#statistics-check').forEach(button=>button.disabled=true);
+   const reason=value.phase!=='answer'?reasonFor(records):kind==='center'?
+    'すべての札を小さい順に並べました。この順で真ん中の札を読めます。平均を求めるときは、真ん中だけでなく全部の札を足します。':
+    '各日の記録は同じ数の棚に入りました。札のある棚のうち、一番小さい数と一番大きい数から、記録全体の幅が分かります。';
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:value.phase==='answer'?'数を選ぶ':'次の記録へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-statistics-pick]').forEach(b=>b.onclick=()=>{labSelection.statistics=Number(b.dataset.statisticsPick);statisticsLab(kind);app.querySelector(`[data-statistics-pick="${labSelection.statistics}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-statistics-shelf]').forEach(b=>b.onclick=()=>{if(labSelection.statistics===null){const status=app.querySelector('#statistics-status');status.textContent='先に一日分の札を選びましょう。';status.focus();return;}act(`place:${labSelection.statistics}:${b.dataset.statisticsShelf}`);app.querySelector(`[data-statistics-shelf="${b.dataset.statisticsShelf}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-statistics-action]').forEach(b=>b.onclick=()=>act(b.dataset.statisticsAction));app.querySelector('#statistics-check')?.addEventListener('click',()=>act('check'));app.querySelector('#statistics-restart')?.addEventListener('click',()=>{state[key]=[];labSelection.statistics=null;recordQuestProgress();statisticsLab(kind);app.querySelector('#statistics-status').focus();});app.querySelector('#statistics-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#statistics-back').onclick=()=>{labSelection.statistics=null;show('observatory');};
 }
 function vectorLab(kind){
@@ -9333,7 +9418,25 @@ function threeDrawsLab(kind){
  const body=`<p>「${event}」に当てはまる並びをすべて選びます。選択 ${p.seen.length}／${p.required.length}、選んだ重みの合計 ${p.total}／64。</p><div class="actions">${drawPaths.map((path,i)=>`<button data-threedraws-action="path:${i}" ${p.seen.includes(i)||p.done?'disabled':''}>${path.map(x=>x?'赤':'青').join('・')}：${drawPathWeight(i)}／64${p.seen.includes(i)?'（選択済み）':''}</button>`).join('')}</div>${p.seen.length===p.required.length&&!p.done?'<p>該当する並びの確率の合計は？</p><div class="actions"><button data-threedraws-action="answer:9">9／64</button><button data-threedraws-action="answer:27">27／64</button><button data-threedraws-action="answer:37">37／64</button><button data-threedraws-action="answer:64">64／64</button></div>':''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('sena','三回の灯りの並びを調べよう。')}`,goal:`${event}の確率を調べる`,briefing:`<p>各回、赤の確率は1／4、青は3／4。各回は独立で、確率は毎回同じです。並びの確率は各回の確率の積です。</p><p>8通りの並びは等確率ではありません。赤が0・1・2・3回の各並びの重みは、それぞれ 27／64・9／64・3／64・1／64。異なる並びは同時に起きないので、事象に当てはまる並びの確率を足せます。</p>`,body:`${body}${p.done?`<p>「${event}」の確率は ${p.total}／64 です。</p><button id="threedraws-restart">もう一度試す</button>`:'<button data-threedraws-action="reset">最初から</button>'}<p id="threedraws-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'赤の回数と並びの重みを確かめましょう。'}</p>${warning()}<p><button id="threedraws-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"threedraws-success",title:`${titles[kind]}`,lesson:"各回が独立なら、決まった順番で結果が出る確率は、各回の確率を掛けて求められます。順番が異なる結果は同時に起こらないので、条件に合う並びの確率を足します。戻さずに引くと、次の回の確率が変わることがあります。",body:`<p>「${event}」の確率は ${p.total}／64 です。</p>${dialogue('sena','灯りの並びを調べてくれてありがとう！')}<button id="threedraws-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=(after=-1)=>{const now=replayThreeDraws(kind,state[key]??[]);if(now.seen.length===now.required.length){const answer=app.querySelector('[data-threedraws-action^="answer:"]');if(answer)return answer;}const paths=[...app.querySelectorAll('[data-threedraws-action^="path:"]')];return paths.slice(after+1).find(b=>!b.disabled)??app.querySelector('[data-threedraws-action]:not(:disabled):not([data-threedraws-action="reset"])')??app.querySelector('#threedraws-status');};
- const act=action=>{const next=advanceThreeDraws(kind,history,action),v=next&&replayThreeDraws(kind,next);if(!v){const status=app.querySelector('#threedraws-status');status.textContent='赤の回数と、選んだ並びの重みの合計を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);threeDrawsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first(action.startsWith("path:")?Number(action.slice(5)):-1).focus({preventScroll:true});};
+ const status=app.querySelector('#threedraws-status');
+ const totals=()=>p.required.map(drawPathWeight).join(' + ');
+ const reason=()=>`選んだ ${p.required.length} 通りは、引いた順番が異なるので同時には起きません。それぞれの重みを足すと ${totals()} = ${p.total} で、確率は ${p.total}/64 です。`;
+ if(p.done)addInlineCompletionReview(reason(),status);
+ const act=action=>{
+  const next=advanceThreeDraws(kind,history,action),value=next&&replayThreeDraws(kind,next);
+  const [type,picked]=action.split(':');
+  if(!value){
+   if(type==='path'){
+    const path=drawPaths[Number(picked)],reds=path.filter(Boolean).length;
+    status.textContent=`「${path.map(color=>color?'赤':'青').join('・')}」では、赤は ${reds} 回です。「${event}」という条件に当てはまりません。`;
+   }else status.textContent=`選んだ確率は ${picked}/64 です。${reason()}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);threeDrawsLab(kind);
+  if(value.done)focusCompletionReview();
+  else first(type==='path'?Number(picked):-1).focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-threedraws-action]').forEach(b=>b.onclick=()=>act(b.dataset.threedrawsAction));app.querySelector('#threedraws-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();threeDrawsLab(kind);first().focus({preventScroll:true});});app.querySelector('#threedraws-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#threedraws-status').focus({preventScroll:true});});app.querySelector('#threedraws-back').onclick=()=>show('observatory');
 }
 
@@ -9348,7 +9451,35 @@ function warningPriorLab(kind){
  if(p.done)body=`<p>${summary}。</p><p>同じ警報性能でも、警報前の故障割合によって、警報の中に含まれる故障と正常の内訳が変わります。</p><button id="warningprior-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','警報が出た記録から、故障の割合を一緒に調べよう。')}`,goal:`${kind==='compare'?'二つの村で警報後の割合を比べる':'警報の中で故障した割合を求める'}`,briefing:`<p>警報が出たとき、実際に故障している割合を2つの村で比べます。各村の記録は1,000件です。</p><ul><li>故障は、少ない村で10件、多い村で500件です。</li><li>どちらの村でも、故障したときの90％で警報が出ます。</li><li>正常でも10％は警報が出ます。</li></ul><p>警報が出た記録には、故障と正常の両方が含まれます。ここで使う数字は練習用です。</p>`,body:`${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="warningprior-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'警報があった記録の中身を確かめましょう。'}</p>${warning()}<p><button id="warningprior-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"warningprior-success",title:`${title}`,lesson:"警報が鳴った中で実際に故障している割合は、故障時の警報の出やすさと、普段の故障の多さの両方で変わります。これは条件付き確率を逆向きに求める例です。",body:`<p>${summary}。</p>${dialogue('sena','警報の記録を確かめてくれてありがとう！')}<button id="warningprior-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-warningprior-action]:not([data-warningprior-action="reset"])')??app.querySelector('#warningprior-status');
- const act=action=>{const v=replayWarningPrior(kind,[...history,action]);if(!v){const status=app.querySelector('#warningprior-status');status.textContent=p.mode?'警報があった記録全体と、その中の故障を確かめましょう。':'警報前の故障割合と、警報の中身を比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);warningPriorLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#warningprior-status');
+ const villageReason=t=>`警報が出た ${t.alarm} 件は、故障の ${t.tp} 件と正常の ${t.fp} 件です。警報が出た記録の中で故障している割合なので、${t.tp}/${t.alarm} を使います。`;
+ const compareReason=results=>{
+  const [first,second]=results;
+  return `故障が少ない村では、警報のうち ${first.fp} 件が正常で、故障は ${first.tp}/${first.alarm} です。故障が多い村では正常についた警報が ${second.fp} 件に減り、故障は ${second.tp}/${second.alarm} に増えます。警報の出やすさが同じでも、元の故障件数が違うと警報の内訳が変わります。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?compareReason(p.results):villageReason(p.results[0]),status);
+ const act=action=>{
+  const next=[...history,action],value=replayWarningPrior(kind,next),t=p.mode&&baseRateTable(p.mode);
+  const reason=action.startsWith('numerator:')?
+   `故障と警報が両方ある ${t.tp} 件を数えます。正常で警報が出た ${t.fp} 件は、分母には入りますが、故障の数には入りません。`:t?villageReason(t):compareReason(p.results);
+  if(!value){
+   const distinction=action==='denominator:fault'?`故障全体の ${t.fault} 件には、警報の出なかった故障 ${t.fn} 件も含まれ、正常で警報が出た記録が含まれません。`:
+    action==='answer:certain'?'どちらの村にも、故障していなくても警報が出た記録があります。':'';
+   status.textContent=distinction+reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);warningPriorLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action!=='reset'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-warningprior-action]').forEach(button=>button.disabled=true);
+   const label=action.startsWith('numerator:')?'分母を選ぶ':action.startsWith('denominator:')?'割合を確認する':'次の村へ';
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label,advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-warningprior-action]').forEach(b=>b.onclick=()=>act(b.dataset.warningpriorAction));app.querySelector('#warningprior-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();warningPriorLab(kind);first().focus({preventScroll:true});});app.querySelector('#warningprior-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#warningprior-status').focus({preventScroll:true});});app.querySelector('#warningprior-back').onclick=()=>show('observatory');
 }
 function eventIndependenceLab(kind){
@@ -9392,26 +9523,40 @@ function eventIndependenceLab(kind){
   const rules=p.phase<3?'<p>8枚の札はそれぞれ同じ確率で選ばれます。晴れの印がある事象と、鐘の印がある事象を考えます。晴れの確率が0でないとき、晴れの札に限った鐘の割合が、全体の鐘の割合と同じなら、この二つは独立です。</p>':'';
   app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','晴れと鐘の記録の札を一緒に調べよう。')}`,goal:`晴れと鐘が独立かどうかを調べる`,body:`${rules}${body}<p id="eventindependence-status" role="status" tabindex="-1"></p>${warning()}<p><button id="eventindependence-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"eventindependence-success",title:`${title}`,lesson:"二つの出来事が独立なら、一方が起きたと分かっても、もう一方の確率は変わりません。全体の割合と条件を絞ったときの割合を比べました。",body:`<p>${kind==='disjoint'?'重ならない場合や、晴れの確率が0の場合の独立性を確かめました。':placementResult}</p>${dialogue('sena','二つの印を調べてくれてありがとう！')}<button id="eventindependence-finish" class="primary">結果を見る</button>`})}`:''}`});
   const focusQuestion=()=>app.querySelector('#eventindependence-question').focus();
+  const status=app.querySelector('#eventindependence-status');
+  const cardIds=tests=>p.cards.flatMap((card,i)=>tests(card,i)?[i+1]:[]);
+  const overlap=cardIds(card=>card.sun&&card.bell);
+  const productReason=counts=>{
+    const {both,sun,bell,total,independent}=independenceTotals(counts);
+    const prefix=sun===0?'晴れの札が0枚なので、晴れの札の中だけで割合を出すことはできません。':'';
+    return `${prefix} 両方の印は ${both}/${total}、晴れと鐘それぞれの確率の積は ${sun}/${total} × ${bell}/${total} = ${sun*bell}/${total*total} です。${independent?'二つが等しいので独立です。':'二つが異なるので独立ではありません。'}`.trim();
+  };
+  const shareReason=`全体で鐘は ${p.bell}/${p.total}、晴れに限ると ${p.overlap}/${p.sun} です。${placementResult}`;
+  if(p.done)addInlineCompletionReview(kind==='disjoint'?productReason(independenceDraws.at(-1).counts):shareReason,status);
   const act=action=>{
-    const next=[...history,action];
-    const result=replayEventIndependence(kind,next);
+    const next=[...history,action],result=replayEventIndependence(kind,next);
+    const reason=p.phase===0?(overlap.length?`札 ${overlap.join('、')} には晴れと鐘の両方の印があります。片方だけの札は数えません。`:'どの札も晴れか鐘の少なくとも片方がありません。両方がある札は0枚です。'):
+      p.phase<3?shareReason:productReason(independenceDraws[p.phase-3].counts);
     if(!result){
-      const status=app.querySelector('#eventindependence-status');
-      const hints=[
-        '晴れと鐘の両方がある札だけを選びましょう。',
-        '晴れの中の鐘の割合と全体の鐘の割合を比べましょう。',
-        '同時に起きる札の数と、それぞれの事象が起こる割合を確かめましょう。'
-      ];
-      status.textContent=hints[p.phase]??'晴れと鐘それぞれの確率を掛けて、両方の印がある札の割合と比べましょう。';
+      if(p.phase===0){
+        const missing=overlap.filter(n=>!p.selected.includes(n-1)),extra=p.selected.filter(i=>!overlap.includes(i+1)).map(i=>i+1);
+        status.textContent=(missing.length?`札 ${missing.join('、')} は両方の印があるので数えます。`:'')+
+          (extra.length?`札 ${extra.join('、')} は晴れと鐘の両方がそろっていません。`:'');
+      }else status.textContent=reason;
       status.focus();
       return;
     }
-
-    recordQuestProgress(id,{[key]:next},result.done);
-    eventIndependenceLab(kind);
-    if(result.done)showAdventureModal(app.querySelector('#success-dialog'));
-    else if(action.startsWith('toggle:'))app.querySelector(`[data-eventindependence-action="${action}"]`).focus({preventScroll:true});
-    else focusQuestion();
+    const advance=()=>{
+      recordQuestProgress(id,{[key]:next},result.done);eventIndependenceLab(kind);
+      if(result.done)focusCompletionReview();
+      else if(action.startsWith('toggle:'))app.querySelector(`[data-eventindependence-action="${action}"]`).focus({preventScroll:true});
+      else focusQuestion();
+    };
+    if(!action.startsWith('toggle:')&&!result.done){
+      status.textContent='';
+      app.querySelectorAll('[data-eventindependence-action]').forEach(button=>button.disabled=true);
+      focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+    }else advance();
   };
   app.querySelectorAll('[data-eventindependence-action]').forEach(b=>b.onclick=()=>act(b.dataset.eventindependenceAction));
   app.querySelector('#eventindependence-restart')?.addEventListener('click',()=>{
@@ -9431,7 +9576,49 @@ function probabilityLab(kind){
  const labels=kind==='weather'?['箱1：全体の中で雨','箱1：雨の中で赤','箱2：全体の中で雨','箱2：雨の中で赤']:['模型1：雲ありの中で雨','模型1：雨の中で雲あり','模型2：雲ありの中で雨','模型2：雨の中で雲あり'];const report=p.results.map((v,i)=>draw?`箱${i+1}：赤0回 ${v.counts[0]}/${v.total}、1回 ${v.counts[1]}/${v.total}、2回 ${v.counts[2]}/${v.total}。赤の回数の平均は ${v.redTotal}/${v.total} 回。`:`${labels[i]} ${v.numerator}/${v.denominator}`).join('　');
  const body=!cards?`<h3>すべての場面を確かめました</h3><p>${report}</p><p>${draw?'等しく起こる結果を並べ、赤を引く回数ごとの割合と平均を比べました。平均は一回の結果そのものではありません。':'割合を比べるときは、条件に合う札全体を分母にします。この模型だけで実際の予報の正しさは分かりません。'}</p><p id="probability-status" role="status" tabindex="-1">目標を達成しました！</p><button id="probability-restart">もう一度試す</button>`:draw?`<h3>箱${p.scene+1}：${p.scene===0?'赤1枚・青1枚':'赤1枚・青2枚'}</h3><p>結果を選び、赤の回数の棚を押します。置いた後も選び直せます。</p><p id="probability-status" role="status" tabindex="-1">${p.active?'選んだ結果を棚に置きましょう。':'結果を選びましょう。'}</p><div class="actions">${cards.map(c=>`<button data-probability-pick="${c.id}" aria-pressed="${p.active===c.id}">${c.a}${Number(c.id[0])+1} → ${c.b}${Number(c.id[2])+1}：${p.placed[c.id]===undefined?'未配置':`赤${p.placed[c.id]}回`}</button>`).join('')}</div><p>置き先：</p><div class="actions">${[0,1,2].map(n=>`<button data-probability-put="${n}">赤${n}回の棚</button>`).join('')}</div><p><button id="probability-check" class="primary">確かめる</button></p><p>${report}</p>`:`<h3>${p.scene+1}つ目の場面</h3><p>${cards.prompt}</p><p>対象の札 ${cards.cards.length} 枚から ${p.selected.length} 枚を選択中。</p><p id="probability-status" role="status" tabindex="-1">選んだ札はもう一度押すと戻せます。</p><div class="actions">${cards.cards.map(c=>`<button data-probability-toggle="${c.id}" aria-pressed="${p.selected.includes(c.id)}">札${c.id+1}：${c.sky}・${c.color??c.cloud}</button>`).join('')}</div><p><button id="probability-check" class="primary">確かめる</button></p><p>${report}</p>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','札を動かしながら、一緒に考えてみましょう。')}`,goal:`${total}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${total}</p><p>${explanation}</p>${body}${warning()}<p><button id="probability-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"probability-success",title:`${title}`,lesson:"条件を満たす結果の見込みは、どの結果が起こり得るかを整理して調べます。追加の条件が分かったら、その条件に合う範囲に絞って考えます。",body:`<p>${report}</p>${dialogue('sena','一緒に調べてくれて、ありがとう。')}<button id="probability-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replay(next);if(!v){const status=app.querySelector('#probability-status');status.textContent=draw?'選んだ結果を赤の回数と比べ、すべての棚を確かめましょう。':'表示された札の中から、求める札をすべて選びましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},v.done);probabilityLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='check'){const status=app.querySelector('#probability-status');status.textContent='確かめました。次の場面に進みましょう。';status.focus();}else{const attr=action.startsWith('toggle:')?'toggle':action.startsWith('pick:')?'pick':action.startsWith('put:')?'put':null;const focus=attr&&app.querySelector(`[data-probability-${attr}="${action.split(':')[1]}"]`);if(focus)focus.focus();else app.querySelector('#probability-status').focus();}};
+ const status=app.querySelector('#probability-status');
+ const describeCard=card=>`札${card.id+1}（${card.sky}・${card.color??card.cloud}）`;
+ const describePair=card=>`${card.a}${Number(card.id[0])+1} → ${card.b}${Number(card.id[2])+1}`;
+ const eventReason=(task,index)=>{
+  const selected=task.cards.filter(task.target);
+  const scope=kind==='weather'?(index%2?'雨の札':'全部の札'):(index%2?'雨の札':'雲ありの札');
+  const target=kind==='weather'?(index%2?'赤':'雨'):(index%2?'雲あり':'雨');
+  return `分母は ${scope} の ${task.cards.length} 枚です。その中で ${target} の印がある札を ${selected.length} 枚選んだので、割合は ${selected.length}/${task.cards.length} です。`;
+ };
+ const drawReason=result=>`札を戻すので、二回の番号の組はすべて同じ確率です。赤0・1・2回の順に ${result.counts.join('、')} 組で、赤を引いた回数は合計 ${result.redTotal} 回です。${result.total} 組で割ると平均は ${result.redTotal}/${result.total} 回になります。`;
+ const explain=(updated,index)=>draw?drawReason(updated.results.at(-1)):eventReason(eventCases[kind][index],index);
+ if(p.done)addInlineCompletionReview(explain(p,total-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replay(next);
+  if(!value){
+   if(draw){
+    const mismatch=cards.find(card=>p.placed[card.id]!==card.count);
+    status.textContent=action.startsWith('put:')?'先に棚へ置く二枚の組を選んでください。':
+     `「${describePair(mismatch)}」は赤が ${mismatch.count} 回なので、赤 ${mismatch.count} 回の棚に入ります。${p.placed[mismatch.id]===undefined?'この組は未配置です。':`いまは赤 ${p.placed[mismatch.id]} 回の棚にあります。`}`;
+   }else{
+    const target=cards.cards.filter(cards.target),missing=target.filter(card=>!p.selected.includes(card.id)),extra=cards.cards.filter(card=>p.selected.includes(card.id)&&!cards.target(card));
+    status.textContent=(missing.length?`${missing.map(describeCard).join('、')} は条件を満たします。まだ選ばれていません。`:'')+
+     (extra.length?`${extra.map(describeCard).join('、')} には、求める印がありません。`:'');
+   }
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);probabilityLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='check')app.querySelector('#probability-status').focus();
+   else{
+    const [type,key]=action.split(':');
+    const control=app.querySelector(`[data-probability-${type}="${key}"]`)??app.querySelector('#probability-status');
+    control.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-probability-toggle],[data-probability-pick],[data-probability-put],#probability-check').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:explain(value,p.scene),anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-probability-toggle]').forEach(b=>b.onclick=()=>act(`toggle:${b.dataset.probabilityToggle}`));app.querySelectorAll('[data-probability-pick]').forEach(b=>b.onclick=()=>act(`pick:${b.dataset.probabilityPick}`));app.querySelectorAll('[data-probability-put]').forEach(b=>b.onclick=()=>act(`put:${b.dataset.probabilityPut}`));app.querySelector('#probability-check')?.addEventListener('click',()=>act('check'));app.querySelector('#probability-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();probabilityLab(kind);app.querySelector('#probability-status').focus();});app.querySelector('#probability-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#probability-back').onclick=()=>show('observatory');
 }
 function textContrastLab(kind){
