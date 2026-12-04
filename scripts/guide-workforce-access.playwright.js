@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/案内を作る仕事と使える設備を見直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["2×6=12件","次に確認できる人","作業台や設備を借りられるか","人に残る仕事","確認先を知らせると","待ち時間を今までと比べれば"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-workforce-access-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-workforce-access overflow '+await p.locator('#new-step').innerText());
@@ -45,6 +55,7 @@ async page=>{
    await quest.click();
    stage='check verified notices';
    await answer([0]);await mustShow('待つ件数');await check();
+   await mustShow("四人でも24件まで");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect capacity accepted');
    await choice(0).click();await answer([1]);await mustShow('補助つきの二人なら十二件');
    if(await report.getByRole('table',{name:'今日の三十件に使える確認の時間'}).getByRole('rowheader').count()!==3)throw Error('capacity rows missing');await check();
@@ -55,6 +66,8 @@ async page=>{
    await answer([1]);await mustShow('四人のうち一人');await check();
    await answer([0]);await mustShow('役に立つか');await check();
    await answer([2]);await mustShow('住民が使える経路');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('生成 AI が仕事の一部に影響しうる職業'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

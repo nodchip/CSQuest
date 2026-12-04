@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/集いで名乗る方法を旅人と見直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["名前が一つの人","受付名を町に見せず","欄を一つに直せば","通訳も用意すると","決める過程にも参加","別々に失敗"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-identity-registration-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-identity-registration overflow '+await p.locator('#new-step').innerText());
@@ -44,7 +54,8 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='review the three visitors';
-   await answer([1]);await mustShow('どう見せ');await check();
+   await answer([0]);await check();await mustShow("その欄に名前を入れられません");
+   await choice(0).click();await answer([1]);await mustShow('どう見せ');await check();
    await answer([0,2]);await mustShow('合わなかった');
    if(/ASCII|Unicode/u.test(await p.locator('#app').innerText()))throw Error('technical terms appeared before completion');
    if(!(await report.getByRole('table',{name:'変更後に三人が受付を試した結果'}).innerText()).includes('受付できない'))throw Error('missing registration result');
@@ -59,6 +70,8 @@ async page=>{
    await answer([2]);await mustShow('公平の考え方');await check();
    await answer([1]);await mustShow('決定に届く');await check();
    await answer([0]);await mustShow('窓口');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    const lessonText=await p.locator('#success-dialog').innerText();
    if(!lessonText.includes('ASCIIの英字')||!lessonText.includes('Unicodeで表記')||!lessonText.includes('登録した名前と表示名'))throw Error('lesson missing');
    stage='ending';

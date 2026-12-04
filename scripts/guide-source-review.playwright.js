@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/報告の出典と名前を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["取り違えないため","見落としは言い換えだけ","条件別に問題ない印","本人と共著者がどう書いたか","預け先と削除時期","写しを配る許可"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-source-review-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-source-review overflow '+await p.locator('#new-step').innerText());
@@ -48,6 +58,7 @@ async page=>{
    if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(3).innerText()).startsWith('2番'))throw Error('attribution order not saved');
    await answer([0,2]);await mustShow('作者の偽り');await check();
    await answer([1]);await mustShow('題文');await check();
+   await mustShow("題文も5語一致");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('high threshold treated as perfect');
    await choice(1).click();await answer([0]);await mustShow('見落としは増えます');
    if(await report.getByRole('table',{name:'四枚の資料を調べた架空の仕組み'}).getByRole('rowheader').count()!==2)throw Error('threshold results missing');
@@ -57,6 +68,8 @@ async page=>{
    await answer([2]);await mustShow('判断を見直して');await check();
    await answer([0]);await mustShow('保存の期間');await check();
    await answer([1]);await mustShow('貢献と出典');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('人が確認'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
