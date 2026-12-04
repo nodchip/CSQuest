@@ -10,6 +10,8 @@ import {towerGateQuests,towerGateReplay} from '../src/tower-gate.js';
 import {flowerTracePrograms,runFlowers} from '../src/endgame-workshop.js';
 import {lambdaJourneyReason,replayLambdaJourney} from '../src/endgame-lambda-journey.js';
 import {replaySharingJourney,sharingJourneyReason} from '../src/endgame-sharing-journey.js';
+import {closureJourneyReason} from '../src/endgame-closure-journey.js';
+import {replayStreamJourney,streamJourneyReason} from '../src/endgame-stream-journey.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
 import {experimentReviewReason,flowerAttemptReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
@@ -40,6 +42,24 @@ test('足し算の操作は、時点と計算回数に応じて結果を説明�
   assert.match(sharingJourneyReason(kind,done,'return'),/6/u);
   assert.equal(done.calculations,kind==='name'?2:1);
  }
+});
+
+test('灯の列の理由は、有限の列と尽きない列で作った数を説明する',()=>{
+ const eager=replayStreamJourney('eager',['prepare','take','take']);
+ const lazy=replayStreamJourney('lazy',['take','take']);
+ const actions=['eager:prepare','lazy:take','lazy:take','lazy:take'];
+ assert.match(streamJourneyReason('eager',eager),/使わない灯が2個/u);
+ assert.match(streamJourneyReason('lazy',lazy),/生成も2個/u);
+ assert.match(streamJourneyReason('infinite',replayStreamJourney('infinite',actions)),/作ったのは3個/u);
+ assert.match(streamJourneyReason('infinite',replayStreamJourney('infinite',[...actions,'answer:prefix'])),/最初の取り出しに進めません/u);
+});
+
+test('封印の理由は、選んだ封印が控えた倍率を使う',()=>{
+ assert.match(closureJourneyReason('first','create:old:3'),/必要な倍率は2/u);
+ assert.match(closureJourneyReason('first','answer:old:12'),/4×2/u);
+ assert.match(closureJourneyReason('first','answer:old:8'),/4×2で8/u);
+ assert.match(closureJourneyReason('second','answer:recent:3'),/9と3/u);
+ assert.match(closureJourneyReason('compare','answer:shared'),/最初の封印まで12/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{

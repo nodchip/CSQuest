@@ -166,8 +166,8 @@ import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './va
 import {replayListJourney,advanceListJourney} from './endgame-list-journey.js';
 import {replaySharingJourney,advanceSharingJourney,sharingJourneyReason} from './endgame-sharing-journey.js';
 import {replayLambdaJourney,advanceLambdaJourney,lambdaJourneyReason} from './endgame-lambda-journey.js';
-import {replayStreamJourney,advanceStreamJourney} from './endgame-stream-journey.js';
-import {replayClosureJourney,advanceClosureJourney} from './endgame-closure-journey.js';
+import {replayStreamJourney,advanceStreamJourney,streamJourneyReason} from './endgame-stream-journey.js';
+import {replayClosureJourney,advanceClosureJourney,closureJourneyReason} from './endgame-closure-journey.js';
 import {replaySvdJourney,advanceSvdJourney} from './endgame-svd-journey.js';
 import {replayPcaJourney,advancePcaJourney} from './endgame-pca-journey.js';
 import {replaySpanJourney,advanceSpanJourney} from './endgame-span-journey.js';
@@ -3866,7 +3866,16 @@ function streamJourneyLab(kind){
  const result=kind==='eager'?'4個を先に作って2個を取り出しました。':kind==='lazy'?'必要な2個だけを作って取り出しました。':'全体を先に完成させる方法は進まず、必要な先頭3個は逐次取り出せました。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('lira','必要な灯を取り出しましょう。')}`,goal:`${kind==='infinite'?'二つの方法を比べて必要な先頭3個を確かめる':'先頭2個を取り出す'}`,briefing:`<p>この模型では灯を作る順番と生成数を数えます。先行方式は列全体を作り終えてから取出し、遅延方式は要求された次の灯を1個ずつ作ります。各灯の生成は完了し、作った灯の再評価や共有は扱いません。</p><p>これは固定された列の模型です。実言語のすべての評価規則や実行時間、無限列のすべての操作が終了することを保証しません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="streamjourney-restart">もう一度試す</button>`:'<button data-streamjourney-action="reset">最初から</button>'}<p id="streamjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'灯の生成と取出しの順を確かめましょう。'}</p>${warning()}<p><button id="streamjourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"streamjourney-success",title:`${titles[kind]}`,lesson:"遅延ストリームは、必要な要素の値を要求された時点で計算します。要素が無限に続く規則でも、先頭の有限個だけなら取り出せます。",body:`<p>${result}</p>${dialogue('lira','灯を調べてくれてありがとう！')}<button id="streamjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>[...app.querySelectorAll('[data-streamjourney-action]:not(:disabled):not([data-streamjourney-action="reset"])')].find(b=>advanceStreamJourney(kind,state[key]??[],b.dataset.streamjourneyAction))??app.querySelector('#streamjourney-status');
- const act=choice=>{const next=advanceStreamJourney(kind,history,choice),v=next&&replayStreamJourney(kind,next);if(!v){const status=app.querySelector('#streamjourney-status');status.textContent='この方法で灯を作る順番と必要な数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);streamJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#streamjourney-status');
+ if(p.done)addInlineCompletionReview(streamJourneyReason(kind,p),status);
+ const act=choice=>{
+  const next=advanceStreamJourney(kind,history,choice),v=next&&replayStreamJourney(kind,next);
+  if(!v){status.textContent=streamJourneyReason(kind,p);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  streamJourneyLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-streamjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.streamjourneyAction));app.querySelector('#streamjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();streamJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#streamjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#streamjourney-status').focus({preventScroll:true});});app.querySelector('#streamjourney-back').onclick=()=>show('choices');
 }
 function closureJourneyLab(kind){
@@ -3876,7 +3885,26 @@ function closureJourneyLab(kind){
  const result=kind==='compare'?'封印を作るたびに倍率を別の札に控え、封印は自分の札を見ます。':`最初は ${spec.oldResult}、次は ${spec.recentResult} でした。`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('lira','倍率を覚える二つの封印を作りましょう。')}`,goal:`${kind==='compare'?'二つの生成と倍率を比べる':'二つの封印を作って結果を確かめる'}`,briefing:`<p>封印を作るたびに、選んだ倍率を新しい札に控えます。封印に数を入れると、その封印が持つ札の倍率を掛けた答えが返ります。</p><p>この装置では、作ったあとに封印の倍率を書き換えません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="closurejourney-restart">もう一度試す</button>`:'<button data-closurejourney-action="reset">最初から</button>'}<p id="closurejourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'生成した封印と、それぞれの倍率を確かめましょう。'}</p>${warning()}<p><button id="closurejourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"closurejourney-success",title:`${titles[kind]}`,lesson:"クロージャは、関数と、その関数が作られたときの変数の環境を組み合わせたものです。この例では作るたびに倍率の束縛ができ、各封印がそれぞれの倍率を参照します。別の実装では、変更できる変数を複数のクロージャが共有することもあります。",body:`<p>${result}</p>${dialogue('lira','封印を調べてくれてありがとう！')}<button id="closurejourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-closurejourney-action]:not(:disabled):not([data-closurejourney-action="reset"])')??app.querySelector('#closurejourney-status');
- const act=choice=>{const next=advanceClosureJourney(kind,history,choice),v=next&&replayClosureJourney(kind,next);if(!v){const status=app.querySelector('#closurejourney-status');status.textContent='生成する倍率と、その封印に入れる数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);closureJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#closurejourney-status');
+ if(p.done)addInlineCompletionReview(closureJourneyReason(kind,history.at(-1)),status);
+ const act=choice=>{
+  const next=advanceClosureJourney(kind,history,choice),v=next&&replayClosureJourney(kind,next);
+  if(!v){status.textContent=closureJourneyReason(kind,choice);status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);
+   closureJourneyLab(kind);
+   if(v.done)focusCompletionReview();
+   else first().focus({preventScroll:true});
+  };
+  if(choice.startsWith('answer:old:')){
+   app.querySelectorAll('[data-closurejourney-action^="answer:old:"]').forEach(button=>button.disabled=true);
+   status.textContent='';
+   const button=addInlineQuestReview({reason:closureJourneyReason(kind,choice),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='closure-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-closurejourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.closurejourneyAction));app.querySelector('#closurejourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();closureJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#closurejourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#closurejourney-status').focus({preventScroll:true});});app.querySelector('#closurejourney-back').onclick=()=>show('choices');
 }
 function fibLanternLab(kind){
