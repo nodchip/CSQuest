@@ -92,9 +92,10 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  assert.match(scenarios[0].choiceFeedback[1],/2469 kg.*2470 kg/u);
 });
 
-test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件を説明する',()=>{
+test('鍛冶場・庭・観測所で精読した試行は、各案が成り立つ条件を説明する',()=>{
  const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry',
-  'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing'];
+  'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing',
+  'observatory-iris-fieldwork','observatory-lamp-regression','observatory-prepare-records','observatory-model-search'];
  let scenarios=0;
  for(const id of reviewed){
   const quest=newEntrances[id];
@@ -114,7 +115,14 @@ test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件�
    }
   }
  }
- assert.equal(scenarios,70);
+ assert.equal(scenarios,92);
+});
+
+test('花の分類方法を決める前に、同じ検証例での結果を読める',()=>{
+ const {scenarios}=newEntrances['observatory-iris-fieldwork'];
+ assert.match(scenarios[2].conditions[0],/20件.*長さだけは18件.*幅だけは19件.*元の目盛は19件.*目盛をそろえる方法は20件/u);
+ assert.match(scenarios[3].conditions[0],/1件なら20件.*3件なら19件.*5件なら19件.*59件なら18件/u);
+ assert.match(scenarios[4].conditions[0],/予測したのは11件.*本当にヴァージニカ.*全部で10件/u);
 });
 
 test('四つの土地の専用設問には根拠があり、誤った札と順序を説明する',()=>{
