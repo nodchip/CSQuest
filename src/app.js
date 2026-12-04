@@ -341,13 +341,13 @@ import {replayIntervalSamples,advanceIntervalSamples} from './endgame-interval-s
 import {confidenceInterval} from './confidence-interval.js';
 import {replayCacheWays,advanceCacheWays} from './endgame-cache-ways.js';
 import {assocCurrent,assocModes} from './cache-associativity.js';
-import {replayScrollTokens,advanceScrollTokens} from './endgame-scroll-tokens.js';
+import {replayScrollTokens,advanceScrollTokens,scrollTokenReason} from './endgame-scroll-tokens.js';
 import {lexerCases,lexerNext,lexerTypes} from './lexer-scroll.js';
 import {replayCoinPlan,advanceCoinPlan} from './endgame-coin-plan.js';
 import {coinCandidates} from './coins.js';
 import {replayShelfResize,advanceShelfResize} from './endgame-shelf-resize.js';
 import {replayCowPages,advanceCowPages} from './endgame-cow-pages.js';
-import {replayBoxCollection,advanceBoxCollection} from './endgame-box-collection.js';
+import {replayBoxCollection,advanceBoxCollection,boxCollectionReason} from './endgame-box-collection.js';
 import {gcCases} from './garbage-collection.js';
 import {refCounts} from './reference-counting.js';
 import {replayNondeterministicGate,advanceNondeterministicGate,nondeterministicWords} from './endgame-nondeterministic-gate.js';
@@ -4794,14 +4794,47 @@ function eventsLab(kind){
 function instructionsLab(kind){
  const key={name:'instructionsNameHistory',comment:'instructionsCommentHistory',revise:'instructionsReviseHistory'}[kind],id=`workshop-instructions-${kind}`,title={name:'意味が伝わる名前を選ぶ',comment:'手順の理由を伝える',revise:'変わった手順と説明をそろえる'}[kind],history=state[key]??[],p=replayInstructions(kind,history),cases=instructionCases[kind],task=cases[p.scene],summary=cases.slice(0,p.scene).map(c=>`<li><strong>${c.title}：</strong>${c.explanation}</li>`).join('');
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','次に工房の仕事を引き継ぐ人にも、分かるように整えましょう。')}`,goal:`2つの場面で、条件に合う名前や説明を選ぶ`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>名前は値の意味や単位を伝えます。コメントは手順の理由や注意を伝える助けになります。手順が変わったら、説明が今の動きと合うか確かめましょう。</p>${task?`<h3>${task.title}</h3><p>${task.context}</p><p>${task.prompt}</p><div class="actions">${task.choices.map(([choice,label])=>`<button data-instructions-action="answer:${choice}">${label}</button>`).join('')}</div>`:`<p>二つの場面を整えました。</p><button id="instructions-restart">もう一度試す</button>`}${summary?`<h3>これまでに確かめたこと</h3><ul>${summary}</ul>`:''}<p id="instructions-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'指示書の条件を確かめましょう。'}</p><p>この例では候補から選びます。名前や説明の付け方は、場面やチームによって複数あります。</p>${warning()}<p><button id="instructions-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"instructions-success",title:`${title}`,lesson:"使い手が次に行う操作を選べるよう、ボタンの名前には起きることを書き、説明には条件や期待する結果を含めます。",body:`<ul>${summary}</ul>${dialogue('lira','指示書を整えてくれてありがとう！')}<button id="instructions-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayInstructions(kind,next);if(!value){const status=app.querySelector('#instructions-status');status.textContent='場面の条件と、実際の手順をもう一度確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);instructionsLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#instructions-status').focus({preventScroll:true});};
+ const status=app.querySelector('#instructions-status');
+ if(p.done)addInlineCompletionReview(cases.at(-1).explanation,status);
+ const act=action=>{
+  const next=[...history,action],value=replayInstructions(kind,next);
+  if(!value){
+   status.textContent=task.feedback[action.slice('answer:'.length)];
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);
+   instructionsLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#instructions-status').focus({preventScroll:true});
+  };
+  if(value.done){advance();return;}
+  app.querySelectorAll('[data-instructions-action]').forEach(button=>button.disabled=true);
+  status.textContent='';
+  const button=addInlineQuestReview({reason:task.explanation,anchor:status,label:'次の場面へ',advance});
+  button.id='instructions-next';
+  focusCompletionReview(button);
+ };
  app.querySelectorAll('[data-instructions-action]').forEach(b=>b.onclick=()=>act(b.dataset.instructionsAction));app.querySelector('#instructions-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();instructionsLab(kind);app.querySelector('#instructions-status').focus({preventScroll:true});});app.querySelector('#instructions-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#instructions-back').onclick=()=>show('choices');
 }
 function scrollTokensLab(kind){
  const key={joined:'scrollTokensJoinedHistory',separate:'scrollTokensSeparateHistory',compare:'scrollTokensCompareHistory'}[kind],id=`workshop-scrolltokens-${kind}`,title={joined:'続いた文字を分ける',separate:'空白のある文字を分ける',compare:'空白の有無で文字の分け方を比べる'}[kind],history=state[key]??[],p=replayScrollTokens(kind,history),modes=kind==='compare'?['joined','separate']:[kind],complete=modes.every(m=>lexerNext(m,p.trials[m].position)===null);
  const panel=mode=>{const t=p.trials[mode],remaining=lexerNext(mode,t.position),label=mode==='joined'?'続いた巻物':'空白のある巻物';return `<section><h3>${label}</h3><p>巻物：<code>${lexerCases[mode].text}</code>。残り（前の空白は読み飛ばします）：<code>${remaining?lexerCases[mode].text.slice(remaining.start):'なし'}</code>。</p><p>読み取った印：${t.tokens.map(x=>`「${x.value}」（${lexerTypes[x.type].name}）`).join('、')||'なし'}。</p>${!p.done&&remaining?`<p>次のまとまりの文字数：${t.length}。種類：${t.type?lexerTypes[t.type].name:'未選択'}。</p><div class="actions">${[2,3,1].map(n=>`<button data-scrolltokens-action="${mode}:length:${n}" aria-pressed="${t.length===n}">${n}文字</button>`).join('')}</div><div class="actions">${['identifier','keyword','number','equal'].map(x=>`<button data-scrolltokens-action="${mode}:type:${x}" aria-pressed="${t.type===x}">${lexerTypes[x].name}</button>`).join('')}</div><button data-scrolltokens-action="${mode}:commit">このまとまりを読む</button>`:remaining?'':'<p>巻物の最後まで読みました。</p>'}</section>`;};
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','文字を順番に読んで、まとまりに分けましょう。')}`,goal:`${kind==='compare'?'二つの巻物を分け、if と ifx の違いを確かめる':'巻物を左から最後まで印に分ける'}`,briefing:`<p>この架空の規則では、空白を飛ばし、小文字の英字が続く部分、数字が続く部分、単独の「=」をそれぞれ一つのまとまりにします。英字や数字は途中で切らず、続く限り最も長く読みます。</p>`,body:`<p>英字のまとまり全体が <code>if</code> のときだけ予約語、それ以外は名前です。<code>ifx</code> は全体で名前です。ここでは、文字をどこで分け、どんな札にするかを確かめましょう。</p>${modes.map(panel).join('')}${!p.done&&kind==='compare'&&complete?'<p><code>ifx</code> が予約語ではない理由は？</p><div class="actions"><button data-scrolltokens-action="answer:prefix">先頭だけで決める</button><button data-scrolltokens-action="answer:whole">英字のまとまり全体で決める</button></div>':''}${p.done?`<p>${kind==='joined'?'ifx は一つの名前、続いて等号と数です。':kind==='separate'?'if は予約語、x は別の名前です。':'if は予約語ですが、ifx は全体で別の名前です。'}</p><button id="scrolltokens-restart">もう一度試す</button>`:'<button data-scrolltokens-action="reset">最初から</button>'}<p id="scrolltokens-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'文字数とまとまり全体の種類を確かめましょう。'}</p>${warning()}<p><button id="scrolltokens-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scrolltokens-success",title:`${title}`,lesson:"字句解析は文字の列を、名前や記号などのトークンに分ける処理です。名前を一まとまりとして読んでから予約語と照合すると、if と ifx を区別できます。",body:`<p>文字のまとまりと種類を確かめました。</p>${dialogue('lira','巻物を読んでくれてありがとう！')}<button id="scrolltokens-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-scrolltokens-action]:not([data-scrolltokens-action="reset"])')??app.querySelector('#scrolltokens-status');const act=action=>{const next=advanceScrollTokens(kind,history,action),v=next&&replayScrollTokens(kind,next);if(!v){const status=app.querySelector('#scrolltokens-status');status.textContent='続く文字を最長でまとめ、全体の種類を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);scrollTokensLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=action.endsWith(':commit')?app.querySelector(`[data-scrolltokens-action="${action.split(':')[0]}:length:2"]`):action==='reset'?null:app.querySelector(`[data-scrolltokens-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const status=app.querySelector('#scrolltokens-status');
+ if(p.done)addInlineCompletionReview(scrollTokenReason(kind,p),status);
+ const first=()=>app.querySelector('[data-scrolltokens-action]:not([data-scrolltokens-action="reset"])')??app.querySelector('#scrolltokens-status');
+ const act=action=>{
+  const next=advanceScrollTokens(kind,history,action),v=next&&replayScrollTokens(kind,next);
+  if(!v){status.textContent=scrollTokenReason(kind,p,action);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  scrollTokensLab(kind);
+  if(v.done){focusCompletionReview();return;}
+  const focus=action.endsWith(':commit')?`${action.split(':')[0]}:length:2`:action;
+  const target=action==='reset'?null:app.querySelector(`[data-scrolltokens-action="${focus}"]`);
+  (target??first()).focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-scrolltokens-action]').forEach(b=>b.onclick=()=>act(b.dataset.scrolltokensAction));app.querySelector('#scrolltokens-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();scrollTokensLab(kind);first().focus({preventScroll:true});});app.querySelector('#scrolltokens-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#scrolltokens-status').focus({preventScroll:true});});app.querySelector('#scrolltokens-back').onclick=()=>show('choices');
 }
 
@@ -4809,7 +4842,28 @@ function boxCollectionLab(kind){
  const key={chain:'boxCollectionChainHistory',cycle:'boxCollectionCycleHistory',compare:'boxCollectionCompareHistory'}[kind],id=`workshop-boxcollection-${kind}`,title={chain:'枝分かれした箱を調べる',cycle:'輪になった箱を調べる',compare:'参照の数と到達を比べる'}[kind],history=state[key]??[],p=replayBoxCollection(kind,history),nodes=kind==='compare'?['A','B','C']:Object.keys(gcCases[kind].edges),edges=kind==='compare'?{A:['B'],B:['C'],C:['B']}:gcCases[kind].edges,counts=refCounts(p.ref),fmt=xs=>xs.join('・')||'なし';
  let body='';if(!p.done){if(p.phase==='mark')body=`<p>根から矢印をたどって届く箱すべてに印を付けましょう。</p><div class="actions">${nodes.map(n=>`<button data-boxcollection-action="toggle:${n}" aria-pressed="${p.selected.includes(n)}">箱 ${n} に印</button>`).join('')}</div><p>印を付けた箱：${fmt(p.selected)}。</p><button data-boxcollection-action="check">印を確かめる</button>`;else if(p.phase==='ref')body=`<p>参照カウント方式：現在の根 ${p.ref.root?'Aを指す':'なし'}。残る箱 ${fmt(p.ref.live)}。${p.ref.live.map(n=>`${n}への参照 ${counts[n]} 本`).join('、')}。</p>${p.ref.root?'<button data-boxcollection-action="release">根からAへの参照を外す</button>':`<p>参照が0の箱を回収すると、その箱から出る参照も外れます。</p>${p.ref.live.includes('A')?'<button data-boxcollection-action="collect:A">箱Aを回収する</button>':''}<button data-boxcollection-action="finish-ref">0の箱が残っていないか確かめる</button>`}`;else if(p.phase==='trace')body='<p>単純な参照カウントではB・Cが互いを指し、どちらも1本残っています。根はありません。残った箱を追跡方式で調べましょう。</p><button data-boxcollection-action="trace">根から届く箱を調べる</button>';else body=`<p>${kind==='compare'?'根がないため、残ったB・Cはいずれも届きません。':'印がない箱は根から届きません。'}回収した箱：${fmt(p.swept)}。</p><div class="actions">${(kind==='compare'?['B','C']:nodes).filter(n=>!p.swept.includes(n)).map(n=>`<button data-boxcollection-action="sweep:${n}">箱 ${n} を回収</button>`).join('')}</div><button data-boxcollection-action="finish">回収を確かめる</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','箱の道しるべを、根から順にたどってみよう。')}`,goal:`${kind==='compare'?'参照数による回収の後、残った輪を到達可能性で調べる':'根から届く箱に印を付け、届かない箱を回収する'}`,body:`<p>${kind==='compare'?'最初、外部の根はAを指します。':'外部の根は箱Aを指します。'}次は最初の参照関係で、矢印は参照する向きです。${Object.entries(edges).map(([n,to])=>`${n} → ${fmt(to)}`).join('、')}。</p><p>根は箱とは別の、使い始めるための参照です。根から矢印に沿ってたどれる箱を残し、それ以外を回収します。表示された操作による根の切断や箱の回収を除き、ほかから参照は変わらない固定模型です。</p><p>単純な参照カウントだけでは互いに参照する輪が残ることがありますが、循環検出などを併用する方式もあります。この固定例は実際の GC の方式全体、停止時間や実コードの作成を評価しません。</p>${p.done?`<p>${kind==='compare'?'根のない輪B・Cは単純な参照カウントでは残りましたが、その後の到達確認では回収できます。':'印を付けた箱を残し、根から届かない箱を回収しました。'}</p><button id="boxcollection-restart">もう一度試す</button>`:body}${p.done?'':'<button data-boxcollection-action="reset">最初から</button>'}<p id="boxcollection-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'根と矢印の向きを確かめましょう。'}</p>${warning()}<p><button id="boxcollection-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"boxcollection-success",title:`${title}`,lesson:"参照数で回収する方法では、参照し合うだけの物が残ることがあります。到達可能性を調べる方法では、根からたどれないものを回収の対象にできます。",body:`<p>根と箱の参照を確かめました。</p>${dialogue('lira','箱を調べてくれてありがとう！')}<button id="boxcollection-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-boxcollection-action]:not([data-boxcollection-action="reset"])')??app.querySelector('#boxcollection-status');const act=action=>{const next=advanceBoxCollection(kind,history,action),v=next&&replayBoxCollection(kind,next);if(!v){const status=app.querySelector('#boxcollection-status');status.textContent=kind==='compare'&&p.phase==='ref'?'根を外した後、参照が0の箱から回収しましょう。':'根から矢印の向きに届く箱と、回収する箱を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);boxCollectionLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=action==='reset'?null:app.querySelector(`[data-boxcollection-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const status=app.querySelector('#boxcollection-status');
+ if(p.done)addInlineCompletionReview(boxCollectionReason(kind,p),status);
+ const first=()=>app.querySelector('[data-boxcollection-action]:not([data-boxcollection-action="reset"])')??app.querySelector('#boxcollection-status');
+ const act=action=>{
+  const next=advanceBoxCollection(kind,history,action),v=next&&replayBoxCollection(kind,next);
+  if(!v){status.textContent=boxCollectionReason(kind,p,action);status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);
+   boxCollectionLab(kind);
+   if(v.done){focusCompletionReview();return;}
+   const target=action==='reset'?null:app.querySelector(`[data-boxcollection-action="${action}"]`);
+   (target??first()).focus({preventScroll:true});
+  };
+  if(action==='check'){
+   app.querySelector('[data-boxcollection-action="check"]').disabled=true;
+   status.textContent='';
+   const button=addInlineQuestReview({reason:boxCollectionReason(kind,v,action),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='boxcollection-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-boxcollection-action]').forEach(b=>b.onclick=()=>act(b.dataset.boxcollectionAction));app.querySelector('#boxcollection-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();boxCollectionLab(kind);first().focus({preventScroll:true});});app.querySelector('#boxcollection-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#boxcollection-status').focus({preventScroll:true});});app.querySelector('#boxcollection-back').onclick=()=>show('choices');
 }
 function scopeLightLab(kind){

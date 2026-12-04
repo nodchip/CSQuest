@@ -15,6 +15,9 @@ import {replayStreamJourney,streamJourneyReason} from '../src/endgame-stream-jou
 import {fibLanternReason,replayFibLantern} from '../src/endgame-fib-lantern.js';
 import {debugDecisionReason,replayDebug} from '../src/endgame-debug.js';
 import {invariantDecisionReason,replayInvariant} from '../src/endgame-invariant.js';
+import {instructionCases} from '../src/endgame-instructions.js';
+import {replayScrollTokens,scrollTokenReason} from '../src/endgame-scroll-tokens.js';
+import {boxCollectionReason,replayBoxCollection} from '../src/endgame-box-collection.js';
 import {recursionAttemptReason,recursionSceneReason,replayRecursion} from '../src/endgame-recursion.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
@@ -100,6 +103,30 @@ test('点検の説明は、最初の食い違いと新しい反例を示す',()=
  assert.match(debugDecisionReason('repair',replayDebug('repair',repair),'review'),/0になり、三つの試験/u);
  const probe=replayDebug('repair',[...repair,'probe:2']);
  assert.match(debugDecisionReason('repair',probe,'conclude:all'),/赤が2枚.*1枚と数え/u);
+});
+
+test('指示書の設問は、書いた名前や説明ごとに結果を説明する',()=>{
+ for(const task of Object.values(instructionCases).flat()){
+  const feedback=task.choices.filter(([id])=>id!==task.correct).map(([id])=>task.feedback[id]);
+  assert.equal(new Set(feedback).size,2);
+  assert.ok(feedback.every(reason=>reason.length>20));
+  assert.ok(task.explanation.length>20);
+ }
+});
+
+test('巻物を読むときは、切った文字と選んだ種類を説明する',()=>{
+ const short=replayScrollTokens('joined',['joined:length:2','joined:type:keyword']);
+ assert.match(scrollTokenReason('joined',short,'joined:commit'),/「if」で切る.*「x」が別/u);
+ const type=replayScrollTokens('joined',['joined:length:3','joined:type:keyword']);
+ assert.match(scrollTokenReason('joined',type,'joined:commit'),/「ifx」を予約語.*名前として/u);
+});
+
+test('箱の片づけは、根からつながる箱と回収の残りを伝える',()=>{
+ const mark=replayBoxCollection('chain',['toggle:A','toggle:B','toggle:C']);
+ assert.match(boxCollectionReason('chain',mark,'check'),/箱Dには根から/u);
+ const sweep=replayBoxCollection('chain',['toggle:A','toggle:B','toggle:C','toggle:D','check']);
+ assert.match(boxCollectionReason('chain',sweep,'sweep:B'),/箱Bは根から/u);
+ assert.match(boxCollectionReason('chain',sweep,'finish'),/箱Eがまだ残って/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
