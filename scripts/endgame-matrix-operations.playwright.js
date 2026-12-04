@@ -1,7 +1,7 @@
 async page=>{
   const results=[];
-  for(const width of [320,1280]){
-    const context=await page.context().browser().newContext({viewport:{width,height:850},hasTouch:width===320});
+  for(const width of [320,390,1280]){
+    const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844},hasTouch:width===320});
     const p=await context.newPage(),errors=[];
     p.on('pageerror',error=>errors.push(String(error)));
     p.setDefaultTimeout(5000);
@@ -34,26 +34,27 @@ async page=>{
       for(const pair of [[4,1],[-1,4],[-1,2],[3,2]]){
         for(const number of pair){
           await p.locator('#matrix-answer').selectOption(String(number));
-          await p.locator('#matrix-submit').click();
+          await p.locator('#matrix-submit').click();const rowReview=p.getByRole('button',{name:'縦の数を選ぶ'});if(await rowReview.count())await rowReview.click();
         }
         await p.locator('[data-matrix-action="next"]').click();
       }
-      await p.locator('#matrix-finish').click();
+      await p.locator('#open-result').click();await p.locator('#matrix-finish').click();
       await p.locator('#matrix-back').click();
       await openGroup();
       const productQuest=p.getByRole('button',{name:/掛け合わせられる二枚の表を選ぶ/});
       if(await productQuest.count())throw Error('product shape exercise unlocked early');
       await quest.click();
       stage='answer and resume';
+      const advance=async()=>{const review=p.locator('.task-review button');if(!await review.isVisible())throw Error('missing reason before advance');if(!(await p.locator('#inline-quest-reason').innerText()).includes('。'))throw Error('missing operation reasoning');await p.keyboard.press('Enter');};
       const answer=value=>p.locator(`[data-matrixops-action="${value}"]`);
       await answer('shape:2x2').click();
       if(!await p.locator('#matrixops-feedback').evaluate(el=>el===document.activeElement&&el.textContent.includes('加算'))){
         throw Error('missing focused shape feedback');
       }
       await answer('shape:2x3').focus();
-      await p.keyboard.press('Enter');
+      await p.keyboard.press('Enter');await advance();
       if((await answer('cell:3').boundingBox()).height<44)throw Error('small answer control');
-      await answer('cell:3').click();
+      await answer('cell:3').click();await advance();
       await p.reload();
       await p.locator('#continue').click();
       if(!(await p.locator('#matrixops-step').innerText()).includes('1 行 2 列'))throw Error('lost saved cell position');
@@ -64,7 +65,7 @@ async page=>{
         'shape:3x2','cell:1','cell:0','cell:2','cell:1','cell:0','cell:-1',
         'shape:2x2','cell:1','cell:2','cell:-1','cell:0','shape:3x3',
         'cell:1','cell:2','cell:0','cell:0','cell:1','cell:-1','cell:1','cell:3','cell:-1','shape:none']){
-        await answer(action).click();
+        await answer(action).click();await advance();
       }
       stage='completion';
       await p.locator('#success-dialog[open] #matrixops-finish').click();
@@ -84,13 +85,13 @@ async page=>{
       }
       const compare='dimensions:left-columns-right-rows';
       await select(compare).focus();
-      await p.keyboard.press('Enter');
+      await p.keyboard.press('Enter');await advance();
       await p.reload();
       await p.locator('#continue').click();
-      await select('shape:2x4').click();
+      await select('shape:2x4').click();await advance();
       for(const shape of ['none','none','4x5','1x1','4x4']){
-        await select(compare).click();
-        await select(`shape:${shape}`).click();
+        await select(compare).click();await advance();
+        await select(`shape:${shape}`).click();await advance();
       }
       await p.locator('#success-dialog[open] #productshape-finish').click();
       if(await p.locator('details ol li').count()!==6)throw Error('product shape results missing');

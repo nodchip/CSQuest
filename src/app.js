@@ -315,7 +315,7 @@ import {avlFind,avlHeight} from './avl-rotations.js';
 import {replayQuickStones} from './endgame-quick-stones.js';
 import {replayTreeOrders} from './endgame-tree-orders.js';
 import {traversalModes} from './tree-traversal.js';
-import {kernelAt,kernelFilters} from './image-kernel.js';
+import {kernelAt} from './image-kernel.js';
 import {starvationLowPriority} from './starvation.js';
 import {replayWarningPrior} from './endgame-warning-prior.js';
 import {replayLightDot} from './endgame-light-dot.js';
@@ -5053,7 +5053,56 @@ function depthLab(kind){
      <div class="actions">${question.options.map(([key,label])=>`<button data-depth-action="visibility:${key}">${label}</button>`).join('')}</div>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','重なる灯りがどう見えるか、一緒に絵を描いてみよう。')}`,goal:`${kind==='equal'?'画素ごとに手前の面を選ぶ方法を比べる':`${cases.length}つの描き方を試す`}`,body:`<p>進み具合：${p.scene} / ${cases.length+(kind==='equal'?visibilityQuestions.length:0)}</p><p>これは不透明な灯りが重なる小さな模型です。深さは数が小さいほど手前です。最初は各画素に色がなく、深さも記録されていません。</p><p>${kind==='painter'?'この方法では深さを使わず、同じ画素は後から描いた色で上書きします。':'この方法では画素ごとに深さを記録し、まだ記録がないか、届いた深さが記録より厳密に小さいときだけ色と深さを更新します。同じ深さや奥の灯りでは色も深さも変わりません。'}</p>${body}<p id="depth-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'指定された順に描いてみましょう。'}</p>${warning()}<p><button id="depth-back">星読みの庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"depth-success",title:`${title}`,lesson:"深度バッファは画素ごとに最前面の奥行きを記録します。同じ画素に複数の面が重なるとき、深度を比べて画面に残す面を決めます。",body:`<p>${kind==='equal'?'深さとレイを使って見える面を確かめました。':'二つの順番の見え方を確かめました。'}</p>${dialogue('nagi','灯り絵を一緒に調べてくれてありがとう！')}<button id="depth-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDepth(kind,next);if(!value){const status=app.querySelector('#depth-status');status.textContent=comparing?'画素ごとに面の深さや交点までの距離が違うことを確かめましょう。':'この場面に示された順番で、すべての灯りを一度ずつ描きましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);depthLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const step=app.querySelector('#depth-visibility-step');if(step){step.focus();return;}const status=app.querySelector('#depth-status');status.textContent=action==='check'?'次の絵を描きましょう。':action==='reset'?'この絵を最初に戻しました。':'灯りを描き、画素の結果を確かめました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#depth-status'),controls=[...app.querySelectorAll('[data-depth-action]')];
+ const crossingReason=(question,answer)=>{
+  const [first,second]=crossingDepths;
+  if(question===0){
+   const loss=answer==='blue-first'?'赤が画素1の青を覆います。':answer==='red-first'?'青が画素2の赤を覆います。':'';
+   return `${loss} 画素1では青の深さ ${first.blue} が赤の ${first.red} より小さく、画素2では赤の ${second.red} が青の ${second.blue} より小さいので、面を丸ごと塗るとどちらかの画素を隠します。`.trim();
+  }
+  if(question===1){
+   const loss=answer==='red-red'?'画素1を赤にすると奥の色が残ります。':answer==='red-blue'?'両方の画素に奥の色が残ります。':'';
+   return `${loss} 画素1では ${first.blue} < ${first.red} で青、画素2では ${second.red} < ${second.blue} で赤が手前にあります。`.trim();
+  }
+  if(question===2){
+   const loss=answer==='blue'?'青に当たる前に赤に当たります。':answer==='both'?'透明ではない赤の面が、奥の青を隠します。':'';
+   return `${loss} 画素2を通るレイは距離 ${second.red} で赤、距離 ${second.blue} で青に当たるので、最初に当たる赤が見えます。`.trim();
+  }
+  return `${answer==='ray-project'?'調べ始める位置が逆です。':''} 面から始めると、それが覆う画素を調べられます。画素から始めると、そこを通るレイが当たる面を調べられます。どちらも同じ画素で最も手前の不透明な面を残します。`.trim();
+ };
+ const paintingReason=(task,pixels)=>pixels.map((pixel,i)=>{
+  if(!pixel)return '';
+  const overlaps=task.order.map(id=>task.fragments.find(x=>x.id===id)).filter(x=>x.cell===i);
+  if(overlaps.length===1)return `画素${i+1}には ${pixel.name} だけを描いたので、その色が残ります。`;
+  if(kind==='painter')return `画素${i+1}では ${overlaps[0].name} の後に ${overlaps[1].name} を描いたので、後の ${pixel.name} が上書きします。`;
+  return `画素${i+1}の深さは、描いた順に ${overlaps.map(x=>x.depth).join('、')} です。${overlaps[0].depth===overlaps[1].depth?'同じ深さでは更新しないので、先の':'小さい深さだけを残すので、深さ'+pixel.depth+'の'} ${pixel.name} が見えます。`;
+ }).filter(Boolean).join(' ');
+ if(p.done)addInlineCompletionReview(comparing?crossingReason(visibilityQuestions.length-1):paintingReason(cases.at(-1),p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayDepth(kind,next);
+  const answer=action.split(':')[1];
+  const reason=comparing?crossingReason(p.scene-cases.length,answer):action==='check'&&value?paintingReason(c,p.pixels):'';
+  if(!value){
+   if(comparing)status.textContent=reason;
+   else{
+    const expected=c.fragments.find(x=>x.id===c.order[p.drawn.length]),picked=c.fragments.find(x=>x.id===answer);
+    status.textContent=expected?`${picked?`${picked.name} を選びました。`:''}指定された順番では、次に ${expected.name} を画素${expected.cell+1}に描きます。まだ途中なので、最後に残る色は決まりません。`:'全部の色を描きました。「この絵を確かめる」を押すと、残った色を確認できます。';
+   }
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);depthLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(app.querySelector('#depth-visibility-step'))app.querySelector('#depth-visibility-step').focus();
+   else app.querySelector('#depth-status').focus({preventScroll:true});
+  };
+  if(reason&&!value.done){
+   status.textContent='';
+   controls.forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-depth-action]').forEach(b=>b.onclick=()=>act(b.dataset.depthAction));app.querySelector('#depth-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();depthLab(kind);app.querySelector('#depth-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');if(comparing)dialog?.addEventListener('close',()=>app.querySelector('#depth-visibility-step').focus());app.querySelector('#depth-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#depth-back').onclick=()=>show('garden');
 }
 function logicLab(kind){
@@ -5068,7 +5117,41 @@ function logicLab(kind){
   body=`<p>${rule}</p><p>事実：${facts}。${bloom}。</p><p>${kind==='combine'?'知らせる人と、二つの事実をつなぐ同じ花を選びます。':'規則から知らせる人を選びます。'}この事実から導けなければ「導けない」を選びます。</p><div class="actions">${(p.scene%2?['ビー','なし','アオ']:['なし','アオ','ビー']).map(x=>`<button data-logic-action="${kind==='combine'?'person':'answer'}:${x}" aria-pressed="${(kind==='combine'?p.person:p.answer)===x}">${x==='なし'?'導けない':x}</button>`).join('')}</div>${kind==='combine'&&p.person&&p.person!=='なし'?`<p>つなぐ花：</p><div class="actions">${['青','赤'].map(x=>`<button data-logic-action="flower:${x}" aria-pressed="${p.flower===x}">${x}の花</button>`).join('')}</div>`:''}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','庭の記録と決まりを使って、一緒に知らせを届けよう。')}`,goal:`${cases.length}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p>${body}<p id="logic-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'記録を見て選びましょう。'}</p>${p.done?'<button id="logic-restart">もう一度試す</button>':`<button data-logic-action="check" class="primary">確かめる</button><button data-logic-action="reset">この場面を最初から</button>`}${warning()}<p><button id="logic-back">星読みの庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"logic-success",title:`${title}`,lesson:"論理式は、それぞれの入力の真偽と、論理積・論理和・否定などの規則から値を求められます。入力の組を順に調べると、式が真になる条件を確かめられます。",body:`<p>${kind==='unify'?'同じ文字が表す値をそろえて、札の一致を確かめました。':'事実と規則をつないで知らせる人を確かめました。'}</p>${dialogue('nagi','庭の知らせを一緒に確かめてくれてありがとう！')}<button id="logic-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayLogic(kind,next);if(!value){const status=app.querySelector('#logic-status');status.textContent=kind==='unify'?'同じ X は同じ値です。決まった値どうしも比べましょう。':'世話する順番と、世話する花・咲く花が同じかを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);logicLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#logic-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':'選びました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#logic-status');
+ const explain=example=>{
+  if(kind==='unify'){
+   const constant=example.pattern.findIndex((slot,i)=>slot!=='X'&&slot!==example.target[i]);
+   const pairs=example.pattern.flatMap((slot,i)=>slot==='X'?[example.target[i]]:[]);
+   if(constant>=0)return `${constant+1}番目は初めから「${example.pattern[constant]}」と「${example.target[constant]}」で違います。X をどう変えても、この位置は変わりません。`;
+   if(new Set(pairs).size>1)return `一つ目の X を「${pairs[0]}」にすると、次の X も同じ値になります。相手が「${pairs[1]}」なので、同じ札にはできません。`;
+   return `X がある位置の相手はすべて「${pairs[0]}」です。決まった値がある位置も同じなので、その値を X に入れると両方の札がそろいます。`;
+  }
+  const matched=example.care.find(([,flower])=>example.bloom.includes(flower));
+  return matched?`${matched[0]}は${matched[1]}の花の世話をしています。咲いた花も同じ${matched[1]}なので、この二つの記録をつないで知らせられます。`:'咲いた花の記録がないため、誰の世話の記録ともつながりません。この記録から知らせる相手は決まりません。';
+ };
+ if(p.done)addInlineCompletionReview(explain(cases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayLogic(kind,next);
+  if(!value){
+   const choice=kind==='combine'?p.person:p.answer;
+   const flower=kind==='combine'&&p.flower;
+   const tried=choice?choice==='なし'?'「該当なし」を選びました。':kind==='unify'?`X を「${choice}」にすると、左の札は（${c.pattern.map(x=>x==='X'?choice:x).join('、')}）です。`:
+    `${choice}を選びました。${flower?`選んだ${flower}の花`:`${choice}が世話をする${c.care.find(([who])=>who===choice)?.[1]}の花`}を、もう一方の記録に照らします。`:'答えがまだ選ばれていません。';
+   status.textContent=`${tried} ${explain(c)}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);logicLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#logic-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-logic-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:explain(c),anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-logic-action]').forEach(b=>b.onclick=()=>act(b.dataset.logicAction));app.querySelector('#logic-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();logicLab(kind);app.querySelector('#logic-status').focus({preventScroll:true});});app.querySelector('#logic-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#logic-back').onclick=()=>show('garden');
 }
 function quantifiersLab(kind){
@@ -5707,12 +5790,25 @@ function deadlockLab(kind){
  app.querySelectorAll('[data-deadlock-action]').forEach(button=>button.onclick=()=>act(button.dataset.deadlockAction));app.querySelector('#deadlock-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();deadlockLab(kind);app.querySelector('#deadlock-status').focus({preventScroll:true});});app.querySelector('#deadlock-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#deadlock-back').onclick=()=>show('harbor');
 }
 function pixelWindowLab(kind){
- const key={box:'pixelWindowBoxHistory',gaussian:'pixelWindowGaussianHistory',sharp:'pixelWindowSharpHistory'}[kind],id=`garden-pixelwindow-${kind}`,title={box:'周りを平均する',gaussian:'中央を重く平均する',sharp:'中央の違いを強める'}[kind],history=state[key]??[],p=replayPixelWindow(kind,history),samples=kernelAt('noise',kind,12).samples,filter=kernelFilters[kind],answer={box:'40/9',gaussian:'5',sharp:'24'}[kind],position=['左上','上','右上','左','中央','右','左下','下','右下'];
+ const key={box:'pixelWindowBoxHistory',gaussian:'pixelWindowGaussianHistory',sharp:'pixelWindowSharpHistory'}[kind],id=`garden-pixelwindow-${kind}`,title={box:'周りを平均する',gaussian:'中央を重く平均する',sharp:'中央の違いを強める'}[kind],history=state[key]??[],p=replayPixelWindow(kind,history),samples=kernelAt('noise',kind,12).samples,position=['左上','上','右上','左','中央','右','左下','下','右下'];
  const buttons=samples.map((x,i)=>`<button data-pixelwindow-action="add:${i}" aria-label="${position[i]}、画素 ${x.value}、重み ${x.weight}${p.used.includes(i)?'、計算済み':''}" ${p.used.includes(i)||p.done?'disabled':''}>${x.value} × ${x.weight}</button>`).join('');
- const feedback=kind==='box'?'40÷9＝40/9 で中央の8が平均に近づきました。':kind==='gaussian'?'80÷16＝5 で、中央に大きな重みを付けました。':'24÷1＝24。中央の違いを強め、この例では小さな乱れも強めました。';
+ const feedback=`${kind==='box'?'8か所の4と中央の8に同じ重みを付けます。':kind==='gaussian'?'中央の8を4倍し、上下左右の4を2倍、四隅の4を1倍して足します。':'中央の8を5倍し、上下左右の4を1つずつ引きます。'} 合計 ${p.sum} を ${p.divisor} で割ると ${kind==='box'?'40/9':p.value} です。`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','灯り絵の中央に、小さな窓を重ねてみよう。')}`,goal:`9画素の重み付き和から中央の新しい値を求める`,body:`<p>画素の中央は8、周囲8か所は4です。窓の9か所を一つずつ選ぶと、各画素の値に重みを掛けたものを合計します。全部選んでから合計を ${p.divisor} で割ります。選ぶ順番は自由で、同じ場所は一度だけです。</p><p>この例は中央画素と左右上下に対称な窓だけを扱います。対称なので、窓を反転する畳み込みと反転しない相互相関の結果は同じですが、一般の窓では異なることがあります。画像端の扱い、値の丸めや表示範囲への切詰めは行いません。</p><h3>画素 × 重み（上から3行）</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem" role="group" aria-label="3行3列の窓">${buttons}</div><p>計算済み：${p.used.length} / 9。重み付きの合計：${p.sum}。割る数：${p.divisor}。</p>${p.done?`<p>${feedback}</p><button id="pixelwindow-restart">もう一度試す</button>`:p.used.length===9?`<p>中央の画素の新しい値を選びましょう。</p><div class="actions">${['5','24','40/9','8'].map(x=>`<button data-pixelwindow-action="answer:${x}">${x}</button>`).join('')}</div><button data-pixelwindow-action="reset">この窓を最初から</button>`:'<button data-pixelwindow-action="reset">この窓を最初から</button>'}<p id="pixelwindow-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'画素と重みを確かめましょう。'}</p>${warning()}<p><button id="pixelwindow-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"pixelwindow-success",title:`${title}`,lesson:"画像の畳み込みの模型では、画素とその周囲の値に対応する重みを掛けて足し、出力の値を作ります。重みを変えると、ぼかしや輪郭の強調など結果が変わります。",body:`<p>${feedback}</p>${dialogue('nagi','窓の計算を手伝ってくれてありがとう！')}<button id="pixelwindow-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-pixelwindow-action^="add:"]:not(:disabled)')??app.querySelector('[data-pixelwindow-action^="answer:"]')??app.querySelector('#pixelwindow-status');const act=action=>{const v=replayPixelWindow(kind,[...history,action]);if(!v){const status=app.querySelector('#pixelwindow-status');status.textContent='9か所の積の合計を割る数で割って確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);pixelWindowLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
- app.querySelectorAll('[data-pixelwindow-action]').forEach(b=>b.onclick=()=>act(b.dataset.pixelwindowAction));app.querySelector('#pixelwindow-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();pixelWindowLab(kind);first().focus({preventScroll:true});});app.querySelector('#pixelwindow-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#pixelwindow-status').focus({preventScroll:true});});app.querySelector('#pixelwindow-back').onclick=()=>show('garden');
+ const status=app.querySelector('#pixelwindow-status');
+ if(p.done)addInlineCompletionReview(feedback,status);
+ const act=action=>{
+  const next=[...history,action],value=replayPixelWindow(kind,next);
+  if(!value){
+   status.textContent=action.startsWith('answer:')?`選んだ数は ${action.split(':')[1]} です。${feedback}`:'選んだ画素はすでに計算に入っています。別の画素を選びましょう。';
+   status.focus({preventScroll:true});
+   return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);
+  pixelWindowLab(kind);
+  if(value.done)focusCompletionReview();
+  else (app.querySelector('[data-pixelwindow-action^="add:"]:not(:disabled)')??app.querySelector('[data-pixelwindow-action^="answer:"]')).focus({preventScroll:true});
+ };
+ app.querySelectorAll('[data-pixelwindow-action]').forEach(b=>b.onclick=()=>act(b.dataset.pixelwindowAction));app.querySelector('#pixelwindow-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();pixelWindowLab(kind);app.querySelector('[data-pixelwindow-action="add:0"]').focus({preventScroll:true});});app.querySelector('#pixelwindow-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#pixelwindow-status').focus({preventScroll:true});});app.querySelector('#pixelwindow-back').onclick=()=>show('garden');
 }
 function svdJourneyLab(kind){
  const keys={turn:'svdJourneyTurnHistory',flat:'svdJourneyFlatHistory',compare:'svdJourneyCompareHistory'},titles={turn:'回して伸ばす鏡を調べる',flat:'一方向を潰す鏡を調べる',compare:'鏡の伸びる倍率を比べる'},key=keys[kind],id=`garden-svdjourney-${kind}`,history=state[key]??[],p=replaySvdJourney(kind,history),names={x:'東 (1,0)',y:'北 (0,1)',diagonal:'北東 (1/√2,1/√2)'},fmt=n=>Number(n.toFixed(3));let body='';
@@ -6679,20 +6775,49 @@ function matrixProductShapeLab(){
   const success=progress.done?`${questSuccessDialog({headingId:"productshape-success",title:`${title}`,lesson:rule,body:`${dialogue('nagi','二つの配置を続けて変えられるか、計算する前に分かったね！')}<button id="productshape-finish" class="primary">結果を見る</button>`})}`:'';
   app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','二つの行列を掛けて、庭の配置をまとめて変えたいな。掛けられる組を調べてくれる？')}`,goal:`行と列の数を見て、二枚の表を掛け合わせられるか確かめる`,body:`<p>${progress.scene} / ${productShapeCases.length} 組を確認</p>${activity}<p id="productshape-feedback" tabindex="-1"></p>${review}${warning()}<p><button id="productshape-back">庭園へ戻る</button></p>`,after:`${success}`});
   const focusStep=()=>app.querySelector('#productshape-step').focus();
-  for(const button of app.querySelectorAll('[data-productshape-action]')){
+  const feedback=app.querySelector('#productshape-feedback');
+  const actions=[...app.querySelectorAll('[data-productshape-action]')];
+  const shapeReason=task=>{
+    const [leftRows,leftCols]=task.left,[rightRows,rightCols]=task.right;
+    return leftCols===rightRows
+      ?`A の1行と B の1列にはそれぞれ ${leftCols} 個の数があるので、同じ位置どうしを掛けられます。A の ${leftRows} 行と B の ${rightCols} 列の組を作るので、結果は ${display(productShape(task))} です。`
+      :`A の1行には ${leftCols} 個、B の1列には ${rightRows} 個の数があります。対応する相手がない数が残るので、A × B は計算できません。`;
+  };
+  if(progress.done)addInlineCompletionReview(shapeReason(productShapeCases.at(-1)),feedback);
+  for(const button of actions){
     button.onclick=()=>{
-      const next=[...history,button.dataset.productshapeAction],updated=replayProductShape(next);
+      const action=button.dataset.productshapeAction,next=[...history,action],updated=replayProductShape(next);
+      const dimensions=progress.phase==='dimensions';
+      let reason=shapeReason(current);
+      if(dimensions){
+        reason=`A の1行には ${current.left[1]} 個、B の1列には ${current.right[0]} 個の数があります。掛ける相手がそろうか調べるには A の列数と B の行数を比べます。`;
+        if(!updated){
+          const rightColumns=action==='dimensions:left-rows-right-columns';
+          const compared=rightColumns?current.right[1]:current.right[0];
+          reason=`その組は ${current.left[0]} と ${compared} です。A の行数は結果を並べるために使う数で、A の1行の中に数が何個あるかは分かりません。${reason}`;
+        }
+      }else if(!updated){
+        reason=`選んだ答えは「${display(action.split(':')[1])}」です。${reason}`;
+      }
       if(!updated){
-        const feedback=app.querySelector('#productshape-feedback');
-        feedback.textContent=rule;
+        feedback.textContent=reason;
         feedback.focus();
         return;
       }
-
-      recordQuestProgress(id,{productShapeHistory:next},updated.done);
-      matrixProductShapeLab();
-      if(updated.done)showAdventureModal(app.querySelector('#success-dialog'));
-      else focusStep();
+      if(updated.done){
+        recordQuestProgress(id,{productShapeHistory:next},true);
+        matrixProductShapeLab();
+        focusCompletionReview();
+        return;
+      }
+      feedback.textContent='';
+      actions.forEach(control=>control.disabled=true);
+      const advance=()=>{
+        recordQuestProgress(id,{productShapeHistory:next},false);
+        matrixProductShapeLab();
+        focusStep();
+      };
+      focusCompletionReview(addInlineQuestReview({reason,anchor:feedback,label:dimensions?'結果の大きさを選ぶ':'次の組へ',advance}));
     };
   }
   app.querySelector('#productshape-restart')?.addEventListener('click',()=>{
@@ -6743,19 +6868,55 @@ function matrixOperationsLab(){
   const success=progress.done?`${questSuccessDialog({id,headingId:'matrixops-success',lesson:'加算、スカラー倍、積、転置では、どの位置の数を使うかが異なります。行と列の数を先に確認すると、計算できるか、結果がどの形になるかを判断できます。',body:`${dialogue('nagi','二つの配置を重ねたり、向きを変えたりできたね！')}<button id="matrixops-finish" class="primary">結果を見る</button>`})}`:'';
   app.innerHTML=questActivityLayout({id,speech:dialogue('nagi','花壇に並べる灯りの位置を、行と列の表で記録したよ。配置を変えたあとの表を作ってくれる？'),goal:undefined,briefing:'',body:`<p>${progress.scene} / ${matrixOperationCases.length} 組を確認</p>${activity}<p id="matrixops-feedback" tabindex="-1"></p>${review}${warning()}<p><button id="matrixops-back">庭園へ戻る</button></p>`,after:`${success}`});
   const focusStep=()=>app.querySelector('#matrixops-step').focus();
-  for(const button of app.querySelectorAll('[data-matrixops-action]')){
+  const feedback=app.querySelector('#matrixops-feedback');
+  const actions=[...app.querySelectorAll('[data-matrixops-action]')];
+  const explain=(example,cell)=>{
+    const {op,a,b,factor}=example,result=matrixOperationResult(example);
+    const rows=a.length,cols=a[0].length;
+    if(cell===null){
+      if(op==='add')return result
+        ?`加算では同じ位置どうしを足します。A と B はどちらも ${showShape(matrixShape(a))} なので、すべての数に相手があり、結果も同じ大きさです。`
+        :`加算では同じ位置どうしを足します。A は ${showShape(matrixShape(a))}、B は ${showShape(matrixShape(b))} なので、相手のない位置が残ります。`;
+      if(op==='scale')return `A にある数を1つずつ ${factor} 倍するので、行や列は増えず、${showShape(matrixShape(a))} のままです。`;
+      if(op==='transpose')return `A の ${rows} 行は結果の ${rows} 列、A の ${cols} 列は結果の ${cols} 行になるので、結果は ${showShape(matrixShape(result))} です。`;
+      return result
+        ?`A の1行と B の1列にはどちらも ${cols} 個の数があります。A の ${rows} 行と B の ${b[0].length} 列の組を作るので、結果は ${showShape(matrixShape(result))} です。`
+        :`A の1行には ${cols} 個、B の1列には ${b.length} 個の数があります。組にできない数が残るので、掛け合わせられません。`;
+    }
+    const resultCols=result[0].length,row=Math.floor(cell/resultCols),col=cell%resultCols;
+    const position=`${row+1} 行 ${col+1} 列`,value=result[row][col];
+    if(op==='add')return `${position} は A と B の同じ位置にある ${a[row][col]} と ${b[row][col]} を足すので ${value} です。`;
+    if(op==='scale')return `${position} は A の同じ位置にある ${a[row][col]} を ${factor} 倍するので ${value} です。`;
+    if(op==='transpose')return `行と列を入れ替えるので、${position} には A の ${col+1} 行 ${row+1} 列にある ${value} が入ります。`;
+    const terms=a[row].map((entry,i)=>`(${entry} × ${b[i][col]})`).join(' + ');
+    return `A の ${row+1} 行目と B の ${col+1} 列目を使います。${terms} = ${value} です。`;
+  };
+  if(progress.done)addInlineCompletionReview(explain(matrixOperationCases.at(-1),null),feedback);
+  for(const button of actions){
     button.onclick=()=>{
-      const next=[...history,button.dataset.matrixopsAction],updated=replayMatrixOperations(next);
+      const action=button.dataset.matrixopsAction,next=[...history,action],updated=replayMatrixOperations(next);
+      const reason=explain(task,progress.cell);
       if(!updated){
-        const feedback=app.querySelector('#matrixops-feedback');
-        feedback.textContent=rules[task.op];
+        const choice=action.split(':')[1];
+        feedback.textContent=`選んだ答えは「${progress.cell===null?showShape(choice):choice}」です。${reason}`;
         feedback.focus();
         return;
       }
-      recordQuestProgress(id,{[historyKey]:next},updated.done);
-      matrixOperationsLab();
-      if(updated.done)showAdventureModal(app.querySelector('#success-dialog'));
-      else focusStep();
+      if(updated.done){
+        recordQuestProgress(id,{[historyKey]:next},true);
+        matrixOperationsLab();
+        focusCompletionReview();
+        return;
+      }
+      feedback.textContent='';
+      actions.forEach(control=>control.disabled=true);
+      const label=updated.scene!==progress.scene?'次の表へ':progress.cell===null?'表の数を選ぶ':'次の数へ';
+      const advance=()=>{
+        recordQuestProgress(id,{[historyKey]:next},false);
+        matrixOperationsLab();
+        focusStep();
+      };
+      focusCompletionReview(addInlineQuestReview({reason,anchor:feedback,label,advance}));
     };
   }
   app.querySelector('#matrixops-restart')?.addEventListener('click',()=>{
@@ -6773,8 +6934,43 @@ function matrixLab(kind){
  const key={shear:'matrixShearHistory',rotate:'matrixRotateHistory',compare:'matrixCompareHistory'}[kind],id=`garden-matrix-${kind}`,title={shear:'矢印を傾ける',rotate:'矢印を回す',compare:'変える順番を比べる'}[kind],history=state[key]??[],p=replayMatrix(kind,history),cases=matrixCases[kind],task=cases[Math.min(p.scene,cases.length-1)],matrix=matrices[task.matrix],pair=v=>`(${v[0]}, ${v[1]})`,name=m=>m==='shear'?'傾ける':'回す',summary=p.results.map((r,i)=>`${i+1}：${pair(r.input)}を${name(r.matrix)} → ${pair(r.output)}。`).join(' '),last=p.finished||p.done?p.results.at(-1)?.output:null;
  const arrow=(v,dash)=>`<line x1="100" y1="100" x2="${100+15*v[0]}" y2="${100-15*v[1]}" stroke="currentColor" stroke-width="3" ${dash?'stroke-dasharray="4 3"':''} marker-end="url(#matrix-arrow)"/>`,diagram=`<figure><svg viewBox="0 0 200 200" width="200" height="200" style="max-width:100%;height:auto" role="img" aria-label="入力${pair(task.input)}${last?`、結果${pair(last)}`:''}。右が正の横、上が正の縦"><defs><marker id="matrix-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="currentColor"/></marker></defs><line x1="10" y1="100" x2="190" y2="100" stroke="currentColor"/><line x1="100" y1="190" x2="100" y2="10" stroke="currentColor"/>${arrow(task.input,true)}${last?arrow(last,false):''}</svg><figcaption>破線：入力${pair(task.input)}${last?`、実線：結果${pair(last)}`:''}。右が横の正、上が縦の正です。</figcaption></figure>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','行列の道具で矢印を動かしてみよう！')}`,goal:`${cases.length}つの変換を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>矢印の横と縦を、鏡の表の一行目の二つの数とそれぞれ掛けて足すと、映った矢印の横になります。二行目で同じように計算すると縦になります。横は右が正、縦は上が正です。</p><p>${task.matrix==='rotate'?'この回す道具は、原点を中心に反時計回りに90度回します。':'この傾ける道具は、横の成分に縦の2倍を足し、縦はそのままにします。'}</p>${p.done?'':`<h3>${p.scene+1}つ目：${task.route??name(task.matrix)}</h3><p>入力：${pair(task.input)}。行列の1行目：[${matrix[0].join('、')}]、2行目：[${matrix[1].join('、')}]。</p>${diagram}${p.finished?`<p>結果：${pair(p.chosen)}。</p><button data-matrix-action="next" class="primary">${p.scene+1===cases.length?'結果をまとめる':'次へ進む'}</button>`:`<p>${p.axis===0?'1行目で結果の横':'2行目で結果の縦'}：(${matrix[p.axis][0]}) × (${task.input[0]}) + (${matrix[p.axis][1]}) × (${task.input[1]})。${p.chosen.length?`横は${p.chosen[0]}です。`:''}</p><label for="matrix-answer">答え</label> <select id="matrix-answer">${Array.from({length:11},(_,i)=>i-5).map(n=>`<option value="${n}">${n}</option>`).join('')}</select> <button id="matrix-submit">この数を選ぶ</button>`}`}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="matrix-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'行と成分を対応させて計算しましょう。'}</p>${p.done?'<button id="matrix-restart">もう一度試す</button>':''}${warning()}<p><button id="matrix-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"matrix-success",title:`${title}`,lesson:"行列はベクトルを別のベクトルに写す変換を表せます。少数の目印を変換するだけでも、図形の向きや位置関係がどう変わるかを確かめられます。",body:`<p>${summary}</p>${dialogue('nagi','矢印の動きを一緒に確かめられたよ。ありがとう！')}<button id="matrix-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayMatrix(kind,next);if(!value){const status=app.querySelector('#matrix-status');status.textContent='表示した行の各数と、入力の横・縦をそれぞれ掛けて足しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);matrixLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#matrix-status');status.textContent=action==='next'?'次の変換を試しましょう。':value.finished?'結果の矢印を表示しました。':'次は縦の成分を計算しましょう。';status.focus({preventScroll:true});}};
- app.querySelector('#matrix-submit')?.addEventListener('click',()=>act(`answer:${app.querySelector('#matrix-answer').value}`));app.querySelectorAll('[data-matrix-action]').forEach(button=>button.onclick=()=>act(button.dataset.matrixAction));app.querySelector('#matrix-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();matrixLab(kind);app.querySelector('#matrix-status').focus();});app.querySelector('#matrix-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#matrix-back').onclick=()=>show('garden');
+ const status=app.querySelector('#matrix-status');
+ const componentReason=(current,axis)=>{
+  const row=matrices[current.matrix][axis],[x,y]=current.input;
+  return `${axis+1} 行目の数を入力の横と縦に順に掛けて足すと、(${row[0]} × ${x}) + (${row[1]} × ${y}) = ${row[0]*x+row[1]*y} です。`;
+ };
+ const sceneReason=current=>componentReason(current,0)+componentReason(current,1);
+ if(p.done){
+  const conclusion=kind==='compare'
+   ?`傾けてから回すと ${pair(p.results[1].output)}、回してから傾けると ${pair(p.results[3].output)} です。最初の道具が変えた横と縦を2番目の道具が使うので、順番で結果が変わります。`
+   :sceneReason(task);
+  addInlineCompletionReview(conclusion,status);
+ }
+ if(p.finished&&!p.done)focusCompletionReview(addInlineQuestReview({reason:sceneReason(task),anchor:status,
+  label:p.scene+1===cases.length?'達成の理由を見る':'次の場面へ',advance:()=>act('next'),button:app.querySelector('[data-matrix-action="next"]')}));
+ function act(action){
+  const next=[...history,action],value=replayMatrix(kind,next);
+  if(!value){
+   status.textContent=`選んだ数は ${action.split(':')[1]} です。${componentReason(task,p.axis)}`;
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);
+   matrixLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(!value.finished)app.querySelector('#matrix-answer').focus();
+  };
+  if(action==='next'||value.finished){
+   advance();
+   return;
+  }
+  app.querySelector('#matrix-answer').disabled=true;
+  app.querySelector('#matrix-submit').disabled=true;
+  status.textContent='';
+  focusCompletionReview(addInlineQuestReview({reason:componentReason(task,p.axis),anchor:status,label:'縦の数を選ぶ',advance}));
+ }
+ app.querySelector('#matrix-submit')?.addEventListener('click',()=>act(`answer:${app.querySelector('#matrix-answer').value}`));app.querySelector('#matrix-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();matrixLab(kind);app.querySelector('#matrix-status').focus();});app.querySelector('#matrix-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#matrix-back').onclick=()=>show('garden');
 }
 function automataLab(kind){
  const key={even:'automataEvenHistory',last:'automataLastHistory',both:'automataBothHistory'}[kind],id=`gate-automata-${kind}`,title={even:'赤い札の数を覚える',last:'最後の札を覚える',both:'二つの合図を合わせる'}[kind],history=state[key]??[],p=replayAutomata(kind,history),symbol=s=>s==='red'?'赤':'青',sequence=seq=>seq.length?seq.map(symbol).join(' → '):'札なし（空列）';let body='';
@@ -8426,7 +8622,45 @@ function vectorLab(kind){
   body=`<h3>${p.scene+1}つ目の場面</h3><p>${prompt}</p><p>現在の矢印：${pair(p.point)}</p>${svg}${controls}<p id="vector-status" role="status" tabindex="-1">操作してから確かめましょう。</p><p><button id="vector-check" class="primary">確かめる</button></p><p>${result}</p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','庭の飾りを作りたいの。一緒に矢印を調べてくれる？')}`,goal:`${tasks.length}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${tasks.length}</p><p>${intro}</p>${body}${warning()}<p><button id="vector-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"vector-success",title:`${title}`,lesson:"位置や移動をベクトルの成分で表すと、成分ごとに足し合わせたり、大きさや向きを比べたりできます。",body:`${dialogue('nagi','庭の飾りを一緒に考えてくれてありがとう！')}<button id="vector-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayVectors(kind,next);if(!v){const status=app.querySelector('#vector-status');status.textContent=action!=='check'?(kind==='basis'?'係数は−3から3の間で選べます。':'この模型では横・縦とも−4から4の間で動かせます。'):kind==='basis'?'2本の矢印に係数を掛けて足し、目標と比べましょう。':kind==='scale'?'矢印の各成分に倍率を掛けて確かめましょう。':'横と縦の成分ごとに移動を合わせ、矢印の先を確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},v.done);vectorLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='check'){const status=app.querySelector('#vector-status');status.textContent='確かめました。次の場面に進みましょう。';status.focus();}else{const focus=[...app.querySelectorAll('[data-vector-action]')].find(b=>b.dataset.vectorAction===action);focus?.focus({preventScroll:true});}};
+ const status=app.querySelector('#vector-status'),check=app.querySelector('#vector-check');
+ const explain=(current,value)=>{
+  if(kind==='add'){
+   const [first,second]=current.vectors;
+   return `横は ${first[0]} + (${second[0]})、縦は ${first[1]} + (${second[1]}) です。2本分の移動を足すと ${pair(current.target)} に着きます。`;
+  }
+  if(kind==='scale'){
+   return `横の ${current.vector[0]} と縦の ${current.vector[1]} をそれぞれ ${current.factor} 倍すると ${pair(current.target)} になります。${current.factor===0?'横にも縦にも動かないので、矢印には向きがありません。':current.factor<0?'横と縦の符号が逆になるので、矢印は反対を向きます。':'横も縦も同じ倍率で伸びるので、矢印は同じ向きです。'}`;
+  }
+  return `基準A ${pair(current.u)} の ${value.a} 倍と基準B ${pair(current.v)} の ${value.b} 倍を合わせると、横は ${current.u[0]*value.a} + (${current.v[0]*value.b})、縦は ${current.u[1]*value.a} + (${current.v[1]*value.b}) です。`;
+ };
+ if(p.done)addInlineCompletionReview(explain(tasks.at(-1),p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayVectors(kind,next);
+  if(!value){
+   if(action==='check'){
+    const difference=task.target.map((n,i)=>n-p.point[i]);
+    status.textContent=`${explain(task,p)} 今の成分は ${pair(p.point)} です。目標 ${pair(task.target)} まで、横に ${difference[0]}、縦に ${difference[1]} の差があります。`;
+   }else status.textContent=kind==='basis'?'係数は −3 から 3 の間で選べます。':'この格子で矢印の先を動かせる範囲は、横と縦のそれぞれ −4 から 4 までです。';
+   status.focus();
+   return;
+  }
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-vector-action]').forEach(button=>button.disabled=true);
+   check.disabled=true;
+   status.textContent='';
+   const advance=()=>{
+    recordQuestProgress(id,{[key]:next},false);
+    vectorLab(kind);
+    app.querySelector('#vector-status').focus();
+   };
+   focusCompletionReview(addInlineQuestReview({reason:explain(task,p),anchor:status,label:'次の場面へ',advance}));
+   return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);
+  vectorLab(kind);
+  if(value.done)focusCompletionReview();
+  else [...app.querySelectorAll('[data-vector-action]')].find(button=>button.dataset.vectorAction===action)?.focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-vector-action]').forEach(b=>b.onclick=()=>act(b.dataset.vectorAction));app.querySelector('#vector-check')?.addEventListener('click',()=>act('check'));app.querySelector('#vector-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();vectorLab(kind);app.querySelector('#vector-status').focus();});app.querySelector('#vector-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#vector-back').onclick=()=>show('garden');
 }
 function ropeGcdLab(kind){
