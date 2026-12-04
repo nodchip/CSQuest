@@ -455,3 +455,177 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
 @media (min-width: 760px) {
   .title-screen { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
+
+.adventure-modal:modal {
+  --modal-pad: clamp(.8rem, 4vw, 1.5rem);
+  padding: 0 var(--modal-pad) var(--modal-pad);
+  max-block-size: calc(100dvh - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 5rem;
+}
+.adventure-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.adventure-modal-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .65rem var(--modal-pad);
+  margin-inline: calc(-1 * var(--modal-pad));
+  margin-block-end: .65rem;
+  background: inherit;
+  background-color: #fffef8;
+  border-block-end: 1px solid #c3d1bd;
+}
+.adventure-modal-heading :is(h1,h2) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  margin: .35rem 0;
+  font-size: clamp(1.12rem, 4vw, 1.5rem);
+  line-height: 1.35;
+}
+.adventure-modal-close {
+  flex: 0 0 auto;
+  inline-size: 44px;
+  block-size: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin-inline-start: auto;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+:root[data-contrast=high] .adventure-modal-heading { background-color: #fff; }
+#success-dialog .adventure-modal-heading h2 {
+  text-align: start;
+  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  margin: .25rem 0;
+  padding: 0;
+}
+#success-dialog.adventure-modal .speech:first-of-type { margin-block-start: .5rem; }
+.adventure-modal > :is(section, .speech) { margin-block: .55rem; }
+.adventure-modal > section :is(h3,p) { margin-block: .45rem; }
+
+.quest-board-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .75rem;
+  padding: .15rem .55rem;
+  margin: 0 0 .5rem;
+}
+.quest-board-status > div {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-inline-size: 0;
+}
+.quest-board-status input { min-height: 0; margin: 0; }
+.quest-board-status label {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin: 0;
+}
+.quest-board-filters {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .15rem;
+  margin-block-end: .5rem;
+}
+.quest-board-filters label { margin: 0; }
+.quest-board-filters select { margin-block-end: .25rem; }
+#quest-board-count { margin-block: .45rem; }
+.quest-board-results { margin-block: .35rem; }
+.quest-board-results li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem 0;
+  line-height: 1.35;
+}
+.quest-board-results li > div > span {
+  display: block;
+  font-size: .85rem;
+  margin-block-start: .15rem;
+}
+.quest-board-results button {
+  inline-size: auto;
+  margin: 0;
+  padding: .25rem .5rem;
+  font-size: .83rem;
+}
+.record-totals { font-weight: 700; }
+.record-recent { padding-inline-start: 1.5rem; margin-block: .35rem; }
+.adventure-record .curriculum-progress label { margin-block: .4rem; }
+
+.story-split > h1,
+.regional-hub > h1 {
+  margin-block: 0 .45rem;
+}
+.story-split :is(.hero-visual img, .characters img) {
+  max-block-size: min(33svh, 17rem);
+}
+.story-split :is(.characters, .speech, .dialogue) { margin-block: .45rem; }
+.story-split .characters figure { padding: .3rem; }
+.story-split .characters figcaption { font-size: .83rem; }
+.story-split .speech {
+  display: flex;
+  align-items: start;
+  gap: .4rem;
+}
+.story-split .speech .portrait { flex-basis: 2.6rem; inline-size: 2.6rem; block-size: 2.6rem; }
+.story-split .speech .dialogue { padding: .4rem .55rem; margin: 0; font-size: 1rem; }
+.story-copy { min-inline-size: 0; }
+.story-copy > p { margin-block: .45rem; }
+.story-copy > button { margin-block-start: .35rem; }
+
+.regional-hub > img:first-child { max-block-size: min(26svh, 12rem); margin-block-end: .45rem; }
+.regional-dashboard {
+  display: grid;
+  gap: .55rem;
+  min-inline-size: 0;
+}
+.regional-dashboard .panel {
+  margin: 0;
+  padding: .6rem .7rem;
+}
+.region-quests-heading, .travel-journal h2 { margin-block: 0 .35rem; }
+.regional-dashboard .quest-nav-card { padding: .5rem .65rem; }
+.regional-dashboard .open-quest-board { margin-block-start: .4rem; }
+.travel-journal :is(.travel-journal-advice, .travel-journal-goal, .travel-journal-local) {
+  margin-block: .25rem;
+}
+.travel-journal-reaction { margin-block: .35rem; }
+.travel-journal-next { margin-block-start: .2rem; }
+.quest-nav-card.is-recommended {
+  background: #f3f8e8;
+  border-inline-start: .42rem solid #507a46;
+}
+.quest-nav-recommended,
+.quest-nav-practice { margin-block: .55rem; }
+.quest-nav-practice summary { font-weight: 650; }
+@media (min-width: 760px) {
+  .story-split.has-visual, .regional-hub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    column-gap: 1rem;
+  }
+  .story-split.has-visual > h1, .regional-hub > h1 { grid-column: 1 / -1; grid-row: 1; }
+  .story-split.has-visual > .hero-visual, .regional-hub > img:first-child { grid-column: 1; grid-row: 2; }
+  .story-split.has-visual > .story-copy, .regional-dashboard { grid-column: 2; grid-row: 2; }
+  .regional-hub > :not(h1, img:first-child, .regional-dashboard) { grid-column: 1 / -1; }
+  .regional-hub > img:first-child { max-block-size: min(44svh, 21rem); }
+  .story-split .hero-visual img { max-block-size: min(45svh, 23rem); }
+  .story-split .characters img { max-block-size: min(37svh, 18rem); }
+}
+@media (max-width: 759px) {
+  .story-split, .regional-hub { padding: .7rem; margin-block: .45rem; }
+  .story-split .characters img { block-size: min(21svh, 10rem); }
+  .story-split .hero-visual > img { max-block-size: min(25svh, 12rem); }
+}

@@ -31,7 +31,7 @@ async function enter(action, event) {
       notice.hidden = !warning;
       notice.textContent = warning;
     }
-    game.enterAdventure(action);
+    await game.enterAdventure(action);
   } catch (error) {
     if (notice?.isConnected) notice.textContent = '冒険を読み込めませんでした。もう一度お試しください。';
     console.error(error);

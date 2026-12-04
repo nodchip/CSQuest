@@ -1,3 +1,4 @@
+import {showAdventureModal} from './adventure-modal.js';
 export const curriculumAreas = {
   AI: '人工知能', AL: 'アルゴリズムの基礎', AR: 'アーキテクチャと構成',
   DM: 'データ管理', FPL: 'プログラミング言語の基礎', GIT: 'グラフィックスと対話技術',
@@ -108,18 +109,18 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   dialog.innerHTML = `
     <h2 id="quest-board-heading">学びの掲示板</h2>
     <search>
-    <form id="quest-board-search" aria-label="依頼を探す">
+    <form id="quest-board-search" method="get" aria-label="依頼を探す">
       <fieldset class="quest-board-status">
         <legend>表示する依頼</legend>
-        <div><input type="checkbox" id="quest-board-ready" value="ready" checked> <label for="quest-board-ready">今受けられる依頼</label></div>
-        <div><input type="checkbox" id="quest-board-locked" value="locked"> <label for="quest-board-locked">まだ受けられない依頼</label></div>
-        <div><input type="checkbox" id="quest-board-completed" value="completed"> <label for="quest-board-completed">達成済みの依頼</label></div>
+        <div><input type="checkbox" name="status" id="quest-board-ready" value="ready" checked> <label for="quest-board-ready">今受けられる依頼</label></div>
+        <div><input type="checkbox" name="status" id="quest-board-locked" value="locked"> <label for="quest-board-locked">まだ受けられない依頼</label></div>
+        <div><input type="checkbox" name="status" id="quest-board-completed" value="completed"> <label for="quest-board-completed">達成済みの依頼</label></div>
       </fieldset>
       <div class="quest-board-filters">
         <label for="quest-board-name">名前や地域</label>
-        <input autofocus type="search" id="quest-board-name">
+        <input autofocus type="search" name="q" autocapitalize="none" spellcheck="false" id="quest-board-name">
         <label for="quest-board-area">CS2023 の分野</label>
-        <select id="quest-board-area" disabled><option value="">すべての分野</option></select>
+        <select name="area" id="quest-board-area" disabled><option value="">すべての分野</option></select>
       </div>
       <button type="submit" class="primary">依頼を探す</button>
     </form>
@@ -166,17 +167,19 @@ export function openQuestBoard(container, { opener, entries, completed, discover
     list.replaceChildren();
     for (const entry of matches.slice(first, first + pageSize)) {
       const card = document.createElement('li');
+      const summary = document.createElement('div');
       const title = document.createElement('strong');
       const details = questBoardDetails(entry, context);
       title.textContent = details.title;
       const detail = document.createElement('span');
       const status = { ready: '受けられます', locked: '', completed: '達成済み' }[details.status];
       detail.textContent = [details.region, details.group, status, ...details.areas].filter(Boolean).join('・');
-      card.append(title, detail);
+      summary.append(title, detail);
+      card.append(summary);
       if (details.status === 'locked') {
         const hint = document.createElement('span');
         hint.textContent = lockHint(entry);
-        card.append(hint);
+        summary.append(hint);
       } else if (discovered.has(entry.region.id)) {
         const action = document.createElement('button');
         action.type = 'button';
@@ -199,6 +202,9 @@ export function openQuestBoard(container, { opener, entries, completed, discover
     update();
   }
   statusGroup.onchange = applyFilters;
+  area.onchange = applyFilters;
+  query.oninput = event => { if (!event.isComposing) applyFilters(); };
+  query.oncompositionend = applyFilters;
   showAll.onclick = () => {
     for (const option of statusOptions) option.checked = true;
     applyFilters();
@@ -218,7 +224,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
 
   container.append(dialog);
   update();
-  dialog.showModal();
+  showAdventureModal(dialog);
   loadQuestCurriculum().then(({byQuest}) => {
     if (!dialog.isConnected) return;
     context.byQuest = byQuest;

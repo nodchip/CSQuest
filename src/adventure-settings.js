@@ -1,3 +1,4 @@
+import {showAdventureModal} from './adventure-modal.js';
 import {playSound, prepareSound, setSoundEnabled} from './adventure-sound.js';
 
 const settingsKey='csquest-workshop-preview-settings-v1';
@@ -41,7 +42,7 @@ function openSettings(){
  });
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  document.body.append(dialog);
- dialog.showModal();
+ showAdventureModal(dialog);
 }
 
 export function mountSettings(){

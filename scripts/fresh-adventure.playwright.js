@@ -1,12 +1,22 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800},reducedMotion:'reduce'});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   let stage='start';
   try{
    await p.goto(new URL('./',page.url()).href);
+   const hubs={};
+   const measureHub=async region=>{
+    await dismiss();
+    await p.evaluate(()=>scrollTo(0,0));
+    const measure=selector=>p.locator(selector).evaluate(node=>Math.ceil(node.getBoundingClientRect().bottom));
+    hubs[region]={
+     quests:await measure('#'+region+'-open-quests'),
+     journal:await measure('#travel-journal-title'),
+    };
+   };
    const dismiss=async()=>{
     for(let i=0;i<8;i++){
      const overlay=p.locator('#story-conversation-next, #unlock-continue').first();
@@ -25,18 +35,24 @@ async page=>{
    const select=async(region,id)=>{
     const panel=p.locator('.windmill-quest-menu');
     await click('#'+region+'-open-quests');
-    const cards=panel.locator('.quest-nav-list > button');
+    const cards=panel.locator('.quest-nav-list > button:not([data-board-quest])');
     const target=panel.locator('[data-board-quest="'+id+'"]');
     const next=panel.getByRole('button',{name:'次の種類 →'});
+    const openTarget=async()=>{
+     if(!await target.count())return false;
+     if(!await target.isVisible()){
+      await panel.locator('.quest-nav-practice:has([data-board-quest="'+id+'"]) > summary').click();
+     }
+     await target.click();
+     await p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
+     return true;
+    };
+    if(await openTarget())return;
     do {
      const count=await cards.count();
      for(let i=0;i<count;i++){
       await cards.nth(i).click();
-      if(await target.isVisible()){
-       await target.click();
-       await p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
-       return;
-      }
+      if(await openTarget())return;
       await click('#windmill-menu-back');
      }
      if(!await next.isVisible())break;
@@ -80,6 +96,7 @@ async page=>{
    stage='opening';
    if(await p.locator('#continue').isEnabled())throw Error('新しいブラウザーに以前の冒険が残っています');
    await click('#new');await click('#next');await journey(['forward','forward']);
+   await measureHub('workshop');
    await select('workshop','forest');
    await click('#forest-accept');await actions('data-command',['forward','right','forward']);
    await click('#execute');await click('#return');await click('#back');
@@ -88,6 +105,7 @@ async page=>{
    for(const region of ['river','harbor','city','archive','windmill','mountain','valley','sky','mist','forge','station']){
     stage=region;
     await travel(region);
+    await measureHub(region);
     if(region==='river'){
      await select(region,'river');await journey(['forward','ifWall','forward']);
      await chooseStages(region,'river-signals',[[1],[2]]);
@@ -144,7 +162,7 @@ async page=>{
    const before=await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).storyClimaxHistory,saveKey);
    await p.reload();await click('#continue');
    const resumed=p.locator('[data-climax-action="hill"]');
-   if(!await resumed.isVisible())throw Error('集いの地図に続きから戻れません');
+   await resumed.waitFor({state:'visible',timeout:15000});
    if(JSON.stringify(before)!==JSON.stringify(['morning','noon','evening']))throw Error('保存した手紙の記録が違います');
    await actions('data-climax-action',['hill','hill']);await click('#climax-continue');
    await actions('data-climax-action',['haru','wait','transfer']);await click('#climax-continue');
@@ -161,7 +179,7 @@ async page=>{
     ['guide',[['guide-needs',[[0],[0]]],['guide-signs',[[1],[0]]]]]
    ];
    for(const [region,quests] of festival){
-    stage='festival:'+region;await travel(region);
+    stage='festival:'+region;await travel(region);await measureHub(region);
     for(const [id,answers] of quests)await chooseStages(region,id,answers,'four');
    }
    stage='festival-resume';
@@ -171,7 +189,7 @@ async page=>{
    await p.getByRole('heading',{name:'四つの土地の小さな祭り'}).waitFor();
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('結末で横にはみ出しました');
    const saved=await p.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
-   results.push({width,ok:saved.storyClimaxComplete&&saved.fourFestivalSeen&&errors.length===0,accepted:saved.completed.length,errors});
+   results.push({width,ok:saved.storyClimaxComplete&&saved.fourFestivalSeen&&errors.length===0,accepted:saved.completed.length,hubs,errors});
   }catch(error){results.push({width,ok:false,stage,error:String(error),heading:await p.locator('h1').allTextContents(),errors});}
   finally{await context.close();}
  }
