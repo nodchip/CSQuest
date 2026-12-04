@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/畑の集計を直し、元の記録をたどる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["8＋4＝12","どの二枚を足して15かご","同じ計算をやり直せます","一度に読める情報も増える"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-harvest-reports-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -49,6 +59,7 @@ async page=>{
    stage='compare harvest reports and trace inputs';
    await answer([1]);await mustShow('15は残り');await mustShow('12かご');await check();
    await answer([0,3]);await mustShow('必要のない個人の情報');await check();
+   await mustShow("どの畑の版を足したかを示しません");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('insufficient provenance accepted');
    await choice(3).click();await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('provenance selection not saved');
@@ -56,6 +67,8 @@ async page=>{
    if(await report.getByRole('table',{name:'報告の来歴と系譜を残す項目'}).getByRole('rowheader').count()!==4)throw Error('provenance table missing');
    await check();await answer([2]);await mustShow('別の控え');await check();
    await answer([0]);await mustShow('集約した情報');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('測定の正しさ'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

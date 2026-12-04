@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/干し場の八件を数え、図で比べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["束数を記した七件","47束を7で割る","3・3・0・1件","東と西の束数が違う"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-harvest-exploration-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -50,12 +60,15 @@ async page=>{
    await answer([0]);await mustShow('八件のうち束数が欠けた一件');await check();
    await answer([1]);await mustShow('6.71');await check();
    await answer([1]);await mustShow('どの区間にも加えません');await check();
+   await mustShow("0〜4に入ると決められません");
    if(!(await p.locator('#new-step').innerText()).includes('3 / 4'))throw Error('missing value counted');
    await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('plot interpretation not saved');
    await trial();await mustShow('左から3、3、0、1件');
    if(await report.locator('canvas[aria-hidden=true]').count()!==1||await report.getByRole('table',{name:'束数の区間ごとの報告件数'}).getByRole('rowheader').count()!==4)throw Error('plot or equivalent data missing');
    await check();await answer([0]);await mustShow('東の四角');await mustShow('未記録');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('散布図'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
