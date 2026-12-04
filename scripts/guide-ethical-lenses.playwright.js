@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/雨の知らせを届ける三つの案を比べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["町と川辺の両方","18+6=24","札を断ると案内を全部失う","45％","双方が受け入れられる","残る負担","当番から話を聞けば"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-ethical-lenses-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ethical lenses overflow '+await p.locator('#new-step').innerText());
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='effects duties and fairness';
    await answer([0]);await mustShow('人数に出ない情報公開');await check();
+   await mustShow("公開しないという約束は守れていません");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('single aggregate accepted');
    await choice(0).click();await answer([1]);await check();
    await answer([0]);await mustShow('24、22、17');await check();
@@ -59,6 +70,8 @@ async page=>{
    await answer([2]);await mustShow('衝突すると');await check();
    await answer([2]);await mustShow('約束を破り');await check();
    await choice(2).click();await answer([width===390?1:0]);await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('残る課題'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
