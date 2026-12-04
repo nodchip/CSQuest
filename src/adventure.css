@@ -804,7 +804,7 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 .task-submit { margin-block-start: .4rem; }
 .task-submit[hidden] { display: none; }
 #new-status:empty { display: none; }
-.task-review { margin-block-start: .45rem; padding: .5rem .65rem; border-inline-start: .2rem solid #547a5e; background: #eef7e9; }
+.task-review { margin-block-start: .45rem; padding: .5rem .65rem; border-inline-start: .2rem solid #547a5e; background: #eef7e9; scroll-margin-block: .6rem; }
 .task-review p { margin: 0 0 .4rem; }
 .task-review button { min-block-size: 44px; padding-block: .35rem; }
 .task-conditions { margin-block: .35rem .65rem; padding-inline-start: 1.5rem; }

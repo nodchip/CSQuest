@@ -4,24 +4,43 @@ function completeSentence(text){
 
 const clean=text=>String(text??'').trim();
 const describesResult=line=>line&&!/^(?:条件を変えました|記録しました|まだ試していません)[。]?$/u.test(line);
-const describeReadings=readings=>readings.slice(0,2).map(([label,value])=>`${label}は「${value}」`).join('、');
+const describeReadings=readings=>readings.slice(0,2).map(([label,value])=>`「${label}」は「${value}」`).join('、');
 
 function measurementComparison(measurements){
  const first=measurements[0];
  if(!first)return '';
- const last=measurements.findLast(value=>value.inputs.some(([,setting],index)=>setting!==first.inputs[index][1]));
- const shared=last&&first.readings.find(([name,value])=>last.readings.some(([other,result])=>other===name&&String(result)!==String(value)));
- if(shared){
-  const [name,value]=shared;
-  const [,other]=last.readings.find(([label])=>label===name);
-  const changes=first.inputs.filter(([label,setting])=>last.inputs.some(([candidate,current])=>candidate===label&&current!==setting));
-  const detail=inputs=>inputs.filter(([label])=>changes.some(([changed])=>changed===label)).map(([label,setting])=>`${label}が「${setting}」`).join('、');
-  const initial=detail(first.inputs),changed=detail(last.inputs);
-  if(initial&&changed&&[initial,changed,name,value,other].join('').length<155){
-   return `${initial}のとき${name}は「${value}」、${changed}のときは「${other}」でした。`;
+ let best;
+ for(const [i,before] of measurements.entries()){
+  for(const after of measurements.slice(i+1)){
+   const changed=before.inputs.flatMap(([,setting],index)=>setting===after.inputs[index]?.[1]?[]:[index]);
+   if(!changed.length)continue;
+   const matching=before.readings.flatMap(([label,value])=>{
+    const other=after.readings.find(([name])=>name===label);
+    return other?[[label,value,other[1]]]:[];
+   });
+   const delta=matching.find(([,a,b])=>String(a)!==String(b));
+   const reading=delta??matching[0];
+   if(!reading)continue;
+   const score=changed.length+(delta?0:1);
+   if(!best||score<best.score)best={before,after,changed,reading,score};
   }
  }
- const values=describeReadings((last??first).readings);
+ if(best){
+  const {before,after,changed,reading:[name,a,b]}=best;
+  const detail=inputs=>changed.map(index=>{
+   const [label,setting]=inputs[index];
+   return `${label}が「${setting}」`;
+  }).join('、');
+  const initial=detail(before.inputs),next=detail(after.inputs);
+  const held=changed.length===1?before.inputs.flatMap(([label,value],index)=>index===changed[0]?[]:[`${label}を「${value}」`]):[];
+  const lead=held.length?`${held.join('、')}にそろえると、`:'';
+  const results=String(a)===String(b)?
+   `${initial}のときも、${next}のときも、${name}は「${a}」でした。`:
+   `${initial}のとき${name}は「${a}」、${next}のときは「${b}」でした。`;
+  if(lead.length+results.length<=180)return lead+results;
+  if(results.length<=155)return results;
+ }
+ const values=describeReadings(measurements.at(-1).readings);
  return values?`${values}と記録しました。`:'';
 }
 

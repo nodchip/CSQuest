@@ -6970,8 +6970,8 @@ const operationTrials={
  recovery:{button:'valley-recovery-trial',label:'両方の帳面で試す',success:'成功と失敗の両方で鍵を返せました',run:runValleyRecoveryTrial},
 };
 
-function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
- const {prompt,conditions,controls,observations,history,pending,picture,disclosure,swipe,done}=experiment;
+function workshopExperimentMarkup(experiment,conditions,practiceDialog,timetableReaders){
+ const {prompt,controls,observations,history,pending,picture,disclosure,swipe,done}=experiment;
  const groups=practiceDialog||timetableReaders?undefined:experiment.groups;
  const disabled=history.length>=workshopExperimentLimit;
  const visual=`${timetableReaders?'<div id="experiment-timetable"></div>':'<dl id="experiment-readings"></dl>'}${picture?`<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas>${picture.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}</figure>`:''}`;
@@ -7033,10 +7033,12 @@ function taskReviewMarkup(final){
 
 function showTaskReview(reason,nextAction){
  const next=app.querySelector('#new-next');
+ const review=next.parentElement;
  app.querySelector('#new-reason').textContent=reason;
  next.onclick=nextAction;
- next.parentElement.hidden=false;
- next.focus();
+ review.hidden=false;
+ next.focus({preventScroll:true});
+ review.scrollIntoView({block:'nearest'});
 }
 
 function firstUnmetOrderRule(scenario,selection){
@@ -7057,6 +7059,7 @@ function newQuest(){
  const groups=scenario?.choiceGroups;
  if(groups)selected=normalizeGroupedChoices(groups,selected);
  const experiment=!done?replayWorkshopTrial(content.experiment,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
+ const experimentConditions=experiment?[...new Set([...(scenario.conditions??[]),...experiment.conditions])]:[];
  const practiceDialog=id==="workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it"&&draft.length===0;
  const timetableReaders=id==="workshop-reuse-a-web-component-with-two-timetable-api-responses"&&draft.length===0;
  const canTryRules=id==='tower-datagram-rules'&&(draft.length===1||draft.length===2);
@@ -7080,7 +7083,7 @@ function newQuest(){
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
  let trialsPassed=false,reviewing=false,trialLinesForReview=[];
- const bench=!done&&experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):null;
+ const bench=experiment?workshopExperimentMarkup(experiment,experimentConditions,practiceDialog,timetableReaders):null;
  const table=reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:'';
  const picture=!done&&!experiment?newActivity(id,scenario,selected,draft.length)+fourActivity(id,{...scenario,choices:choiceLabels},selected):'';
  const visual=bench?.visual??table+picture+(trialName&&!reference?`<div id="${trialResults}"></div>`:'');
@@ -7245,7 +7248,7 @@ function newQuest(){
    const next=app.querySelector(`[data-experiment-action="${focusAction}"]`);
    (next?.disabled||next?.getAttribute('aria-disabled')==='true'?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
   };
-  app.querySelectorAll('#experiment-conditions li').forEach((item,index)=>{item.textContent=experiment.conditions[index];});
+  app.querySelectorAll('#experiment-conditions li').forEach((item,index)=>{item.textContent=experimentConditions[index];});
   app.querySelectorAll('.experiment-fields fieldset').forEach((field,index)=>{
    const {label,options}=experiment.groups[index];
    field.querySelector('legend').textContent=label;

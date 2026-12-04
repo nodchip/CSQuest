@@ -11,6 +11,7 @@ import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
 import {experimentReviewReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
 import {looksLikeHeading} from '../scripts/question-design-checks.mjs';
+import {reviewEveryExperiment} from '../scripts/experiment-question-audit.mjs';
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
  for(const [id,quest] of Object.entries(newEntrances)){
@@ -154,7 +155,25 @@ test('実験の確認では到達条件を満たしたときの測定結果を�
   ({load,push})=>[['加速',Number(push)/Number(load)]],[{load:2,push:4},{load:4,push:4}])]);
  const result=replayWorkshopTrial(joint,0,['run','push:4','run','load:4','run','push:2']);
  assert.equal(result.done,true);
- assert.equal(experimentReviewReason(result),'荷が「軽い荷」のとき加速は「2」、荷が「重い荷」のときは「1」でした。');
+ assert.equal(experimentReviewReason(result),'力を「強い力」にそろえると、荷が「軽い荷」のとき加速は「2」、荷が「重い荷」のときは「1」でした。');
+});
+
+test('条件を一つだけ変えた観察を選び、結果が同じ場合も伝える',()=>{
+ const lamp=changingConditions([measurement('灯りの色を比べよう。',
+  [['color','油',{'red':'赤','blue':'青'}],['wind','風',{'still':'なし','moving':'あり'}]],
+  ({wind})=>[['炎の高さ',wind==='still'?3:2]],[{color:'red',wind:'still'},{color:'blue',wind:'still'},{color:'red',wind:'moving'}])]);
+ const result=replayWorkshopTrial(lamp,0,['run','color:blue','run','color:red','wind:moving','run']);
+ assert.equal(experimentReviewReason(result),'油を「赤」にそろえると、風が「なし」のとき炎の高さは「3」、風が「あり」のときは「2」でした。');
+ const both=changingConditions([measurement('灯りの色を比べよう。',
+  [['color','油',{'red':'赤','blue':'青'}]],()=>[['炎の高さ',3]],[{color:'red'},{color:'blue'}])]);
+ assert.match(experimentReviewReason(replayWorkshopTrial(both,0,['run','color:blue','run'])),/どちら|ときも.*「3」/u);
+});
+
+test('すべての実験場面で操作を記録して、最後に観察結果や理由を読める',()=>{
+ const rows=reviewEveryExperiment();
+ assert.ok(rows.length>0);
+ const incomplete=rows.filter(({done,reason,prompt})=>!done||!reason.trim()||reason.trim()===prompt.trim());
+ assert.deepEqual(incomplete,[]);
 });
 
 test('実行した条件の結果は、その後に設定を変えても確認できる',()=>{
