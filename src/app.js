@@ -4043,7 +4043,29 @@ function signedLampsLab(kind){
  const panel=(fmt,label)=>{const c=p.choices[fmt];return `<section><h3>${label}</h3><p>現在：${c.none?'表現できない':bits(c.mask)}</p><div class="actions">${[0,1,2,3].map(i=>`<button data-signedlamps-action="toggle:${fmt}:${i}" aria-label="${label}の左から${i+1}桁目" aria-pressed="${!!(c.mask&(8>>i))}" ${c.none||p.done?'disabled':''}>${c.mask&(8>>i)?'1':'0'}</button>`).join('')}<button data-signedlamps-action="none:${fmt}" aria-pressed="${c.none}" ${p.done?'disabled':''}>表現できない</button></div></section>`;};
  const summary=`符号と絶対値：${p.choices.sign.none?'表現できない':bits(p.choices.sign.mask)}。2の補数：${p.choices.twos.none?'表現できない':bits(p.choices.twos.mask)}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','四つの灯りで、二つの数の表し方を比べよう。')}`,goal:`${goal}`,briefing:`<p>4つの灯りで数を表します。ボタンを押すと、点灯（1）と消灯（0）が切り替わります。</p><ul><li>いちばん左は符号です。0が正、1が負です。</li><li>残りの3つがそれぞれ4、2、1を表します。点灯している分を足すと大きさになります。</li></ul><p>表せる数は−7〜7です。0000と1000は符号が違いますが、どちらも大きさは0です。</p><p>2の補数では左端を −8、残りを 4・2・1 として合計し、範囲は −8〜7 です。1000 は −8、0の表現は0000だけです。表せない方式では「表現できない」を選びます。</p>`,body:`${panel('sign','符号と絶対値')}${panel('twos','2の補数')}${p.done?`<p>${summary}。${kind==='minus'?'−3 は 1011 と 1101 です。':kind==='zero'?'1000 は負の0と −8 に読み分けます。':'−8 は符号と絶対値では表せず、2の補数では 1000 です。'}</p><button id="signedlamps-restart">もう一度試す</button>`:'<div class="actions"><button data-signedlamps-action="check">灯りを確かめる</button><button data-signedlamps-action="reset">最初から</button></div>'}<p id="signedlamps-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'二つの方式で灯りを選びましょう。'}</p>${warning()}<p><button id="signedlamps-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"signedlamps-success",title:`${title}`,lesson:"固定幅のビット列は、符号なし整数にも2の補数の符号付き整数にも読めます。同じ並びでも、上位の桁に割り当てる重みによって読み取る数が変わります。",body:`<p>${summary}。</p>${dialogue('akari','二つの灯りを確かめてくれてありがとう！')}<button id="signedlamps-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replaySignedLamps(kind,[...history,action]);if(!v){const status=app.querySelector('#signedlamps-status');status.textContent='左端の意味と、それぞれの方式で表せる範囲を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);signedLampsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=app.querySelector(`[data-signedlamps-action="${action}"]`);(target&&!target.disabled?target:app.querySelector('[data-signedlamps-action="toggle:sign:0"]')).focus({preventScroll:true});}};
+ const status=app.querySelector('#signedlamps-status');
+ const reasons={
+  minus:'符号と絶対値では左端を負にし、残りで2＋1を表すので1011です。2の補数では左端の−8に4＋1を足して−3にするので1101です。',
+  zero:'1000は、符号と絶対値の方式では負の印があり大きさは0です。2の補数では左端の−8を足し、ほかは全部0なので−8になります。',
+  limit:'符号と絶対値では左端が符号で、残りの大きさは4＋2＋1の7までです。2の補数なら左端に−8の値があるので、左端だけ点けて−8を表せます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replaySignedLamps(kind,next);
+  if(!value){
+   const {sign,twos}=p.choices;
+   const signReading=sign.none?'「表現できない」を選びました':`${bits(sign.mask)}は符号が${sign.mask&8?'負':'正'}、大きさが${sign.mask&7}です`;
+   const twosReading=twos.none?'「表現できない」を選びました':`${bits(twos.mask)}は${(twos.mask&7)-(twos.mask&8)}です`;
+   status.textContent=`符号と絶対値では${signReading}。2の補数では${twosReading}。${reasons[kind]}`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);signedLampsLab(kind);
+  if(value.done)focusCompletionReview();
+  else {
+   const target=app.querySelector(`[data-signedlamps-action="${action}"]`);
+   (target&&!target.disabled?target:app.querySelector('[data-signedlamps-action="toggle:sign:0"]')).focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-signedlamps-action]').forEach(b=>b.onclick=()=>act(b.dataset.signedlampsAction));app.querySelector('#signedlamps-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();signedLampsLab(kind);app.querySelector('[data-signedlamps-action="toggle:sign:0"]').focus({preventScroll:true});});app.querySelector('#signedlamps-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#signedlamps-status').focus({preventScroll:true});});app.querySelector('#signedlamps-back').onclick=()=>show('forge');
 }
 function cowPagesLab(kind){
@@ -7009,7 +7031,7 @@ function dmaGemsLab(kind){
    const previous=dmaComparisonCases[p.comparisonStep-1];
    body=`${heading(item.title)}<p>${previous?compare(previous):'宝石4個と別の仕事3つの例では、直接7刻、DMA6刻でした。'}</p>
     <p>宝石は ${item.gems} 個、別の仕事は ${item.work} つです。DMA を使う場合は先に1刻で準備し、転送と仕事を重ねます。両方が終わってから1刻かけて確認します。</p>
-    <p>宝石の転送とすべての仕事が終わるまでの時間を比べましょう。</p>
+    <p>宝石1個を運ぶのも別の仕事1つも1刻かかります。宝石と仕事の両方が終わるのはどちらが先ですか？</p>
     <div class="actions"><button data-dmagems-action="time:direct">直接方式が先に終わる</button><button data-dmagems-action="time:tie">同時に終わる</button><button data-dmagems-action="time:dma">DMA が先に終わる</button></div>`;
   }else{
    body=`${heading('宝石4個と別の仕事3つを比べる')}<p>直接方式は宝石を4刻で運び、別の仕事を3刻で進めます。DMA では準備1刻、別の仕事3刻、待機1刻、完了確認1刻です。どう比べられますか？</p>
@@ -7019,27 +7041,105 @@ function dmaGemsLab(kind){
  else {const finished=t.transferred===4&&t.work===3&&(kind==='cpu'||t.serviced);body=`<p>経過 ${t.time} 刻。宝石 ${t.transferred}／4個、別の仕事 ${t.work}／3つ。${kind==='dma'?`装置：${!t.started?'未準備':t.transferred<4?'転送中':t.serviced?'完了確認済み':'転送済み・確認前'}。`:''}</p><p>${t.message}</p>${finished?!p.done?'<button data-dmagems-action="check">結果を確かめる</button>':'':`<div class="actions">${kind==='cpu'?`<button data-dmagems-action="do:copy" ${t.transferred===4?'disabled':''}>宝石を1つ運ぶ</button>`:`<button data-dmagems-action="do:setup" ${t.started?'disabled':''}>DMA を準備する</button>`}<button data-dmagems-action="do:work" ${t.work===3?'disabled':''}>別の仕事を1つする</button>${kind==='dma'?`<button data-dmagems-action="do:wait" ${!t.started||t.transferred===4?'disabled':''}>1刻待つ</button><button data-dmagems-action="do:finish">完了を確認する</button>`:''}</div>`}`;}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('akari','宝石を運びながら別の仕事も進めましょう。')}`,goal:`${kind==='compare'?'転送と別の仕事が終わるまでの時間を比べる':'宝石4個と別の仕事3つを終える'}`,briefing:`<p>自分で運ぶ方法では、精霊が宝石を一刻に一個運び、別の仕事は一刻に一つ進めます。装置に任せる方法では、精霊が一刻で支度し、次の刻から装置が宝石を一刻に一個ずつ棚へ運びます。</p><p>装置が運んでいる間、精霊は別の仕事を進めたり待ったりできます。四個すべてを運び終えたら、精霊が一刻かけて確認します。この見本では、道や棚が混んで運ぶのを待つことはありません。</p><p>刻数はこの架空の条件と選んだ手順に限ります。実際にどちらが速いかは、運ぶ量や、道と棚の混み方でも変わります。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="dmagems-restart">もう一度試す</button>':'<button data-dmagems-action="reset">最初から</button>'}<p id="dmagems-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'宝石と仕事の残り、装置の状態を確かめましょう。'}</p>${warning()}<p><button id="dmagems-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"dmagems-success",title:`${titles[kind]}`,lesson:"DMA は、CPU が各データを一個ずつ運ばなくても記憶と装置の間で転送を進める仕組みです。CPU はその時間に別の仕事を進められます。",body:`<p>${kind==='compare'?'条件を変え、二つの運び方の時間を比べました。':`宝石と別の仕事を ${t.time} 刻で終えました。`}</p>${dialogue('akari','宝石と仕事を進めてくれてありがとう！')}<button id="dmagems-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('#dmagems-comparison')??app.querySelector('[data-dmagems-action]:not(:disabled):not([data-dmagems-action="reset"])')??app.querySelector('#dmagems-status');
- const act=choice=>{const next=advanceDmaGems(kind,history,choice),v=next&&replayDmaGems(kind,next);if(!v){const status=app.querySelector('#dmagems-status');status.textContent=choice.startsWith('time:')?'直接方式では足し算、DMA では重なる時間に準備と確認を加えて確かめましょう。':'宝石の転送と装置の準備・完了状態を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);dmaGemsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#dmagems-status');
+ const exampleReason='自分で運ぶ場合は宝石4個と仕事3つに別々の時間を使うので7刻です。装置では宝石を運ぶ4刻の間に仕事3つを終え、準備と確認を1刻ずつ足して6刻です。';
+ const reasonFor=item=>{
+  const {direct,dma}=dmaComparisonTimes(item);
+  const overlap=Math.max(item.gems,item.work);
+  return `自分で運ぶと${item.gems}刻と${item.work}刻を足して${direct}刻です。装置を使うと二つを重ねて${overlap}刻で、準備と確認を1刻ずつ足して${dma}刻になります。`;
+ };
+ if(p.done){
+  const reason=kind==='compare'?reasonFor(dmaComparisonCases.at(-1)):kind==='cpu'?
+   '宝石4個を運ぶ間は別の仕事を進められません。運ぶ4刻と別の仕事の3刻を足すと、両方の完了まで7刻です。':
+    `装置が運ぶ4刻の間に、別の仕事を${t.history.slice(t.history.indexOf('setup')+1,t.history.indexOf('setup')+5).filter(action=>action==='work').length}つ進めました。運ぶ時間と重なった仕事の分だけ、準備と確認を含む全体の時間が変わります。この順で${t.time}刻かかりました。`;
+  addInlineCompletionReview(reason,status);
+ }
+ const act=choice=>{
+  const next=advanceDmaGems(kind,history,choice),value=next&&replayDmaGems(kind,next);
+  const item=kind==='compare'?dmaComparisonCases[p.comparisonStep]:null;
+  if(!value){
+   if(item)status.textContent=reasonFor(item);
+   else if(kind==='compare')status.textContent=choice==='answer:always'?
+    'この例では三つの仕事を転送に重ねられます。仕事がなく、運ぶ宝石も一つなら、準備と確認の2刻のほうが多くかかります。':
+    '装置に運んでもらう前に1刻の準備、運び終えた後に1刻の確認をします。この2刻は別の仕事と同時には進みません。';
+   else if(choice==='do:finish')status.textContent=t.started?
+    `まだ${4-t.transferred}個残っています。装置は1刻に1個運ぶので、4個がそろってから完了を確かめます。`:
+     '装置はまだ動いていません。支度して運び終えるまで、受け取れる宝石はありません。';
+   else status.textContent='今の状態ではその操作を進められません。残っている宝石と仕事を確認して進めてください。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);dmaGemsLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(kind==='compare'&&!value.done&&choice!=='reset'){
+   app.querySelectorAll('[data-dmagems-action]').forEach(button=>{button.disabled=true;});
+   status.textContent='';
+   const button=addInlineQuestReview({reason:item?reasonFor(item):exampleReason,anchor:status,label:'次の場面へ',advance});
+   button.id='dmagems-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-dmagems-action]').forEach(b=>b.onclick=()=>act(b.dataset.dmagemsAction));app.querySelector('#dmagems-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();dmaGemsLab(kind);first().focus({preventScroll:true});});app.querySelector('#dmagems-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));(app.querySelector('#dmagems-comparison')??app.querySelector('#dmagems-status')).focus({preventScroll:true});});app.querySelector('#dmagems-back').onclick=()=>show('forge');
 }
 
 function lampNegationLab(kind){
  const keys={and:'lampNegAndHistory',or:'lampNegOrHistory',counter:'lampNegCounterHistory'},titles={and:'両方点灯の否定を調べる',or:'少なくとも一方点灯の否定を調べる',counter:'違いが出る状態を探す'},key=keys[kind],id=`forge-lampneg-${kind}`,history=state[key]??[],p=replayLampNegation(kind,history),stateName=i=>{const [a,b]=lampStates[i];return `P ${a?'点灯':'消灯'}・Q ${b?'点灯':'消灯'}`;};let body='';
  if(kind==='counter')body=p.done?'<p>片方だけ消灯していると、「両方点灯ではない」は正しい一方、「両方消灯」は正しくありません。どちらの灯りが消えていても反例になります。</p>':`<p>「両方点灯ではない」と「両方消灯」は、どの状態で違うでしょうか？</p><div class="actions">${lampStates.map((_,i)=>`<button data-lampneg-action="answer:${i}">${stateName(i)}</button>`).join('')}</div>`;
- else {const original=kind==='and'?'両方点灯ではない':'少なくとも一方が点灯しているわけではない',equiv=kind==='and'?'少なくとも一方が消灯':'両方消灯';body=`<p>それぞれの状態で「${original}」が正しいか選びます。調査済み ${p.seen.length}／4。</p>${lampStates.map((_,i)=>`<div><strong>${stateName(i)}</strong>：${p.seen.includes(i)?`「${original}」${truthForLampNegation(kind,i)?'正しい':'正しくない'}、「${equiv}」も${truthForLampNegation(kind,i)?'正しい':'正しくない'}`:`<button data-lampneg-action="row:${i}:yes">正しい</button> <button data-lampneg-action="row:${i}:no">正しくない</button>`}</div>`).join('')}${p.seen.length===4&&!p.done?`<p>2つの言い方を全状態で比べると？</p><div class="actions"><button data-lampneg-action="answer:different">違う状態がある</button><button data-lampneg-action="answer:equivalent">いつも同じ</button></div>`:''}`;}
- app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('akari','灯りの状態を変えて、言い方を確かめましょう。')}`,goal:`${kind==='counter'?'2つの条件が違う反例を探す':'4状態の真偽を比べる'}`,briefing:`<p>PとQは、それぞれの灯りが点灯しているという命題です。各灯りは点灯か消灯のどちらか。「少なくとも一方」は両方の場合も含みます。</p><p>¬ は否定、∧ は両方、∨ は少なくとも一方を表します。¬(P∧Q) は ¬P∨¬Q、¬(P∨Q) は ¬P∧¬Q と同じ真偽です。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="lampneg-restart">もう一度試す</button>':'<button data-lampneg-action="reset">最初から</button>'}<p id="lampneg-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'点灯と消灯の状態を確かめましょう。'}</p>${warning()}<p><button id="lampneg-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lampneg-success",title:`${titles[kind]}`,lesson:"二つの論理式が同じ条件を表すかは、入力ごとに真偽を比べて調べられます。異なる真偽を返す入力が一つあれば、同じ式ではないと分かります。",body:`<p>${kind==='counter'?'片方だけ消灯したとき、2つの条件は異なります。':'4状態すべてで、2つの言い方は同じ真偽です。'}</p>${dialogue('akari','灯りの条件を調べてくれてありがとう！')}<button id="lampneg-finish" class="primary">結果を見る</button>`})}`:''}`});
+ else {const original=kind==='and'?'両方点灯ではない':'少なくとも一方が点灯しているわけではない',equiv=kind==='and'?'少なくとも一方が消灯':'両方消灯';body=`<p>それぞれの状態で「${original}」が正しいか選びます。調査済み ${p.seen.length}／4。</p>${lampStates.map((_,i)=>`<div><strong>${stateName(i)}</strong>：${p.seen.includes(i)?`「${original}」${truthForLampNegation(kind,i)?'正しい':'正しくない'}、「${equiv}」も${truthForLampNegation(kind,i)?'正しい':'正しくない'}`:`<button data-lampneg-action="row:${i}:yes">正しい</button> <button data-lampneg-action="row:${i}:no">正しくない</button>`}</div>`).join('')}${p.seen.length===4&&!p.done?`<p>4通りの点灯状態を調べました。二つの言い方で当てはまる状態はすべて同じでしょうか？</p><div class="actions"><button data-lampneg-action="answer:different">違う状態がある</button><button data-lampneg-action="answer:equivalent">いつも同じ</button></div>`:''}`;}
+ app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('akari','灯りの状態を変えて、言い方を確かめましょう。')}`,goal:`${kind==='counter'?'2つの条件が違う反例を探す':'4状態の真偽を比べる'}`,briefing:`<p>PとQは、それぞれの灯りが点灯しているという命題です。各灯りは点灯か消灯のどちらか。「少なくとも一方」は両方の場合も含みます。</p><p>¬ は否定、∧ は両方、∨ は少なくとも一方を表します。「両方」は二つとも点いたときに当てはまり、「少なくとも一方」は一つ以上が点いたときに当てはまります。否定すると、当てはまる状態と当てはまらない状態が入れ替わります。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="lampneg-restart">もう一度試す</button>':'<button data-lampneg-action="reset">最初から</button>'}<p id="lampneg-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'点灯と消灯の状態を確かめましょう。'}</p>${warning()}<p><button id="lampneg-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lampneg-success",title:`${titles[kind]}`,lesson:"二つの論理式が同じ条件を表すかは、入力ごとに真偽を比べて調べられます。異なる真偽を返す入力が一つあれば、同じ式ではないと分かります。",body:`<p>${kind==='counter'?'片方だけ消灯したとき、2つの条件は異なります。':'4状態すべてで、2つの言い方は同じ真偽です。'}</p>${dialogue('akari','灯りの条件を調べてくれてありがとう！')}<button id="lampneg-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-lampneg-action]:not(:disabled):not([data-lampneg-action="reset"])')??app.querySelector('#lampneg-status');
- const act=action=>{const next=advanceLampNegation(kind,history,action),v=next&&replayLampNegation(kind,next);if(!v){const status=app.querySelector('#lampneg-status');status.textContent='両方か少なくとも一方か、それぞれの灯りを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);lampNegationLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#lampneg-status');
+ const reasons={
+  and:'両方点灯だけが「両方点灯」に当てはまります。それを除く三つの状態では、消えている灯りが少なくとも一つあるので、もう一方の言い方にも当てはまります。',
+  or:'一つでも点いていれば「少なくとも一方点灯」に当てはまります。それを否定すると、点いている灯りが一つもない、両方消灯のときだけになります。',
+  counter:'片方だけが消えていれば、両方点灯という条件から外れます。しかし、もう片方が点いているため両方消灯にも当てはまらず、二つの言い方が違うことが分かります。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=advanceLampNegation(kind,history,action),value=next&&replayLampNegation(kind,next);
+  if(!value){
+   const [type,i]=action.split(':'),[a,b]=lampStates[Number(i)]??[];
+   if(kind==='counter')status.textContent=a&&b?'両方点灯していると、両方点灯の否定にも両方消灯にも当てはまりません。二つの結果が違う状態を探しましょう。':
+    '両方が消えていると、両方点灯の否定にも両方消灯にも当てはまります。二つの結果が違う状態を探しましょう。';
+   else if(type==='row'){
+    const original=kind==='and'?a&&b:a||b;
+    const condition=kind==='and'?'両方点灯':'少なくとも一方点灯';
+    status.textContent=`${stateName(Number(i))}です。「${condition}」には${original?'当てはまる':'当てはまらない'}ので、それを否定した言い方には${original?'当てはまりません':'当てはまります'}。`;
+   }else status.textContent=reasons[kind];
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);lampNegationLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-lampneg-action]').forEach(b=>b.onclick=()=>act(b.dataset.lampnegAction));app.querySelector('#lampneg-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();lampNegationLab(kind);first().focus({preventScroll:true});});app.querySelector('#lampneg-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#lampneg-status').focus({preventScroll:true});});app.querySelector('#lampneg-back').onclick=()=>show('forge');
 }
 
 function carrySignsLab(kind){
  const keys={signed:'carrySignsSignedHistory',unsigned:'carrySignsUnsignedHistory',compare:'carrySignsCompareHistory'},titles={signed:'7と1を足す',unsigned:'15と1を足す',compare:'同じ桁数で表せる数の範囲を比べる'},key=keys[kind],id=`forge-carrysigns-${kind}`,history=state[key]??[],p=replayCarrySigns(kind,history);let body='';
  if(kind==='compare')body=p.done?'<p>最上位からの繰り上がりと、符号付きの範囲超過は別々に調べます。</p>':'<p>0111＋0001 は桁上がり0・符号付き範囲超過あり。1111＋0001 は桁上がり1・符号付き範囲超過なし。この2例で分かることは？</p><div class="actions"><button data-carrysigns-action="answer:same">2つの判定は常に同じ</button><button data-carrysigns-action="answer:different">繰り上がりと符号付きの範囲超過は別</button><button data-carrysigns-action="answer:neither">どちらも範囲超過しない</button></div>';
- else {const r=p.result,step=r.steps[p.bits.length];body=`<p>計算する灯り：${kind==='signed'?'0111 ＋ 0001':'1111 ＋ 0001'}。右端から順に足します。初めの繰り上がりは0です。</p><ol>${p.bits.map((bit,i)=>{const t=r.steps[i];return `<li>右から${i+1}桁目：${t.a}＋${t.b}＋繰り上がり${t.input} → 灯り${bit}、次への繰り上がり${t.carry}</li>`;}).join('')}</ol>${step?`<p>右から${p.bits.length+1}桁目は ${step.a}＋${step.b}＋繰り上がり${step.input}。この桁に残る灯りは？</p><div class="actions"><button data-carrysigns-action="bit:0">0</button><button data-carrysigns-action="bit:1">1</button></div>`:`<p>結果は ${r.result.join('')}、最上位からの繰り上がりは ${r.carry}。</p><p>${kind==='signed'?'符号なしでは7＋1＝8で範囲内。2の補数では7＋1＝8は範囲外で、1000 は−8と読まれます。':'符号なしでは15＋1＝16で範囲外。2の補数では−1＋1＝0で範囲内です。'}</p>${p.done?'':`<p>この例で範囲を超えた読み方は？</p><div class="actions"><button data-carrysigns-action="answer:unsigned">符号なし</button><button data-carrysigns-action="answer:signed">2の補数の符号付き</button><button data-carrysigns-action="answer:neither">どちらも超えない</button></div>`}`}`;}
+ else {const r=p.result,step=r.steps[p.bits.length];body=`<p>計算する灯り：${kind==='signed'?'0111 ＋ 0001':'1111 ＋ 0001'}。右端から順に足します。初めの繰り上がりは0です。</p><ol>${p.bits.map((bit,i)=>{const t=r.steps[i];return `<li>右から${i+1}桁目：${t.a}＋${t.b}＋繰り上がり${t.input} → 灯り${bit}、次への繰り上がり${t.carry}</li>`;}).join('')}</ol>${step?`<p>右から${p.bits.length+1}桁目は ${step.a}＋${step.b}＋繰り上がり${step.input}。この桁は点灯（1）と消灯（0）のどちらになりますか？</p><div class="actions"><button data-carrysigns-action="bit:0">0</button><button data-carrysigns-action="bit:1">1</button></div>`:`<p>結果は ${r.result.join('')}、最上位からの繰り上がりは ${r.carry}。</p><p>${kind==='signed'?'符号なしでは7＋1＝8で範囲内。2の補数では7＋1＝8は範囲外で、1000 は−8と読まれます。':'符号なしでは15＋1＝16で範囲外。2の補数では−1＋1＝0で範囲内です。'}</p>${p.done?'':`<p>この例で範囲を超えた読み方は？</p><div class="actions"><button data-carrysigns-action="answer:unsigned">符号なし</button><button data-carrysigns-action="answer:signed">2の補数の符号付き</button><button data-carrysigns-action="answer:neither">どちらも超えない</button></div>`}`}`;}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('akari','同じ灯りの足し算を、二つの読み方で調べましょう。')}`,goal:`${kind==='compare'?'二つの範囲判定の違いを確かめる':'各桁を足し、範囲を超えた読み方を調べる'}`,briefing:`<p>4ビットの数を足します。同じ4ビットでも、読み方で表せる数の範囲が変わります。</p><ul><li>符号なし：0〜15。</li><li>符号付き（2の補数）：−8〜7。</li></ul><p>各桁で、2つの数のビットと、右隣からの繰り上がりを足します。合計の下4ビットは、どちらの読み方でも同じです。左端から繰り上がったかと、選んだ読み方で範囲を超えたかを、それぞれ確かめましょう。</p><p>符号なしの範囲超過は最上位からの繰り上がりで分かります。2の補数の符号付き加算では、最上位への繰り上がりと外への繰り上がりが異なると範囲を超えます。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="carrysigns-restart">もう一度試す</button>':'<button data-carrysigns-action="reset">最初から</button>'}<p id="carrysigns-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'各桁の合計と読み方の範囲を確かめましょう。'}</p>${warning()}<p><button id="carrysigns-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"carrysigns-success",title:`${titles[kind]}`,lesson:"固定幅の加算で最上位から桁があふれるかと、符号付きの結果が表せる範囲を超えるかは別の判定です。同じビット列の足し算でも、二つの判定が一致するとは限りません。",body:`<p>${kind==='signed'?'符号付きでは7＋1が範囲外です。':kind==='unsigned'?'符号なしでは15＋1が範囲外です。':'符号なしと符号付きでは範囲を別々に判定します。'}</p>${dialogue('akari','繰り上がりを調べてくれてありがとう！')}<button id="carrysigns-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-carrysigns-action]:not(:disabled):not([data-carrysigns-action="reset"])')??app.querySelector('#carrysigns-status');
- const act=action=>{const next=advanceCarrySigns(kind,history,action),v=next&&replayCarrySigns(kind,next);if(!v){const status=app.querySelector('#carrysigns-status');status.textContent='この桁の合計、または読み方の範囲を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);carrySignsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#carrysigns-status');
+ const reasons={
+  signed:'繰り上がりは一番左の桁で止まるので、外へは出ません。ただし2の補数の範囲は−8から7までで、7と1の合計8は範囲を超えます。残った1000は−8を表します。',
+  unsigned:'符号なしの15に1を足すと16で、左端から外へ繰り上がります。2の補数では1111が−1で、足した結果は0なので範囲内です。',
+  compare:'符号なしでは左端から繰り上がると16以上です。2の補数では−8から7に収まるかを調べます。7と1の例では外への繰り上がりがなくても、合計8は範囲から外れます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=advanceCarrySigns(kind,history,action),value=next&&replayCarrySigns(kind,next);
+  if(!value){
+   const step=p.result?.steps[p.bits.length];
+   if(step){
+    const sum=step.a+step.b+step.input;
+    status.textContent=`この桁の合計は${step.a}＋${step.b}＋${step.input}＝${sum}です。2がそろった分は左へ繰り上げ、この桁には${step.sum}が残ります。`;
+   }else status.textContent=reasons[kind];
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);carrySignsLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-carrysigns-action]').forEach(b=>b.onclick=()=>act(b.dataset.carrysignsAction));app.querySelector('#carrysigns-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();carrySignsLab(kind);first().focus({preventScroll:true});});app.querySelector('#carrysigns-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#carrysigns-status').focus({preventScroll:true});});app.querySelector('#carrysigns-back').onclick=()=>show('forge');
 }
 
