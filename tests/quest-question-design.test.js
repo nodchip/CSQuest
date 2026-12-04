@@ -24,6 +24,26 @@ import {changingConditions,measurement,playEvents} from '../src/workshop-measure
 import {experimentReviewReason,flowerAttemptReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
 import {looksLikeHeading} from '../scripts/question-design-checks.mjs';
 import {reviewEveryExperiment} from '../scripts/experiment-question-audit.mjs';
+import {legacyQuestionViews} from '../scripts/learning-bundles.mjs';
+
+test('専用画面の棚卸しは、画面内の正答確認と直接開くダイアログを見分ける',()=>{
+ const views=legacyQuestionViews(`
+  function renderDedicatedQuest(place){
+   switch(place){case 'instructions': return openInstructions(); case 'trial': return openTrial();}
+  }
+  function openInstructions(){ addInlineCompletionReview('理由', status); }
+  function openTrial(){
+   const dialog=app.querySelector('#success-dialog');
+   showAdventureModal(dialog);
+  }
+ `);
+ const instructions=views.get('instructions');
+ assert.ok(instructions.reviewLines.length);
+ assert.deepEqual(instructions.autoDialogLines,[]);
+ const trial=views.get('trial');
+ assert.ok(trial.autoDialogLines.length);
+ assert.ok(trial.rendererLine<trial.autoDialogLines[0]);
+});
 
 test('巻物の式は、選んだ札によって残る受け口と答えを説明する',()=>{
  const attempts=[['simple',[]],['capture',[]],['capture',['choose:0']]];

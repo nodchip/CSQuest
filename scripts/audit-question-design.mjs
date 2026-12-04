@@ -7,6 +7,7 @@ import {matchesEntranceAnswer} from '../src/entrance-answers.js';
 import {looksLikeHeading} from './question-design-checks.mjs';
 import {reviewEveryExperiment} from './experiment-question-audit.mjs';
 import {trialReviewReason} from '../src/quest-question-review.js';
+import {legacyQuestionViews} from './learning-bundles.mjs';
 
 const read=path=>readFileSync(path,'utf8');
 const normalize=value=>value?.trim().replace(/\s+/gu,' ')??'';
@@ -15,6 +16,7 @@ const manifest=JSON.parse(read('dist/lesson-modules.json'));
 const rows=[];
 const pending=[];
 const experimentReviews=new Map(reviewEveryExperiment().map(({id,stage,reason})=>[`${id}/${stage}`,reason]));
+const dedicatedViews=legacyQuestionViews(read('src/app.js'));
 
 function attemptsFor(scenario){
  const {answer,choices,mode}=scenario;
@@ -85,14 +87,27 @@ const summary={quests:Object.keys(newEntrances).length,stages:rows.length,otherA
  questsWithAllReasons:Object.values(newEntrances).filter(quest=>quest.scenarios.every(scene=>scene.reason)).length,
  questsWithMissingFeedback:new Set(rows.filter(row=>row.missing).map(row=>row.id)).size,
  questsWithoutChoiceFeedback:Object.values(newEntrances).filter(quest=>!quest.choiceFeedback&&!quest.scenarios.some(scenario=>scenario.choiceFeedback)).length};
-console.log(JSON.stringify(summary,null,2));
+const dedicated=pending.map(quest=>{
+ const view=dedicatedViews.get(quest.view);
+ return {...quest,renderer:view?.renderer??'',rendererLine:view?.rendererLine??'',
+  reviewLines:view?.reviewLines.join(' ')??'',autoDialogLines:view?.autoDialogLines.join(' ')??''};
+});
+const dedicatedSummary={
+ dedicatedDirectDialogCandidates:dedicated.filter(quest=>quest.autoDialogLines).length,
+ dedicatedInlineReviewRegistrations:dedicated.filter(quest=>quest.reviewLines).length,
+ dedicatedSharedOrUnresolved:dedicated.filter(quest=>!quest.renderer).length,
+};
+console.log(JSON.stringify({...summary,...dedicatedSummary},null,2));
 
+function csv(path,records){
+ const fields=Object.keys(records[0]);
+ const quote=value=>'"'+String(value??'').replaceAll('"','""')+'"';
+ writeFileSync(path,[fields.join(','),...records.map(row=>fields.map(field=>quote(row[field])).join(',')),''].join('\n'));
+}
 if(process.argv.includes('--write')){
- const csv=(path,records)=>{
-  const fields=Object.keys(records[0]);
-  const quote=value=>'"'+String(value??'').replaceAll('"','""')+'"';
-  writeFileSync(path,[fields.join(','),...records.map(row=>fields.map(field=>quote(row[field])).join(',')),''].join('\n'));
- };
  csv('docs/quest-question-inventory.csv',rows);
  csv('docs/quest-question-dedicated-inventory.csv',pending);
+}
+if(process.argv.includes('--write-dedicated')){
+ csv('docs/quest-question-dedicated-review.csv',dedicated);
 }

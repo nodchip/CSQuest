@@ -76,6 +76,28 @@ function rendererMap(functions){
  return byView;
 }
 
+export function legacyQuestionViews(source){
+ const ast=parse(source,{ecmaVersion:'latest',sourceType:'module',locations:true});
+ const functions=new Map(ast.body.filter(node=>node.type==='FunctionDeclaration').map(node=>[node.id.name,node]));
+ const byView=rendererMap(functions),byRenderer=new Map();
+ for(const name of new Set(byView.values())){
+  const renderer=functions.get(name),locals=declarations(renderer.body);
+  const reviewLines=[],autoDialogLines=[];
+  walk(renderer.body,node=>{
+   if(node.type!=='CallExpression')return;
+   if(['addInlineCompletionReview','addInlineQuestReview'].includes(node.callee.name)){
+    reviewLines.push(node.loc.start.line);
+   }
+   if(node.callee.name!=='showAdventureModal')return;
+   const [argument]=node.arguments;
+   const dialog=argument?.type==='Identifier'?locals.get(argument.name):argument;
+   if(dialog&&source.slice(dialog.start,dialog.end).includes('#success-dialog'))autoDialogLines.push(node.loc.start.line);
+  });
+  byRenderer.set(name,{renderer:name,rendererLine:renderer.loc.start.line,reviewLines,autoDialogLines});
+ }
+ return new Map([...byView].map(([view,name])=>[view,byRenderer.get(name)]));
+}
+
 export function legacyLearningNotes(source){
  const ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
  const functions=new Map(ast.body.filter(node=>node.type==='FunctionDeclaration').map(node=>[node.id.name,node]));
