@@ -12,7 +12,7 @@ export function replayWorkshopTrial(experiment, stage, actions) {
     const before = state;
     const result = experiment.apply(state, action, stage);
     state = result[0];
-    return {action, before, text: result[1]};
+    return {action, before, text: result[1], evidence: result[2]};
   });
   const fields = controls[experimentFields];
   const selected = fields?.values(state);
@@ -27,6 +27,7 @@ export function replayWorkshopTrial(experiment, stage, actions) {
     swipe: experiment.swipe?.(stage,state),
     keys: experiment.keys, repeatKeyAction: experiment.repeatKeyAction?.(stage),
     observations: traces.map(trace => trace.text),
+    evidence: traces.flatMap(trace => trace.evidence?[trace.evidence]:[]),
     readings: experiment.view(state, stage),
     pending: experiment.pending?.(stage, state) ?? [],
     picture: experiment.picture?.(stage, state),

@@ -40,7 +40,9 @@ export function changingConditions(scenes) {
       const result = readings.map(([label, value]) => label + ' ' + value).join('、');
       const message = labels.join('・') + ' → ' + result;
       const summary = /[。！？]$/u.test(message) ? message : message + '。';
-      return [{...state, trials: [...state.trials, state.values], readings}, summary];
+      const required=scene.required.some(expected=>Object.entries(expected).every(([name,value])=>state.values[name]===String(value)));
+      const inputs=scene.fields.map(([, label],index)=>[label,labels[index]]);
+      return [{...state, trials: [...state.trials, state.values], readings}, summary, {type:'measurement',required,inputs,readings}];
     },
     view(state, stage) {
       return [
@@ -88,11 +90,13 @@ export function playEvents(scenes) {
       const scene=scenes[stage];
       if(action!=='run'){
         const event=scene.send(state.event,action);
-        const done=scene.disclosure?[...state.done,...completed(stage,state,event)]:state.done;
-        return [{...state,event,done,show:true},event.note];
+        const checks=scene.disclosure?completed(stage,state,event):[];
+        const done=checks.length?[...state.done,...checks]:state.done;
+        const evidence=checks.length?{type:'check',checks,readings:scene.read(event)}:undefined;
+        return [{...state,event,done,show:true},event.note,evidence];
       }
-      const done=completed(stage,state,state.event);
-      return [{...state,done:[...state.done,...done],show:true},scene.read(state.event).map(([key,value])=>key+' '+value).join('、')];
+      const checks=completed(stage,state,state.event), readings=scene.read(state.event);
+      return [{...state,done:[...state.done,...checks],show:true},readings.map(([key,value])=>key+' '+value).join('、'),{type:'check',checks,readings}];
     },
     complete:(stage,state)=>remaining(stage,state).length===0,
     pending:remaining,

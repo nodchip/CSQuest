@@ -101,7 +101,8 @@ const routes=changingConditions([
     const valid=routePlans('').some(gates=>gates.length===selected.length&&gates.every(gate=>selected.includes(gate)));
     return [['二枚の決まりと合うか',valid?'合う':plan==='both'?'両方を選ぶと、どちらを選ぶ理由もなくなる':'選ばない門の反対側を選ぶ決まりが働く']];
   },[{plan:'east'},{plan:'west'},{plan:'both'},{plan:'none'}]),
-  measurement('一つの門が通行止めになりました。閉じた門を使わないという決まりを加えて、見回りに残せる案を出し直します。',[
+  measurement(['一つの門が閉まりました。東門を閉じた場合と西門を閉じた場合で、どの見回り案が残りますか？',
+    '見回りには「西門を使わないなら東門」「東門を使わないなら西門」の二つの決まりがあります。閉じた門は使えません。両方の門が開いている場合と比べてください。'],[
     ['closed','通れない門',{none:'どちらも通れる',east:'東門',west:'西門'}],
   ],({closed})=>{
     const options=routePlans({none:'',east:'東門',west:'西門'}[closed]);

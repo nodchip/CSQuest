@@ -3,11 +3,28 @@ import assert from 'node:assert/strict';
 import {newEntrances} from '../src/new-entrances.js';
 import {climaxSteps} from '../src/story-climax.js';
 import {getWorkshopExperiment} from '../src/workshop-experiments.js';
+import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
+import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
+import {experimentReviewReason,trialReviewReason} from '../src/quest-question-review.js';
+import {looksLikeHeading} from '../scripts/question-design-checks.mjs';
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
  for(const [id,quest] of Object.entries(newEntrances)){
   for(const [stage,scene] of quest.scenarios.entries()){
    assert.notEqual(scene.hint?.trim(),scene.prompt.trim(),`${id} 場面${stage+1}`);
+  }
+ }
+});
+
+test('プレイヤーが見る短い設問には問いか操作の指示がある',()=>{
+ assert.equal(looksLikeHeading('知らせが道具へ届くまで'),true);
+ assert.equal(looksLikeHeading('村名と束数の二枚をどこに渡すか試す'),true);
+ assert.equal(looksLikeHeading('荷の重さが4のとき、針はどこを指しますか。'),false);
+ for(const [id,quest] of Object.entries(newEntrances)){
+  const experiment=getWorkshopExperiment(id);
+  for(const [stage,scene] of quest.scenarios.entries()){
+   const [shownPrompt]=[experiment?.prompts[stage]??scene.prompt].flat();
+   assert.equal(looksLikeHeading(shownPrompt),false,`${id} 場面${stage+1} ${shownPrompt}`);
   }
  }
 });
@@ -69,4 +86,33 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  }
  assert.match(scenarios[0].conditions.join(' '),/1234\.5 kg.*1\.234,50 kg.*合計.*ほかの地域/u);
  assert.match(scenarios[0].choiceFeedback[1],/2469 kg.*2470 kg/u);
+});
+
+test('実験の確認では到達条件を満たしたときの測定結果を比較する',()=>{
+ const joint=changingConditions([measurement('腕の動き出しを比べよう。',
+  [['load','荷',{'2':'軽い荷','4':'重い荷'}],['push','力',{'2':'弱い力','4':'強い力'}]],
+  ({load,push})=>[['加速',Number(push)/Number(load)]],[{load:2,push:4},{load:4,push:4}])]);
+ const result=replayWorkshopTrial(joint,0,['run','push:4','run','load:4','run','push:2']);
+ assert.equal(result.done,true);
+ assert.equal(experimentReviewReason(result),'荷が「軽い荷」のとき加速は「2」、荷が「重い荷」のときは「1」でした。');
+});
+
+test('実行した条件の結果は、その後に設定を変えても確認できる',()=>{
+ const events=playEvents([{
+  prompt:'灯りが点く条件を見つけよう。',
+  controls:{light:'点ける',dark:'消す'},
+  start:()=>({lit:false}),
+  send:(_,action)=>({lit:action==='light',note:'条件を変えました。'}),
+  read:({lit})=>[['場所','東門'],['灯り',lit?'点いた':'消えた']],
+  checks:{'灯りが消えている':({lit})=>!lit,'灯りが点く':({lit})=>lit},
+ }]);
+ const result=replayWorkshopTrial(events,0,['run','light','run','dark']);
+ assert.equal(result.done,true);
+ assert.match(experimentReviewReason(result),/灯りが点く.*点いた/u);
+ assert.doesNotMatch(experimentReviewReason(result),/場所/u);
+});
+
+test('操作試行の確認は問いや正解選択肢をそのまま表示しない',()=>{
+ const scenario={prompt:'どの道を選べば水が届きますか？',choices:['東へ進む'],answer:[0],hint:'東へ進む'};
+ assert.equal(trialReviewReason(scenario,['東の溝が低く、そこから畑へ水が流れました。']), '東の溝が低く、そこから畑へ水が流れました。');
 });

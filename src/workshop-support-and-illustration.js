@@ -61,7 +61,7 @@ const reviewRule=measurement('誤記を直した帳面と、点の付き方を�
       ['今後の配達にも点を使えるか',checked?'実際の結果と比べる材料ができた':'別の家でも確かめる必要がある']];
   },[{evidence:'trace'},{evidence:'visit'},{evidence:'outcomes'}]);
 
-const verifyMoreHomes=measurement('同じ点だった家を二軒訪ねました。届いた配達の結果も調べると、同じ点だけで扱ってよいか確かめられます。',
+const verifyMoreHomes=measurement('支援の判定で同じ点だった二軒を訪ねました。実際に何が届いたかを比べ、同じ点だけを見ていたら何を見落とすか調べよう。',
   [['samples','何を照らすか',{model:'点をつけた規則だけ',inspect:'二軒の配達の結果',cold:'配達の結果と、暖炉を焚けなかった日'}]],({samples})=>{
     const homes=[{score:4,sent:true,coldDays:1},{score:4,sent:false,coldDays:8}];
     return [['同じ点の家',homes.length],['届かなかった便',samples==='model'?'分からない':homes.filter(h=>!h.sent).length],

@@ -30,6 +30,7 @@ import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopTrial,workshopExperimentLimit} from './replay-workshop-trial.js';
+import {experimentReviewReason,trialReviewReason} from './quest-question-review.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -6897,7 +6898,7 @@ function newQuest(){
   for(const character of id)seed=(Math.imul(seed,31)+character.charCodeAt(0))>>>0;
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
- let trialsPassed=false,reviewing=false;
+ let trialsPassed=false,reviewing=false,trialLinesForReview=[];
  const bench=!done&&experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):null;
  const table=reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:'';
  const picture=!done&&!experiment?newActivity(id,scenario,selected,draft.length)+fourActivity(id,{...scenario,choices:choiceLabels},selected):'';
@@ -6916,7 +6917,7 @@ function newQuest(){
   ${visual?`<div class="task-visual">${visual}</div>`:''}
   <div class="task-controls"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
    ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':groups?'':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
-   ${scenario?.reason?taskReviewMarkup(draft.length+1===q.scenarios.length):''}
+   ${scenario?taskReviewMarkup(draft.length+1===q.scenarios.length):''}
    ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
   </div></div>`;
  app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:task,panelClass:'additional-quest',after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
@@ -6956,6 +6957,7 @@ function newQuest(){
    const checked=Array.from(field.querySelectorAll(':checked'),input=>Number(input.dataset.groupChoice));
    selected=state.newSelections[id]=[...selected.filter(choice=>!indices.includes(choice)),...checked];
    trialsPassed=false;
+   trialLinesForReview=[];
    app.querySelector('#new-status').textContent='';
    if(trialName)app.querySelector(reference?'#new-trial-feedback':'#'+trialResults)?.replaceChildren();
    recordQuestProgress();
@@ -7148,7 +7150,7 @@ function newQuest(){
    return;
   }
   if(!matchesEntranceAnswer(scenario,answer)){
-   status.textContent=choiceFeedback().join(' ')||firstUnmetOrderRule(scenario,answer)||scenario.hint;
+   status.textContent=choiceFeedback().join(' ')||firstUnmetOrderRule(scenario,answer)||scenario.hint||trialLinesForReview[0]||'選んだ内容を確かめてください。';
    status.focus({preventScroll:true});
    return;
   }
@@ -7157,12 +7159,12 @@ function newQuest(){
    status.focus({preventScroll:true});
    return;
   }
-  if(!scenario.reason){advance(answer);return;}
+  const reason=scenario.reason??(experiment?experimentReviewReason(experiment):trialReviewReason(scenario,trialLinesForReview));
   reviewing=true;
   status.textContent='';
   app.querySelector('#new-check').parentElement.hidden=true;
-  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, [data-step-choice], [data-experiment-action]'))control.disabled=true;
-  showTaskReview(`${experiment?'観察できました。':'正解。'}${scenario.reason}`,()=>advance(answer));
+  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, [data-step-choice], button[data-experiment-action], #experiment-confirm-open'))control.disabled=true;
+  showTaskReview(reason?`${experiment?'観察結果。':'正解。'}${reason}`:(experiment?'観察結果を記録します。':'正解。'),()=>advance(answer));
  });
  if(canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
   const choosingSender=draft.length===1;
@@ -7171,12 +7173,14 @@ function newQuest(){
    `<li><strong>${trial.title}：${trial.ok?'成功':'要確認'}</strong><br>帳面：${trial.ledger.join('、')||'空'}。確認：${trial.confirmed} / 2通。${trial.earlyAck?' 帳面に写す前に確認を返しました。':''}<br>${trial.events.join(' → ')}</li>`).join('')}</ul>`;
   const passed=trials.filter(trial=>trial.ok).length;
   trialsPassed=passed===trials.length;
+  trialLinesForReview=trials.map(trial=>`${trial.title}では、帳面に${trial.ledger.join('、')||'何も'}記録され、確認は${trial.confirmed}通でした。`);
   app.querySelector('#new-status').textContent=`${trials.length}件中${passed}件成功しました。試験の記録で操作の順番を確かめられます。`;
  };
  if(canTryFunction)app.querySelector('#workshop-function-trial').onclick=()=>{
   const trials=workshopFunctionTrials(selected);
   const passed=trials.filter(({expected,result})=>result===expected).length;
   trialsPassed=passed===trials.length;
+  trialLinesForReview=trials.map(({needed,inStock,result})=>result===null?'道具は本数を知らせませんでした。':`必要な${needed}本から今ある${inStock}本を引くと、足りない本数は${result}本です。`);
   const report=app.querySelector('#workshop-function-trial-results');
   report.innerHTML=`<h4 tabindex="-1">${trials.length}通りのうち${passed}通りで正しく数えました</h4><ul>${trials.map(({needed,inStock,expected,result})=>
    `<li>必要な本数は${needed}本、今ある本数は${inStock}本です。${result===null?'道具は本数を知らせませんでした。':`道具は「${result}本足りない」と知らせました。`}${expected===result?'':`実際に足りないのは${expected}本です。`}</li>`).join('')}</ul>`;
@@ -7184,6 +7188,7 @@ function newQuest(){
  };
  if(operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
   const {ok,lines:trialLines,plot}=operationTrial.run(selected);
+  trialLinesForReview=trialLines;
   const lines=ok?trialLines:[...choiceFeedback(),...trialLines];
   trialsPassed=ok;
   const report=app.querySelector(reference?'#new-trial-feedback':'#'+trialResults);

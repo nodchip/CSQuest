@@ -52,7 +52,7 @@ const account=measurement('一個を入れるたびに作業札を預かりま�
 const crates=changingConditions([moving,whole,account]);
 
 const bands={even:'0101',odd:'0100',long:'01010011'};
-const parity=measurement('青と赤の印が並ぶ帯を左から読みます。赤を読むたびに「偶」と「奇」を入れ替え、帯の端で赤が偶数かを決めます。',
+const parity=measurement('帯を左から読み、赤を見るたびに「偶」と「奇」を入れ替えます。赤が偶数の帯と奇数の帯で、最後の表示がどう変わるか比べよう。',
   [['band','調べる帯',{even:'青赤青赤',odd:'青赤青青',long:'青赤青赤青青赤赤'}]],
   row=>{
     const band=bands[row.band];

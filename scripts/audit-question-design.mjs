@@ -4,15 +4,14 @@ import {resolve} from 'node:path';
 import {newEntrances} from '../src/new-entrances.js';
 import {gatheringQuest,questDefinitions} from '../src/quest-registry.js';
 import {matchesEntranceAnswer} from '../src/entrance-answers.js';
+import {looksLikeHeading} from './question-design-checks.mjs';
 
 const read=path=>readFileSync(path,'utf8');
 const normalize=value=>value?.trim().replace(/\s+/gu,' ')??'';
-const instruction=/[？?]|(?:ください|ましょう|よう|そう|ぼう|ろう|ごう|もう|てね|でね|かな|でしょう)(?:[。!！]|$)|(?:順に|それぞれ|全部|すべて).{0,30}(?:選ぶ|並べる|試す|比べる)|(?:選びます|並べます|調べます|試します|確かめます)[。!！]*$/u;
 const noEvidence=/(?:もう一度|見直しましょう|確かめましょう|一つ選んでから試しましょう)/u;
 const manifest=JSON.parse(read('dist/lesson-modules.json'));
 const rows=[];
 const pending=[];
-const headingOnly=prompt=>[...normalize(prompt)].length<=55&&!instruction.test(normalize(prompt));
 
 function attemptsFor(scenario){
  const {answer,choices,mode}=scenario;
@@ -50,8 +49,8 @@ for(const [id,quest] of Object.entries(newEntrances)){
   const [shownPrompt,...experimentConditions]=[experiment??scenario.prompt].flat();
   const hint=normalize(scenario.hint);
   const echo=hint!==''&&normalize(scenario.prompt)===hint;
-  const heading=headingOnly(shownPrompt);
-  const metadataHeading=headingOnly(scenario.prompt);
+  const heading=looksLikeHeading(shownPrompt);
+  const metadataHeading=looksLikeHeading(scenario.prompt);
   const correct=result(trial,scenario.answer);
   const options=attemptsFor(scenario).filter(({selection})=>!matchesEntranceAnswer(scenario,selection));
   const outcomes=options.map(({option,selection,choice,position})=>{

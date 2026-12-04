@@ -33,7 +33,7 @@ const list=measurement('祭りの演目を一つ勧めます。前に気に入�
     const used=order==='personal'&&watch==='none'?'前の感想がないので人気順':methodOptions[order];
     return [['最初に渡す演目',rankOne(watch,order)],['使った手がかり',used]];
   },[{watch:'bridge',order:'popular'},{watch:'bridge',order:'personal'},{watch:'boat',order:'personal'},{watch:'none',order:'personal'}]);
-const beforeAfter=measurement('別の町の長い帳面で、祭りの前の感想を読んで候補を作る場合と、後に届いた感想で比べる場合を分けます。',
+const beforeAfter=measurement('祭りの前に候補を作り、祭りの後で当たり具合を調べます。前と後、どちらの感想を候補づくりに使うと、当時は知らない情報が混ざりますか？',
   [['role','今ひらく帳面',{before:'祭りを決める前の感想',after:'後に届いた感想で答え合わせ'}]],({role})=>{
     const read=role==='before';
     return [['帳面にある感想',laterReports.save[read?0:1]],['この帳面を開く時期',read?'候補の演目を決める前':'候補を決めた後'],

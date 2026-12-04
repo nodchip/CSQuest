@@ -86,7 +86,7 @@ const carryResults=measurement('三つの仕事を順番にします。途中の
   },[{keep:'each'},{keep:'last'}]);
 const timingKinds={all:'全部近い棚',mixed:'四つは近い棚、二つは遠い棚',remote:'全部遠い棚'};
 const distances={all:[70,70,70,70,70,70],mixed:[70,70,70,70,130,130],remote:[130,130,130,130,130,130]};
-const distancesReading=measurement('六枚の札を、前の札が届いてから一枚ずつ読みます。棚の名前が同じでも、棚まで近いか遠いかで待つ刻は変わります。',
+const distancesReading=measurement('六枚の札を一枚ずつ受け取ります。前の札が届くまで次を頼めないとき、棚が近い場合と遠い場合で、全部届くまで何刻違うか比べよう。',
   [['shelf','札の置き場',timingKinds]],({shelf})=>[['待った刻の内訳',distances[shelf].join('＋')],
     ['待った刻の合計',distances[shelf].reduce((a,b)=>a+b,0)]],Object.keys(timingKinds).map(shelf=>({shelf})));
 const tripVolume=measurement('小包を一つ読むときと、大箱をまとめて送るときで、はじめに待つ刻と、単位時間に運べた量を別々に記録しよう。',
