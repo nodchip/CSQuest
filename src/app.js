@@ -3944,8 +3944,46 @@ function quantifiersLab(kind){
 function cacheWaysLab(kind){
  const key={direct:'cacheWaysDirectHistory',two:'cacheWaysTwoHistory',compare:'cacheWaysCompareHistory'}[kind],id=`forge-cacheways-${kind}`,title={direct:'一組一枠で調べる',two:'一組二枠で調べる',compare:'二つの棚の分け方を比べる'}[kind],history=state[key]??[],p=replayCacheWays(kind,history),modes=kind==='compare'?['direct','two']:[kind],complete=modes.every(m=>p.confirmed[m]);
  const panel=mode=>{const s=p[mode],spec=assocModes[mode],cur=s.index<4?assocCurrent(s):null,label=mode==='direct'?'直接対応（4組×1枠）':'2ウェイ（2組×2枠）';let action='';if(!p.done&&!p.confirmed[mode]){if(s.index===4)action=`<p>4回の参照でミスは何回ですか？</p><div class="actions">${[0,2,4].map(n=>`<button data-cacheways-action="${mode}:answer:${n}">${n}回</button>`).join('')}</div>`;else if(s.phase==='set')action=`<p>次の巻物 ${cur.block}。組数 ${spec.sets} で割った余りの組を選びます。</p><div class="actions">${Array.from({length:spec.sets},(_,i)=>`<button data-cacheways-action="${mode}:set:${i}">${i}組</button>`).join('')}</div>`;else if(s.phase==='predict')action=`<p>${cur.set}組に巻物 ${cur.block} はありますか？</p><div class="actions"><button data-cacheways-action="${mode}:hit">ある（ヒット）</button><button data-cacheways-action="${mode}:miss">ない（ミス）</button></div>`;else action=`<p>${cur.set}組のどの枠を使いますか？</p><div class="actions">${Array.from({length:spec.ways},(_,i)=>`<button data-cacheways-action="${mode}:slot:${i}">${i}番の枠</button>`).join('')}</div>`;}return `<section><h3>${label}</h3><p>参照 ${s.index}／4、ヒット ${s.hits}、ミス ${s.misses}。</p><p>${s.sets.map((row,i)=>`${i}組：${row.map((v,j)=>`${j}番 ${v===null?'空':`巻物${v.block}（目印${Math.floor(v.block/spec.sets)}）`}`).join('・')}`).join('、')}。</p>${s.last?`<p>直前：巻物 ${s.last.block}、${s.last.hit?'ヒット':'ミス'}${s.last.evicted!==null?`、巻物 ${s.last.evicted} を追い出し`:''}。</p>`:''}${p.confirmed[mode]?'<p>この分け方を確かめました。</p>':action}</section>`;};
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','同じ数の枠でも、組み方で何が変わるかな？')}`,goal:`${kind==='compare'?'二つの分け方で同じ参照列を調べて比べる':'4回の参照を調べ、ミスの数を確かめる'}`,briefing:`<p>初めはすべて空で、巻物 0 → 4 → 0 → 4 の順に読みます。どちらも枠は合計4つです。直接対応は4組に各1枠、2ウェイは2組に各2枠です。</p><p>この模型では組番号を巻物番号÷組数の余り、同じ組で区別する目印を商とします。組数が違うと組番号や目印も変わります。指定された組に同じ巻物があればヒット、なければミスです。</p><p>ミス時は空き枠を優先し、組が満杯なら最も長く使っていない枠を入れ替えます。ヒット時もその枠の使用順を更新します。これは固定の LRU 模型で、実機の通信・時間や一般的な優劣を示しません。</p>`,body:`${modes.map(panel).join('')}${!p.done&&complete&&kind==='compare'?'<p>この参照列でミスが少なかったのは？</p><div class="actions"><button data-cacheways-action="answer:direct">直接対応</button><button data-cacheways-action="answer:two">2ウェイ</button></div>':''}${p.done?`<p>${kind==='direct'?'同じ組の1枠を交互に入れ替え、4回ミスしました。':kind==='two'?'同じ組の2枠に両方が残り、2回ミスしました。':'同じ4枠でも、この列は直接対応4ミス、2ウェイ2ミスでした。'}</p><button id="cacheways-restart">もう一度試す</button>`:'<button data-cacheways-action="reset">最初から</button>'}<p id="cacheways-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'組・ヒットかミス・枠の順に確かめましょう。'}</p>${warning()}<p><button id="cacheways-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cacheways-success",title:`${title}`,lesson:"セット連想キャッシュでは、各データが入れる組の中に複数の枠があります。同じ組へ集中する参照でも、枠の数によって置き換えの回数が変わります。",body:`<p>棚の組とミスの数を確かめました。</p>${dialogue('akari','巻物棚を調べてくれてありがとう！')}<button id="cacheways-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-cacheways-action]:not([data-cacheways-action="reset"])')??app.querySelector('#cacheways-status');const act=action=>{const next=advanceCacheWays(kind,history,action),v=next&&replayCacheWays(kind,next);if(!v){const status=app.querySelector('#cacheways-status');status.textContent='巻物の組と、入っているか、空き枠と使用順を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);cacheWaysLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','同じ数の枠でも、組み方で何が変わるかな？')}`,goal:`${kind==='compare'?'二つの分け方で同じ参照列を調べて比べる':'4回の参照を調べ、ミスの数を確かめる'}`,briefing:`<p>初めはすべて空で、巻物 0 → 4 → 0 → 4 の順に読みます。どちらも枠は合計4つです。直接対応は4組に各1枠、2ウェイは2組に各2枠です。</p><p>この模型では組番号を巻物番号÷組数の余り、同じ組で区別する目印を商とします。組数が違うと組番号や目印も変わります。指定された組に同じ巻物があればヒット、なければミスです。</p><p>ミス時は空き枠を優先し、組が満杯なら最も長く使っていない枠を入れ替えます。ヒット時もその枠の使用順を更新します。これは固定の LRU 模型で、実機の通信・時間や一般的な優劣を示しません。</p>`,body:`${modes.map(panel).join('')}${!p.done&&complete&&kind==='compare'?'<p>同じ巻物0と4を交互に4回読みました。この読み方で、棚に巻物が見つからなかった回数が少ないのはどちらですか？</p><div class="actions"><button data-cacheways-action="answer:direct">直接対応</button><button data-cacheways-action="answer:two">2ウェイ</button></div>':''}${p.done?`<p>${kind==='direct'?'同じ組の1枠を交互に入れ替え、4回ミスしました。':kind==='two'?'同じ組の2枠に両方が残り、2回ミスしました。':'同じ4枠でも、この列は直接対応4ミス、2ウェイ2ミスでした。'}</p><button id="cacheways-restart">もう一度試す</button>`:'<button data-cacheways-action="reset">最初から</button>'}<p id="cacheways-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'組・ヒットかミス・枠の順に確かめましょう。'}</p>${warning()}<p><button id="cacheways-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cacheways-success",title:`${title}`,lesson:"セット連想キャッシュでは、各データが入れる組の中に複数の枠があります。同じ組へ集中する参照でも、枠の数によって置き換えの回数が変わります。",body:`<p>棚の組とミスの数を確かめました。</p>${dialogue('akari','巻物棚を調べてくれてありがとう！')}<button id="cacheways-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#cacheways-status');
+ const first=()=>app.querySelector('[data-cacheways-action]:not([data-cacheways-action="reset"])')??app.querySelector('#cacheways-status');
+ const reasons={
+  direct:'巻物0と4を4で割った余りはどちらも0です。0組は1枠なので、二つの巻物は交互に相手を追い出し、4回とも棚にありません。',
+  two:'巻物0と4を2で割った余りはどちらも0です。0組に2枠あるため、最初だけそれぞれ取り寄せ、後の2回は棚に残った巻物を読めます。',
+  compare:'どちらも合計4枠ですが、巻物0と4は同じ組に入ります。1組に1枠だと毎回入れ替わり4回見つからず、2枠なら両方を残せるので見つからないのは最初の2回だけです。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=advanceCacheWays(kind,history,action),value=next&&replayCacheWays(kind,next);
+  const [mode,op,index]=action.split(':');
+  if(!value){
+   if(mode==='answer')status.textContent=reasons.direct+' '+reasons.two;
+   else{
+    const trial=p[mode],spec=assocModes[mode];
+    if(op==='answer')status.textContent=`試した4回のうち、棚から見つかったのは${trial.hits}回です。残る${trial.misses}回は棚になく、取り寄せが必要でした。`;
+    else{
+     const current=assocCurrent(trial),row=trial.sets[current.set];
+     if(op==='set')status.textContent=`巻物${current.block}を${spec.sets}で割ると余りは${current.set}です。${index}組を調べても、この巻物を置く場所とは合いません。`;
+     else if(op==='hit'||op==='miss')status.textContent=current.hit?
+      `${current.set}組の${current.match}番に巻物${current.block}が残っているので、取り寄せずに読めます。`:
+      `${current.set}組には巻物${current.block}がありません。目印と巻物の番号が合わないため、書庫から取り寄せます。`;
+     else status.textContent=current.hit?`巻物${current.block}は${current.match}番に入っています。${index}番を選ぶと別の巻物の場所を使ってしまいます。`:
+      row.includes(null)?`${row.indexOf(null)}番が空いています。${index}番を選ぶと、まだ置いておける巻物を無駄に追い出します。`:
+       '空き枠がないときは、いちばん長く使っていない枠を空けます。';
+    }
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);cacheWaysLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(kind==='compare'&&op==='answer'&&!value.done){
+   app.querySelectorAll('[data-cacheways-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasons[mode],anchor:status,label:'次の場面へ',advance});
+   button.id='cacheways-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-cacheways-action]').forEach(b=>b.onclick=()=>act(b.dataset.cachewaysAction));app.querySelector('#cacheways-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();cacheWaysLab(kind);first().focus({preventScroll:true});});app.querySelector('#cacheways-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#cacheways-status').focus({preventScroll:true});});app.querySelector('#cacheways-back').onclick=()=>show('forge');
 }
 function sharingShelvesLab(kind){
@@ -4016,13 +4054,48 @@ function agingWorkLab(kind){
 }
 function writePolicyLab(kind){
  const key={through:'writePolicyThroughHistory',back:'writePolicyBackHistory',compare:'writePolicyCompareHistory'}[kind],id=`forge-writepolicy-${kind}`,title={through:'毎回書庫へ書く',back:'後で書庫へ戻す',compare:'二つの書き方を比べる'}[kind],history=state[key]??[],p=replayWritePolicy(kind,history),summary=p.results.map(r=>`${r.mode==='through'?'毎回書く':'後で戻す'}：入替え前 A=${r.before}、入替え後 A=${r.after}、書庫への書込み ${r.writes} 回`).join('。');let body='';
- if(p.mode){const s=p.state,stage=s.history.length,hidden=stage===3||stage===5,shelf=s.cache?`${s.cache.tag}＝${s.cache.value}${s.cache.dirty?'（未反映の印あり）':'（未反映の印なし）'}`:'空',prompts=['書庫の A を棚に読み込みます。','棚の A を1に更新します。','棚の A を2に更新します。','棚を入れ替える前、書庫の A はいくつですか？','B を読むため棚の A を外し、B を置きます。','入替え後、書庫の A はいくつですか？','ここまでの書庫への書込みは何回ですか？'],actions=[['readB','readA'],['write2','write1'],['write1','write2'],['before:0','before:1','before:2'],['readA','readB'],['after:0','after:1','after:2'],['count:0','count:1','count:2']],labels={readA:'A を読み込む',readB:'B を読み込む',write1:'A を1に更新',write2:'A を2に更新','before:0':'0','before:1':'1','before:2':'2','after:0':'0','after:1':'1','after:2':'2','count:0':'0回','count:1':'1回','count:2':'2回'};body=`<p>方式：${p.mode==='through'?'毎回書庫へ書く（ライトスルー）':'後で書庫へ戻す（ライトバック）'}。</p><p>棚：${shelf}。書庫 A：${hidden?'？':s.memory.A}、B：${s.memory.B}。${stage===6?'書庫への書込み回数：？':`書庫への書込み回数：${s.writes}。`}</p>`;
+ if(p.mode){const s=p.state,stage=s.history.length,hidden=stage===3||stage===5,shelf=s.cache?`${s.cache.tag}＝${s.cache.value}${s.cache.dirty?'（未反映の印あり）':'（未反映の印なし）'}`:'空',prompts=['書庫の A を棚に読み込みます。','棚の A を1に更新します。','棚の A を2に更新します。','棚を入れ替える前、書庫のAにはどの数が書かれていますか？','B を読むため棚の A を外し、B を置きます。','入替え後、書庫のAにはどの数が書かれていますか？','ここまでの書庫への書込みは何回ですか？'],actions=[['readB','readA'],['write2','write1'],['write1','write2'],['before:0','before:1','before:2'],['readA','readB'],['after:0','after:1','after:2'],['count:0','count:1','count:2']],labels={readA:'A を読み込む',readB:'B を読み込む',write1:'A を1に更新',write2:'A を2に更新','before:0':'0','before:1':'1','before:2':'2','after:0':'0','after:1':'1','after:2':'2','count:0':'0回','count:1':'1回','count:2':'2回'};body=`<p>方式：${p.mode==='through'?'毎回書庫へ書く（ライトスルー）':'後で書庫へ戻す（ライトバック）'}。</p><p>棚：${shelf}。書庫 A：${hidden?'？':s.memory.A}、B：${s.memory.B}。${stage===6?'書庫への書込み回数：？':`書庫への書込み回数：${s.writes}。`}</p>`;
   if(stage<7)body+=`<p>${prompts[stage]}</p><div class="actions">${actions[stage].map(x=>`<button data-writepolicy-action="${x}">${labels[x]}</button>`).join('')}</div>`;else body+=`<p>この方法の操作を終えました。書庫への書込みは ${s.writes} 回でした。</p><button data-writepolicy-action="next">結果を確かめる</button>`;
   body+='<button data-writepolicy-action="reset">この方法を最初から</button>';
- }else if(!p.done)body=`<p>${summary}。</p><p>この例で、ライトバックの書庫への書込みが少ない理由は？</p><div class="actions"><button data-writepolicy-action="answer:never">書庫へは決して書かないから</button><button data-writepolicy-action="answer:coalesce">棚の2回の更新を、入替え前にまとめて戻したから</button></div>`;
+ }else if(!p.done)body=`<p>${summary}。</p><p>Aを1から2へ続けて更新しました。「後で書庫に戻す」方法で、書庫へ書く回数が少なかったのはなぜですか？</p><div class="actions"><button data-writepolicy-action="answer:never">書庫へは決して書かないから</button><button data-writepolicy-action="answer:coalesce">棚の2回の更新を、入替え前にまとめて戻したから</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>この順序では、ライトバックは棚の2回の更新をまとめて書き戻しました。</p><button id="writepolicy-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','手元の写しを変えたとき、書庫はどうなるかな？')}`,goal:`${kind==='compare'?'二つの書き方を試し、書込み回数を比べる':'更新と入替えを進め、書庫の値と書込み回数を確かめる'}`,briefing:`<p>同じ記録を続けて書き換え、手元の棚と書庫に何が残るか比べましょう。</p><ul><li>手元の棚は1枠で、最初は空です。</li><li>書庫の記録AとBには、どちらも0が書いてあります。</li><li>Aを手元の棚に取り寄せてから、Aを1、次に2へ書き換えます。</li></ul><p>書き換えるときには、どちらの回もAが手元の棚にあります。</p><p>毎回書庫へ書く方法では、棚と書庫の両方に書きます。後で戻す方法では、棚だけを書き換えて、書庫にまだ移していない印を付けます。A を棚から外して B を読むときは、A を先に書庫へ書いてから B を入れます。この書庫の記録が電源を切っても残るかは試しません。</p>`,body:`${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="writepolicy-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.mode?p.state.message:'二つの結果を確かめましょう。'}</p>${warning()}<p><button id="writepolicy-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"writepolicy-success",title:`${title}`,lesson:"ライトスルーは更新をすぐ下位の記憶に反映し、ライトバックは変更された内容を必要になるまでキャッシュに残します。書き込みが発生する回数と時点が異なります。",body:`<p>${summary}。</p>${dialogue('akari','書き戻す時を確かめてくれてありがとう！')}<button id="writepolicy-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayWritePolicy(kind,[...history,action]);if(!v){const status=app.querySelector('#writepolicy-status');status.textContent=p.mode?'順番と、書込み方式による書庫の値・回数を確かめましょう。':'二つの書込み回数と、棚から外す前の書戻しを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);writePolicyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else (app.querySelector('[data-writepolicy-action]:not([data-writepolicy-action="reset"])')??app.querySelector('#writepolicy-status')).focus({preventScroll:true});};
+ const status=app.querySelector('#writepolicy-status'),stage=p.state.history.length;
+ const throughReason='手元でAを1にしたときも2にしたときも、その値をすぐ書庫へ書きました。書庫のAは棚を入れ替える前から2になっており、書き込みは2回です。';
+ const backReason='棚のAを1、次に2にしても、手元にある間は書庫のAは0です。棚から外すときに最後の2だけを書庫に戻すので、書庫への書き込みは1回です。';
+ const modeReason=p.mode==='through'?throughReason:backReason;
+ if(p.done)addInlineCompletionReview(kind==='compare'?
+  '毎回書く方法では1と2をそのつど書庫へ送ります。後で戻す方法では、棚を外すまで最後の値2を保ち、入れ替えの直前に一度だけ書きます。':
+  kind==='through'?throughReason:backReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayWritePolicy(kind,next);
+  const expected=['readA','write1','write2',null,'readB'][stage];
+  if(!value){
+   if(!p.mode)status.textContent='書庫へ一度も書かなければ、Aを棚から外した後に2を読めません。今回は、外す直前に最後の値を一度だけ書き戻しました。';
+   else if([3,5,6].includes(stage))status.textContent=modeReason;
+   else{
+    status.textContent=expected==='readA'?'この順番では、まずAを棚に置く必要があります。Bを読み込むと、次に書き換えるAが手元にありません。':
+     expected==='readB'?'棚にはAが入っています。Aをもう一度読むと棚が入れ替わらないので、Bを読んでAが外れるときの書庫を調べましょう。':
+     `この順番では A を${expected==='write1'?1:2}にします。順を変えると、手元と書庫を比べるための値が変わります。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);writePolicyLab(kind);
+   if(value.done)focusCompletionReview();else (app.querySelector('[data-writepolicy-action]:not([data-writepolicy-action="reset"])')??app.querySelector('#writepolicy-status')).focus({preventScroll:true});
+  };
+  if(!value.done&&(/^(?:before|after|count):/u.test(action)||action==='next')){
+   const reason=action.startsWith('before:')?(p.mode==='through'?
+    '1と2をそのつど書庫に写したので、入れ替える前でも書庫のAは2です。':
+    'まだAは棚にあり、書庫へ戻す操作は起きていません。棚は2でも書庫のAは0です。'):
+    action.startsWith('after:')?(p.mode==='through'?
+     '書庫のAはすでに2です。棚から外すときに同じ値をもう一度書く必要はありません。':
+     'Bを置くため、まだ書庫へ移していなかったAの2を先に戻しました。この時点で書庫のAも2です。'):modeReason;
+   app.querySelectorAll('[data-writepolicy-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='writepolicy-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-writepolicy-action]').forEach(b=>b.onclick=()=>act(b.dataset.writepolicyAction));app.querySelector('#writepolicy-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();writePolicyLab(kind);app.querySelector('[data-writepolicy-action]:not([data-writepolicy-action="reset"])').focus({preventScroll:true});});app.querySelector('#writepolicy-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#writepolicy-status').focus({preventScroll:true});});app.querySelector('#writepolicy-back').onclick=()=>show('forge');
 }
 function cacheLab(kind){
@@ -4033,13 +4106,61 @@ function cacheLab(kind){
  const timing=timingPhase?(p.done
    ?`<h3 id="cache-timing-step" tabindex="-1">時間を比べた結果</h3><ol>${questions.map(q=>`<li>${q.review}</li>`).join('')}</ol><p>近い番地が同じ組に入っていれば、続けて読むときに、大もとの記憶から何度も取り寄せずに済みます。実際にかかる時間は、棚の速さや同時に進む仕事にも左右されます。</p>`
    :`<h3 id="cache-timing-step" tabindex="-1">${timingQuestion.title}</h3>
-    ${p.scene>cases.length?`<p>${questions[p.scene-cases.length-1].review}</p>`:''}
     <p>${timingQuestion.prompt}</p><div class="actions">${timingQuestion.options.map(([value,label])=>`<button data-cache-action="performance:${value}">${label}</button>`).join('')}</div>`):'';
  const frame=(b,i)=>`棚${i}：${b===null?'空':`ブロック${b}（番地${b*c.width}${c.width===2?`と${b*c.width+1}`:''}）`}`;
  const rule=c.policy==='direct'?'直接対応：ブロック番号を2で割った余りが棚番号です。':'完全連想：どちらの棚にも置けます。この模型では空棚が二つなら番号の小さい棚から使い、満杯なら最も長く使っていないブロックを入れ替えます。読むとそのブロックは今使ったものになります。';
  const summary=p.results.length?`<p>これまでの結果：${p.results.map((n,i)=>`場面${i+1}は ${n} / ${cases[i].refs.length} 回命中`).join('、')}。</p>`:'';
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','記録を取り出しやすくする棚を、一緒に調べてくれる？')}`,goal:`${kind==='temporal'?'記録の読み方を変えて比べる':kind==='spatial'?'近い番地をまとめたときの命中を比べる':'棚の使い方で読み取り時間がどう変わるかを調べる'}`,body:`<p>進み具合：${p.scene} / ${cases.length+questions.length}</p><p>大もとの記憶から読んだ記録は、二つある手元の棚に控えておけます。棚はどの場面でも最初は空で、番地は0から始まります。棚にあれば、すぐに取れます。見つからなければ、大もとの記憶から近くの番地を一組まとめて取り寄せます。</p><p>1ブロックは連続する${c.width}番地です。${rule}</p><p>${kind==='temporal'?'同じ番地をすぐに読み直すと、手元の棚にまだ残っているかもしれません。':kind==='spatial'?'近い番地を続けて読むと、さっき棚に置いた一組から続けて取れるかもしれません。':'容量、1ブロックの幅、番地の順をそろえ、直接対応と完全連想を比べます。'} 実際に棚だけで読めた回数を確かめましょう。</p>${summary}${timingPhase?timing:p.done?'<p>すべての場面を調べました。</p>':`<p>場面${p.scene+1}：番地の順 ${c.refs.join(' → ')}。調べた数 ${p.index} / ${c.refs.length}。命中 ${p.hits} 回。</p><p>${p.frames.map(frame).join('。')}。</p>${c.policy==='lru'?`<p>古く使われた順：${p.age.length?p.age.map(i=>`棚${i}`).join(' → '):'まだなし'}。</p>`:''}${p.index===c.refs.length?`<button data-cache-action="next" class="primary">${p.scene+1===cases.length?(kind==='mapping'?'読み取り時間を比べる':'結果をまとめる'):'次の場面へ'}</button>`:`<p>次に読むのは番地${c.refs[p.index]}、ブロック${block}です。${p.pending?'どちらの棚へ読み込みますか？':'手元の棚にありますか？'}</p><div class="actions">${p.pending?'<button data-cache-action="frame:1">棚1に置く</button><button data-cache-action="frame:0">棚0に置く</button>':'<button data-cache-action="miss">ない（ミス）</button><button data-cache-action="hit">ある（命中）</button>'}</div>`}`}<p id="cache-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'棚と番地を確かめましょう。'}</p>${p.done?'<button id="cache-restart">もう一度試す</button>':timingPhase?'':'<button data-cache-action="reset">この場面を最初から</button>'}${warning()}<p><button id="cache-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cache-success",title:`${title}`,lesson:"近い時刻に同じ値を使う時間的局所性や、近い番地を使う空間的局所性があると、キャッシュで読める場合が増えます。",body:`${dialogue('akari','棚に置く工夫がよく分かったよ。ありがとう！')}<button id="cache-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayCache(kind,next);if(!value){const status=app.querySelector('#cache-status');status.textContent=timingPhase?(p.scene===cases.length?'4回の棚の確認に、ミスの回数分の読み込み時間を足しましょう。':'読み込んだ記録が追い出される前に、同じ番地をもう一度読めるか確かめましょう。'):p.pending?(c.policy==='direct'?'ブロック番号を2で割った余りと棚番号を比べましょう。':'空棚を先に使い、満杯なら古く使われた棚を確かめましょう。'):'その番地を含むブロックが棚にあるか確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);cacheLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const step=app.querySelector('#cache-timing-step');if(step){step.focus();return;}const status=app.querySelector('#cache-status');status.textContent=action==='next'?'次の場面を確かめましょう。':action==='reset'?'この場面を空の棚から始めます。':action==='miss'?'記憶からブロックを読み込みましょう。':'棚と進み具合を更新しました。';status.focus({preventScroll:true});}};
+ const reasons={
+  temporal:[
+   '番地0と1を最初に取り寄せると二つとも棚に入ります。別の記録で棚を埋めないので、次の0と1は取り寄せずに読めます。',
+   '番地2を取り寄せたとき、最後に読んだのが古い0を外しました。そのため、最後の0はまた取り寄せる必要があります。',
+   '番地2を読む前に番地0をもう一度読みました。そのときには0がまだ棚にあるので、取り寄せを1回減らせます。',
+  ],
+  spatial:[
+   '番地0を取り寄せると、同じ組の1も棚に入ります。番地2と3も同じ組なので、1と3を読むときは取り寄せずに済みます。',
+   '0、2、4は隣り合う組の先頭です。番地4を読むと同じ棚0にあった番地0の組が外れるので、最後に0をまた取り寄せます。',
+  ],
+  mapping:[
+   '番地0の組は0、番地4の組は2です。どちらも2で割ると余りは0なので棚0を使い、交互に入れ替わるため4回とも取り寄せました。',
+   'どちらの棚にも置ける場合は、番地0の組と番地4の組を別々の棚に残せます。最初の2回でそろうので、後の2回は取り寄せずに済みます。',
+  ],
+ };
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','記録を取り出しやすくする棚を、一緒に調べてくれる？')}`,goal:`${kind==='temporal'?'記録の読み方を変えて比べる':kind==='spatial'?'近い番地をまとめたときの命中を比べる':'棚の使い方で読み取り時間がどう変わるかを調べる'}`,body:`<p>進み具合：${p.scene} / ${cases.length+questions.length}</p><p>大もとの記憶から読んだ記録は、二つある手元の棚に控えておけます。棚はどの場面でも最初は空で、番地は0から始まります。棚にあれば、すぐに取れます。見つからなければ、大もとの記憶から近くの番地を一組まとめて取り寄せます。</p><p>1ブロックは連続する${c.width}番地です。${rule}</p><p>${kind==='temporal'?'同じ番地をすぐに読み直すと、手元の棚にまだ残っているかもしれません。':kind==='spatial'?'近い番地を続けて読むと、さっき棚に置いた一組から続けて取れるかもしれません。':'容量、1ブロックの幅、番地の順をそろえ、直接対応と完全連想を比べます。'} 実際に棚だけで読めた回数を確かめましょう。</p>${summary}${timingPhase?timing:p.done?'<p>すべての場面を調べました。</p>':`<p>場面${p.scene+1}：番地の順 ${c.refs.join(' → ')}。調べた数 ${p.index} / ${c.refs.length}。命中 ${p.hits} 回。</p><p>${p.frames.map(frame).join('。')}。</p>${c.policy==='lru'?`<p>古く使われた順：${p.age.length?p.age.map(i=>`棚${i}`).join(' → '):'まだなし'}。</p>`:''}${p.index===c.refs.length?`<p>${reasons[kind][p.scene]}</p><button data-cache-action="next" class="primary">${p.scene+1===cases.length?(kind==='mapping'?'読み取り時間を比べる':'結果をまとめる'):'次の場面へ'}</button>`:`<p>次に読むのは番地${c.refs[p.index]}、ブロック${block}です。${p.pending?'どちらの棚へ読み込みますか？':'手元の棚にありますか？'}</p><div class="actions">${p.pending?'<button data-cache-action="frame:1">棚1に置く</button><button data-cache-action="frame:0">棚0に置く</button>':'<button data-cache-action="miss">ない（ミス）</button><button data-cache-action="hit">ある（命中）</button>'}</div>`}`}<p id="cache-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'棚と番地を確かめましょう。'}</p>${p.done?'<button id="cache-restart">もう一度試す</button>':timingPhase?'':'<button data-cache-action="reset">この場面を最初から</button>'}${warning()}<p><button id="cache-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cache-success",title:`${title}`,lesson:"近い時刻に同じ値を使う時間的局所性や、近い番地を使う空間的局所性があると、キャッシュで読める場合が増えます。",body:`${dialogue('akari','棚に置く工夫がよく分かったよ。ありがとう！')}<button id="cache-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#cache-status');
+ if(p.done)addInlineCompletionReview(kind==='mapping'?questions.at(-1).review:reasons[kind].at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replayCache(kind,next);
+  if(!value){
+   if(timingPhase)status.textContent=p.scene===cases.length?(action==='performance:same'?
+    '4刻で済むのは、棚の確認だけで4回すべて読めた場合です。今回は棚になかった回数分、読み込み時間を足します。':
+    '直接対応は棚になかったのが4回、完全連想は2回です。読み込み時間が多くかかるのは、4回取り寄せた直接対応のほうです。'):
+    '0と4を交互に読むと、同じ棚に入る二つが毎回相手を外します。同じ番地を続けて読めば、その間は棚に残せます。';
+   else if(p.pending){
+    const target=c.policy==='direct'?block%2:p.frames.includes(null)?p.frames.indexOf(null):p.age[0];
+    status.textContent=c.policy==='direct'?
+     `ブロック${block}を2で割った余りは${target}です。置く棚が違うと、次に同じ番地を探しても見つかりません。`:
+     p.frames.includes(null)?`空棚${target}を先に使います。空きがあるうちは、入っている記録を外さずに置けます。`:
+      `棚${target}の記録がいちばん長く読まれていません。この模型では、ここを空けて新しい記録を置きます。`;
+   }else status.textContent=p.frames.includes(block)?
+    `棚${p.frames.indexOf(block)}に番地${c.refs[p.index]}を含む組が残っているので、取り寄せずに読めます。`:
+    `手元の棚にはブロック${block}がありません。番地${c.refs[p.index]}を読むには大もとの記憶から取り寄せます。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);cacheLab(kind);
+   if(value.done){focusCompletionReview();return;}
+   const step=app.querySelector('#cache-timing-step');
+   if(step){step.focus({preventScroll:true});return;}
+   const nextStatus=app.querySelector('#cache-status');
+   nextStatus.textContent=action==='next'?'次の場面を確かめましょう。':action==='reset'?'この場面を空の棚から始めます。':action==='miss'?'記憶からブロックを読み込みましょう。':'棚と進み具合を更新しました。';
+   nextStatus.focus({preventScroll:true});
+  };
+  if(action.startsWith('performance:')&&!value.done){
+   app.querySelectorAll('[data-cache-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:timingQuestion.review,anchor:status,label:'次の場面へ',advance});
+   button.id='cache-timing-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-cache-action]').forEach(button=>button.onclick=()=>act(button.dataset.cacheAction));app.querySelector('#cache-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();cacheLab(kind);app.querySelector('#cache-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');if(timingPhase)dialog?.addEventListener('close',()=>app.querySelector('#cache-timing-step').focus());app.querySelector('#cache-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#cache-back').onclick=()=>show('forge');
 }
 function sharingJourneyLab(kind){

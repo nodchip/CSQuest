@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(6000);let stage='fixture';
+ for(const width of [213,390,1280]){
+  const c=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(6000);let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);
    const fixture=await p.evaluate(async()=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place:'forge',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};});
@@ -20,9 +20,10 @@ async page=>{
    const mappingQuest=p.getByRole('button',{name:/棚への置き方を比べる/});
    await open();
    if(await mappingQuest.count())throw Error('advanced opened early');
-   const act=async a=>{await p.locator(`[data-cache-action="${a}"]`).click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},sequence=async xs=>{for(const a of xs)await act(a);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#cache-finish').click();await p.locator('#cache-back').click();};
+   const advance=async()=>{if(await p.locator('#cache-timing-next').count()){await p.locator('#inline-quest-reason').waitFor();await p.keyboard.press('Enter');}};
+   const act=async a=>{await p.locator(`[data-cache-action="${a}"]`).click();await advance();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},sequence=async xs=>{for(const a of xs)await act(a);},finish=async()=>{await p.locator('#open-result').click();if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#cache-finish').click();await p.locator('#cache-back').click();};
    const temporal=['miss','frame:0','miss','frame:1','hit','hit','next','miss','frame:0','miss','frame:1','miss','frame:0','miss','frame:1','next','miss','frame:0','miss','frame:1','hit','miss','frame:1','next'];
-   stage='temporal';await temporalQuest.click();await act('hit');if(!(await p.locator('#cache-status').innerText()).includes('確かめ'))throw Error('wrong prediction feedback missing');await act('miss');await act('frame:1');if(!(await p.locator('#cache-status').innerText()).includes('空棚'))throw Error('wrong frame feedback missing');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('どちらの棚へ'))throw Error('pending miss not restored');await sequence(temporal.slice(1));if(!(await p.locator('body').innerText()).includes('場面3は 1 / 4 回命中'))throw Error('LRU result missing');await finish();await open();if(await mappingQuest.count())throw Error('advanced opened after one');
+   stage='temporal';await temporalQuest.click();await act('hit');if(!(await p.locator('#cache-status').innerText()).includes('大もとの記憶から取り寄せ'))throw Error('wrong prediction reason missing');await act('miss');await act('frame:1');if(!(await p.locator('#cache-status').innerText()).includes('空棚'))throw Error('wrong frame feedback missing');await p.reload();await p.locator('#continue').click();await p.locator('#cache-status').waitFor();if(!(await p.locator('body').innerText()).includes('どちらの棚へ'))throw Error('pending miss not restored');await sequence(temporal.slice(1));if(!(await p.locator('body').innerText()).includes('場面3は 1 / 4 回命中'))throw Error('LRU result missing');await finish();await open();if(await mappingQuest.count())throw Error('advanced opened after one');
    stage='replay';await temporalQuest.click();await p.locator('#cache-restart').click();await sequence(temporal);await finish();await open();if(await mappingQuest.count())throw Error('replay opened advanced');
    stage='spatial';await spatialQuest.click();await sequence(['miss','frame:0','hit','miss','frame:1','hit','next','miss','frame:0','miss','frame:1','miss','frame:0','miss','frame:0','next']);if(!(await p.locator('body').innerText()).includes('場面1は 2 / 4 回命中'))throw Error('spatial result missing');await finish();await open();if(!await mappingQuest.isVisible())throw Error('advanced missing');
    stage='mapping';
@@ -36,9 +37,11 @@ async page=>{
    await assertFocused(heading);
    await act('performance:reversed');
    await assertFocused(status);
-   if(!(await status.innerText()).includes('読み込み時間'))throw Error('cost hint missing');
+   if(!(await status.innerText()).includes('4回取り寄せた直接対応'))throw Error('cost hint missing');
    await p.locator('[data-cache-action="performance:time"]').focus();
    await p.keyboard.press('Enter');
+   await p.getByText(/棚を確認する時間はどちらも4刻/).waitFor();
+   await advance();
    await assertFocused(heading);
    await p.reload();
    await p.locator('#continue').click();
@@ -46,6 +49,7 @@ async page=>{
    await act('performance:alternating');
    await assertFocused(status);
    await act('performance:grouped');
+   await p.locator('#open-result').click();
    const dialog=p.locator('#success-dialog[open]');
    if(!await dialog.isVisible())throw Error('success missing');
    await p.keyboard.press('Escape');
@@ -68,6 +72,7 @@ async page=>{
    await p.locator('#continue').click();
    if(!(await heading.innerText()).includes('時間で比べる'))throw Error('older history did not continue');
    await sequence(['performance:time','performance:grouped']);
+   await p.locator('#open-result').click();
    await dialog.locator('#cache-finish').click();
    await p.locator('#cache-restart').click();
    if(!await p.locator('[data-cache-action="miss"]').isVisible())throw Error('retry failed');
