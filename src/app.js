@@ -4368,7 +4368,41 @@ function adjacencyRouteLab(kind){
  else if(kind==='matrix')body=`<p>行が出発地、列が到着地です。直接の道がある組を選びましょう。</p>${routeAdjNodes.map((from,i)=>`<div><p>出発 ${from}</p><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:18rem;gap:.25rem">${routeAdjNodes.map((to,j)=>`<button style="min-width:0;padding:.3rem" data-adjacency-route-action="toggle:${i}:${j}" aria-label="${from}から${to}へ" aria-pressed="${s.matrix[i][j]}">${to}${s.matrix[i][j]?' ✓':''}</button>`).join('')}</div></div>`).join('')}<button data-adjacency-route-action="check">この表を確かめる</button>`;
  else body=`<p>一覧：${routeAdjNodes.map((n,i)=>`${n}→${routeAdjNodes.filter((_,j)=>direct(i,j)).join('・')||'なし'}`).join('、')}。</p><p>行列（各行は出発、列はA・B・C・Dの順）：</p><ul>${routeAdjNodes.map((n,i)=>`<li>${n}：${routeAdjNodes.map((_,j)=>direct(i,j)?'1':'0').join('・')}</li>`).join('')}</ul><p>${routeAdjNodes[query.from]} から ${routeAdjNodes[query.to]} へ直接の道はありますか？</p><div class="actions"><button data-adjacency-route-action="answer:no">直接はない</button><button data-adjacency-route-action="answer:yes">直接ある</button></div>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','片道の地図を、使いやすい形に記録しよう。')}`,goal:`${kind==='list'?'各地点の直接の行き先を一覧にする':kind==='matrix'?'出発と到着の組を表に記す':'直接の道を三つ調べる'}`,briefing:`<p>地図には直接の片道が5本あります：A→B、A→C、B→C、C→D、D→A。矢印は出発から到着への向きを表し、逆の道があるとは限りません。</p><p>隣接リストは地点ごとに直接の行き先を並べます。隣接行列は行を出発地、列を到着地とし、直接の道があれば1、なければ0と記録します。経由して行けることと直接の道があることは別です。</p>`,body:`${body}<p id="adjacency-route-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'道の向きと記録を確かめましょう。'}</p>${!p.done?'<button data-adjacency-route-action="reset">最初から試す</button>':''}<p>これは4地点の固定例で、他の地図や重み付きの道は扱いません。</p>${warning()}<p><button id="adjacency-route-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"adjacency-route-success",title:`${title}`,lesson:"隣接リストと隣接行列は、どちらも頂点間の直接の辺を表せます。有向グラフでは、出発点と到着点を入れ替えた辺があるとは限りません。",body:`<p>${kind==='compare'?'A→Dは直接なし。A→C→Dと経由できます。':'直接の道を記録しました。'}</p>${dialogue('alto','道の記録を整えてくれてありがとう！')}<button id="adjacency-route-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayAdjacencyRoute(kind,next);if(!value){const status=app.querySelector('#adjacency-route-status');status.textContent='出発と到着の向き、直接の道を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);adjacencyRouteLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#adjacency-route-status').focus({preventScroll:true});};
+ const status=app.querySelector('#adjacency-route-status');
+ const routeReason=example=>{
+  const from=routeAdjNodes[example.from],to=routeAdjNodes[example.to];
+  return example.direct?`地図には${from}から${to}へ向かう矢印があります。${from}の一覧に${to}があり、表の${from}行${to}列は1なので、直接行けます。`:
+   `AからDへはCを経由して行けますが、AからDへ直接向かう矢印はありません。表のA行D列は0です。`;
+ };
+ const listReason=row=>{
+  const name=routeAdjNodes[row],out=routeAdjNodes.filter((_,to)=>direct(row,to));
+  return `${name}からの矢印をたどると、直接の行き先は${out.join('と')}です。${name}に向かう矢印や、別の地点を経由する道は、この一覧に入れません。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?routeReason(routeAdjacencyQueries.at(-1)):kind==='list'?listReason(routeAdjNodes.length-1):
+  '出発地を行、到着地を列にして、直接の矢印がある5か所だけを1にしました。例えばD行A列は1ですが、逆のA行D列は0です。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayAdjacencyRoute(kind,next);
+  if(!value){
+   if(kind==='compare')status.textContent=routeReason(query);
+   else{
+    const starts=kind==='list'?[p.scene]:routeAdjNodes.map((_,i)=>i);
+    const mismatch=starts.flatMap(from=>routeAdjNodes.map((_,to)=>[from,to])).find(([from,to])=>s[kind][from][to]!==direct(from,to));
+    const [from,to]=mismatch,start=routeAdjNodes[from],end=routeAdjNodes[to];
+    status.textContent=direct(from,to)?`${start}から${end}に直接向かう矢印があるので、この組を記録します。`:`${start}から${end}に直接向かう矢印はありません。${direct(to,from)?`逆向きに${end}から${start}へ行けますが、こちら向きの道とは別です。`:'経由して行ける場合でも、この組は記録しません。'}`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);adjacencyRouteLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#adjacency-route-status').focus({preventScroll:true});
+  };
+  if((action==='check'||action.startsWith('answer:'))&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-adjacency-route-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:kind==='compare'?routeReason(query):listReason(p.scene),anchor:status,label:'次の道へ',advance});
+   button.id='adjacency-route-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-adjacency-route-action]').forEach(b=>b.onclick=()=>act(b.dataset.adjacencyRouteAction));app.querySelector('#adjacency-route-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();adjacencyRouteLab(kind);app.querySelector('#adjacency-route-status').focus({preventScroll:true});});app.querySelector('#adjacency-route-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#adjacency-route-back').onclick=()=>show('sky');
 }
 function retryEffectTrace(progress){
@@ -4474,7 +4508,36 @@ function etagMapLab(kind){
  }else if(!p.done)body=`<p>${summary}。</p><p>条件付き取得ではなぜ本体の量が減りましたか？</p><div class="actions"><button data-etagmap-action="answer:forever">写しは一度取れば永遠に新しいから</button><button data-etagmap-action="answer:revalidate">一致を通信で確かめ、一致したとき本体を再送しなかったから</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>304 は変更なしを知らせる返事で、手元の写しを使います。304 の場合も要求と返事の通信はあります。</p><button id="etagmap-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','地図が変わっていないか、一緒に確かめよう。')}`,goal:`${kind==='compare'?'同じ順番で二つの取得方法を比べる':'地図の版と返事を確かめる'}`,body:`<p>書庫の地図は第1版から始まります。どの版も地図本体は8単位です。最初は手元に写しがありません。</p><ul><li>写しがあるときは、その版の目印を添えて地図を頼めます。</li><li>目印が合えば、書庫は「変更なし（304）」と返します。手元の写しを使いましょう。</li><li>目印が違えば、「新しい地図（200）」と地図が届きます。</li></ul><p>写しが手元にないときは、目印を付けずに地図を頼みます。</p><p>304 でも頼みごとと返事は行き来します。運んだ量を比べるときは、地図本体だけを数えます。</p>${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="etagmap-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'地図の版と目印を確かめましょう。'}</p>${warning()}<p><button id="etagmap-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"etagmap-success",title:`${title}`,lesson:"HTTP の ETag は、保存した応答が今の内容と一致するかを照合する目印です。GET に If-None-Match でその目印を添え、一致すれば304を受けてキャッシュの写しを使います。一致しなければ、この模型では200と地図本体が返ります。304でもヘッダーを含むやり取りは行われます。",body:`<p>${summary}。</p>${dialogue('alto','地図の写しを確かめてくれてありがとう！')}<button id="etagmap-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-etagmap-action]:not([data-etagmap-action="reset"])')??app.querySelector('#etagmap-status');const act=action=>{const v=replayEtagMap(kind,[...history,action]);if(!v){const status=app.querySelector('#etagmap-status');status.textContent='手元の写しと書庫の目印、操作の順番を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);etagMapLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-etagmap-action]:not([data-etagmap-action="reset"])')??app.querySelector('#etagmap-status');
+ const status=app.querySelector('#etagmap-status');
+ const conclusion=kind==='unchanged'?'2回目は、手元の第1版の目印が書庫の目印と同じでした。書庫は304で変更がないと伝えたので、第1版の写しを使い、地図本体の受け取りは1回分の8単位です。':kind==='changed'?
+  '書庫が第2版に変わったとき、手元の目印は第1版のままです。目印が合わず、書庫は200と地図本体を返すため、写しを第2版に替えられます。':
+  '条件付き取得では2回目の目印が一致し、書庫は304だけを返したので本体8単位を送らずに済みました。第2版への更新後には目印が違うため、条件付きでも本体を受け取ります。';
+ const explain=()=>{
+  const {version,cache}=p.state;
+  if(p.mode==='full')return '毎回取得では、手元の版を知らせません。書庫は同じ版でも200と地図本体を返します。';
+  if(cache===null)return `手元に地図がなく、添える目印もありません。書庫から200と第${version}版の地図本体が届きます。`;
+  return cache===version?`手元と書庫はどちらも第${version}版です。目印が一致するので304が返り、手元の写しを使えます。`:
+   `手元は第${cache}版、書庫は第${version}版で目印が違います。書庫は200と新しい地図を返します。`;
+ };
+ if(p.done)addInlineCompletionReview(conclusion,status);
+ const act=action=>{
+  const next=[...history,action],value=replayEtagMap(kind,next);
+  if(!value){
+   status.textContent=p.mode?explain():'第2版に替わると、前に受け取った第1版の目印が書庫と合わなくなります。版を確かめ直すから、変わったときに新しい地図を受け取れます。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);etagMapLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action.startsWith('predict:')){
+   status.textContent='';
+   app.querySelectorAll('[data-etagmap-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:explain(),anchor:status,label:'予想を試す',advance});
+   button.id='etagmap-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-etagmap-action]').forEach(b=>b.onclick=()=>act(b.dataset.etagmapAction));app.querySelector('#etagmap-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();etagMapLab(kind);first().focus({preventScroll:true});});app.querySelector('#etagmap-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#etagmap-status').focus({preventScroll:true});});app.querySelector('#etagmap-back').onclick=()=>show('sky');
 }
 function dnsExpiryLab(kind){
@@ -4483,7 +4546,29 @@ function dnsExpiryLab(kind){
  else if(!p.done)body=`<p>${summary}</p><p>時刻3に変更前の住所を返したのはどちらでしょう？</p><div class="actions"><button data-dnsexpiry-action="compare:short">期限2刻の控え</button><button data-dnsexpiry-action="compare:long">期限4刻の控え</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>期限内の控えは、権威側の住所が更新されても通知を受けないため古い住所を返すことがあります。この模型では期限になった時刻から権威側を再確認します。</p><button id="dnsexpiry-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','宛先の控えがいつまで使えるか、一緒に調べよう。')}`,goal:`${kind==='compare'?'同じ時刻で二つの期限を比べる':'各時刻に返る住所を選ぶ'}`,briefing:`<p>塔では、名前から番地を調べます。問い合わせが来た時刻と控えの期限を比べ、どの番地を返すか考えましょう。</p><ul><li>時刻0：番地192.0.2.42を控えます。</li><li>時刻1：元の台帳の番地は192.0.2.84に変わります。控えには知らせが来ません。</li><li>期限より前は控えを使い、期限になったら元の台帳を確認します。</li></ul><p>問い合わせを試すたびに、時刻0に作った控えから始めます。</p>`,body:`${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="dnsexpiry-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'控えの期限と問い合わせ時刻を比べましょう。'}</p>${warning()}<p><button id="dnsexpiry-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"dnsexpiry-success",title:`${title}`,lesson:"DNS の控えには TTL があり、期限まで控えを使う場合には更新前の値が返ることがあります。時間の流れに沿って、どの問い合わせで新しい値を得るかを調べました。",body:`<p>${summary}。</p>${dialogue('alto','控えの期限を確かめてくれてありがとう！')}<button id="dnsexpiry-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayDnsExpiry(kind,[...history,action]);if(!v){const status=app.querySelector('#dnsexpiry-status');status.textContent='問い合わせ時刻が控えの期限より前か、期限と同時以降か確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);dnsExpiryLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#dnsexpiry-status').focus({preventScroll:true});};
+ const status=app.querySelector('#dnsexpiry-status');
+ const before='192.0.2.42',after='192.0.2.84';
+ const reasonFor=example=>example.time<example.ttl?
+  `時刻${example.time}は期限の${example.ttl}より前なので、塔は時刻0に控えた${before}を返します。台帳が時刻1に変わっても、控えには知らせが来ません。`:
+  `時刻${example.time}には控えが期限${example.ttl}に達しています。${example.time===example.ttl?'期限ちょうどから':'期限を過ぎたため'}台帳を調べ直し、時刻1に更新された${after}を返します。`;
+ const comparison=`時刻3は2刻の期限を過ぎ、4刻の期限にはまだ達しません。2刻の控えは台帳を調べて${after}を返し、4刻の控えは変更前の${before}を返します。`;
+ const reason=current?reasonFor(current):comparison;
+ if(p.done)addInlineCompletionReview(kind==='compare'?comparison:reasonFor(scenes.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayDnsExpiry(kind,next);
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);dnsExpiryLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#dnsexpiry-status').focus({preventScroll:true});
+  };
+  if(!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-dnsexpiry-action]').forEach(button=>{button.disabled=true;});
+   const label=value.scene===scenes.length?'二つの期限を比べる':'次の問い合わせへ';
+   const button=addInlineQuestReview({reason,anchor:status,label,advance});
+   button.id='dnsexpiry-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-dnsexpiry-action]').forEach(b=>b.onclick=()=>act(b.dataset.dnsexpiryAction));app.querySelector('#dnsexpiry-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();dnsExpiryLab(kind);});app.querySelector('#dnsexpiry-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#dnsexpiry-back').onclick=()=>show('sky');
 }
 function routePrefixLesson(exercise){
@@ -4550,7 +4635,27 @@ function pagerankJourneyLab(kind){
  const result=kind==='compare'?'配り直しても光の量が変わらないなら、T v = v になります。':`2回の反復で最も多いのは${kind==='east'?'太陽':'星'}です。これは2回時点の分布です。`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('alto','塔を巡る光の分布を考えよう。')}`,goal:`${kind==='compare'?'固定点と反復の関係を調べる':'二回巡らせて光の多い塔を調べる'}`,briefing:`<p>星・月・太陽に光が合計1あり、最初はそれぞれ 1/3 です。各回、各塔の光の 3/5 は道に沿って移り、残り 2/5 は三つの塔へ均等に分けます。つまり各塔には合計から 2/15 ずつ届きます。</p><p>一回の配り直しを T と書きます。その前後で光の配り方 v が変わらなければ T v = v です。二回配り直しても、三回目に同じ配り方になるとは限りません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="pagerankjourney-restart">もう一度試す</button>`:'<button data-pagerankjourney-action="reset">最初から</button>'}<p id="pagerankjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'道と光の分布を確かめましょう。'}</p>${warning()}<p><button id="pagerankjourney-back">中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"pagerankjourney-success",title:`${titles[kind]}`,lesson:"PageRank の模型では、各地点の重みをリンクに沿って繰り返し配り直します。配り直しても重みが変わらない分布は、その更新の固定点です。分布のベクトル v は T v = v を満たすため、固有値1に対応する固有ベクトルです。",body:`<p>${result}</p>${dialogue('alto','光を調べてくれてありがとう！')}<button id="pagerankjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-pagerankjourney-action]:not(:disabled):not([data-pagerankjourney-action="reset"])')??app.querySelector('#pagerankjourney-status');
- const act=choice=>{const next=advancePagerankJourney(kind,history,choice),v=next&&replayPagerankJourney(kind,next);if(!v){const status=app.querySelector('#pagerankjourney-status');status.textContent='道と各塔の光の分布を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);pagerankJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#pagerankjourney-status');
+ const fixed='例えば太陽へ向かう道の月には、星と太陽から合わせて (16＋49) × 3/5 ÷ 120、全体から2/15が届きます。足すと55/120で配る前と同じです。ほかの塔でも出ていく光と入る光が同じなので、配り直しても分布は変わりません。';
+ const firstReason='最初はどの塔も同じ量の光を持っています。月だけは星と太陽の二つの道から光を受け取るので、一度配り直した後は月が最も多くなります。';
+ const receiver=kind==='east'?'太陽':'星';
+ const finalReason=`1回目に光が集まった月から、2回目は${receiver}へ光の3/5が移ります。${receiver}は約45.33%、月は約41.33%なので、この時点では${receiver}が最も多くなります。`;
+ if(p.done)addInlineCompletionReview(kind==='compare'?fixed:finalReason,status);
+ const act=choice=>{
+  const next=advancePagerankJourney(kind,history,choice),value=next&&replayPagerankJourney(kind,next);
+  const reason=kind==='compare'?fixed:p.steps===1?firstReason:finalReason;
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);pagerankJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(choice.startsWith('answer:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-pagerankjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の配り直しへ',advance});
+   button.id='pagerankjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-pagerankjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.pagerankjourneyAction));app.querySelector('#pagerankjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();pagerankJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#pagerankjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#pagerankjourney-status').focus({preventScroll:true});});app.querySelector('#pagerankjourney-back').onclick=()=>show('sky');
 }
 function clockJourneyLab(kind){
@@ -4559,7 +4664,17 @@ function clockJourneyLab(kind){
  else {const m=p.measurement,items=[['send','塔の送信',m.send],['server','参照時計の返答',m.server],['receive','塔の受信',m.receive]];body=`<p>道の例：${kind==='even'?'往路2刻・復路2刻':'往路1刻・復路3刻'}。塔は参照時計より実際に3刻遅れています。3つの観測を確認しましょう。</p><div class="actions">${items.map(([k,label,value])=>`<button data-clockjourney-action="observe:${k}" ${p.seen.includes(k)||p.done?'disabled':''}>${label}${p.seen.includes(k)?`：${value}`:'を確認'}</button>`).join('')}</div>${p.seen.length===3&&!p.done?`<p>塔の送信 ${m.send} と受信 ${m.receive} の中点は ${(m.send+m.receive)/2}。参照時計の返答 ${m.server} との差として推定される遅れは？</p><div class="actions"><button data-clockjourney-action="answer:2">2刻</button><button data-clockjourney-action="answer:3">3刻</button><button data-clockjourney-action="answer:4">4刻</button></div>`:''}`;}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('alto','伝令の往復から時計の違いを考えよう。')}`,goal:`${kind==='ambiguity'?'同じ観測から複数の道を比べる':'往復の中点から時計の遅れを推定する'}`,briefing:`<p>塔の時計と参照時計は同じ速さで進み、ずれは一定です。参照側は知らせを受け取ると処理時間0で返答します。通信遅延は非負、塔は自分の送信・受信時刻、参照側は返答時刻を記録します。</p><p>往路と復路が同じ時間と仮定すると、参照時刻から塔の送受信時刻の中点を引いて塔の遅れを推定できます。往復時間だけでは、往路と復路が同じとは分かりません。ここでの推定は NTP 全体や実際の時計合わせを再現するものではありません。</p>`,body:`${body}${p.done?`<p>${kind==='even'?'推定3刻は、この例の実際の遅れ3刻と一致します。':kind==='asymmetric'?'推定2刻は、実際の遅れ3刻と異なります。':'同じ観測に複数の遅れが対応します。'}</p><button id="clockjourney-restart">もう一度試す</button>`:'<button data-clockjourney-action="reset">最初から</button>'}<p id="clockjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'送信・返答・受信と道の時間を確かめましょう。'}</p>${warning()}<p><button id="clockjourney-back">中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"clockjourney-success",title:`${titles[kind]}`,lesson:"時刻同期では往復時間の中点を使って時計のずれを見積もれます。行きと帰りの遅れが等しいと仮定するため、同じ往復の観測から実際のずれが一意に決まるとは限りません。",body:`<p>${kind==='even'?'等速の例は推定3刻です。':kind==='asymmetric'?'非対称の例は推定2刻、実際3刻です。':'同じ観測でも複数の実際の遅れがあり得ます。'}</p>${dialogue('alto','時計の記録を調べてくれてありがとう！')}<button id="clockjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-clockjourney-action]:not(:disabled):not([data-clockjourney-action="reset"])')??app.querySelector('#clockjourney-status');
- const act=choice=>{const next=advanceClockJourney(kind,history,choice),v=next&&replayClockJourney(kind,next);if(!v){const status=app.querySelector('#clockjourney-status');status.textContent='送信と受信の中点、参照時計、道の時間を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);clockJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#clockjourney-status');
+ const reason=kind==='ambiguity'?
+  '塔での送信97と受信101から分かるのは往復4刻です。往路が1刻なら参照側の返答時刻101と照らすと塔の時計は3刻遅れ、往路が2刻なら2刻遅れです。記録された3つの時刻だけではこの違いを区別できません。':
+  `塔での送信97と受信101の中点は99です。参照側の返答時刻${p.measurement.server}から99を引くと推定は${p.measurement.estimate}刻です。${kind==='even'?'行きと帰りは2刻ずつなので、実際の遅れ3刻を求められました。':'返事が折り返したのは中点より1刻早く、塔の時計で98のときです。中点を使うと実際の3刻より1刻小さく見積もります。'}`;
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceClockJourney(kind,history,choice),value=next&&replayClockJourney(kind,next);
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},value.done);clockJourneyLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-clockjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.clockjourneyAction));app.querySelector('#clockjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();clockJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#clockjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#clockjourney-status').focus({preventScroll:true});});app.querySelector('#clockjourney-back').onclick=()=>show('sky');
 }
 
