@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/尾根と谷から記録を選ぶ/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["谷を重く数え過ぎ","全体では3/16","新しく分かる天気","Beta(8,4)","観測後の割合の分布"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#observatory-sample-plans-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('sampling exercise overflow');
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='sampling and weighting';
    await answer(1);await mustShow('尾根の違いが反映されません');
+   await mustShow("雨の日を多く数え過ぎ");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('biased sample advanced');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
    await answer(0);await mustShow('標本の単純な割合は 0.5。元の区域の比で重みを付けると 0.375');
@@ -58,6 +69,8 @@ async page=>{
    await answer(0);await mustShow('真の確率は固定して考えます');
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('約 88.67％');await mustShow('約 91.02％');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('事後分布'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

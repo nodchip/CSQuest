@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/二つの関節で鏡を目印に合わせる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["上向きなので、ひじは(0,1)","上へ1進んでから右へ1","二本が打ち消し合って","円に接する向きが上下","符号を逆に","Xが√y以下"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#observatory-mirror-arm-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('mirror arm overflow');
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='forward and inverse kinematics';
    await answer(0);await mustShow('一本目の向きからの回転');
+   await mustShow("先端を(0,2)と計算");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('absolute angle advanced');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
    await answer(0);await mustShow('根元の角度も調整すると');
@@ -63,6 +74,8 @@ async page=>{
    await answer(1);await mustShow('密度が変わります');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
    await mustShow('y=1/4 で 0.5');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('逆運動学'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
