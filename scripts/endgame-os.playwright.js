@@ -9,10 +9,10 @@ async page=>{
    await p.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await p.reload();await p.locator('#continue').click();
    const group=async (region,label)=>{await p.locator(`#${region}-open-quests`).click();for(let i=0;i<20;i++){const button=p.getByRole('button',{name:label});if(await button.count()){await button.click();return;}await p.getByRole('button',{name:'次の種類 →'}).click();}throw Error('quest group missing');};
    const schedule=p.getByRole('button',{name:/仕事の順番を比べる/}),pages=p.getByRole('button',{name:/道具ごとの番号札を調べる/});
-   stage='schedule';await group('station',/^急ぎの荷物を選ぶ/);await schedule.click();await p.locator('[data-scheduling="run:B"]').click();if(!(await p.locator('#scheduling-status').innerText()).includes('到着順'))throw Error('wrong choice not explained');
-   await p.locator('[data-scheduling="run:A"]').click();await p.reload();await p.locator('#continue').click();await p.locator('#scheduling-status').waitFor();if(!(await p.locator('body').innerText()).includes('今は 1 刻'))throw Error('schedule not restored');
-   const actions='AABABAAABBBABBBAABABA';for(const id of actions)await p.locator(`[data-scheduling="run:${id}"]`).click();
-   if(!await p.locator('#success-dialog').isVisible())throw Error('schedule success missing');await p.locator('#scheduling-finish').click();
+   stage='schedule';await group('station',/^急ぎの荷物を選ぶ/);await schedule.click();await p.locator('[data-scheduling="run:B"]').click();if(!(await p.locator('#scheduling-status').innerText()).includes('待ち列の先頭はA'))throw Error('wrong choice not explained');
+   await p.locator('[data-scheduling="run:A"]').click();await p.locator('#scheduling-next').click();await p.reload();await p.locator('#continue').click();await p.locator('#scheduling-status').waitFor();if(!(await p.locator('body').innerText()).includes('今は 1 刻'))throw Error('schedule not restored');
+   const actions='AABABAAABBBABBBAABABA';for(const id of actions){await p.locator(`[data-scheduling="run:${id}"]`).click();if(await p.locator('#scheduling-next').count()){await p.locator('#inline-quest-reason').waitFor();await p.keyboard.press('Enter');}}
+   await p.getByText(/交代したAより先/).waitFor();await p.locator('#open-result').click();if(!await p.locator('#success-dialog').isVisible())throw Error('schedule success missing');await p.locator('#scheduling-finish').click();
    const text=await p.locator('body').innerText();if(!text.includes('Bは2刻、Aは4刻'))throw Error('completion times missing');await p.locator('#scheduling-back').click();
    stage='pages';await p.locator('#travel').click();await p.locator('[data-travel-place="forge"]').click();await p.locator('#travel-depart').click();await group('forge',/^記録の箱と番号札を調べる/);await pages.click();
    await p.locator('[data-page="frame:0"]').click();if(!(await p.locator('#pages-status').innerText()).includes('道具ごとの表'))throw Error('wrong page not explained');

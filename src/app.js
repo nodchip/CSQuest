@@ -3443,7 +3443,31 @@ function schedulingLab(){
  const finished=value=>Object.entries(value).map(([id,time])=>`${id}は${time}刻`).join('、')||'まだありません';
  app.innerHTML=questActivityLayout({title:`仕事の順番を比べる`,speech:`${dialogue('haru','一つの作業台で二つの仕事を進めるんだ。進め方を変えると、終わる時刻がどう変わるか見てみよう。')}`,goal:`三組の仕事を二通りの順番で進める`,briefing:`<p>作業台は一台で、1刻に一つの仕事を1刻分進めます。到着順では、始めた仕事が終わるまで続けます。交代制では1刻ずつ進め、終わらなければ待ち列の最後に戻します。切り替えの費用は0です。</p><p>同じ刻に新しい仕事が届いたときは、交代した仕事を待ち列に戻す前に新しい仕事を並べます。同時に届いた仕事は到着予定の順です。表示はその刻の作業を行う直前の状態です。</p>`,body:`<p>進み具合：${p.scene} / ${schedulingCases.length}</p>${task?`<h3 tabindex="-1">${Math.floor(p.scene/2)+1}組目：${task.method==='fcfs'?'到着順':'1刻ずつ交代'}</h3><p>到着予定：${task.jobs.map(([id,arrival,length])=>`${id}は${arrival}刻に届き${length}刻かかる`).join('、')}。</p><p>今は ${step.time} 刻。残り：${Object.entries(step.remaining).map(([id,left])=>`${id}は${left}刻`).join('、')}。完了：${finished(step.finished)}。</p><p>作業台または待ち列にいる仕事：${[step.current,...step.ready].join(' → ')}。順番の規則に従い、次の1刻に進める仕事を選びましょう。</p><div class="actions"><button data-scheduling="run:B">Bを1刻進める</button><button data-scheduling="run:A">Aを1刻進める</button></div>`:`<h3 tabindex="-1">三組を両方の進め方で試しました</h3><p>${p.results.map((row,i)=>`${Math.floor(i/2)+1}組目${i%2?'交代制':'到着順'}：${finished(row)}`).join('。')}。</p><p>短い仕事が交代制で早く終わる例も、両方が同じになる例もあります。この結果は、この模型の到着と仕事の長さによるものです。</p><button id="scheduling-restart">もう一度試す</button>`}<p id="scheduling-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'順番を確かめましょう。'}</p>${warning()}<button id="scheduling-back">風待ちの駅へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"scheduling-success",title:`仕事の順番を比べる`,lesson:"到着順は先に来た仕事を終えるまで続け、ラウンドロビンは決められた時間ごとに仕事を交代します。どの仕事が早く終わるかは、到着時刻と必要な作業時間によって変わります。",body:`${dialogue('haru','仕事の終わる時刻を比べられた。ありがとう！')}${dialogue('nono','順番で変わる場合と変わらない場合があるんだね。')}<button id="scheduling-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#scheduling-status'),first=app.querySelector('[data-scheduling]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayScheduling(next);if(!value){status.textContent=task.method==='fcfs'?'到着順では、始めた仕事を終わるまで続けます。':'1刻ごとに交代し、新しい到着は交代した仕事より先に並びます。';status.focus();return;}recordQuestProgress('station-schedule-lab',{schedulingHistory:next},value.done);schedulingLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const focus=app.querySelector('#scheduling-status');focus.textContent=value.scene!==p.scene?'次の場面の到着予定を確かめましょう。':'次の刻の残りと到着を確かめましょう。';focus.focus();}};
+ const finalReason='3組目で到着順にすると、作業中のAを続けるのでAが2刻、Bが3刻に終わります。交代制では1刻に届いたBが交代したAより先に並ぶので、Bが2刻、Aが3刻に終わります。';
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayScheduling(next);
+  const current=step.current,chosen=action.at(-1),previous=plan.steps[p.step-1],arrival=task.jobs.find(([id])=>id===chosen)[1];
+  const priority=task.method==='fcfs'&&previous?.current===current?`仕事${current}はまだ${step.remaining[current]}刻分残っています。この進め方では、始めた${current}を終えるまで作業台を空けません。`:
+   `次に作業台を使う順は${[current,...step.ready].join('、')}です。${step.ready.length?`待ち列の先頭は${current}です。`:`いま進められる仕事は${current}だけです。`}`;
+  if(!value){
+   const mistake=arrival>step.time?`仕事${chosen}は${arrival}刻に到着します。今は${step.time}刻なので、まだ進められません。`:
+    Object.hasOwn(step.finished,chosen)?`仕事${chosen}は${step.finished[chosen]}刻に終わりました。すでに終わった仕事をもう一度進める必要はありません。`:
+    `仕事${chosen}を先に進めると、先に作業台を使うはずの${current}が待つことになります。`;
+   status.textContent=`${mistake} ${priority}`;status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('station-schedule-lab',{schedulingHistory:next},value.done);schedulingLab();
+   if(value.done)focusCompletionReview();else app.querySelector('#scheduling-status').focus({preventScroll:true});
+  };
+  if(value.done)advance();else{
+   status.textContent='';
+   app.querySelectorAll('[data-scheduling]').forEach(button=>{button.disabled=true;});
+   const change=step.remaining[current]===1?`${current}は残り1刻だったので、${step.time+1}刻に終わります。`:`${current}を1刻進めると、残りは${step.remaining[current]-1}刻です。`;
+   const button=addInlineQuestReview({reason:`${priority} ${change}`,anchor:status,label:value.scene===p.scene?'次の刻へ':'次の場面へ',advance});
+   button.id='scheduling-next';focusCompletionReview(button);
+  }
+ };
  app.querySelectorAll('[data-scheduling]').forEach(b=>b.onclick=()=>act(b.dataset.scheduling));app.querySelector('#scheduling-restart')?.addEventListener('click',()=>{state.schedulingHistory=[];recordQuestProgress();schedulingLab();app.querySelector('section.panel h3').focus();});app.querySelector('#scheduling-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#scheduling-back').onclick=()=>show('station');
 }
 function pagesLab(){
@@ -4014,7 +4038,42 @@ function heapLab(kind){
   body=`<p>棚は上から左詰めで、一つの場所から下に二つまで枝が伸びます。上の数字は、そのすぐ下の数字以下にそろえます。横に並ぶ数字の大小は問いません。数字が小さい荷物ほど急ぎで、同じ数字の荷物はありません。</p><p>${kind==='insert'?`新しい優先度 ${c.value} を末尾に置き、親より小さければ親と交換し、必要な間続けます。`:'根の最小値を取り出し、最後の荷物を根へ移します。子のほうが小さければ、小さい方の子と交換し、必要な間続けます。'}</p><p>取り出した荷物：${p.output.join('、')||'まだなし'}。</p><ol>${nodes}</ol>${!p.started?`<button data-heap-action="${kind==='insert'?'add':'remove'}">${kind==='insert'?'末尾に荷物を置く':'根を取り出し末尾を移す'}</button>`:`<p>動かしている荷物と交換する場所を選びます。交換が不要ならそのまま確かめます。</p><div class="actions">${p.items.map((n,i)=>`<button data-heap-action="swap:${i}">${i+1}番の ${n} と交換</button>`).join('')}</div><button data-heap-action="check" class="primary">棚を確かめる</button>`}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('haru','急ぎの荷物を先に届けられるよう、一緒に棚を整えよう。')}`,goal:`${kind==='queue'?'二つの荷物の列を優先度順に出す':kind==='insert'?'二つの棚に荷物を加えて整える':'二つの棚から荷物を出して整える'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p>${p.done?'<p>二つの場面を確かめました。</p>':body}<p id="heap-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'荷物を確かめましょう。'}</p>${p.done?'<button id="heap-restart">もう一度試す</button>':'<button data-heap-action="reset">この場面を最初から</button>'}${warning()}<p><button id="heap-back">風待ちの駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"heap-success",title:`${title}`,lesson:"ヒープは、親と子の間の優先度の規則を保ちます。要素の追加や取り出しの後は、上や下へ入れ替えて規則を戻し、最優先の要素を根に置きます。",body:`${dialogue('haru','急ぎの荷物を選ぶ準備ができたよ。ありがとう！')}<button id="heap-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayHeap(kind,next);if(!value){const status=app.querySelector('#heap-status');status.textContent=kind==='queue'?'残っている荷物の中で最も小さい数字を選びましょう。':kind==='insert'?'動かす荷物と親を比べ、小さい場合だけ親と交換しましょう。':'動かす荷物と子を比べ、必要なら小さい方の子と交換しましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);heapLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#heap-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':'荷物の状態を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#heap-status');
+ const nextSlot=()=>{
+  if(p.cursor===null)return null;
+  if(kind==='insert'){
+   const parent=Math.floor((p.cursor-1)/2);
+   return p.cursor>0&&p.items[p.cursor]<p.items[parent]?parent:null;
+  }
+  const left=p.cursor*2+1,right=left+1;
+  const child=right<p.items.length&&p.items[right]<p.items[left]?right:left;
+  return left<p.items.length&&p.items[child]<p.items[p.cursor]?child:null;
+ };
+ const whySwap=slot=>kind==='insert'?`${p.items[p.cursor]}が親にある${p.items[slot]}より小さいので、親の位置へ上げます。枝をまたいで並び替える必要はありません。`:
+  `${p.items[slot]}は上にある${p.items[p.cursor]}より小さいため上に移します。${p.cursor*2+2<p.items.length?'二つの子を比べて小さい方を選ぶと、もう片方の子より大きい値が親に残りません。':'残った子との上下関係を整えられます。'}`;
+ const checkReason=kind==='queue'?`残っている数字が最も小さい荷物を毎回取り出したので、${p.output.join('、')}の順です。到着の順が違っても、急ぐ荷物が先になります。`:
+  `どの枝でも親の数が子の数を超えません。枝を上にたどるほど数が小さいか同じなので、一番急ぐ${p.items[0]}が根に来ます。`;
+ if(p.done)addInlineCompletionReview(checkReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayHeap(kind,next),slot=kind==='queue'?null:nextSlot();
+  if(!value){
+   if(kind==='queue')status.textContent=action==='check'?`${p.items.join('、')}の荷物がまだ残っているため、取り出した順番が途中までしか分かりません。`:`${action.split(':')[1]}より数字の小さい${Math.min(...p.items)}がまだ棚にいます。先に大きい数字を出すと、急ぎの荷物が後になります。`;
+   else if(slot!==null)status.textContent=whySwap(slot);
+   else status.textContent='動かしている荷物の位置は、上下の数字の条件をすでに満たしています。ここで交換すると、並びを崩すおそれがあります。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);heapLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#heap-status').focus({preventScroll:true});
+  };
+  const reason=action==='check'?checkReason:action.startsWith('swap:')?whySwap(slot):action.startsWith('take:')?`${action.split(':')[1]}は残っている数字の最小です。先に取り出すと、まだ棚にあるどの荷物より急ぐものを先に運べます。`:'';
+  if(reason&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-heap-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:action==='check'?'次の棚へ':'次の操作へ',advance});
+   button.id='heap-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-heap-action]').forEach(button=>button.onclick=()=>act(button.dataset.heapAction));app.querySelector('#heap-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();heapLab(kind);app.querySelector('#heap-status').focus({preventScroll:true});});app.querySelector('#heap-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#heap-back').onclick=()=>show('station');
 }
 function countingLab(kind){
@@ -5734,7 +5793,30 @@ function replacementLab(kind){
  else if(!p.mode)body=`<p>${summary}</p><p>二つの方法で取り出した札は同じですか？</p><div class="actions"><button data-replacement-action="answer:same">同じ</button><button data-replacement-action="answer:different">異なる</button></div>`;
  else body=`<p>方法：${p.mode.toUpperCase()}。読み取る順番：${pageSequence.join(' → ')}。進み具合：${s.index} / 5。</p><p>棚にあった回数：${s.hits}、なかった回数：${s.misses}。</p><ul>${[0,1,2].map(i=>{const f=s.frames[i];return `<li>枠${i+1}：${f?`${f.page}（入れた順 ${f.loaded+1}、最後に使った順 ${f.used+1}）`:'空'}</li>`;}).join('')}</ul>${s.waiting?`<p>札${s.waiting}は棚になく、空き枠もありません。どの札を取り出しますか？</p><div class="actions">${s.frames.map(f=>`<button data-replacement-action="evict:${f.page}">札${f.page}を取り出す</button>`).join('')}</div>`:s.index===pageSequence.length?'<button data-replacement-action="next">この結果を確かめる</button>':`<p>次の札を読みましょう。</p><div class="actions">${['B','A','D','C'].map(x=>`<button data-replacement-action="access:${x}">札${x}を読む</button>`).join('')}</div>`}${summary?`<p>確かめた結果：${summary}</p>`:''}<button data-replacement-action="reset">この方法を最初から試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('haru','限られた棚で札を読めるように手伝ってね。')}`,goal:`${kind==='compare'?'二つの方法で同じ順に札を読み比べる':'5回の読み取りを終える'}`,briefing:`<p>ページを札、メモリの枠を棚に見立てた模型です。最初は3枠とも空。棚に札があればそのまま読み、なければ棚へ入れます。満杯なら1枚取り出してから入れます。</p><p>FIFO は棚に入れた順が最も古い札、LRU は最後に使った順が最も古い札を取り出します。棚の札をもう一度読むと、FIFO の入れた順は変わらず、LRU の最後に使った順が更新されます。</p>`,body:`${body}<p id="replacement-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札の順番と棚を確かめましょう。'}</p><p>これは固定した順番の模型です。この結果だけで、どちらが常に優れるかは決められません。</p>${warning()}<p><button id="replacement-back">風待ちの駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"replacement-success",title:`${title}`,lesson:"キャッシュが満杯のとき、FIFO は最も古く入った要素を、LRU は最も長く参照されていない要素を置き換えます。同じ参照順でも命中の回数が変わることがあります。",body:`<p>${summary}</p>${dialogue('haru','棚の札を整理してくれてありがとう！')}<button id="replacement-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayReplacement(kind,next);if(!value){const status=app.querySelector('#replacement-status');status.textContent=p.mode?'札を読む順番と、入れた順・最後に使った順を確かめましょう。':'それぞれ取り出した札を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);replacementLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#replacement-status').focus({preventScroll:true});};
+ const status=app.querySelector('#replacement-status');
+ const fifoReason='Aは4回目に読み直しましたが、棚に入れた順は最初のままです。入れた時刻を比べるとAが最も古く、Dを入れるときにAを取り出します。';
+ const lruReason='Aを4回目に読み直すと、最後に使った時刻が更新されます。Bの最後の読み取りは2回目で最も古いので、Dを入れるときはBを取り出します。';
+ const reason=mode=>mode==='fifo'?fifoReason:lruReason;
+ if(p.done)addInlineCompletionReview(kind==='compare'?`${fifoReason} ${lruReason}`:reason(kind),status);
+ const act=action=>{
+  const next=[...history,action],value=replayReplacement(kind,next);
+  if(!value){
+   if(!p.mode)status.textContent=`${fifoReason} ${lruReason}`;
+   else if(action.startsWith('evict:'))status.textContent=reason(p.mode);
+   else status.textContent=`いま読み取る順番は${s.index+1}番目の札${pageSequence[s.index]}です。先に${action.split(':')[1]}を読むと、棚に入る順や最後に読んだ順が変わります。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);replacementLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#replacement-status').focus({preventScroll:true});
+  };
+  if(action.startsWith('evict:')||action==='next'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-replacement-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reason(p.mode),anchor:status,label:action==='next'?(value.mode?'次の方式へ':'二つの方式を比べる'):'読み取り結果へ',advance});
+   button.id='replacement-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-replacement-action]').forEach(b=>b.onclick=()=>act(b.dataset.replacementAction));app.querySelector('#replacement-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();replacementLab(kind);app.querySelector('#replacement-status').focus({preventScroll:true});});app.querySelector('#replacement-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#replacement-back').onclick=()=>show('station');
 }
 function osLab(kind){
@@ -5742,7 +5824,37 @@ function osLab(kind){
  if(kind==='queue')body=`<p>2つの仕事は共通の窓口に印刷を頼みます。この模型では先に受け付けた依頼から1件ずつ印刷します。実際の OS が常にこの順番とは限りません。</p>${p.done?'<p>2通りの到着順を確かめました。</p>':`<h3>${p.scene+1}つ目の場面</h3><p>仕事${task.order[0]}、仕事${task.order[1]}の順で依頼を受け付け、両方を印刷しましょう。</p><p>受け付け順：${p.arrivals.length?p.arrivals.join(' → '):'まだありません'}。待ち：${p.queue.length?p.queue.join(' → '):'なし'}。印刷済み：${p.printed.length?p.printed.join(' → '):'なし'}。</p><div class="actions"><button data-os-action="arrive:B">仕事Bの依頼を受け付ける</button><button data-os-action="arrive:A">仕事Aの依頼を受け付ける</button><button data-os-action="print">先頭の依頼を印刷</button></div>`}`;
  else body=`<p>この模型では、作業中のメモリは再起動で空になり、保存完了した記録は永続棚に残ります。再起動はこの模型内の操作です。窓口を通して保存や読み取りを行います。</p>${kind==='access'?'<p>この記録は仕事Aのものです。模型の窓口は、Aの読み取りを許し、Bの読み取りを拒みます。画面には学習用に棚の状態を表示していますが、拒否されたBには記録を渡しません。あらゆる攻撃を防ぐ保証ではありません。</p>':''}${p.done?'<p>記録の扱いを確かめました。</p>':`<h3>${p.scene+1}つ目の場面</h3><p>${kind==='access'?'Aの記録を保存して再起動し、BとAの読み取りを試しましょう。':`「${task.value}」を保存して再起動し、棚から読み直しましょう。`}</p><p>作業中メモリ：${formatValue(p.volatile)}。永続棚：${formatValue(p.durable)}。再起動：${p.rebooted?'済み':'まだ'}。</p><div class="actions"><button data-os-action="draft">記録を作る</button><button data-os-action="save">窓口で棚に保存</button><button data-os-action="restart">模型を再起動</button>${kind==='access'?'<button data-os-action="read:B">仕事Bが読む</button><button data-os-action="read:A">仕事Aが読む</button>':'<button data-os-action="read">棚から読む</button>'}</div><p>読み取った記録：${formatValue(p.read)}。${kind==='access'?`Bの拒否：${p.denied?'確認済み':'まだ'}。`:''}</p>`}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('haru','駅の道具と記録の扱いを一緒に確かめよう。')}`,goal:`${kind==='access'?'記録の保存と利用を確かめる':`${cases.length}つの場面を確かめる`}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>OS は仕事と装置・記録の間に入り、共有や保護などを支える仕組みです。ここではその一部を小さな模型で試します。</p>${body}<p id="os-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'操作して確かめましょう。'}</p>${p.done?'<button id="os-restart">もう一度試す</button>':`<div class="actions"><button data-os-action="check" class="primary">結果を確かめる</button><button data-os-action="reset">この場面を最初から試す</button></div>`}${warning()}<p><button id="os-back">風待ちの駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"os-success",title:`${title}`,lesson:"オペレーティングシステムは、処理が記録や装置を利用する方法を提供し、複数の処理の間で資源を管理します。この模型では、用途に応じて必要な仕組みを区別しました。",body:`${dialogue('haru','窓口の仕組みを確かめてくれてありがとう！')}<button id="os-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayOs(kind,next);if(!value){const status=app.querySelector('#os-status');status.textContent=kind==='queue'?'指定された順に依頼を受け付け、先頭から印刷しましょう。':kind==='storage'?'記録を作って保存し、再起動後に棚から読んでみましょう。':'Aの記録を保存・再起動し、BとAの読み取りを試しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);osLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#os-status');status.textContent=action==='check'?'次の場面を試しましょう。':action==='reset'?'最初の状態に戻しました。':value.last;status.focus({preventScroll:true});}};
+ const status=app.querySelector('#os-status');
+ const reason=kind==='queue'?`仕事${task.order[0]}の依頼が先に待ち列に入ったので、先頭から印刷すると仕事${task.order[0]}、仕事${task.order[1]}の順になります。`:
+  kind==='storage'?`「${task.value}」を永続棚に保存したので、再起動で作業中の記録が消えても棚から読み直せました。保存せずに再起動すると、棚には何も残りません。`:
+  'Aの荷札は再起動後も棚に残りました。窓口は記録の持ち主を調べるので、棚に記録があってもBには渡せず、持ち主のAには渡せます。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayOs(kind,next);
+  if(!value){
+   if(kind==='queue'){
+    if(action.startsWith('arrive:'))status.textContent=`仕事${action.at(-1)}はすでに受け付けました。もう一度入れると、同じ依頼が二重に印刷されます。`;
+    else if(action==='print')status.textContent='待ち列に依頼がないため、印刷するものがありません。窓口で依頼を受け付けます。';
+    else if(p.arrivals.some((arrival,i)=>arrival!==task.order[i]))status.textContent=`最初に受け付けたのは仕事${p.arrivals[0]}でした。今回の指定は仕事${task.order[0]}が先です。印刷も受付順になるので、この場面を最初から試します。`;
+    else status.textContent=`${p.arrivals.length<task.order.length?'まだ受け付けていない仕事があります。':'印刷されていない依頼があります。'} 窓口が受け付けた2件を先頭から印刷すると、順番を確認できます。`;
+   }else if(action==='save')status.textContent='作業中の記録が空なので、棚に保存するものがありません。まず荷札の記録を作ります。';
+   else if(!p.durable)status.textContent='永続棚は空です。再起動すると作業中の荷札は消えるので、再起動の前に荷札を作って棚に保存します。';
+   else if(!p.rebooted)status.textContent='棚には記録があります。保存後に再起動しないと、作業中の記録が消えても棚に残るかを確かめられません。';
+   else if(kind==='access'&&!p.denied)status.textContent='Aが読めることを確かめるだけでは、持ち主でないBが同じ荷札を受け取れないかは分かりません。Bの読み取りも試します。';
+   else status.textContent='棚に荷札が残っていても、読み取るまで窓口が返す値は分かりません。再起動後に棚から読み取ります。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);osLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#os-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-os-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='os-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-os-action]').forEach(button=>button.onclick=()=>act(button.dataset.osAction));app.querySelector('#os-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();osLab(kind);app.querySelector('#os-status').focus();});app.querySelector('#os-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#os-back').onclick=()=>show('station');
 }
 function switchLab(kind){
