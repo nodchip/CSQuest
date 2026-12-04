@@ -9,8 +9,14 @@ import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {readQuestAreas} from '../src/quest-board.js';
 import {questDefinitions,gatheringQuest} from '../src/quest-registry.js';
 
-test('production separates the adventure entry, lessons, and later views',async()=>{
+test('production separates the adventure entry, lessons, and later views',async t=>{
   execFileSync(process.execPath,['scripts/build.mjs']);
+  await t.test('built question scenes have prompts, distinct wrong outcomes, and reasons',()=>{
+    const {echo,heading,missing,missingDisplayedReason}=JSON.parse(
+      execFileSync(process.execPath,['scripts/audit-question-design.mjs'],{encoding:'utf8'}));
+    assert.deepEqual({echo,heading,missing,missingDisplayedReason},
+      {echo:0,heading:0,missing:0,missingDisplayedReason:0});
+  });
   const html=await readFile('dist/index.html','utf8');
   const entry=html.match(/type="module" src="\.\/(app-[A-Z0-9]+\.js)"/)?.[1];
   assert.ok(entry);

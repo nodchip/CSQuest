@@ -354,6 +354,9 @@ test('確認候補だった場面は、選んだ札か順番に応じた理由�
   'tower-routing-choices':5,'guide-web-counter':5,'guide-technology-values':2,
   'guide-river-observations':5,'archive-calculation-instruments':5,'guide-rights-exhibit':2,
   'guide-source-review':1,'guide-release-safeguards':1,'valley-record-lifecycle':1,
+  'valley-agreed-ledgers':3,'valley-analysis-pilot':1,'workshop-analysis-limits':3,
+  'workshop-safe-transform':5,'workshop-type-equations':4,'workshop-attribute-trees':3,
+  'workshop-starting-tools':1,'workshop-recompiling-tools':1,'workshop-four-trays':2,
  };
  for(const [id,number] of Object.entries(reviewed)){
   const place=`${id} 場面${number}`,scene=newEntrances[id].scenarios[number-1];
