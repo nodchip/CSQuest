@@ -5159,7 +5159,57 @@ function quantifiersLab(kind){
  const person=i=>['アオ','ボウ'][i],tool=i=>['灯り','台車'][i],labels=kind==='nested'?['二人それぞれに、使える道具が少なくとも一つある','二人とも使える同じ道具が少なくとも一つある']:kind==='simple'?['三つの灯りはすべて点いている','点いている灯りが少なくとも一つある']:['三つの灯りはすべて点いているわけではない','点いている灯りは一つもない'];
  const evidence=kind==='nested'?`<p>それぞれに使える道具があるときは、二人それぞれの道具を選びます。誰かがどの道具も使えなければ、その人を選びます。</p><div class="actions">${[0,1].flatMap(i=>[0,1].map(j=>`<button data-quantifiers-action="person:${i}:${j}">${person(i)}は${tool(j)}を使える</button>`).concat([`<button data-quantifiers-action="no-person:${i}">${person(i)}はどの道具も使えない</button>`])).join('')}</div><p>確認した人：${p.people.map(person).join('・')||'まだなし'}。使える道具がない人の確認：${p.noPerson?'済み':'まだ'}。</p><p>共通の道具があればそれを選び、なければ道具ごとに使えない人を選びます。</p><div class="actions">${[0,1].flatMap(j=>[`<button data-quantifiers-action="common:${j}">${tool(j)}は二人とも使える</button>`,...[0,1].map(i=>`<button data-quantifiers-action="refute:${j}:${i}">${person(i)}は${tool(j)}を使えない</button>`)]).join('')}</div><p>共通の道具の確認：${p.common?'済み':'まだ'}。使えない人を確認した道具：${p.refuted.map(tool).join('・')||'まだなし'}。</p>`:`<p>「すべて点灯」の反例として消えた灯りを選びます。全部点いていたら「消えた灯りはない」を選びます。</p><div class="actions">${[0,1,2].map(i=>`<button data-quantifiers-action="counter:${i}">${i+1}番は消えている</button>`).join('')}<button data-quantifiers-action="counter:none">消えた灯りはない</button></div><p>反例の確認：${p.counter?'済み':'まだ'}。</p><p>点灯の証人として点いた灯りを選びます。全部消えていたら「点いた灯りはない」を選びます。</p><div class="actions">${[0,1,2].map(i=>`<button data-quantifiers-action="witness:${i}">${i+1}番は点いている</button>`).join('')}<button data-quantifiers-action="witness:none">点いた灯りはない</button></div><p>証人の確認：${p.witness?'済み':'まだ'}。ないときは3つすべてを見て確かめます。</p>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','庭から届いた知らせを、一緒に確かめてくれる？')}`,goal:`三つの場面で知らせと根拠を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>「すべて」は対象の一つ一つが条件を満たすこと。「少なくとも一つ」は一つ以上が満たすことで、二つ以上あっても構いません。これらは全称・存在を表します。</p>${kind==='nested'?'<p>「それぞれに一つある」と「みんなに共通の一つがある」は違います。この依頼では対象は二人と二つの道具です。</p>':kind==='negation'?'<p>「すべて点いているわけではない」は「消えた灯りが少なくとも一つある」と同じです。「一つも点いていない」は「すべて消えている」と同じです。対象はこの三つの灯りです。</p>':'<p>対象はこの三つの灯りです。すべて点灯の反例は一つの消灯、点灯がある証人は一つの点灯です。</p>'}${p.done?'<p>三つの場面を確かめました。</p>':`${kind==='nested'?`<p>${c.map((row,i)=>`${person(i)}：${row.map((yes,j)=>`${tool(j)}は${yes?'使える':'使えない'}`).join('、')}`).join('。')}。</p>`:`<p>${c.map((on,i)=>`${i+1}番：${on?'点灯':'消灯'}`).join('、')}。</p>`}<p>知らせ1：${labels[0]}。<br>知らせ2：${labels[1]}。</p>${p.answered?`<p>二つの知らせを確認しました。続けて根拠を調べましょう。</p>${evidence}<button data-quantifiers-action="next" class="primary">根拠を確かめる</button>`:`<p>それぞれ正しければ「正しい」、違えば「違う」を選びます。</p><div class="actions">${[[0,1],[1,0],[0,0],[1,1]].map(([a,b])=>`<button data-quantifiers-action="answer:${a}:${b}">1は${a?'正しい':'違う'}、2は${b?'正しい':'違う'}</button>`).join('')}</div>`}`}<p id="quantifiers-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'知らせを確かめましょう。'}</p>${p.done?'<button id="quantifiers-restart">もう一度試す</button>':'<button data-quantifiers-action="reset">この場面を最初から</button>'}${warning()}<p><button id="quantifiers-back">星見の庭へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"quantifiers-success",title:`${title}`,lesson:"すべてに当てはまるという主張には、反例が一つあれば十分です。当てはまるものがあるという主張には、条件を満たす実例を一つ示します。",body:`${dialogue('nagi','知らせの意味がよく分かったよ。ありがとう！')}<button id="quantifiers-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayQuantifiers(kind,next);if(!value){const status=app.querySelector('#quantifiers-status');status.textContent=!p.answered?'一つずつ対象を見て、二つの知らせを別々に確かめましょう。':kind==='nested'?'各人が使える道具と、各道具を二人とも使えるかを確かめましょう。':'点灯と消灯をそれぞれ確かめ、ない場合は三つとも見てみましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);quantifiersLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#quantifiers-status');status.textContent=action==='next'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初から調べます。':'確認した結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#quantifiers-status');
+ const indexes=(items,test,label)=>items.flatMap((value,i)=>test(value,i)?[label(i)]:[]).join('、');
+ const summary=()=>{
+  if(kind==='nested'){
+   const empty=indexes(c,row=>!row.some(Boolean),person);
+   const common=indexes(c[0],(_,i)=>c.every(row=>row[i]),tool);
+   const available=c.map((row,i)=>`${person(i)}は${indexes(row,Boolean,tool)||'どの道具も'}${row.some(Boolean)?'を使えます':'使えません'}。`).join('');
+   return available+(empty?`${empty}が使える道具を持たないので、「二人それぞれ」の条件は崩れます。`:
+    '二人に使える道具が一つずつ以上あるので、「二人それぞれ」の条件を満たします。')+
+    (common?`${common}は二人とも使えるので、「共通の一つ」の条件を満たします。`:
+     '灯りと台車のどちらにも使えない人がいるので、二人に共通の道具はありません。');
+  }
+  const on=indexes(c,Boolean,i=>`${i+1}番`),off=indexes(c,value=>!value,i=>`${i+1}番`);
+  if(kind==='negation')return (off?`${off}が消えているので、「すべて点いているわけではない」は正しいです。`:
+   '三つすべてが点いているので、「すべて点いているわけではない」は違います。')+
+   (on?`${on}は点いているので、「一つも点いていない」は違います。`:'三つとも消えているので、「一つも点いていない」は正しいです。');
+  return (off?`${off}が消えているので、「すべて点いている」は違います。`:'消えた灯りが一つもないので、すべて点いています。')+
+   (on?`${on}が点いているので、「少なくとも一つ点いている」は正しいです。`:'三つとも消えているので、点いた灯りは一つもありません。');
+ };
+ if(p.done)addInlineCompletionReview(summary(),status);
+ const act=action=>{
+  const next=[...history,action],value=replayQuantifiers(kind,next);
+  if(!value){
+   const [type,a,b]=action.split(':');
+   if(type==='answer')status.textContent=summary();
+   else if(type==='next'){
+    const hasOne=kind==='nested'&&c.every(row=>row.some(Boolean));
+    const hasCommon=kind==='nested'&&c[0].some((_,i)=>c.every(row=>row[i]));
+    const missing=kind==='nested'?
+     (hasOne&&p.people.length<2||!hasOne&&!p.noPerson?'まず、使える道具がある人ごとに道具を選ぶか、何も使えない人を見つけます。':'次に、共通の道具を選ぶか、それぞれの道具を使えない人を見つけます。'):
+     !p.counter?'まだ消灯の根拠がありません。消えている灯りを選ぶか、全部点灯していることを確かめます。':'まだ点灯の根拠がありません。点いている灯りを選ぶか、全部消えていることを確かめます。';
+    status.textContent=kind==='nested'&&hasCommon&&missing.startsWith('次に')?'共通の道具をまだ選んでいません。二人の欄で同じ道具が「使える」か比べてください。':missing;
+   }else if(kind==='nested'){
+    const describe=(i,j)=>`${person(i)}は${tool(j)}を${c[i][j]?'使えます':'使えません'}。`;
+    status.textContent=type==='person'?describe(+a,+b):type==='refute'?describe(+b,+a):
+     type==='common'?c.map((_,i)=>describe(i,+a)).join(''):[0,1].map(j=>describe(+a,j)).join('');
+   }else status.textContent=a==='none'?summary():`${Number(a)+1}番は${c[+a]?'点いています':'消えています'}。${type==='counter'?'「すべて点いている」の反例には消えている灯りが必要です。':'「少なくとも一つ点いている」の例には点いている灯りが必要です。'}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);quantifiersLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#quantifiers-status').focus({preventScroll:true});
+  };
+  if(action.startsWith('answer:')||action==='next'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-quantifiers-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:summary(),anchor:status,label:action==='next'?'次の場面へ':'根拠を選ぶ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-quantifiers-action]').forEach(button=>button.onclick=()=>act(button.dataset.quantifiersAction));app.querySelector('#quantifiers-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();quantifiersLab(kind);app.querySelector('#quantifiers-status').focus({preventScroll:true});});app.querySelector('#quantifiers-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#quantifiers-back').onclick=()=>show('garden');
 }
 function cacheWaysLab(kind){
@@ -6012,14 +6062,83 @@ function gardenConstraintLab(kind){
  const key={chain:'gardenConstraintChainHistory',triangle:'gardenConstraintTriangleHistory',three:'gardenConstraintThreeHistory'}[kind],id=`garden-constraint-${kind}`,title={chain:'並んだ花壇の候補を絞る',triangle:'二色の三角形を試す',three:'三色で花壇を飾る'}[kind],history=state[key]??[],p=replayGardenConstraint(kind,history),jp={red:'赤',blue:'青',green:'緑'},kindGoal={chain:'隣の候補を使ってBとAを順に絞る',triangle:'Aの2色を試し、三角形に解があるか確かめる',three:'3つの花壇に異なる色を置く'}[kind];
  let body='';if(kind==='chain'){body=`<p>道はA—B—C。AとBの候補は赤・青、Cは赤のみです。隣同士は異なる色にします。B→Cを調べてBを絞り、次にA→Bを調べてAを絞ります。</p><p>候補：A ${p.domains.A.map(x=>jp[x]).join('・')}、B ${p.domains.B.map(x=>jp[x]).join('・')}、C ${p.domains.C.map(x=>jp[x]).join('・')}。</p><div class="actions">${!p.revised.includes('BC')?'<button data-gardenconstraint-action="revise:BC">B→Cを調べる</button>':''}${!p.revised.includes('AB')?'<button data-gardenconstraint-action="revise:AB">A→Bを調べる</button>':''}${p.revised.length===2?'<button data-gardenconstraint-action="check">候補を確かめる</button>':''}</div>`;}else if(kind==='triangle'){body=`<p>道はA—B、B—C、A—Cの三角形。各花壇の候補は赤・青です。各有向辺では元の候補に対し、隣に異なる色が1つ以上あります。それぞれの辺で選べる色が、全部の辺で同時に使えるとは限りません。</p><p>Aを赤か青に決めると、Bは反対の色です。CはAとBの両方に接するため、そのどちらも使えません。Aの両方の選び方を試しましょう。</p><div class="actions">${['red','blue'].map(c=>`<button data-gardenconstraint-action="try:${c}" ${p.tried.includes(c)?'disabled':''}>Aを${jp[c]}で試す</button>`).join('')}</div><ul>${p.tried.map(c=>`<li>A ${jp[c]} → B ${jp[c==='red'?'blue':'red']} → Cの候補なし。</li>`).join('')}</ul>${p.tried.length===2?'<p>この三角形に解はありますか？</p><div class="actions"><button data-gardenconstraint-action="answer:yes">解がある</button><button data-gardenconstraint-action="answer:none">解がない</button></div>':''}`;}else{const next='ABC'[p.assigned.length];body=`<p>道はA—B、B—C、A—C。各花壇に赤・青・緑のいずれかを使えます。隣同士は違う色です。A、B、Cの順に選びます。</p><p>配置：${['A','B','C'].map((x,i)=>`${x} ${jp[p.assigned[i]]??'未選択'}`).join('、')}。</p>${next?`<p>${next}の色を選びましょう。</p><div class="actions">${['red','blue','green'].map(c=>`<button data-gardenconstraint-action="set:${next}:${c}">${jp[c]}</button>`).join('')}</div>`:'<button data-gardenconstraint-action="check">配置を確かめる</button>'}`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','花壇の色の約束を一緒に調べよう。')}`,goal:`${kindGoal}`,briefing:`<p>道でつながった花壇には、異なる色の花を植えます。矢印X→Yでは、花壇Xの色を一つずつ取り上げ、花壇Yの候補に別の色があるか調べます。別の色がなければ、その色を花壇Xの候補から外します。</p><p>最初の候補は、各花壇の横に表示します。道ごとに候補が残っていても、すべての道で同時に違う色を選べるとは限りません。</p>`,body:`${p.done?`<p>${kind==='chain'?'Bは青、Aは赤に絞られます。':kind==='triangle'?'各辺には対応する色があっても、2色では三角形全体を塗れません。':`A ${jp[p.assigned[0]]}、B ${jp[p.assigned[1]]}、C ${jp[p.assigned[2]]} で、すべての辺の条件を同時に満たしました。`}</p><button id="gardenconstraint-restart">もう一度試す</button>`:body}${p.done?'':'<button data-gardenconstraint-action="reset">最初から</button>'}<p id="gardenconstraint-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'花壇の道と色の候補を確かめましょう。'}</p>${warning()}<p><button id="gardenconstraint-back">花の庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"gardenconstraint-success",title:`${title}`,lesson:"制約充足問題では、候補の中から各変数の値を選び、すべての制約を同時に満たす組を探します。一つの制約に合っていても、別の制約に合うとは限りません。",body:`<p>${kindGoal}ことができました。</p>${dialogue('nagi','色の約束を調べてくれてありがとう！')}<button id="gardenconstraint-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-gardenconstraint-action]:not(:disabled):not([data-gardenconstraint-action="reset"])')??app.querySelector('#gardenconstraint-status');const act=action=>{const v=replayGardenConstraint(kind,[...history,action]);if(!v){const status=app.querySelector('#gardenconstraint-status');status.textContent=kind==='chain'?'先にB→Cを調べ、その後A→Bを調べましょう。':kind==='triangle'?'Aの赤と青の両方を試して確かめましょう。':'隣の花壇と異なる色を選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);gardenConstraintLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#gardenconstraint-status');
+ const first=()=>app.querySelector('[data-gardenconstraint-action]:not(:disabled):not([data-gardenconstraint-action="reset"])')??app.querySelector('#gardenconstraint-status');
+ const revision={
+  'revise:BC':'C は赤しか置けません。隣の B に赤を置くと C と同じになるので、B には青だけが残ります。',
+  'revise:AB':'B は青に決まりました。隣の A に青を置くと B と同じになるので、A には赤だけが残ります。',
+ };
+ const conflicts='A を赤にすると B は青、A を青にすると B は赤です。両方の試し方で、C は隣の A と B のどちらの色も使えません。';
+ const conclusion=kind==='chain'?revision['revise:BC']+revision['revise:AB']:kind==='triangle'?conflicts:
+  `A は${jp[p.assigned[0]]}、B は${jp[p.assigned[1]]}、C は${jp[p.assigned[2]]}です。どの道を通っても両端の色が異なるので、すべての約束を満たします。`;
+ if(p.done)addInlineCompletionReview(conclusion,status);
+ const act=action=>{
+  const next=[...history,action],value=replayGardenConstraint(kind,next);
+  if(!value){
+   const [,plot,color]=action.split(':');
+   status.textContent=kind==='chain'?'先に B→C を調べると、B の赤を外せます。いま A→B を調べると B にまだ赤と青があり、A のどちらの候補も外せません。':
+    kind==='triangle'?conflicts:`${plot} に${jp[color]}を置くと、道でつながる ${'ABC'[p.assigned.indexOf(color)]} と同じ色になります。隣同士は異なる色なので、この色は使えません。`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);gardenConstraintLab(kind);
+   if(value.done)focusCompletionReview();
+   else first().focus({preventScroll:true});
+  };
+  if(revision[action]){
+   status.textContent='';
+   app.querySelectorAll('[data-gardenconstraint-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:revision[action],anchor:status,label:action==='revise:BC'?'次の花壇を調べる':'残った候補を確かめる',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-gardenconstraint-action]').forEach(b=>b.onclick=()=>act(b.dataset.gardenconstraintAction));app.querySelector('#gardenconstraint-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();gardenConstraintLab(kind);first().focus({preventScroll:true});});app.querySelector('#gardenconstraint-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#gardenconstraint-status').focus({preventScroll:true});});app.querySelector('#gardenconstraint-back').onclick=()=>show('garden');
 }
 function flowerUnionLab(kind){
  const key={two:'flowerUnionTwoHistory',overlap:'flowerUnionOverlapHistory',three:'flowerUnionThreeHistory'}[kind],id=`garden-flowerunion-${kind}`,title={two:'二つの花壇の札を集める',overlap:'重なる札を調べる',three:'三つの花壇の札を数える'}[kind],goal={two:'AかBの花壇にある札を一枚ずつ集める',overlap:'2つ以上の花壇にある札を集め、共通部分の枚数を足す',three:'3つの花壇のいずれかにある札を集め、重複を直して数える'}[kind],history=state[key]??[],p=replayFlowerUnion(kind,history);
  const labels=n=>Object.entries(flowerSets).filter(([,v])=>v.includes(n)).map(([k])=>k).join('・');
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','同じ札を重ねて数えないように調べよう。')}`,goal:`${goal}`,briefing:`<p>花壇A、B、Cに置く花札を調べます。どの花壇にも置く札と、特定の花壇だけに置く札があります。各札の横に、置く花壇の名前を書いてあります。</p><p>番号は1から7までです。同じ番号の札は、複数の花壇の印があっても1枚です。花壇の組ごとに、どの札が重なるか確かめましょう。</p>`,body:`<div class="actions">${[1,2,3,4,5,6,7].map(n=>`<button data-flowerunion-action="pick:${n}" aria-pressed="${p.selected.includes(n)}" ${p.checked?'disabled':''}>札${n}：${labels(n)}</button>`).join('')}</div><p>選んだ札：${p.selected.join('、')||'なし'}。</p>${p.done?`<p>${kind==='two'?'AかBの札は6枚。4＋4−2＝6です。':kind==='overlap'?'共通部分は2＋2＋2＝6。札7は3組にそれぞれ含まれます。':'3つの花壇の札は4＋4＋4−2−2−2＋1＝7枚です。'}</p><button id="flowerunion-restart">もう一度試す</button>`:p.checked?`<p>${kind==='overlap'?'3組の共通部分の枚数の合計はいくつですか？':'重複を直した3つの花壇の札は全部で何枚ですか？'}</p><div class="actions">${[4,6,7].map(n=>`<button data-flowerunion-action="answer:${n}">${n}枚</button>`).join('')}</div>`:'<button data-flowerunion-action="check">選んだ札を確かめる</button>'}${p.done?'':'<button data-flowerunion-action="reset">最初から</button>'}<p id="flowerunion-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'花壇の印を見て札を選びましょう。'}</p>${warning()}<p><button id="flowerunion-back">花の庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"flowerunion-success",title:`${title}`,lesson:"二つの集合の要素を合わせて数えるとき、共通する要素を二重に数えてしまいます。和集合の要素数は、両方の要素数を足して共通部分の数を引くと求められます。",body:`<p>${kind==='two'?'AかBは6枚です。':kind==='overlap'?'共通部分の枚数の合計は6です。':'3つの花壇の札は7枚です。'}</p>${dialogue('nagi','重なりを確かめてくれてありがとう！')}<button id="flowerunion-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-flowerunion-action^="answer:"]')??app.querySelector('[data-flowerunion-action="pick:1"]:not(:disabled)')??app.querySelector('#flowerunion-status');const act=action=>{const v=replayFlowerUnion(kind,[...history,action]);if(!v){const status=app.querySelector('#flowerunion-status');status.textContent=p.checked?'共通する札の数と、札7を足し戻す理由を確かめましょう。':'札の花壇の印と、目標に必要な札を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);flowerUnionLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=app.querySelector(`[data-flowerunion-action="${action}"]:not(:disabled)`);(target??first()).focus({preventScroll:true});}};
+ const status=app.querySelector('#flowerunion-status');
+ const first=()=>app.querySelector('[data-flowerunion-action^="answer:"]')??app.querySelector('[data-flowerunion-action="pick:1"]:not(:disabled)')??app.querySelector('#flowerunion-status');
+ const indexes=[1,2,3,4,5,6,7];
+ const expected=indexes.filter(n=>kind==='two'?flowerSets.A.includes(n)||flowerSets.B.includes(n):kind==='overlap'?Object.values(flowerSets).filter(set=>set.includes(n)).length>1:true);
+ const finalReason={two:'A と B に4枚ずつあります。札4と札7を両方で数えているので、4 + 4 から2枚を引くと6枚です。',
+  overlap:'A と B は札4・7、A と C は札5・7、B と C は札6・7が共通です。組ごとに数えるので、札7は3回数え、合計は2 + 2 + 2 = 6です。',
+  three:'最初の合計12枚から、組ごとに共通する2枚を3組分引きます。札7は最初に3回足して3回引いたので、1回分を戻すと7枚です。'}[kind];
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayFlowerUnion(kind,next);
+  if(!value){
+   if(p.checked){
+    const picked=action.split(':')[1];
+    const detail=kind==='overlap'&&picked==='4'?'4枚は、重なる札を番号ごとに一度ずつ数えた結果です。':
+     kind==='three'&&picked==='6'?'6枚では、全組で重なる札7が一度も残っていません。':`${picked}枚を選びました。花壇の組ごとに数え方を確かめます。`;
+    status.textContent=detail+finalReason;
+   }else{
+    const missing=expected.filter(n=>!p.selected.includes(n)),extra=p.selected.filter(n=>!expected.includes(n));
+    const describe=values=>values.map(n=>`札${n}（${labels(n)}）`).join('、');
+    status.textContent=[missing.length?`${describe(missing)}も条件を満たします。まだ選ばれていません。`:'',
+     extra.length?`${describe(extra)}は今回の花壇の条件に当てはまりません。`:''].join('');
+   }
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);flowerUnionLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const target=app.querySelector(`[data-flowerunion-action="${action}"]:not(:disabled)`);
+    (target??first()).focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-flowerunion-action]').forEach(button=>button.disabled=true);
+   const reason=kind==='overlap'?'札4、5、6はそれぞれ二つの花壇にあります。札7は三つにあるので、どの組でも共通します。':
+    '選んだ7枚には、どれも A・B・C のうち一つ以上の印があります。次は、花壇ごとの枚数を足したときに重なる分を考えます。';
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'札の枚数を求める',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-flowerunion-action]').forEach(b=>b.onclick=()=>act(b.dataset.flowerunionAction));app.querySelector('#flowerunion-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();flowerUnionLab(kind);app.querySelector('[data-flowerunion-action="pick:1"]').focus({preventScroll:true});});app.querySelector('#flowerunion-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#flowerunion-status').focus({preventScroll:true});});app.querySelector('#flowerunion-back').onclick=()=>show('garden');
 }
 function squareInductionLab(kind){
@@ -6030,7 +6149,44 @@ function squareInductionLab(kind){
  }else if(!p.done){const item=inductionSteps[p.step],opts=Object.entries(item.options),shift=p.step%opts.length,order=[...opts.slice(shift),...opts.slice(0,shift)];body=`<p>進み具合：${p.step}/${inductionSteps.length}</p>${p.step?`<p>確認済み：${inductionSteps.slice(0,p.step).map(x=>x.explanation).join(' ')}</p>`:''}<h3 id="squareinduction-question" tabindex="-1">${item.title}</h3><p>${item.prompt.replace('任意の k','任意の正の整数 k')}</p><div class="actions">${order.map(([answer,label])=>`<button data-squareinduction-action="answer:${answer}">${label}</button>`).join('')}</div>`;}
  else body=`<p>1段目は1＝1²です。任意の正の整数 k について、k 段までの合計が k² と仮定すると、右に k 個、下に k＋1個を足し、k²＋(2k＋1)＝(k＋1)² になります。基底と任意の k から次へのつながりにより、すべての正の段で成り立ちます。</p><button id="squareinduction-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','奇数個ずつ石を加えて、庭の飾りを広げよう。')}`,goal:`${kind==='proof'?'最初の段と任意の段から次の段へのつながりを組み立てる':'右側と下側に石を置き、次の正方形にする'}`,briefing:`<p>1段目は1個、次の段から3個、5個と奇数個を加えます。調べる命題は、1段目から n 段目までの石の合計が n×n 個になることです。少数の図を試すことは、すべての正の整数についての証明とは別です。</p>`,body:`${body}<p id="squareinduction-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'石の数と次の正方形を確かめましょう。'}</p>${warning()}<p><button id="squareinduction-back">庭園へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"squareinduction-success",title:`${title}`,lesson:"数学的帰納法では最初の場合を確かめ、任意の段で成り立つと仮定して次の段でも成り立つことを示します。今回は正方形を一段大きくする操作を使いました。",body:`<p>${kind==='proof'?'最初の段と、任意の段から次へのつながりを確かめました。':`${n}×${n} に ${2*n+1} 個を加え、${n+1}×${n+1} にしました。`}</p>${dialogue('nagi','石飾りを一緒に調べてくれてありがとう！')}<button id="squareinduction-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replaySquareInduction(kind,[...history,action]);if(!v){const status=app.querySelector('#squareinduction-status');status.textContent=kind==='proof'?'最初の確認と、任意の段から次へのつながりを区別しましょう。':'右側と下側の空きをすべて埋めましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);squareInductionLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const button=app.querySelector(`[data-squareinduction-action="${action}"]`);if(action==='right'||action==='bottom'){const other=app.querySelector(`[data-squareinduction-action="${action==='right'?'bottom':'right'}"]`),target=button&&!button.disabled?button:other&&!other.disabled?other:app.querySelector('[data-squareinduction-action="check"]');(target??app.querySelector('#squareinduction-status')).focus({preventScroll:true});}else if(action==='reset')app.querySelector('[data-squareinduction-action="right"]').focus({preventScroll:true});else if(action.startsWith('answer:'))app.querySelector('#squareinduction-question').focus({preventScroll:true});else app.querySelector('#squareinduction-status').focus({preventScroll:true});}};
+ const status=app.querySelector('#squareinduction-status');
+ const misconceptions={
+  two:'一辺1なら横も縦も1個で、図の1行目には石が1個しかありません。',
+  zero:'1段目の石がすでに1個置かれています。',
+  future:'次の段を初めから正しいと置くと、右と下の石から次の段を作れるか確かめられません。',
+  one:'1段目だけを出発点にしても、その次からさらに先へ進む仕組みが示せません。',
+  twoK:'2k 個では、右と下を k 個ずつ置いた数になるので、右下の1個が足りません。',
+  kOne:'k＋1 個は下側の数です。右側の k 個を含んでいません。',
+  same:'右側に1列、下側に1行を加えるので、元の一辺 k より1ずつ広がります。',
+  skip:'右側にも下側にも1列分しか増えないので、一辺 k＋2 の最後の列と行は空いたままです。',
+  samples:'3段目を描いても、調べていない4段目以降に同じことが成り立つか分かりません。',
+  none:'次へのつながりだけでは、どの段から出発できるかが決まりません。1段目の確認が必要です。',
+ };
+ const nextSquare=`右の ${n} 個と下の ${n+1} 個で合わせて ${2*n+1} 個です。角を重ねず、右に1列と下に1行を足すので、一辺 ${n+1} の正方形になります。`;
+ if(p.done)addInlineCompletionReview(kind==='proof'?inductionSteps.at(-1).explanation:nextSquare,status);
+ const act=action=>{
+  const next=[...history,action],value=replaySquareInduction(kind,next);
+  if(!value){
+   status.textContent=kind==='proof'?misconceptions[action.slice(7)]:`右側にはまだ ${n-p.right} 個、下側には ${n+1-p.bottom} 個の空きがあります。どちらにも石を置くと、一辺が1ずつ長くなります。`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);squareInductionLab(kind);
+   if(value.done){focusCompletionReview();return;}
+   if(action==='right'||action==='bottom'){
+    const button=app.querySelector(`[data-squareinduction-action="${action}"]:not(:disabled)`);
+    const other=app.querySelector(`[data-squareinduction-action="${action==='right'?'bottom':'right'}"]:not(:disabled)`);
+    (button??other??app.querySelector('[data-squareinduction-action="check"]')).focus({preventScroll:true});
+   }else if(action==='reset')app.querySelector('[data-squareinduction-action="right"]').focus({preventScroll:true});
+   else app.querySelector('#squareinduction-question').focus({preventScroll:true});
+  };
+  if(kind==='proof'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-squareinduction-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:inductionSteps[p.step].explanation,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-squareinduction-action]').forEach(b=>b.onclick=()=>act(b.dataset.squareinductionAction));app.querySelector('#squareinduction-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();squareInductionLab(kind);});app.querySelector('#squareinduction-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#squareinduction-status').focus({preventScroll:true});});app.querySelector('#squareinduction-back').onclick=()=>show('garden');
 }
 function rayProjectionLab(kind){
@@ -6123,20 +6279,33 @@ function moduloWheelLab(kind){
   const introduction=p.practiceStep===null?'<p>灯りは0・1・2・3・4の順に並び、4の次は0、0から1歩戻ると4です。0から始めます。進む歩数を正、戻る歩数を負で表します。</p><p>この輪では整数 n を n＝5q＋r、0≦r＜5と書くと、r が位置です。例えば8＝5×1＋3、−2＝5×(−1)＋3なので、8と−2はどちらも位置3です。5を法として合同といいます。</p>':'';
   app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','庭の灯りの輪を一緒に巡ろう。')}`,goal:`${kind==='compare'?'灯りの輪の位置を比べ、法を変えて計算する':'輪を巡って最後の位置を確かめる'}`,body:`${introduction}${body}<p id="modulo-wheel-status" role="status" tabindex="-1"></p>${warning()}<p><button id="modulo-wheel-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"modulo-wheel-success",title:`${title}`,lesson:"法を決めて余りを取ると、法の分だけ離れた数が輪の同じ位置になります。法が変われば、同じ数でも位置が変わることがあります。",body:`<p>${kind==='compare'?'法を変えながら、灯りの輪の位置を求めました。':summary}</p>${dialogue('nagi','灯りの輪を一緒に巡ってくれてありがとう！')}<button id="modulo-wheel-finish" class="primary">結果を見る</button>`})}`:''}`});
   const focusQuestion=()=>app.querySelector('#modulo-wheel-question').focus();
+  const status=app.querySelector('#modulo-wheel-status');
+  const positionReason=(total,position)=>`合計 ${total} は 5 × (${(total-position)/5}) ＋ ${position} です。5歩で元の位置に戻るので、最後の位置は ${position} です。`;
+  const compareReason='合計2と12の差は10歩です。5歩の輪をちょうど2周すると同じ位置に戻るので、どちらも位置2に着きます。';
+  if(p.done){
+    const last=p.results.at(-1);
+    addInlineCompletionReview(kind==='compare'?explain(modularPractice.at(-1)):positionReason(last.total,last.position),status);
+  }
   const act=action=>{
-    const next=[...history,action];
-    const value=replayModuloWheel(kind,next);
+    const next=[...history,action],value=replayModuloWheel(kind,next);
+    const [type,answer]=action.split(':');
+    const reason=practice?explain(practice):type==='answer'?compareReason:type==='position'?positionReason(p.total,p.position):'';
     if(!value){
-      const status=app.querySelector('#modulo-wheel-status');
-      status.textContent=practice?.hint??'指示された歩数と、輪を巡った位置を確かめましょう。';
+      status.textContent=practice?`「${choiceLabel(answer)}」を選びました。${practice.options&&answer==='2'?'2に加えて5も、4倍すると6で割った余りが2になるので、当てはまる数をすべて選びます。':reason}`:
+       type==='position'?`位置 ${answer} を選びました。${reason}`:reason||`選んだ動きは「${format(Number(answer))}」です。この手番は「${format(steps[p.index])}」なので、その動きを選びます。`;
       status.focus();
       return;
     }
-
-    recordQuestProgress(id,{[key]:next},value.done);
-    moduloWheelLab(kind);
-    if(value.done)showAdventureModal(app.querySelector('#success-dialog'));
-    else focusQuestion();
+    const advance=()=>{
+      recordQuestProgress(id,{[key]:next},value.done);moduloWheelLab(kind);
+      if(value.done)focusCompletionReview();
+      else focusQuestion();
+    };
+    if(reason&&!value.done){
+      status.textContent='';
+      app.querySelectorAll('[data-modulo-wheel-action]').forEach(button=>button.disabled=true);
+      focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+    }else advance();
   };
   app.querySelectorAll('[data-modulo-wheel-action]').forEach(b=>b.onclick=()=>act(b.dataset.moduloWheelAction));
   app.querySelector('#modulo-wheel-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();moduloWheelLab(kind);focusQuestion();});
@@ -7696,7 +7865,39 @@ function relationLab(kind){
  const instruction=c.request+(kind==='relation'?'花と届け先の組を結びましょう。1つの花に複数の届け先があっても、届け先がなくてもよい対応を、ここでは関係と呼びます。':kind==='function'?'花をそれぞれの世話役に結びましょう。花の集合から人の集合への関数では、すべての花に世話役がちょうど1人必要です。異なる花が同じ人につながっても構いません。':'世話役をたどり、花から道具棚への対応を結びましょう。2つの関数を続けて適用することを関数の合成といいます。');
  const rows=c.left.map((left,i)=>`<fieldset><legend>${left}</legend><div class="actions">${c.right.map((right,j)=>{const selected=p.chosen.includes(`${i}:${j}`);return `<button data-relation-pair="${i}:${j}" aria-pressed="${selected}" ${p.done?'disabled':''}>${left} → ${right}：${selected?'結んだ':'未選択'}</button>`;}).join('')}</div></fieldset>`).join('');
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','花の準備を手伝ってくれる？')}`,goal:`二つの場面で指定された組を結ぶ`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${instruction}</p><p>${p.done?'もう一度試すと、最初から結び直せます。':'ボタンを押すと組を結び、もう一度押すと外せます。'}</p>${rows}<p id="relation-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'組を選んでから、確かめましょう。'}</p>${p.done?'<button id="relation-restart">もう一度試す</button>':'<button id="relation-check" class="primary">結び方を確かめる</button>'}${warning()}<p><button id="relation-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"relation-success",title:`${title}`,lesson:"関係は、条件を満たす順序対の集合として表せます。組を矢印で表すと、どの要素からどの要素への関係があるか確かめられます。",body:`${dialogue('nagi','花の準備が進んだよ。ありがとう！')}<button id="relation-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRelation(kind,next);if(!value){const counts=c.left.map((_,i)=>p.chosen.filter(x=>x.startsWith(`${i}:`)).length),status=app.querySelector('#relation-status');status.textContent=kind!=='relation'&&counts.some(n=>n!==1)?'それぞれの花から、ちょうど1つずつ結びましょう。':'依頼の説明と、結んだ組を比べてみましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);relationLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='check'){const status=app.querySelector('#relation-status');status.textContent='結び方が合っています。次の場面を試しましょう。';status.focus({preventScroll:true});}else app.querySelector(`[data-relation-pair="${action.slice(5)}"]`)?.focus({preventScroll:true});};
+ const status=app.querySelector('#relation-status');
+ const describe=pair=>{
+  const [i,j]=pair.split(':').map(Number);
+  return kind==='composition'?`${c.left[i]} → ${c.via[i]} → ${c.right[j]}`:`${c.left[i]} → ${c.right[j]}`;
+ };
+ const reasons=kind==='relation'?'届け先のある組だけを結びます。同じ花から二つの届け先へつなげても、届け先が一つもない花があっても、記録どおりです。':
+  kind==='function'?'どの花にも世話役が一人ずついます。同じ人が二つの花を世話しても、出発点の花ごとに相手が一人なら条件を満たします。':
+  '花の世話役を最初に見つけ、その人の使う棚を次に見つけます。世話役が同じ花には、同じ棚を届けます。';
+ const expected=c.expected.map(describe).join('、');
+ if(p.done)addInlineCompletionReview(`${expected}。${reasons}`,status);
+ const act=action=>{
+  const next=[...history,action],value=replayRelation(kind,next);
+  if(!value){
+   const missing=c.expected.filter(pair=>!p.chosen.includes(pair)),extra=p.chosen.filter(pair=>!c.expected.includes(pair));
+   status.textContent=[...extra.map(pair=>{
+    const [i,j]=pair.split(':').map(Number);
+    return `${c.left[i]} → ${c.right[j]} は依頼の記録にありません。`;
+   }),...missing.map(pair=>`${describe(pair)} がまだつながっていません。`)].join(' ')+reasons;
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);relationLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='check')app.querySelector('#relation-status').focus();
+   else app.querySelector(`[data-relation-pair="${action.slice(5)}"]`)?.focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-relation-pair],#relation-check').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:`${expected}。${reasons}`,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-relation-pair]').forEach(button=>button.onclick=()=>act(`pair:${button.dataset.relationPair}`));app.querySelector('#relation-check')?.addEventListener('click',()=>act('check'));app.querySelector('#relation-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();relationLab(kind);app.querySelector('#relation-status').focus();});app.querySelector('#relation-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#relation-back').onclick=()=>show('garden');
 }
 function hashLab(kind){
