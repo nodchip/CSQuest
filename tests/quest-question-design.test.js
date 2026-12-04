@@ -214,6 +214,7 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
   'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing',
   'forge-link-and-load','archive-gate-states','observatory-feature-basis','observatory-learning-curves',
   'forge-memory-maintenance','forge-memory-recovery','valley-lock-orders','mountain-route-evidence',
+  'archive-common-work','archive-heap-work','garden-sampling-studio','harbor-scaling-tides',
   'garden-vision-access','garden-frame-works','garden-subspace-paths','garden-color-perception',
   'garden-path-graphs','garden-nullspace-lights','observatory-learned-features','observatory-soft-clusters',
   'valley-database-pipeline','valley-query-operators','valley-query-plans',
@@ -239,7 +240,7 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
    }
   }
  }
- assert.equal(scenarios,260);
+ assert.equal(scenarios,283);
 });
 
 test('花の分類方法を決める前に、同じ検証例での結果を読める',()=>{
