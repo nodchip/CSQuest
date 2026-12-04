@@ -4868,10 +4868,42 @@ function switchLab(kind){
  const resultText=p.results.map((r,i)=>kind==='compare'?`${cases[i].name}：2回で${r[2].count}回、3回で${r[3].count}回`:`${cases[i].name}：${r.count}回`).join('。 ');
  let body='';
  if(p.done)body=`<p>結果：${resultText}。</p><p>${kind==='compare'?'短い押下は3回の条件では見逃し、長い揺れは2回の条件では2回に分かれました。条件は目的や装置に合わせて決めます。':'信号の並びから押下の数を確かめました。'}</p><button id="switch-restart">もう一度試す</button>`;
- else if(p.scene===cases.length)body=`<p>結果：${resultText}。</p><p>どの条件がいつも最良でしょうか？</p><div class="actions"><button data-switch-action="answer:3">3回なら必ず最良</button><button data-switch-action="answer:depends">状況により選ぶ</button><button data-switch-action="answer:2">2回なら必ず最良</button></div>`;
+ else if(p.scene===cases.length)body=`<p>結果：${resultText}。</p><p>短い押下を取りこぼさず、長い揺れを二度数えないようにするには、2回と3回のうち一方をいつも選べますか？</p><div class="actions"><button data-switch-action="answer:3">3回なら必ず最良</button><button data-switch-action="answer:depends">状況により選ぶ</button><button data-switch-action="answer:2">2回なら必ず最良</button></div>`;
  else {const finished=s.index===task.samples.length;body=`<h3>${task.name}</h3><p>実際の操作：${task.physical}。この例の読み取り：${task.samples.join(' → ')}。</p>${kind==='compare'?`<p>試す条件：${p.threshold?`${p.threshold}回連続`:'まだ選んでいません'}。</p><div class="actions"><button data-switch-action="choose:3">3回連続を試す</button><button data-switch-action="choose:2">2回連続を試す</button></div><p>試した結果：${[2,3].map(n=>`${n}回：${p.observed[n]?`${p.observed[n].count}回の押下`:'未完了'}`).join('、')}。</p>`:''}<p>読み取った数：${s.index} / ${task.samples.length}。直近の値：${s.index?s.raw:'まだなし'}。${kind==='raw'?`0から1への変化：${s.count}回。`:`連続中の値：${s.candidate??'まだなし'}（${s.streak}回）。確定した状態：${s.stable}。確定した押下：${s.count}回。`}</p>${!finished?'<button data-switch-action="next">次の信号を読む</button>':kind==='compare'?'<p>最後まで読みました。もう一方の条件も試しましょう。</p>':`<p>この方法では押下が何回と数えられますか？</p><div class="actions">${[1,0,2].map(n=>`<button data-switch-action="answer:${n}">${n}回</button>`).join('')}</div>`}${kind==='compare'?'<button data-switch-action="check">両方の結果を確かめる</button>':''}<button data-switch-action="reset">この場面をやり直す</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','灯りのスイッチを一緒に調べよう。')}`,goal:`${kind==='compare'?'3つの場面で2回と3回の条件を比べる':'2つの場面で押下の数を確かめる'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>0は離された信号、1は押された信号です。機械の接点が揺れると、1回の押下でも値が何度か変わることがあります。各数字は決まった時点の読み取りです。最初は離された状態0です。</p>${kind==='raw'?'<p>この方法は、直前の読み取りが0で次が1なら押下を1回数えます。</p>':'<p>押したときの合図が一瞬ゆれても、1回の押下を何度も数えないようにします。</p><ul><li>同じ値が決めた回数続いたら、その値を確定します。</li><li>値が変わったら、続いた回数を1から数え直します。</li><li>確定した値が0から1に変わるたび、押下を1回数えます。押したままで値が1なら、もう1回とは数えません。</li></ul><p>指を離して0が確定すると、次の押下を受け付けられます。</p>'}<p>これは離散時刻の固定例です。実物の揺れ、押下と読み取りのタイミングや必要な待ち時間は装置ごとに異なります。</p>${body}${resultText?`<p>これまでの結果：${resultText}。</p>`:''}<p id="switch-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'信号と状態を確かめましょう。'}</p>${warning()}<p><button id="switch-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"switch-success",title:`${title}`,lesson:"一回のスイッチ操作の直後には、短時間にオンとオフが揺れることがあります。連続して同じ値を読めた場合に変化と認める方法で、余分な押下の検出を減らせます。",body:`<p>${resultText}。</p>${dialogue('akari','スイッチの動きを確かめてくれてありがとう！')}<button id="switch-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replaySwitch(kind,next);if(!value){const status=app.querySelector('#switch-status');status.textContent=p.scene===cases.length?'短い押下と長い揺れの両方の結果を比べましょう。':kind==='compare'?'条件を選んで最後まで読み、両方の結果を確かめましょう。':'最後まで読み、表示された押下の回数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);switchLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#switch-status').focus({preventScroll:true});};
+ const status=app.querySelector('#switch-status');
+ const compareReasons=[
+  '初めの1は1回で途切れます。2回と3回のどちらでもその1を数えず、後で1が3回続いたところだけを押下と数えました。',
+  'この押下は1が2回で終わります。2回を条件にすれば一度受け付けられますが、3回を待つと次の0が来て確定できません。',
+  '途中の0が2回続くので、2回を条件にすると一度離したと判断し、次の1を二度目と数えます。3回を条件にすると、この短い戻りでは状態を変えません。',
+ ];
+ const simpleReasons=kind==='raw'?
+  ['1回しか押していなくても、2番目と4番目で0から1に変わりました。この数え方は間の揺れも別の押下と受け取るので2回になります。','0から1になるのは2番目だけです。その後の1は押したままなので、何度読んでも押下は1回です。']:
+  [compareReasons[0],'1が2回続いたあと0に戻るため、3回続くという条件を満たしません。実際は一度押していても、この設定では0回になります。'];
+ const conclusion='2回なら短い押下を数えられますが、長く揺れた押下を二度数えます。3回なら長い揺れを無視できますが、短い押下を見逃します。押す長さと揺れの長さを見て条件を選びます。';
+ if(p.done)addInlineCompletionReview(kind==='compare'?conclusion:simpleReasons.at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replaySwitch(kind,next);
+  if(!value){
+   if(p.scene===cases.length)status.textContent=action==='answer:2'?
+    '2回の条件では短い押下を数えられますが、長く揺れる例は1回の押下を2回と数えました。':
+    '3回の条件では長い揺れを無視できますが、短い押下は1が2回で途切れるため見逃します。';
+   else if(kind==='compare')status.textContent=action==='next'?
+    'まだ条件を選んでいません。2回か3回を選ぶと、同じ読み取りの列を使って比べられます。':
+    `まだ${[2,3].filter(n=>!p.observed[n]).join('回、')}回の条件で最後まで読んでいません。未完了の条件を試すと結果を比べられます。`;
+   else status.textContent=`選んだ回数は${action.split(':')[1]}回です。${simpleReasons[p.scene]}`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);switchLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#switch-status').focus({preventScroll:true});
+  };
+  if(value.scene>p.scene&&!value.done){
+   app.querySelectorAll('[data-switch-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:kind==='compare'?compareReasons[p.scene]:simpleReasons[p.scene],anchor:status,label:'次の場面へ',advance});
+   button.id='switch-review-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-switch-action]').forEach(b=>b.onclick=()=>act(b.dataset.switchAction));app.querySelector('#switch-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();switchLab(kind);app.querySelector('#switch-status').focus({preventScroll:true});});app.querySelector('#switch-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#switch-back').onclick=()=>show('forge');
 }
 function ioLab(kind){
@@ -4879,16 +4911,80 @@ function ioLab(kind){
  const labels={poll:'装置の状態を確認する',work:'別の仕事を1枠進める',handle:'完成を受け付けて処理する',check:'この待ち方を確かめる'},modeName=x=>x==='poll'?'状態を見に行く':'完成の通知を受ける';
  const summary=p.results.map((r,i)=>`${modeName(kind==='compare'?['poll','interrupt'][i]:kind)}：${r.tick}枠中、別の仕事 ${r.work}枠、状態確認 ${r.polls}回`).join('。 ');
  let body='';if(p.done)body=`<p>確かめた結果：${summary}。</p><p>${kind==='compare'?'この決められた順番と費用では通知を使う例の方が別の仕事を多く進めました。別の条件では結果が変わります。':'装置の完成を受け取り、元の仕事を再開しました。'}</p><button id="io-restart">もう一度試す</button>`;
- else if(p.mode===null)body=`<p>${summary}。</p><p>この決められた順番・費用では、5枠で別の仕事を多く進めたのはどちらでしょう？</p><div class="actions"><button data-io-action="answer:poll">状態を見に行く例</button><button data-io-action="answer:interrupt">完成の通知を受ける例</button><button data-io-action="answer:equal">同じ</button></div>`;
- else {const options=['poll','handle','work','check'],shift=s.tick%options.length,order=[...options.slice(shift),...options.slice(0,shift)];body=`<p>試す方法：${modeName(p.mode)}。進んだ枠：${s.tick} / 5。別の仕事：${s.work}枠。状態確認：${s.polls}回。</p><p>模型の装置：${s.ready?'完成':'作業中'}。${p.mode==='poll'?`CPU の状態確認：${s.seen?'完成を確認済み':'まだ完成を確認していない'}。`:`通知：${s.pending?'届いて受付待ち':s.handled?'受付・処理済み':'まだなし'}。`}処理：${s.handled?'結果を受け取り済み':'まだ'}。</p><div class="actions">${order.map(x=>`<button data-io-action="${x}">${labels[x]}</button>`).join('')}</div>`;}
+ else if(p.mode===null)body=`<p>${summary}。</p><p>装置はどちらも3枠目の終わりに完成します。完成を受け取るまでの手間を含め、試した5枠ではどちらが別の仕事を多く進めましたか？</p><div class="actions"><button data-io-action="answer:poll">状態を見に行く例</button><button data-io-action="answer:interrupt">完成の通知を受ける例</button><button data-io-action="answer:equal">同じ</button></div>`;
+ else {const options=['poll','handle','work','check'],shift=s.tick%options.length,order=[...options.slice(shift),...options.slice(0,shift)];body=`<p>試す方法：${modeName(p.mode)}。進んだ枠：${s.tick} / 5。別の仕事：${s.work}枠。状態確認：${s.polls}回。</p><p>模型の装置：${s.ready?'完成':'作業中'}。${p.mode==='poll'?`計算係の状態確認：${s.seen?'完成を確認済み':'まだ完成を確認していない'}。`:`通知：${s.pending?'届いて受付待ち':s.handled?'受付・処理済み':'まだなし'}。`}処理：${s.handled?'結果を受け取り済み':'まだ'}。</p><div class="actions">${order.map(x=>`<button data-io-action="${x}">${labels[x]}</button>`).join('')}</div>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','装置が動く間の仕事を、一緒に調べよう。')}`,goal:`${kind==='compare'?'同じ条件で二つの待ち方を試して比べる':'装置の完成を受け取り、元の仕事へ戻る'}`,briefing:`<p>この模型では装置は3枠目の終わりに完成します。別の仕事、状態確認、完成の受付と処理はそれぞれ1枠を使い、全部で5枠を試します。</p><p>状態を見に行く方法では、確認の間に別の仕事もできます。通知の方法では完成時に知らせが受付待ちとなり、この例では次の一枠で計算係が知らせに応え、そのあと元の仕事に戻ります。図には装置の中の様子も出ます。計算係が完成に気づくには、見に行くか知らせを受け取る必要があります。</p><p>この固定の順番と費用の例は、実際の装置の通知条件や遅延、一般の性能を保証しません。</p>`,body:`${body}<p id="io-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'状態を見て選びましょう。'}</p>${warning()}<p><button id="io-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"io-success",title:`${title}`,lesson:"ポーリングではCPUなどの処理側が、装置の状態を繰り返し読みます。割り込みでは装置が処理側に完了を知らせるので、知らせが来るまで別の作業を進められます。",body:`<p>${kind==='compare'?'同じ条件の二つの進み方を比べました。':'装置の完成を受け取りました。'}</p>${dialogue('akari','待ち方を一緒に確かめてくれてありがとう！')}<button id="io-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayIo(kind,next);if(!value){const status=app.querySelector('#io-status'),expected=p.mode?ioSchedules[p.mode][s.tick]:'answer:interrupt';status.textContent=p.mode?`この例の次は「${labels[expected]}」です。装置と通知の状態を確かめましょう。`:'二つの例の別の仕事の枠を比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);ioLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#io-status');status.textContent=action==='check'?'この例を確かめました。':value.state.last+'。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#io-status');
+ const pollReason='状態を見に行く例では、5枠のうち状態確認に2枠、結果の受付に1枠かかりました。残った2枠で別の仕事をしました。';
+ const notifyReason='装置が完成を知らせるので、見に行く必要がありません。受付に1枠を使い、残った4枠で別の仕事をしました。';
+ if(p.done)addInlineCompletionReview(kind==='poll'?pollReason:kind==='interrupt'?notifyReason:
+  '通知を待つ例では、2回分の状態確認が不要になります。受付は同じ1枠なので、この順で試した5枠では別の仕事に使える時間が2枠から4枠に増えました。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayIo(kind,next);
+  if(!value){
+   if(!p.mode)status.textContent=action==='answer:equal'?
+    '装置が完成するのは同じ3枠目ですが、確認に使う枠が違います。別の仕事の記録は2枠と4枠です。':
+    '状態を見に行く例は確認に2枠を使ったため、別の仕事は2枠です。通知を受けるほうは確認が不要で4枠進めました。';
+   else if(action==='handle'&&!s.ready)status.textContent=p.mode==='poll'?
+    '装置は作業中で、まだ受け取る物がありません。まず状態を確認し、完成するまで別の仕事も続けます。':
+    '装置は作業中で、まだ受け取る物がありません。知らせが来るまで別の仕事を進めましょう。';
+   else if(action==='work'&&s.pending)status.textContent='通知が届いています。この模型では、受け付けて結果を受け取るまで別の仕事に戻りません。';
+   else if(action==='check')status.textContent=`まだ${s.tick}枠です。結果を受け取って5枠進めてから、別の仕事に使った枠を比べます。`;
+   else if(action==='poll'&&p.mode==='interrupt')status.textContent='この方法では装置が完成を知らせます。通知が来る前に確認に行くと、別の仕事に使える1枠が減ります。';
+   else status.textContent=`ここで「${labels[action]}」を選ぶと、比べるために決めた順番が変わります。この例の次は「${labels[ioSchedules[p.mode][s.tick]]}」です。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);ioLab(kind);
+   if(value.done)focusCompletionReview();
+   else {
+    const nextStatus=app.querySelector('#io-status');
+    nextStatus.textContent=action==='check'?'次の条件を比べましょう。':value.state.last+'。';
+    nextStatus.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-io-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:p.mode==='poll'?pollReason:notifyReason,anchor:status,label:'次の場面へ',advance});
+   button.id='io-review-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-io-action]').forEach(b=>b.onclick=()=>act(b.dataset.ioAction));app.querySelector('#io-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();ioLab(kind);app.querySelector('#io-status').focus({preventScroll:true});});app.querySelector('#io-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#io-back').onclick=()=>show('forge');
 }
 function cpuLab(kind){
  const key={basic:'cpuBasicHistory',branch:'cpuBranchHistory',data:'cpuDataHistory'}[kind],id=`forge-cpu-${kind}`,title={basic:'命令を読み動かす',branch:'条件で進む先を変える',data:'記憶の値を変えて試す'}[kind],history=state[key]??[],p=replayCpu(kind,history),cases=cpuCases[kind],task=cases[Math.min(p.scene,cases.length-1)],describe=ins=>({load:`${ins[1]}を値に入れる`,read:`番地${ins[1]}のデータを値に入れる`,add:`値に${ins[1]}を足す`,zero:`値が0なら番地${ins[1]}へ進む`,out:'値を表示して終了'})[ins[0]],summary=p.results.map((r,i)=>`${i+1}：${r.data===null?'命令の数':`データ${r.data}`} → 表示${r.output}。`).join(' ');
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','計算道具の中で、命令がどう動くか一緒に調べよう！')}`,goal:`${cases.length}つの手順を最後まで動かす`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>計算道具は次に読む命令の番地（PC）を覚えながら進みます。最初の番地と値は0です。</p><ul><li>命令を読むと、番地が1進みます。</li><li>命令の意味を確かめてから実行します。</li><li>条件が合い、別の番地へ進む命令なら、実行したときに番地が変わります。</li></ul><p>ここでは命令1つが1番地に収まり、数の大きさに上限はありません。</p>${p.done?'':`<h3>${p.scene+1}つ目の手順</h3><p>命令の記憶：</p><ol start="0">${task.program.map((ins,i)=>`<li>番地${i}：${describe(ins)}</li>`).join('')}</ol>${task.data!==null?`<p>番地4は命令ではなくデータ：${task.data}。</p>`:''}<p>PC：${p.pc}。現在の値：${p.acc}。取得した命令：${p.irAddress===null?'まだありません':`番地${p.irAddress}`}。解読：${p.phase==='execute'?describe(p.ir):'未解読または実行済み'}。表示：${p.output===null?'まだありません':p.output}。</p>${p.halted?`<p>手順が終了しました。表示は${p.output}です。</p><button data-cpu-action="next" class="primary">${p.scene+1===cases.length?'結果をまとめる':'次の手順へ'}</button>`:`<div class="actions"><button data-cpu-action="decode">命令を解読</button><button data-cpu-action="execute">命令を実行</button><button data-cpu-action="fetch">命令を取得</button></div>`}`}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="cpu-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'取得から始めましょう。'}</p>${p.done?'<p>命令とデータを使う固定の模型で、実際の CPU の命令形式や割り込みは扱っていません。</p><button id="cpu-restart">もう一度試す</button>':''}${warning()}<p><button id="cpu-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cpu-success",title:`${title}`,lesson:"CPU は命令を読み取り、命令に応じてレジスタやメモリを更新します。分岐する場合は、条件を調べて次に読む命令の位置を決めます。",body:`<p>${summary}</p>${dialogue('akari','命令の動きを確かめてくれてありがとう！')}<button id="cpu-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayCpu(kind,next);if(!value){const status=app.querySelector('#cpu-status');status.textContent='命令を取得してから解読し、それから実行しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);cpuLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#cpu-status');status.textContent=action==='next'?'次の手順を試しましょう。':value.last;status.focus({preventScroll:true});}};
+ function roundReason(index){
+  const trial=cases[index],first=trial.program[0][1],second=trial.program[kind==='branch'?2:1][1];
+  if(kind==='basic')return `番地0で${first}を入れ、番地1で${second}を足しました。番地2で結果を表示するので、画面には${first+second}が出ます。`;
+  if(kind==='data')return `命令は同じでも、番地4から読んだ値は${trial.data}です。その値に${second}を足すため、画面には${trial.data+second}が出ます。`;
+  return trial.data===0?
+   '番地4のデータが0なので、分岐する命令は次の番地を3に変えます。番地2の足し算を飛ばし、0が表示されます。':
+   '番地4のデータが3なので0ではありません。分岐せず番地2へ進み、2を足してから5を表示します。';
+ }
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','計算道具の中で、命令がどう動くか一緒に調べよう！')}`,goal:`${cases.length}つの手順を最後まで動かす`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>計算道具は次に読む命令の番地（PC）を覚えながら進みます。最初の番地と値は0です。</p><ul><li>命令を読むと、番地が1進みます。</li><li>命令の意味を確かめてから実行します。</li><li>条件が合い、別の番地へ進む命令なら、実行したときに番地が変わります。</li></ul><p>ここでは命令1つが1番地に収まり、数の大きさに上限はありません。</p>${p.done?'':`<h3>${p.scene+1}つ目の手順</h3><p>命令の記憶：</p><ol start="0">${task.program.map((ins,i)=>`<li>番地${i}：${describe(ins)}</li>`).join('')}</ol>${task.data!==null?`<p>番地4は命令ではなくデータ：${task.data}。</p>`:''}<p>PC：${p.pc}。現在の値：${p.acc}。取得した命令：${p.irAddress===null?'まだありません':`番地${p.irAddress}`}。解読：${p.phase==='execute'?describe(p.ir):'未解読または実行済み'}。表示：${p.output===null?'まだありません':p.output}。</p>${p.halted?`<p>手順が終了しました。表示は${p.output}です。</p><p>${roundReason(p.scene)}</p><button data-cpu-action="next" class="primary">${p.scene+1===cases.length?'結果をまとめる':'次の手順へ'}</button>`:`<div class="actions"><button data-cpu-action="decode">命令を解読</button><button data-cpu-action="execute">命令を実行</button><button data-cpu-action="fetch">命令を取得</button></div>`}`}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="cpu-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'取得から始めましょう。'}</p>${p.done?'<p>命令とデータを使う固定の模型で、実際の CPU の命令形式や割り込みは扱っていません。</p><button id="cpu-restart">もう一度試す</button>':''}${warning()}<p><button id="cpu-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cpu-success",title:`${title}`,lesson:"CPU は命令を読み取り、命令に応じてレジスタやメモリを更新します。分岐する場合は、条件を調べて次に読む命令の位置を決めます。",body:`<p>${summary}</p>${dialogue('akari','命令の動きを確かめてくれてありがとう！')}<button id="cpu-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#cpu-status');
+ if(p.done)addInlineCompletionReview(kind==='basic'?
+  '3に2を足す手順も、1に4を足す手順も、値を入れてから足します。使った命令の数値が違っても、どちらも表示の時点で値が5になっています。':
+  kind==='data'?'番地4の値が1か4かだけが違います。同じ命令でどちらにも2を足すため、表示は3と6になります。':
+   '値が0なら番地2の足し算を飛ばして0が出ます。値が3なら足し算を通るので5が出ます。同じ命令でも、データによって次に読む番地が変わります。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayCpu(kind,next);
+  if(!value){
+   status.textContent=p.phase==='fetch'?
+    `これから番地${p.pc}の命令を取得します。まだ今回の命令を読んでいないので、解読したり実行したりできません。`:
+    p.phase==='decode'?`番地${p.irAddress}から札を取得しました。内容を解読してから実行するので、ここで別の札を読み直す必要はありません。`:
+     `番地${p.irAddress}の命令は「${describe(p.ir)}」です。この命令を実行してから、次の番地へ進みます。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);cpuLab(kind);
+  if(value.done)focusCompletionReview();
+  else if(value.halted)focusCompletionReview(app.querySelector('[data-cpu-action="next"]'));
+  else {
+   const nextStatus=app.querySelector('#cpu-status');
+   nextStatus.textContent=action==='next'?'次の手順を試しましょう。':value.last;
+   nextStatus.focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-cpu-action]').forEach(button=>button.onclick=()=>act(button.dataset.cpuAction));app.querySelector('#cpu-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();cpuLab(kind);app.querySelector('#cpu-status').focus();});app.querySelector('#cpu-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#cpu-back').onclick=()=>show('forge');
 }
 function matrixProductShapeLab(){
