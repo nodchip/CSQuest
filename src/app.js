@@ -5697,8 +5697,30 @@ function shelfResizeLab(kind){
 }
 function quickStonesLab(kind){
  const key={first:'quickStonesFirstHistory',middle:'quickStonesMiddleHistory',duplicates:'quickStonesDuplicatesHistory'}[kind],id=`archive-quickstones-${kind}`,title={first:'先頭を基準に分ける',middle:'中央を基準に分ける',duplicates:'同じ数の魔石を分ける'}[kind],history=state[key]??[],p=replayQuickStones(kind,history),s=p.trial,j=s.job,list=a=>a.length?a.join('、'):'なし',start=kind==='duplicates'?'4、2、4、1、3、4、5':'1、2、3、4、5、6、7';
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','魔石を基準と比べて、順番に分けよう。')}`,goal:`すべての魔石を小さい順に並べる`,body:`<p>最初の列は ${start}。${kind==='middle'?'各まとまりの中央（偶数枚なら中央の右）':'各まとまりの先頭'}を基準にし、残りを小さい・同じ・大きいに分けます。分け終わったら小さい組、次に大きい組も同じ方法で分けます。0個や1個の組はそのままです。</p><p>比較回数は、基準自身を除く各札と基準の比較を1回とし、同じ場合も数えます。最初の分割だけでなく、後の組の分割も通算します。この固定例の回数は一般の計算量や実際の時間を示しません。</p><p>今の列：${list(s.array)}。比較 ${s.comparisons} 回。</p>${j?`<p>今分ける組：${list(s.array.slice(j.lo,j.hi))}。基準：${j.pivot}。次の魔石：${j.rest[j.index]}。</p><p>小さい組：${list(j.less)}／同じ組：${list(j.equal)}／大きい組：${list(j.greater)}。</p><div class="actions"><button data-quickstones-action="less">小さい組へ</button><button data-quickstones-action="equal">同じ組へ</button><button data-quickstones-action="greater">大きい組へ</button><button data-quickstones-action="reset">最初から</button></div>`:p.done?`<p>並び終わりました。${list(s.array)}。比較は全体で ${s.comparisons} 回です。</p><button id="quickstones-restart">もう一度試す</button>`:`<p>すべての組を分け終わりました。並びを確かめましょう。</p><button data-quickstones-action="check">並びを確かめる</button><button data-quickstones-action="reset">最初から</button>`}<p id="quickstones-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'次の魔石と基準を比べましょう。'}</p>${warning()}<p><button id="quickstones-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"quickstones-success",title:`${title}`,lesson:"クイックソートでは、基準値を選んで要素を分け、分けた範囲ごとに同じ処理を行います。小さい範囲から順に整うと、全体も整列します。",body:`<p>${list(s.array)} の順に並びました。比較は全体で ${s.comparisons} 回です。</p>${dialogue('aoi','分けながら並べてくれてありがとう！')}<button id="quickstones-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-quickstones-action]:not([data-quickstones-action="reset"])')??app.querySelector('#quickstones-status');const act=action=>{const v=replayQuickStones(kind,[...history,action]);if(!v){const status=app.querySelector('#quickstones-status');status.textContent='次の魔石と基準の大小を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);quickStonesLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','魔石を基準と比べて、順番に分けよう。')}`,goal:`すべての魔石を小さい順に並べる`,body:`<p>最初の列は ${start}。${kind==='middle'?'各まとまりの中央（偶数枚なら中央の右）':'各まとまりの先頭'}を基準にし、残りを小さい・同じ・大きいに分けます。分け終わったら小さい組、次に大きい組も同じ方法で分けます。0個や1個の組はそのままです。</p><p>比較回数は、基準自身を除く各札と基準の比較を1回とし、同じ場合も数えます。最初の分割だけでなく、後の組の分割も通算します。この固定例の回数は一般の計算量や実際の時間を示しません。</p><p>今の列：${list(s.array)}。比較 ${s.comparisons} 回。</p>${j?`<p>今分ける組：${list(s.array.slice(j.lo,j.hi))}。基準：${j.pivot}。次の魔石：${j.rest[j.index]}。この魔石は基準より小さい、同じ、大きいのどれですか？</p><p>小さい組：${list(j.less)}／同じ組：${list(j.equal)}／大きい組：${list(j.greater)}。</p><div class="actions"><button data-quickstones-action="less">小さい組へ</button><button data-quickstones-action="equal">同じ組へ</button><button data-quickstones-action="greater">大きい組へ</button><button data-quickstones-action="reset">最初から</button></div>`:p.done?`<p>並び終わりました。${list(s.array)}。比較は全体で ${s.comparisons} 回です。</p><button id="quickstones-restart">もう一度試す</button>`:`<p>すべての組を分け終わりました。並びを確かめましょう。</p><button data-quickstones-action="check">並びを確かめる</button><button data-quickstones-action="reset">最初から</button>`}<p id="quickstones-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'次の魔石と基準を比べましょう。'}</p>${warning()}<p><button id="quickstones-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"quickstones-success",title:`${title}`,lesson:"クイックソートでは、基準値を選んで要素を分け、分けた範囲ごとに同じ処理を行います。小さい範囲から順に整うと、全体も整列します。",body:`<p>${list(s.array)} の順に並びました。比較は全体で ${s.comparisons} 回です。</p>${dialogue('aoi','分けながら並べてくれてありがとう！')}<button id="quickstones-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#quickstones-status');
+ const first=()=>app.querySelector('[data-quickstones-action]:not([data-quickstones-action="reset"])')??app.querySelector('#quickstones-status');
+ const reason={
+  first:'最初の石が最小なので、分けるたびに残りすべてが大きい組に入ります。この並びでは6回、5回と1回ずつ減り、合計21回比べました。',
+  middle:'中央の4を基準にすると、最初の6回で左右3個ずつに分かれます。左右の組はそれぞれ2回で分けられるので、合計10回です。',
+  duplicates:'最初の基準4と同じ石はまとめて残すので、3個の4を後の組で比べ直しません。残った小さい組で2回だけ比べ、合計8回になりました。',
+ }[kind];
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],v=replayQuickStones(kind,next);
+  if(!v){
+   const nextStone=j?.rest[j.index];
+   const groups={less:'小さい組',equal:'同じ組',greater:'大きい組'};
+   if(nextStone!==undefined){
+    const relation=nextStone<j.pivot?'less':nextStone===j.pivot?'equal':'greater';
+    const sign={less:'より小さい',equal:'と同じ',greater:'より大きい'}[relation];
+    status.textContent=`魔石${nextStone}は基準${j.pivot}${sign}ので、${groups[relation]}に入ります。${groups[action]}に入れると基準との大小の順を守れません。`;
+   }else status.textContent='すべての魔石を分け終わっています。並んだ順を確かめましょう。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);quickStonesLab(kind);
+  if(v.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-quickstones-action]').forEach(b=>b.onclick=()=>act(b.dataset.quickstonesAction));app.querySelector('#quickstones-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();quickStonesLab(kind);first().focus({preventScroll:true});});app.querySelector('#quickstones-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#quickstones-status').focus({preventScroll:true});});app.querySelector('#quickstones-back').onclick=()=>show('mid-archive');
 }
 function bayesScrollsLab(kind){
