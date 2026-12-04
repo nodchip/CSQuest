@@ -6304,7 +6304,35 @@ function oneBoxLab(kind){
  const key={empty:'oneBoxEmptyHistory',full:'oneBoxFullHistory',deliver:'oneBoxDeliverHistory'}[kind],id=`harbor-onebox-${kind}`,title={empty:'空の箱で受け手を待たせる',full:'満杯の箱で送り手を待たせる',deliver:'二つの巻物を届ける'}[kind],goal={empty:'受け手を待たせ、到着の印で再開する',full:'送り手を待たせ、空きの印で再開する',deliver:'月と星の巻物をこの順に届ける'}[kind],history=state[key]??[],p=replayOneBox(kind,history),s=p.state;
  const description=(who,a)=>a.index===2?'仕事を完了':a.blocked?'印を待っている':a.phase==='wait'?`${who==='producer'?'空き':'到着'}の印を受け取る`:a.phase==='work'?who==='producer'?'巻物を入れる':'巻物を受け取る':`${who==='producer'?'到着':'空き'}の印を渡す`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','一つ箱で、順番に巻物を届けよう。')}`,goal:`${goal}`,briefing:`<p>月の巻物と星の巻物を、この順に届けます。受け渡しの箱には巻物が1本しか入りません。</p><ul><li>送り手は「空きの印」を受け取ってから巻物を入れ、「到着の印」を渡します。</li><li>受け手は「到着の印」を受け取ってから巻物を取り出し、「空きの印」を渡します。</li></ul><p>箱は初めは空です。空きの印は1つ、到着の印はありません。</p><p>ボタンを押すたびに、送り手か受け手を一手ずつ進めます。必要な印がなければ、相手がその印を渡すまで待ちます。印を受け取れば、次の作業から再開できます。</p>`,body:`<p>箱：${s.buffer??'空'}。空きの印 ${s.empty}、到着の印 ${s.full}。受け取った巻物：${s.received.join('、')||'なし'}。</p><p>送り手：${description('producer',s.producer)}。受け手：${description('consumer',s.consumer)}。</p><p>${s.message}</p>${p.resumedConsumer?'<p>受け手の待機と再開を確認しました。</p>':''}${p.resumedProducer?'<p>送り手の待機と再開を確認しました。</p>':''}${p.done?`<p>${kind==='empty'?'受け手は到着の印を待ち、送り手が印を渡すと再開しました。':kind==='full'?'送り手は空きの印を待ち、受け手が印を渡すと再開しました。':'月・星の順に届け、箱は空になりました。'}</p><button id="onebox-restart">もう一度試す</button>`:`<div class="actions"><button data-onebox-action="producer" ${s.producer.blocked||s.producer.index===2?'disabled':''}>送り手を進める</button><button data-onebox-action="consumer" ${s.consumer.blocked||s.consumer.index===2?'disabled':''}>受け手を進める</button><button data-onebox-action="check">目標を確かめる</button><button data-onebox-action="reset">最初から</button></div>`}<p id="onebox-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'一人ずつ進め、印と箱を確かめましょう。'}</p>${warning()}<p><button id="onebox-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"onebox-success",title:`${title}`,lesson:"共有する資源を一度に一人だけが操作できるようにすると、同じ値を同時に読んで他の更新を上書きする事故を防げます。操作の前後で許可を取る時点と返す時点が重要です。この例では、空きと到着を数えるセマフォで許可を管理します。許可がなければ待ち、相手が許可を返すと待っている一人が続きを行えます。複数人が待つ場合の順番は、この例では扱いません。",body:`<p>${goal}ことができました。</p>${dialogue('ren','巻物を渡してくれてありがとう！')}<button id="onebox-finish" class="primary">結果を見る</button>`})}`:''}`});
- const focusNext=(v,action)=>{const s=v.state,other=action==='producer'?'consumer':'producer',preferred=s[other]?.phase==='work'&&!s[other].blocked?other:action;if(['producer','consumer'].includes(preferred)&&!s[preferred].blocked&&s[preferred].index<2)return app.querySelector(`[data-onebox-action="${preferred}"]`);return app.querySelector('[data-onebox-action]:not(:disabled):not([data-onebox-action="reset"])')??app.querySelector('#onebox-status');};const act=action=>{const v=replayOneBox(kind,[...history,action]);if(!v){const status=app.querySelector('#onebox-status');status.textContent='印・待機・目標を確かめ、進められる人を選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);oneBoxLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else focusNext(v,action).focus({preventScroll:true});};
+ const status=app.querySelector('#onebox-status');
+ const reasons={
+  empty:'箱は空だったので、受け手は到着の印を取れませんでした。送り手が巻物を入れてから到着の印を渡すと、受け手は中身のある箱から取り出せます。',
+  full:'箱に月の巻物が入っている間は、送り手に空きの印がありません。受け手が月を取り出し、空きの印を渡してから星を入れるので、月を上書きせずに済みます。',
+  deliver:'到着の印を受けた後だけ取り出し、空きの印を受けた後だけ入れます。そのため一つの箱でも、月を取り出してから星を入れ、入れた順に両方を届けられます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const focusNext=(v,action)=>{
+  const s=v.state,other=action==='producer'?'consumer':'producer';
+  const preferred=s[other]?.phase==='work'&&!s[other].blocked?other:action;
+  if(['producer','consumer'].includes(preferred)&&!s[preferred].blocked&&s[preferred].index<2)return app.querySelector(`[data-onebox-action="${preferred}"]`);
+  return app.querySelector('[data-onebox-action]:not(:disabled):not([data-onebox-action="reset"])')??app.querySelector('#onebox-status');
+ };
+ const act=action=>{
+  const next=[...history,action],v=replayOneBox(kind,next);
+  if(!v){
+   status.textContent=kind==='empty'?(p.seenConsumer?
+    '受け手は到着の印を待ちました。送り手が巻物を入れた後に印を渡すと再開できます。':
+    '受け手が到着の印を待ったことはまだ記録されていません。箱が空の状態で受け手を進めてください。'):
+    kind==='full'?(p.seenProducer?
+     '送り手は空きの印を待ちました。受け手が月の巻物を取り出し、空きの印を送り手に渡すと再開できます。':
+     '送り手が空きの印を待ったことはまだ記録されていません。月の巻物が箱に入っている間に、送り手を次の巻物へ進めてください。'):
+    s.received.length===2?'二本とも届きました。最後に受け手から空きの印を返して、箱を次の仕事に使えるようにします。':
+    `受け取ったのは${s.received.length}本です。箱の巻物や印を確かめ、${s.received.length?'星':'月と星'}の巻物を届けてください。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);oneBoxLab(kind);
+  if(v.done)focusCompletionReview();else focusNext(v,action).focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-onebox-action]').forEach(b=>b.onclick=()=>act(b.dataset.oneboxAction));app.querySelector('#onebox-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();oneBoxLab(kind);app.querySelector('[data-onebox-action="producer"]').focus({preventScroll:true});});app.querySelector('#onebox-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#onebox-status').focus({preventScroll:true});});app.querySelector('#onebox-back').onclick=()=>show('harbor');
 }
 function conditionLab(kind){
@@ -6313,7 +6341,39 @@ function conditionLab(kind){
  const person=x=>({A:'アオ',B:'ビー',P:'届け役'}[x]??'なし'),next=conditionScripts[kind][p.step],actor=next?.split(':')[1]??'P',choices=Object.keys(labels).filter(a=>actor==='P'?(a.endsWith(':P')||a==='put'||a==='broadcast'):a.endsWith(`:${actor}`)),shift=p.step%choices.length,ordered=[...choices.slice(shift),...choices.slice(0,shift)];
  const goal=kind==='wait'?'アオが空の箱で待ち、届いた品を受け取る':kind==='notify'?'二人を起こし、先に取られた後の箱を調べて待つ':'二人が順に品を受け取る';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','箱を待つ人と届ける人が、同じ鍵で安全に動けるか調べよう。')}`,goal:`${goal}`,body:`<p>進み具合：${p.step} / ${p.total}</p><p>箱の中身を調べたり変えたりする人は、同じ鍵を持ちます。空なら、鍵の解放と待機を一体の操作として行います。この模型では届け役は鍵を取り、品を入れて待つ人全員に知らせてから鍵を返します。通知するとき必ず鍵を持つ必要がある、という意味ではありません。</p><p>知らせは品の予約ではありません。知らせを受けた人は鍵を取り直してから箱の中を再確認し、空なら再び待ちます。実際には知らせがなくても待機から戻る場合があります。ここでは指定された順の一例を調べます。</p><p>品：${s.items}個。鍵：${person(s.lock)}。待機中：${s.waiting.map(person).join('、')||'なし'}。知らせを受け鍵を待つ人：${s.ready.map(person).join('、')||'なし'}。受け取った人：${s.taken.map(person).join('、')||'なし'}。</p><p id="condition-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':`この場面では${person(actor)}が動きます。状態を見て次の操作を選びましょう。`}</p>${p.done?`<p>${kind==='notify'?'ビーは鍵を取り直したとき箱が空なので、鍵を放して再び待ちました。':kind==='recheck'?'ビーは空を再確認して待ち直し、次に届いた品を受け取りました。':'アオは鍵を放して待ち、品が届いてから鍵を取り直して受け取りました。'}</p><button id="condition-restart">もう一度試す</button>`:`<div class="actions">${ordered.map(a=>`<button data-condition-action="${a}">${labels[a]}</button>`).join('')}</div>`}${warning()}<p><button id="condition-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"condition-success",title:`${title}`,lesson:"条件が満たされるのを待つ処理は、通知を受けた後に実際の条件を確かめます。その間に別の処理が共有状態を変えることがあるためです。",body:`<p>鍵の再取得と箱の状態を確かめました。</p>${dialogue('ren','一緒に順番を確かめてくれてありがとう！')}<button id="condition-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayCondition(kind,next);if(!value){const status=app.querySelector('#condition-status');status.textContent=`この順番では、次に「${labels[conditionScripts[kind][p.step]]}」を試しましょう。鍵と箱の状態も確かめてください。`;status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);conditionLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#condition-status');status.textContent=`${labels[action]}。次の操作を選びましょう。`;status.focus({preventScroll:true});}};
+ const status=app.querySelector('#condition-status');
+ if(p.done)addInlineCompletionReview({
+  wait:'アオが鍵を放して待ったので、届け役が鍵を取って品を入れられます。知らせが届いた後で鍵を取り直し、品があると確かめたので受け取れました。',
+  notify:'同じ知らせを受けても、品は一つです。アオが先に取った後でビーが鍵を取ると箱は空なので、前の知らせを頼りに取らず待ち直します。',
+  recheck:'ビーが鍵を取り直した時点では、アオが一つ目の品を取っていました。空だと調べて鍵を放したため、届け役が二つ目を入れ、ビーは次に箱を開けたときに受け取れます。',
+ }[kind],status);
+ const act=action=>{
+  const historyAfter=[...history,action],value=replayCondition(kind,historyAfter);
+  if(!value){
+   const [op]=action.split(':'),[step]=next.split(':');
+   const name=person(actor),expected=labels[next];
+   if(op!=='lock'&&s.lock!==actor)status.textContent=`${name}はまだ鍵を持っていません。箱に触ったり中身を調べたりする前に、${expected}の操作に進みます。`;
+   else if((op==='full'&&!s.items)||(op==='empty'&&s.items))status.textContent=`今の箱には品が${s.items}個あります。箱に合う「${expected}」を選びます。`;
+   else if(op==='take'&&s.checked!=='full')status.textContent='知らせは品の予約ではありません。鍵を取った後、箱を調べて品がある場合だけ取れます。';
+   else if(op==='wait'&&s.checked!=='empty')status.textContent='待つのは、鍵を持って箱を確かめ、空だった場合です。中身を確かめてから判断します。';
+   else if(step==='put')status.textContent='この場面ではまず品を入れてから知らせます。品を入れずに知らせても、目を覚ました人が受け取る品はありません。';
+   else if(step==='broadcast')status.textContent='品を入れましたが、待っている人はまだ知りません。この場面では先に知らせを送り、その後で鍵を返します。';
+   else if(step==='unlock')status.textContent=`${name}がまだ鍵を持っています。次の人が箱を調べるには、先に鍵を返す必要があります。`;
+   else status.textContent=`この場面で次に観察するのは「${expected}」です。箱に品が${s.items}個あり、鍵を持っているのは${person(s.lock)}です。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:historyAfter},value.done);conditionLab(kind);
+  if(value.done)focusCompletionReview();
+  else {
+   const [op]=action.split(':');
+   const consequence=op==='wait'?'鍵が空いたので、届け役やほかの人が取れます。':
+    op==='broadcast'?'待っていた人は起きます。箱を見るには、届け役が返す鍵を取り直す必要があります。':
+    op==='take'?'箱が空になりました。あとから鍵を取った人は、中身を調べ直します。':'';
+   const nextStatus=app.querySelector('#condition-status');
+   if(consequence)nextStatus.textContent=consequence;
+   nextStatus.focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-condition-action]').forEach(b=>b.onclick=()=>act(b.dataset.conditionAction));app.querySelector('#condition-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();conditionLab(kind);app.querySelector('#condition-status').focus({preventScroll:true});});app.querySelector('#condition-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#condition-back').onclick=()=>show('harbor');
 }
 function cooperationLab(place){
@@ -6344,7 +6404,51 @@ function cooperationLab(place){
  }
  const summary=join?'':p.results.map((r,i)=>`${i+1}つ目：共有札 ${r.shared}`).join('、');
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren',join?'森と港の知らせを一緒に送るんだ。準備がそろったか確かめよう。':locked?'今度は二人が同じ鍵を使って、荷数を守れるか試そう。':'二人で荷物を数えたら、札の数が合わないことがあるんだ。順番を調べよう。')}`,goal:`${join?'必要な作業がすべて終わってから知らせを送る':locked?'鍵を使い二組の更新を残す':'三つの順番で荷数を確かめる'}`,body:`<p>進み具合：${p.scene} / ${total}</p><p id="coop-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'作業の状態を見て選びましょう。'}</p>${summary?`<p>これまでの結果：${summary}。</p>`:''}${body}${p.done?'<button id="coop-restart">もう一度試す</button>':''}${warning()}<p><button id="coop-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"coop-success",title:`${title}`,lesson:"複数の処理が共有する記録を更新するときは、途中で他の更新が割り込まないようにします。また、必要な作業がすべて終わったことを確かめてから次へ進めます。",body:`<p>${join?'すべての作業を待って知らせを送りました。':`最後の共有札：${p.results.at(-1).shared}。`}</p>${dialogue('ren','順番を一緒に確かめてくれてありがとう！')}${dialogue('nono','二人の作業を合わせるには、気をつけることがあるんだね。')}<button id="coop-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=join?replayJoin(next):replayCount(next,locked);if(!value){const status=app.querySelector('#coop-status');if(join){const jobs=joinCases[p.scene]?['A','B']:Object.keys(joinTaskNames);const missing=jobs.filter(id=>!p.ready.includes(id)).map(id=>joinTaskNames[id]);status.textContent=action==='plan:forest'?'森が最初に終わると、港や灯台の結果がそろいません。':action==='plan:count'?'森からの完了の知らせが3回届いても、港と灯台は終わったとは限りません。':`まだ${missing.join('と')}の準備が終わっていません。`; }else if(action==='check'){const end=locked?5:3;status.textContent=['A','B'].every(id=>p.state.people[id].step===end)?`共有札は${p.state.shared}です。目標と違うので、この場面を最初から試せます。`:'二人の作業が終わってから、共有札を確かめましょう。';}else status.textContent='鍵を持つ人が返すまで、もう一人は鍵を取れません。';status.focus();return;}recordQuestProgress(place,{[key]:next},value.done);cooperationLab(place);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#coop-status');if(join&&(action==='send'||action==='plan:all')){app.querySelector('#coop-join-stage').focus();return;}if(action==='check'||action==='send')status.textContent='できました。次の場面を確かめましょう。';else if(action==='reset')status.textContent='この場面を最初に戻しました。';else if(join)status.textContent=`${joinTaskNames[action]}の準備が終わりました。`;else{const e=value.state.events.at(-1);status.textContent=`${e.person==='A'?'アオ':'ビー'}が${e.description}。共有札は${e.shared}です。`;}status.focus();}};
+ const status=app.querySelector('#coop-status');
+ const person=id=>id==='A'?'アオ':'ビー';
+ if(p.done)addInlineCompletionReview(join?
+  '完了の知らせは同じ場所から届き直すことがあります。回数ではなく森・港・灯台を一つずつ確認すると、順番が違っても、全員の結果がそろってから送れます。':
+  locked?'読む前から書き終えるまで同じ鍵を持つので、二人目は一人目の更新を読んでから1を足します。最初が5なら先に6、次に7となり、二人の更新が残ります。':
+   '二人が同じ古い数を読んでから書くと、同じ数を二回書くので1回の更新が消えます。先の人が書いた後の数を次の人が読む順なら、1ずつの増加が両方残ります。',status);
+ const act=action=>{
+  const next=[...history,action],value=join?replayJoin(next):replayCount(next,locked);
+  if(!value){
+   if(join){
+    const jobs=joinCases[p.scene]?['A','B']:Object.keys(joinTaskNames);
+    const missing=jobs.filter(id=>!p.ready.includes(id)).map(id=>joinTaskNames[id]);
+    status.textContent=action==='plan:forest'?'森が最初に終わると、港や灯台の結果がそろいません。':action==='plan:count'?
+     '森からの完了の知らせが3回届いても、港と灯台は終わったとは限りません。':`まだ${missing.join('と')}の準備が終わっていません。その結果を待ってから送ります。`;
+   }else if(action==='check'){
+    const task=(locked?lockCases:countCases)[p.scene],s=p.state,end=locked?5:3;
+    const unfinished=['A','B'].filter(id=>s.people[id].step<end).map(person);
+    status.textContent=unfinished.length?`まだ${unfinished.join('と')}の作業が残っています。二人が終えた時点の荷数を確かめます。`:
+     `目標は${task.target}ですが、今は${s.shared}です。${task.target-task.start===2?'両方の更新を残すには、二人目が一人目の書いた数を読める順にします。':'更新が一つ消える例にするには、二人が最初の数を読んでから書き戻します。'}`;
+   }else status.textContent=`${person(p.state.owner)}が鍵を持っています。その人が更新を書き終えて鍵を返すまでは、${person(action)}は鍵を取れません。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(place,{[key]:next},value.done);cooperationLab(place);
+   if(value.done){focusCompletionReview();return;}
+   if(join&&(action==='send'||action==='plan:all')){app.querySelector('#coop-join-stage').focus();return;}
+   const nextStatus=app.querySelector('#coop-status');
+   if(action==='reset')nextStatus.textContent='この場面を最初に戻しました。';
+   else if(join)nextStatus.textContent=`${joinTaskNames[action]}の準備が終わりました。`;
+   else if(action!=='check'){
+    const e=value.state.events.at(-1);
+    nextStatus.textContent=`${person(e.person)}が${e.description}。共有札は${e.shared}です。`;
+   }
+   nextStatus.focus({preventScroll:true});
+  };
+  if(!value.done&&(action==='send'||action==='plan:all'||action==='check')){
+   const reason=join?(action==='plan:all'?'同じ完了が何回届いても、場所ごとに一つずつ確認します。これで一つの知らせの再送を別の完了と取り違えません。':
+    '森と港の両方の結果がそろいました。先に終わった場所がどちらでも、待ってから送れば両方の結果を渡せます。'):
+     !locked&&p.scene===0?'二人が同じ数を読んだので、どちらも1を足した同じ値を書きました。後の書き込みで先の更新が消え、共有札は1のままです。':
+      `先の人が書いた値を後の人が読んで1を足したので、二人分の増加が残り、共有札は${p.state.shared}になりました。`;
+   app.querySelectorAll('[data-coop]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='coop-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-coop]').forEach(b=>b.onclick=()=>act(b.dataset.coop));app.querySelector('#coop-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();cooperationLab(place);app.querySelector('#coop-status').focus();});const dialog=app.querySelector('#success-dialog');if(join)dialog?.addEventListener('close',()=>app.querySelector('#coop-join-stage').focus());app.querySelector('#coop-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#coop-back').onclick=()=>show('harbor');
 }
 function resampleLab(){
