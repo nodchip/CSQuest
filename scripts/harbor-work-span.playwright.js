@@ -27,7 +27,17 @@ async page=>{
    const quest=p.getByRole('button',{name:/港の灯りの計算を二人で分ける/});
    const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
    const pick=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["直接渡すのは","二つの答えがそろいます","7刻はかかります","8刻から7刻","二人とも7刻"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>p.locator('#harbor-work-span-trial').click();
    const report=p.locator('#harbor-work-span-trial-results');
    const mustShow=async phrase=>{
@@ -37,6 +47,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='dependency diagram';
    await pick([1,2,3,4]);await trial();await mustShow('A・C・D が始まらないまま');
+   if(!(await report.innerText()).includes("輪ができ、三つの作業は進めません"))throw Error('choice-specific explanation missing');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('cycle accepted');
    await choice(2).focus();await p.keyboard.press('Space');await trial();
@@ -58,6 +69,8 @@ async page=>{
    await mustShow('二人いても 8 刻');await mustShow('仕事が終わるまで 7 刻');await check();
    await choice(0).click();await trial();await mustShow('12 刻で終わります');await check();
    await choice(0).click();await answer(1);
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    const dialog=p.locator('#success-dialog');
    if(!(await dialog.innerText()).includes('スパン'))throw Error('lesson missing');
    stage='ending';

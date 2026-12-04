@@ -20,7 +20,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["Mに着いた時点","同じ文字でしか","区切りを過ぎた場所でc","先にb、次にa"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=p.locator('#archive-mirror-rules-trial');
    const report=p.locator('#archive-mirror-rules-trial-results');
    const quest=p.getByRole('button',{name:/鏡合わせの門の決まりを札に書き直す/});
@@ -37,6 +47,7 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([2]);await trial.focus();await p.keyboard.press('Space');
    if(!(await report.innerText()).includes('選んだ札が P/P のとき、空の列は門を通る。'))throw Error('wrong start empty-word witness missing');
+   if(!(await report.innerText()).includes("区切りを読んでPからMを通りR"))throw Error('choice-specific explanation missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await choose([2,0]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('門の始まりと終わりを試す'))throw Error('accepted without trial');
@@ -56,6 +67,8 @@ async page=>{
    if(!tested.includes('印を読まず → R（XY）')||!tested.includes('ab#ab は門で通らない。文法で通らない。'))throw Error('PDA and grammar evidence missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('文脈自由文法'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

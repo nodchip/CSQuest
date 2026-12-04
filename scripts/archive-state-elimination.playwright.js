@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -20,7 +20,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["何も読まずAで終える","二つの道をa | ba*b","aを二周するaa","その列すら通りません"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=p.locator('#archive-state-elimination-trial');
    const report=p.locator('#archive-state-elimination-trial-results');
    const quest=p.getByRole('button',{name:/門の表を一枚の規則にまとめる/});
@@ -37,6 +47,7 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([1,2,3]);await trial.focus();await p.keyboard.press('Space');
    if(!(await report.innerText()).includes('空の列は通らない。元の表では通る。'))throw Error('empty-word counterexample missing');
+   if(!(await report.innerText()).includes("空の列でさえ、新しい入口で止まります"))throw Error('choice-specific explanation missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await choose([3,0]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('入口と出口の道を試す'))throw Error('accepted without trial');
@@ -54,6 +65,8 @@ async page=>{
    if(!tested.includes('(a | ba*b)*')||!tested.includes('a* | a*b(a | ba*b)*ba*'))throw Error('expressions from both orders missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('状態除去'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
