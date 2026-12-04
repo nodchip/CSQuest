@@ -374,7 +374,7 @@ import {sealSignatureCases,signatureCases as sealSignatureMessages,replaySealSig
 import {energyWindowModes,energyWindowResult,replayEnergyWindow} from './endgame-energy-window.js';
 import {clusterPoints as crystalClusterPoints,replayCrystalCluster} from './endgame-crystal-cluster.js';
 import {derivativePulseCases,derivativeSteps,derivativeMeasure,replayDerivativePulse} from './endgame-derivative-pulse.js';
-import {routePrefixTable,routePrefixCases,matchingPrefix,ipv4ForwardingCases,ipv4ForwardingCase,replayRoutePrefix} from './endgame-route-prefix.js';
+import {routePrefixTable,routePrefixCases,matchingPrefix,choosePrefix,ipv4ForwardingCases,ipv4ForwardingCase,replayRoutePrefix} from './endgame-route-prefix.js';
 import {replayRewardRoute} from './endgame-reward-route.js';
 import {gradientSlope as descentSlope,gradientLoss as descentLoss,gradientModes as descentModes} from './gradient.js';
 import {replayDescentStep} from './endgame-descent-step.js';
@@ -4603,7 +4603,40 @@ function routePrefixLab(kind){
  const status=app.querySelector('#route-prefix-status');
  app.querySelector('#route-prefix-choices')?.before(status);
  const focusHeading=()=>(app.querySelector('#route-prefix-heading')??app.querySelector('#route-prefix-status')).focus();
- const act=action=>{const next=[...history,action],value=replayRoutePrefix(kind,next);if(!value){status.textContent=exercise?routePrefixLesson(exercise):'宛先の先頭に一致する印と、その長さを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);routePrefixLab(kind);focusHeading();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));};
+ const matching=address?matchingPrefix(address):[];
+ const matches=routePrefixTable.filter(row=>matching.includes(row.id));
+ const longest=address?choosePrefix(address):null;
+ const resultReason=address?longest.prefix?
+  `宛先${address}の左端は${longest.prefix}です。一致する印${matches.map(name).join('、')}の中で${longest.prefix}が最も長いため、${longest.to}出口へ送ります。`:
+  `宛先${address}の左端に合う印は既定だけです。より具体的な道しるべがないので、既定の${longest.to}出口へ送ります。`:'';
+ if(p.done){
+  const final=kind==='compare'?routePrefixLesson(ipv4ForwardingCase(ipv4ForwardingCases.length-1)):
+   kind==='fallback'?'左端がどの具体的な印にも合わないため、すべてに一致する既定の道を使います。':'短い印にも長い印にも一致する宛先は、長い印でより細かく行き先を分けられます。';
+  addInlineCompletionReview(final,status);
+ }
+ const act=action=>{
+  const next=[...history,action],value=replayRoutePrefix(kind,next);
+  if(!value){
+   if(exercise)status.textContent=routePrefixLesson(exercise);
+   else if(p.phase==='match'){
+    const extra=routePrefixTable.find(row=>p.selected.includes(row.id)&&!matching.includes(row.id));
+    const missing=matches.find(row=>!p.selected.includes(row.id));
+    status.textContent=extra?`宛先${address}の左端は${extra.prefix}ではないので、その印を外します。`:missing.prefix?`宛先${address}の左端は${missing.prefix}なので、この印も一致します。`:'既定には数字の印がなく、どの宛先にも合うので選びます。';
+   }else status.textContent=resultReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);routePrefixLab(kind);
+   if(value.done)focusCompletionReview();else focusHeading();
+  };
+  if((action==='check'||action.startsWith('route:')||action.startsWith('ipv4:'))&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-route-prefix-action]').forEach(button=>{button.disabled=true;});
+   const reason=exercise?routePrefixLesson(exercise):action==='check'?`宛先${address}の左端と一致する印を調べると、${matches.map(name).join('、')}に絞れます。その中から最も細かい道しるべを使います。`:resultReason;
+   const button=addInlineQuestReview({reason,anchor:status,label:action==='check'?'出口を選ぶ':'次の宛先へ',advance});
+   button.id='route-prefix-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-route-prefix-action]').forEach(b=>b.onclick=()=>act(b.dataset.routePrefixAction));app.querySelector('#route-prefix-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();routePrefixLab(kind);app.querySelector('#route-prefix-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#route-prefix-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#route-prefix-back').onclick=()=>show('sky');
 }
 function congestionBridgeLab(kind){
@@ -4684,7 +4717,36 @@ function ipv4PiecesLab(kind){
  const trace=history.filter(x=>x.startsWith('size:')||x.startsWith('frag:')).map((x,i)=>`<li>${i+1}件目：${x.startsWith('size:')?`データ ${x.slice(5)} バイト`:`オフセット ${x.split(':')[1]}、MF ${x.split(':')[2]}`}</li>`).join('');
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('alto','通り道に合わせて知らせを分けよう。')}`,goal:`${kind==='offset'?'断片の位置と後続の印を調べる':kind==='parts'?'データを三つの断片に分ける':'最初の断片に入るデータを調べる'}`,briefing:`<p>元の知らせは、添え札20バイトと中身2480バイトを合わせた2500バイトです。この道を通れるのは、添え札込みで一通1000バイトまでです。分けた知らせにも、それぞれ20バイトの添え札を付けます。</p><p>添え札のDFは0なので、知らせを分けられます。</p><ul><li>最後の1通以外は、中身を8バイトずつのまとまりに分けます。</li><li>位置の欄に、元の先頭から何まとまり進んだかを書きます。</li><li>印の欄MFは、続きがあれば1、最後の1通なら0です。</li></ul><p>中身と添え札の合計が、通り道の上限に収まるようにします。</p><p>最後の一通以外は、この道を通れる範囲でできるだけ大きく分けましょう。</p>`,body:`${body}<ol>${trace}</ol>${p.done?`<p>${kind==='capacity'?'980以下の8の倍数の最大は976です。':kind==='parts'?'データは976・976・528バイト、各断片の全長は996・996・548バイトです。':'位置は0・122・244、続きの印 MF は1・1・0です。'}</p><button id="ipv4pieces-restart">もう一度試す</button>`:'<button data-ipv4pieces-action="reset">最初から</button>'}<p id="ipv4pieces-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'添え札の大きさ、8バイトのまとまり、残りの量を確かめましょう。'}</p>${warning()}<p><button id="ipv4pieces-back">中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"ipv4pieces-success",title:`${titles[kind]}`,lesson:"IPv4 のパケットは、DF が0なら経路の MTU に収まるよう断片化できます。各断片にヘッダーが付き、フラグメントオフセットは元のデータでの位置を8バイト単位、MF は後続断片の有無を表します。",body:`<p>${kind==='capacity'?'最初の断片のデータは976バイトです。':kind==='parts'?'データは976・976・528バイトです。':'元のデータに対する位置と後続の印を付けました。'}</p>${dialogue('alto','知らせの大きさを調べてくれてありがとう！')}<button id="ipv4pieces-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-ipv4pieces-action]:not(:disabled):not([data-ipv4pieces-action="reset"])')??app.querySelector('#ipv4pieces-status');
- const act=choice=>{const next=advanceIpv4Pieces(kind,history,choice),v=next&&replayIpv4Pieces(kind,next);if(!v){const status=app.querySelector('#ipv4pieces-status');status.textContent='この道を通れる大きさと、8バイトのまとまり、残りの量と続きの印を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);ipv4PiecesLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#ipv4pieces-status');
+ const sizes=['一通1000バイトから添え札20バイトを引くと、残りは980バイトです。続きがあるので8バイトずつ入れ、122まとまり分の976バイトが最大です。',
+  '最初の976バイトの後には1504バイト残っています。一通に収まる122まとまり分の976バイトを2通目にも入れると、残りは528バイトです。',
+  '最初の二通で1952バイトを送りました。2480バイトから残った528バイトは添え札20バイトを付けても548バイトで、この一通にすべて入ります。'];
+ const offsets=['1通目は元の先頭から始まるので位置は0です。2通目が続くため、続きの印は1にします。',
+  '1通目が976バイトなので、2通目の始まりは976÷8で122まとまり先です。まだ3通目が来るため、続きの印は1です。',
+  '最初の二通は計1952バイトです。3通目は1952÷8で244まとまり先に始まり、後ろに続きがないので印は0です。'];
+ const reasons=kind==='offset'?offsets:sizes;
+ if(p.done)addInlineCompletionReview(reasons[total-1],status);
+ const act=choice=>{
+  const next=advanceIpv4Pieces(kind,history,choice),value=next&&replayIpv4Pieces(kind,next);
+  if(!value){
+   const [,n,flag]=choice.split(':');
+   const cause=kind==='offset'?Number(n)===[0,122,244][p.step]?`印を${flag}にすると、${p.step===2?'受け手は次の断片を待ってしまいます。':'受け手はここが最後だと判断してしまいます。'}`:
+    `位置${n}は先頭から${Number(n)*8}バイト先です。この断片をそこに置くと元の順番を復元できません。`:
+    Number(n)>980?'添え札を足すと1000バイトを超えます。':Number(n)%8!==0&&p.step<2?'8バイトずつに分けると端数が出ます。':p.step===2?'残った中身は528バイトです。これを超える長さにはできません。':'まだ十分な中身があるので、上限に収まる範囲でもう少し詰められます。';
+   status.textContent=`${cause} ${reasons[p.step]}`;status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);ipv4PiecesLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(value.step!==p.step&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-ipv4pieces-action]').forEach(button=>{button.disabled=true;});
+   const label=value.step===total?'結果の確認へ':'次の断片へ';
+   const button=addInlineQuestReview({reason:reasons[p.step],anchor:status,label,advance});
+   button.id='ipv4pieces-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-ipv4pieces-action]').forEach(b=>b.onclick=()=>act(b.dataset.ipv4piecesAction));app.querySelector('#ipv4pieces-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();ipv4PiecesLab(kind);first().focus({preventScroll:true});});app.querySelector('#ipv4pieces-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#ipv4pieces-status').focus({preventScroll:true});});app.querySelector('#ipv4pieces-back').onclick=()=>show('sky');
 }
 
@@ -4706,9 +4768,40 @@ function handshakeTowersLab(kind){
  app.querySelector('#handshaketowers-recovery-actions')?.before(status);
  const focusHeading=()=>(app.querySelector('#handshaketowers-heading')??app.querySelector('#handshaketowers-status')).focus();
  const first=()=>app.querySelector('[data-handshaketowers-action]:not(:disabled):not([data-handshaketowers-action="reset"])')??app.querySelector('#handshaketowers-status');
- const act=choice=>{const next=advanceHandshakeTowers(kind,history,choice),v=next&&replayHandshakeTowers(kind,next);if(!v){status.textContent=question?.hint??'知らせの種類と、相手から次に期待する番号を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);handshakeTowersLab(kind);if(kind==='compare'&&v.stage>0)focusHeading();
- else if(!v.done)first().focus({preventScroll:true});
- if(v.done)showAdventureModal(app.querySelector('#success-dialog'));};
+ const explanation=[
+  `青から接続を始めるので、青の初期順序番号${c.client}を入れます。相手の順序番号はまだ受け取っていないので、確認番号は付けません。`,
+  `赤は自分の初期順序番号${c.server}を知らせます。青のSYNが${c.client}を一つ使ったので、次に青から待つのは${c.client+1}です。`,
+  `青は自分のSYNが${c.client}を使ったので、次の順序番号${c.client+1}を送ります。赤のSYNも${c.server}を使ったので、赤から待つ番号は${c.server+1}です。`
+ ];
+ const compareReason='確認番号101は100まで、501は500まで届いたことを表します。すでに届いた番号の次を知らせるので、相手は次に送る番号を決められます。';
+ const counterexamples={
+  1:{last:'101はすでに受け取ったので、もう一度送ってもらう必要はありません。',start:'100を返すと、100からまだ届いていないと伝わります。'},
+  2:{received:'106と返すと、届いていない102と103まで受け取ったと相手に伝わります。',ignored:'受け手は先に届いた分を預かる条件です。返事がなければ、送り手はどこまで続けて届いたか分かりません。'},
+  3:{tail:'108・109は後から届いた区間です。そこを送り直しても102・103の欠けは埋まりません。',wait:'102・103がなければ、受信側は110までの返事を作れません。'},
+  4:{part:'104・105はすでに預かっていました。104を返すと、届いている区間をもう一度送るよう伝わります。',last:'109はすでに受け取った最後の番号で、これから求める番号はその次です。'},
+  5:{early:'100・101はすでに確認済みです。送り直しても未到着の108・109は補えません。',none:'最後の区間が消えたため、後続を受け取って返事が繰り返されることを期待できません。'},
+  6:{short:'0.5秒では待ち時間を半分にしています。この場面では時間切れが続いても再送を急がないよう待ち時間を増やします。',same:'1秒のままだと、時間切れ後も送り直す間隔が変わりません。この場面の決まりでは間隔を広げます。'}
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?tcpRecoverySteps.at(-1).hint:explanation.at(-1),status);
+ const act=choice=>{
+  const next=advanceHandshakeTowers(kind,history,choice),value=next&&replayHandshakeTowers(kind,next);
+  const reason=kind==='compare'?question?.hint??compareReason:explanation[p.stage];
+  if(!value){
+   const [,option]=choice.split(':');
+   const wrong=question?counterexamples[p.stage][option]:choice==='answer:secret'?'この確認番号は届いた範囲を知らせる欄です。どちらの塔の鍵も使っていません。':'';
+   status.textContent=wrong?`${wrong} ${reason}`:reason;status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);handshakeTowersLab(kind);
+   if(value.done)focusCompletionReview();else if(kind==='compare'&&value.stage>0)focusHeading();else first().focus({preventScroll:true});
+  };
+  if(choice!=='reset'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-handshaketowers-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='handshaketowers-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-handshaketowers-action]').forEach(b=>b.onclick=()=>act(b.dataset.handshaketowersAction));app.querySelector('#handshaketowers-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();handshakeTowersLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#handshaketowers-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#handshaketowers-back').onclick=()=>show('sky');
 }
 
@@ -4743,17 +4836,42 @@ function windowLab(kind){
  const status=app.querySelector('#window-status');
  app.querySelector('#window-comparison-actions')?.before(status);
  const focusHeading=()=>(app.querySelector('#window-comparison-heading')??app.querySelector('#window-status')).focus();
- const act=action=>{const next=[...history,action],value=replayWindow(kind,next);if(!value){status.textContent=p.receiver?'空きが0の間は送信を待ちます。1通読んでから3番を送りましょう。':
-   p.comparing?windowReview[p.reviewIndex]?.explanation??'最後の時刻まで記録を進めましょう。':`今の順番と受信・返事を確かめましょう。この例の次の操作は「${labels[windowScripts[kind][p.step]]}」です。`;status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);windowLab(kind);if(value.done){
-   if(value.comparing)focusHeading();
-   showAdventureModal(app.querySelector('#success-dialog'));
-  }else if(value.comparing){
-   if(action==='timing:tick'&&value.timingSteps<value.timingLength){
-    const nextStatus=app.querySelector('#window-status');
-    nextStatus.textContent=`時刻 ${value.timingSteps-1} の記録を追加しました。`;
-    nextStatus.focus();
-   }else focusHeading();
-  }else app.querySelector('#window-status').focus({preventScroll:true});};
+ const ordinaryReason=(action,next)=>{
+  const [operation,number]=action.split(':');
+  if(operation==='send'&&kind!=='clean'&&number==='2')return 'この見本では2番の手紙が消え、受け手は次も2番を待ちます。送った記録はあっても、受け取った記録には2番がありません。';
+  if(operation==='send'&&kind!=='clean'&&number==='3')return '2番が着く前に3番が来ました。この受け手は順番外の手紙を保存しないので、3番を捨て、連続して届いた1番までの返事を作ります。';
+  if(operation==='send')return `${number}番は受け手が待っていた順番です。${p.state.sent.length?'未確認の手紙が3通までなら、前の返事が届く前でも送れます。':'空いている送信枠を使えます。'}`;
+  if(operation==='ack')return `受け手が1番から${number}番まで連続して受け取ったため、この範囲がまとめて確認されます。${Number(number)<3?`送信側は${Number(number)+1}番から先をまだ確認できていません。`:'三通とも届いたことが分かります。'}`;
+  if(operation==='timeout')return `確認済みなのは${s.base-1}番までです。最も古い未確認の${s.base}番に対する待ち時間が切れたので、そこから送り直します。`;
+  return `受け手は${number}番を待っていたので、今回は${number}番を保存できました。${next?.state.received.length===3?'これで1番から3番までそろいます。':'次は3番を待ちます。'}`;
+ };
+ const flowReason='受け手が1番を読むと、2通まで入る箱に1通分の空きができます。その空きが送信側に伝わってから3番を送れば、箱が満杯になる前に受け取れます。';
+ if(p.done)addInlineCompletionReview(kind==='retry'?flowReason:ordinaryReason(windowScripts[kind].at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayWindow(kind,next),nextAction=windowScripts[kind][p.step];
+  const review=windowReview[p.reviewIndex],reason=p.receiver?flowReason:p.comparing?review?.explanation:ordinaryReason(nextAction,value);
+  if(!value){
+   status.textContent=p.receiver?p.receiver.buffer.length===2?'受信箱にはまだ2通あり、3番を入れる空きがありません。先に1番を読むと、空きが一つできます。':'1番を読んで空きができたので、これ以上読む必要はありません。空いた場所に3番を届けます。':p.comparing?reason??'最後の時刻まで記録を進めると、三通すべての確認が終わった時刻を比べられます。':
+    action==='ack:3'&&s.received.length<3?`${s.received.length?`連続して届いたのは${s.received.length}番までです。`:'まだ1番も届いていません。'} 3番までの返事では、受け取っていない手紙まで届いたと伝えてしまいます。 ${reason}`:reason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);windowLab(kind);
+   if(value.done)focusCompletionReview();else if(value.comparing){
+    if(action==='timing:tick'&&value.timingSteps<value.timingLength){
+     const nextStatus=app.querySelector('#window-status');
+     nextStatus.textContent=`時刻 ${value.timingSteps-1} の記録を追加しました。`;
+     nextStatus.focus({preventScroll:true});
+    }else focusHeading();
+   }else app.querySelector('#window-status').focus({preventScroll:true});
+  };
+  if(!value.done&&reason&&action!=='timing:tick'){
+   status.textContent='';
+   app.querySelectorAll('[data-window-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の操作へ',advance});
+   button.id='window-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-window-action]').forEach(b=>b.onclick=()=>act(b.dataset.windowAction));app.querySelector('#window-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();windowLab(kind);app.querySelector('#window-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#window-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#window-back').onclick=()=>show('sky');
 }
 function httpLab(kind){
