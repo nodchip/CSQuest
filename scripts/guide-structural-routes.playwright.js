@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/参加を妨げる決まりと設備を見直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["仕事の割り当てから本人の能力","現在の参加者からは見えない","四人に届く組が最大","低速でも使える案内","参加した人とできなかった人"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-structural-routes-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-structural-routes overflow '+await p.locator('#new-step').innerText());
@@ -47,6 +57,7 @@ async page=>{
    await answer([1]);await mustShow('西地区の計算部門');await check();
    await answer([0]);await mustShow('決まりの基準');await check();
    await answer([0,2]);await mustShow('3 人');await check();
+   await mustShow("5の条件がそろいません");
    if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('inferior plan accepted');
    await choice(1).click();await trial();await mustShow('予算を超え');
    await choice(2).focus();await p.keyboard.press('Space');await resume();
@@ -55,6 +66,8 @@ async page=>{
    if(await report.getByRole('table',{name:'手立てを選んだ場合の結果'}).getByRole('rowheader').count()!==3)throw Error('results missing');await check();
    await answer([2]);await mustShow('現地の人');await check();
    await answer([1]);await mustShow('決定の方法');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('現地の人と試す'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

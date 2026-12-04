@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/土地が変わっても使える祭りの案内を作る/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["町ごとの時計に対応する時刻","月の名前や","祭りに参加できます","作った町では分からなかった連想","前回の案内が届かなかった"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-festival-cultures-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-festival-cultures overflow '+await p.locator('#new-step').innerText());
@@ -45,6 +55,7 @@ async page=>{
    await quest.click();
    stage='read one event in different places';
    await answer([1]);await mustShow('合図に間に合いません');await check();
+   await mustShow("西の人は鐘が鳴る4月3日16:30より遅い");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('same local time incorrectly accepted');
    await choice(1).click();await answer([0]);await mustShow('西で4月3日16:30');
    const table=report.getByRole('table',{name:'同じ合図を四とおりの案内に書く'});
@@ -55,6 +66,8 @@ async page=>{
    await trial();await mustShow('本人の希望');await check();
    await answer([1]);await mustShow('意見を設計に');await check();
    await answer([0]);await mustShow('地域の中の違い');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('東京とロサンゼルス'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

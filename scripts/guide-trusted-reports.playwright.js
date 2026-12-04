@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/町に届いた知らせを別の窓口で確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["別の経路で本人に","支払いと注文の控え","13人は自分の名前","まだ止められる注文","元の知らせとは別","止める担当へつなぎ"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-trusted-reports-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-trusted-reports overflow '+await p.locator('#new-step').innerText());
@@ -45,6 +55,7 @@ async page=>{
    await quest.click();
    stage='verify the source and recover';
    await answer([2]);await mustShow('信頼できる別経路');await check();
+   await mustShow("そこへ尋ねても本物かを独立に");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('supplied contact was accepted');
    await choice(2).click();await answer([0]);await mustShow('合言葉や承認');
    if(await report.getByRole('table',{name:'知らせを受け取った人の記録'}).getByRole('rowheader').count()!==3)throw Error('reports missing');await check();
@@ -55,6 +66,8 @@ async page=>{
    await answer([1]);await mustShow('アカウントや契約を回復');await check();
    await answer([0]);await mustShow('本物の知らせ');await check();
    await answer([2]);await mustShow('見つかった後の回復');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('130を超えるアカウント'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

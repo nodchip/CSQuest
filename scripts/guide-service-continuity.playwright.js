@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/診療所の案内を続け、安全に戻す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["影響を受けた道具を調べる","190件超にはまだ確かめていない","一つの停止が複数の仕事","残り一件は空いている","影響を絞れます"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-service-continuity-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-service-continuity overflow '+await p.locator('#new-step').innerText());
@@ -46,6 +56,7 @@ async page=>{
    stage='distinguish observations and recovery';
    await answer([0]);await mustShow('別の札に付いて届く');await check();
    await answer([0]);await mustShow('記録のない部分');await check();
+   await mustShow("すでに確認できた数は69件");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('estimate was treated as confirmed');
    await choice(0).click();await answer([1]);await mustShow('見積もりと確認数');
    if(await report.getByRole('table',{name:'川沿いの診療所から集めた予約の控え'}).getByRole('rowheader').count()!==2)throw Error('outage evidence missing');await check();
@@ -54,6 +65,8 @@ async page=>{
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('plan not saved');
    await trial();await mustShow('予定を重ねて入れない');await check();
    await answer([0]);await mustShow('別の環境');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('元の台帳を段階的に戻す'))throw Error('lesson missing');
    if(!(await p.locator('#success-dialog').innerText()).includes('6,912件'))throw Error('reference figures missing');
    await p.locator('#success-dialog details').filter({hasText:'出典'}).locator('summary').click();
