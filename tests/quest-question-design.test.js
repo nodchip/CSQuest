@@ -388,6 +388,22 @@ test('すべての実験場面で操作を記録して、最後に観察結果�
  assert.deepEqual(incomplete,[]);
 });
 
+test('回転、関節、荷物を測る各場面は結果が変わる理由を説明する',()=>{
+ const reviewed={
+  'workshop-adjust-a-joint-for-inertia-and-speed':[/重さを2から4.*加速は2から1/u,/反対向き.*通り過ぎる/u,/2を超える力.*距離に比例/u],
+  'workshop-choose-a-rotation-for-a-lantern-between-two-key-poses':[/軸.*出発の向きが違い/u,/計20°.*計340°/u],
+  'workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift':[/64回から1回.*丸めた値/u,/伸び縮み.*向きのずれ/u],
+  'workshop-place-a-two-joint-arm-and-hold-a-fragile-jar':[/腕が右に2本.*手先/u,/ひじが.*棚に当た/u,/力5.*滑り.*力9.*割れ/u],
+  'workshop-judge-when-round-cargo-touches-and-predict-its-rebound':[/半径2より内側/u,/合計が3.*触れ/u,/同じ速度1.*速度の差は2/u],
+  'workshop-track-a-cart-in-two-frames-and-remove-background-motion':[/差の合計が0/u,/柵は地面に固定.*右へ2/u,/似た模様がない.*位置は未確認/u],
+ };
+ for(const [id,expected] of Object.entries(reviewed)){
+  const {scenarios}=newEntrances[id];
+  assert.equal(scenarios.length,expected.length,id);
+  for(const [index,scene] of scenarios.entries())assert.match(scene.reason,expected[index],`${id} 場面${index+1}`);
+ }
+});
+
 test('実行した条件の結果は、その後に設定を変えても確認できる',()=>{
  const events=playEvents([{
   prompt:'灯りが点く条件を見つけよう。',
