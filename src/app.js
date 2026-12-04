@@ -3637,7 +3637,7 @@ function recursionLab(kind){
   <fieldset><legend>空の列では</legend><div class="actions"><button data-recursion-action="base:stop" aria-pressed="${p.base==='stop'}">０を返す</button><button data-recursion-action="base:one" aria-pressed="${p.base==='one'}">１を返す</button></div></fieldset>
   <fieldset><legend>空でない列をどう渡すか</legend><div class="actions"><button data-recursion-action="progress:same" aria-pressed="${p.progress==='same'}">同じ列を呼び出す</button><button data-recursion-action="progress:rest" aria-pressed="${p.progress==='rest'}">先頭を除いた残りを呼び出す</button></div></fieldset>
   <fieldset><legend>内側から結果が戻ったら</legend><div class="actions"><button data-recursion-action="combine:add" aria-pressed="${p.combine==='add'}">先頭の数を足す</button><button data-recursion-action="combine:multiply" aria-pressed="${p.combine==='multiply'}">先頭の数を掛ける</button></div></fieldset>
-  <p>設定を変えると試験結果は消えます。</p>${productInputs.map((xs,i)=>{const trial=p.tests[i];return `<p>${items(xs)}。期待値 ${productExpected[i]}。${!trial?'未実行':trial.status==='done'?`結果 ${trial.value}。内側から順に戻った値：${trial.returns.join(' → ')}`:`${items(trial.at)} を繰り返すため終了しません`}。 <button data-recursion-action="test:${i}">試す</button></p>`;}).join('')}<button data-recursion-action="check" class="primary">手順を確かめる</button>`;
+  <p>設定を変えると試験結果は消えます。</p>${productInputs.map((xs,i)=>{const trial=p.tests[i];return `<p>${items(xs)}を掛け合わせると${productExpected[i]}になります。${!trial?'まだ試していません':trial.status==='done'?`この手順では${trial.value}になりました。計算の結果は、内側から ${trial.returns.join(' → ')} の順に戻りました`:`${items(trial.at)} を何度も調べるので終わりません`}。 <button data-recursion-action="test:${i}">試す</button></p>`;}).join('')}<button data-recursion-action="check" class="primary">手順を確かめる</button>`;
  }else{
   const result=r=>r.status==='done'?`結果 ${r.value}`:`${items(r.at)} が同じ状態で繰り返されます`;
   body=`${intro}<p>有限の列の合計を求めます。空なら０、それ以外は先頭と残りの合計を足す手順に直しましょう。空を終わらせるだけでなく、空でない列から残りへ進むことも必要です。</p><p>この模型は繰返しを有限回観察して無限だと断定するのではなく、同じ入力を呼び続ける規則から終わらないと分かります。少数の試験だけで全入力の正しさを証明することはできません。</p>${p.done?`<p>合計を求める手順を直しました。${p.scene===3?'積を求める手順も組み立て、試験結果を確かめました。':''}</p>`:`<fieldset><legend>空の列では</legend><div class="actions"><button data-recursion-action="base:repeat" aria-pressed="${p.base==='repeat'}">同じ空の列を呼び出す</button><button data-recursion-action="base:stop" aria-pressed="${p.base==='stop'}">０を返す</button></div></fieldset><fieldset><legend>空でない列では</legend><div class="actions"><button data-recursion-action="progress:same" aria-pressed="${p.progress==='same'}">同じ列を呼び出す</button><button data-recursion-action="progress:rest" aria-pressed="${p.progress==='rest'}">先頭を除いた残りを呼び出す</button></div></fieldset><p>設定を変えると試験結果は消えます。３つの列を試しましょう。</p>${repairInputs.map((xs,i)=>`<p>${items(xs)}：${p.tests[i]?result(p.tests[i]):'未実行'}。<button data-recursion-action="test:${i}">試す</button></p>`).join('')}<button data-recursion-action="${p.scene===1?'design':'check'}" class="primary">手順を確かめる</button>`}`;
@@ -4539,15 +4539,15 @@ function refactorLab(kind){
 function debugLab(kind){
  const key={trace:'debugTraceHistory',breakpoint:'debugBreakpointHistory',repair:'debugRepairHistory'}[kind],id=`workshop-debug-${kind}`,title={trace:'装置の動きを追う',breakpoint:'途中で止めて調べる',repair:'数え方を直して試す'}[kind],history=state[key]??[],p=replayDebug(kind,history),input=debugInputs[Math.min(p.scene,debugInputs.length-1)],list=xs=>xs.length?xs.join('・'):'札なし';let body='';
  const intro='札を左から１枚ずつ見て、赤い札だけを数える装置です。最初の装置は色に関係なく毎回１を足してしまいます。はじめの数は０です。';
- if(kind==='trace')body=p.done?'<p>２つの札の並びで、初めて数が食い違ったところを見つけました。</p>':`<h3>${p.scene+1}つ目の並び：${list(input)}</h3><p>処理した札：${p.index}枚。装置の数：${p.actual}、赤だけを数えた期待値：${p.expected}。</p><p>${p.index?`${p.index}枚目は${input[p.index-1]}でした。`:'まだ札を処理していません。'}</p>${p.marked?'<p>最初に食い違ったところを見つけました。</p><button data-debug-action="next" class="primary">次へ進む</button>':`<div class="actions"><button data-debug-action="step" ${p.index===input.length?'disabled':''}>次の札を処理する</button><button data-debug-action="mark">初めて食い違ったと知らせる</button><button data-debug-action="reset">この並びを最初から試す</button></div>`}`;
- else if(kind==='breakpoint')body=p.done?'<p>２つの並びで、青い札を処理する前後の数を調べました。</p>':`<h3>${p.scene+1}つ目の並び：${list(input)}</h3><p>青い札を処理する<strong>直前</strong>で装置を止め、その札を１枚処理して数の変化を確認しましょう。</p>${p.phase==='choose'?`<p>途中停止する札：${p.point===null?'未選択':`${p.point}枚目`}</p><div class="actions">${input.map((x,i)=>`<button data-debug-action="point:${i+1}" aria-pressed="${p.point===i+1}">${i+1}枚目（${x}）の前で止める</button>`).join('')}</div><button data-debug-action="run" ${p.point===null?'disabled':''}>途中まで動かす</button>`:`<p>${p.phase==='paused'?`${p.point}枚目を処理する直前`:`${p.point}枚目を処理した後`}：処理済み${p.index}枚、装置の数${p.actual}、赤だけの期待値${p.expected}。</p>${p.phase==='paused'?'<button data-debug-action="step">止まった札を処理する</button>':p.marked?'<p>青い札で数が増えたことを確かめました。</p><button data-debug-action="next" class="primary">次へ進む</button>':'<button data-debug-action="mark">青い札で数が増えたと知らせる</button>'}<p><button data-debug-action="reset">停止位置を選び直す</button></p>`}`;
- else body=`<p>赤い札だけを数えるよう、数を増やす条件を選びます。３つの入力をそれぞれ試し、期待した数になるか確かめましょう。空の入力では０が期待されます。</p><div class="actions">${[['青','青い札なら増やす'],['all','すべての札で増やす'],['赤','赤い札なら増やす']].map(([rule,label])=>`<button data-debug-action="rule:${rule}" aria-pressed="${p.rule===rule}" ${p.done?'disabled':''}>${label}</button>`).join('')}</div><p>条件：${p.rule===null?'未選択':p.rule==='all'?'すべての札':`${p.rule}い札`}。条件を変えると試した結果は消えます。</p>${debugTests.map((t,i)=>`<div><p>入力${i+1}：${list(t.input)}。期待値：${t.expected}。${Object.hasOwn(p.tests,i)?`結果：${p.tests[i]}（${p.tests[i]===t.expected?'一致':'不一致'}）`:'まだ試していません。'}</p>${p.done?'':`<button data-debug-action="test:${i}" ${p.rule===null?'disabled':''}>入力${i+1}を試す</button>`}</div>`).join('')}${p.done?'<p>３つの結果は一致しましたが、この確認だけですべての入力で正しいとは証明できません。</p>':`<p><button data-debug-action="review" class="primary">修理を確かめる</button></p>`}`;
+ if(kind==='trace')body=p.done?'<p>２つの札の並びで、初めて数が食い違ったところを見つけました。</p>':`<h3>${p.scene+1}つ目の並び：${list(input)}</h3><p>${p.index}枚調べました。装置は${p.actual}枚と数えています。ここまでに赤い札は${p.expected}枚あります。</p><p>${p.index?`${p.index}枚目は${input[p.index-1]}でした。`:'まだ札を処理していません。'}</p>${p.marked?'<p>最初に食い違ったところを見つけました。</p><button data-debug-action="next" class="primary">次へ進む</button>':`<div class="actions"><button data-debug-action="step" ${p.index===input.length?'disabled':''}>次の札を処理する</button><button data-debug-action="mark">初めて食い違ったと知らせる</button><button data-debug-action="reset">この並びを最初から試す</button></div>`}`;
+ else if(kind==='breakpoint')body=p.done?'<p>２つの並びで、青い札を処理する前後の数を調べました。</p>':`<h3>${p.scene+1}つ目の並び：${list(input)}</h3><p>青い札を処理する<strong>直前</strong>で装置を止め、その札を１枚処理して数の変化を確認しましょう。</p>${p.phase==='choose'?`<p>途中停止する札：${p.point===null?'未選択':`${p.point}枚目`}</p><div class="actions">${input.map((x,i)=>`<button data-debug-action="point:${i+1}" aria-pressed="${p.point===i+1}">${i+1}枚目（${x}）の前で止める</button>`).join('')}</div><button data-debug-action="run" ${p.point===null?'disabled':''}>途中まで動かす</button>`:`<p>${p.phase==='paused'?`${p.point}枚目を処理する直前`:`${p.point}枚目を処理した後`}です。${p.index}枚調べました。装置は${p.actual}枚と数えています。ここまでに赤い札は${p.expected}枚あります。</p>${p.phase==='paused'?'<button data-debug-action="step">止まった札を処理する</button>':p.marked?'<p>青い札で数が増えたことを確かめました。</p><button data-debug-action="next" class="primary">次へ進む</button>':'<button data-debug-action="mark">青い札で数が増えたと知らせる</button>'}<p><button data-debug-action="reset">停止位置を選び直す</button></p>`}`;
+ else body=`<p>赤い札だけを数えるよう、数を増やす条件を選びます。3通りの札で試し、赤い札の数を正しく数えるか確かめましょう。札がなければ0枚です。</p><div class="actions">${[['青','青い札なら増やす'],['all','すべての札で増やす'],['赤','赤い札なら増やす']].map(([rule,label])=>`<button data-debug-action="rule:${rule}" aria-pressed="${p.rule===rule}" ${p.done?'disabled':''}>${label}</button>`).join('')}</div><p>条件：${p.rule===null?'未選択':p.rule==='all'?'すべての札':`${p.rule}い札`}。条件を変えると試した結果は消えます。</p>${debugTests.map((t,i)=>`<div><p>${i+1}通り目は ${list(t.input)}。赤い札は${t.expected}枚です。${Object.hasOwn(p.tests,i)?`装置は${p.tests[i]}枚と数えました。`:'まだ試していません。'}</p>${p.done?'':`<button data-debug-action="test:${i}" ${p.rule===null?'disabled':''}>この並びで試す</button>`}</div>`).join('')}${p.done?'<p>３つの結果は一致しましたが、この確認だけですべての入力で正しいとは証明できません。</p>':`<p><button data-debug-action="review" class="primary">修理を確かめる</button></p>`}`;
  if(kind==='repair'&&p.phase==='review'){
   const result=p.probe===null?null:compareDebugProbe(debugProbes[p.probe]);
-  body=p.done?`<h3 id="debug-result" tabindex="-1">試験で分かる範囲を見きわめました</h3><p>赤が連続する入力では、赤２枚を１枚と数える装置もあります。３つの結果は一致しましたが、すべての入力で正しいとは証明できません。新しい試験でも、期待値が間違っていれば不具合を見逃すことがあります。</p>`:`<h3 id="debug-review" tabindex="-1">別の装置でも試す</h3><p>別の装置も先ほどの３つの試験に合格しました。まだ試していない並びを選び、赤の数を正しく数えられない例を見つけましょう。</p><div class="actions" role="group" aria-labelledby="debug-review">${debugProbes.map((cards,i)=>`<button data-debug-action="probe:${i}">${list(cards)}を試す</button>`).join('')}</div>${result?`<p id="debug-probe-result" tabindex="-1">入力は${list(debugProbes[p.probe])}。装置は${result.actual}枚、期待値は${result.expected}枚で${result.actual===result.expected?'一致':'不一致'}です。</p><h4 id="debug-conclusion">３つの試験に合格して何が分かりますか？</h4><div class="actions" role="group" aria-labelledby="debug-conclusion"><button data-debug-action="conclude:all">どの並びでも正しく数える</button><button data-debug-action="conclude:untested">試した並びでは一致した。他の並びには不具合が残り得る</button><button data-debug-action="conclude:never">試した並びについても何も分からない</button></div>`:''}`;
+  body=p.done?`<h3 id="debug-result" tabindex="-1">試験で分かる範囲を見きわめました</h3><p>赤が連続する入力では、赤２枚を１枚と数える装置もあります。３つの結果は一致しましたが、すべての入力で正しいとは証明できません。新しい試験でも、期待値が間違っていれば不具合を見逃すことがあります。</p>`:`<h3 id="debug-review" tabindex="-1">別の装置でも試す</h3><p>別の装置も先ほどの３つの試験に合格しました。まだ試していない並びを選び、赤の数を正しく数えられない例を見つけましょう。</p><div class="actions" role="group" aria-labelledby="debug-review">${debugProbes.map((cards,i)=>`<button data-debug-action="probe:${i}">${list(cards)}を試す</button>`).join('')}</div>${result?`<p id="debug-probe-result" tabindex="-1">${list(debugProbes[p.probe])}で試すと、装置は${result.actual}枚と数えました。赤い札は${result.expected}枚です。</p><h4 id="debug-conclusion">３つの試験に合格して何が分かりますか？</h4><div class="actions" role="group" aria-labelledby="debug-conclusion"><button data-debug-action="conclude:all">どの並びでも正しく数える</button><button data-debug-action="conclude:untested">試した並びでは一致した。他の並びには不具合が残り得る</button><button data-debug-action="conclude:never">試した並びについても何も分からない</button></div>`:''}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','花を数える装置の様子を一緒に調べてくれる？')}`,goal:`${kind==='repair'?(p.phase==='review'?'試験の結果から何が言えるか確かめる':'条件を直して３つの入力を試す'):'２つの並びを調べる'}`,body:`${kind==='repair'?'':`<p>進み具合：${p.scene} / ${debugInputs.length}</p>`}${p.phase==='review'?'':`<p>${intro}</p>`}${body}<p id="debug-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="debug-restart">もう一度試す</button>':''}${warning()}<p><button id="debug-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"debug-success",title:`${title}`,lesson:"動作が期待と違ったら、入力と途中の状態を追って、最初に違いが出た場所を探せます。修正後のテストは試した場合を確かめるために役立ちます。",body:`${dialogue('lira','装置を調べてくれてありがとう！')}<button id="debug-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDebug(kind,next);if(!value){const status=app.querySelector('#debug-status');status.textContent=kind==='trace'?'装置の数と赤だけの期待値を比べ、初めて違った時点を探しましょう。':kind==='breakpoint'?'青い札を処理する前に止め、処理後の数を確認しましょう。':p.phase==='review'?'結果と期待値が異なる並びを見つけ、先ほどの３つの試験で何が分かったか考えましょう。':'３つの入力を試し、すべての結果と期待値を比べましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);debugLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='review')app.querySelector('#debug-review').focus();else if(action.startsWith('probe:'))app.querySelector('#debug-probe-result').focus();else{const status=app.querySelector('#debug-status');status.textContent=action.startsWith('test:')?'入力を試しました。結果と期待値を比べましょう。':action==='next'?'次の並びを試しましょう。':'操作した結果を表示しました。';status.focus({preventScroll:true});}};
+ const act=action=>{const next=[...history,action],value=replayDebug(kind,next);if(!value){const status=app.querySelector('#debug-status');status.textContent=kind==='trace'?'装置が数えた枚数と赤い札の枚数を比べ、最初に食い違ったところを探しましょう。':kind==='breakpoint'?'青い札を処理する前に止め、処理後の数を確認しましょう。':p.phase==='review'?'赤い札の数を数え間違える並びを見つけましょう。':'3通りの札で試し、装置が数えた枚数を赤い札の枚数と比べましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);debugLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='review')app.querySelector('#debug-review').focus();else if(action.startsWith('probe:'))app.querySelector('#debug-probe-result').focus();else{const status=app.querySelector('#debug-status');status.textContent=action.startsWith('test:')?'装置が数えた枚数を赤い札の枚数と比べましょう。':action==='next'?'次の並びを試しましょう。':'操作した結果を表示しました。';status.focus({preventScroll:true});}};
  app.querySelectorAll('[data-debug-action]').forEach(button=>button.onclick=()=>act(button.dataset.debugAction));app.querySelector('#debug-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();debugLab(kind);app.querySelector('#debug-status').focus();});app.querySelector('#debug-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));if(p.phase==='review'&&p.done)app.querySelector('#success-dialog').addEventListener('close',()=>app.querySelector('#debug-result').focus());app.querySelector('#debug-back').onclick=()=>show('choices');
 }
 function complexityLab(kind){
@@ -5384,12 +5384,15 @@ function fourActivity(id,scenario,selected){
  return '';
 }
 function fourQuest(){
- const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],draft=state.fourDrafts[id]??[],selected=state.fourSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
+ const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],draft=state.fourDrafts[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
+ const groups=scenario?.choiceGroups;
+ let selected=state.fourSelections[id]??[];
+ if(groups)selected=normalizeGroupedChoices(groups,selected);
  const gate=id==='garden-logic';
  const gateTrials=gate?readGardenGateTrials(draft.length,state.gardenGateTrials?.[draft.length]):[];
  const visual=!done&&!gate?fourActivity(id,scenario,selected):'';
  const choices=done?'<p>すべての場面を終えました。</p>':gate?gardenGateExperimentMarkup(draft.length,gateTrials):`
-  <p>${scenario.prompt}</p><div class="actions task-choices">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>
+  <p>${scenario.prompt}</p>${groups?groupedChoicesMarkup(groups,selected):`<div class="actions task-choices">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>`}
   <div class="actions task-submit"><button id="four-check" class="primary">確かめる</button></div>
   <details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`;
  const task=`<div class="task-columns${visual?' has-task-visual':''}">
@@ -5400,6 +5403,13 @@ function fourQuest(){
   </div></div>`;
  app.innerHTML=questActivityLayout({title:q.title,speech:dialogue(person.id,q.intro),goal:q.goal,body:task,panelClass:'additional-quest',after:`${done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"four-success",title:`${q.title}`,lesson:fourResults[state.fourActive].lesson,body:`${dialogue(person.id,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  app.querySelectorAll('[data-four-choice]').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.fourChoice);state.fourSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];recordQuestProgress();fourQuest();app.querySelector(`[data-four-choice="${i}"]`)?.focus({preventScroll:true});});
+ if(groups)bindGroupedChoices(groups,scenario.choices,()=>{
+  selected=state.fourSelections[id]=Array.from(app.querySelectorAll('[data-group-choice]:checked'),input=>Number(input.dataset.groupChoice));
+  app.querySelector('#four-status').textContent='';
+  const diagram=app.querySelector('.task-visual');
+  if(diagram)diagram.innerHTML=fourActivity(id,scenario,selected);
+  recordQuestProgress();
+ });
  app.querySelector('#garden-gate-test')?.addEventListener('click',()=>{
   const setting=Number(app.querySelector('#garden-gate-red').checked)+2*Number(app.querySelector('#garden-gate-blue').checked);
   const result=observeGardenGate(draft.length,setting);
@@ -6792,16 +6802,44 @@ function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
  return {visual,controls:controlsMarkup};
 }
 
+function normalizeGroupedChoices(groups,selected){
+ // Take the latest options if an older save contains several choices from one group.
+ return groups.flatMap(({indices,count=1})=>{
+  const options=selected.filter(i=>indices.includes(i));
+  return count===1?options.slice(-1):options;
+ });
+}
+
+function groupedChoicesMarkup(groups,selected){
+ return `<div class="task-choice-groups">${groups.map(({indices,count=1},index)=>`
+  <fieldset><legend></legend>${indices.map(i=>`
+   <div class="task-choice-option"><input type="${count===1?'radio':'checkbox'}" name="task-group-${index}" id="task-option-${i}" data-group-choice="${i}" ${selected.includes(i)?'checked':''}>
+   <label for="task-option-${i}"></label></div>`).join('')}</fieldset>`).join('')}</div>`;
+}
+
+function bindGroupedChoices(groups,labels,onChoose){
+ app.querySelectorAll('.task-choice-groups fieldset').forEach((field,index)=>{
+  const {label,indices,count=1}=groups[index];
+  field.querySelector('legend').textContent=count===1?label:`${label}（${count}つ選ぶ）`;
+  for(const input of field.querySelectorAll('input')){
+   const i=Number(input.dataset.groupChoice);
+   input.labels[0].textContent=labels[i];
+    input.onchange=()=>onChoose(field,indices);
+  }
+ });
+}
+
+function groupedChoicesReady(groups,selected){
+ return groups.every(({indices,count=1})=>indices.filter(i=>selected.includes(i)).length===count);
+}
+
 function newQuest(){
  const content=lessonPackage(newQuest);
  if(!content)return;
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
  let selected=state.newSelections[id]??[];
  const groups=scenario?.choiceGroups;
- if(groups){
-  // Older saves may contain several cards from one group. Resume with the last choice in each.
-  selected=groups.map(({indices})=>selected.findLast(i=>indices.includes(i))).filter(i=>i!==undefined);
- }
+ if(groups)selected=normalizeGroupedChoices(groups,selected);
  const experiment=!done?replayWorkshopTrial(content.experiment,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
  const practiceDialog=id==="workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it"&&draft.length===0;
  const timetableReaders=id==="workshop-reuse-a-web-component-with-two-timetable-api-responses"&&draft.length===0;
@@ -6831,10 +6869,7 @@ function newQuest(){
   ${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}
   <p id="new-prompt"></p>
   ${scenario.conditions?.length?`<ul class="task-conditions">${scenario.conditions.map(()=>'<li></li>').join('')}</ul>`:''}
-  ${groups?`<div class="task-choice-groups">${groups.map(({indices},index)=>`
-   <fieldset><legend></legend>${indices.map(i=>`
-    <div class="task-choice-radio"><input type="radio" name="task-group-${index}" id="task-option-${i}" data-group-choice="${i}" ${selected.includes(i)?'checked':''}>
-    <label for="task-option-${i}"></label></div>`).join('')}</fieldset>`).join('')}</div>`:
+  ${groups?groupedChoicesMarkup(groups,selected):
    `<div class="actions task-choices">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>`}
   <div class="actions task-submit">${trialName?`<button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:''}
    <button id="new-check" class="primary">確かめる</button>
@@ -6879,21 +6914,13 @@ function newQuest(){
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
   app.querySelectorAll('.task-conditions li').forEach((item,i)=>{item.textContent=scenario.conditions[i];});
-  app.querySelectorAll('.task-choice-groups fieldset').forEach((field,index)=>{
-   const {label,indices}=groups[index];
-   field.querySelector('legend').textContent=label;
-   for(const input of field.querySelectorAll('input')){
-    const i=Number(input.dataset.groupChoice);
-    input.labels[0].textContent=choiceLabels[i];
-    input.onchange=()=>{
-     if(!input.checked)return;
-     selected=state.newSelections[id]=[...selected.filter(choice=>!indices.includes(choice)),i];
-     trialsPassed=false;
-     app.querySelector('#new-status').textContent='';
-     if(trialName)app.querySelector(reference?'#new-trial-feedback':'#'+trialResults)?.replaceChildren();
-     recordQuestProgress();
-    };
-   }
+  if(groups)bindGroupedChoices(groups,choiceLabels,(field,indices)=>{
+   const checked=Array.from(field.querySelectorAll(':checked'),input=>Number(input.dataset.groupChoice));
+   selected=state.newSelections[id]=[...selected.filter(choice=>!indices.includes(choice)),...checked];
+   trialsPassed=false;
+   app.querySelector('#new-status').textContent='';
+   if(trialName)app.querySelector(reference?'#new-trial-feedback':'#'+trialResults)?.replaceChildren();
+   recordQuestProgress();
   });
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
   app.querySelector('#new-hint').textContent=scenario.hint;
@@ -7059,8 +7086,8 @@ function newQuest(){
  app.querySelector('#new-check')?.addEventListener('click',()=>{
   const answer=experiment?.done?scenario.answer:selected;
   const status=app.querySelector('#new-status');
-  if(groups&&selected.length!==groups.length){
-   status.textContent='各項目から1つずつ選んでください。';
+  if(groups&&!groupedChoicesReady(groups,selected)){
+   status.textContent=groups.some(group=>group.count>1)?'各項目で指定された数を選んでください。':'各項目から1つずつ選んでください。';
    status.focus({preventScroll:true});
    return;
   }

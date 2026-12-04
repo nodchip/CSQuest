@@ -2,10 +2,12 @@ import {commonPrefixLength} from './lcs.js';
 
 export const commonCandidateCards=['BCAB','BCBA','BDAB','ABCD','BCABA'];
 export const commonCellCards=[
- 'どちらかの巻物が空なら、長さを０にする',
- '両方の末尾の印が同じなら、両方から末尾を外したときの長さに１を足す',
- '末尾の印が違うなら、どちらか一方の末尾を外した２つの場合のうち長い方を残す',
- '末尾の印が違うなら、両方から末尾を外して必ず長さを０にする',
+ '共通する印はないので、長さを0にする',
+ '両方の末尾を外して調べた長さに1を足す',
+ '片方ずつ末尾を外して調べ、長い方を残す',
+ '末尾で印が合わないので、長さを0にする',
+ '空でない方の巻物を使い、その巻物の長さを書く',
+ '両方の末尾を外して調べた長さを、そのまま書く',
 ];
 export const commonTraceCards=[
  '上と左が同じ長さなら、上からたどってもよい',
@@ -90,11 +92,15 @@ export function runCommonCandidates(choices){
 }
 
 export function runCommonCells(choices){
+ if([[0,4],[1,5],[2,3]].some(([a,b])=>choices.includes(a)===choices.includes(b)))return {ok:false,lines:['3つの項目から表に書く決まりを一つずつ選んでください。']};
  const rows=commonTable(a,b);
+ const empty=choices.includes(0)?rows[0][2]:2;
+ const different=choices.includes(2)?rows[2][2]:0;
+ const same=rows[2][2]+Number(choices.includes(1));
  return {ok:select(choices,[0,1,2]),lines:[
-  `片方が空なら ${rows[0][2]}。AB と BD では末尾が違うので、上の ${rows[1][2]} と左の ${rows[2][1]} の大きい方、${rows[2][2]} を記録します。`,
-  `ABC と BDC は末尾がともに C。末尾を拾うと、左上にある AB と BD の長さ ${rows[2][2]} に１を足して、${rows[3][3]} になります。`,
-  '表の１マスは先頭から何文字ずつを使うかで決まります。どちらかの巻物を短くした問いの答えから順に埋めます。',
+  `空の巻物と「BD」を比べると、選んだ決まりでは${empty}と書きます。${empty===0?'拾える共通の印はありません。':'空の巻物からは印を拾えません。'}`,
+  `「ABC」と「BDC」は末尾の C が同じです。選んだ決まりでは${same}と書きます。C も拾えるので、左上の${rows[2][2]}に1を足して${rows[3][3]}になります。`,
+  `「AB」と「BD」は末尾が違います。選んだ決まりでは${different}と書きます。B は両方にあるので、最も長い並びは1文字です。`,
  ]};
 }
 

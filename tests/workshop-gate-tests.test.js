@@ -17,7 +17,7 @@ test('four partitions alone do not exercise all boundary failures',()=>{
  assert.equal(representative.ok,false);
  assert.match(representative.lines.at(-1),/入力の区分 4 \/ 4、見つけた試作品の不具合 2 \/ 3/);
  const wrongExpected=runWorkshopBoundaryTests([0,1,3,4,6,7]);
- assert.match(wrongExpected.lines.at(-1),/期待結果が仕様と食い違う/);
+ assert.match(wrongExpected.lines.at(-1),/門の決まりと違う答えを書いた/);
  assert.ok(!wrongExpected.ok);
 });
 
@@ -26,8 +26,8 @@ test('all four state and action pairs still can miss a defect that depends on re
  assert.equal(attempts.ok,false);
  assert.match(attempts.lines.at(-1),/状態と操作の組 4 \/ 4、見つけた試作品の不具合 2 \/ 3/);
  const suite=runWorkshopStateTests([0,3]);
- assert.match(suite.lines[0],/仕様は施錠・0人.*試作品Ｃは施錠・1人/);
- assert.match(suite.lines[1],/仕様は施錠・1人.*試作品Ｂは解錠・1人/);
+ assert.match(suite.lines[0],/最後は施錠され、0人通ります.*試作品Cは施錠され、1人通りました/);
+ assert.match(suite.lines[1],/最後は施錠され、1人通ります.*試作品Bは解錠され、1人通りました/);
  assert.equal(suite.ok,true);
 });
 

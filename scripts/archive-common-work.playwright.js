@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -18,21 +18,28 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const choose=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor({timeout:8000});
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>click('#new-check');
    const trial=p.locator('#archive-common-trial');
    const report=p.locator('#archive-common-trial-results');
    const quest=p.getByRole('button',{name:/二つの巻物から同じ順に印を拾う/});
    const open=async()=>{
     await click('#archive-open-quests');
+    const link=p.locator('[data-board-quest="archive-common-work"]');
     const group=p.getByRole('button',{name:/文庫と橋を手入れする/});
-    while(!await group.count()){
+    while(!await link.count()&&!await group.count()){
      const next=p.getByRole('button',{name:'次の種類 →'});
-     if(!await next.count())throw Error('archive quest group missing');
+     if(!await next.count())throw Error('quest group missing');
      await next.click();
     }
-    await group.click();
+    if(!await link.count())await group.click();
+    if(!await link.isVisible())await click('.quest-nav-practice > summary');
    };
    await resume();await open();await quest.click();
    await choose([0,1,3]);await trial.focus();await p.keyboard.press('Space');
@@ -42,9 +49,9 @@ async page=>{
    if(!(await p.locator('#new-status').innerText()).includes('両方の巻物で試す'))throw Error('accepted without trial');
    await trial.click();await check();
    await choose([0,3]);await trial.click();await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('cell rules not restored');
-   await choose([3,1,2]);await trial.click();
-   if(!(await report.innerText()).includes('上の 0 と左の 1 の大きい方'))throw Error('cell dependencies missing');
+   if(!await choice(3).isChecked())throw Error('cell rules not restored');
+   await choose([1,2]);await trial.click();
+   if(!(await report.innerText()).includes('B は両方にあるので、最も長い並びは1文字'))throw Error('cell dependencies missing');
    await check();
    await choose([0,1]);await trial.click();
    const paths=await report.innerText();

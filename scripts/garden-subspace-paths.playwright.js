@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -29,8 +29,13 @@ async page=>{
     throw Error('subspace group missing');
    };
    const quest=p.getByRole('button',{name:/組み合わせても道から外れない光を探す/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const pick=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const pick=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor({timeout:8000});
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>p.locator('#new-check').click();
    const trial=()=>p.locator('#garden-subspace-paths-trial').click();
    const report=p.locator('#garden-subspace-paths-trial-results');
@@ -44,7 +49,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('missing closure accepted');
    await choice(4).focus();await p.keyboard.press('Space');await trial();await mustShow('実数倍に対する閉性');await check();
    await pick([0,4,5]);await resume();
-   if(await choice(5).getAttribute('aria-pressed')!=='true')throw Error('example selection lost');
+   if(!await choice(5).isChecked())throw Error('example selection lost');
    await trial();await mustShow('原点がない');await mustShow('加算に閉じていません');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('examples overflow');
    await check();

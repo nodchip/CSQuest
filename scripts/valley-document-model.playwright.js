@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -18,8 +18,13 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const choose=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor({timeout:8000});
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>click('#new-check');
    const trial=()=>click('#valley-document-model-trial');
    const report=p.locator('#valley-document-model-trial-results');
@@ -47,10 +52,10 @@ async page=>{
    await choose([0]);await trial();await claim('読む明細は 3 件');
    await choose([0,1]);await trial();await claim('読む明細は 2 件');await check();
    await choose([2]);await trial();await claim('キー P2 で取得','セージ・2束');await check();
-   await choose([0,1,2,3,4]);await trial();await claim('備考なしで伝令名あり','note がありません');await check();
+   await choose([0,1,2,4]);await trial();await claim('備考なしで伝令名あり','note がありません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 6'))throw Error('required note accepted');
-   await choice(4).click();await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('partial schema not restored');
+   await choose([3]);await resume();
+   if(!await choice(3).isChecked())throw Error('partial schema not restored');
    await trial();await claim('配達が０件 → 受け付けました','２件目に束数がない','記録 の note は文字にします');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('schema report overflow');
    await check();

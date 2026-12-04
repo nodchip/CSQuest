@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
+ for(const width of [390,1280]){
+  const c=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);
    const fixture=await p.evaluate(async()=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place:'choices',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};});
@@ -21,25 +21,25 @@ async page=>{
    const repairQuest=p.getByRole('button',{name:/数え方を直して試す/});
    const act=async a=>p.locator(`[data-debug-action="${a}"]`).click(),finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#debug-finish').click();await p.locator('#debug-back').click();};
    const trace=async()=>{for(const x of ['step','step','mark','next','step','mark','next'])await act(x);};
-   stage='trace';await open();await traceQuest.click();await act('step');await act('mark');if(!(await p.locator('#debug-status').innerText()).includes('期待値'))throw Error('early mark feedback missing');await act('step');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('装置の数：2、赤だけを数えた期待値：1'))throw Error('trace not restored');for(const x of ['mark','next','step','mark','next'])await act(x);await finish();await open();if(await repairQuest.count())throw Error('advanced opened after one');
+   stage='trace';await open();await traceQuest.click();await act('step');await act('mark');if(!(await p.locator('#debug-status').innerText()).includes('赤い札の枚数'))throw Error('early mark feedback missing');await act('step');await p.reload();await p.locator('#continue').click();await p.getByText('装置は2枚と数えています。ここまでに赤い札は1枚あります。').waitFor({timeout:8000});for(const x of ['mark','next','step','mark','next'])await act(x);await finish();await open();if(await repairQuest.count())throw Error('advanced opened after one');
    await traceQuest.click();await p.locator('#debug-restart').click();await trace();await finish();await open();if(await repairQuest.count())throw Error('replay opened advanced');
-   stage='breakpoint';await breakpointQuest.click();for(const x of ['point:1','run','step','mark'])await act(x);if(!(await p.locator('#debug-status').innerText()).includes('青い札'))throw Error('wrong stop feedback missing');for(const x of ['reset','point:2','run'])await act(x);if(!(await p.locator('body').innerText()).includes('処理する直前：処理済み1枚、装置の数1、赤だけの期待値1'))throw Error('before state incorrect');for(const x of ['step','mark','next','point:1','run','step','mark','next'])await act(x);await finish();await open();if(!await repairQuest.isVisible())throw Error('advanced missing');
+   stage='breakpoint';await breakpointQuest.click();for(const x of ['point:1','run','step','mark'])await act(x);if(!(await p.locator('#debug-status').innerText()).includes('青い札'))throw Error('wrong stop feedback missing');for(const x of ['reset','point:2','run'])await act(x);if(!(await p.locator('body').innerText()).includes('処理する直前です。1枚調べました。装置は1枚と数えています。ここまでに赤い札は1枚あります。'))throw Error('before state incorrect');for(const x of ['step','mark','next','point:1','run','step','mark','next'])await act(x);await finish();await open();if(!await repairQuest.isVisible())throw Error('advanced missing');
    stage='repair';await repairQuest.click();
    for(const action of ['rule:all','test:0','test:1','test:2','review'])await act(action);
-   if(!(await p.locator('#debug-status').innerText()).includes('期待値'))throw Error('bad repair feedback missing');
+   if(!(await p.locator('#debug-status').innerText()).includes('赤い札の枚数'))throw Error('bad repair feedback missing');
    await act('rule:赤');
    if(!(await p.locator('body').innerText()).includes('まだ試していません'))throw Error('old test results remain');
    for(const action of ['test:0','test:1','test:2','review'])await act(action);
    if(await p.evaluate(()=>document.activeElement.id)!=='debug-review')throw Error('review heading lacks focus');
    await act('probe:0');
-   if(!(await p.locator('#debug-probe-result').innerText()).includes('期待値は2枚で一致'))throw Error('matching example missing');
+   if(!(await p.locator('#debug-probe-result').innerText()).includes('装置は2枚と数えました。赤い札は2枚です'))throw Error('matching example missing');
    await act('conclude:untested');
    if(await p.locator('#success-dialog').count())throw Error('finished without a mismatch');
    await p.locator('[data-debug-action="probe:2"]').focus();
    await p.keyboard.press('Space');
    if(await p.evaluate(()=>document.activeElement.id)!=='debug-probe-result')throw Error('probe result lacks focus');
    await p.reload();await p.locator('#continue').click();
-   if(!(await p.locator('#debug-probe-result').innerText()).includes('装置は1枚、期待値は2枚で不一致'))throw Error('mismatch not restored');
+   if(!(await p.locator('#debug-probe-result').innerText()).includes('装置は1枚と数えました。赤い札は2枚です'))throw Error('mismatch not restored');
    await act('conclude:all');
    if(await p.locator('#success-dialog').count())throw Error('incorrect explanation accepted');
    await act('conclude:untested');

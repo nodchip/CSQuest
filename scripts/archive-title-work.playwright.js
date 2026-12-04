@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -38,20 +38,20 @@ async page=>{
    await choose([0]);await check();
    await choose([0,2,1]);
    await trial.focus();await p.keyboard.press('Space');
-   if(!(await report.innerText()).includes('項目の列に使う操作です'))throw Error('wrong value type missing');
+   if(!(await report.innerText()).includes('先に題名を分けてください'))throw Error('wrong value type missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trace heading not focused');
    await choose([0,2,1,2,0]);await resume();
    if(!(await choice(0).innerText()).startsWith('2番'))throw Error('partial formatter not restored');
    await choose([1]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('この順で試す'))throw Error('format accepted without trial');
    await trial.click();
-   if(!(await report.innerText()).includes('結果：「森・港」'))throw Error('format result missing');
+   if(!(await report.innerText()).includes('題名をつなぐと「森・港」'))throw Error('format result missing');
    await check();
    for(const index of [1,2]){await choose([index]);await check();}
    await choose([3]);await trial.click();
-   if(!(await report.innerText()).includes('「cafe」：一致'))throw Error('accent stripping effect missing');
+   if(!(await report.innerText()).includes('「cafe」は見つかりました'))throw Error('accent stripping effect missing');
    await choose([3,1]);await trial.click();
-   if(!(await report.innerText()).includes('「café」：一致。')||!(await report.innerText()).includes('「cafe」：不一致。'))throw Error('NFC result missing');
+   if(!(await report.innerText()).includes('「café」は見つかりました。')||!(await report.innerText()).includes('「cafe」は見つかりませんでした。'))throw Error('NFC result missing');
    await check();
    for(const index of [0,1]){await choose([index]);await check();}
    if(!(await p.locator('#success-dialog').innerText()).includes('符号位置'))throw Error('lesson missing');

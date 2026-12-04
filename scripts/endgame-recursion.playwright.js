@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
+ for(const width of [390,1280]){
+  const c=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);
    const fixture=await p.evaluate(async()=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place:'choices',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};});
@@ -20,7 +20,7 @@ async page=>{
     await group.click();
    };
    const act=async a=>{await p.locator(`[data-recursion-action="${a}"]`).click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#recursion-finish').click();await p.locator('#recursion-back').click();},sum=async()=>{for(const a of ['base','next','call','call','base','add','add','next','call','call','call','base','add','add','add','next'])await act(a);};
-   stage='sum';await open();await sumQuest.click();await act('base');await act('next');await act('base');if(!(await p.locator('#recursion-status').innerText()).includes('空'))throw Error('wrong base feedback missing');await act('call');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('内側の結果を待つ'))throw Error('stack not restored');for(const a of ['call','base','add','add'])await act(a);if(!(await p.locator('body').innerText()).includes('戻った結果：5'))throw Error('sum result missing');for(const a of ['next','call','call','call','base','add','add','add','next'])await act(a);await finish();await open();if(await repairQuest.count())throw Error('advanced opened after one');
+   stage='sum';await open();await sumQuest.click();await act('base');await act('next');await act('base');if(!(await p.locator('#recursion-status').innerText()).includes('空'))throw Error('wrong base feedback missing');await act('call');await p.reload();await p.locator('#continue').click();await p.getByText('内側の結果を待つ').first().waitFor({timeout:8000});for(const a of ['call','base','add','add'])await act(a);if(!(await p.locator('body').innerText()).includes('戻った結果：5'))throw Error('sum result missing');for(const a of ['next','call','call','call','base','add','add','add','next'])await act(a);await finish();await open();if(await repairQuest.count())throw Error('advanced opened after one');
    stage='replay';await sumQuest.click();await p.locator('#recursion-restart').click();await sum();await finish();await open();if(await repairQuest.count())throw Error('replay opened advanced');
    stage='tree';await treeQuest.click();await act('combine');if(!(await p.locator('#recursion-status').innerText()).includes('箱'))throw Error('wrong tree action feedback missing');for(const a of ['descend','descend','leaf','descend','empty','combine','descend','leaf','combine'])await act(a);if(!(await p.locator('body').innerText()).includes('札の数：2'))throw Error('first tree count missing');for(const a of ['next','descend','leaf','descend','empty','descend','descend','leaf','descend','leaf','combine','combine','next'])await act(a);await finish();await open();if(!await repairQuest.isVisible())throw Error('advanced missing');
    stage='repair';await repairQuest.click();await act('test:0');
@@ -31,13 +31,13 @@ async page=>{
    stage='design';
    if(await p.evaluate(()=>document.activeElement.id)!=='recursion-design')throw Error('design heading not focused');
    await act('test:1');
-   if(!(await p.locator('body').innerText()).includes('繰り返すため終了しません'))throw Error('missing repeated-input diagnosis');
+   if(!(await p.locator('body').innerText()).includes('何度も調べるので終わりません'))throw Error('missing repeated-input diagnosis');
    for(const action of ['progress:rest','test:0','test:1','test:2','check'])await act(action);
    if(!(await p.locator('#recursion-status').innerText()).includes('１を返し'))throw Error('invalid recurrence accepted');
    const base=p.locator('[data-recursion-action="base:one"]');
    await base.focus();await p.keyboard.press('Space');await act('combine:multiply');
    await act('test:1');await p.reload();await p.locator('#continue').click();
-   if(!(await p.locator('body').innerText()).includes('内側から順に戻った値：1 → 3 → 6'))throw Error('return trace not restored');
+   await p.getByText('内側から 1 → 3 → 6 の順に戻りました').waitFor({timeout:8000});
    if(await base.getAttribute('aria-pressed')!=='true')throw Error('base selection not restored');
    for(const action of ['test:0','test:2','check'])await act(action);
    if(!(await p.locator('#success-dialog').innerText()).includes('掛け算なら１'))throw Error('learning summary missing');

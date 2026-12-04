@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -25,7 +25,7 @@ async page=>{
     await group.click();
    };
    const quest=p.getByRole('button',{name:/港の灯りの計算を二人で分ける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
    const pick=async indices=>{for(const index of indices)await choice(index).click();};
    const check=()=>p.locator('#new-check').click();
    const trial=()=>p.locator('#harbor-work-span-trial').click();

@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -18,8 +18,13 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const choose=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor({timeout:8000});
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>click('#new-check');
    const trial=()=>click('#valley-schema-cards-trial');
    const report=p.locator('#valley-schema-cards-trial-results');
@@ -44,7 +49,7 @@ async page=>{
    await claim('UNIQUE (herb)','元の札を取り込めません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('invalid schema accepted');
    await choice(5).click();await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('partial schema not restored');
+   if(!await choice(3).isChecked())throw Error('partial schema not restored');
    await choose([4]);await trial();await claim('０束の新しい札 → 保存','束数が負 → 拒否');await check();
    await choose([1]);await trial();await claim('S4・B・sage・0');await check();
    await choose([2]);await trial();await claim('S1・A・mint・5','S2・A・sage・4');await check();

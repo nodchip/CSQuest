@@ -11,6 +11,7 @@ const boundaryCases=[
  {input:1,expected:'closed'},
  {input:-1,expected:'invalid'},
  {input:2,expected:'closed'},
+ {input:6,expected:'open'},
 ];
 export const boundaryTestCards=boundaryCases.map(({input,expected})=>`印 ${input} → ${verdicts[expected]}`);
 
@@ -27,7 +28,7 @@ export const stateTestCards=stateCases.map(({actions,state,passed})=>`${actions.
 export function runWorkshopBoundaryTests(choices){
  const cases=choices.map(index=>boundaryCases[index]);
  const insideBoundary=[0,2,3,5];
- const variants={edge:'試作品Ａ',low:'試作品Ｂ',high:'試作品Ｃ'};
+ const variants={edge:'試作品A',low:'試作品B',high:'試作品C'};
  const inputs=[...new Set(cases.map(({input})=>input))];
  const {partitions,caught}=boundaryRun(inputs);
  const correct=cases.every(({input,expected})=>expected===boundaryExpected(input));
@@ -35,34 +36,37 @@ export function runWorkshopBoundaryTests(choices){
   const standard=boundaryExpected(input);
   const comparison=Object.entries(variants).map(([variant,name])=>{
    const actual=boundaryObserved(variant,input);
-   return `${name}は「${verdicts[actual]}」（期待と${actual===expected?'一致':'不一致'}）`;
+   return `${name}は「${verdicts[actual]}」と答えました${actual===standard?'':'。決まりと違います'}`;
   });
-  return `印 ${input}。期待は「${verdicts[expected]}」、仕様は「${verdicts[standard]}」。${comparison.join('、')}。`;
+  return `印${input}には「${verdicts[standard]}」と答える決まりです。${expected===standard?'':`選んだ札には「${verdicts[expected]}」と書いてあります。`}${comparison.join('。')}。`;
  });
  if(cases.length)lines.push(correct?
   `入力の区分 ${partitions.length} / 4、見つけた試作品の不具合 ${caught.length} / 3。`:
-  '期待結果が仕様と食い違う札があります。札を直してから、見つけた不具合を数えましょう。');
+  '門の決まりと違う答えを書いた札があります。選び直してから、試作品の不具合を数えましょう。');
  return {ok:correct&&cases.length===6&&insideBoundary.every(input=>inputs.includes(input))&&caught.length===3,lines};
 }
 
 export function runWorkshopStateTests(choices){
  const cases=choices.map(index=>stateCases[index]);
- const variants={expected:'仕様',ghost:'試作品Ａ',unlocked:'試作品Ｂ',repeat:'試作品Ｃ'};
+ const variants={ghost:'試作品A',unlocked:'試作品B',repeat:'試作品C'};
  const runs=cases.map(({actions})=>actions);
  const reference=cases.map(({actions})=>transitionTrace(actions).at(-1));
  const correct=cases.every(({state,passed},index)=>state===reference[index].state&&passed===reference[index].passed);
  const {covered,caught}=transitionSummary(runs);
  const found=caught.length+Number(transitionRepeatCaught(runs));
  const lines=cases.map(({actions,state,passed},index)=>{
+  const rule=reference[index];
   const trace=Object.entries(variants).map(([variant,name])=>{
-   const result=variant==='expected'?reference[index]:transitionTrace(actions,variant).at(-1);
-   return `${name}は${stateNames[result.state]}・${result.passed}人（期待と${result.state===state&&result.passed===passed?'一致':'不一致'}）`;
+   const result=transitionTrace(actions,variant).at(-1);
+   return `${name}は${stateNames[result.state]}され、${result.passed}人通りました${result.state===rule.state&&result.passed===rule.passed?'':'。決まりと違います'}`;
   });
   const sequence=actions.map(action=>transitionActions[action]).join(' → ');
-  return `${sequence}。期待は${stateNames[state]}・${passed}人。${trace.join('、')}。`;
+  const wanted=`決まりどおりなら、最後は${stateNames[rule.state]}され、${rule.passed}人通ります。`;
+  const card=rule.state===state&&rule.passed===passed?'':`選んだ札には「${stateNames[state]}され、${passed}人通る」と書いてあります。`;
+  return `${sequence}。${wanted}${card}${trace.join('。')}。`;
  });
  if(cases.length)lines.push(correct?
   `試した状態と操作の組 ${covered.length} / 4、見つけた試作品の不具合 ${found} / 3。`:
-  '期待結果が仕様と食い違う札があります。札を直してから、見つけた不具合を数えましょう。');
+  '門の決まりと違う答えを書いた札があります。選び直してから、試作品の不具合を数えましょう。');
  return {ok:correct&&cases.length===2&&covered.length===4&&found===3,lines};
 }

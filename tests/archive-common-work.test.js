@@ -33,7 +33,7 @@ test('table, both traceback preferences, memoization and rolling rows agree with
 
 test('the archive examples show distinct longest answers, repeats, and the space reduction',()=>{
  assert.match(runCommonCandidates([0,1,2]).lines[0],/最大の長さは 4/);
- assert.match(runCommonCells([0,1,2]).lines[1],/長さ 1 に１を足して、2/);
+ assert.match(runCommonCells([0,1,2]).lines[1],/左上の1に1を足して2/);
  assert.match(runCommonTrace([0,1]).lines[1],/AB。$/);
  assert.match(runCommonTrace([0,1]).lines[2],/AC。$/);
  assert.deepEqual(compareCommonWork('ABCD','WXYZ',false),{length:0,calls:139,reused:0});

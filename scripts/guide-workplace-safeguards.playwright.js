@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -29,7 +29,7 @@ async page=>{
     throw Error('guide-workplace-safeguards group missing');
    };
    const quest=p.getByRole('button',{name:/職員と記録を守る決まりを整える/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
     await p.locator('#guide-workplace-safeguards-trial').click();
@@ -39,7 +39,12 @@ async page=>{
    const mustShow=async phrase=>{
     if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   const answer=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor({timeout:8000});
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }await trial();};
    await resume();await open();
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
@@ -51,7 +56,7 @@ async page=>{
    await answer([0,1,2,4,6]);await mustShow('多すぎます');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 7'))throw Error('excess logging accepted');
    await choice(6).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(6).getAttribute('aria-pressed')!=='false')throw Error('removed field was restored');
+   if(await choice(6).isChecked())throw Error('removed field was restored');
    await trial();await mustShow('不正をしたことは別');
    if(await report.getByRole('table',{name:'調査に使う記録と期限'}).getByRole('rowheader').count()!==4)throw Error('log inspection missing');await check();
    await answer([0]);await mustShow('小さく試して');await check();

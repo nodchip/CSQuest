@@ -27,6 +27,9 @@ test('crossing brackets and bounded stacks distinguish the incorrect rules',()=>
  assert.equal(traceNestedStack('(([]))',{capacity:3}).accepted,true);
  assert.equal(traceNestedGrammar('([])[]').accepted,true);
  assert.match(runNestRules([0,2,3]).lines[1],/通る/);
+ assert.match(runNestRules([1,2,4]).lines[0],/通らない/);
+ assert.match(runNestRules([0,1,5]).lines[3],/通る/);
+ assert.match(runNestTrace([1,2,4]).lines[0],/山札は空になります/);
  assert.match(runNestGrammar([0,2,3]).lines[3],/通る/);
 });
 
