@@ -5,6 +5,8 @@ function completeSentence(text){
 const clean=text=>String(text??'').trim();
 const describesResult=line=>line&&!/^(?:条件を変えました|記録しました|まだ試していません)[。]?$/u.test(line);
 const describeReadings=readings=>readings.slice(0,2).map(([label,value])=>`「${label}」は「${value}」`).join('、');
+const withoutEnding=value=>clean(value).replace(/[。！？]+$/u,'');
+const causal=/(?:ため|ので|ことで|を防|せず|から、|すると|すれば|なら.{3,40}(?:なる|できます|残る|届く))/u;
 
 function measurementComparison(measurements){
  const first=measurements[0];
@@ -65,12 +67,17 @@ export function experimentReviewReason(experiment){
  return snapshot?`${snapshot}でした。`:'';
 }
 
-export function trialReviewReason(scenario,report){
- const explanation=clean(scenario.reason??scenario.hint);
- const answers=scenario.answer.map(index=>clean(scenario.choices[index]));
- if(explanation&&!answers.includes(explanation)&&explanation!==clean(scenario.prompt))return explanation;
- const outcome=report?.map(clean).find(describesResult);
- return outcome?completeSentence(outcome):'';
+export function trialReviewReason(scenario,report,labels=scenario.choices){
+ const excluded=new Set([scenario.prompt,...scenario.answer.map(index=>labels[index])].map(withoutEnding));
+ const informative=text=>describesResult(text)&&!excluded.has(withoutEnding(text));
+ const authored=clean(scenario.reason);
+ if(informative(authored))return completeSentence(authored);
+ const hint=clean(scenario.hint);
+ const observations=(report??[]).map(clean).filter(informative);
+ const explanation=[informative(hint)&&causal.test(hint)?hint:'',
+  observations.find(line=>line.length<=180&&causal.test(line)),
+  informative(hint)?hint:'',observations[0]].find(Boolean);
+ return explanation?completeSentence(explanation):'';
 }
 
 export function pathReview(result,target){

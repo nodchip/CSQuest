@@ -196,6 +196,15 @@ test('操作試行の確認は問いや正解選択肢をそのまま表示し�
  assert.equal(trialReviewReason(scenario,['東の溝が低く、そこから畑へ水が流れました。']), '東の溝が低く、そこから畑へ水が流れました。');
 });
 
+test('操作試行の説明には、一般的なヒントより実行結果にある理由を使う',()=>{
+ const scene={prompt:'どの棚へ札を置くと乾きますか？',choices:['外の棚へ置く'],answer:[0],hint:'置く場所を確かめましょう。'};
+ assert.equal(trialReviewReason(scene,[
+  '外の棚へ置く。',
+  '外の棚。',
+  '風が通るので、水がたまらず札が乾きました。',
+ ],['外の棚']),'風が通るので、水がたまらず札が乾きました。');
+});
+
 test('ノノの説明は、道ごとの向きと実際に進んだ距離を使う',()=>{
  const level=levels.find(level=>level.id==='two-paths');
  const success=pathReview(runScenarios(level,['forward','ifWall','forward']),'灯り');

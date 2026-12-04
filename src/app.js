@@ -7343,7 +7343,7 @@ function newQuest(){
    status.focus({preventScroll:true});
    return;
   }
-  const reason=scenario.reason??(experiment?experimentReviewReason(experiment):trialReviewReason(scenario,trialLinesForReview));
+  const reason=scenario.reason??(experiment?experimentReviewReason(experiment):trialReviewReason(scenario,trialLinesForReview,choiceLabels));
   reviewing=true;
   status.textContent='';
   app.querySelector('#new-check').parentElement.hidden=true;

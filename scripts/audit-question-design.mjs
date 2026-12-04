@@ -5,6 +5,8 @@ import {newEntrances} from '../src/new-entrances.js';
 import {gatheringQuest,questDefinitions} from '../src/quest-registry.js';
 import {matchesEntranceAnswer} from '../src/entrance-answers.js';
 import {looksLikeHeading} from './question-design-checks.mjs';
+import {reviewEveryExperiment} from './experiment-question-audit.mjs';
+import {trialReviewReason} from '../src/quest-question-review.js';
 
 const read=path=>readFileSync(path,'utf8');
 const normalize=value=>value?.trim().replace(/\s+/gu,' ')??'';
@@ -12,6 +14,7 @@ const noEvidence=/(?:もう一度|見直しましょう|確かめましょう|�
 const manifest=JSON.parse(read('dist/lesson-modules.json'));
 const rows=[];
 const pending=[];
+const experimentReviews=new Map(reviewEveryExperiment().map(({id,stage,reason})=>[`${id}/${stage}`,reason]));
 
 function attemptsFor(scenario){
  const {answer,choices,mode}=scenario;
@@ -64,8 +67,12 @@ for(const [id,quest] of Object.entries(newEntrances)){
   const explicitReason=normalize(scenario.reason);
   const explanation=explicitReason||correct.join(' ');
   const reasonReview=!explanation||[normalize(shownPrompt),...scenario.answer.map(i=>normalize(scenario.choices[i]))].includes(explanation);
+  const visibleChoices=scenario.choices.map((label,i)=>quest.choiceLabels?.[stage]?.[i]??label);
+  const displayedReason=explicitReason||normalize(experiment?
+   experimentReviews.get(`${id}/${stage+1}`):trialReviewReason(scenario,correct,visibleChoices));
+  const missingDisplayedReason=!displayedReason||[normalize(shownPrompt),...scenario.answer.map(i=>normalize(visibleChoices[i]))].includes(displayedReason);
   rows.push({id,stage:stage+1,kind:experiment?'実験':trial?'試行':'選択',echo,heading,metadataHeading,missing:missing.join(' '),premise,reasonReview,
-   prompt:shownPrompt,conditions:evidence.join(' / '),hint,reason:explanation});
+   prompt:shownPrompt,conditions:evidence.join(' / '),hint,reason:explanation,displayedReason,missingDisplayedReason});
  }
 }
 
@@ -73,7 +80,9 @@ for(const quest of [...questDefinitions.values(),gatheringQuest]){
  if(!Object.hasOwn(newEntrances,quest.id))pending.push({id:quest.id,region:quest.region,activity:quest.activity,view:quest.view,title:quest.title});
 }
 const summary={quests:Object.keys(newEntrances).length,stages:rows.length,otherActivities:pending.length,
- ...Object.fromEntries(['echo','heading','metadataHeading','missing','premise','reasonReview'].map(key=>[key,rows.filter(row=>row[key]).length])),
+ ...Object.fromEntries(['echo','heading','metadataHeading','missing','premise','reasonReview','missingDisplayedReason'].map(key=>[key,rows.filter(row=>row[key]).length])),
+ authoredReasons:Object.values(newEntrances).flatMap(quest=>quest.scenarios).filter(scene=>scene.reason).length,
+ questsWithAllReasons:Object.values(newEntrances).filter(quest=>quest.scenarios.every(scene=>scene.reason)).length,
  questsWithMissingFeedback:new Set(rows.filter(row=>row.missing).map(row=>row.id)).size,
  questsWithoutChoiceFeedback:Object.values(newEntrances).filter(quest=>!quest.choiceFeedback&&!quest.scenarios.some(scenario=>scenario.choiceFeedback)).length};
 console.log(JSON.stringify(summary,null,2));
