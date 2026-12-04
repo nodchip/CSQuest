@@ -1,5 +1,5 @@
-// These fixed examples model one SQLite equality query; this is not a SQL parser.
-export const injectionSamples=['アオ',"オ'ハル","アオ' OR 1=1 -- "];
+// Fixed card outcomes illustrating the difference between query structure and values.
+export const injectionSamples=['アオ',"オ'ハル",'〈検索条件を変える文字の見本〉'];
 export const exampleNames=['アオ','ビー',"オ'ハル"];
 export function injectionExample(mode,index){
  if(!['concat','bound'].includes(mode)||!Number.isInteger(index)||index<0||index>=injectionSamples.length)return null;

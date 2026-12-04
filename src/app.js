@@ -3245,18 +3245,70 @@ function sealSignatureLab(kind){
 function injectionLab(kind){
  const key={concat:'injectionConcatHistory',bound:'injectionBoundHistory',choose:'injectionChooseHistory'}[kind],id=`gate-injection-${kind}`,title={concat:'名前を命令につなぐと',bound:'名前を値として渡す',choose:'札の渡し方を選ぶ'}[kind],history=state[key]??[],p=replayInjection(kind,history),sampleNames=['普通の名前','引用符を含む名前','条件の記号を含む札'];
  const results=p.tested.map(i=>{const r=injectionExample(p.mode,i);return `${sampleNames[i]}「${injectionSamples[i]}」：${r.error??(r.rows.length?`${r.rows.join('・')} の行`:'該当なし')}`;}).join('。 ');
- const modeText=p.mode==='concat'?`<code style="overflow-wrap:anywhere">SELECT name FROM people WHERE name = '〈札〉'</code> の〈札〉に文字列をそのままつなぎます。`:p.mode==='bound'?`<code style="overflow-wrap:anywhere">SELECT name FROM people WHERE name = ?</code> の命令を先に決め、<code>?</code> に札の内容を値として別に渡します。`:'方法を選んでください。';
+ const modeText=p.mode==='concat'?'札の文字を検索の指示に足します。':p.mode==='bound'?'「同じ名前の行だけを探す」と先に決め、札の名前は探す値として別に渡します。':'方法を選んでください。';
  let body;if(p.done)body=`<p>三つの札を試しました。${results}。</p><p>${kind==='concat'?'引用符をそのままつなぐと、普通の名前でも構文エラーになり、細工した札では条件の構造が変わることがあります。':'この固定例では、値として渡した文字が命令の条件を作り替えず、引用符も名前の一部として扱われました。'}</p><button id="injection-restart">もう一度試す</button>`;
- else {body=`${kind==='choose'?`<p>使う方法を選びます。変えると試行記録は消えます。</p><div class="actions"><button data-injection-action="mode:concat" aria-pressed="${p.mode==='concat'}">命令につなぐ</button><button data-injection-action="mode:bound" aria-pressed="${p.mode==='bound'}">値として別に渡す</button></div>`:''}<p>${modeText}</p>${p.mode?`<div class="actions">${injectionSamples.map((x,i)=>`<button data-injection-action="try:${i}">${sampleNames[i]}を試す${p.tested.includes(i)?'（試行済み）':''}</button>`).join('')}</div><p>${results||'まだ試していません。'}</p>`:''}${kind!=='choose'?`<p>${kind==='concat'?'この例で、細工した札が全行に一致した理由は？':'この例で、値として別に渡すとどう扱われる？'}</p><div class="actions"><button data-injection-action="answer:unrelated" aria-pressed="${p.answer==='unrelated'}">本人確認が終わった</button><button data-injection-action="answer:structure" aria-pressed="${p.answer==='structure'}">文字が命令の条件構造を変えた</button><button data-injection-action="answer:literal" aria-pressed="${p.answer==='literal'}">文字列は名前の値として扱われた</button></div>`:''}<button data-injection-action="check" class="primary">確かめる</button>`;}
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','預かり帳の名前を探す道具を、一緒に確かめましょう。')}`,goal:`三つの札を試し、${kind==='choose'?'値の渡し方を選ぶ':'結果の理由を考える'}`,briefing:`<p>見本の名簿には「アオ」「ビー」「オ'ハル」の三人がいます。調べたい名前と完全に等しい行だけを探します。操作はこの見本の名簿だけで試します。</p>`,body:`<p>名前の引用符は普通の名前にも使われます。細工した札の <code>OR 1=1 --</code> は、この例では条件を変える文字の並びです。認証や閲覧権限は別に考える必要があります。</p>${body}<p id="injection-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札と渡し方を確かめましょう。'}</p>${warning()}<p><button id="injection-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"injection-success",title:`${title}`,lesson:"入力を命令の文字列と連結すると、意図せず命令の一部として解釈されるおそれがあります。SQLインジェクションを防ぐ方法の一つは、問い合わせの構造を固定し、入力をパラメータの値として別に渡すことです。",body:`<p>${kind==='concat'?'命令につないだときの結果の違いを確かめました。':'名前の値を命令と分ける固定例を確かめました。'}</p>${dialogue('shino','札の渡し方を一緒に確かめてくれてありがとう。')}<button id="injection-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayInjection(kind,next);if(!value){const status=app.querySelector('#injection-status');status.textContent=p.tested.length<3?'方法を選び、三つの札をすべて試しましょう。':kind==='choose'?'三つの結果を比べ、名前を値として別に渡す方法を考えましょう。':'三つの結果と、文字が条件の構造を変えるかを比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);injectionLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#injection-status');status.textContent=action.startsWith('mode:')?'方法を選びました。三つの札を試しましょう。':action.startsWith('try:')?'札の結果を表示しました。':'理由を選びました。';status.focus({preventScroll:true});}};
+ else {body=`${kind==='choose'?`<p>使う方法を選びます。変えると試行記録は消えます。</p><div class="actions"><button data-injection-action="mode:concat" aria-pressed="${p.mode==='concat'}">命令につなぐ</button><button data-injection-action="mode:bound" aria-pressed="${p.mode==='bound'}">値として別に渡す</button></div>`:''}<p>${modeText}</p>${p.mode?`<div class="actions">${injectionSamples.map((x,i)=>`<button data-injection-action="try:${i}">${sampleNames[i]}を試す${p.tested.includes(i)?'（試行済み）':''}</button>`).join('')}</div><p>${results||'まだ試していません。'}</p>`:''}${kind!=='choose'?`<p>${kind==='concat'?'名前が一致する行だけを探すはずが、すべての行が出たのはなぜですか？':'札を値として別に渡すと、札に含まれる文字はどう扱われますか？'}</p><div class="actions"><button data-injection-action="answer:unrelated" aria-pressed="${p.answer==='unrelated'}">本人確認が終わった</button><button data-injection-action="answer:structure" aria-pressed="${p.answer==='structure'}">文字が命令の条件構造を変えた</button><button data-injection-action="answer:literal" aria-pressed="${p.answer==='literal'}">文字列は名前の値として扱われた</button></div>`:''}<button data-injection-action="check" class="primary">確かめる</button>`;}
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','預かり帳の名前を探す道具を、一緒に確かめましょう。')}`,goal:`三つの札を試し、${kind==='choose'?'値の渡し方を選ぶ':'結果の理由を考える'}`,briefing:`<p>見本の名簿には「アオ」「ビー」「オ'ハル」の三人がいます。調べたい名前と完全に等しい行だけを探します。操作はこの見本の名簿だけで試します。</p>`,body:`<p>名前の引用符は普通の名前にも使われます。ここでは、検索の決まりを変える文字が札に入ったときの結果も、見本の記録で比べます。</p>${body}<p id="injection-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札と渡し方を確かめましょう。'}</p>${warning()}<p><button id="injection-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"injection-success",title:`${title}`,lesson:"入力を命令の文字列と連結すると、意図せず命令の一部として解釈されるおそれがあります。SQLインジェクションを防ぐ方法の一つは、問い合わせの構造を固定し、入力をパラメータの値として別に渡すことです。",body:`<p>${kind==='concat'?'命令につないだときの結果の違いを確かめました。':'名前の値を命令と分ける固定例を確かめました。'}</p>${dialogue('shino','札の渡し方を一緒に確かめてくれてありがとう。')}<button id="injection-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#injection-status');
+ const structure='札の文字を検索の指示に足すと、名前の一部を示す記号まで指示として読まれます。この見本では、名前を一件だけ探す条件が変わり、名簿の全行が出ました。';
+ const literal='検索の決まりを先に固定し、名前だけを値として別に渡すと、札の文字は名前としてしか比較されません。オ\'ハルの引用符も名前の一部と分かり、その1行だけが見つかります。';
+ if(p.done)addInlineCompletionReview(kind==='concat'?structure:literal,status);
+ const act=action=>{
+  const next=[...history,action],value=replayInjection(kind,next);
+  if(!value){
+   const missing=sampleNames.find((_,index)=>!p.tested.includes(index));
+   if(!p.mode)status.textContent='検索の指示と名前をどう渡すかまだ選んでいないため、札を読んだときの違いを確認できません。';
+   else if(missing)status.textContent=`「${missing}」をまだ試していません。違う文字が入る札も試すと、名前の検索結果への影響を比べられます。`;
+   else if(p.answer==='unrelated')status.textContent='この操作は、札に書いた名前を名簿から探しただけです。本人確認の結果は出ません。';
+   else if(kind==='choose')status.textContent=`${structure} 名前だけを値として別に渡す方法なら、検索条件を固定できます。`;
+   else status.textContent=kind==='concat'?structure:literal;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);injectionLab(kind);
+  if(value.done){focusCompletionReview();return;}
+  const updated=app.querySelector('#injection-status');
+  if(action.startsWith('try:')){
+   const index=Number(action.at(-1)),trial=injectionExample(value.mode,index);
+   updated.textContent=trial.error?'名前に含まれる引用符が名前の区切りとして読まれ、検索の指示を読めなくなりました。':index===2&&value.mode==='concat'?structure:trial.rows.length?`札の名前が「${trial.rows.join('、')}」と一致しました。この名前を持つ行が結果に残ります。`:'札の文字列と同じ名前の人はいないので、結果は0行です。';
+  }
+  updated.focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-injection-action]').forEach(b=>b.onclick=()=>act(b.dataset.injectionAction));app.querySelector('#injection-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();injectionLab(kind);app.querySelector('#injection-status').focus({preventScroll:true});});app.querySelector('#injection-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#injection-back').onclick=()=>show('mist');
 }
 function accessLab(){
  const history=state.accessHistory??[],p=replayAccess(history),s=accessCases[p.scene],op=s?.operation==='read'?'閲覧':'更新';
  app.innerHTML=questActivityLayout({title:`本人確認と権限を確かめる`,speech:`${dialogue('shino','帳面を使う人を迎えるとき、本人確認と、その人に許された作業の両方を確かめたいの。一緒に試しましょう。')}`,goal:`七つの場面で帳面の利用を判断する`,briefing:`<p>この模型では、本人確認の結果は正しいと仮定します。本人確認が成功し、求めた作業の権限があり、期限前であれば許可します。閲覧と更新は別々の権限です。期限の時刻になったら権限は使えません。</p>`,body:`<p>進み具合：${p.scene} / ${accessCases.length}</p>${s?`<h3 tabindex="-1">${p.scene+1}つ目：${s.name}が${op}を希望</h3><p>今は ${s.time} 時。本人確認と帳面の権限をそれぞれ確かめてから判断しましょう。</p><div class="actions"><button data-access="identity">本人確認の結果を見る</button><button data-access="rights">権限と期限を見る</button></div><p>本人確認：${p.identityChecked?(s.verified?'成功':'成功していません'):'未確認'}。</p><p>権限：${p.rightsChecked?`${s.rights.length?s.rights.map(r=>r==='read'?'閲覧':'更新').join('・'):'なし'}。期限は ${s.until} 時`:'未確認'}。</p><div class="actions"><button data-access="allow">${op}を許可する</button><button data-access="deny">${op}を断る</button></div>`:`<h3 tabindex="-1">七つの場面を確かめました</h3><p>本人確認が成功しても、希望する作業の権限がなければ許可できません。権限があっても、本人確認に成功していなければ許可しません。</p><p>この模型は認証と認可の区別を考える例です。現実の確認手段の安全性や、権限の管理全体を証明するものではありません。</p><button id="access-restart">もう一度試す</button>`}<p id="access-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'二つの確認をしましょう。'}</p>${warning()}<button id="access-back">霧の関所へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"access-success",title:`本人確認と権限を確かめる`,lesson:"認証は本人かどうか、認可はその人に求めた操作が許されているかを確かめます。本人であっても、操作の種類や時刻によって許可は変わります。",body:`${dialogue('shino','確認を重ねてくれてありがとう。帳面を大切に扱えそうね。')}${dialogue('nono','本人かどうかと、できる作業は別なんだね。')}<button id="access-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#access-status'),first=app.querySelector('[data-access]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayAccess(next);if(!value){status.textContent=!p.identityChecked||!p.rightsChecked?'本人確認と権限・期限を両方確かめましょう。':'確認の結果と希望する作業、期限を見比べましょう。';status.focus();return;}recordQuestProgress('gate-access-lab',{accessHistory:next},value.done);accessLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const target=app.querySelector('#access-status');target.textContent=value.scene!==p.scene?'次の場面です。本人確認と権限を確かめましょう。':action==='identity'?`本人確認は${s.verified?'成功':'成功していません'}。`:`権限は${s.rights.length?s.rights.map(r=>r==='read'?'閲覧':'更新').join('・'):'なし'}。期限は${s.until}時です。`;target.focus();}};
+ const reasonFor=example=>{
+  const operation=example.operation==='read'?'閲覧':'更新';
+  if(!example.verified)return `${example.name}の帳面に${operation}の権限があっても、来た人が${example.name}本人だと確認できません。この人にその権限を使わせることはできません。`;
+  if(!example.rights.includes(example.operation))return example.rights.length?`${example.name}本人ですが、閲覧の権限では帳面を読めるだけです。内容を書き換える更新には、別の権限が必要です。`:`${example.name}が本人だと分かりましたが、${operation}の権限がありません。本人確認だけでは帳面を${operation==='閲覧'?'読め':'変更でき'}ません。`;
+  if(example.time>=example.until)return `${example.name}の${operation}の権限は${example.until}時までです。今は${example.time}時なので、${example.time===example.until?'期限ちょうどでも':'期限を過ぎたため'}使えません。`;
+  return `${example.name}本人だと確認でき、${operation}の権限もあります。今は${example.time}時で${example.until}時の期限より前なので、希望した作業を許可できます。`;
+ };
+ if(p.done)addInlineCompletionReview(reasonFor(accessCases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayAccess(next);
+  if(!value){
+   status.textContent=!p.identityChecked&&!p.rightsChecked?'まだ両方とも確認していません。本人かどうかと、希望する作業の権限を調べます。':!p.identityChecked?'帳面の権限をこの人に使わせる前に、名乗った人と同じか確かめます。':!p.rightsChecked?`本人だと分かっても、${op}を許されているか、期限内かは別に調べます。`:reasonFor(s);
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('gate-access-lab',{accessHistory:next},value.done);accessLab();
+   if(value.done)focusCompletionReview();else{
+    const target=app.querySelector('#access-status');
+    if(action==='identity')target.textContent=`本人確認は${s.verified?'成功':'成功していません'}。`;
+    if(action==='rights')target.textContent=`権限は${s.rights.length?s.rights.map(r=>r==='read'?'閲覧':'更新').join('・'):'なし'}。期限は${s.until}時です。`;
+    target.focus({preventScroll:true});
+   }
+  };
+  if(value.scene!==p.scene&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-access]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasonFor(s),anchor:status,label:'次の場面へ',advance});
+   button.id='access-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-access]').forEach(b=>b.onclick=()=>act(b.dataset.access));app.querySelector('#access-restart')?.addEventListener('click',()=>{state.accessHistory=[];recordQuestProgress();accessLab();app.querySelector('section.panel h3').focus();});app.querySelector('#access-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#access-back').onclick=()=>show('mist');
 }
 function pathsLab(){
@@ -3264,7 +3316,20 @@ function pathsLab(){
  app.innerHTML=questActivityLayout({title:`二つの入口を確かめる`,speech:`${dialogue('shino','帳面には表口と裏口があるの。どちらからも必要な人だけが使えるか、一緒に確かめましょう。')}`,goal:`入口の確認漏れを見つけ、両方を試す`,briefing:`<p>この模型では帳面への入口は二つだけで、それ以外から入ることはできません。確認所は閲覧権限を正確に判定すると仮定します。閲覧権限のある係は帳面を読めて、権限のない旅人は読めないようにしましょう。</p><p>初めは表口に確認所があり、裏口にはありません。まず権限のない旅人を裏口から試してみましょう。その後、確認所を付け替え、両方の入口で旅人と係をそれぞれ試します。付け替えると、試験はやり直しです。</p>`,body:`<h3 tabindex="-1">入口の仕掛け</h3><p>表口：確認所 ${p.guarded.front?'あり':'なし'}。裏口：確認所 ${p.guarded.back?'あり':'なし'}。</p><div class="actions"><button data-path="guard:front">表口の確認所を${p.guarded.front?'外す':'付ける'}</button><button data-path="guard:back">裏口の確認所を${p.guarded.back?'外す':'付ける'}</button></div><h3>入口を試す</h3><div class="actions">${['front','back'].flatMap(door=>['guest','keeper'].map(who=>`<button data-path="test:${who}:${door}">${whoName[who]}が${doorName[door]}を試す</button>`)).join('')}</div><p>${p.last?`${whoName[p.last.who]}は${doorName[p.last.door]}から帳面を${p.last.allowed?'読めました':'読めませんでした'}。`:'まだ試していません。'}</p><p>裏口の確認漏れ：${p.sawLeak?'発見済み':'未確認'}。修理後の確認：${p.tested.length} / 4。</p>${p.done?'<p>二つの入口を確かめました。この模型は現実のシステムの安全性全体を証明するものではありません。</p><button id="paths-restart">もう一度試す</button>':''}<p id="paths-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'入口を確かめましょう。'}</p>${warning()}<button id="paths-back">霧の関所へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"paths-success",title:`二つの入口を確かめる`,lesson:"同じ資源に届く経路が複数ある場合は、どの経路でも権限を確認します。許される操作と許されない操作の双方を各経路で試しました。",body:`${dialogue('shino','両方の入口を確かめてくれてありがとう。')}${dialogue('nono','見えにくい入口も確かめるんだね。')}<button id="paths-finish" class="primary">結果を見る</button>`})}`:''}`});
  if(p.done)app.querySelectorAll('[data-path]').forEach(button=>button.disabled=true);
  const status=app.querySelector('#paths-status'),first=app.querySelector('[data-path]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayPaths(next);if(!value){status.textContent='仕掛けと試す人を確認しましょう。';status.focus();return;}recordQuestProgress('gate-paths-lab',{pathsHistory:next},value.done);pathsLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const target=app.querySelector('#paths-status');target.textContent=value.last?`${whoName[value.last.who]}は${doorName[value.last.door]}から帳面を${value.last.allowed?'読めました':'読めませんでした'}。`:`確認所を付け替えました。表口は${value.guarded.front?'あり':'なし'}、裏口は${value.guarded.back?'あり':'なし'}。`;target.focus();}};
+ const finalReason='表口と裏口のどちらでも、係の閲覧権限を確認してから帳面を渡します。各入口を係と旅人の両方で試したので、この模型では必要な係だけが読めると確認できました。';
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayPaths(next);
+  if(!value)return;
+  recordQuestProgress('gate-paths-lab',{pathsHistory:next},value.done);pathsLab();
+  if(value.done){focusCompletionReview();return;}
+  const target=app.querySelector('#paths-status');
+  if(value.last){
+   const {who,door}=value.last,gate=doorName[door];
+   target.textContent=value.guarded[door]?who==='keeper'?`${gate}の確認所で係の閲覧権限が確かめられたので、帳面を読めました。`:`${gate}の確認所で帳面を読む権限がないと分かったので、旅人には帳面を渡しませんでした。`:`${gate}に確認所がないため、誰が来ても帳面を渡してしまいます。どちらの入口でも、権限を確かめる仕掛けが必要です。`;
+  }else target.textContent='確認所の配置を変えたので、変更前の確認だけでは今の入口が正しく働くか分かりません。二つの入口を試し直します。';
+  target.focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>act(b.dataset.path));app.querySelector('#paths-restart')?.addEventListener('click',()=>{state.pathsHistory=[];recordQuestProgress();pathsLab();app.querySelector('section.panel h3').focus();});app.querySelector('#paths-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#paths-back').onclick=()=>show('mist');
 }
 function queueLab(){
@@ -6232,7 +6297,51 @@ function automataLab(kind){
   const seq=intersectionTests[Math.min(p.scene,intersectionTests.length-1)];body=`<p>赤の枚数が偶数なら受理する機械と、最後が青なら受理する機械を同時に動かします。赤は偶数・奇数を反転し青は変えません。最後の札を覚える機械は赤で「青ではない」、青で「青」になります。初期状態は「偶数」と「青ではない」です。両方が受理するときだけ受理です。</p>${p.done?'<p>3つの列を確かめました。</p>':`<h3>${p.scene+1}つ目：${sequence(seq)}</h3><p>読んだ札：${p.index} / ${seq.length}。赤の枚数：${automataSpecs.even.states[p.evenState]}、最後の札：${automataSpecs.last.states[p.lastState]}。</p>${p.index<seq.length?`<button data-automata-action="step">次の${symbol(seq[p.index])}を読む</button>`:'<p>すべて読み終えました。両方の受理条件を確認しましょう。</p><div class="actions"><button data-automata-action="answer:reject">拒否</button><button data-automata-action="answer:accept">受理</button></div>'}<p><button data-automata-action="reset">この列を最初から読む</button></p>`}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','合図札を読む仕掛けを一緒に確かめましょう。')}`,goal:`${kind==='both'?'3つの列を判定する':'遷移を登録し4つの列を試す'}`,body:`${kind==='both'?`<p>進み具合：${p.scene} / ${intersectionTests.length}</p>`:''}${body}<p id="automata-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="automata-restart">もう一度試す</button>':''}${warning()}<p><button id="automata-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"automata-success",title:`${title}`,lesson:"有限オートマトンは現在の状態と次の入力から次の状態を決めます。入力を読み終えたとき、受理状態であればその列を受理します。",body:`${dialogue('shino','合図の仕組みを整えてくれてありがとう。')}<button id="automata-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayAutomata(kind,next);if(!value){const status=app.querySelector('#automata-status');status.textContent=kind==='both'?'二つの状態が両方の受理条件を満たすか確かめましょう。':'登録した遷移と各試験の期待・結果を比べましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);automataLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#automata-status');status.textContent=action.startsWith('test:')?'試験の結果を表示しました。':action.startsWith('answer:')?'次の列を試しましょう。':'現在の状態を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#automata-status');
+ const together=seq=>{
+  const reds=seq.filter(card=>card==='red').length,last=seq.at(-1);
+  return `${seq.length?`赤は${reds}枚で${reds%2?'奇数':'偶数'}、最後は${symbol(last)}です。`:'札がないので赤は0枚で偶数ですが、最後の札はありません。'} ${reds%2===0&&last==='blue'?'両方の条件を満たすので、門が開きます。':reds%2?'赤が偶数という条件を満たさないので、門は開きません。':'最後が青という条件を満たさないので、門は開きません。'}`;
+ };
+ const spec=automataSpecs[kind];
+ const conclusion=kind==='both'?together(intersectionTests.at(-1)):kind==='even'?'赤を読むたびに奇数・偶数が切り替わり、青では変わりません。読んだ赤の数だけ状態が切り替わるので、空の列でも偶数の状態から正しく判定できます。':
+  '読むたびにその色を状態に記録するので、前に青があっても、最後が赤なら条件に合いません。青で終わる列だけが門を開けます。';
+ if(p.done)addInlineCompletionReview(conclusion,status);
+ const act=action=>{
+  const next=[...history,action],value=replayAutomata(kind,next);
+  if(!value){
+   if(kind==='both')status.textContent=together(intersectionTests[p.scene]);
+   else{
+    const mismatch=spec.correct.findIndex((dest,index)=>p.config[index]!==dest);
+    const untested=spec.tests.findIndex((_,index)=>!Object.hasOwn(p.tests,index));
+    if(mismatch>=0){
+     const state=spec.states[Math.floor(mismatch/2)],ink=mismatch%2?'青':'赤',correct=spec.states[spec.correct[mismatch]];
+     status.textContent=p.config[mismatch]===null?`「${state}」で${ink}を読んだときの行き先が空欄です。どの組でも次の部屋が決まらないと、途中で止まります。`:`「${state}」の状態で${ink}を読む遷移は「${correct}」へ進みます。今の設定では「${spec.states[p.config[mismatch]]}」に着き、${kind==='even'?'読んだ赤の枚数と状態が合わなくなります。':'読んだばかりの色を判定に使えません。'}`;
+    }else status.textContent=`試験${untested+1}（${sequence(spec.tests[untested])}）をまだ動かしていないので、この列で門がどう動くか確認できていません。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);automataLab(kind);
+   if(value.done)focusCompletionReview();else{
+    const target=app.querySelector('#automata-status');
+    if(action.startsWith('test:')){
+     const index=Number(action.at(-1));
+     const read=spec.tests[index];
+     let position=spec.start;
+     for(const card of read)position=p.config[position*2+(card==='red'?0:1)];
+     const expected=kind==='even'?read.filter(card=>card==='red').length%2===0:read.at(-1)==='blue';
+     target.textContent=`試験${index+1}の${sequence(read)}を読むと、最後の状態は「${spec.states[position]}」でした。門は${value.tests[index]?'開き':'開かず'}、条件から考えた結果${expected===value.tests[index]?'と合います。':'とは異なります。'}`;
+    }
+    target.focus({preventScroll:true});
+   }
+  };
+  if(kind==='both'&&action.startsWith('answer:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-automata-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:together(intersectionTests[p.scene]),anchor:status,label:'次の札の列へ',advance});
+   button.id='automata-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-automata-action]').forEach(button=>button.onclick=()=>act(button.dataset.automataAction));app.querySelector('#automata-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();automataLab(kind);app.querySelector('#automata-status').focus();});app.querySelector('#automata-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#automata-back').onclick=()=>show('mist');
 }
 function objectsLab(kind){
