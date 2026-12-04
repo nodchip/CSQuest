@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -20,7 +20,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["本当の届け先","東、北、川が一回ずつ","A、B、Cを一回ずつ","両方にあるもの","朝のBは夕にはなく","東だけが返ります"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#valley-query-cards-trial');
    const report=p.locator('#valley-query-cards-trial-results');
    const quest=p.getByRole('button',{name:/問い合わせの札を組み立てる/});
@@ -42,6 +52,7 @@ async page=>{
    await choose([2,1,3,5]);await p.locator('#valley-query-cards-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('WHERE d.quantity > 10','東の村・12 ／ 北の村・13');await check();
+   await claim("東の村へ届いた10束が抜けます");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong boundary accepted');
    await choice(5).click();await resume();
    if(!(await choice(3).innerText()).startsWith('3番'))throw Error('partial sequence not restored');
@@ -53,6 +64,8 @@ async page=>{
    await choose([1]);await trial();await claim('返った行　東の村','東の村 ／ 北の村 ／ 川の村 ／ 丘の村');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('射影'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

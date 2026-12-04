@@ -25,7 +25,17 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const reasons=["決まった束数の欄","二件が一回でそろい","セージ2束を取り出せ","空の一覧","登録された村を確かめ","控え自体が消えた"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#valley-document-model-trial');
    const report=p.locator('#valley-document-model-trial-results');
    const quest=p.getByRole('button',{name:/村の配達の控えをしまう場所を決める/});
@@ -47,6 +57,7 @@ async page=>{
    await choose([1]);await p.locator('#valley-document-model-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('自由な報告文');await check();
+   await claim("自由な報告文には同じ欄を使う決まりがありません");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong classification accepted');
    await choose([1,0]);await trial();await check();
    await choose([0]);await trial();await claim('読む明細は 3 件');
@@ -63,6 +74,8 @@ async page=>{
    await choose([2,0,3,1,4]);await trial();await claim('P4 は 0 束','P4 を2束に変更','P4 は見つかりません');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('JSON Schema'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

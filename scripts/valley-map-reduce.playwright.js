@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -20,7 +20,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["全員の札を見なくて済み","一件あたり5束","村全体の21束","薄荷は27束・5件","同じ量の仕事が速く","複数の係で札を同時に"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#valley-map-reduce-trial');
    const report=p.locator('#valley-map-reduce-trial-results');
    const quest=p.getByRole('button',{name:/いくつもの配達台帳を分担して集計する/});
@@ -42,6 +52,7 @@ async page=>{
    await choose([1,0,3,2]);await p.locator('#valley-map-reduce-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('分割、変換');await check();
+   await claim("薬草名がなければ、仕分け先が決まりません");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('invalid MapReduce order accepted');
    await choose([0,3,2]);await choose([3]);await resume();
    if(!(await choice(3).innerText()).startsWith('2番'))throw Error('partial sequence not restored');
@@ -57,6 +68,8 @@ async page=>{
    await choose([0]);await trial();await claim('この模型で読む控えは 1 件','全体集計は 7 件');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('MapReduce'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

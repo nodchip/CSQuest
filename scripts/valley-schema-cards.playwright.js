@@ -25,7 +25,17 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const reasons=["両方に薄荷の札","S4で足せ","元の2束に2を足して4","S1の5から4を引く","OLDの2とNEWの4","OLDからS2と2束"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#valley-schema-cards-trial');
    const report=p.locator('#valley-schema-cards-trial-results');
    const quest=p.getByRole('button',{name:/薬草台帳の決まりと変更の記録を作る/});
@@ -47,6 +57,7 @@ async page=>{
    await choose([0,1,2,3,5]);await p.locator('#valley-schema-cards-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('UNIQUE (herb)','元の札を取り込めません');await check();
+   await claim("B村にも作れるはずの薄荷の札が拒まれます");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('invalid schema accepted');
    await choice(5).click();await resume();
    if(!await choice(3).isChecked())throw Error('partial schema not restored');
@@ -60,6 +71,8 @@ async page=>{
    await choose([0]);await trial();await claim('保管箱　S2・2','残った札　S1・A・mint・5 ／ S3・B・mint・3');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('トリガ'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
