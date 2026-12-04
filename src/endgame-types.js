@@ -8,16 +8,23 @@ export function tryTypeCards(task,slots){
  const a=cards[slots[0]],b=cards[slots[1]];
  if(!a||(task.kind!=='gate'&&!b))return {ok:false,reason:'必要な欄に札を入れましょう。'};
  if(task.kind==='add'){
-  if(a.type!=='number'||b.type!=='number')return {ok:false,reason:'足し算には数札が2枚必要です。'};
-  const value=a.value+b.value;return {ok:value===task.target,reason:`足すと${value}です。${task.target}になる数札を入れてください。`,value};
+  if(a.type!=='number'||b.type!=='number'){
+   const wrong=a.type!=='number'?a:b,side=a.type!=='number'?'一つ目':'二つ目';
+   return {ok:false,reason:`${side}の口に入れた「${wrong.value?'はい':'いいえ'}」は門へ送る合図です。数として足せないので、両方の口に数札を入れます。`};
+  }
+  const value=a.value+b.value,ok=value===task.target;
+  return {ok,reason:`数${a.value}と数${b.value}を足すと${value}です。${ok?'両方が数札なので、この道具で足せます。':`札の種類は合っていますが、目標の${task.target}とは違う数になります。`}`,value};
  }
  if(task.kind==='gate'){
-  if(a.type!=='boolean')return {ok:false,reason:'門には「はい」か「いいえ」と書いた合図の札を入れてください。'};
-  return {ok:a.value===task.target,reason:`門は${a.value?'開き':'閉じ'}ました。目標を確かめましょう。`,value:a.value};
+  if(a.type!=='boolean')return {ok:false,reason:`数${a.value}は足し算に使う札です。この門は「はい」で開き、「いいえ」で閉じるため、数の札を読んでも動きません。`};
+  const ok=a.value===task.target;
+  return {ok,reason:`「${a.value?'はい':'いいえ'}」は門を${a.value?'開く':'閉じる'}合図です。${ok?'今回の目標に合いました。':`今回は門を${task.target?'開く':'閉じる'}必要があるため、逆の合図を使います。`}`,value:a.value};
  }
  if(task.kind==='record'){
-  if(a.type!=='number'||b.type!=='boolean')return {ok:false,reason:'水位の欄には数札を、合図の欄には合図の札を入れてください。'};
-  return {ok:a.value===task.target.level&&b.value===task.target.signal,reason:'札の種類は合っています。書いてある水位と合図を、目標と比べてください。',value:{level:a.value,signal:b.value}};
+  if(a.type!=='number')return {ok:false,reason:`水位に「${a.value?'はい':'いいえ'}」を入れると、水がどこまであるかを数字で読めません。水位には数札を使います。`};
+  if(b.type!=='boolean')return {ok:false,reason:`合図に数${b.value}を入れると、点検後の「はい」と「いいえ」のどちらか分かりません。合図には二つのどちらかを選びます。`};
+  const signal=b.value?'はい':'いいえ',ok=a.value===task.target.level&&b.value===task.target.signal;
+  return {ok,reason:`水位は${a.value}、合図は「${signal}」です。${ok?'水位を数で、合図を「はい」か「いいえ」で残したため、次の係がどの欄も読めます。':`今回残すのは水位${task.target.level}と合図「${task.target.signal?'はい':'いいえ'}」なので、違う欄の札を入れ替えます。`}`,value:{level:a.value,signal:b.value}};
  }
  return {ok:false,reason:'道具を確かめましょう。'};
 }
@@ -36,6 +43,14 @@ export function inspectBranch({condition,repaired,mode}){
  if(typeof condition!=='boolean'||typeof repaired!=='boolean'||!['static','dynamic'].includes(mode))return null;
  if(mode==='static')return repaired?'pass':'type-error';
  return condition||repaired?'3':'type-error';
+}
+
+export function typeBranchReason({condition,repaired,mode}){
+ if(mode==='static')return repaired
+  ?'動かす前に両方の道を調べると、どちらも足すのは数1と数2でした。両方に数札がそろっているので、検査を通ります。'
+  :'動かす前の検査では、通る予定の道に加えてもう一方も調べます。「いいえ」の道に合図の「はい」が混じっているため、ここで止まります。';
+ if(condition||repaired)return `実際に通った「${condition?'はい':'いいえ'}」の道の札だけを調べます。この道では数1と数2を足せるので、答えは3です。`;
+ return '実際に通った「いいえ」の道では、数1と合図の「はい」を足そうとします。合図は数札ではないので、動いてその道へ進んだ時点で止まります。';
 }
 export const branchCases=[
  {condition:true,repaired:false,mode:'static'},

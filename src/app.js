@@ -294,7 +294,7 @@ import {pageTables,pageCases,replayPages} from './endgame-pages.js';
 import {accessibilityCases,replayAccessibility} from './endgame-accessibility.js';
 import {usabilityCases,replayUsability} from './endgame-usability.js';
 import {forecastCases,replayForecast,errorCases,replayForecastErrors} from './endgame-ai.js';
-import {cards,typeCases,tryTypeCards,replayTypeCards,inspectBranch,branchCases,replayTypeBranch} from './endgame-types.js';
+import {typeCases,tryTypeCards,replayTypeCards,typeBranchReason,branchCases,replayTypeBranch} from './endgame-types.js';
 import {fitScenes,fitImage,replayFit,pixelScenes,replayPixels} from './endgame-image.js';
 import {imageExamples,reduceImage,expandImage,replayResample} from './endgame-resample.js';
 import {stackScripts,replayStack} from './endgame-stack.js';
@@ -421,7 +421,7 @@ import {stringCases,replayStrings} from './endgame-strings.js';
 import {complexityCases,searchResourceCases,replayComplexity} from './endgame-complexity.js';
 import {compareDebugProbe,debugDecisionReason,debugInputs,debugProbes,debugTests,replayDebug} from './endgame-debug.js';
 import {eventBindings,toggleCases,queueCases,replayEvents as replayTowerEvents} from './endgame-events.js';
-import {functionalCases,replayFunctional} from './endgame-functional.js';
+import {functionalCases,functionalDecisionReason,replayFunctional} from './endgame-functional.js';
 import {colorCases,replayColor,colorHex} from './endgame-color.js';
 import {treeCases,replayTree} from './endgame-tree.js';
 import {digestMessages,makeDemoPacket,openDemoPacket,demoDigest,replayCrypto} from './endgame-crypto.js';
@@ -4777,7 +4777,26 @@ function functionalLab(kind){
  else if(kind==='fold')body=`<p>合計は0から始めます。「次の数を足す」を押すたび、左から1枚分を足します。札が1枚もなければ合計は0です。</p><p>元の列：${showValue(task.input)}。目標の合計：${task.target}。</p><p>処理済み：${p.index} / ${task.input.length}。現在の合計：${p.total}。</p>${p.done?'':`<div class="actions"><button data-functional-action="step" ${p.index===task.input.length?'disabled':''}>次の数を足す</button><button data-functional-action="reset">最初から試す</button><button data-functional-action="check" class="primary">結果を確かめる</button></div>`}`;
  else body=`<p>次の順に作業して、下に表示された目標の合計を作ってください。</p><ol><li>2以上の数札を選ぶ。</li><li>選んだ札の数を、それぞれ1増やす。</li><li>できた数をすべて足す。</li></ol><p>元の数札は書き換えません。</p><p>元の列：${showValue(task.input)}。目標の合計：${task.target}。</p><p>現在の結果：${showValue(p.value)}。操作：${p.ops.length?p.ops.map(op=>names[op]).join(' → '):'まだありません'}。</p>${p.done?'':`<div class="actions"><button data-functional-action="op:inc">各要素を1増やす</button><button data-functional-action="op:filter">2以上を選ぶ</button><button data-functional-action="op:sum">合計する</button><button data-functional-action="undo" ${p.ops.length?'':'disabled'}>一つ戻す</button><button data-functional-action="check" class="primary">結果を確かめる</button></div>`}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('mizuho','数札を整理したいの。一緒に道具を試してくれる？')}`,goal:`${cases.length}つの列を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p>${body}<p id="functional-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="functional-restart">もう一度試す</button>':''}${warning()}<p><button id="functional-back">水辺の村へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"functional-success",title:`${title}`,lesson:"列の各要素に同じ操作を行うのが map、条件に合うものを残すのが filter、順にひとつの値へまとめるのが fold（reduce）です。組み合わせる順番を変えると、結果も変わることがあります。",body:`${dialogue('mizuho','数札が整理できたよ。ありがとう！')}<button id="functional-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayFunctional(kind,next);if(!value){const status=app.querySelector('#functional-status');status.textContent=kind==='fold'?'残りの数をすべて足してから確かめましょう。':kind==='pipeline'?'列には選択や変換を使い、最後に合計します。一つ戻して順番を試しましょう。':'目標の列と道具を比べ、一つ戻して試しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);functionalLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#functional-status');status.textContent=action==='check'?'次の列を試しましょう。':action==='undo'||action==='reset'?'前の状態に戻しました。':'操作した結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#functional-status');
+ if(p.done)addInlineCompletionReview(functionalDecisionReason(kind,p,'check',true),status);
+ const act=action=>{
+  const next=[...history,action],value=replayFunctional(kind,next);
+  if(!value){status.textContent=functionalDecisionReason(kind,p,action,false);status.focus();return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);
+   functionalLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#functional-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   app.querySelector('[data-functional-action="check"]').disabled=true;
+   status.textContent='';
+   const button=addInlineQuestReview({reason:functionalDecisionReason(kind,p,action,true),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='functional-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-functional-action]').forEach(button=>button.onclick=()=>act(button.dataset.functionalAction));app.querySelector('#functional-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();functionalLab(kind);app.querySelector('#functional-status').focus();});app.querySelector('#functional-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#functional-back').onclick=()=>show('river');
 }
 function eventsLab(kind){
@@ -5769,7 +5788,32 @@ function typeLab(place){
  const branchOutcome=result=>result==='pass'?'どちらの道でも足し算に使える札がそろっていました。':result==='3'?'答えは3でした。':'合図の札は足し算に使えません。';
  const results=p.results.map(r=>branch?`「${r.condition?'はい':'いいえ'}」の道、${r.repaired?'札を直した後':'札を直す前'}。${r.mode==='static'?'動かす前に調べました。':'動かしてから調べました。'}${branchOutcome(r.result)}`:r.kind==='add'?`${labels[r.slots[0]]}と${labels[r.slots[1]]}を足す：数${r.value}`:r.kind==='gate'?`${labels[r.slots[0]]}：門が${r.value?'開く':'閉じる'}`:`水位${labels[r.slots[0]]}・合図${labels[r.slots[1]]}の点検票`);
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('mizuho','水門の道具に合う札を、一緒に確かめてもらえる？')}`,goal:`${branch?'五つの点検を比べる':kind==='record'?'二つの点検票を作る':'四つの道具を試す'}`,body:`<p>進み具合：${p.scene} / ${count}</p><p id="type-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'場面の目標を確かめましょう。'}</p>${results.length?`<h3>これまでの結果</h3><ol>${results.map(r=>`<li>${r}</li>`).join('')}</ol>`:''}${content}${p.done?'<button id="type-restart">もう一度試す</button>':''}${warning()}<p><button id="type-back">水辺の村へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"type-success",title:`${title}`,lesson:branch?"静的型検査は実行前に型を確かめます。この模型では条件分岐の両方を検査します。動的型検査は実行時に行われるため、通った分岐で使う値を確かめます。型が合うことと、依頼どおりの計算になることは別々に確かめます。":"型は値の種類や使える操作を表します。関数や記録が求める型を調べると、どの値を渡せるかを、実行する前に確かめられます。",body:`<p>最後の結果：${results.at(-1)}</p>${dialogue('mizuho','水門の点検を手伝ってくれてありがとう！')}${dialogue('nono','札の種類を確かめるのが大切なんだね。')}<button id="type-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=branch?replayTypeBranch(next):replayTypeCards(kind,next);if(!value){const status=app.querySelector('#type-status');if(branch){const result=inspectBranch(p.settings);status.textContent=`${branchOutcome(result)}この場面で試す条件も確かめてください。`;}else status.textContent=tryTypeCards(typeCases[kind][p.scene],p.slots).reason;status.focus();return;}recordQuestProgress(place,{[key]:next},value.done);typeLab(place);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='run'){const status=app.querySelector('#type-status');if(branch){const result=inspectBranch(p.settings);status.textContent=`${branchOutcome(result)}次の場面を試しましょう。`;}else status.textContent='目標に合いました。次の場面を確かめましょう。';status.focus();}else app.querySelector(`[data-type-action="${action}"]`)?.focus();};
+ const status=app.querySelector('#type-status');
+ const review=(result,scene)=>branch?typeBranchReason(result):tryTypeCards(typeCases[kind][scene],result.slots).reason;
+ if(p.done)addInlineCompletionReview(review(p.results.at(-1),p.scene-1),status);
+ const act=action=>{
+  const next=[...history,action],value=branch?replayTypeBranch(next):replayTypeCards(kind,next);
+  if(!value){
+   status.textContent=branch?`${typeBranchReason(p.settings)} この場面で指定した札と調べる時期も確認します。`:review(p,p.scene);
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(place,{[key]:next},value.done);
+   typeLab(place);
+   if(value.done)focusCompletionReview();
+   else if(action==='run')app.querySelector('#type-run').focus({preventScroll:true});
+   else app.querySelector(`[data-type-action="${action}"]`)?.focus();
+  };
+  if(action==='run'&&!value.done){
+   app.querySelector('#type-run').disabled=true;
+   status.textContent='';
+   const button=addInlineQuestReview({reason:review(value.results.at(-1),p.scene),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='type-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-type-action]').forEach(b=>b.onclick=()=>act(b.dataset.typeAction));app.querySelector('#type-run')?.addEventListener('click',()=>act('run'));app.querySelector('#type-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();typeLab(place);app.querySelector('#type-status').focus();});app.querySelector('#type-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#type-back').onclick=()=>show('river');
 }
 function forecastLab(errors){

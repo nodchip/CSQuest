@@ -20,6 +20,8 @@ import {replayScrollTokens,scrollTokenReason} from '../src/endgame-scroll-tokens
 import {boxCollectionReason,replayBoxCollection} from '../src/endgame-box-collection.js';
 import {scopeLightDecisionReason,scopeLightProgramQuestions,scopeLightScenes} from '../src/endgame-scope-light.js';
 import {refactorDecisionReason,replayRefactor} from '../src/endgame-refactor.js';
+import {branchCases,typeBranchReason,typeCases,tryTypeCards} from '../src/endgame-types.js';
+import {functionalDecisionReason,replayFunctional} from '../src/endgame-functional.js';
 import {recursionAttemptReason,recursionSceneReason,replayRecursion} from '../src/endgame-recursion.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
@@ -168,6 +170,22 @@ test('仕分け機の見直しは、同じ入力での出力と以前の呼び�
  assert.match(refactorDecisionReason('migration',rename),/以前の名前「仕分け」/u);
  const alias=replayRefactor('migration',[...tried('select:alias'),'check']);
  assert.match(refactorDecisionReason('migration',alias),/「整理」.*「仕分け」.*青・赤/u);
+});
+
+test('水門の試行では札の種類、値と検査する道をそれぞれ説明する',()=>{
+ const wrongType=tryTypeCards(typeCases.tools[0],['yes','n1']);
+ assert.match(wrongType.reason,/一つ目の口.*門へ送る合図/u);
+ const wrongValue=tryTypeCards(typeCases.record[0],['n0','no']);
+ assert.match(wrongValue.reason,/水位は0.*今回残すのは水位2/u);
+ assert.match(typeBranchReason(branchCases[0]),/もう一方も調べます/u);
+ assert.match(typeBranchReason(branchCases[1]),/「はい」の道の札だけ.*答えは3/u);
+});
+
+test('数札の操作は、順を変えたときに残る余分な札を示す',()=>{
+ const wrong=replayFunctional('pipeline',['op:inc','op:filter','op:sum']);
+ assert.match(functionalDecisionReason('pipeline',wrong,'check',false),/元は1だった札も2/u);
+ const correct=replayFunctional('pipeline',['op:filter','op:inc','op:sum']);
+ assert.match(functionalDecisionReason('pipeline',correct,'check',true),/3、2.*4、3.*合計は7/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
