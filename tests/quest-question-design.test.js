@@ -88,6 +88,29 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  assert.match(scenarios[0].choiceFeedback[1],/2469 kg.*2470 kg/u);
 });
 
+test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件を説明する',()=>{
+ const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry'];
+ let scenarios=0;
+ for(const id of reviewed){
+  const quest=newEntrances[id];
+  for(const [stage,scene] of quest.scenarios.entries()){
+   scenarios++;
+   const place=`${id} 場面${stage+1}`;
+   assert.ok(scene.operationTrial,place);
+   assert.ok(scene.reason?.trim(),place);
+   const seen=new Set([scene.reason,scene.prompt,scene.hint,...scene.choices]);
+   for(const index of scene.choices.keys()){
+    if(scene.answer.includes(index))continue;
+    const message=scene.choiceFeedback?.[index];
+    assert.ok(message?.trim(),`${place} 選択肢${index+1}`);
+    assert.ok(!seen.has(message),`${place} 説明が重複しています`);
+    seen.add(message);
+   }
+  }
+ }
+ assert.equal(scenarios,42);
+});
+
 test('実験の確認では到達条件を満たしたときの測定結果を比較する',()=>{
  const joint=changingConditions([measurement('腕の動き出しを比べよう。',
   [['load','荷',{'2':'軽い荷','4':'重い荷'}],['push','力',{'2':'弱い力','4':'強い力'}]],
