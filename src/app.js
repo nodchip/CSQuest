@@ -451,6 +451,7 @@ import {transactionCases,replayTransaction} from './endgame-transaction.js';
 import {travelPlaces,travelIds,legacyTravelIds,availableTravelPlaces,travelNotice,validTravelVisits,updateTravelUnlocks} from './travel-map.js?v=travel-unlock1';
 import {forgeStationQuests,forgeStationIds,forgeStationConverged,forgeStationReplay,validForgeStationDrafts} from './forge-station.js?v=wording-world1';
 import {commands,levels,runScenarios} from './engine.js';
+import {nonoBoard,animateNono} from './nono-board.js';
 import {journeyQuests,workshopHelpingIds,unlocked,emptyDraft,validDraft} from './workshop-journey-data.js?v=wording-workshop1';
 import {cityQuestIds,validAnnouncements,restoreCitySort,restoreCityQueue} from './workshop-city.js';
 import {containerEvents,containerStep} from './containers.js';
@@ -1298,9 +1299,9 @@ function introduction(){
 function questLearning(text){
   return `<section><h3>情報科学とのつながり</h3><p>${text}</p></section>`;
 }
-function questActivityLayout({id=questAtView(state?.place,state)?.id,title,speech,goal,briefing='',body,after='',scene=false,before=''}){
+function questActivityLayout({id=questAtView(state?.place,state)?.id,title,speech,goal,briefing='',body,after='',scene=false,before='',panelClass=''}){
  const definition=getQuestDefinition(id);
- return `${scene?'<section class="scene">':''}${before}<h1>${definition?.title??title}</h1>${speech}<section class="panel"${id?` data-quest-id="${id}"`:''}><${scene?'h3':'h2'}>目標：${goal??definition.goal}</${scene?'h3':'h2'}>${briefing?`<section><${scene?'h4':'h3'}>作業の前提</${scene?'h4':'h3'}>${briefing}</section>`:''}${body}</section>${after}${scene?'</section>':''}`;
+ return `${scene?'<section class="scene">':''}${before}<h1>${definition?.title??title}</h1>${speech}<section class="panel${panelClass?" "+panelClass:""}"${id?` data-quest-id="${id}"`:''}><${scene?'h3':'h2'}>目標：${goal??definition.goal}</${scene?'h3':'h2'}>${briefing?`<section><${scene?'h4':'h3'}>作業の前提</${scene?'h4':'h3'}>${briefing}</section>`:''}${body}</section>${after}${scene?'</section>':''}`;
 }
 function questSuccessDialog({id=questAtView(state?.place,state)?.id,headingId,descriptionId,title,lesson,body}){
  return `<dialog id="success-dialog" class="story-success" aria-labelledby="${headingId}"${descriptionId?` aria-describedby="${descriptionId}"`:''}><h2 id="${headingId}">依頼達成<span class="success-detail">${title??getQuestDefinition(id).title}</span></h2>${lesson?questLearning(lesson):''}${body}</dialog>`;
@@ -1317,17 +1318,88 @@ function questResultLayout({title,body,art=''}) {
 function questEndingImage(id,alt){
   return alt?`<img src="./data/art/result-${id}.webp"${artworkSize(`result-${id}.webp`)} decoding="async" alt="${alt}">`:'';
 }
-function quest(){
-  const result=state.executed?runScenarios(level,state.program):null;
-  const trace=result?.cases[0].trace,position=trace?.at(-1)??{x:0,y:0,direction:1};
-  const facing=['↑','→','↓','←'][position.direction];
-  const cells=Array.from({length:3},(_,x)=>`<div class="tile" role="gridcell" aria-label="${x+1}マス目${position.x===x?'、ノノ、'+['上','右','下','左'][position.direction]+'向き':''}${x===2?'、灯りのかけら':''}">${position.x===x?facing:''}${x===2?' ✦':''}</div>`).join('');
-  app.innerHTML=questActivityLayout({title:`ノノに道を教えよう`,speech:`${dialogue('nono','「前へ進む」と、矢印の向きに１マス進むよ。灯りのかけらまで連れていってね！')}`,goal:`灯りのかけらにたどり着く`,body:`<p class="tiles-label">矢印はノノの位置と向き、✦ は灯りのかけらです。</p><div class="map" role="grid" aria-label="工房への道">${cells}</div><p>お願いを選んで並べ、「ノノにお願いする」を押すと、上から順に動きます。最大 ${level.max} 枚まで並べられます。</p><div class="program" aria-label="お願いの順番">${state.program.length?`<ol>${state.program.map((id,i)=>`<li>${i+1}. ${commands[id].label} <button data-remove="${i}" aria-label="${i+1}番目のお願いを消す">×</button></li>`).join('')}</ol>`:'<p>まだお願いはありません。</p>'}</div><div class="actions">${level.available.map(id=>`<button data-command="${id}" ${state.program.length>=level.max?'disabled':''}>${commands[id].icon} ${commands[id].label}</button>`).join('')}</div><p><button id="execute" class="primary" ${state.program.length?'':'disabled'}>ノノにお願いする</button></p><details><summary>手がかりを聞く</summary><p>${level.hint}</p></details>${warning()}`,after:`${result&&!result.success?`<section class="panel result" role="status"><h2>まだ灯りに届いていません</h2>${dialogue('nono','違う場所に着いたみたい。お願いを変えて、もう一度試してね。')}<p>${trace.map(step=>step.message).join(' → ')}</p></section>`:''}${result?.success?`<section class="panel result"><h2>灯りを見つけました！</h2><p>${trace.map(step=>step.message).join(' → ')}</p><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"success-title",title:`灯りを見つけました！`,lesson:'「前へ進む」を並べた順に実行しました。命令を並べた順に実行することを、順次処理と呼びます。',body:`${dialogue('nono','やった！ リラのところに持って帰ろう！')}<div class="actions"><button id="return" class="primary">工房へ戻る</button><button id="review">動きの記録を見る</button></div>`})}`:''}`});
-  app.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>{const id=b.dataset.command;state.program.push(id);state.executed=false;recordQuestProgress();quest();(app.querySelector(`[data-command="${id}"]:not(:disabled)`)||app.querySelector('#execute')).focus();});
-  app.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{state.program.splice(Number(b.dataset.remove),1);state.executed=false;recordQuestProgress();quest();app.querySelector('[data-command]')?.focus();});
-  app.querySelector('#execute').onclick=()=>{state.executed=true;recordQuestProgress();quest();const target=app.querySelector('#success-dialog')||app.querySelector('.result h2');if(target?.tagName==='DIALOG')showAdventureModal(target);else if(target){target.tabIndex=-1;target.focus();}};
+function renderPathQuest({level, program, executed, title, target, marker, hint, lesson,
+ speak, successTitle, failureTitle, thanks, finishLabel, backLabel, back, finish, change, redraw}){
+ const result=executed?runScenarios(level,program):null;
+ const scenarios=level.scenarios??[{name:'通り道'}];
+ const boards=scenarios.map((scenario,i)=>{
+  const name=scenario.name??'通り道',trial=result?.cases[i];
+  return `<section>${scenarios.length>1?`<h3>${name}${trial?(trial.success?' · 到着':' · 未到着'):''}</h3>`:''}
+   ${nonoBoard({...level,...scenario},{name,target,marker,trace:trial?.trace})}</section>`;
+ }).join('');
+ const failed=result?.cases.find(trial=>!trial.success);
+ const stopped=failed?.trace.findLast(step=>step.message.startsWith('前は壁'))??failed?.trace.at(-1);
+ const feedback=result?`<section class="step-feedback result">
+  <h3>${result.success?successTitle:failureTitle}</h3>
+  ${result.success?'<button id="open-result" class="primary">達成の場面を見る</button>':`<p>${stopped.message} お願いを足したり、順番を変えたりしてみましょう。</p>`}
+  <details><summary>動きの記録</summary>
+   ${result.cases.map((trial,i)=>`<p>${result.cases.length>1?scenarios[i].name+'　':''}${trial.trace.map(step=>step.message).join(' ')}</p>`).join('')}
+  </details></section>`:'';
+ const controls=`<p>お願いを順に選びます。最大${level.max}枚です。</p>
+  <div class="program" aria-label="お願いの順番">${program.length?`<ol>${program.map((id,i)=>`<li>${i+1}. ${commands[id].label} <button data-remove="${i}" aria-label="${i+1}番目のお願いを消す">×</button></li>`).join('')}</ol>`:'<p>まだお願いはありません。</p>'}</div>
+  <div class="actions">${level.available.map(id=>`<button data-command="${id}" ${program.length>=level.max?'disabled':''}>${commands[id].icon} ${commands[id].label}</button>`).join('')}</div>
+  <button id="execute" class="primary" ${program.length?'':'disabled'}>ノノにお願いする</button>
+  <details><summary>手がかりを聞く</summary><p>${hint}</p><ul>${level.available.map(id=>`<li>${commands[id].label}：${commands[id].description}</li>`).join('')}</ul></details>
+  ${back?`<button id="back">${backLabel}</button>`:''}`;
+ const dialogHtml=result?.success?questSuccessDialog({headingId:'path-quest-success',title:successTitle,lesson,
+  body:`${dialogue('nono',thanks)}<div class="actions"><button id="return" class="primary">${finishLabel}</button><button id="review">動きの記録を見る</button></div>`}):'';
+ app.innerHTML=questActivityLayout({
+  title,speech:dialogue('nono',speak),goal:(scenarios.length>1?'どちらの道でも':'')+target+'にたどり着く',
+  body:`<div class="step-workspace"><div class="step-view">
+   <div class="step-boards">${boards}</div>
+   <p class="tiles-label">ノノの横の印は向き。壁のマスは通れません。</p></div>
+   <div class="step-controls">${controls}</div>
+   <div class="step-feedback-slot"><p id="step-status" role="status"></p>${feedback}</div></div>${warning()}`,after:dialogHtml,panelClass:"step-quest",
+ });
+ const execute=app.querySelector('#execute');
+ const save=executed=>{change(executed);recordQuestProgress();redraw();};
+ for(const button of app.querySelectorAll('[data-command]')){
+  button.onclick=()=>{
+   const id=button.dataset.command;
+   program.push(id);save(false);
+   (app.querySelector(`[data-command="${id}"]:not(:disabled)`)??app.querySelector('#execute')).focus({preventScroll:true});
+  };
+ }
+ for(const button of app.querySelectorAll('[data-remove]')){
+  button.onclick=()=>{
+   program.splice(Number(button.dataset.remove),1);save(false);
+   app.querySelector('[data-command]')?.focus({preventScroll:true});
+  };
+ }
+ app.querySelector('#back')?.addEventListener('click',back);
+ execute.onclick=async()=>{
+  if(execute.disabled)return;
+  for(const button of app.querySelectorAll('[data-command],[data-remove],#execute'))button.disabled=true;
+  const status=app.querySelector('#step-status');
+  status.textContent='ノノがお願いを順にたどっています。';
+  const trialResult=runScenarios(level,program);
+  await Promise.all([...app.querySelectorAll('.step-board')].map((board,i)=>animateNono(board,trialResult.cases[i].trace)));
+  if(!execute.isConnected)return;
+  save(true);
   const dialog=app.querySelector('#success-dialog');
-  if(dialog){app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>{dialog.close();app.querySelector('#open-result').focus();};app.querySelector('#return').onclick=()=>{dialog.close();show('opening-done');};dialog.addEventListener('close',()=>{if(app.contains(dialog))app.querySelector('#open-result')?.focus();});}
+  if(dialog&&!document.querySelector('dialog[open]'))showAdventureModal(dialog);
+  else{
+   const summary=app.querySelector('.step-feedback h3');
+   summary.tabIndex=-1;summary.focus({preventScroll:true});
+  }
+ };
+ const dialog=app.querySelector('#success-dialog');
+ if(dialog){
+  const open=app.querySelector('#open-result');
+  open.onclick=()=>showAdventureModal(dialog);
+  app.querySelector('#review').onclick=()=>dialog.close();
+  app.querySelector('#return').onclick=()=>{dialog.close();finish();};
+  dialog.addEventListener('close',()=>{if(open.isConnected)open.focus({preventScroll:true});});
+ }
+}
+function quest(){
+ renderPathQuest({level,program:state.program,executed:state.executed,title:'ノノに道を教えよう',
+  target:'灯りのかけら',hint:level.hint,
+  speak:'「前へ進む」と、向いている方へ１マス進むよ。灯りのかけらまで連れていってね！',
+  successTitle:'灯りを見つけました！',failureTitle:'まだ灯りに届いていません',
+  lesson:'「前へ進む」を並べた順に実行しました。命令を並べた順に実行することを、順次処理と呼びます。',
+  thanks:'やった！ リラのところに持って帰ろう！',finishLabel:'工房へ戻る',
+  change:executed=>{state.executed=executed;},redraw:quest,finish:()=>show('opening-done')});
 }
 function openingDone(){
   app.innerHTML=questResultLayout({title:`工房に灯りが戻りました`,art:`<img src="./data/art/result-opening.webp" width="1200" height="675" decoding="async" alt="工房で、ノノから灯りのかけらを受け取るリラ">`,body:`${dialogue('lira','ありがとう！ 灯りが戻って、また工房で仕事ができるわ。')}${dialogue('nono','一緒に道を歩くの、楽しかった！ ほかの道も歩いてみたいな。また一緒に行こうよ！')}${dialogue('lira','これ、旅に持っていって。次に何を手伝うか迷ったら、この手帳を開いてね。')}${warning()}<button id="back" class="primary">工房へ戻る</button>`});
@@ -1401,15 +1473,13 @@ function forestEncounter(){
   app.querySelector('#forest-accept').onclick=()=>show('forest-quest');app.querySelector('#forest-back').onclick=()=>show('choices');
 }
 function forestQuest(){
-  const result=state.forestExecuted?runScenarios(forestLevel,state.forestProgram):null;
-  const trace=result?.cases[0].trace,position=trace?.at(-1)??{x:0,y:0,direction:1};
-  const cells=Array.from({length:4},(_,i)=>{const x=i%2,y=Math.floor(i/2),wall=x===0&&y===1,goal=x===1&&y===1,here=position.x===x&&position.y===y;return `<div class="tile${wall?' wall':''}" role="gridcell" aria-label="${y+1}行${x+1}列${wall?'、通れない木':''}${here?'、ノノ、'+['上','右','下','左'][position.direction]+'向き':''}${goal?'、薬草':''}">${wall?'🌲':''}${here?['↑','→','↓','←'][position.direction]:''}${goal?' 🌿':''}</div>`;}).join('');
-  app.innerHTML=questActivityLayout({title:`森の薬草を取りに行こう`,speech:`${dialogue('nono','矢印の向きに進むよ。🌿 の薬草まで連れていってね！')}`,goal:`薬草にたどり着く`,briefing:`<p>矢印はノノの位置と向き、🌲 は通れない木です。「右を向く」では進まず、その場で向きだけ変えます。</p>`,body:`<div class="map forest-map" role="grid" aria-label="森の小道">${cells}</div><p>お願いを選んで並べ、「ノノにお願いする」を押すと、上から順に動きます。最大 ${forestLevel.max} 枚まで並べられます。</p><div class="program" aria-label="お願いの順番">${state.forestProgram.length?`<ol>${state.forestProgram.map((id,i)=>`<li>${i+1}. ${commands[id].label} <button data-remove="${i}" aria-label="${i+1}番目のお願いを消す">×</button></li>`).join('')}</ol>`:'<p>まだお願いはありません。</p>'}</div><div class="actions">${forestLevel.available.map(id=>`<button data-command="${id}" ${state.forestProgram.length>=forestLevel.max?'disabled':''}>${commands[id].icon} ${commands[id].label}</button>`).join('')}</div><p><button id="execute" class="primary" ${state.forestProgram.length?'':'disabled'}>ノノにお願いする</button></p><details><summary>手がかりを聞く</summary><p>まず向いている方向へ１マス進み、その場で右を向いてから、もう１マス進んでみましょう。</p></details>${warning()}<button id="back">森の入口へ戻る</button>`,after:`${result&&!result.success?`<section class="panel result" role="status"><h2>まだ薬草に届いていません</h2>${dialogue('nono','お願いの順番を変えて、もう一度試してみよう！')}<p>${trace.map(step=>step.message).join(' → ')}</p></section>`:''}${result?.success?`<section class="panel result"><h2>薬草を見つけました！</h2><p>${trace.map(step=>step.message).join(' → ')}</p><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"forest-success-title",title:`薬草を見つけました！`,lesson:'「前へ進む」「右を向く」を順に並べました。命令を並べた順に実行することを、順次処理と呼びます。',body:`${dialogue('nono','あったよ！ カエデに届けよう！')}<div class="actions"><button id="return" class="primary">薬草を届ける</button><button id="review">動きの記録を見る</button></div>`})}`:''}`});
-  app.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>{const id=b.dataset.command;state.forestProgram.push(id);state.forestExecuted=false;recordQuestProgress();forestQuest();(app.querySelector(`[data-command="${id}"]:not(:disabled)`)||app.querySelector('#execute')).focus();});
-  app.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{state.forestProgram.splice(Number(b.dataset.remove),1);state.forestExecuted=false;recordQuestProgress();forestQuest();app.querySelector('[data-command]')?.focus();});
-  app.querySelector('#back').onclick=()=>show('outside');
-  app.querySelector('#execute').onclick=()=>{state.forestExecuted=true;recordQuestProgress();forestQuest();const target=app.querySelector('#success-dialog')||app.querySelector('.result h2');if(target?.tagName==='DIALOG')showAdventureModal(target);else if(target){target.tabIndex=-1;target.focus();}};
-  const dialog=app.querySelector('#success-dialog');if(dialog){app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#return').onclick=()=>{dialog.close();markQuestComplete('forest');show('forest-done');};dialog.addEventListener('close',()=>{if(app.contains(dialog))app.querySelector('#open-result')?.focus();});}
+ renderPathQuest({level:forestLevel,program:state.forestProgram,executed:state.forestExecuted,title:'森の薬草を取りに行こう',
+  target:'薬草',marker:'🌿',hint:'１マス進み、その場で右を向いてから、もう１マス進んでみましょう。',
+  speak:'わたしの向きを見ながら、薬草までの道を教えてね！',successTitle:'薬草を見つけました！',failureTitle:'まだ薬草に届いていません',
+  lesson:'「前へ進む」「右を向く」を順に並べました。命令を並べた順に実行することを、順次処理と呼びます。',
+  thanks:'あったよ！ カエデに届けよう！',finishLabel:'薬草を届ける',backLabel:'森の入口へ戻る',
+  change:executed=>{state.forestExecuted=executed;},redraw:forestQuest,back:()=>show('outside'),
+  finish:()=>{markQuestComplete('forest');show('forest-done');}});
 }
 function forestDone(){
   app.innerHTML=questResultLayout({title:`薬草を届けました`,art:`<img src="./data/art/forest-herb-handoff.webp" width="1440" height="810" decoding="async" alt="森の入口で、ノノから薬草を受け取るカエデ">`,body:`${dialogue('kaede','ありがとう！ この薬草を待っている川向こうの村へ、すぐに届けるよ。最近、向こうでも灯りが消えることがあるそうなんだ。')}${dialogue('nono','カエデに届けられてよかった！ 一緒に道を考えてくれてありがとう！')}${warning()}<button id="back" class="primary">工房へ戻る</button>`});app.querySelector('#back').onclick=()=>show('choices');
@@ -1422,21 +1492,13 @@ function encounter(){
   app.querySelector('#back').onclick=()=>show(state.activeQuest==='river'?'river':'choices');
 }
 function journeyQuest(){
-  const id=state.activeQuest,quest=journeyQuests[id],level=quest.level,draft=state.drafts[id]??(state.drafts[id]=emptyDraft());
-  const result=draft.executed?runScenarios(level,draft.program):null;
-  const scenarios=level.scenarios??[{name:'通り道',goal:level.goal,walls:level.walls}];
-  const maps=scenarios.map((scenario,index)=>{
-    const position=result?.cases[index].trace.at(-1)??{x:level.start[0],y:level.start[1],direction:level.direction};
-    const goal=scenario.goal??level.goal,walls=scenario.walls??level.walls;
-    const cells=Array.from({length:level.cols*level.rows},(_,i)=>{const x=i%level.cols,y=Math.floor(i/level.cols),wall=walls.some(([wx,wy])=>wx===x&&wy===y),here=position.x===x&&position.y===y,target=goal[0]===x&&goal[1]===y;return `<div class="tile${wall?' wall':''}" role="gridcell" aria-label="${y+1}行${x+1}列${wall?'、壁':''}${here?'、ノノ、'+['上','右','下','左'][position.direction]+'向き':''}${target?'、'+quest.object:''}">${wall?'🌲':''}${here?['↑','→','↓','←'][position.direction]:''}${target?' ✦':''}</div>`;}).join('');
-    return `<section><h3>${scenario.name}${result?'：'+(result.cases[index].success?'到着':'未到着'):''}</h3><div class="map" role="grid" aria-label="${scenario.name}" style="grid-template-columns:repeat(${level.cols},minmax(0,1fr))">${cells}</div>${result?`<p>${result.cases[index].trace.map(step=>step.message).join(' → ')}</p>`:''}</section>`;
-  }).join('');
-  app.innerHTML=questActivityLayout({title:`${quest.title}`,speech:`${dialogue('nono','矢印の向きに進むよ。✦ のところまで連れていってね！')}`,goal:`${scenarios.length>1?'どちらの道でも':''}${quest.object}にたどり着く`,body:`<p>矢印はノノの位置と向き、🌲 は通れない木、✦ は目的地です。木と地図の外は「壁」として扱い、進めません。${id==='river'?'水かさによって通れなくなる場所も、地図では🌲で表しています。':''}${scenarios.length>1?'同じお願いの並びを両方の道で試します。':''}</p>${maps}<p>お願いを選んで並べ、「ノノにお願いする」を押すと、上から順に動きます。最大 ${level.max} 枚まで並べられます。</p><ul>${level.available.map(command=>`<li>${commands[command].label}：${commands[command].description}</li>`).join('')}</ul><div class="program" aria-label="お願いの順番">${draft.program.length?`<ol>${draft.program.map((command,i)=>`<li>${i+1}. ${commands[command].label} <button data-remove="${i}" aria-label="${i+1}番目のお願いを消す">×</button></li>`).join('')}</ol>`:'<p>まだお願いはありません。</p>'}</div><div class="actions">${level.available.map(command=>`<button data-command="${command}" ${draft.program.length>=level.max?'disabled':''}>${commands[command].icon} ${commands[command].label}</button>`).join('')}</div><p><button id="execute" class="primary" ${draft.program.length?'':'disabled'}>ノノにお願いする</button></p><details><summary>手がかりを聞く</summary><p>${quest.hint}</p></details>${warning()}<button id="back">依頼の説明に戻る</button>`,after:`${result&&!result.success?`<section class="panel result" role="status"><h2>まだ目標に届いていません</h2>${dialogue('nono','お願いを変えて、もう一度試してみよう！')}</section>`:''}${result?.success?`<section class="panel result"><h2>目標にたどり着きました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"journey-success-title",title:`目標にたどり着きました！`,lesson:quest.lesson,body:`${dialogue('nono','やった！ 知らせに戻ろう！')}<div class="actions"><button id="return" class="primary">結果を伝える</button><button id="review">動きの記録を見る</button></div>`})}`:''}`});
-  app.querySelectorAll('[data-command]').forEach(button=>button.onclick=()=>{const command=button.dataset.command;draft.program.push(command);draft.executed=false;recordQuestProgress();journeyQuest();(app.querySelector(`[data-command="${command}"]:not(:disabled)`)||app.querySelector('#execute')).focus();});
-  app.querySelectorAll('[data-remove]').forEach(button=>button.onclick=()=>{draft.program.splice(Number(button.dataset.remove),1);draft.executed=false;recordQuestProgress();journeyQuest();app.querySelector('[data-command]')?.focus();});
-  app.querySelector('#back').onclick=()=>show('encounter');
-  app.querySelector('#execute').onclick=()=>{draft.executed=true;recordQuestProgress();journeyQuest();const target=app.querySelector('#success-dialog')||app.querySelector('.result h2');if(target?.tagName==='DIALOG')showAdventureModal(target);else if(target){target.tabIndex=-1;target.focus();}};
-  const dialog=app.querySelector('#success-dialog');if(dialog){app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#return').onclick=()=>{dialog.close();markQuestComplete(id);show('journey-done');};dialog.addEventListener('close',()=>{if(app.contains(dialog))app.querySelector('#open-result')?.focus();});}
+ const id=state.activeQuest,quest=journeyQuests[id],draft=state.drafts[id]??(state.drafts[id]=emptyDraft());
+ renderPathQuest({level:quest.level,program:draft.program,executed:draft.executed,title:quest.title,
+  target:quest.object,hint:quest.hint,lesson:quest.lesson,
+  speak:'わたしの向きを見ながら、目印までの道を教えてね！',successTitle:'目標にたどり着きました！',failureTitle:'まだ目標に届いていません',
+  thanks:'やった！ 知らせに戻ろう！',finishLabel:'結果を伝える',backLabel:'依頼の説明に戻る',
+  change:executed=>{draft.executed=executed;},redraw:journeyQuest,back:()=>show('encounter'),
+  finish:()=>{markQuestComplete(id);show('journey-done');}});
 }
 function journeyDone(){
   const quest=journeyQuests[state.activeQuest];
@@ -1716,6 +1778,7 @@ function setupMidQuestNavigation(region){
  if(towerGate){const milestoneHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='つながった知らせ');if(milestoneHeading){const message=milestoneHeading.nextElementSibling,actions=message?.nextElementSibling;entry.before(milestoneHeading,message,actions);}}
  if(forgeStation){const milestoneHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='待つ土地への届け物');if(milestoneHeading){const message=milestoneHeading.nextElementSibling,actions=message?.nextElementSibling?.classList.contains('actions')?message.nextElementSibling:null;entry.before(milestoneHeading,message);if(actions)entry.before(actions);}}
  if(mountain||valley){const historyHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='これまでの出来事');if(historyHeading){const actions=historyHeading.nextElementSibling;historyHeading.textContent=mountain?'山からの知らせ':'谷からの知らせ';if(mountain&&state.mountainEndingSeen)actions.querySelector('#ending')?.setAttribute('hidden','');if(mountain&&state.mountainCrossingSeen)actions.querySelector('#crossing')?.setAttribute('hidden','');if(valley&&state.valleyEndingSeen)actions.querySelector('#ending')?.setAttribute('hidden','');entry.before(historyHeading,actions);}}
+ dashboard.after(...[...dashboard.children].filter(node=>node!==entry));
  const eventTitles=new Set(['橋の出来事','祭りへの準備','つながった知らせ','待つ土地への届け物','山からの知らせ','谷からの知らせ','灯花祭の準備']);
  for(const heading of [...scene.children].filter(el=>el.tagName==='H2'&&eventTitles.has(el.textContent))){
   const event=document.createElement('div');event.className='region-story-event';heading.before(event);
@@ -5347,7 +5410,16 @@ function renderDeferredView(name,args){
  return content?.[name](...args);
 }
 
+const stepExamples=[
+ {cols:3,rows:3,start:[0,0],direction:1,goal:[1,1],walls:[],available:['forward','right'],program:['forward','right','forward']},
+ {cols:3,rows:2,start:[1,0],direction:2,goal:[0,0],walls:[],available:['forward','right'],program:['right','forward']},
+];
 function newActivity(id,scenario,selected,index){
+ if(id==='workshop-steps')return `<div class="step-activity-preview">
+  ${nonoBoard(stepExamples[index],{name:'ノノの練習盤',target:'目的地',showGoal:false})}
+  <button id="step-preview">お願いの動きを見る</button>
+  <p id="step-preview-status" role="status"></p>
+ </div>`;
  if(id==='garden-nullspace-lights')return gateMatrixMarkup(scenario.operationTrial);
  if(id==='guide-study-findings')return findingNotesMarkup(scenario.operationTrial);
  if(id!=='garden-mosaic')return '';
@@ -6675,6 +6747,18 @@ function newQuest(){
   app.querySelector('#success-dialog section').append(sources);
  }
  if(!done&&!experiment){
+  if(id==='workshop-steps'){
+   const preview=app.querySelector('#step-preview');
+   const stepBoard=app.querySelector('.step-activity-preview .step-board');
+   const status=app.querySelector('#step-preview-status');
+   const example=stepExamples[draft.length];
+   preview.onclick=async()=>{
+    preview.disabled=true;
+    status.textContent='ノノがお願いを順にたどっています。';
+    await animateNono(stepBoard,runScenarios(example,example.program).cases[0].trace,status);
+    if(preview.isConnected)preview.disabled=false;
+   };
+  }
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
@@ -6936,7 +7020,7 @@ function finaleNotice(){
  historyButton.className='quest-nav-card';
  historyButton.textContent='これまでの出来事を見る';
  section.append(historyButton);
- questEntry.after(section);
+ questEntry.closest(".regional-dashboard").after(section);
  historyButton.addEventListener('click',()=>midHistory(section,region));
  section.querySelector('#world-finale-open')?.addEventListener('click',openGathering);
 }
