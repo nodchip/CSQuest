@@ -445,7 +445,7 @@ import {sumCases,treeCases as recursionTreeCases,repairInputs,productInputs,prod
 import {cacheCases,cachePerformanceQuestions,replayCache} from './endgame-cache.js';
 import {lightCases,toolCases,replayQuantifiers} from './endgame-quantifiers.js';
 import {records as httpRecords,paths as httpPaths,httpCases,uriReview,replayHttp} from './endgame-http.js';
-import {expressionCases,replayExpression} from './endgame-expression.js';
+import {expressionCases,parseExpression,replayExpression} from './endgame-expression.js';
 import {countingCases,replayCounting} from './endgame-counting.js';
 import {heapCases,replayHeap} from './endgame-heap.js';
 import {localSearchCases,replayLocalSearch} from './endgame-local-search.js';
@@ -3546,8 +3546,51 @@ function countingLab(kind){
 function expressionLab(kind){
  const key={precedence:'expressionPrecedenceHistory',association:'expressionAssociationHistory',evaluate:'expressionEvaluateHistory'}[kind],id=`archive-expression-${kind}`,title={precedence:'掛け算のまとまりを調べる',association:'引き算のまとまりを調べる',evaluate:'組み立てた木から計算する'}[kind],history=state[key]??[],p=replayExpression(kind,history),cases=expressionCases[kind],tokens=cases[Math.min(p.scene,cases.length-1)],symbol=x=>x==='*'?'×':x,tree=n=>n.number!==undefined?String(n.number):`[${tree(n.left)} ${symbol(n.op)} ${tree(n.right)}]`;
  const actions=p.cards.slice(0,-1).map((n,i)=>`<fieldset><legend>${i+1}番と${i+2}番をまとめる</legend><div class="actions">${[...new Set(p.ops)].reverse().map(op=>`<button data-expression-action="merge:${i}:${op}">${tree(n)} と ${tree(p.cards[i+1])} を ${symbol(op)} で結ぶ</button>`).join('')}</div></fieldset>`).join('');
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','計算札のまとまりを、一緒に読み解いてくれる？')}`,goal:`${kind==='evaluate'?'二つの式の木を作り、枝から順に計算する':'二つの式のまとまりを木にする'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>この札の規則では、数字は一桁で、× を ＋・− より先にまとめます。＋ と − は同じ優先順位で左からまとめ、括弧の中は先にまとまります。負の数の札や割り算はありませんが、引き算の結果は負になることがあります。</p><p>木の枝先に数を置き、枝分かれするところに計算の印を置きます。括弧の代わりに、枝のつながりで計算のまとまりを表します。下の [ ] は一つにまとめた枝を示します。</p>${p.done?'<p>二つの式を確かめました。</p>':`<p>式：${tokens.map(symbol).join(' ')}。</p><p>現在の札：${p.cards.map((n,i)=>`${i+1}番 ${tree(n)}`).join('、')}。残る演算：${p.ops.map(symbol).join('、')||'なし'}。</p>${p.stage==='build'?`<p>隣り合う札を、残っている演算札から試しに選んで結び、一つの木にします。元の式での演算の位置と括弧に合う木を作りましょう。誤ったまとまりは「この場面を最初から」で作り直せます。</p>${actions}<button data-expression-action="check" class="primary">木を確かめる</button>`:`<p>木の両側が数になった演算から計算します。木の一番上を「根」、その左右を「左の枝」「右の枝」と呼びます。</p><div class="actions"><button data-expression-action="eval:R">右の枝を計算</button><button data-expression-action="eval:root">根を計算</button><button data-expression-action="eval:L">左の枝を計算</button></div><button data-expression-action="check" class="primary">結果を確かめる</button>`}`}<p id="expression-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札のまとまりを確かめましょう。'}</p>${p.done?'<button id="expression-restart">もう一度試す</button>':'<button data-expression-action="reset">この場面を最初から</button>'}${warning()}<p><button id="expression-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"expression-success",title:`${title}`,lesson:"式を構文木にすると、演算が枝の先のどの値に適用されるかが分かります。各演算の子を先に求めると、式全体を評価できます。",body:`${dialogue('aoi','式のまとまりが分かったよ。ありがとう！')}<button id="expression-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayExpression(kind,next);if(!value){const status=app.querySelector('#expression-status');status.textContent=p.stage==='evaluate'?'両側が数になった枝から計算し、最後に根を確かめましょう。':'括弧の内側、演算の優先順位、左からの順を確かめましょう。間違えた木は最初から組み直せます。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);expressionLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#expression-status');status.textContent=action==='check'?'木を確認しました。続けて確かめましょう。':action==='reset'?'札を最初に戻しました。':'札のまとまりを更新しました。';status.focus({preventScroll:true});}};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','計算札のまとまりを、一緒に読み解いてくれる？')}`,goal:`${kind==='evaluate'?'二つの式の木を作り、枝から順に計算する':'二つの式のまとまりを木にする'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>この札の規則では、数字は一桁で、× を ＋・− より先にまとめます。＋ と − は同じ優先順位で左からまとめ、括弧の中は先にまとまります。負の数の札や割り算はありませんが、引き算の結果は負になることがあります。</p><p>木の枝先に数を置き、枝分かれするところに計算の印を置きます。括弧の代わりに、枝のつながりで計算のまとまりを表します。下の [ ] は一つにまとめた枝を示します。</p>${p.done?'<p>二つの式を確かめました。</p>':`<p>式：${tokens.map(symbol).join(' ')}。</p><p>現在の札：${p.cards.map((n,i)=>`${i+1}番 ${tree(n)}`).join('、')}。残る演算：${p.ops.map(symbol).join('、')||'なし'}。</p>${p.stage==='build'?`<p>隣り合う札を、残っている演算札から試しに選んで結び、一つの木にします。どの二つの札をどの印で結ぶと、元の式の計算順を表せるでしょうか？誤ったまとまりは「この場面を最初から」で作り直せます。</p>${actions}<button data-expression-action="check" class="primary">木を確かめる</button>`:`<p>木の両側が数になった演算から計算します。木の一番上を「根」、その左右を「左の枝」「右の枝」と呼びます。</p><div class="actions"><button data-expression-action="eval:R">右の枝を計算</button><button data-expression-action="eval:root">根を計算</button><button data-expression-action="eval:L">左の枝を計算</button></div><button data-expression-action="check" class="primary">結果を確かめる</button>`}`}<p id="expression-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札のまとまりを確かめましょう。'}</p>${p.done?'<button id="expression-restart">もう一度試す</button>':'<button data-expression-action="reset">この場面を最初から</button>'}${warning()}<p><button id="expression-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"expression-success",title:`${title}`,lesson:"式を構文木にすると、演算が枝の先のどの値に適用されるかが分かります。各演算の子を先に求めると、式全体を評価できます。",body:`${dialogue('aoi','式のまとまりが分かったよ。ありがとう！')}<button id="expression-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#expression-status');
+ const reasons=kind==='association'?[
+  '二つの引き算に括弧がないので、左から7 − 2を先にまとめます。この結果5から1を引くと4になります。',
+  '括弧の内側で2 − 1を先に求めると1です。その1を7から引くので、左から引いたときの4と違って6になります。',
+ ]:[
+  '括弧がない式では3 × 4を先に計算します。12を2に足すので、式全体は14になります。',
+  '括弧の内側で2と3を最初に足すので、掛けるのは3ではなく5です。5 × 4で式全体は20になります。',
+ ];
+ if(p.done)addInlineCompletionReview(reasons.at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replayExpression(kind,next);
+  if(!value){
+   if(p.stage==='build'){
+    const correct=tree(parseExpression(tokens));
+    status.textContent=p.cards.length>1?
+     `まだ札が${p.cards.length}枚に分かれています。元の式で先に計算する部分を一つずつ結び、最後に一つの木にします。`:
+     `今のまとまりは${tree(p.cards[0])}です。${tokens.includes('(')?'括弧の内側を先に':kind==='association'?'同じ優先順位の引き算は左側を先に':'優先順位の高い掛け算を先に'}まとめると${correct}になります。「この場面を最初から」で作り直せます。`;
+   }else if(action==='check')status.textContent=`まだ木に計算の印が残っています。今の${tree(p.cards[0])}を最後まで計算して、一つの数を出しましょう。`;
+   else {
+    const position=action.split(':')[1],where={root:'根',L:'左の枝',R:'右の枝'}[position],node=position==='root'?p.cards[0]:p.cards[0][position==='L'?'left':'right'];
+    status.textContent=node?.op?
+     `${where}の両側がまだ数にそろっていません。先に残った枝を計算してから上へ進みましょう。`:
+     `${where}には計算する印がありません。値が残る枝を使い、まだ計算していない印を選びましょう。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);expressionLab(kind);
+   if(value.done)focusCompletionReview();
+   else {
+    const nextStatus=app.querySelector('#expression-status');
+    nextStatus.textContent=action==='reset'?'札を最初に戻しました。':value.scene>p.scene?'次の式を見ましょう。':'札のまとまりを更新しました。';
+    nextStatus.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   const reason=p.stage==='build'&&value.stage==='evaluate'
+    ?`${tree(p.cards[0])}の内側の枝から計算します。根にいる演算には、その枝で求めた値を渡します。`
+    :reasons[p.scene];
+   app.querySelectorAll('[data-expression-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:value.scene>p.scene?'次の場面へ':'式を計算する',advance});
+   button.id='expression-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-expression-action]').forEach(button=>button.onclick=()=>act(button.dataset.expressionAction));app.querySelector('#expression-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();expressionLab(kind);app.querySelector('#expression-status').focus({preventScroll:true});});app.querySelector('#expression-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#expression-back').onclick=()=>show('mid-archive');
 }
 function adjacencyRouteLab(kind){
@@ -5436,9 +5479,54 @@ function complexityLab(kind){
 function stringsLab(kind){
  const key={split:'stringsSplitHistory',replace:'stringsReplaceHistory',pipeline:'stringsPipelineHistory'}[kind],id=`archive-strings-${kind}`,title={split:'札を区切って分ける',replace:'札の文字を書き直す',pipeline:'届け先を整える'}[kind],history=state[key]??[],p=replayStrings(kind,history),cases=stringCases[kind],task=cases[Math.min(p.scene,cases.length-1)],names={split:'「|」で分ける',first:'最初の「赤」を「青」に替える',all:'すべての「赤」を「青」に替える',trim:'各項目の前後の半角空白を除く',remove:'空欄を除く'},ops=kind==='split'?['split']:kind==='replace'?['first','all']:['split','trim','remove'];
  const showValue=v=>Array.isArray(v)?`[${v.map(x=>x===''?'空欄':`「${x.replaceAll(' ','␠')}」`).join('、')}]`:`「${v.replaceAll(' ','␠')}」`;
- const instruction=kind==='split'?'区切り「|」を取り除いて、左右の文字を別の項目にします。続く区切りの間や端に文字がない場合は、空欄として残します。':kind==='replace'?'「赤」と完全に一致する部分を、左から最初の1つ、または重ならないすべてを「青」に替えます。「赤」がなければ結果は変わりません。':'まず「|」で分け、次に各項目の前後の半角空白を除き、最後に空欄を除きます。空白だけの項目も、空白を除くと空欄になります。';
+ const instruction=kind==='split'?'区切り「|」を取り除いて、左右の文字を別の項目にします。続く区切りの間や端に文字がない場合は、空欄として残します。':kind==='replace'?'「赤」と完全に一致する部分を、左から最初の1つ、または重ならないすべてを「青」に替えます。「赤」がなければ結果は変わりません。':'まず「|」で分け、次に各項目の前後の半角空白を除き、最後に空欄を除きます。空白だけの項目も、空白を除くと空欄になります。どんな札でも同じ順で整えられるように、二つの例で試します。';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','届け札を読みやすく整えたいの。手伝ってくれる？')}`,goal:`${cases.length}つの札を整える`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${instruction} 半角空白は「␠」で表示します。</p><h3>${p.done?'最後の札':`${p.scene+1}つ目の札`}</h3><p>元の札：${showValue(task.input)}</p><p>${task.goal}</p><p>現在の結果：${showValue(p.value)}</p><p>これまでの操作：${p.ops.length?p.ops.map(x=>names[x]).join(' → '):'まだありません'}</p><div class="actions">${ops.map(op=>`<button data-strings-op="${op}" ${p.done?'disabled':''}>${names[op]}</button>`).join('')}</div><p id="strings-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作を試してから、結果を確かめましょう。'}</p>${p.done?'<button id="strings-restart">もう一度試す</button>':`<div class="actions"><button id="strings-undo" ${p.ops.length?'':'disabled'}>一つ戻す</button><button id="strings-check" class="primary">結果を確かめる</button></div>`}${warning()}<p><button id="strings-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"strings-success",title:`${title}`,lesson:"文字列は順序を持つ文字の列です。位置を指定して一部を取り出したり、複数の文字列をつないだりすると、必要な札を作れます。",body:`${dialogue('aoi','札を整えてくれてありがとう！')}<button id="strings-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayStrings(kind,next);if(!value){const status=app.querySelector('#strings-status');status.textContent=action==='check'?'目標と操作の順番を確認しましょう。「一つ戻す」でやり直せます。':kind==='pipeline'?'まず「|」で分け、項目を作ってから操作しましょう。':'操作を一つ戻してから、別の方法を試しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);stringsLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#strings-status');status.textContent=action==='check'?'札が整いました。次の札を試しましょう。':action==='undo'?'一つ前の状態に戻しました。':'操作した結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#strings-status');
+ const reasons={
+  split:[
+   '区切りは一つです。その左に「港」、右に「森」があるので、分けると二つの項目になります。',
+   '区切りが二つ続いているので、その間にも一つ分の項目があります。そこには文字がなく、結果は「港」、空欄、「森」の順です。',
+  ],
+  replace:[
+   '左から最初の赤だけが置き換わるため、右の赤は残ります。この札は「青・赤」になります。',
+   'すべて書き換える操作では、左の赤を青にした後も探し続けるため、右の赤も青になります。',
+   '「森・港」には「赤」と同じ文字がありません。すべて書き換える操作でも、一致する部分がないので「森・港」のままです。',
+  ],
+  pipeline:[
+   '区切ってから空白を取り除くと、それぞれの名前を「水辺」と「街」にできます。空の項目はないので、最後に空欄を除いても2件のままです。',
+   '区切ってすぐの中央には空白が一つ残っています。先に空白を取り除くと初めて空欄になるので、最後に除くと「港」と「森」だけが残ります。',
+  ],
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind].at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replayStrings(kind,next);
+  if(!value){
+   if(action==='check'){
+    const mismatch=task.wanted.findIndex((name,i)=>p.ops[i]!==name);
+    const chosen=p.ops[mismatch],wanted=task.wanted[mismatch];
+    if(chosen==='remove'&&wanted==='trim')status.textContent='空白だけの項目は、まだ空欄に数えません。空欄を先に除くと、その項目が残ってしまいます。「一つ戻す」で空白を先に除く順に直しましょう。';
+    else if(!chosen&&wanted)status.textContent=`次の操作は、${names[wanted]}です。いまの結果は${showValue(p.value)}です。`;
+    else if(chosen&&wanted)status.textContent=`「${names[chosen]}」を選んだので、いまは${showValue(p.value)}です。この場面では「${names[wanted]}」が必要です。「一つ戻す」でやり直せます。`;
+    else status.textContent='必要な操作を終えた後にも操作が残っています。「一つ戻す」で、余分な操作を取り消して確かめましょう。';
+   }else if(kind==='pipeline'&&!Array.isArray(p.value))status.textContent='まだ項目に分かれていません。まず「|」で分けると、項目ごとの前後の空白や空欄を除けるようになります。';
+   else status.textContent='今の結果にこの操作を重ねられません。「一つ戻す」で別の操作を試しましょう。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);stringsLab(kind);
+   if(value.done)focusCompletionReview();
+   else {
+    const nextStatus=app.querySelector('#strings-status');
+    nextStatus.textContent=action==='check'?'次の札を確かめましょう。':action==='undo'?'一つ前の状態に戻しました。':'操作した結果を表示しました。';
+    nextStatus.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-strings-op],#strings-check,#strings-undo').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasons[kind][p.scene],anchor:status,label:'次の場面へ',advance});
+   button.id='strings-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-strings-op]').forEach(button=>button.onclick=()=>act(`op:${button.dataset.stringsOp}`));app.querySelector('#strings-undo')?.addEventListener('click',()=>act('undo'));app.querySelector('#strings-check')?.addEventListener('click',()=>act('check'));app.querySelector('#strings-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();stringsLab(kind);app.querySelector('#strings-status').focus();});app.querySelector('#strings-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#strings-back').onclick=()=>show('mid-archive');
 }
 function relationLab(kind){
@@ -6049,11 +6137,68 @@ function stackLab(kind){
  const labels={'push:A':'札 A を積む','push:B':'札 B を積む',peek:'一番上を見て残す',pop:'一番上を取り出す','take:stack':'山札から取り出す','take:queue':'待ち列から取り出す','add:月':'「月」を書き加える','add:星':'「星」を書き加える','add:風':'「風」を書き加える',undo:'直前の編集を戻す',check:'確かめる'};
  const choices=kind==='stack'?['peek','push:B','pop','push:A','check']:kind==='compare'?['take:queue','take:stack','check']:['add:星','undo','add:月','add:風','check'],shift=p.step%choices.length,ordered=[...choices.slice(shift),...choices.slice(0,shift)],list=xs=>xs.length?xs.join('・'):'空';
  const description=kind==='stack'?'山札は上だけに札を積み、上から取り出します。最後に積んだ札が最初に取り出されます。同じ名前の札でも別々に数えます。「見る」は一番上を見ても取り除きません。この模型では空の山札を見たり取り出したりすると、空と知らせて中身を変えません。':kind==='compare'?'山札と待ち列に、それぞれ同じ A、B、C の札をこの順に入れたところから始めます。山札は最後に積んだ札から、待ち列は最初に入れた札から取り出します。':'この模型では編集するたびに、編集前の文章を山札に積みます。「戻す」は一番上の編集前の文章を取り出して復元します。履歴が空なら何も変わりません。外部への送信や別の人の変更は戻しません。';
+ const expected=script[p.step],prompt={
+  stack:[
+   '空の山札はどんな答えを返すでしょうか。中身を変えず、一番上を調べましょう。',
+   '空の山札から札を取り出すと何が返るでしょうか。',
+   '空の山札に、最初の札Aを置きましょう。',
+   '次に札Bを置き、どちらが上に来るか見ましょう。',
+   '札を動かさずに、一番上の札がAとBのどちらか確かめましょう。',
+   '上にある札を一枚取り出すと、どちらが残るでしょうか。',
+   'もう一枚のAを積み、同じ名前の札を二枚置けるか確かめましょう。',
+   '一番上のAを一枚取り出すと、もう一枚もなくなるでしょうか。',
+   '残った札を一枚取り出しましょう。',
+   '空になった山札からもう一度取り出し、どう知らせるか確かめましょう。',
+  ],
+  undo:[
+   '空の文章に、最初に「月」と書きましょう。',
+   '次に「星」を加えると、どの文章が控えに残るでしょうか。',
+   '最後に書いた「星」の追加を取り消しましょう。',
+   '「月」の後に「風」を書き加え、今の文章を見ましょう。',
+   '直前に加えた「風」を戻すと、どの文章に戻るでしょうか。',
+   'もう一度戻し、最初の「月」を書く前に戻しましょう。',
+   '控えが空のまま「戻す」を押すと、文章はどうなるでしょうか。',
+  ],
+ }[kind]?.[p.step]??(expected==='take:stack'
+  ?'先に山札から一枚取り出します。一番上にあるのはどの札でしょうか。'
+  :expected==='take:queue'?'次は待ち列から一枚取り出します。先頭にいるのはどの札でしょうか。'
+   :'操作を終えました。記録に残った順を確かめましょう。');
  let body=`<p>${kind==='undo'?`文章：${p.doc||'（空）'}。保存した編集前の文章（下から上）：${p.undoStack.length?p.undoStack.map(x=>x||'（空）').join(' → '):'なし'}。`:`山札（下から上）：${list(p.stack)}。${kind==='compare'?`待ち列（先頭から末尾）：${list(p.queue)}。`:''}`}</p>${p.removed.length?`<p>取り出した結果：${p.removed.map((v,i)=>`${kind==='compare'?i%2?'待ち列':'山札':''}${v??'空'}`).join(' → ')}。</p>`:''}`;
  if(p.done)body+=`<p>${kind==='stack'?'上を見る操作は札を減らさず、空からは取り出せませんでした。':kind==='compare'?'同じ札を入れても、山札は C→B→A、待ち列は A→B→C の順です。':'変更前の文章を順に戻し、履歴が空のときはそれ以上戻りませんでした。'}</p><button id="stack-restart">もう一度試す</button>`;
- else body+=`<p>この例で次に試す操作：${labels[script[p.step]]}。</p><div class="actions">${ordered.map(x=>`<button data-stack-action="${x}">${labels[x]}</button>`).join('')}</div><p><button data-stack-action="reset">この例を最初から</button></p>`;
+ else body+=`<p>${prompt}</p><div class="actions">${ordered.map(x=>`<button data-stack-action="${x}">${labels[x]}</button>`).join('')}</div><p><button data-stack-action="reset">この例を最初から</button></p>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','文庫の札を使って、順番を一緒に確かめよう。')}`,goal:`${kind==='stack'?'山札を積み下ろし空のときも試す':kind==='compare'?'同じ札を二つの道具から取り出す':'編集を直前から順に戻す'}`,body:`<p>進み具合：${p.step} / ${script.length}</p><p>${description}</p>${body}<p id="stack-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'操作を選びましょう。'}</p>${warning()}<p><button id="stack-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"stack-success",title:`${title}`,lesson:"スタックは最後に入れたものから取り出し、キューは最初に入れたものから取り出します。直前の編集から元に戻すにはスタックの順番が合います。",body:`<p>${kind==='compare'?'山札と待ち列の取り出し順を比べました。':kind==='undo'?'直前の編集から順に戻しました。':'山札の一番上を見て、積み下ろしました。'}</p>${dialogue('aoi','札の順番を一緒に確かめてくれてありがとう！')}<button id="stack-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayStack(kind,next);if(!value){const status=app.querySelector('#stack-status');status.textContent=`この例の次の操作は「${labels[script[p.step]]}」です。札の位置を確かめましょう。`;status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);stackLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#stack-status');status.textContent=action==='reset'?'この例を最初に戻しました。':value.last+'。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#stack-status');
+ const reasons={
+  stack:'「見る」では一番上にある札が残ります。「取り出す」は一番上の札を一枚だけ除くので、Aが二枚あっても一枚は残ります。山札が空になると、その先は取り出せません。',
+  compare:'同じ順で入れたA、B、Cでも、山札の一番上は最後のCです。待ち列の先頭は最初のAです。それぞれその側から一枚ずつ取るので、山札はC、B、A、待ち列はA、B、Cになります。',
+  undo:'編集の直前に控えを積むので、一番上は直前の文章です。「月風」を戻して「月」、次に空の文を取り出すと、今度は控えが空で戻る先がありません。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayStack(kind,next);
+  if(!value){
+   if(action==='check')status.textContent='まだ試していない操作があります。今の場面を終えてから、最後に取り出した順を確かめます。';
+   else if(kind==='compare'){
+    const actual=action==='take:stack'?'山札':'待ち列',wanted=expected==='take:stack'?'山札':'待ち列';
+    status.textContent=expected==='check'?'両方の札を取り出しました。ここで記録の順を確かめられます。':`${actual}から取ると、${action==='take:stack'?'最後に積んだ札':'先に並んだ札'}が出ます。今は比較の順に合わせ、${wanted}から取り出しましょう。`;
+   }else if(action==='pop'&&expected==='peek')status.textContent=p.stack.length?
+    `取り出すと一番上の${p.stack.at(-1)}がなくなります。中身を変えずに「一番上を見て残す」を選びましょう。`:
+     '今は取り出す前に、中身を変えずに空を確認します。「一番上を見て残す」を選びましょう。';
+   else if(action==='peek'&&expected==='pop')status.textContent='一番上を見るだけでは札の枚数は変わりません。取り出すとどうなるか試しましょう。';
+   else if(kind==='undo')status.textContent=action==='undo'?
+    '戻す操作は控えを一枚使います。今はまだ残しておく文章があるので、場面に書かれた文字を加えてから後で戻します。':
+    `その文字を書くと今の文章が控えに積まれます。この場面の次の操作は「${labels[expected]}」です。`;
+   else status.textContent=`「${labels[action]}」を選ぶと、今の山札に対して別の操作をします。この場面では「${labels[expected]}」のときに札がどう変わるかを確かめます。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);stackLab(kind);
+  if(value.done)focusCompletionReview();
+  else {
+   const nextStatus=app.querySelector('#stack-status');
+   nextStatus.textContent=action==='reset'?'この例を最初に戻しました。':value.last+'。';
+   nextStatus.focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-stack-action]').forEach(b=>b.onclick=()=>act(b.dataset.stackAction));app.querySelector('#stack-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();stackLab(kind);app.querySelector('#stack-status').focus({preventScroll:true});});app.querySelector('#stack-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#stack-back').onclick=()=>show('mid-archive');
 }
 function collectionsLab(kind){
