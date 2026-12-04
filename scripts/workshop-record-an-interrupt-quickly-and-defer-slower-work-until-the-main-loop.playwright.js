@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -49,6 +49,7 @@ async page=>{
    await summary.focus();
    await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const explanations=["時刻0から3拍かけて報告すると、1の鐘はまだ手が離せず聞き逃します","行番号を控えれば、外の鐘に応じた後は途中の2行目に戻れます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -71,7 +72,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("割込みでは、機器からの合図や命令に伴う例外に対応できます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
