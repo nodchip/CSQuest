@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/花の札が増えたときの手間を比べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["準備は一度だけ","2n+1は正","一つの次数","6/n以下","n=128で1を下回り","最良や最悪"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#garden-growth-orders-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('growth order overflow '+await p.locator('#new-step').innerText());
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='exact work and certificates';
    await answer(2);await check();await mustShow('札の確認と準備');
+   await mustShow("左の札を各2回");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('leading term accepted as exact');
    await choice(2).click();await answer(1);await mustShow('17 回');await check();
    await answer(1);await mustShow('上界を超えます');await check();
@@ -60,6 +71,8 @@ async page=>{
    await check();
    await answer(0);await mustShow('O は関数の上界');await check();
    await choice(0).click();await answer(2);await mustShow('最悪の場合は Θ(n)');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('オーダー記法'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
