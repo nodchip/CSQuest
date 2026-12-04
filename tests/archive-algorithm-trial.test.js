@@ -23,7 +23,7 @@ test('the lesson distinguishes search, stable sorting, tree order, and graph vis
   assert.equal(checkNewEntrance(id,index,answer),true,index);
   assert.equal(checkNewEntrance(id,index,wrong[index]),false,index);
  }
- const tree={root:'Ａ',nodes:{Ａ:['Ｂ','Ｃ'],Ｂ:['Ｄ',null],Ｃ:[null,null],Ｄ:[null,null]}};
+ const tree={root:'A',nodes:{A:['B','C'],B:['D',null],C:[null,null],D:[null,null]}};
  assert.equal(newEntrances[id].scenarios[5].choices[1],traversalOrder(tree,'post').join('、'));
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,1)},{[id]:[2]}),true);
 });

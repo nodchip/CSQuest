@@ -7,9 +7,28 @@ import {runGateLedgerPolicy} from '../src/gate-ledger-policy.js';
 import {runHarborBoardTrial,runHarborFormatTrial} from '../src/harbor-board-trial.js';
 import {runWorkshopBuildTrial,runWorkshopDebuggerTrial} from '../src/workshop-build-trial.js';
 import {runWorkshopContractTrial} from '../src/workshop-contract-trial.js';
+import {workshopFunctionCards} from '../src/workshop-function-trial.js';
 import {runWorkshopBoundaryTests,runWorkshopStateTests} from '../src/workshop-gate-tests.js';
 
 const discouragedLogText=/。期待は|期待値[:：]|確認結果[:：].*不一致|\bNaN\b/u;
+
+test('quest headings and introductions follow the game’s Japanese notation',()=>{
+ const fields=['title','goal','intro','briefing','resultTitle','resultThanks'];
+ for(const [id,quest] of Object.entries(newEntrances)){
+  for(const field of fields){
+   assert.doesNotMatch(quest[field]??'',/[０-９Ａ-Ｚａ-ｚ]|。{2,}|揃え|片付け/u,`${id}.${field}`);
+  }
+ }
+});
+
+test('the oil-counting instructions use the same names as the two entry fields',()=>{
+ const quest=newEntrances['workshop-functions'];
+ assert.match(quest.scenarios[0].prompt,/「必要な本数」.*「今ある本数」/);
+ assert.match(quest.scenarios[1].hint,/必要な本数から、今ある本数を引きます/);
+ assert.match(workshopFunctionCards[1],/必要な本数から、今ある本数を引く/);
+ assert.match(workshopFunctionCards[2],/足りない本数として知らせる/);
+ assert.doesNotMatch(workshopFunctionCards.join('\n'),/必要数|在庫数|差に入れる/);
+});
 
 test('grouped questions assign each option and state how many answers belong in each group',()=>{
  for(const [id,quest] of Object.entries({...fourQuests,...newEntrances})){

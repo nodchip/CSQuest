@@ -8,16 +8,16 @@ export function tryTypeCards(task,slots){
  const a=cards[slots[0]],b=cards[slots[1]];
  if(!a||(task.kind!=='gate'&&!b))return {ok:false,reason:'必要な欄に札を入れましょう。'};
  if(task.kind==='add'){
-  if(a.type!=='number'||b.type!=='number')return {ok:false,reason:'足す道具の二つの口には、どちらも数札が必要です。'};
-  const value=a.value+b.value;return {ok:value===task.target,reason:`足した結果は数${value}です。目標の数を確かめましょう。`,value};
+  if(a.type!=='number'||b.type!=='number')return {ok:false,reason:'足し算には数札が2枚必要です。'};
+  const value=a.value+b.value;return {ok:value===task.target,reason:`足すと${value}です。${task.target}になる数札を入れてください。`,value};
  }
  if(task.kind==='gate'){
-  if(a.type!=='boolean')return {ok:false,reason:'門には「はい」か「いいえ」の真偽札が必要です。'};
+  if(a.type!=='boolean')return {ok:false,reason:'門には「はい」か「いいえ」と書いた合図の札を入れてください。'};
   return {ok:a.value===task.target,reason:`門は${a.value?'開き':'閉じ'}ました。目標を確かめましょう。`,value:a.value};
  }
  if(task.kind==='record'){
-  if(a.type!=='number'||b.type!=='boolean')return {ok:false,reason:'水位の欄は数札、合図の欄は真偽札です。'};
-  return {ok:a.value===task.target.level&&b.value===task.target.signal,reason:'型は合っています。水位と合図の値も目標と比べましょう。',value:{level:a.value,signal:b.value}};
+  if(a.type!=='number'||b.type!=='boolean')return {ok:false,reason:'水位の欄には数札を、合図の欄には合図の札を入れてください。'};
+  return {ok:a.value===task.target.level&&b.value===task.target.signal,reason:'札の種類は合っています。書いてある水位と合図を、目標と比べてください。',value:{level:a.value,signal:b.value}};
  }
  return {ok:false,reason:'道具を確かめましょう。'};
 }

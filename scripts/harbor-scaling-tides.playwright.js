@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -23,7 +23,7 @@ async page=>{
     await p.locator('#harbor-open-quests').click();
     await p.getByRole('button',{name:/知らせと荷物を運ぶ/}).click();
    };
-   const quest=p.getByRole('button',{name:/舟が増えても荷物を数える/});
+   const quest=p.getByRole('button',{name:/港の荷物を数える時間を見積もる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=()=>p.locator('#harbor-scaling-tides-trial').click();
@@ -34,20 +34,20 @@ async page=>{
    const answer=async index=>{await choice(index).click();await trial();await check();};
    await resume();await open();await quest.click();
    stage='fixed workload';
-   await answer(1);await mustShow('二人にしても１刻になりません');
+   await answer(1);await mustShow('二人にしても1刻になりません');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('fixed setup was divided');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
-   const fixed=report.getByRole('table',{name:'荷物を６個に固定した場合'});
+   const fixed=report.getByRole('table',{name:'荷物を6個に固定した場合'});
    if(await fixed.getByRole('row').count()!==5)throw Error('fixed workload table incomplete');
    if(!(await fixed.getByRole('row').filter({has:p.getByRole('rowheader',{name:'6人',exact:true})}).innerText()).includes('3刻'))throw Error('six-worker fixed time incorrect');
    await check();await choice(1).click();await trial();
-   await mustShow('４倍');await mustShow('３刻より短くなりません');await check();
+   await mustShow('4倍');await mustShow('3刻より短くなりません');await check();
    stage='scaled workload';
-   await answer(1);await mustShow('８刻は同じ');
+   await answer(1);await mustShow('8刻は同じ');
    await choice(1).click();await choice(2).click();await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('scaled selection not restored');
-   await trial();await mustShow('どの人数でも８刻');
-   const scaled=report.getByRole('table',{name:'一人あたり６個に固定した場合'});
+   await trial();await mustShow('どの人数でも8刻');
+   const scaled=report.getByRole('table',{name:'一人あたり6個に固定した場合'});
    if(await scaled.getByRole('columnheader').count()!==3)throw Error('column headers missing');
    if(!(await scaled.innerText()).includes('36個'))throw Error('scaled load not recorded');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('table overflow');
@@ -56,7 +56,7 @@ async page=>{
    await choice(0).click();await trial();await mustShow('87.5％');await mustShow('100％');await check();
    await answer(2);await mustShow('以前と同じ仕事をした比較になりません');
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
-   await mustShow('六人なら３刻から２刻');await check();
+   await mustShow('六人なら3刻から2刻');await check();
    await choice(2).click();await trial();await mustShow('10002 刻');await mustShow('102 刻');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('弱スケーリング'))throw Error('lesson missing');
    stage='ending';

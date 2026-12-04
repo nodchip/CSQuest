@@ -12,8 +12,11 @@ header{flex-wrap:wrap;align-items:center;gap:.3rem .75rem}
 .adventure-identity > span { white-space:nowrap; }
 .header-actions {
   display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
   gap:.15rem;
   margin-inline-start:auto;
+  min-inline-size:0;
 }
 .header-actions > button {
   width:auto;

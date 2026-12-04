@@ -20,7 +20,7 @@ test('分担できる準備と時間の概算を、従来の計画と比較す�
  assert.deepEqual([1,2,3,6].map(people=>scalingCase(6,people,true).preparation),[2,1,1,1]);
  assert.deepEqual([1,2,3,6].map(people=>scalingCase(6,people,true).elapsed),[8,4,3,2]);
  assert.deepEqual([6,600].map(people=>scalingCase(60000,people).elapsed),[10002,102]);
- assert.match(harborScalingTrials.limit.run([1]).lines.join(' '),/４倍.*３刻/);
+ assert.match(harborScalingTrials.limit.run([1]).lines.join(' '),/4倍.*3刻/);
  assert.match(harborScalingTrials.estimate.run([2]).lines.join(' '),/10002 刻.*102 刻/);
 });
 

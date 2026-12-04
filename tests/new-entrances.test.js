@@ -138,10 +138,10 @@ test('TCP performance compares recovery, delay, curve growth and measured result
   assert.equal(checkNewEntrance(id,index,answer),true);
   assert.equal(checkNewEntrance(id,index,wrong[index]),false);
  }
- assert.match(quest.scenarios[1].hint,/９通で高速回復.*６通にします/);
+ assert.match(quest.scenarios[1].hint,/9通で高速回復.*6通にします/);
  const queued=(12/0.1-12/0.15)*0.1;
  assert.equal(queued,4);
- assert.match(quest.scenarios[3].prompt,/４通で、枠を減らす基準の３通/);
+ assert.match(quest.scenarios[3].prompt,/4通で、枠を減らす基準の3通/);
  const targets=[-2,-1,0,1,2].map(offset=>(12+0.4*offset**3).toFixed(1)).join(' → ');
  assert.ok(quest.scenarios[4].prompt.includes(targets));
  assert.equal(checkNewEntrance(id,5,[2,0]),true);
