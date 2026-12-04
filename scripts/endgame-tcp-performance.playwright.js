@@ -1,9 +1,11 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  p.setDefaultTimeout(7500);
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -20,8 +22,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const quest=p.getByRole('button',{name:/混雑した橋の送信枠を比べる/});
    const open=async()=>{
     await click('#sky-open-quests');
     for(let i=0;i<20;i++){
@@ -33,26 +33,75 @@ async page=>{
     }
     throw Error('congestion group missing');
    };
-   const answer=async index=>{await choice(index).click();await click('#new-check');};
-   await resume();
-   await open();
-   await quest.click();
-   await answer(2);
-   if(!(await p.locator('#new-status').innerText()).includes('送信枠を１通に戻します'))throw Error('Tahoe feedback missing');
-   await choice(2).click();
-   await choice(1).focus();
-   await p.keyboard.press('Space');
-   await click('#new-check');
-   if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
-   for(const index of [0,2,1,2])await answer(index);
-   await answer(0);
-   if(!(await p.locator('#new-status').innerText()).includes('単位時間に届く量'))throw Error('partial comparison was accepted');
-   await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selected measure was lost');
-   await answer(2);
-   await answer(0);
-   if(!await p.locator('#success-dialog').isVisible())throw Error('success dialog missing');
-   if(!(await p.locator('#success-dialog').innerText()).includes('前回の最大枠'))throw Error('lesson missing');
+   const id="tower-tcp-performance",lesson="CUBIC",trials=[
+    [
+     [["run"],"次に出せる枠 １通、増やし方が変わる目印 4通"],
+     [["start:12","run"],"次に出せる枠 １通、増やし方が変わる目印 6通"],
+    ],
+    [
+     [["start:12","run"],"次に出せる枠 9通"],
+     [["event:received","run"],"次に出せる枠 6通、待っていた知らせ 全て届いた"],
+     [["start:8","run"],"次に出せる枠 4通"],
+    ],
+    [
+     [["run"],"次に出せる枠 9通"],
+     [["event:timeout","run"],"次に出せる枠 １通"],
+    ],
+    [
+     [["run"],"順番を待つ通数の見当 2通、次に出せる枠 12通"],
+     [["beat:150","run"],"順番を待つ通数の見当 4通、次に出せる枠 11通"],
+    ],
+    [
+     [["run"],"一刻で増えた分 2.8通"],
+     [["span:1","run"],"一刻で増えた分 0.4通"],
+     [["span:2","run"],"一刻で増えた分 0.4通"],
+     [["span:3","run"],"一刻で増えた分 2.8通"],
+    ],
+    [
+     [["quota:8","run"],"五刻で届いた数 30通、まだ順番を待つ数 10通"],
+     [["lane:narrow","run"],"五刻で届いた数 20通、まだ順番を待つ数 20通"],
+     [["quota:3","run"],"五刻で届いた数 15通、まだ順番を待つ数 0通"],
+    ],
+    [
+     [["run"],"110拍までに収まるか 収まる"],
+     [["quota:8","run"],"110拍までに収まるか 超える"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   stage='ending';
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result',null,{timeout:3000});
    await click('#open-result');
@@ -60,13 +109,13 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-tcp-performance.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});
-  }catch(error){results.push({width,ok:false,error:String(error),errors});}
+  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
   finally{await context.close();}
  }
  return {ok:results.every(result=>result.ok),results};

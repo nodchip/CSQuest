@@ -1,4 +1,6 @@
-# 見通しの変わる通信路を選ぶ
+# 板や山をよけて合図が届く道を探す
+
+空の塔との往復を計算し、山の見通しを替える。見えない合図と灯りの合図で、遮る板と反射の影響を試す。
 
 [CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf#page=201) 印字201頁、NC-Emerging の KA Core トピック4に対応する。物語の結末後、空の中継塔の「宛先と経路を調べる」から開く。
 

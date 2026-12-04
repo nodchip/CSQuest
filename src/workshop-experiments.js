@@ -106,6 +106,11 @@ import {workshopScrollRepairPlay} from './workshop-scroll-repair-play.js';
 import {forgeRecordsPlay} from './forge-records-play.js';
 import {forgeMessengerPlay} from './forge-messenger-play.js';
 import {observatoryFlowerRankingPlay} from './observatory-flower-ranking-play.js';
+import {observatoryWindPlay} from './observatory-wind-play.js';
+import {observatoryLampTrialPlay} from './observatory-lamp-trial-play.js';
+import {observatoryStreamPlay} from './observatory-stream-play.js';
+import {towerSignalPlay} from './tower-signal-play.js';
+import {towerWindowPlay} from './tower-window-play.js';
 import {workshopSlatePlay} from './workshop-slate-play.js';
 import {workshopScrollCostPlay} from './workshop-scroll-cost-play.js';
 import {workshopFormPlay} from './workshop-form-play.js';
@@ -1088,6 +1093,11 @@ const experiments = {
   ...guideStudyPlanPlay,
   ...gardenProjectionPlay,
   ...guideEcoPlay,
+  "observatory-wind-simulation":observatoryWindPlay,
+  "observatory-lamp-test":observatoryLampTrialPlay,
+  "observatory-stream-integrals":observatoryStreamPlay,
+  "tower-propagation-paths":towerSignalPlay,
+  "tower-tcp-performance":towerWindowPlay,
   ...workshopSlatePlay,
   'workshop-execution-plans':workshopScrollCostPlay,
   'workshop-mold-and-mirror':workshopFormPlay,

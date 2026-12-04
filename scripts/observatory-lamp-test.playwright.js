@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,38 +28,64 @@ async page=>{
     }
     throw Error('testing group missing');
    };
-   const quest=p.getByRole('button',{name:/灯りがともる割合の違いを確かめる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-lamp-test-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('test comparison overflow');
-   };
-   const report=p.locator('#observatory-lamp-test-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase+'; got '+await report.innerText());
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-lamp-test",lesson="検出力",trials=[
+    [
+     [["rule:above","run"],"回数が多い場合だけ"],
+     [["rule:both","run"],"外れた回数 0、1、9、10"],
+     [["times:20","run"],"15、16、17、18、19、20"],
+    ],
+    [
+     [["run"],"10.94％"],
+     [["rule:above","run"],"5.47％"],
+     [["rule:exact","run"],"4.39％"],
+    ],
+    [
+     [["run"],"今回の報告 この回数では違いを判断できない"],
+     [["seen:9","run"],"2.15％、今回の報告 違いの手がかりがある"],
+    ],
+    [
+     [["run"],"違いの手がかりが出る割合 24.41％"],
+     [["times:20","run"],"違いの手がかりが出る割合 61.72％"],
+    ],
+    [
+     [["run"],"22.62％、五本全体で５％以下か 超える"],
+     [["rule:bonferroni","run"],"4.90％、五本全体で５％以下か 収まる"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='experiment and p-value';
-   await answer(0);await mustShow('予定回数だけ試すときの誤検出率は適用できません');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('optional stopping advanced');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(0);await mustShow('２回以下');await mustShow('約 10.94％');
-   await choice(0).click();await choice(2).click();await resume();
-   if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('tail selection was not saved');
-   await trial();await check();
-   await answer(1);await mustShow('帰無仮説が正しい場合の試行結果');await mustShow('約 2.15％');
-   await choice(1).click();await answer(0);
-   stage='power and multiple comparisons';
-   await answer(0);await mustShow('24.41％、20回で 61.72％');
-   const table=report.getByRole('table',{name:'同じ基準で観測回数を変える'});
-   if((await table.getByRole('columnheader').allTextContents()).join(',')!=='回数,誤検出,検出力')throw Error('test comparison headings missing');
-   if((await table.getByRole('rowheader').allTextContents()).join(',')!=='10回,20回')throw Error('test comparison rows missing');
-   await choice(0).click();await answer(1);
-   await answer(0);await mustShow('約 22.62％');await mustShow('約 4.90％');
-   await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await trial();await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('検出力'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

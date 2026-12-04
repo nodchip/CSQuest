@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,44 +28,77 @@ async page=>{
     }
     throw Error('stream integral group missing');
    };
-   const quest=p.getByRole('button',{name:/水路を進む小舟の道のりを測る/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-stream-integrals-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('integral exercise overflow');
-   };
-   const report=p.locator('#observatory-stream-integrals-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase+'; got '+await report.innerText());
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-stream-integrals",lesson="積分",trials=[
+    [
+     [["run"],"出発点からのずれ -1.5"],
+     [["side:right","run"],"出発点からのずれ 7.5"],
+     [["side:left","marks:12","run"],"出発点からのずれ 2.25"],
+     [["side:right","run"],"出発点からのずれ 3.75"],
+    ],
+    [
+     [["end:3","run"],"着いた所の目印 3、出発点からのずれ 3"],
+     [["start:5","run"],"着いた所の目印 8、出発点からのずれ 3"],
+     [["end:1","run"],"着いた所の目印 4"],
+    ],
+    [
+     [["run"],"目印からのずれ -1、通った道の長さ 1"],
+     [["end:2","run"],"目印からのずれ 0、通った道の長さ 2"],
+     [["end:3","run"],"目印からのずれ 3、通った道の長さ 5"],
+    ],
+    [
+     [["run"],"一刻あたり進む長さ 3"],
+     [["width:0.5","run"],"一刻あたり進む長さ 2.5"],
+     [["width:0.1","run"],"一刻あたり進む長さ 2.1"],
+    ],
+    [
+     [["run"],"区間 0 から 1、水門が受け取った光の合計 0.8415"],
+     [["start:0.5","run"],"区間 0.25 から 1、水門が受け取った光の合計 0.5941"],
+    ],
+    [
+     [["run"],"帳面から求めた数 1"],
+     [["method:raw","run"],"帳面から求めた数 2.7183"],
+     [["method:multiply","run"],"帳面から求めた数 0.8591"],
+    ],
+    [
+     [["run"],"記録の割合 25％"],
+     [["range:middle","run"],"記録の割合 50％"],
+     [["range:high","run"],"記録の割合 75％"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='signed sums and accumulation';
-   await answer(2);await mustShow('負の値の寄与を残します');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('unsigned area advanced');
-   const table=report.getByRole('table',{name:'分割数と符号付きの近似'});
-   if((await table.getByRole('columnheader').allTextContents()).join(',')!=='分割,左端,右端')throw Error('integral sum headers missing');
-   if((await table.getByRole('rowheader').allTextContents()).join(',')!=='2,6,12')throw Error('interval counts missing');
-   await mustShow('2.25');await mustShow('3.75');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(2);await mustShow('同じ定数 C は消えます');
-   await choice(2).click();await choice(1).click();await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('primitive function selection was not saved');
-   await trial();await check();
-   await answer(0);await mustShow('変位は 3、速度の絶対値を積分した道のりは 5');
-   await choice(0).click();await answer(2);
-   await answer(1);await mustShow('A(2)=0 でも傾きは２');
-   await choice(1).click();await answer(0);
-   stage='integration rules and density';
-   await answer(0);await mustShow('新しい変数の幅にもこの倍率');
-   await choice(0).click();await choice(1).click();await trial();await mustShow('約 0.8415');await check();
-   await answer(1);await mustShow('eᵗ が余分に現れます');
-   await choice(1).click();await answer(2);
-   await answer(1);await mustShow('密度の面積');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('確率は 0.25');await mustShow('2/3 になります');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('不定積分'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();

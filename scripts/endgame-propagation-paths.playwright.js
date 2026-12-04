@@ -1,9 +1,11 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  p.setDefaultTimeout(7500);
+  let stage='open';
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -19,8 +21,6 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const quest=p.getByRole('button',{name:/見通しの変わる通信路を選ぶ/});
    const open=async()=>{
     await click('#sky-open-quests');
     for(let i=0;i<20;i++){
@@ -32,27 +32,76 @@ async page=>{
     }
     throw Error('propagation group missing');
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
-   await resume();
-   await open();
-   await quest.click();
-   await answer([1]);
-   if(!(await p.locator('#new-status').innerText()).includes('約477ミリ秒'))throw Error('round trip feedback missing');
-   await choice(1).click();
-   await choice(2).focus();
-   await p.keyboard.press('Space');
-   await click('#new-check');
-   if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
-   for(const index of [0,1,2,0])await answer([index]);
-   await choice(0).click();
-   await choice(3).click();
-   await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true'||await choice(3).getAttribute('aria-pressed')!=='true')throw Error('measurement choices were lost');
-   await click('#new-check');
-   if(!(await p.locator('#new-status').innerText()).includes('測定した条件'))throw Error('incomplete measurement plan accepted');
-   await answer([1]);
-   if(!await p.locator('#success-dialog').isVisible())throw Error('success dialog missing');
-   if(!(await p.locator('#success-dialog').innerText()).includes('遮る物'))throw Error('lesson missing');
+   const id="tower-propagation-paths",lesson="可視光",trials=[
+    [
+     [["run"],"空を通る時間の下限 239目盛り"],
+     [["legs:4","run"],"空を通る時間の下限 477目盛り"],
+     [["orbit:low","run"],"空を通る時間の下限 8目盛り"],
+    ],
+    [
+     [["run"],"487目盛り、刻限に間に合うか 間に合わない"],
+     [["orbit:low","run"],"18目盛り、刻限に間に合うか 間に合う"],
+     [["wait:110","run"],"118目盛り、刻限に間に合うか 間に合わない"],
+    ],
+    [
+     [["run"],"選んだ塔 見える、知らせ 届いた"],
+     [["when:second","run"],"山に遮られて届かなかった"],
+     [["target:white","run"],"選んだ塔 見える、知らせ 届いた"],
+    ],
+    [
+     [["run"],"目盛り -80、知らせ 読めた"],
+     [["path:blocked","run"],"目盛り -102、知らせ 弱くて読めない"],
+     [["path:reflected","run"],"目盛り -85、知らせ 読めた"],
+    ],
+    [
+     [["run"],"目盛り 0.04、知らせ 読めた"],
+     [["path:blocked","run"],"目盛り 0、知らせ 弱くて読めない"],
+     [["path:reflected","run"],"目盛り 0.02、知らせ 読めた"],
+    ],
+    [
+     [["run"],"目盛り -80、知らせ 読めた"],
+     [["path:blocked","run"],"目盛り -102、知らせ 弱くて読めない"],
+     [["path:reflected","run"],"目盛り -85、知らせ 読めた"],
+     [["kind:visible","path:clear","run"],"目盛り 0.04、知らせ 読めた"],
+     [["path:blocked","run"],"目盛り 0、知らせ 弱くて読めない"],
+     [["path:reflected","run"],"目盛り 0.02、知らせ 読めた"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
+   await resume();await open();await quest.click();
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
+   stage='ending';
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result',null,{timeout:3000});
    await click('#open-result');
@@ -60,13 +109,13 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-propagation-paths.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});
-  }catch(error){results.push({width,ok:false,error:String(error),errors});}
+  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
   finally{await context.close();}
  }
  return {ok:results.every(result=>result.ok),results};

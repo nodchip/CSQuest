@@ -56,11 +56,8 @@ import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-w
 import {inferenceTrials} from './observatory-brightness-inference.js';
 import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
 import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
-import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
-import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integrals.js';
 import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.js';
-import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
 import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
 import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patterns.js';
@@ -6067,36 +6064,18 @@ const operationTrials={
  'msf-mirror-arm-motion':{button:'observatory-mirror-arm-trial',label:'腕を伸ばした瞬間の先端の速度を調べる',success:'ヤコビ行列からどの向きに動けるかを確かめられました',run:mirrorArmTrials.motion.run},
  'msf-mirror-arm-learning':{button:'observatory-mirror-arm-trial',label:'測定記録から二つの係数を調整する',success:'平均二乗誤差を減らす更新を求められました',run:mirrorArmTrials.learning.run},
  'msf-mirror-arm-probability':{button:'observatory-mirror-arm-trial',label:'表示が変わった後の確率を求める',success:'累積の確率を変換し微分から密度を求められました',run:mirrorArmTrials.probability.run},
- 'msf-wind-simulation-initial':{button:'observatory-wind-simulation-trial',label:'初めの値から一歩進める',success:'変化率と初期値から更新を始められました',run:windSimulationTrials.initial.run},
- 'msf-wind-simulation-quadrature':{button:'observatory-wind-simulation-trial',label:'積み上げを分割ごとに求める',success:'積分を前進オイラー法で近似できました',run:windSimulationTrials.quadrature.run,draw:drawWindSimulationTable},
- 'msf-wind-simulation-cooling':{button:'observatory-wind-simulation-trial',label:'二つの刻みで冷える灯りを試す',success:'刻みで数値が不安定になる理由を確かめられました',run:windSimulationTrials.cooling.run},
- 'msf-wind-simulation-rotation':{button:'observatory-wind-simulation-trial',label:'二つの座標を同時に更新する',success:'連立した変化率から二つの座標を近似できました',run:windSimulationTrials.rotation.run},
- 'msf-wind-simulation-sampling':{button:'observatory-wind-simulation-trial',label:'二組のくじで積分を見積もる',success:'無作為な測定点で積分を近似できました',run:windSimulationTrials.sampling.run,draw:drawWindSimulationTable},
- 'msf-wind-simulation-uncertainty':{button:'observatory-wind-simulation-trial',label:'測る数とばらつきを比べる',success:'測定点の数と典型的な誤差を結びつけられました',run:windSimulationTrials.uncertainty.run},
  'msf-taylor-lamp-coefficients':{button:'observatory-taylor-lamps-trial',label:'中心で値と導関数を合わせる',success:'次数ごとの係数を求められました',run:taylorLampTrials.coefficients.run},
  'msf-taylor-lamp-exponential':{button:'observatory-taylor-lamps-trial',label:'小さい次数から近似を比べる',success:'指数関数の近似を３次まで作れました',run:taylorLampTrials.exponential.run,draw:drawTaylorComparison},
  'msf-taylor-lamp-remainder':{button:'observatory-taylor-lamps-trial',label:'中心からの距離と誤差を調べる',success:'近似値から外れる量の上限を求められました',run:taylorLampTrials.remainder.run},
  'msf-taylor-lamp-sine':{button:'observatory-taylor-lamps-trial',label:'正弦の係数と近似を比べる',success:'正弦の近似に残る項と符号を確かめられました',run:taylorLampTrials.sine.run,draw:drawTaylorComparison},
  'msf-taylor-lamp-centered':{button:'observatory-taylor-lamps-trial',label:'近い中心に置き直す',success:'中心を変えて近くの値を見積もれました',run:taylorLampTrials.centered.run},
  'msf-taylor-lamp-radius':{button:'observatory-taylor-lamps-trial',label:'級数が収束する範囲を調べる',success:'関数が定義される範囲と級数が収束する範囲を比べられました',run:taylorLampTrials.radius.run},
- 'msf-stream-integral-sums':{button:'observatory-stream-integrals-trial',label:'分割と長方形の和を比べる',success:'回数を増やしたときの変位の近似を比べられました',run:integralWorkTrials.sums.run,draw:drawIntegralSums},
- 'msf-stream-integral-antiderivatives':{button:'observatory-stream-integrals-trial',label:'区間で積んだ量と原始関数を分ける',success:'定積分の値と原始関数の集まりを区別できました',run:integralWorkTrials.antiderivatives.run},
- 'msf-stream-integral-signed':{button:'observatory-stream-integrals-trial',label:'逆向きと正向きの移動を合わせる',success:'変位と道のりを別々に求められました',run:integralWorkTrials.signed.run},
- 'msf-stream-integral-accumulation':{button:'observatory-stream-integrals-trial',label:'積んだ量が増える速さを調べる',success:'区間で積み上げる関数と瞬間の速度を結びつけられました',run:integralWorkTrials.accumulation.run},
- 'msf-stream-integral-substitution':{button:'observatory-stream-integrals-trial',label:'余弦の中身と上下端を置き換える',success:'置換積分で光の合計を求められました',run:integralWorkTrials.substitution.run},
- 'msf-stream-integral-parts':{button:'observatory-stream-integrals-trial',label:'積の微分から原始関数を作る',success:'部分積分で灯りの合計を求められました',run:integralWorkTrials.parts.run},
- 'msf-stream-integral-density':{button:'observatory-stream-integrals-trial',label:'密度を区間で積み上げる',success:'雨の強さが範囲に収まる確率を求められました',run:integralWorkTrials.density.run},
  'msf-pulse-rate-derive':{button:'observatory-pulse-rates-trial',label:'差商を順番に変形する',success:'どの時刻にも使える導関数を求められました',run:pulseRateTrials.derive.run},
  'msf-pulse-rate-graph':{button:'observatory-pulse-rates-trial',label:'二つの時刻の傾きを測る',success:'位置と変化率を別の関数として読めました',run:pulseRateTrials.graph.run},
  'msf-pulse-rate-corner':{button:'observatory-pulse-rates-trial',label:'折り返す点の両側を調べる',success:'折り返す点で導関数が存在しない理由を確かめられました',run:pulseRateTrials.corner.run},
  'msf-pulse-rate-product':{button:'observatory-pulse-rates-trial',label:'積と和の変化を計算する',success:'和と積の規則で明るさの変化を求められました',run:pulseRateTrials.product.run},
  'msf-pulse-rate-quotient':{button:'observatory-pulse-rates-trial',label:'商の変化を計算する',success:'商の規則を使える範囲と変化率を確かめられました',run:pulseRateTrials.quotient.run},
  'msf-pulse-rate-motion':{button:'observatory-pulse-rates-trial',label:'速度と加速度を確かめる',success:'組み合わせた式から速度と加速度を求められました',run:pulseRateTrials.motion.run},
- 'msf-lamp-test-plan':{button:'observatory-lamp-test-trial',label:'試す回数と判定の基準を決める',success:'観測を始める前に判定の基準を決められました',run:lampTestTrials.plan.run},
- 'msf-lamp-test-tails':{button:'observatory-lamp-test-trial',label:'両側の結果を数える',success:'両側の p 値を確かめられました',run:lampTestTrials.tails.run},
- 'msf-lamp-test-check':{button:'observatory-lamp-test-trial',label:'５％の基準で二つの例を比べる',success:'棄却した結果と棄却しない結果の意味を区別できました',run:lampTestTrials.check.run},
- 'msf-lamp-test-power':{button:'observatory-lamp-test-trial',label:'誤検出と検出力を計算する',success:'観測回数で違いの見つけやすさが変わることを確かめられました',run:lampTestTrials.power.run,draw:drawLampTestComparison},
- 'msf-lamp-test-many':{button:'observatory-lamp-test-trial',label:'五つの検定へ基準を配る',success:'検定を重ねたときの誤検出を抑えられました',run:lampTestTrials.many.run},
  'msf-sample-design':{button:'observatory-sample-plans-trial',label:'二つの区域から日を選ぶ',success:'尾根と谷の両方から記録を集められました',run:samplePlanTrials.design.run},
  'msf-sample-weights':{button:'observatory-sample-plans-trial',label:'区域の大きさに合わせて集計する',success:'母集団での区域の割合を使って推定できました',run:samplePlanTrials.weights.run,draw:drawSamplingCounts},
  'msf-sample-adequacy':{button:'observatory-sample-plans-trial',label:'重複と取りこぼしを調べる',success:'件数と標本の選び方を確かめられました',run:samplePlanTrials.adequacy.run},

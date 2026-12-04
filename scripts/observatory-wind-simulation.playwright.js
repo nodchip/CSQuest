@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -28,43 +28,73 @@ async page=>{
     }
     throw Error('wind simulation group missing');
    };
-   const quest=p.getByRole('button',{name:/風に乗る灯りの行き先を予測する/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#observatory-wind-simulation-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('wind simulation overflow');
-   };
-   const report=p.locator('#observatory-wind-simulation-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase+'; got '+await report.innerText());
-   };
-   const answer=async index=>{await choice(index).click();await trial();await check();};
+   const id="observatory-wind-simulation",lesson="オイラー法",trials=[
+    [
+     [["run"],"半刻ごとの計算 1 → -0.5 → 0.25"],
+     [["start:2","run"],"半刻ごとの計算 2 → -1 → 0.5"],
+    ],
+    [
+     [["steps:2","run"],"0 → 0 → 0.125"],
+     [["steps:4","run"],"0.2188"],
+     [["steps:8","run"],"0.2734"],
+    ],
+    [
+     [["run"],"1 → -2"],
+     [["steps:2","run"],"1 → -0.5 → 0.25"],
+     [["steps:4","run"],"負の明るさ 生じなかった"],
+    ],
+    [
+     [["steps:2","run"],"横 0.75、高さ 1"],
+     [["steps:4","run"],"中心から離れた距離 1.1289"],
+     [["steps:8","run"],"中心から離れた距離 1.064"],
+    ],
+    [
+     [["run"],"見積もった風の量 0.4938"],
+     [["team:blue","run"],"見積もった風の量 0.2123"],
+     [["samples:16","run"],"見積もった風の量 0.2996"],
+    ],
+    [
+     [["samples:16","run"],"ばらつきの目安 0.0745"],
+     [["samples:64","run"],"ばらつきの目安 0.0373"],
+     [["team:blue","samples:16","run"],"見積もった風の量 0.2996"],
+     [["samples:64","run"],"見積もった風の量 0.3832"],
+    ],
+   ];
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]');
+   const quest=p.locator('[data-board-quest="'+id+'"]');
+   const status=p.locator('#experiment-status');
+   const next=p.locator('#experiment-next');
+   const advance=p.locator('#new-check');
    await resume();await open();await quest.click();
-   stage='initial values and Euler updates';
-   await answer(0);await mustShow('その後の値も異なります');
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('missing initial value advanced');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
-   await answer(2);await mustShow('各区間の始めの値');await mustShow('0.21875');await mustShow('0.2734375');
-   const sums=report.getByRole('table',{name:'時刻１までの積み上げ'});
-   if((await sums.getByRole('columnheader').allTextContents()).join(',')!=='分割,近似')throw Error('Euler sum headers missing');
-   await choice(2).click();await choice(0).click();await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('Euler integration was not saved');
-   await trial();await check();
-   await answer(1);await mustShow('負の値は近似');await mustShow('なら -2');
-   await choice(1).click();await answer(2);
-   await answer(0);await mustShow('同じ時刻の位置');await mustShow('距離 1.25');
-   await choice(0).click();await answer(1);
-   stage='sampling and uncertainty';
-   await answer(1);await mustShow('標本数で割って平均');
-   const monte=report.getByRole('table',{name:'疑似乱数で見積もった積分'});
-   if((await monte.getByRole('columnheader').allTextContents()).join(',')!=='回数,組１,組２')throw Error('simulation headers missing');
-   await mustShow('0.34572');await mustShow('0.293307');
-   await choice(1).click();await answer(0);
-   await answer(1);await mustShow('偶然に最初の標本');
-   await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('4/45');await mustShow('16点から64点');await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('モンテカルロ積分'))throw Error('lesson missing');
+   stage='compare conditions';
+   await act('run').waitFor();
+   if(await advance.count())throw Error('untried scene can advance');
+   await next.locator('summary').focus();await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await act(action).focus();
+       await p.keyboard.press('Space');
+      }else await act(action).click();
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected);
+     if(i===3&&!await p.locator('#experiment-picture canvas').isVisible())throw Error('wind path was not drawn');
+     if(j===0&&await advance.count())throw Error('scene advanced after one trial');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed during a trial');
+      const remaining=await next.locator('li').allTextContents();
+      await resume();await act('run').waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('lost the saved trial');
+      if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('completed trials still listed');
+    await advance.click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
