@@ -5,6 +5,8 @@ import {climaxSteps} from '../src/story-climax.js';
 import {getWorkshopExperiment} from '../src/workshop-experiments.js';
 import {fourQuests} from '../src/four-regions.js';
 import {levels,runScenarios} from '../src/engine.js';
+import {forgeStationQuests,forgeStationReplay} from '../src/forge-station.js';
+import {towerGateQuests,towerGateReplay} from '../src/tower-gate.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
 import {experimentReviewReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
@@ -174,4 +176,18 @@ test('ノノの説明は、道ごとの向きと実際に進んだ距離を使�
  const failure=pathReview(runScenarios(level,['forward','forward']),'灯り');
  assert.match(failure,/曲がり道.*壁に向かって進もうとして/u);
  assert.doesNotMatch(failure,/まっすぐな道/u);
+});
+
+test('中継塔、関所、鍛冶街と駅の操作は、実際に足りない条件を説明する',()=>{
+ for(const [id,quest] of Object.entries({...towerGateQuests,...forgeStationQuests}))assert.ok(quest.reason?.trim(),id);
+ assert.throws(()=>towerGateReplay('tower-forward',['A:east']),/知らせA.*風の港町.*西の中継所/u);
+ assert.throws(()=>towerGateReplay('tower-packets',['2']),/2番.*1番.*抜けます/u);
+ assert.throws(()=>towerGateReplay('tower-retry',['send','send']),/まだ届く途中/u);
+ assert.throws(()=>towerGateReplay('gate-integrity',['spot:0','restore']),/東の橋.*控えでも同じ/u);
+ assert.throws(()=>forgeStationReplay('forge-bits',['toggle:0','check']),/4です。目標の5より1足りません/u);
+ assert.throws(()=>forgeStationReplay('forge-cpu',['fetch','execute']),/何をするかはまだ読み解いていません/u);
+ assert.throws(()=>forgeStationReplay('forge-cache',['cache','cache']),/注文はB.*棚にあるのはA/u);
+ assert.throws(()=>forgeStationReplay('station-fcfs',['A']),/荷物A.*9時20分.*荷物B.*9時/u);
+ assert.throws(()=>forgeStationReplay('station-lock',['take:A','take:B']),/Aが使っています.*Bは返されてから/u);
+ assert.throws(()=>forgeStationReplay('station-memory',['slot:0','slot:2','place']),/間にすき間/u);
 });

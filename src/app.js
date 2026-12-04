@@ -2791,7 +2791,7 @@ function towerGateQuest(){
     hint='知らせの中の連絡先とは別に、以前から信頼している名簿を使います。';
   }else if(id==='gate-access'){
     intro='谷の帳面を使う人に、それぞれの仕事に必要な権限を渡したいの。必要以上に広げないように選びましょう。';
-    activity=`<p>ボタンを押すと「開けない → 読む → 読む・書く → 開けない」と切り替わります。全員の仕事を見比べてから確かめましょう。</p><div class="access-list">${accessPeople.map(person=>`<section class="access-row"><h3>${person.name}</h3><p>仕事：${person.need}</p><button data-tg-action="cycle:${person.id}" ${result.done?'disabled':''}>権限：${permissions[result.rights[person.id]]}</button></section>`).join('')}</div><button data-tg-action="check" ${result.done?'disabled':''}>権限を確かめる</button>${result.checked&&!result.done?'<p>仕事に足りない権限、または必要以上の権限がないか見直しましょう。</p>':''}`;
+    activity=`<p>ボタンを押すと「開けない → 読む → 読む・書く → 開けない」と切り替わります。全員の仕事を見比べてから確かめましょう。</p><div class="access-list">${accessPeople.map(person=>`<section class="access-row"><h3>${person.name}</h3><p>仕事：${person.need}</p><button data-tg-action="cycle:${person.id}" ${result.done?'disabled':''}>権限：${permissions[result.rights[person.id]]}</button></section>`).join('')}</div><button data-tg-action="check" ${result.done?'disabled':''}>権限を確かめる</button>`;
     hint='読むだけの人に書く権限は不要です。仕事のない旅人には権限を渡しません。';
   }else{
     intro='届いた道しるべの記録が、谷に保管していた控えと違うみたい。違う箇所を見つけて直しましょう。';
@@ -2799,7 +2799,43 @@ function towerGateQuest(){
     hint='「場所」「灯りの色」「時刻」を左から一つずつ比べます。';
   }
   app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="tg-status" role="status" tabindex="-1">${result.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='tower'?'中継塔':'関所'}へ戻る</button></div>`,after:`${result.done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"tg-success",title:`${q.title}`,lesson:towerGateQuestLessons[id],body:`<p>${speaker==='alto'?'アルト':'シノ'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
-  app.querySelectorAll('[data-tg-action]').forEach(b=>b.onclick=()=>{const next=[...history,b.dataset.tgAction];try{towerGateReplay(id,next);}catch(e){app.querySelector('#tg-status').textContent=e.message;app.querySelector('#tg-status').focus({preventScroll:true});return;}state.towerGateDrafts[id]=next;recordQuestProgress();towerGateQuest();if(towerGateReplay(id,next).done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#tg-status').focus({preventScroll:true});});
+  const status=app.querySelector('#tg-status');
+  const sendingAnother=id==='tower-forward'&&result.index<forwarding.length-1;
+  if(sendingAnother)status.insertAdjacentHTML('afterend',taskReviewMarkup(false));
+  if(result.done){
+   status.textContent=q.reason;
+   status.classList.add('task-review');
+   app.querySelector('#open-result').setAttribute('aria-describedby',status.id);
+  }else if(id==='gate-access'&&result.checked){
+   const messages=accessPeople.flatMap(({id,name,expected})=>{
+    const given=result.rights[id];
+    if(given===expected)return [];
+    if(expected===0)return [`${name}は帳面を使う仕事がありません。この権限を渡すと、仕事に関係のない記録を${given===1?'読めます':'変更できます'}。`];
+    if(given===0)return [`${name}は帳面を開けないため、仕事で必要な情報を読めません。`];
+    if(given===1)return [`${name}は記録を読めますが、仕事で必要な訂正ができません。`];
+    return [`${name}は知らせを読むだけで仕事ができます。書く権限まで渡すと、配達に必要のない変更もできます。`];
+   });
+   status.textContent=messages.join(' ');
+  }
+  const buttons=app.querySelectorAll('[data-tg-action]');
+  buttons.forEach(button=>button.onclick=()=>{
+   const historyAfter=[...history,button.dataset.tgAction];
+   let next;
+   try{next=towerGateReplay(id,historyAfter);}catch(e){
+    status.textContent=e.message;status.focus({preventScroll:true});return;
+   }
+   const advance=()=>{
+    state.towerGateDrafts[id]=historyAfter;recordQuestProgress();towerGateQuest();
+    if(next.done)app.querySelector('#open-result').focus();
+    else app.querySelector('#tg-status').focus({preventScroll:true});
+   };
+   if(sendingAnother){
+    const {id:notice,destination,next:direction}=forwarding[result.index];
+    for(const control of buttons)control.disabled=true;
+    status.textContent='';
+    showTaskReview(`正解。行き先表では${destination}への道は${direction==='east'?'東':'西'}につながるので、知らせ${notice}をその中継所へ送りました。`,advance);
+   }else advance();
+  });
   app.querySelector('#undo').onclick=()=>{state.towerGateDrafts[id]=history.slice(0,-1);recordQuestProgress();towerGateQuest();app.querySelector('#tg-status').focus({preventScroll:true});};
   app.querySelector('#reset').onclick=async()=>{if(!await confirmAdventure('この依頼を最初からやり直しますか？'))return;state.towerGateDrafts[id]=[];recordQuestProgress();towerGateQuest();app.querySelector('#tg-status').focus({preventScroll:true});};
   app.querySelector('#back').onclick=()=>show(q.region==='tower'?'sky':'mist');
@@ -2932,7 +2968,32 @@ function forgeStationQuest(){
   activity=`<p>今置く荷物：<strong>${s.round===0?'大きな荷物（続いた2ます）':s.round===1?'小さな荷物（1ます）':'すべて置きました'}</strong></p><div class="actions">${[1,0,2].map(i=>button('slot:'+i,`${i+1}番：${s.occupied.includes(i)?'使用中':s.selected.includes(i)?'選択中':'空き'}`,s.done||s.occupied.includes(i))).join('')}${button('place','選んだ場所に置く',s.done)}</div>`;hint='選んだますをもう一度押すと選択を外せます。大きな荷物は隣り合う2ますです。';
  }
  app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="fs-status" role="status" tabindex="-1">${s.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='forge'?'鍛冶街':'駅'}へ戻る</button></div>`,after:`${s.done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"fs-success",title:`${q.title}`,lesson:forgeStationQuestLessons[id],body:`<p>${speaker==='akari'?'アカリ':'ハル'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
- app.querySelectorAll('[data-fs-action]').forEach(b=>b.onclick=()=>{const next=[...history,b.dataset.fsAction];try{forgeStationReplay(id,next);}catch(e){app.querySelector('#fs-status').textContent=e.message;app.querySelector('#fs-status').focus({preventScroll:true});return;}state.forgeStationDrafts[id]=next;recordQuestProgress();forgeStationQuest();if(forgeStationReplay(id,next).done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#fs-status').focus({preventScroll:true});});
+ const status=app.querySelector('#fs-status');
+ const checkingFirstNumber=id==='forge-bits'&&s.round===0;
+ if(checkingFirstNumber)status.insertAdjacentHTML('afterend',taskReviewMarkup(false));
+ if(s.done){
+  status.textContent=q.reason;
+  status.classList.add('task-review');
+  app.querySelector('#open-result').setAttribute('aria-describedby',status.id);
+ }
+ const buttons=app.querySelectorAll('[data-fs-action]');
+ buttons.forEach(button=>button.onclick=()=>{
+  const action=button.dataset.fsAction,historyAfter=[...history,action];
+  let next;
+  try{next=forgeStationReplay(id,historyAfter);}catch(e){
+   status.textContent=e.message;status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   state.forgeStationDrafts[id]=historyAfter;recordQuestProgress();forgeStationQuest();
+   if(next.done)app.querySelector('#open-result').focus();
+   else app.querySelector('#fs-status').focus({preventScroll:true});
+  };
+  if(checkingFirstNumber&&action==='check'){
+   for(const control of buttons)control.disabled=true;
+   status.textContent='';
+   showTaskReview('正解。4と1の灯りが点いています。点いた灯りだけを足すと4＋1で5になります。',advance);
+  }else advance();
+ });
  app.querySelector('#undo').onclick=()=>{state.forgeStationDrafts[id]=history.slice(0,-1);recordQuestProgress();forgeStationQuest();app.querySelector('#fs-status').focus({preventScroll:true});};app.querySelector('#reset').onclick=async()=>{if(!await confirmAdventure('この依頼を最初からやり直しますか？'))return;state.forgeStationDrafts[id]=[];recordQuestProgress();forgeStationQuest();app.querySelector('#fs-status').focus({preventScroll:true});};app.querySelector('#back').onclick=()=>show(q.region);
  const dialog=app.querySelector('#success-dialog');if(dialog){let reviewing=false;app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>{reviewing=true;dialog.close();};app.querySelector('#finish').onclick=()=>{dialog.close();markQuestComplete(id);show('forge-station-result');};dialog.addEventListener('close',()=>{if(!app.contains(dialog))return;if(reviewing){reviewing=false;app.querySelector('#fs-status').focus({preventScroll:true});}else app.querySelector('#open-result')?.focus({preventScroll:true});});}
 }

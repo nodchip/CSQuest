@@ -13,7 +13,8 @@ async page=>{
     if(!await p.locator(s).isVisible())await p.locator('#open-result').click();
    }
    await p.locator(s).click({timeout:10000});await waitForLesson();
-   if(s==='#new-check'||s==='#four-check'||s==='[data-expansion-action="hops"]'||s.startsWith('[data-climax-action=')){
+   if(s==='#new-check'||s==='#four-check'||s==='[data-expansion-action="hops"]'||s==='[data-fs-action="check"]'||
+    s.startsWith('[data-tg-action=')||s.startsWith('[data-climax-action=')){
     const proceed=p.locator('#new-next');
     if(await proceed.isVisible()){
      if(!(await p.locator('#new-reason').innerText()).trim())throw Error('正答の理由が表示されません');
