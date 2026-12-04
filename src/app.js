@@ -3268,11 +3268,38 @@ function transactionLab(kind){
 }
 function energyWindowLab(kind){
  const key={active:'energyActiveHistory',idle:'energyIdleHistory',compare:'energyCompareHistory'}[kind],id=`windmill-energy-${kind}`,title={active:'運転中の電力量を調べる',idle:'待機を含めて調べる',compare:'期限と電力量を合わせて考える'}[kind],history=state[key]??[],p=replayEnergyWindow(kind,history),modes=['short','long'],mode=modes[p.scene],c=energyWindowModes[mode],details=m=>{const r=energyWindowResult(m),x=energyWindowModes[m];return `${x.name}：全体 ${r.total} Wh、完了 ${r.finished} 時間、期限 ${r.withinDeadline?'内':'超過'}。`;},summary=kind==='compare'?modes.filter(m=>p.tried.includes(m)).map(details).join(' '):p.results.map(r=>`${energyWindowModes[r.mode].name}：運転 ${r.active} Wh、待機 ${r.idle} Wh、全体 ${r.total} Wh。`).join(' ');
- let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='compare'?'この例では3時間全体の電力量は同じですが、期限に間に合う設定は一つです。':kind==='idle'?'待機を含めると、両方とも8 Wh になりました。':'運転中だけを見ると4 Wh と6 Wh です。'}</p><button id="energy-window-restart">もう一度試す</button>`;
+ let body='';if(p.done)body=`<p>${summary}</p><button id="energy-window-restart">もう一度試す</button>`;
  else if(kind==='compare')body=`<p>期限は開始から1.5時間。3時間全体の電力量も確かめます。</p><div class="actions"><button data-energy-window-action="try:long">ゆっくりの設定を試す</button><button data-energy-window-action="try:short">速い設定を試す</button></div><p>${summary||'まだ試していません。'}</p>${p.tried.length===2?'<p>期限内に仕事を終え、3時間全体の電力量も確かめた上で、どちらを選びますか？</p><div class="actions"><button data-energy-window-action="answer:long">ゆっくりの設定</button><button data-energy-window-action="answer:short">速い設定</button></div>':'<p>二つの設定を試しましょう。</p>'}`;
  else body=`<p>確認済み：${p.scene} / 2。${c.name}：運転中 ${c.power} W で ${c.hours} 時間。${kind==='idle'?`その後 ${3-c.hours} 時間、2 W で待機します。`:''}</p><p>${kind==='idle'?'運転と待機を合わせた3時間の電力量':'運転中の電力量'}はいくつですか？</p><div class="actions">${[6,4,8,10].map(n=>`<button data-energy-window-action="answer:${n}">${n} Wh</button>`).join('')}</div>`;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('toma','風車の装置を使う時間と電力量を調べよう。')}`,goal:`${kind==='compare'?'期限と3時間の電力量を比べる':kind==='idle'?'運転と待機を含む電力量を調べる':'二つの設定の運転中の電力量を調べる'}`,briefing:`<p>同じ仕事を開始直後から行う模型です。速い設定は4 W で1時間、ゆっくりの設定は3 W で2時間。仕事後も3時間が終わるまで2 W で待機します。電力は各期間で一定、起動や切替えの費用は0です。</p><p>一定の電力なら、電力量（Wh）＝電力（W）×時間（時間）。運転と待機を合わせるときは、それぞれの電力量を足します。</p>`,body:`${body}${summary&&kind!=='compare'?`<p>これまでの結果：${summary}</p>`:''}<p id="energy-window-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'電力と時間、期限を確かめましょう。'}</p>${!p.done?'<button data-energy-window-action="reset">最初から試す</button>':''}<p>これは架空の値です。電力量だけで、電源や製造・廃棄を含む環境への影響全体は分かりません。</p>${warning()}<p><button id="energy-window-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"energy-window-success",title:`${title}`,lesson:"電力量は電力と時間の積の合計です。運転時だけでなく、仕事が済んでからの待機時間も含めて数えると、設定の比較結果が変わることがあります。",body:`<p>${summary}</p>${dialogue('toma','装置の使い方を確かめてくれてありがとう！')}<button id="energy-window-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayEnergyWindow(kind,next);if(!value){const status=app.querySelector('#energy-window-status');status.textContent='運転と待機の電力・時間、期限を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);energyWindowLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#energy-window-status').focus({preventScroll:true});};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('toma','風車の装置を使う時間と電力量を調べよう。')}`,goal:`${kind==='compare'?'期限と3時間の電力量を比べる':kind==='idle'?'運転と待機を含む電力量を調べる':'二つの設定の運転中の電力量を調べる'}`,briefing:`<p>同じ仕事を開始直後から行う模型です。速い設定は4 W で1時間、ゆっくりの設定は3 W で2時間。仕事後も3時間が終わるまで2 W で待機します。電力は各期間で一定、起動や切替えの費用は0です。</p><p>一定の電力なら、電力量（Wh）＝電力（W）×時間（時間）。運転と待機を合わせるときは、それぞれの電力量を足します。</p>`,body:`${body}${summary&&!p.done&&kind!=='compare'?`<p>これまでの結果：${summary}</p>`:''}<p id="energy-window-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'電力と時間、期限を確かめましょう。'}</p>${!p.done?'<button data-energy-window-action="reset">最初から試す</button>':''}<p>これは架空の値です。電力量だけで、電源や製造・廃棄を含む環境への影響全体は分かりません。</p>${warning()}<p><button id="energy-window-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"energy-window-success",title:`${title}`,lesson:"電力量は電力と時間の積の合計です。運転時だけでなく、仕事が済んでからの待機時間も含めて数えると、設定の比較結果が変わることがあります。",body:`<p>${summary}</p>${dialogue('toma','装置の使い方を確かめてくれてありがとう！')}<button id="energy-window-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#energy-window-status');
+ const explain=m=>{
+  const setting=energyWindowModes[m],result=energyWindowResult(m);
+  return kind==='active'?`${setting.name}では、${setting.power} Wで${setting.hours}時間運転するので${result.active} Whです。`:
+   `${setting.power} Wで${setting.hours}時間運転して${result.active} Wh、残り${3-setting.hours}時間は2 Wで待機して${result.idle} Whです。合わせて${result.total} Whになります。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?
+  'どちらも待機を含めると8 Whです。速い設定は1時間で終わって1.5時間の期限内ですが、ゆっくりの設定では2時間かかるので間に合いません。':
+  kind==='active'?'速い設定は1時間で終わるため、使う電力は4 Wでも電力量は4 Whです。ゆっくりの設定は3 Wでも2時間続くので、6 Wh使います。':
+   '速い設定は4 Whで運転を終えますが、その後2時間の待機に4 Whかかります。ゆっくりの設定は運転6 Wh、待機2 Whで、3時間ではどちらも8 Whです。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayEnergyWindow(kind,next);
+  if(!value){
+   status.textContent=kind==='compare'?'ゆっくりの設定では2時間かかり、1.5時間の期限を30分すぎます。使う電力量が同じでも締め切りには間に合いません。':
+    `その電力量では、決められた時間と電力の積が合いません。${explain(mode)}`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);energyWindowLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#energy-window-status').focus({preventScroll:true});
+  };
+  if(kind!=='compare'&&value.scene>p.scene&&!value.done){
+   app.querySelectorAll('[data-energy-window-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:explain(mode),anchor:status,label:'次の場面へ',advance});
+   button.id='energy-window-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-energy-window-action]').forEach(b=>b.onclick=()=>act(b.dataset.energyWindowAction));app.querySelector('#energy-window-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();energyWindowLab(kind);app.querySelector('#energy-window-status').focus({preventScroll:true});});app.querySelector('#energy-window-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#energy-window-back').onclick=()=>show('mid-windmill');
 }
 function utf8MessageLab(kind){
@@ -3291,7 +3318,32 @@ function prefixMessageLab(kind){
  else if(kind==='encode')body=`<p>伝言：${plainMessage}。次の文字：${plainMessage[p.index]??'なし'}。できた符号：${p.output||'まだなし'}。</p><p>次の文字に対応する符号を選びましょう。</p><div class="actions">${['10','0','11'].map(x=>`<button data-prefix-action="code:${x}">${x}</button>`).join('')}</div><button data-prefix-action="check">伝言を確かめる</button>`;
  else body=`<p>伝言：${comparisonMessage}（Aが5回、Bが2回、Cが1回）。固定長はA＝00、B＝01、C＝10、可変長はA＝0、B＝10、C＝11です。</p><div class="actions"><button data-prefix-action="try:variable">可変長を試す</button><button data-prefix-action="try:fixed">固定長を試す</button></div><p>${summary}</p>${p.tried.length===2?'<p>この伝言の本文が短いのはどちらですか？</p><div class="actions"><button data-prefix-action="answer:fixed">固定長</button><button data-prefix-action="answer:variable">可変長</button></div>':'<p>二つの方法を試しましょう。</p>'}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nono','短い印で伝言を届けられるかな？')}`,goal:`${kind==='compare'?'同じ伝言の二つの符号を比べる':kind==='decode'?'印を順番に文字へ戻す':'文字を順番に印へ変える'}`,briefing:`<p>この例の可変長の対応表はA＝0、B＝10、C＝11です。どの符号も別の符号の先頭ではないので、先頭から一致したところで一文字に区切れます。これを接頭符号といいます。</p>`,body:`${body}<p id="prefix-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'対応表と伝言の順番を確かめましょう。'}</p>${!p.done?'<button data-prefix-action="reset">最初から試す</button>':''}<p>ビット数の比較は伝言の本文のみです。符号表や長さを伝える情報は含めていません。伝言によって有利な表は変わります。</p>${warning()}<p><button id="prefix-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"prefix-success",title:`${title}`,lesson:"どの符号も別の符号の先頭部分にならないようにすると、区切りの印を足さなくても先頭から順に復号できます。使う符号表によって同じ伝言の長さは変わります。",body:`<p>${kind==='compare'?summary:kind==='decode'?`復元した文字：${p.output}。`:`できた符号：${p.output}。`}</p>${dialogue('nono','印の伝言を一緒に調べてくれてありがとう！')}<button id="prefix-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayPrefixMessage(kind,next);if(!value){const status=app.querySelector('#prefix-status');status.textContent='対応表と残りの伝言、二つの長さを確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);prefixMessageLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#prefix-status').focus({preventScroll:true});};
+ const status=app.querySelector('#prefix-status');
+ const reasons={
+  decode:'0が見えたらAで区切れます。10はB、11はCで、どの符号も別の符号の先頭ではないので、011100は0・11・10・0に一通りに区切れます。',
+  encode:'A、B、C、Aの順で、表の0、10、11、0をつないだので010110になりました。受け取る人も同じ表を使えば元に戻せます。',
+  compare:`Aは5回出ます。Aを2ビットから1ビットにすると5ビット減り、BとCは2ビットのままなので、本文は${fixed.length}から${variable.length}ビットに短くなります。`,
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayPrefixMessage(kind,next);
+  if(!value){
+   const [step,chosen]=action.split(':');
+   if(kind==='compare')status.textContent=`固定長では8文字がすべて2ビットなので${fixed.length}ビットです。可変長ではAの5文字を1ビットずつにできるので${variable.length}ビットです。`;
+   else if(action==='check')status.textContent=kind==='decode'?`未読の符号「${encodedMessage.slice(p.index)}」が残っています。読み終えてから伝言を確認してください。`:`「${plainMessage.slice(p.index)}」がまだ符号になっていません。`;
+   else if(kind==='decode'){
+    const remaining=encodedMessage.slice(p.index);
+    status.textContent=remaining?`${chosen}の符号は${variableCodes[chosen]}ですが、未読の先頭は${remaining.slice(0,variableCodes[chosen].length)}です。一致する符号を選びます。`:'すべて読み終えました。今の伝言を確かめてください。';
+   }else{
+    const letter=plainMessage[p.index],picked=Object.keys(variableCodes).find(letter=>variableCodes[letter]===chosen);
+    status.textContent=letter?`符号${chosen}は${picked}に対応します。受け手には、次の文字${letter}の代わりに${picked}が届きます。`:'すべての文字を符号にしました。今の伝言を確かめてください。';
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);prefixMessageLab(kind);
+  if(value.done)focusCompletionReview();
+  else app.querySelector('#prefix-status').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-prefix-action]').forEach(b=>b.onclick=()=>act(b.dataset.prefixAction));app.querySelector('#prefix-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();prefixMessageLab(kind);app.querySelector('#prefix-status').focus({preventScroll:true});});app.querySelector('#prefix-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#prefix-back').onclick=()=>show('mid-windmill');
 }
 function scatterLab(kind){
@@ -3302,7 +3354,39 @@ function scatterLab(kind){
  else if(!cards)body=`<p>${p.answers.length?'この図だけで風が回転を変えたと証明できますか？':'二つの観測の組を変えると点の位置はどうなりましたか？'}</p>${p.answers.length?'<div class="actions"><button data-scatter-action="answer:caused">図だけで証明できる</button><button data-scatter-action="answer:no-cause">図だけでは証明できない</button></div>':'<div class="actions"><button data-scatter-action="answer:same">同じ</button><button data-scatter-action="answer:different">異なる</button></div>'}`;
  else {const points=Object.entries(p.placed).map(([id,pos])=>({id,...pos}));body=`<h3>${p.scene+1}組目の観測</h3><p>札：${fmt(cards)}。各組の左が風、右が回転です。</p><p>配置済み：${points.length} / 3。選んだ札：${p.selected??'まだなし'}。</p><div class="actions">${cards.filter(c=>!Object.hasOwn(p.placed,c.id)).map(c=>`<button data-scatter-action="select:${c.id}">札${c.id}を選ぶ</button>`).join('')}</div><p>上ほど縦の数が大きく、右ほど横の数が大きくなります。札を選び、対応する点の位置を押しましょう。</p>${grid(points,true)}<button data-scatter-action="check">この図を確かめる</button><button data-scatter-action="reset">この図をやり直す</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nono','風車の記録を、一緒に図にしよう！')}`,goal:`${kind==='compare'?'二つの観測を図に置いて比べる':'3枚の札を図に置く'}`,briefing:`<p>散布図は、一つの観測にある二つの数を、横と縦の位置に対応させて点で表します。この架空の記録では横が風の強さ、縦が回転の速さです。どちらも模型の1〜3の値です。</p>`,body:`${completed}${body}<p id="scatter-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札と横・縦の位置を確かめましょう。'}</p><p>図の傾向だけでは因果関係は決まりません。この例は3件の架空の観測です。</p>${warning()}<p><button id="scatter-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scatter-success",title:`${title}`,lesson:"散布図は、一組の観測値を二つの軸に対応させて点で表します。点の並びから値の関係を読み取れますが、この図だけで因果関係は決まりません。",body:`<p>${kind==='compare'?'同じ値の集合でも、観測の組によって図が変わります。':'観測の組を点に置きました。'}</p>${dialogue('nono','記録を図にしてくれてありがとう！')}<button id="scatter-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayScatter(kind,next);if(!value){const status=app.querySelector('#scatter-status');status.textContent='札の組、横と縦、図に置いた位置を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);scatterLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#scatter-status').focus({preventScroll:true});};
+ const status=app.querySelector('#scatter-status');
+ const reason={
+  rising:'AからCへ横の値が大きくなるにつれ、縦の値も1、2、3と大きくなります。同じ札の風と回転を一緒に置いたので、両方が増える並びになります。',
+  falling:'AからCへ横の値が大きくなるにつれ、縦の値は3、2、1と小さくなります。風と回転を別々に並べ直さず、同じ札の数を組にして読むと、この傾きが見えます。',
+  compare:'図から分かるのは、観測した三つの組で風と回転の値がどう並んだかです。たとえば風車の向きも同時に変わっていたなら、風だけの影響とは区別できません。',
+ };
+ if(p.done)addInlineCompletionReview(reason[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayScatter(kind,next);
+  if(!value){
+   if(action==='answer:same')status.textContent='1組目のAは横1・縦1、2組目のAは横1・縦3です。縦の値の集合が同じでも、その値と組にする横の値が変わると置くマスが変わります。';
+   else if(action==='answer:caused')status.textContent='この三つの点には、風車の向きや荷の重さをそろえた記録がありません。それらが一緒に変わっていれば、風だけの影響は分けられません。';
+   else if(action==='check')status.textContent=`札を${cards.length}枚置きます。まだ ${cards.filter(card=>!Object.hasOwn(p.placed,card.id)).map(card=>card.id).join('と')} が残っています。`;
+   else if(!p.selected)status.textContent='先に札を1枚選びます。そうすると、どの観測をそのマスに置くか決まります。';
+   else {
+    const [,x,y]=action.split(':'),expected=cards.find(card=>card.id===p.selected);
+    status.textContent=`押したマスは横${x}・縦${y}です。札${expected.id}は風${expected.x}・回転${expected.y}なので、横${expected.x}・縦${expected.y}に置きます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);scatterLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#scatter-status').focus({preventScroll:true});
+  };
+  if(kind==='compare'&&(value.scene>p.scene||action==='answer:different')){
+   const explanation=action==='answer:different'?'横1と組になる縦の値が1から3に変わり、Aは左下から左上へ移りました。横と縦の数を別々に集めると、この違いを見落とします。':
+    p.scene===0?reason.rising:'2組目のAは横1・縦3、Bは横2・縦1、Cは横3・縦2です。1組目とは横と縦の組み合わせが違います。';
+   app.querySelectorAll('[data-scatter-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:explanation,anchor:status,label:'次の場面へ',advance});
+   button.id='scatter-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-scatter-action]').forEach(b=>b.onclick=()=>act(b.dataset.scatterAction));app.querySelector('#scatter-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();scatterLab(kind);app.querySelector('#scatter-status').focus({preventScroll:true});});app.querySelector('#scatter-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#scatter-back').onclick=()=>show('mid-windmill');
 }
 function rleLab(kind){
@@ -3311,7 +3395,48 @@ function rleLab(kind){
  if(kind==='decode')body=`<p>札：${pairs(c.runs)}。左から順に、書かれた色を個数だけ並べます。</p><p>戻した模様：${p.output?list(p.output):'まだなし'}（${p.index} / ${length} 個）。</p><div class="actions"><button data-rle-action="emit:B">青を一つ並べる</button><button data-rle-action="emit:R">赤を一つ並べる</button></div>`;
  else body=`<p>元の模様：${list(c.source)}（${length} 個）。先頭から、同じ色が途切れるまでを一つの札にします。離れている同じ色は別の札です。</p><p>作った札：${pairs(p.runs)}。まとめた数：${p.index} / ${length} 個。</p><label>続く色 <select id="rle-color"><option value="B">青</option><option value="R">赤</option></select></label> <label>連続した個数 <select id="rle-count">${Array.from({length:8},(_,i)=>`<option value="${i+1}">${i+1}個</option>`).join('')}</select></label> <button id="rle-make">この色と個数で札を作る</button>${kind==='compare'&&p.index===length?`<p>元の模様 ${length} ビット。札 ${p.runs.length}組 × 4 ビット = ${p.runs.length*4} ビット。</p><p>札は元の模様と比べてどうなりますか？</p><div class="actions"><button data-rle-action="judge:more">長い</button><button data-rle-action="judge:equal">同じ長さ</button><button data-rle-action="judge:less">短い</button></div><p>長さの確認：${p.judged?'済み':'まだ'}。</p>`:''}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('toma','模様を届けたいんだ。札にまとめたり、元に戻したりしてみよう。')}`,goal:`${kind==='encode'?'二つの模様を続く色ごとの札にする':kind==='decode'?'二つの札から元の模様を戻す':'三つの模様で札の長さを比べる'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>赤や青の印が続く模様を、色と個数を書いた札にまとめます。札を左からたどると、元の模様に戻せます。</p>${kind==='compare'?'<p>送り手と受け手で色と個数の書き方を決めてあります。</p><ul><li>元の模様は、印1個につき1ビットの長さです。</li><li>札は1枚につき4ビットです。色に1ビット、個数に3ビットを使います。</li><li>書き方を伝える添え札は、この比較では数えません。</li></ul><p>札1枚には、同じ色の印を1〜8個までまとめられます。</p>':''}${p.done?'<p>すべての場面を確かめました。</p>':`${body}<button data-rle-action="check" class="primary">${kind==='compare'?'長さを確かめる':'模様を確かめる'}</button>`}<p id="rle-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'模様を確かめましょう。'}</p>${p.done?'<button id="rle-restart">もう一度試す</button>':'<button data-rle-action="reset">この場面を最初から</button>'}${warning()}<p><button id="rle-back">風車の里へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"rle-success",title:`${title}`,lesson:"連長圧縮では、連続する同じ値を値と個数の組で表します。この例は、元の模様を完全に復元できる可逆圧縮です。個数から1を引くと0〜7になり、3ビットで記録できます。同じ値が何度も続けば短くなり、値が頻繁に変わると元より長くなることがあります。",body:`${dialogue('toma','模様を届ける準備ができたよ。ありがとう！')}<button id="rle-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRle(kind,next);if(!value){const status=app.querySelector('#rle-status');status.textContent=kind==='decode'?'札を左から見て、色と個数を順番に確かめましょう。':kind==='compare'&&p.index===length?'札1枚は4ビットです。札の枚数を4倍し、元の模様の長さと比べましょう。':'次の色が何個続くか、途切れるところまで確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);rleLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#rle-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':'模様と札を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#rle-status');
+ const source=kind==='decode'?c.runs.map(([mark,count])=>mark.repeat(count)).join(''):c.source;
+ const roundReason=()=>{
+  if(kind==='decode')return `札に書かれた順に、色をその個数だけ戻すので、${pairs(c.runs)}から${list(source)}ができます。`;
+  if(kind==='encode')return `色が変わるところで札を分けたので、${list(source)}は${pairs(p.runs)}です。離れた同じ色をまとめないので、元の順番を保てます。`;
+  return `元の模様は${length}ビットです。同じ色が続く部分は${p.runs.length}組なので、札では4倍の${p.runs.length*4}ビットになります。`;
+ };
+ if(p.done)addInlineCompletionReview({
+  encode:'色が変わるたびに別の札を作るので、離れた同じ色の間にどの色があったかも分かります。同じ色が続く部分だけは、個数にまとめて運べます。',
+  decode:'各札に色と個数の両方があり、読む順番も残っています。その順に色を足せば、途中の色が何回変わっても元の模様を再現できます。',
+  compare:'8個が同じ色なら札は1枚で4ビットです。4個ずつ二色なら8ビット、毎回色が変わると札が8枚必要で32ビットになるので、元の8ビットより長くなります。',
+ }[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayRle(kind,next);
+  if(!value){
+   const [step,picked,count]=action.split(':');
+   if(action==='check')status.textContent=p.index<length?`まだ${length-p.index}個の印が残っています。最後まで${kind==='decode'?'戻して':'札にして'}から確かめてください。`:'元の模様と札を比べて、短い・同じ・長いのどれかを選んでください。';
+   else if(step==='judge'){
+    const encoded=4*p.runs.length,judgement={more:'長い',equal:'同じ長さ',less:'短い'}[picked];
+    status.textContent=`「${judgement}」を選びましたが、札は1枚4ビットなので${p.runs.length}枚で${encoded}ビットになります。元の${length}ビットと比べてください。`;
+   }
+   else if(p.index===length)status.textContent='すべての印を読み終えました。今の模様を確かめてください。';
+   else if(step==='emit'||picked!==source[p.index])status.textContent=`次の印は${color(source[p.index])}です。ここで${color(picked)}を選ぶと、元の模様と色の順が合いません。`;
+   else {
+    const nextColor=source[p.index];
+    const boundary=[...source.slice(p.index)].findIndex(mark=>mark!==nextColor);
+    const runLength=boundary===-1?length-p.index:boundary;
+    status.textContent=`ここから${color(nextColor)}は${runLength}個続きます。${count}個まとめると、${Number(count)<runLength?'まだ同じ色の印が残ります。':'色が違うところか、模様の終わりを越えてしまいます。'}`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);rleLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#rle-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-rle-action],#rle-make,#rle-count,#rle-color').forEach(control=>control.disabled=true);
+   const button=addInlineQuestReview({reason:roundReason(),anchor:status,label:'次の場面へ',advance});
+   button.id='rle-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-rle-action]').forEach(button=>button.onclick=()=>act(button.dataset.rleAction));app.querySelector('#rle-make')?.addEventListener('click',()=>act(`run:${app.querySelector('#rle-color').value}:${app.querySelector('#rle-count').value}`));app.querySelector('#rle-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();rleLab(kind);app.querySelector('#rle-status').focus({preventScroll:true});});app.querySelector('#rle-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#rle-back').onclick=()=>show('mid-windmill');
 }
 function localSearchLab(kind){
