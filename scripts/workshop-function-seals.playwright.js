@@ -15,7 +15,22 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["2×2＝4","4、8、6","後から書いた太陽","8個"];
+   let reviewed=0, checkedFirstMistake=false;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     const text=await reason.innerText();
+     if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+     reviewed++;
+     await p.keyboard.press('Enter');
+    }else if(!checkedFirstMistake){
+     const text=await p.locator('#new-status').innerText();
+     if(!text.includes("目標より1少なくなります"))throw Error('missing consequence for the first wrong answer: '+text);
+     checkedFirstMistake=true;
+    }
+   };
    const trial=()=>click('#workshop-function-seals-trial');
    const report=p.locator('#workshop-function-seals-trial-results');
    const quest=p.locator('[data-board-quest="workshop-function-seals"]');
@@ -64,6 +79,8 @@ async page=>{
    await choose([0]);await trial();await claim('水辺が8、庭が5','水辺の合計は9 に変わります');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 4'))throw Error('unnecessary setter accepted');
    await choose([0,1]);await trial();await claim('来訪者は基準を変えられません','合計は8 のまま');await check();
+   if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('高階関数'))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

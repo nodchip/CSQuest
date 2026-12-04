@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,22 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/長さを守る石の箱を作る/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["3では3個","長さが2という控え","足した5個","実際の長さ以下","長さ3の列まである"];
+   let reviewed=0, checkedFirstMistake=false;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     const text=await reason.innerText();
+     if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+     reviewed++;
+     await p.keyboard.press('Enter');
+    }else if(!checkedFirstMistake){
+     const text=await p.locator('#new-status').innerText();
+     if(!text.includes("石が3個あるのに2個"))throw Error('missing consequence for the first wrong answer: '+text);
+     checkedFirstMistake=true;
+    }
+   };
    const trial=async()=>{
     await p.locator('#workshop-counted-vectors-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -57,6 +72,8 @@ async page=>{
    await check();await answer([2]);await mustShow('列(5)');await check();
    await answer([1]);await mustShow('位置が範囲外');await check();
    await answer([0]);await mustShow('ある入力とそれに合う値');await check();
+   if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('依存型'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

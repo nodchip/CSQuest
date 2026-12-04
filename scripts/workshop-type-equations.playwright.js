@@ -33,7 +33,22 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/道具が受け渡す札の種類を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["左は入口","右にあるα","有限の長さ","まだ分からない欄"];
+   let reviewed=0, checkedFirstMistake=false;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     const text=await reason.innerText();
+     if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+     reviewed++;
+     await p.keyboard.press('Enter');
+    }else if(!checkedFirstMistake){
+     const text=await p.locator('#new-status').innerText();
+     if(!text.includes("受け取るか、灯りの札を返すかが区別できません"))throw Error('missing consequence for the first wrong answer: '+text);
+     checkedFirstMistake=true;
+    }
+   };
    const trial=async()=>{
     await p.locator('#workshop-type-equations-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -56,6 +71,8 @@ async page=>{
    if(await report.getByRole('table',{name:'部品の型を分けて条件を解く'}).getByRole('rowheader').count()!==6)throw Error('unification cases missing');
    await check();await answer([2]);await mustShow('出現検査で拒む');await check();
    await answer([1,2,0]);await mustShow('説明書に返す札の種類を書けます');await check();
+   if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('単一化'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

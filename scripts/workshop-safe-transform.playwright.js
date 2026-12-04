@@ -33,7 +33,22 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/計算の途中で止まる道具を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["0＋1","次の手も答えもない","中身を一手","同じ型だと","一手ごとにその種類を保つ"];
+   let reviewed=0, checkedFirstMistake=false;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     const text=await reason.innerText();
+     if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+     reviewed++;
+     await p.keyboard.press('Enter');
+    }else if(!checkedFirstMistake){
+     const text=await p.locator('#new-status').innerText();
+     if(!text.includes("灯りの印は数ではない"))throw Error('missing consequence for the first wrong answer: '+text);
+     checkedFirstMistake=true;
+    }
+   };
    const trial=async()=>{
     await p.locator('#workshop-safe-transform-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -57,6 +72,8 @@ async page=>{
    await check();await answer([1]);await mustShow('小さな式ごとに同じ確かめ方');await check();
    await answer([0]);await mustShow('式全体の規則を適用し直します');await check();
    await answer([1,2,0]);await mustShow('答えが出たか、次へ進めるか');await check();
+   if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('保存'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
