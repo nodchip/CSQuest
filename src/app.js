@@ -164,8 +164,8 @@ import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOr
 import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
 import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './valley-query-cards.js';
 import {replayListJourney,advanceListJourney} from './endgame-list-journey.js';
-import {replaySharingJourney,advanceSharingJourney} from './endgame-sharing-journey.js';
-import {replayLambdaJourney,advanceLambdaJourney} from './endgame-lambda-journey.js';
+import {replaySharingJourney,advanceSharingJourney,sharingJourneyReason} from './endgame-sharing-journey.js';
+import {replayLambdaJourney,advanceLambdaJourney,lambdaJourneyReason} from './endgame-lambda-journey.js';
 import {replayStreamJourney,advanceStreamJourney} from './endgame-stream-journey.js';
 import {replayClosureJourney,advanceClosureJourney} from './endgame-closure-journey.js';
 import {replaySvdJourney,advanceSvdJourney} from './endgame-svd-journey.js';
@@ -1368,24 +1368,27 @@ function finishInlineQuest(dialog){
  if(panel)panel.dataset.questResult=panel.dataset.questId;
  dialog.close();
 }
-function addInlineCompletionReview(reason,anchor){
- const dialog=app.querySelector('#success-dialog');
- const previous=app.querySelector('#open-result');
+function addInlineQuestReview({reason,anchor,label,advance,button=document.createElement('button')}){
  const review=document.createElement('div'),message=document.createElement('p');
- const open=previous??document.createElement('button');
  review.className='task-review';
  message.id='inline-quest-reason';
  message.textContent=reason;
- open.id='open-result';
- open.classList.add('primary');
- open.textContent='達成の場面を見る';
- open.setAttribute('aria-describedby',message.id);
- open.onclick=()=>showAdventureModal(dialog);
- (previous??anchor).before(review);
- review.append(message,open);
+ button.classList.add('primary');
+ button.textContent=label;
+ button.setAttribute('aria-describedby',message.id);
+ button.onclick=advance;
+ anchor.before(review);
+ review.append(message,button);
+ return button;
 }
-function focusCompletionReview(){
- const open=app.querySelector('#open-result');
+function addInlineCompletionReview(reason,anchor){
+ const dialog=app.querySelector('#success-dialog');
+ const previous=app.querySelector('#open-result');
+ const open=addInlineQuestReview({reason,anchor:previous??anchor,label:'達成の場面を見る',
+  advance:()=>showAdventureModal(dialog),button:previous??undefined});
+ open.id='open-result';
+}
+function focusCompletionReview(open=app.querySelector('#open-result')){
  open.focus({preventScroll:true});
  open.parentElement.scrollIntoView({block:'nearest'});
 }
@@ -3811,7 +3814,16 @@ function sharingJourneyLab(kind){
  const detail={value:'値呼びは道具に入る前に引数を1回計算し、その値を2回使います。',name:'名前呼びは引数を参照するたびに計算し、この例では2回計算します。',need:'必要呼びは最初の参照で1回計算し、その結果を2回目にも使います。'}[kind];
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:dialogue('lira',wording[0]),goal:wording[1],briefing:`<p>足し算の道具は、渡された数を2回足します。試す計算の答えは毎回3です。道具を使い終わるまでに、この3を何回計算するか確かめましょう。</p>`,body:`<p>${wording[2]}</p><p>道具：${t.started?'作業中':'作業前'}。数を使った回数 ${t.uses} 回、3を求めた回数 ${t.calculations} 回、答えの控え ${t.cached?'あり':'なし'}。</p><p>${t.message}</p>${p.done?`<p>結果は6、3を求めたのは ${t.calculations} 回です。${kind==='need'?'先に数を用意する方法でも計算は1回です。使うたびに計算する方法では2回になります。':''}</p><button id="sharingjourney-restart">もう一度試す</button>`:'<div class="actions"><button data-sharingjourney-action="start">足し算を始める</button><button data-sharingjourney-action="use">3を足す</button><button data-sharingjourney-action="return">足し算の答えを見る</button></div><button data-sharingjourney-action="reset">最初から</button>'}<p id="sharingjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'足し算を始め、3を2回足しましょう。'}</p>${warning()}<p><button id="sharingjourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"sharingjourney-success",title:`${titles[kind]}`,lesson:"遅延評価で引数を使うたびに計算する方法と、一度計算した値を再利用する方法があります。同じ結果が出ても、引数を二回使うと計算回数に差が出ます。",body:`<p>結果は6、引数の計算は ${t.calculations} 回です。${detail}</p>${dialogue('lira','道具を調べてくれてありがとう！')}<button id="sharingjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>[...app.querySelectorAll('[data-sharingjourney-action]:not([data-sharingjourney-action="reset"])')].find(b=>advanceSharingJourney(kind,state[key]??[],b.dataset.sharingjourneyAction))??app.querySelector('#sharingjourney-status');
- const act=choice=>{const next=advanceSharingJourney(kind,history,choice),v=next&&replaySharingJourney(kind,next);if(!v){const status=app.querySelector('#sharingjourney-status');status.textContent='足し算を始め、3を2回足してから答えを見ましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);sharingJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#sharingjourney-status');
+ if(p.done)addInlineCompletionReview(sharingJourneyReason(kind,t,'return'),status);
+ const act=choice=>{
+  const next=advanceSharingJourney(kind,history,choice),v=next&&replaySharingJourney(kind,next);
+  if(!v){status.textContent=sharingJourneyReason(kind,t,choice);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  sharingJourneyLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-sharingjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.sharingjourneyAction));app.querySelector('#sharingjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();sharingJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#sharingjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#sharingjourney-status').focus({preventScroll:true});});app.querySelector('#sharingjourney-back').onclick=()=>show('choices');
 }
 function lambdaJourneyLab(kind){
@@ -3822,7 +3834,29 @@ function lambdaJourneyLab(kind){
  const result=kind==='simple'?'x に a を渡すと a です。':kind==='capture'?'内側を z に替え、自由な y を保って λz.y になりました。':'内側の受け口を別の名前にしたので、外から来た y をそのまま使えました。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('lira','外から入れる札と、巻物にある札の名前を見比べましょう。')}`,goal:`${kind==='compare'?'2つの巻物で、名前を変える必要があるか比べる':'札を入れて巻物の式を書き換える'}`,briefing:`<p>λx.E は、x と書いた受け口から札を受け取り、後ろの E の対応する場所に入れる指示です。(λx.E) F なら F の札を入れます。内側に同じ名前の受け口があれば、そこが受け持つ場所はそのままにします。</p><p>(λx.λy.x) y の最後の y は、外から持ってきた札です。内側にも y の受け口があるので、そのまま入れると内側の y と取り違えます。先に内側の受け口に、まだ使っていない z を付けましょう。内側の受け口が受け持つ札があれば、それも同じ名に替えます。</p><p>巻物を読みながら、どの受け口がどの札を受け持つか確かめましょう。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="lambdajourney-restart">もう一度試す</button>`:'<button data-lambdajourney-action="reset">最初から</button>'}<p id="lambdajourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'外から来た札と、内側の受け口が受け持つ札を確かめましょう。'}</p>${warning()}<p><button id="lambdajourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lambdajourney-success",title:`${titles[kind]}`,lesson:"ラムダ計算では、β 簡約で引数を関数本体に代入します。名前の捕捉を避けるには、先に α 変換で束縛された名前を未使用の名前へ付け替え、引数の自由変数を自由なまま保ちます。",body:`<p>${result}</p>${dialogue('lira','巻物を調べてくれてありがとう！')}<button id="lambdajourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-lambdajourney-action]:not(:disabled):not([data-lambdajourney-action="reset"])')??app.querySelector('#lambdajourney-status');
- const act=choice=>{const next=advanceLambdaJourney(kind,history,choice),v=next&&replayLambdaJourney(kind,next);if(!v){const status=app.querySelector('#lambdajourney-status');status.textContent='外から来た札と、内側の受け口が受け持つ札を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);lambdaJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#lambdajourney-status');
+ if(p.done){
+  const last=history.at(-1);
+  addInlineCompletionReview(lambdaJourneyReason(kind,p.index-1,last),status);
+ }
+ const act=choice=>{
+  const next=advanceLambdaJourney(kind,history,choice),v=next&&replayLambdaJourney(kind,next);
+  if(!v){status.textContent=lambdaJourneyReason(kind,p.index,choice);status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);
+   lambdaJourneyLab(kind);
+   if(v.done)focusCompletionReview();
+   else first().focus({preventScroll:true});
+  };
+  if(kind==='capture'&&!v.done&&choice.startsWith('choose:')){
+   app.querySelectorAll('[data-lambdajourney-action^="choose:"]').forEach(button=>button.disabled=true);
+   status.textContent='';
+   const button=addInlineQuestReview({reason:lambdaJourneyReason(kind,p.index,choice),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='lambda-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-lambdajourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.lambdajourneyAction));app.querySelector('#lambdajourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();lambdaJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#lambdajourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#lambdajourney-status').focus({preventScroll:true});});app.querySelector('#lambdajourney-back').onclick=()=>show('choices');
 }
 function streamJourneyLab(kind){

@@ -8,11 +8,39 @@ import {levels,runScenarios} from '../src/engine.js';
 import {forgeStationQuests,forgeStationReplay} from '../src/forge-station.js';
 import {towerGateQuests,towerGateReplay} from '../src/tower-gate.js';
 import {flowerTracePrograms,runFlowers} from '../src/endgame-workshop.js';
+import {lambdaJourneyReason,replayLambdaJourney} from '../src/endgame-lambda-journey.js';
+import {replaySharingJourney,sharingJourneyReason} from '../src/endgame-sharing-journey.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
 import {experimentReviewReason,flowerAttemptReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
 import {looksLikeHeading} from '../scripts/question-design-checks.mjs';
 import {reviewEveryExperiment} from '../scripts/experiment-question-audit.mjs';
+
+test('巻物の式は、選んだ札によって残る受け口と答えを説明する',()=>{
+ const attempts=[['simple',[]],['capture',[]],['capture',['choose:0']]];
+ for(const [kind,history] of attempts){
+  const {index,step}=replayLambdaJourney(kind,history);
+  const reasons=step.choices.map((choice,i)=>{
+   const reason=lambdaJourneyReason(kind,index,`choose:${i}`);
+   assert.ok(reason.length>20);
+   assert.notEqual(reason,choice);
+   return reason;
+  });
+  assert.equal(new Set(reasons).size,step.choices.length);
+ }
+ assert.match(lambdaJourneyReason('capture',1,'choose:1'),/外から持ってきた y/u);
+ assert.match(lambdaJourneyReason('compare',0,'answer:capture'),/別の札を入れたとき/u);
+});
+
+test('足し算の操作は、時点と計算回数に応じて結果を説明する',()=>{
+ for(const kind of ['value','name','need']){
+  const {trial}=replaySharingJourney(kind,['start','use']);
+  assert.match(sharingJourneyReason(kind,trial,'return'),/あと1回/u);
+  const done=replaySharingJourney(kind,['start','use','use','return']).trial;
+  assert.match(sharingJourneyReason(kind,done,'return'),/6/u);
+  assert.equal(done.calculations,kind==='name'?2:1);
+ }
+});
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
  for(const [id,quest] of Object.entries(newEntrances)){
