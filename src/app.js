@@ -182,7 +182,7 @@ import {replayBloomJourney,advanceBloomJourney} from './endgame-bloom-journey.js
 import {replayClockJourney,advanceClockJourney} from './endgame-clock-journey.js';
 import {replayFlashShelves,advanceFlashShelves} from './endgame-flash-shelves.js';
 import {fibExpected} from './fib-tabling.js';
-import {replayFibLantern,advanceFibLantern} from './endgame-fib-lantern.js';
+import {replayFibLantern,advanceFibLantern,fibLanternReason} from './endgame-fib-lantern.js';
 import {replayBayesScrolls,advanceBayesScrolls} from './endgame-bayes-scrolls.js';
 import {replayForkTales,advanceForkTales} from './endgame-fork-tales.js';
 import {replayIpv4Pieces,advanceIpv4Pieces} from './endgame-ipv4-pieces.js';
@@ -441,7 +441,7 @@ import {snapshotCases,mergeCases,releaseCases,releaseReview,replayVersioning} fr
 import {impactCases,questionCases,decisionCases,replayEthics} from './endgame-ethics.js';
 import {thresholds,trainingCases,evaluationCases,selectionCases as supervisedSelectionCases,classify as supervisedClassify,errors as supervisedErrors,replaySupervised} from './endgame-supervised.js';
 import {toolNames,lockCases as deadlockCases,replayDeadlock} from './endgame-deadlock.js';
-import {sumCases,treeCases as recursionTreeCases,repairInputs,productInputs,productExpected,treeDescription,replayRecursion} from './endgame-recursion.js';
+import {sumCases,treeCases as recursionTreeCases,repairInputs,productInputs,productExpected,treeDescription,replayRecursion,recursionAttemptReason,recursionSceneReason} from './endgame-recursion.js';
 import {cacheCases,cachePerformanceQuestions,replayCache} from './endgame-cache.js';
 import {lightCases,toolCases,replayQuantifiers} from './endgame-quantifiers.js';
 import {records as httpRecords,paths as httpPaths,httpCases,uriReview,replayHttp} from './endgame-http.js';
@@ -3913,7 +3913,16 @@ function fibLanternLab(kind){
  else {const f=s.stack.at(-1),phase=f?({enter:'この問いに入った',right:'一つ目の答えを受け取り、二つ目を待つ',sum:'二つの答えを受け取った'})[f.phase]??'子の答えを待つ':'すべての問いを終えた',cache=Object.entries(s.cache).map(([n,v])=>`F(${n})＝${v}`).join('、')||'なし';body=`<p>呼出し ${s.calls}回、記録を使わず基底または分解に入った回数 ${s.computations}、再利用 ${s.hits}回。記録：${cache}。</p><p>${f?`現在 F(${f.n})：${phase}。`:`F(5) の答えは ${s.result} です。`}</p><p>呼出しの重なり：${s.stack.length?s.stack.map(x=>`F(${x.n})`).join(' → '):'なし'}。</p>${s.result===null?`<div class="actions">${Object.entries(labels).map(([a,label])=>`<button data-fiblantern-action="do:${a}">${label}</button>`).join('')}</div>`:!p.done?'<button data-fiblantern-action="check">結果を確かめる</button>':''}`;}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('lira','灯の数を、小さな問いに分けて考えましょう。')}`,goal:`${kind==='compare'?'記録の有無を比べる':'F(5) を求める'}`,briefing:`<p>F(0)=0、F(1)=1。2以上は F(n)=F(n−1)+F(n−2) です。左の問い F(n−1) を先に解き、次に F(n−2) を解き、答えを足します。</p><p>問いに入ったら、記録方式で答えがあれば再利用し、なければ0・1は決まった答えを返し、それ以外は二つの問いに分けます。記録方式では答えを返すときに保存し、各依頼の開始時に記録は空です。これは再帰に記録を加える方式で、下から表を埋める方式とは別です。</p><p>呼出しは最初の F(5)、基底、記録に当たる問いも数えます。「計算」は記録を使わず基底または分解に入る回数で、足し算の回数や実行時間ではありません。この模型だけで一般の性能を保証しません。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="fiblantern-restart">もう一度試す</button>':'<button data-fiblantern-action="reset">最初から</button>'}<p id="fiblantern-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'今の問いと、答えや記録を確かめましょう。'}</p>${warning()}<p><button id="fiblantern-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"fiblantern-success",title:`${titles[kind]}`,lesson:"再帰計算で小さい問題が何度も現れるとき、求めた結果を保存すると再計算を省けます。この保存の仕方をメモ化と呼びます。",body:`<p>${kind==='compare'?'同じ問いの答えを記録して再利用しました。':`F(5)＝${s.result}、呼出し ${s.calls}回、計算 ${s.computations}回、再利用 ${s.hits}回です。`}</p>${dialogue('lira','灯の数を調べてくれてありがとう！')}<button id="fiblantern-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>{const now=replayFibLantern(kind,state[key]??[]),next=now.state&&fibExpected(now.state);return (next&&app.querySelector(`[data-fiblantern-action="do:${next}"]`))??app.querySelector('[data-fiblantern-action]:not([data-fiblantern-action="reset"])')??app.querySelector('#fiblantern-status');};
- const act=choice=>{const next=advanceFibLantern(kind,history,choice),v=next&&replayFibLantern(kind,next);if(!v){const status=app.querySelector('#fiblantern-status');status.textContent='今の問い、基底の値、記録と戻り先を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);fibLanternLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#fiblantern-status');
+ if(p.done)addInlineCompletionReview(fibLanternReason(kind,p),status);
+ const act=choice=>{
+  const next=advanceFibLantern(kind,history,choice),v=next&&replayFibLantern(kind,next);
+  if(!v){status.textContent=fibLanternReason(kind,p,choice);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},v.done);
+  fibLanternLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-fiblantern-action]').forEach(b=>b.onclick=()=>act(b.dataset.fiblanternAction));app.querySelector('#fiblantern-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();fibLanternLab(kind);first().focus({preventScroll:true});});app.querySelector('#fiblantern-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#fiblantern-status').focus({preventScroll:true});});app.querySelector('#fiblantern-back').onclick=()=>show('choices');
 }
 
@@ -3935,7 +3944,28 @@ function recursionLab(kind){
   body=`${intro}<p>有限の列の合計を求めます。空なら0、それ以外は先頭と残りの合計を足す手順に直しましょう。空を終わらせるだけでなく、空でない列から残りへ進むことも必要です。</p><p>この模型は繰返しを有限回観察して無限だと断定するのではなく、同じ入力を呼び続ける規則から終わらないと分かります。少数の試験だけで全入力の正しさを証明することはできません。</p>${p.done?`<p>合計を求める手順を直しました。${p.scene===3?'積を求める手順も組み立て、試験結果を確かめました。':''}</p>`:`<fieldset><legend>空の列では</legend><div class="actions"><button data-recursion-action="base:repeat" aria-pressed="${p.base==='repeat'}">同じ空の列を呼び出す</button><button data-recursion-action="base:stop" aria-pressed="${p.base==='stop'}">0を返す</button></div></fieldset><fieldset><legend>空でない列では</legend><div class="actions"><button data-recursion-action="progress:same" aria-pressed="${p.progress==='same'}">同じ列を呼び出す</button><button data-recursion-action="progress:rest" aria-pressed="${p.progress==='rest'}">先頭を除いた残りを呼び出す</button></div></fieldset><p>設定を変えると試験結果は消えます。3つの列を試しましょう。</p>${repairInputs.map((xs,i)=>`<p>${items(xs)}：${p.tests[i]?result(p.tests[i]):'未実行'}。<button data-recursion-action="test:${i}">試す</button></p>`).join('')}<button data-recursion-action="${p.scene===1?'design':'check'}" class="primary">手順を確かめる</button>`}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','箱と札の数を、小さな仕事に分けて調べましょう。')}`,goal:`${kind==='sum'?'三つの列で呼出しと戻りを追う':kind==='tree'?'二つの箱ですべての札を数える':'合計の手順を直し、積の手順を組み立てる'}`,body:`<p>進み具合：${p.scene} / ${total}</p>${body}<p id="recursion-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="recursion-restart">もう一度試す</button>':'<button data-recursion-action="reset">この場面を最初から</button>'}${warning()}<p><button id="recursion-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"recursion-success",title:`${title}`,lesson:kind==='repair'&&p.scene===3?'空の列では、足し算なら0、掛け算なら1で始めます。どちらも次の呼び出しでは入力を1枚減らし、戻った結果と先頭を組み合わせます。':"再帰では、入力を小さくして同じ処理を呼び出します。もう呼び出す必要のない基底の場合と、戻った結果から答えを組み立てる手順を決めます。",body:`${dialogue('lira','小さな仕事を合わせられたわ。ありがとう！')}<button id="recursion-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRecursion(kind,next);if(!value){const status=app.querySelector('#recursion-status');status.textContent=kind==='sum'?'最後の列が空か、内側の結果が戻っているかを確かめましょう。':kind==='tree'?'最後の対象が札・空箱・子の残る箱のどれかを確かめましょう。':p.scene===2?'空の列で1を返し、残りを呼び出し、内側から戻った値に先頭を掛けましょう。3つの試験の結果も確かめてください。':'空の列で0を返し、残りへ進む設定にして、3つの列を試しましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);recursionLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='design')app.querySelector('#recursion-design').focus();else{const status=app.querySelector('#recursion-status');status.textContent=action==='next'||action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':action.startsWith('test:')?'試した結果を表示しました。':'現在の呼出しと結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#recursion-status');
+ if(p.done)addInlineCompletionReview(recursionSceneReason(kind,p),status);
+ else if(p.result!==null)status.textContent=recursionSceneReason(kind,p);
+ const act=action=>{
+  const next=[...history,action],value=replayRecursion(kind,next);
+  if(!value){status.textContent=recursionAttemptReason(kind,p,action);status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);
+   recursionLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='design')app.querySelector('#recursion-design').focus();
+   else app.querySelector('#recursion-status').focus({preventScroll:true});
+  };
+  if(kind==='repair'&&!value.done&&['check','design'].includes(action)){
+   app.querySelector(`[data-recursion-action="${action}"]`).disabled=true;
+   status.textContent='';
+   const button=addInlineQuestReview({reason:recursionSceneReason(kind,p),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='recursion-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-recursion-action]').forEach(button=>button.onclick=()=>act(button.dataset.recursionAction));app.querySelector('#recursion-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();recursionLab(kind);app.querySelector('#recursion-status').focus({preventScroll:true});});app.querySelector('#recursion-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#recursion-back').onclick=()=>show('choices');
 }
 function deadlockLab(kind){

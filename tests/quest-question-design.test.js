@@ -12,6 +12,8 @@ import {lambdaJourneyReason,replayLambdaJourney} from '../src/endgame-lambda-jou
 import {replaySharingJourney,sharingJourneyReason} from '../src/endgame-sharing-journey.js';
 import {closureJourneyReason} from '../src/endgame-closure-journey.js';
 import {replayStreamJourney,streamJourneyReason} from '../src/endgame-stream-journey.js';
+import {fibLanternReason,replayFibLantern} from '../src/endgame-fib-lantern.js';
+import {recursionAttemptReason,recursionSceneReason,replayRecursion} from '../src/endgame-recursion.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
 import {experimentReviewReason,flowerAttemptReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
@@ -60,6 +62,24 @@ test('封印の理由は、選んだ封印が控えた倍率を使う',()=>{
  assert.match(closureJourneyReason('first','answer:old:8'),/4×2で8/u);
  assert.match(closureJourneyReason('second','answer:recent:3'),/9と3/u);
  assert.match(closureJourneyReason('compare','answer:shared'),/最初の封印まで12/u);
+});
+
+test('灯の計算は、今の問いと記録に応じて別の手順を示す',()=>{
+ const initial=replayFibLantern('memo',[]);
+ assert.match(fibLanternReason('memo',initial,'do:reuse'),/F\(5\).*記録にありません/u);
+ assert.match(fibLanternReason('memo',initial,'do:base'),/F\(4\).*F\(3\)/u);
+ const compare=replayFibLantern('compare',['answer:reuse']);
+ assert.match(fibLanternReason('compare',compare),/15回から6回.*答えはどちらも5/u);
+});
+
+test('入れ子の依頼は、数え残した札と終わらない呼び出しを説明する',()=>{
+ const sum=replayRecursion('sum',['base','next']);
+ assert.match(recursionAttemptReason('sum',sum,'base'),/まだ札が2枚/u);
+ const tree=replayRecursion('tree',[]);
+ assert.match(recursionAttemptReason('tree',tree,'combine'),/子がまだ2つ/u);
+ const repair=replayRecursion('repair',[]);
+ assert.match(recursionAttemptReason('repair',repair,'check'),/次も空のまま/u);
+ assert.match(recursionSceneReason('repair',{scene:3}),/空の列で1.*途中に0/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
