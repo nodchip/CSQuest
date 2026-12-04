@@ -382,7 +382,7 @@ import {variableCodes,fixedCodes,encodedMessage,plainMessage,comparisonMessage,e
 import {guideEstimate,replayAstarGuide} from './endgame-astar-guide.js';
 import {roundingStoneCases,roundingStoneComparison,replayRoundingStones} from './endgame-rounding-stones.js';
 import {sqlNullRows,sqlNullCases,replaySqlNull} from './endgame-sql-null.js';
-import {interquartileCases,replayInterquartile} from './endgame-interquartile.js';
+import {interquartileCases,interquartileStats,replayInterquartile} from './endgame-interquartile.js';
 import {congestionBridgeCases,congestionSignalSteps,replayCongestionBridge} from './endgame-congestion-bridge.js';
 import {dependencyFlowCases,replayDependencyFlow} from './endgame-dependency-flow.js';
 import {scatterCases,replayScatter} from './endgame-scatter.js';
@@ -6331,7 +6331,25 @@ function pcaJourneyLab(kind){
  const result=kind==='diagonal'?'右上がりは保持量18、失った量2です。':kind==='horizontal'?'横は保持量16、失った量4です。':'どの向きでも超えない値と、その値にちょうど届く向きを確かめました。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('sena','水晶の記録を一本の軸に写そう。')}`,goal:`${kind==='compare'?'最も残る軸の理由を調べる':'四方向を試し最も残る軸を選ぶ'}`,briefing:`<p>4点はいずれも平均が原点です。各点を原点を通る軸へ直角に写し、原点から写した点までの距離の二乗の合計を保持量、元の点から写した点までの距離の二乗の合計を失った量とします。軸の向きを逆にしても同じ直線です。</p><p>4本の軸を試し、原点から写した点までの距離の二乗を足します。合計が大きいほど、その軸に写したときに元の広がりが多く残ります。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="pcajourney-restart">もう一度試す</button>`:'<button data-pcajourney-action="reset">最初から</button>'}<p id="pcajourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'軸ごとの保持量と失った量を確かめましょう。'}</p>${warning()}<p><button id="pcajourney-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"pcajourney-success",title:`${titles[kind]}`,lesson:"主成分分析の第一主成分は、中心をそろえた点を一本の軸に投影したときに、分散が最も大きくなる方向です。共分散行列の最大固有値がその分散で、対応する固有ベクトルが軸を表します。",body:`<p>${result}</p>${dialogue('sena','記録を調べてくれてありがとう！')}<button id="pcajourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-pcajourney-action]:not(:disabled):not([data-pcajourney-action="reset"])')??app.querySelector('#pcajourney-status');
- const act=choice=>{const next=advancePcaJourney(kind,history,choice),v=next&&replayPcaJourney(kind,next);if(!v){const status=app.querySelector('#pcajourney-status');status.textContent='各向きで残る量と、どの向きでも超えない値を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);pcaJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#pcajourney-status'),best=kind==='diagonal'?'diagonal':'x';
+ const reason=kind==='compare'?
+  '任意の単位方向を書き表すと、二つの固有値に掛ける重みはどちらも0以上で、合計は1です。その重み付き平均は大きい固有値を超えません。大きい方に沿うと重みが1になるので、上限に届きます。':
+  kind==='diagonal'?'この点は右上がりに広がっています。右上がりの軸では位置の横と縦が同じ向きに働くので、写した距離の二乗の合計が18になり、試した軸の中で最も大きくなります。':
+  'この点は横に −2 と2、縦に −1 と1だけ広がっています。横軸に写したときは各点の距離の二乗が4なので、4点の合計16になり、試した中で最も多く残ります。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advancePcaJourney(kind,history,choice),value=next&&replayPcaJourney(kind,next);
+  if(!value){
+   const axis=choice.split(':')[1];
+   status.textContent=kind==='compare'?`試した4本の中で一番よくても、まだ試していない角度については分かりません。${reason}`:
+    `${names[axis]}の軸に写すと保持量は ${p.results[axis].captured} です。${names[best]}の軸の ${p.results[best].captured} より少なくなります。${reason}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);pcaJourneyLab(kind);
+  if(value.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-pcajourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.pcajourneyAction));app.querySelector('#pcajourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();pcaJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#pcajourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#pcajourney-status').focus({preventScroll:true});});app.querySelector('#pcajourney-back').onclick=()=>show('observatory');
 }
 function eulerLanternLab(kind){
@@ -6340,7 +6358,24 @@ function eulerLanternLab(kind){
  const body=`<p>刻み幅 ${p.stepSize} 秒。時刻 ${p.time} 秒、予測した明るさ ${p.value}。${p.steps}／${p.n} 歩。</p><ol>${trail}</ol>${p.steps<p.n?'<button data-eulerlantern-action="step">一歩進める</button>':!p.done?kind==='fine'?'<p>1分割は2、2分割は2.25、4分割は2.44140625。厳密な1秒後は e ≈ 2.71828 です。この例ではどうなりましたか？</p><div class="actions"><button data-eulerlantern-action="answer:exact">4分割は厳密な値と同じ</button><button data-eulerlantern-action="answer:closer">4分割が3つの中で最も厳密値に近い</button><button data-eulerlantern-action="answer:worse">4分割が最も遠い</button></div>':'<p>1秒後に得た予測値は？</p><div class="actions"><button data-eulerlantern-action="answer:2">2</button><button data-eulerlantern-action="answer:2.25">2.25</button><button data-eulerlantern-action="answer:3">3</button></div>':''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('sena','灯火が育つ様子を、一歩ずつ予測してみよう。')}`,goal:`刻み幅ごとに1秒後の予測を調べる`,body:`<p>灯火の明るさを y、時刻を t とします。初めに y(0)=1、その瞬間の増加率は y′=y です。1秒を同じ長さの区間に分け、各区間の初めの y を増加率に使います。</p><p>前進オイラー法の1歩は「次の y ＝ 現在の y ＋ 刻み幅 × 現在の y」です。有限の歩数で得る値は近似です。厳密解は y=eᵗ なので、1秒後は e ≈ 2.71828 です。</p><p>この固定例では細かい刻みがより近づきますが、どの方程式や刻み幅でも必ず単調に改善し、安定するとは限りません。</p>${body}${p.done?`<p>${kind==='fine'?'4分割は3つの予測の中で最も厳密値に近い値です。':`1秒後の予測値は ${p.value} です。`}</p><button id="eulerlantern-restart">もう一度試す</button>`:'<button data-eulerlantern-action="reset">最初から</button>'}<p id="eulerlantern-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'現在の明るさと刻み幅を確かめましょう。'}</p>${warning()}<p><button id="eulerlantern-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"eulerlantern-success",title:`${titles[kind]}`,lesson:"オイラー法では現在の変化率に刻み幅を掛け、前の値に足して次の値を近似します。刻み幅を変えると、同じ時刻まで進めても近似値が変わります。",body:`<p>1秒後の予測は ${p.value}、厳密値は e ≈ 2.71828 です。</p>${dialogue('sena','灯火の予測を調べてくれてありがとう！')}<button id="eulerlantern-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-eulerlantern-action]:not(:disabled):not([data-eulerlantern-action="reset"])')??app.querySelector('#eulerlantern-status');
- const act=action=>{const next=advanceEulerLantern(kind,history,action),v=next&&replayEulerLantern(kind,next);if(!v){const status=app.querySelector('#eulerlantern-status');status.textContent='各歩の明るさと、最後の値を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);eulerLanternLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#eulerlantern-status');
+ const reason=kind==='fine'?
+  '区間を短くすると、前の区間で増えた明るさを次の計算に早く反映できます。この例の4分割は 2.44140625 で、1分割の2や2分割の2.25より e（約2.71828）に近づきます。':
+  kind==='coarse'?'1秒の間は最初の明るさ1を増加率として使います。初めの1に 1 × 1 を足すので、1秒後の予測は2です。':
+  '半秒で 1 + 0.5 × 1 = 1.5 になります。次の半秒は増加率を1.5に更新するので、1.5 + 0.5 × 1.5 = 2.25 です。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=advanceEulerLantern(kind,history,action),value=next&&replayEulerLantern(kind,next);
+  if(!value){
+   const picked=action.split(':')[1],detail=picked==='exact'?'4分割でも 2.44140625 と e の間に差が残ります。':picked==='worse'?'1分割と2分割は、4分割より e から離れています。':`選んだ予測は ${picked} です。`;
+   status.textContent=detail+reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);eulerLanternLab(kind);
+  if(value.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-eulerlantern-action]').forEach(b=>b.onclick=()=>act(b.dataset.eulerlanternAction));app.querySelector('#eulerlantern-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();eulerLanternLab(kind);first().focus({preventScroll:true});});app.querySelector('#eulerlantern-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#eulerlantern-status').focus({preventScroll:true});});app.querySelector('#eulerlantern-back').onclick=()=>show('observatory');
 }
 
@@ -6351,7 +6386,23 @@ function lightIntegralLab(kind){
  const body=`<p>0〜2を${limit}等分します。各長方形の幅は ${2/limit} です。</p>${block('left',p.leftMeasure,p.left)}${block('right',p.rightMeasure,p.right)}${finished&&!p.done?`<p>${kind==='compare'?'厳密な積分値はいくつですか？':'積んだ長方形の面積の合計はいくつですか？'}</p><div class="actions"><button data-lightintegral-action="answer:2">2</button><button data-lightintegral-action="answer:4">4</button><button data-lightintegral-action="answer:6">6</button></div>`:''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('sena','速さを短い時間ごとに積み重ねてみよう。')}`,goal:`${kind==='compare'?'4分割と厳密な積分を比べる':'長方形の面積を求める'}`,briefing:`<p>時刻 t＝0〜2で速さ v(t)＝2t、始めの位置は0です。この区間の速度は非負なので、積分による変位は進んだ道のりに等しくなります。負の速度がある場合、一般に符号付きの変位と道のりは異なります。</p><p>各区間の初め、または終わりの速さを長方形の高さとし、幅×高さを足します。この例は増加する速さなので、左端の和は4より小さく、右端の和は4より大きくなります。一般の関数で常にそうなるとは限りません。</p><p>有限個の長方形の和は近似です。分割を細かくする極限で定積分になり、この例では t² の導関数が 2t なので、定積分は 2²−0²＝4です。</p>`,body:`${body}${p.done?`<p>${kind==='compare'?'4分割は左端3・右端5で、厳密な値4を挟みます。':kind==='left'?'2分割の左端の合計は2です。':'2分割の右端の合計は6です。'}</p><button id="lightintegral-restart">もう一度試す</button>`:'<button data-lightintegral-action="reset">最初から</button>'}<p id="lightintegral-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'区間の幅と高さを確かめましょう。'}</p>${warning()}<p><button id="lightintegral-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lightintegral-success",title:`${titles[kind]}`,lesson:"区間を細かく分け、各区間の高さと幅の積を足すと、積分を近似できます。離散的な記録から時間に沿った総量を見積もるときに使えます。",body:`<p>${kind==='compare'?'左端3、厳密な値4、右端5です。':kind==='left'?'左端の長方形は合計2です。':'右端の長方形は合計6です。'}</p>${dialogue('sena','道のりを調べてくれてありがとう！')}<button id="lightintegral-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-lightintegral-action]:not(:disabled):not([data-lightintegral-action="reset"])')??app.querySelector('#lightintegral-status');
- const act=action=>{const next=advanceLightIntegral(kind,history,action),v=next&&replayLightIntegral(kind,next);if(!v){const status=app.querySelector('#lightintegral-status');status.textContent='長方形の幅と高さ、積んだ面積を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);lightIntegralLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#lightintegral-status');
+ const reason=kind==='compare'?
+  '速さは時刻とともに増えるので、区間の初めを使う長方形は下側、終わりを使う長方形は上側になります。4分割では3と5です。厳密な道のりは速さ2tを積分し、2² − 0² = 4 となります。':
+  kind==='left'?'各区間の初めの速さは0と2です。どちらも幅が1秒なので、1 × 0 + 1 × 2 = 2 です。':
+  '各区間の終わりの速さは2と4です。どちらも幅が1秒なので、1 × 2 + 1 × 4 = 6 です。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=advanceLightIntegral(kind,history,action),value=next&&replayLightIntegral(kind,next);
+  if(!value){
+   status.textContent=`選んだ値は ${action.split(':')[1]} です。${reason}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);lightIntegralLab(kind);
+  if(value.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-lightintegral-action]').forEach(b=>b.onclick=()=>act(b.dataset.lightintegralAction));app.querySelector('#lightintegral-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();lightIntegralLab(kind);first().focus({preventScroll:true});});app.querySelector('#lightintegral-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#lightintegral-status').focus({preventScroll:true});});app.querySelector('#lightintegral-back').onclick=()=>show('observatory');
 }
 
@@ -6362,7 +6413,33 @@ function derivativePulseLab(kind){
  else if(p.visited.length===cases.length)body=kind==='compare'?'<p>差商 4＋h の h を0に近づけると、瞬間の速さはどの値に近づきますか？</p><div class="actions"><button data-derivative-action="limit:3.9">3.9</button><button data-derivative-action="limit:4">4</button><button data-derivative-action="limit:4.1">4.1</button></div>':'<button data-derivative-action="check">測定を確かめる</button>';
  else body=`<p>測りたい時刻の幅を選びましょう。</p><div class="actions">${cases.filter(k=>!p.visited.includes(k)).map(k=>`<button data-derivative-action="select:${k}">${derivativeSteps[k].name}</button>`).join('')}</div>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','光の精霊が門を通る瞬間の速さを調べよう。')}`,goal:`${kind==='compare'?'前後から測り、瞬間の速さを探る':'時刻の幅を変えて平均の速さを測る'}`,briefing:`<p>門を通る瞬間の速さを知りたいので、門の前後の短い区間から平均の速さを求めます。</p><ul><li>時刻tでの位置はt²です。門を通る時刻2での位置は4です。</li><li>時刻2からhだけずらした時刻での位置は(2＋h)²です。平均の速さは位置の差((2＋h)²−4)をhで割ります。</li></ul><p>門の手前を使う場合は、位置の差も時刻の差hも負になります。</p><p>h が0でないとき式を整理すると 4＋h。h を0に近づけた極限が、この点の瞬間の速さ、つまり導関数です。h＝0を分母に直接代入しません。</p>`,body:`<p>測定済み：${p.visited.length} / ${cases.length}。${summary?`結果：${summary}。`:''}</p>${body}<p id="derivative-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'位置と時刻の差を確かめましょう。'}</p>${!p.done?'<button data-derivative-action="reset">最初から試す</button>':''}<p>決まった関数と時刻の例で、数例が近いことだけで一般の極限を証明するものではありません。</p>${warning()}<p><button id="derivative-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"derivative-success",title:`${title}`,lesson:"一定時間の変化を時間幅で割ると、平均変化率になります。対象の時刻の近くで幅を小さくすると、瞬間の変化率を近似できます。",body:`<p>${kind==='compare'?'差商4＋hは h を0に近づけると4に近づきます。':`測定：${summary}。`}</p>${dialogue('sena','速さを一緒に調べてくれてありがとう！')}<button id="derivative-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDerivativePulse(kind,next);if(!value){const status=app.querySelector('#derivative-status');status.textContent='位置の差と時刻の差、前後の符号を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);derivativePulseLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#derivative-status').focus({preventScroll:true});};
+ const status=app.querySelector('#derivative-status');
+ const explain=key=>{
+  const sample=derivativeMeasure(key),seconds=derivativeSteps[key].tenths/10,delta=Math.round((sample.position-4)*100)/100;
+  const signed=seconds<0?'手前を測ったので、位置の差と時刻の差は両方とも負です。':'通過後を測ったので、位置の差と時刻の差は両方とも正です。';
+  return `時刻2での位置4から比べると、位置の差は ${delta}、時刻の差は ${seconds} です。${signed} 割ると平均の速さは ${sample.slope} です。`;
+ };
+ const limitReason='位置の差 (2＋h)² − 4 を h で割ると、h が0でない間は 4＋h です。前からでも後ろからでも h を0に近づけると、この平均の速さは4に近づきます。';
+ if(p.done)addInlineCompletionReview(kind==='compare'?limitReason:explain(p.visited.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayDerivativePulse(kind,next);
+  const reason=measure?explain(p.selected):limitReason;
+  if(!value){
+   status.textContent=`選んだ速さは ${action.split(':')[1]} です。${reason}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);derivativePulseLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#derivative-status').focus({preventScroll:true});
+  };
+  if(action.startsWith('answer:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-derivative-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の測定へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-derivative-action]').forEach(b=>b.onclick=()=>act(b.dataset.derivativeAction));app.querySelector('#derivative-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();derivativePulseLab(kind);app.querySelector('#derivative-status').focus({preventScroll:true});});app.querySelector('#derivative-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#derivative-back').onclick=()=>show('observatory');
 }
 function rewardRouteLab(kind){
@@ -6390,7 +6467,40 @@ function interquartileLab(kind){
  else if(p.phase==='sort')body=`<h3>記録${p.scene+1}</h3><p>並べた札：${p.sorted.length?p.sorted.join('、'):'まだありません'}。</p><p>残った札から最も小さい数を選びましょう。</p><div class="actions">${values.filter(v=>!p.sorted.includes(v)).map(v=>`<button data-interquartile-action="pick:${v}">${v}</button>`).join('')}</div>`;
  else {const middle=Math.floor(values.length/2),lower=p.sorted.slice(0,middle),upper=p.sorted.slice(Math.ceil(values.length/2)),prompt={q1:'下半分の中央値 Q1 は？',q3:'上半分の中央値 Q3 は？',iqr:'Q3 − Q1 の四分位範囲は？',range:'最大 − 最小の範囲は？'};body=`<h3>記録${p.scene+1}</h3><p>並べた札：${p.sorted.join('、')}。${values.length%2?`中央の札 ${p.sorted[middle]} は上下に含めません。`:''}</p><p>下半分：${lower.join('、')}。上半分：${upper.join('、')}。</p>${p.phase==='check'?'<button data-interquartile-action="check">この記録を確かめる</button>':`<p>${prompt[p.phase]}</p><div class="actions">${(p.phase==='q1'||p.phase==='q3'?[6.5,2,2.5,6]:p.phase==='iqr'?[7,4,3,19]:[19,4,7]).map(n=>`<button data-interquartile-action="answer:${n}">${n}</button>`).join('')}</div>`}`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','観測の中央の広がりを一緒に調べよう。')}`,goal:`${kind==='compare'?'二つの記録で広がりを比べる':'札を並べて四分位範囲を求める'}`,briefing:`<p>札を小さい順に並べます。中央値は中央の数で、2つあるときはその平均です。この模型では、札が奇数枚のとき中央の札を除き、下半分と上半分に分けます。偶数枚はそのまま二等分します。</p><p>下半分の中央値を Q1、上半分の中央値を Q3 と呼び、Q3 − Q1 が四分位範囲です。最大 − 最小は範囲です。四分位点には別の決め方もあります。</p>`,body:`${body}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="interquartile-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札の順番と上下の中央を確かめましょう。'}</p>${values&&!p.done?'<button data-interquartile-action="reset">この記録を最初から</button>':''}<p>決まった記録の例で、一般のデータすべてを表すものではありません。</p>${warning()}<p><button id="interquartile-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"interquartile-success",title:`${title}`,lesson:"第一四分位数と第三四分位数の差が四分位範囲です。中央付近のデータの広がりを見るため、極端な値の影響が全範囲より抑えられます。",body:`<p>${summary}</p>${dialogue('sena','中央の広がりを調べてくれてありがとう！')}<button id="interquartile-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayInterquartile(kind,next);if(!value){const status=app.querySelector('#interquartile-status');status.textContent='小さい順、上下の中央値と二つの差を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);interquartileLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#interquartile-status').focus({preventScroll:true});};
+ const status=app.querySelector('#interquartile-status');
+ const compare='最大の札を8から20に変えても、上半分の中央の二つは6と7のままです。下半分も変わらないので、四分位範囲は両方とも4です。最大と最小を使う範囲は7から19に広がります。';
+ const difference=({q1,q3,iqr})=>`下半分の中央は ${q1}、上半分の中央は ${q3} です。中央付近の広がりは、その差 ${q3} − ${q1} = ${iqr} です。`;
+ if(p.done)addInlineCompletionReview(kind==='compare'?compare:difference(p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayInterquartile(kind,next),picked=action.split(':')[1];
+  let reason=compare;
+  if(values){
+   const stats=interquartileStats(values),ordered=[...values].sort((a,b)=>a-b);
+   if(p.phase==='sort')reason=`残っている札で最小は ${ordered[p.sorted.length]} です。${picked} を先に置くと、小さい札が後に残ります。`;
+   else if(p.phase==='q1'||p.phase==='q3'){
+    const low=p.phase==='q1',half=low?ordered.slice(0,Math.floor(ordered.length/2)):ordered.slice(Math.ceil(ordered.length/2));
+    const middle=Math.floor(half.length/2);
+    const rule=half.length%2?`真ん中の ${half[middle]} を読みます。`:`真ん中の二つ ${half[middle-1]} と ${half[middle]} の平均なので、${stats[p.phase]} です。`;
+    reason=`${low?'下半分':'上半分'}の札は ${half.join('、')} です。${rule}`;
+   }else if(p.phase==='range')reason=`範囲は最大と最小の差なので、${ordered.at(-1)} − ${ordered[0]} = ${stats.range} です。`;
+   else reason=difference(stats);
+  }
+  if(!value){
+   status.textContent=(p.phase==='sort'&&values?'':`選んだ答えは ${picked==='different'?'「異なる」':picked} です。`)+reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);interquartileLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#interquartile-status').focus({preventScroll:true});
+  };
+  if((action.startsWith('answer:')||action==='check')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-interquartile-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の計算へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-interquartile-action]').forEach(b=>b.onclick=()=>act(b.dataset.interquartileAction));app.querySelector('#interquartile-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();interquartileLab(kind);app.querySelector('#interquartile-status').focus({preventScroll:true});});app.querySelector('#interquartile-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#interquartile-back').onclick=()=>show('observatory');
 }
 function regressionMetricLab(kind){
@@ -6400,7 +6510,43 @@ function regressionMetricLab(kind){
  else if(kind!=='compare')body=`<p>3日間の観測は ${regressionObservations.join('、')}。それぞれの予測は2です。</p><p>確認済み：${p.index} / 3。${modeName(kind)}の合計：${p.total}。</p>${p.index<3?`<p>${p.index+1}日目：観測 ${regressionObservations[p.index]}、予測 2。${modeName(kind)}はいくつですか？</p><div class="actions">${[3,1,9,0].map(n=>`<button data-regression-action="error:${n}">${n}</button>`).join('')}</div>`:`<p>合計を3で割った平均を選びましょう。</p><div class="actions">${['11/3','5/3','3/3'].map(n=>`<button data-regression-action="mean:${n}">${n}</button>`).join('')}</div>`}`;
  else {const entries=[['absolute',0],['absolute',3],['square',0],['square',3]],measured=Object.keys(p.observed).length===4;body=`<p>同じ3日間の観測：${regressionComparison.join('、')}。予測は全日0か、全日3のどちらかです。小さい誤差を良しとして比べます。</p><div class="actions">${entries.map(([m,n])=>`<button data-regression-action="measure:${m}:${n}">予測${n}の${modeName(m)}を調べる</button>`).join('')}</div><ul>${entries.map(([m,n])=>`<li>予測${n}・${modeName(m)}：${Object.hasOwn(p.observed,`${m}:${n}`)?`合計${p.observed[`${m}:${n}`]}、平均${p.observed[`${m}:${n}`]}/3`:'未確認'}</li>`).join('')}</ul>${measured?`<p>${p.answers.length?'平均二乗誤差':'平均絶対誤差'}が小さいのはどちらですか？</p><div class="actions"><button data-regression-action="choose:${p.answers.length?'square':'absolute'}:3">予測3</button><button data-regression-action="choose:${p.answers.length?'square':'absolute'}:0">予測0</button></div>`:'<p>4通りの結果を調べてから比べましょう。</p>'}`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','観測と予測の違いを一緒に調べよう。')}`,goal:`${kind==='compare'?'二つの数え方で予測を比較する':'3日間のずれと平均を確かめる'}`,briefing:`<p>観測と予測は雨量を表す数です。絶対誤差は「観測−予測」の符号を除いた大きさです。二乗誤差は「観測−予測」に同じ差を掛けます。それぞれ3日間で合計し3で割ると平均絶対誤差（MAE）・平均二乗誤差（MSE）です。</p><p>二乗誤差は大きいずれを相対的に強く数え、単位も雨量の単位の二乗になります。</p>`,body:`${body}<p id="regression-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'予測と観測を確かめましょう。'}</p>${!p.done?'<button data-regression-action="reset">最初から試す</button>':''}<p>この3件の例だけでは、将来の予測性能や実際の観測全体は分かりません。</p>${warning()}<p><button id="regression-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"regression-success",title:`${title}`,lesson:"予測のずれを絶対値にして平均する指標と、二乗して平均する指標があります。二乗する指標では大きなずれの影響が強くなり、予測の順位が変わることがあります。",body:`<p>${kind==='compare'?'絶対誤差では予測0、二乗誤差では予測3が小さい結果でした。':`合計${p.total}を3で割り、平均 ${p.total}/3 を確かめました。`}</p>${dialogue('sena','予測のずれを調べてくれてありがとう！')}<button id="regression-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRegressionMetric(kind,next);if(!value){const status=app.querySelector('#regression-status');status.textContent='観測と予測の差、数え方と3件の平均を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);regressionMetricLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#regression-status').focus({preventScroll:true});};
+ const status=app.querySelector('#regression-status');
+ const metricReason=mode=>{
+  const predicted0=p.observed[`${mode}:0`]/3,predicted3=p.observed[`${mode}:3`]/3;
+  return mode==='absolute'?
+   `予測0ではずれは0、0、9で、平均は ${predicted0} です。予測3では3、3、6で、平均は ${predicted3} です。ずれをそのまま足すと、予測0のほうが小さくなります。`:
+   `予測0では9のずれが81になり、平均は ${predicted0} です。予測3では6のずれが36になり、3のずれ二つを含めた平均は ${predicted3} です。大きなずれが強く数えられるので、二乗すると予測3のほうが小さくなります。`;
+ };
+ const finalReason=()=>kind==='compare'?metricReason('square'):
+  `3日分の${modeName(kind)}を足した ${p.total} を日数の3で割ります。平均は ${p.total}/3 です。`;
+ if(p.done)addInlineCompletionReview(finalReason(),status);
+ const act=action=>{
+  const next=[...history,action],value=replayRegressionMetric(kind,next);
+  const [type,mode,choice]=action.split(':');
+  let reason='';
+  if(type==='choose')reason=metricReason(mode);
+  else if(type==='mean')reason=finalReason();
+  else if(type==='error'){
+   const actual=regressionObservations[p.index],delta=actual-2;
+   reason=kind==='absolute'?`観測 ${actual} から予測2を引くと ${delta} です。絶対誤差には符号を含めないので ${Math.abs(delta)} です。`:
+    `観測 ${actual} から予測2を引くと ${delta} です。その差を ${delta} × (${delta}) と掛けるので、二乗誤差は ${delta**2} です。`;
+  }
+  if(!value){
+   status.textContent=`選んだ答えは ${type==='choose'?'予測'+choice:mode} です。${reason}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);regressionMetricLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#regression-status').focus({preventScroll:true});
+  };
+  if(reason&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-regression-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:type==='choose'?'別の数え方へ':'次の計算へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-regression-action]').forEach(b=>b.onclick=()=>act(b.dataset.regressionAction));app.querySelector('#regression-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();regressionMetricLab(kind);app.querySelector('#regression-status').focus({preventScroll:true});});app.querySelector('#regression-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#regression-back').onclick=()=>show('observatory');
 }
 function supervisedLab(kind){
