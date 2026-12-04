@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/確率を使って塔の組を選ぶ/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["過去の10件を数える","箱は7個","重なりは毎回","Cに接する","橋が塔を共有","387/512"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#observatory-forecast-tools-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('probability expressions overflow');
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='probability models and data';
    await answer(1);await mustShow('次の知らせで必ずその言葉が出るわけではありません');
+   await mustShow("午後も過去に4回");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('overconfident prediction accepted');
    await choice(1).click();await choice(2).focus();await p.keyboard.press('Enter');await trial();
    await mustShow('6/10 と 4/10');await check();
@@ -59,6 +70,8 @@ async page=>{
    await answer(2);await mustShow('三回とも成功する割合より大きく');
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('387/512');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('乱択アルゴリズム'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

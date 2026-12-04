@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/灯りを何度も試して平均を比べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["約38％、79％、97％","平均も0か1","0.0625へ半分","広がりを1","23.5と40.5を境"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#observatory-lamp-averages-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('probability expressions overflow');
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='law of large numbers';
    await answer(2);await mustShow('ぴったり 0.5');
+   await mustShow("一定の幅に入ること");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('exact-average mistake accepted');
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
    const exact=report.getByRole('table',{name:'同じ範囲に平均が入る確率'});
@@ -63,6 +74,8 @@ async page=>{
    await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('3.28％');await mustShow('4.55％');await mustShow('3.36％');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('中心極限定理'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

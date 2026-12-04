@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/山の風の記録を絵にする/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["28日が母集団","2日、真ん中","同じ比","0.0625","8日中5日","0.875の差"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#observatory-wind-records-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('probability expressions overflow');
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='population and frequency table';
    await answer(1);await mustShow('残りの日が含まれています');
+   await mustShow("残り20日も入ります");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('sample mistaken for population');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
    await answer(0);
@@ -68,6 +79,8 @@ async page=>{
    await choice(0).click();await answer(1);
    await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('4.125');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('ヒストグラム'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
