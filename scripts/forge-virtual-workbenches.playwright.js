@@ -57,7 +57,7 @@ async page=>{
    await choose([0]);await trial();await claim('土台１が必要な道具は この土台では動きません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 6'))throw Error('single incompatible kernel accepted');
    await choose([0,1]);await trial();await claim('土台１が必要な道具は 動きます','土台２が必要な道具は 動きます');await check();
-   await choose([0]);await trial();await claim('Ａは 1 個、Ｂは 3 個','Ａは 2 個、Ｂは 0 個、使わなかった枠は 2 個','Ａは 2 個、Ｂは 2 個');
+   await choose([0]);await trial();await claim('Ａは 1 個、Ｂは 3 個','Ａは 2 個、Ｂは 0 個、使わなかった枠は 2 個','Ａは 2 個、Ｂは 2 個','棚の空き');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('二段階の変換'))throw Error('lesson missing');

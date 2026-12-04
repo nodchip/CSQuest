@@ -1,5 +1,5 @@
 import {imageStorageSize} from './image-storage.js';
-import {mediaCases,mediaFormats,mediaProblems} from './media-delivery.js';
+import {mediaCases,mediaProblems} from './media-delivery.js';
 import {emblemGrids} from './vector-raster.js';
 
 export function paletteSample(){
@@ -22,14 +22,16 @@ function trial(choices,answer,describe){
   {ok:choice[0]===answer,...describe(choice[0])}:singleSelection};
 }
 
+const packages={jpeg:'細部をまとめた絵',png:'色をそのまま写す絵',gif:'色札で作る影絵',mp3:'歌だけの巻物',mp4:'絵と声を入れる巻物'};
+
 function formatTrial(scenario,formats,explanation,plot){
  const answer=formats.findIndex(format=>mediaProblems(scenario,format).length===0);
- return trial(formats.map(format=>mediaFormats[format].name),answer,index=>{
+ return trial(formats.map(format=>packages[format]),answer,index=>{
   const format=formats[index],record=mediaCases[scenario];
   const problems=mediaProblems(scenario,format);
   return {
    lines:[
-    mediaFormats[format].name+'。'+(record.sizes[format]===undefined?'見本なし':'見本 '+record.sizes[format]+' KB。'),
+    packages[format]+'。'+(record.sizes[format]===undefined?'見本なし':'見本 '+record.sizes[format]+' KB。'),
     ...problems,
     ...explanation,
    ],
@@ -40,27 +42,27 @@ function formatTrial(scenario,formats,explanation,plot){
 
 export const mediaTrials={
  photo:formatTrial('photo',['png','gif','jpeg'],[
-  '用意した JPG は、写真の細部を近似しながら容量を減らす一般的な非可逆方式です。この例では70 KBで条件を満たします。',
- ],'元の画像と PNG・JPG を照らし合わせる'),
+  '細部を少しずつまとめると、記録に必要な場所が減ります。この見本は70 KBで、決めた上限に収まります。',
+ ],'色をそのまま写した絵と、細部をまとめた絵を比べる'),
  logo:formatTrial('logo',['png','jpeg','gif'],[
-  '今回の PNG は元の画素を保ったまま圧縮し、透明度も保存できます。TIFF も可逆の方式を選べます。使える方式は、受取側のソフトウェアも確かめます。',
- ],'元の画像と PNG・JPG の透明度を比べる'),
+  '色をそのまま写した絵は、うしろがうっすら見えるところも残せます。相手の道具でその絵を広げられるかも確かめます。',
+ ],'二通りの絵を重ね、うしろが見えるところを比べる'),
  banner:formatTrial('banner',['jpeg','gif','mp4'],[
-  'この GIF には色の表と、その何番を使うかが入ります。色の表は１枚あたり最大256色で、LZW は番号の列を正確に戻せます。',
+  '影絵の色札は一枚につき最大256色です。色札を使う順番は、届けた先でも同じ順番に戻せます。',
   '見本を４色の表に減らすと、元の明るさ '+paletteSample().map(item=>item.value).join('・')+' は '+paletteSample().map(item=>item.restored).join('・')+' になります。色を減らした時点で元の差の一部が失われます。',
  ]),
  song:formatTrial('song',['mp4','gif','mp3'],[
-  'MP3 は音声用です。ここでは映像が要らず、受取側が再生できる60 KBの見本を選びます。',
+  '歌だけの巻物なら絵は付きません。この見本は60 KBで、相手の道具で聞けます。',
  ]),
  story:formatTrial('story',['gif','mp4','mp3'],[
-  'MP4 は映像や音声などの列を入れる容器です。同じ拡張子でも、映像と音声を圧縮する方式に受取側が対応しているかを確かめます。',
+  '絵と声を一つの巻物に収めても、相手の道具で両方を取り出せるかは、入れ方によって変わります。',
  ]),
- vector:trial(['三角形の位置と辺を SVG のような図形で保存し、大きさに応じて描き直す','４×４の画素だけを残し、１画素ずつ16倍の面積へ広げる','４×４の画素に、画像の幅と高さだけを書き添える'],0,index=>{
+ vector:trial(['角の位置と辺を記し、旗の大きさに合わせて描き直す','４×４の色の升目を残し、各升目を16倍の面積へ広げる','４×４の色の升目に、絵の幅と高さだけを書き添える'],0,index=>{
   const output=emblemGrids(4);
   const cells=index===0?output.vector:output.raster;
   return {lines:[
    '16 × 16画素で、図形から描くと印の画素は '+output.vectorCount+' 個。小さい画素をそのまま広げると '+output.rasterCount+' 個です。',
-   'ベクタでは点や線の位置を残すので、使う大きさで作り直せます。ラスターでは先に決まった画素を残します。SVG に写真を埋め込んだ部分は、元の写真の画素で決まります。',
+   '線の通る場所を記しておくと、使いたい大きさで描き直せます。色を塗った小さな升目の写しを伸ばす場合は、元の升目がそのまま大きくなります。',
   ],plot:{columns:16,samples:cells.flat().map(mark=>mark?'#7d4990':'#fff5d8'),
    caption:index===0?'図形の位置を使って描いた三角の印。':'画素を拡大した三角の印。'}};
  }),
@@ -130,7 +132,7 @@ export async function drawCodecSample(report,plot){
    image.height=24;
    const item=document.createElement('div');
    const label=document.createElement('p');
-   label.textContent=['PNG','JPG'][index]+'。違った画素 '+changed+' / 576。左上の不透明度 '+pixels[3]+' / 255。';
+   label.textContent=[packages.png,packages.jpeg][index]+'。違った画素 '+changed+' / 576。左上の不透明度 '+pixels[3]+' / 255。';
    item.append(image,label);
    previews.append(item);
   }

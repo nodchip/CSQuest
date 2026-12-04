@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -54,7 +54,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('layout stride choice not saved');
    await trial();await mustShow('2番の位置');await check();
    await answer([2]);await mustShow('復帰後も使える');await check();
-   await answer([1]);await mustShow('クラスを選ぶポインタ');await mustShow('フレームポインタ');await check();
+   await answer([1]);await mustShow('道具に付いた種類の札');await mustShow('今の机がどこにあるかを控える');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('アラインメント'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

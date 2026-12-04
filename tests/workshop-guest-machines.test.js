@@ -8,8 +8,8 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopGuestMachinesTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
- assert.deepEqual(trials.loading.run([1]).plot.rows.map(r=>r[0]),['ロード','リンク','初期化']);
- assert.deepEqual(trials.check.run([0]).plot.rows.map(r=>r[1]),['通す','足し算にはIntが二つ必要','足し算にはIntが二つ必要']);
+ assert.deepEqual(trials.loading.run([1]).plot.rows.map(r=>r[0]),['設計を読む','部品をつなぐ','最初の灯りを用意する']);
+ assert.deepEqual(trials.check.run([0]).plot.rows.map(r=>r[1]),['通す','足し算には数の札が二枚必要','足し算には数の札が二枚必要']);
  assert.deepEqual(trials.threads.run([2]).plot.rows,[['A','2','0','2'],['B','3','2','5']]);
  assert.deepEqual(trials.access.run([1]).plot.rows.map(r=>r[2]),['なし','8']);
 });

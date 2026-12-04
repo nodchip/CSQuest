@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -49,13 +49,13 @@ async page=>{
    const previews=report.locator('.garden-codec-preview img');
    await previews.nth(1).waitFor({state:'visible'});
    if(await previews.count()!==2)throw Error('two image encodings were not rendered');
-   await claim('PNG。違った画素 0 / 576','左上の不透明度 128 / 255','左上の不透明度 255 / 255');
+   await claim('色をそのまま写す絵。違った画素 0 / 576','左上の不透明度 128 / 255','左上の不透明度 255 / 255');
    const codecText=await report.locator('.garden-codec-preview').innerText();
-   if(!/JPG。違った画素 [1-9][0-9]* \/ 576/.test(codecText))throw Error('JPEG sampling error was not detected');
+   if(!/細部をまとめた絵。違った画素 [1-9][0-9]* \/ 576/.test(codecText))throw Error('JPEG sampling error was not detected');
    await check();
-   await choose([1]);await trial();await claim('最大256色','LZW','0・0・85・255・255');await check();
-   await choose([2]);await trial();await claim('MP3 は音声用');await check();
-   await choose([1]);await trial();await claim('映像や音声などの列を入れる容器');await check();
+   await choose([1]);await trial();await claim('最大256色','同じ順番に戻せます','0・0・85・255・255');await check();
+   await choose([2]);await trial();await claim('歌だけの巻物なら絵は付きません');await check();
+   await choose([1]);await trial();await claim('入れ方によって変わります');await check();
    await choose([1]);await trial();await claim('印の画素は 120 個','96 個');await check();
    if(!(await p.locator('#new-step').innerText()).includes('6 / 8'))throw Error('raster upscale accepted');
    await choose([1,0]);await trial();
@@ -67,7 +67,7 @@ async page=>{
    await choose([0]);await trial();await claim('１枚 2 ミリ秒','１枚 8 ミリ秒','４ミリ秒');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes('可逆圧縮'))throw Error('lesson missing');
+   if(!(await p.locator('#success-dialog').innerText()).includes('PNG は画素や透明度を可逆に保存'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

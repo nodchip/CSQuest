@@ -52,9 +52,9 @@ async page=>{
    await choice(0).click();await answer([1]);await mustShow('必要になったとき');await check();
    await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('VM type check choice not saved');
-   await trial();await mustShow('Int ／ Ref ／ add');await check();
+   await trial();await mustShow('数の札 ／ 棚の札 ／ 足し算の指示');await check();
    await answer([2]);await mustShow('共用の箱');await check();
-   await answer([1]);await mustShow('インスタンスを作れない');await mustShow('emitだけ渡す');await check();
+   await answer([1]);await mustShow('知らせの受け口がなく、道具を動かせない');await mustShow('知らせの受け口だけ用意する');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('サンドボックス'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -55,7 +55,7 @@ async page=>{
    await answer([3,0]);await mustShow('OSとローダー');await check();
    await answer([0]);await mustShow('5 quiet');await mustShow('5 normal');await check();
    await answer([1]);await mustShow('invalid quantity');await check();
-   await answer([2]);await mustShow('終了状態をOS');await check();
+   await answer([2]);await mustShow('頼んだ人へ終わった知らせを渡す');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('ランタイム'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

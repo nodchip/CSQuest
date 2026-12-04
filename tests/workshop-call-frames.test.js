@@ -9,11 +9,11 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopCallFramesTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
  assert.deepEqual(trials.stack.run([0]).plot.rows,[
-  ['main から outer へ','outer','3'],['outer から inner へ','outer → inner','3'],
-  ['outer に復帰','outer','4'],['main に復帰','空','6'],
+  ['入口の机から中の机へ','中の机','3'],['中の机から奥の机へ','中の机 → 奥の机','3'],
+  ['中の机に戻る','中の机','4'],['入口の机に戻る','空','6'],
  ]);
- assert.equal(trials.native.run([1]).plot.rows[2][0],'call inner');
- assert.deepEqual(trials.chains.run([2]).plot.rows.map(r=>r.slice(1)),[['read → outer','10'],['read → helper','1']]);
+ assert.equal(trials.native.run([1]).plot.rows[2][0],'奥の机へ頼む');
+ assert.deepEqual(trials.chains.run([2]).plot.rows.map(r=>r.slice(1)),[['油を読む仕事 → 中の机','10'],['油を読む仕事 → 仕事を頼んだ机','1']]);
  assert.match(trials.lifetime.run([0]).plot.rows[1][2],/10 を読む/);
 });
 

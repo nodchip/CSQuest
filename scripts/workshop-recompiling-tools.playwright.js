@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -47,13 +47,13 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='recompile after a shape change and compare hypothetical costs';
-   await answer([1,0,3,4]);await mustShow('観測してから');await check();
+   await answer([1,0,3,4]);await mustShow('観察してから');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('optimization and fallback ordering accepted');
    for(const index of [1,0,3,4])await choice(index).click();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('recompilation order not saved');
    await answer([3,0,4]);await mustShow('2回目の最適化');await check();
-   await answer([1]);await mustShow('A4回、B4回、A4回');await mustShow('64');await check();
+   await answer([1]);await mustShow('A4回、B4回、A4回');await mustShow('64');await mustShow('途中で作業札を替える台');await check();
    await answer([0]);await mustShow('途中の値を復元');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('再コンパイル'))throw Error('lesson missing');
    stage='ending';

@@ -2,16 +2,16 @@ const loading={
  caption:'別に立ち上げた作業室で、新しい道具を使えるようにする',
  columns:['段階','処理','灯り工房の例'],
  rows:[
-  ['ロード','名前に合う表現を見つけて取り込む','Lampのクラス定義を読み込む'],
-  ['リンク','命令や型を検証し、必要な準備をする','値の種類とスタックが合うか確認する'],
-  ['初期化','必要になったときに初期化の処理を行う','初めて使うクラスの初期値を決める'],
+  ['設計を読む','道具の名前に合う設計図を探す','灯りの道具の設計図を開く'],
+  ['部品をつなぐ','指示と道具で使える札を照らす','使う札の種類と枚数が合うことを確かめる'],
+  ['最初の灯りを用意する','必要になったときに最初の支度をする','最初に使うときの明かりを決める'],
  ],
 };
 function check(code){
  const stack=[];
  for(const instruction of code){
   if(instruction==='add'){
-   if(stack.at(-1)!=='Int'||stack.at(-2)!=='Int')return '足し算にはIntが二つ必要';
+   if(stack.at(-1)!=='Int'||stack.at(-2)!=='Int')return '足し算には数の札が二枚必要';
    stack.pop();
   }else stack.push(instruction);
  }
@@ -20,7 +20,9 @@ function check(code){
 const types={
  caption:'実行を始める前に、命令に合う値の種類を確認する',
  columns:['命令の札','検査の結果'],
- rows:[['Int','Int','add'],['Int','Ref','add'],['Int','add']].map(code=>[code.join(' ／ '),check(code)]),
+ rows:[['Int','Int','add'],['Int','Ref','add'],['Int','add']].map(code=>[
+  code.map(word=>({Int:'数の札',Ref:'棚の札',add:'足し算の指示'}[word])).join(' ／ '),check(code),
+ ]),
 };
 function runThreads(){
  const a={local:2},b={local:3},shared={count:0};
@@ -36,7 +38,7 @@ const threads={
  rows:runThreads(),
 };
 function start(host){
- if(!Object.hasOwn(host,'emit'))return ['必要な機能がないのでインスタンスを作れない','なし'];
+ if(!Object.hasOwn(host,'emit'))return ['知らせの受け口がなく、道具を動かせない','なし'];
  return ['使う機能を一つ渡せる',String(host.emit(3))];
 }
 const access={
@@ -44,7 +46,7 @@ const access={
  columns:['渡す機能','開始できるか','結果'],
  rows:[
   ['何も渡さない',...start({})],
-  ['emitだけ渡す',...start({emit:n=>n+5})],
+  ['知らせの受け口だけ用意する',...start({emit:n=>n+5})],
  ],
 };
 function single(choices,answer,feedback,plot){
@@ -60,7 +62,7 @@ export const workshopGuestMachinesTrials={
   '読み込み、確認、初期化はどの処理系でも一つの命令で同時に起きます。',
  ],1,[
   '何を読み込むかを先に把握し、使える形かを検査します。',
-  'JVMではクラスのロード、リンク、初期化を区別します。',
+  '設計を読み、使える形か確かめ、必要になったときに最初の灯りを用意します。',
   '各段階で受け持つことが異なり、処理系が行う時点にも約束があります。',
  ],loading),
  check:single([
@@ -87,7 +89,7 @@ export const workshopGuestMachinesTrials={
   '一つの操作を許せば、処理の時間も記憶もいつも制限内に収まります。',
  ],1,[
   '部品に必要な操作を確かめ、許可したものに限って渡します。',
-  '外から受け取るコードのサンドボックスでは、内部の実行と外に出る操作を分けます。',
+  '囲いの中を自由に動くことと、外で許される仕事を分けます。',
   '外でできることを限るのに加え、実行時間や記憶を使いすぎない仕組みを考えます。',
  ],access),
 };

@@ -1,3 +1,4 @@
+const deskNames={outside:'入口の机',outer:'中の机',helper:'仕事を頼んだ机',read:'油を読む仕事',inner:'奥の机',main:'入口の机'};
 const frames={
  outside:{parent:null,caller:null,values:{oil:100}},
  outer:{parent:'outside',caller:'outside',values:{oil:10}},
@@ -10,7 +11,7 @@ function lookup(kind){
  while(id!==null){
   path.push(id);
   const frame=frames[id];
-  if(Object.hasOwn(frame.values,'oil'))return [path.join(' → '),String(frame.values.oil)];
+  if(Object.hasOwn(frame.values,'oil'))return [path.map(place=>deskNames[place]).join(' → '),String(frame.values.oil)];
   id=frame[kind];
  }
 }
@@ -25,33 +26,33 @@ const chains={
 function traceCalls(input){
  const stack=[],rows=[];
  function record(event,value){
-  rows.push([event,stack.map(entry=>entry.name).join(' → ')||'空',String(value)]);
+  rows.push([event,stack.map(entry=>deskNames[entry.name]).join(' → ')||'空',String(value)]);
  }
  stack.push({name:'outer',n:input,return:'main'});
- record('main から outer へ',input);
+ record('入口の机から中の机へ',input);
  stack.push({name:'inner',n:stack.at(-1).n,return:'outer'});
- record('outer から inner へ',stack.at(-1).n);
+ record('中の机から奥の机へ',stack.at(-1).n);
  const inner=stack.pop();
  const result=inner.n+1;
- record(inner.return+' に復帰',result);
+ record(deskNames[inner.return]+'に戻る',result);
  const outer=stack.pop();
- record(outer.return+' に復帰',result+2);
+ record(deskNames[outer.return]+'に戻る',result+2);
  return rows;
 }
 const execution={
- caption:'同じCの関数が呼ぶ枠と戻る順',
+ caption:'三つの机で仕事を頼み、控えを使って戻る',
  columns:['進んだ場所','頼んだ仕事を記録した枠の並び','渡した値か、今戻った値'],
  rows:traceCalls(3),
 };
 const native={
- caption:'Windows x86-64 の見本で、枠の基準の場所を確かめる',
- columns:['命令（抜粋）','何を表すか'],
+ caption:'机の目印、頼んだ仕事、戻る場所を控える',
+ columns:['使う札','何を表すか'],
  rows:[
-  ['push rbp ／ lea rbp, [rsp + 48]','呼ぶ前のrbpを保ち、自分の枠を見る基準を作る'],
-  ['mov dword ptr [rbp - 4], ecx','レジスタで受け取った渡す値を枠の場所に写す'],
-  ['call inner','制御を渡し、呼んだ次の命令を戻り先として保存'],
-  ['mov dword ptr [rbp - 8], eax','戻った結果を自分の枠へ受け取る'],
-  ['add rsp, 48 ／ pop rbp ／ ret','この枠を戻し、保存した戻り先から続ける'],
+  ['机の札を置く','頼んだ人の机を控え、自分の机に目印を置く'],
+  ['受け取った数を控える','受け取った数を自分の作業皿に書く'],
+  ['奥の机へ頼む','今の仕事の続きを覚えて、奥の机へ頼む'],
+  ['答えを控える','奥の机から届いた数を自分の作業皿へ写す'],
+  ['続きの仕事へ戻す','作業皿を片付け、頼んだ人の控えにある続きへ渡す'],
  ],
 };
 function makeReader(input){return {read:state=>state.oil,environment:{oil:input}};}
@@ -60,9 +61,9 @@ const lifetime={
  caption:'呼び出しを出たあとに残すもの',
  columns:['使うとき','手がかり','何が必要か'],
  rows:[
-  ['この関数を呼んでいる間だけ渡す値を読む','受け取り口の値を受け取った枠','戻ったらこの枠を返せる'],
-  ['返したreadを次の仕事で使う','readと一緒に残した環境','元の呼び出しのあとも '+escaped.read(escaped.environment)+' を読む情報が必要'],
-  ['返したreadを使う相手がいなくなった','根からの参照を確認','不要になった環境は回収できる'],
+  ['いま頼まれた仕事で使う数','受け取り口の値を受け取った枠','仕事を終えたら作業皿を返せる'],
+  ['次の係にも油を読む仕事を頼む','油を読む指示と、その指示が使う控え','前の仕事を終えたあとも '+escaped.read(escaped.environment)+' を読む情報が必要'],
+  ['油を読む指示を使う人がいなくなった','もうその控えを読む人がいないか見る','もう使わない控えを片付けられる'],
  ],
 };
 function single(choices,answer,feedback,plot){
@@ -78,8 +79,8 @@ export const workshopCallFramesTrials={
   'inner に制御を渡すと、まだ必要でも outer の枠を片付けます。',
  ],0,[
   '呼ぶとき枠を積み、戻るとき一番上の枠を外します。',
-  'inner は outer の途中で呼び出されたので、まず outer に戻ります。',
-  'outer は途中の状態と復帰先を保ち、inner が戻るまで枠を使います。',
+  '奥の机へ頼んだのは中の机です。まずそこへ答えを返します。',
+  '中の机は奥から答えが届くまで、作業皿に控えを残します。',
  ],execution),
  native:single([
   'レジスタに置いた数を戻り先として使い、数の値に応じて実行する命令を決めます。',
@@ -97,7 +98,7 @@ export const workshopCallFramesTrials={
  ],2,[
   '戻る順と名前を探す順は同じとは限りません。',
   '実行を続ける場所は実際の呼び出しで決まり、名前の探索は定義で決まります。',
-  'この見本では、手順を書いた部屋にある outer の10を読み、仕事が済んだら helper で頼んだ場所の続きに戻ります。',
+  '指示を書いた中の机にある10を読みます。答えは仕事を頼んだ机へ返します。',
  ],chains),
  lifetime:single([
   '関数から戻ったあとも関数の環境を使うなら、その情報だけを長く使える場所に置けます。必要な関数がなくなれば回収できます。',
