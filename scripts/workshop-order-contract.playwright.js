@@ -16,7 +16,13 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).startsWith('正解'))throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const quest=p.getByRole('button',{name:/薬草の受け渡しの約束を書く/});
    const report=p.locator('#workshop-contract-trial-results');
    const open=async()=>{

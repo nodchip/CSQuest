@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from '../src/new-entrances.js';
+import {getWorkshopExperiment} from '../src/workshop-experiments.js';
 import {vectorNext} from '../src/distance-vector.js';
 import {linkSnapshot} from '../src/link-state.js';
 import {decodeEscapedFrame,framePayload} from '../src/frame-escaping.js';
@@ -43,7 +44,8 @@ test('new requests offer independent situations and validate saved progress',()=
   assert.ok(q.scenarios.length>=2);
   assert.ok(q.intro&&q.goal&&q.lesson);
   for(const [i,s] of q.scenarios.entries()){
-   assert.ok(s.prompt&&s.hint&&s.choices.length>=2);
+   assert.ok(s.prompt&&s.choices.length>=2);
+   assert.ok(s.hint||getWorkshopExperiment(id)?.prompts[i],`${id} 場面${i+1} に手がかりがない`);
    assert.equal(checkNewEntrance(id,i,s.answer),true);
    assert.equal(checkNewEntrance(id,i,[]),false);
    assert.equal(checkNewEntrance(id,i,[...s.answer,...s.answer]),false);

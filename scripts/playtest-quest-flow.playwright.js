@@ -51,10 +51,13 @@ async page=>{
    await click('#step-preview');
    await p.locator('.step-activity-preview .step-visited').first().waitFor();
    await click('#new-check');
+   if(!(await p.locator('#new-reason').innerText()).includes('その場で右に回る'))throw Error('movement explanation missing');
+   await click('#new-next');
    const west=p.locator('[data-step-choice="0"]');
    await west.focus();await p.keyboard.press('Space');
    if(await p.locator('[data-new-choice="0"]').getAttribute('aria-pressed')!=='true')throw Error('keyboard did not select a cell');
    await click('#new-check');
+   await click('#new-next');
    await p.locator('#success-dialog[open]').waitFor();
    await p.keyboard.press('Escape');
    await p.locator('#success-dialog').waitFor({state:'hidden'});

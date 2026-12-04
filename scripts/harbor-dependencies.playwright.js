@@ -25,7 +25,13 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).startsWith('正解'))throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const trial=()=>click('#harbor-dependencies-trial');
    const report=p.locator('#harbor-dependencies-trial-results');
    const quest=p.getByRole('button',{name:/港の道と出航の順番を調べる/});

@@ -1,6 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newEntrances} from '../src/new-entrances.js';
+import {climaxSteps} from '../src/story-climax.js';
+
+test('設問を繰り返すだけのヒントを与えない',()=>{
+ for(const [id,quest] of Object.entries(newEntrances)){
+  for(const [stage,scene] of quest.scenarios.entries()){
+   assert.notEqual(scene.hint?.trim(),scene.prompt.trim(),`${id} 場面${stage+1}`);
+  }
+ }
+});
+
+test('集いの各場面は正答理由と誤答ごとの困りごとを伝える',()=>{
+ for(const [index,stage] of climaxSteps.entries()){
+  assert.ok(stage.reason,`場面${index+1}`);
+  const explanations=new Set();
+  for(const [value,label] of stage.choices){
+   if(value===stage.answer){assert.notEqual(stage.reason,label);continue;}
+   const feedback=stage.choiceFeedback[value];
+   assert.ok(feedback,`場面${index+1} ${value}`);
+   assert.notEqual(feedback,stage.hint);
+   explanations.add(feedback);
+  }
+  assert.equal(explanations.size,stage.choices.length-1);
+ }
+});
 
 test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  const {scenarios}=newEntrances['harbor-board-tools'];

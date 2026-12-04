@@ -50,6 +50,8 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    if(!(await p.locator('#new-reason').innerText()).startsWith('観察できました。'))throw Error('missing explanation of observations');
+    await p.locator('#new-next').click();
    }
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');

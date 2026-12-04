@@ -863,6 +863,7 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
  .additional-quest:has(.step-activity-preview) .task-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .additional-quest:has(.step-activity-preview) .task-choices button { min-block-size: 44px; }
  .additional-quest:has(.step-activity-preview) .task-columns { gap: .25rem; }
+ .additional-quest:has(.step-activity-preview) .task-controls > :is(h3,p,details) { margin-block: .2rem .3rem; }
  .additional-quest .step-activity-preview { margin-block: 0; }
  .step-activity-preview #step-preview { min-block-size: 44px; padding-block: .3rem; }
  .task-submit .primary { min-block-size: 44px; padding-block: .3rem; }

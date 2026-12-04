@@ -6845,6 +6845,28 @@ function groupedChoicesReady(groups,selected){
  return groups.every(({indices,count=1})=>indices.filter(i=>selected.includes(i)).length===count);
 }
 
+function taskReviewMarkup(final){
+ return `<div class="task-review" hidden><p id="new-reason"></p><button id="new-next" class="primary" aria-describedby="new-reason">${final?'達成の場面を見る':'次の場面へ'}</button></div>`;
+}
+
+function showTaskReview(reason,nextAction){
+ const next=app.querySelector('#new-next');
+ app.querySelector('#new-reason').textContent=reason;
+ next.onclick=nextAction;
+ next.parentElement.hidden=false;
+ next.focus();
+}
+
+function firstUnmetOrderRule(scenario,selection){
+ if(!scenario.orderFeedback)return undefined;
+ const orders=[scenario.answer,...(scenario.alternateAnswers??[])];
+ const matches=orders.map(order=>{
+  const position=order.findIndex((choice,index)=>choice!==selection[index]);
+  return position===-1?order.length:position;
+ });
+ return scenario.orderFeedback[Math.max(...matches)];
+}
+
 function newQuest(){
  const content=lessonPackage(newQuest);
  if(!content)return;
@@ -6875,7 +6897,7 @@ function newQuest(){
   for(const character of id)seed=(Math.imul(seed,31)+character.charCodeAt(0))>>>0;
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
- let trialsPassed=false;
+ let trialsPassed=false,reviewing=false;
  const bench=!done&&experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):null;
  const table=reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:'';
  const picture=!done&&!experiment?newActivity(id,scenario,selected,draft.length)+fourActivity(id,{...scenario,choices:choiceLabels},selected):'';
@@ -6889,12 +6911,12 @@ function newQuest(){
   <div class="actions task-submit">${trialName?`<button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:''}
    <button id="new-check" class="primary">確かめる</button>
   </div>
-  <details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`;
+  ${scenario.hint?'<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>':''}`;
  const task=`<div class="task-columns${visual?' has-task-visual':''}">
   ${visual?`<div class="task-visual">${visual}</div>`:''}
   <div class="task-controls"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
    ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':groups?'':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
-   ${scenario?.reason?'<div class="task-review" hidden><p id="new-reason"></p><button id="new-next" class="primary" aria-describedby="new-reason">'+(draft.length+1===q.scenarios.length?'達成の場面を見る':'次の場面へ')+'</button></div>':''}
+   ${scenario?.reason?taskReviewMarkup(draft.length+1===q.scenarios.length):''}
    ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
   </div></div>`;
  app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:task,panelClass:'additional-quest',after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
@@ -6939,7 +6961,7 @@ function newQuest(){
    recordQuestProgress();
   });
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
-  app.querySelector('#new-hint').textContent=scenario.hint;
+  if(scenario.hint)app.querySelector('#new-hint').textContent=scenario.hint;
   app.querySelectorAll('#new-instructions li').forEach((item,i)=>{item.textContent=scenario.instructions[i];});
   const choose=(i,source)=>{
    selected=state.newSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];
@@ -7034,7 +7056,7 @@ function newQuest(){
    if(next&&showConditions)next.open=true;
   };
   const recordAction=(action,focusAction=action)=>{
-   if(experiment.history.length>=workshopExperimentLimit)return;
+   if(reviewing||experiment.history.length>=workshopExperimentLimit)return;
    saveHistory([...experiment.history,action]);
    if(focusAction===null)return;
    const next=app.querySelector(`[data-experiment-action="${focusAction}"]`);
@@ -7126,7 +7148,7 @@ function newQuest(){
    return;
   }
   if(!matchesEntranceAnswer(scenario,answer)){
-   status.textContent=choiceFeedback().join(' ')||scenario.hint;
+   status.textContent=choiceFeedback().join(' ')||firstUnmetOrderRule(scenario,answer)||scenario.hint;
    status.focus({preventScroll:true});
    return;
   }
@@ -7136,14 +7158,11 @@ function newQuest(){
    return;
   }
   if(!scenario.reason){advance(answer);return;}
-  const next=app.querySelector('#new-next');
-  app.querySelector('#new-reason').textContent=`正解。${scenario.reason}`;
+  reviewing=true;
   status.textContent='';
   app.querySelector('#new-check').parentElement.hidden=true;
-  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, [data-step-choice]'))control.disabled=true;
-  next.onclick=()=>advance(answer);
-  next.parentElement.hidden=false;
-  next.focus();
+  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, [data-step-choice], [data-experiment-action]'))control.disabled=true;
+  showTaskReview(`${experiment?'観察できました。':'正解。'}${scenario.reason}`,()=>advance(answer));
  });
  if(canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
   const choosingSender=draft.length===1;
@@ -7272,6 +7291,8 @@ function midHistory(notices,region){
 }
 function worldFinale(){
  const history=state.storyClimaxHistory??[],step=climaxSteps[history.length],done=climaxComplete(history),quest=step?.quest??3;
+ const nextStep=climaxSteps[history.length+1],lastInQuest=nextStep?.quest!==quest;
+ let reviewing=false;
  const heading=['','手紙の道筋をたどる','中継所から手紙を運ぶ','手紙を本人に届ける'][quest];
  const lesson=['','時刻つきの記録を使うと、出来事の順序をたどれます。通信でも、途中の場所が次の送り先を決めて情報を届けます。','二人が同じ道具を使うときは、使う順番を調整し、使い終えてから次の人に渡します。コンピュータでも仕事の順番と共有する資源の管理が必要です。','本人が希望する伝え方を尋ねることと、本人かどうか確かめることは別の役目です。事前に共有した秘密を人目に触れずに確かめ、両方を大切にします。'][quest];
  const mapChoice=history.length===3||history.length===4;
@@ -7282,9 +7303,30 @@ function worldFinale(){
  app.innerHTML=done?questResultLayout({title,body:`<h2>手紙が届きました</h2><p>レンの家族は手紙を開き、何度も読み返しました。</p><blockquote>「無事に着いたのね。本当によかった。知らせてくれてありがとう」</blockquote>${dialogue('nono','届いたね！ みんなに知らせよう！')}<p>遠くにいるレンの知らせを、集まった各地の仲間が喜んでいます。</p>${storyRegions.filter(id=>id!=='harbor').map(id=>dialogue(...finalePeople[id])).join('')}${dialogue('lira','みんなの力で、大切な知らせが届いたわ。ありがとう。')}${dialogue('nono','あっ、四つの土地から知らせが来たよ。道がつながったお祝いに、みんなで祭りを開くんだって！')}<p>四つの土地で、祭りに届ける品や知らせを集めましょう。各地のお手伝いを二つずつ終えると、祭りの知らせが届きます。</p><button id="climax-finish" class="primary">新しい旅先を見る</button>${footer}`}):
   questActivityLayout({title,scene:true,before:`${history.length===0?'<img src="./data/art/festival-city.webp" width="1440" height="810" decoding="async" alt="人々が集まる灯りの広場">':''}`,speech:`${history.length===0?dialogue('lira','各地で起きた小さな行き違いが重なり、大切な手紙が届かなくなっているの。みんなと一緒に道をつなぎ直しましょう。'):''}<h2>${heading}</h2><p>依頼 ${quest} / 3</p>${dialogue(quest===1?'yuno':quest===2?'haru':'mizuho',quest===1?'記録と地図を並べたわ。一緒に手紙の通った道をたどりましょう。':quest===2?'荷車は一台だけ。二人の準備を見て、順番に運ぼう。':'本人に無理のない方法を聞いて、大切な手紙を渡そうね。')}`,goal:step.goal,
    briefing:`<p>${step.prompt}</p>${situation}`,
-   body:`${mapChoice?'<p>地図から地点を選びましょう。</p>':`<div class="actions">${step.choices.map(([id,label])=>`<button data-climax-action="${id}">${label}</button>`).join('')}</div>`}<details><summary>手がかりを聞く</summary><p>${step.hint}</p></details><p id="climax-status" role="status" tabindex="-1"></p>`,
+   body:`${mapChoice?'<p>地図から地点を選びましょう。</p>':`<div class="actions">${step.choices.map(([id,label])=>`<button data-climax-action="${id}">${label}</button>`).join('')}</div>`}<details><summary>手がかりを聞く</summary><p>${step.hint}</p></details><p id="climax-status" role="status" tabindex="-1"></p>${taskReviewMarkup(lastInQuest)}`,
    after:`${questSuccessDialog({headingId:"climax-success-title",title:heading,lesson,body:`${dialogue('nono','やったね！ みんなと一緒に、次へつなごう！')}<button id="climax-continue" class="primary">続きを見る</button>`})}${footer}`});
- app.querySelectorAll('[data-climax-action]').forEach(button=>button.onclick=()=>{const result=tryClimaxAction(history,button.dataset.climaxAction);if(!result.accepted){const status=app.querySelector('#climax-status');status.textContent=`もう一度考えてみましょう。${step.hint}`;status.focus({preventScroll:true});return;}recordQuestProgress('world-finale',{storyClimaxHistory:result.history},false);const next=climaxSteps[result.history.length];if(!next||next.quest!==quest){const dialog=app.querySelector('#success-dialog');dialog.addEventListener('cancel',event=>event.preventDefault());showAdventureModal(dialog);app.querySelector('#climax-continue').onclick=()=>{dialog.close();worldFinale();app.querySelector('h2')?.focus({preventScroll:true});};}else{worldFinale();app.querySelector('#climax-status')?.focus({preventScroll:true});}});
+ app.querySelectorAll('[data-climax-action]').forEach(button=>button.onclick=()=>{
+  if(reviewing)return;
+  const action=button.dataset.climaxAction,result=tryClimaxAction(history,action);
+  const status=app.querySelector('#climax-status');
+  if(!result.accepted){status.textContent=step.choiceFeedback[action]??step.hint;status.focus({preventScroll:true});return;}
+  reviewing=true;
+  status.textContent='';
+  for(const choice of app.querySelectorAll('[data-climax-action]')){
+   if(choice.matches('button'))choice.disabled=true;
+   else{choice.setAttribute('aria-disabled','true');choice.setAttribute('tabindex','-1');}
+  }
+  const continueStory=()=>{worldFinale();const heading=app.querySelector('h2');heading.tabIndex=-1;heading.focus();};
+  showTaskReview(`正解。${step.reason}`,()=>{
+   recordQuestProgress('world-finale',{storyClimaxHistory:result.history},false);
+   if(lastInQuest){
+    const dialog=app.querySelector('#success-dialog');
+    dialog.addEventListener('cancel',event=>event.preventDefault());
+    showAdventureModal(dialog);
+    app.querySelector('#climax-continue').onclick=()=>{dialog.close();continueStory();};
+   }else continueStory();
+  });
+ });
  app.querySelectorAll('.climax-map-choice').forEach(button=>button.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();button.dispatchEvent(new MouseEvent('click',{bubbles:true}));}}));
  app.querySelector('#climax-finish')?.addEventListener('click',()=>{recordQuestProgress('world-finale',{},true);show('travel');});
  app.querySelector('#finale-back').onclick=()=>show(state.worldFinaleFrom??'choices');

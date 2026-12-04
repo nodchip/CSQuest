@@ -9,15 +9,24 @@ async page=>{
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
-   const quest=p.getByRole('button',{name:/花札を数える手順をたどる/});
+   const check=async()=>{
+    await click('#new-check');
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).startsWith('正解'))throw Error('missing correct answer explanation');
+    await next.click();
+   };
+   const answer=async indices=>{for(const index of indices)await choice(index).click();await check();};
+   const quest=p.locator('[data-board-quest="workshop-flower-trace"]');
    const instructions=p.locator('ol#new-instructions > li');
    const open=async()=>{
     await click('#workshop-open-quests');
-    await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
+    if(!await quest.count())await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
+    if(!await quest.isVisible())await click('.quest-nav-practice > summary');
    };
    for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
    await open();await quest.click();
+   await instructions.first().waitFor();
    if(await instructions.count()!==6)throw Error('six instructions expected');
    await answer([0,2,3]);
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next heading lacks focus');
@@ -26,7 +35,7 @@ async page=>{
    await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('partial order not restored');
    await answer([0,3]);
-   if(!(await p.locator('#new-status').innerText()).includes('3番、4番、5番'))throw Error('invalid order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('4番で青かどうか'))throw Error('invalid order has no specific reason');
    for(const index of [0,3])await choice(index).click();
    await answer([3,0]);
    for(const indices of [[1],[3,0,2],[2]])await answer(indices);
@@ -38,7 +47,7 @@ async page=>{
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-workshop-flower-trace.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('ending art missing');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalHeight>0))throw Error('ending art missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

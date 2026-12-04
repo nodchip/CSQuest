@@ -9,11 +9,19 @@ async page=>{
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
-   const quest=p.getByRole('button',{name:/入れ子の箱に合う数え方を選ぶ/});
+   const check=async()=>{
+    await click('#new-check');
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).startsWith('正解'))throw Error('missing correct answer explanation');
+    await next.click();
+   };
+   const answer=async indices=>{for(const index of indices)await choice(index).click();await check();};
+   const quest=p.locator('[data-board-quest="workshop-recursion-choice"]');
    const open=async()=>{
     await click('#workshop-open-quests');
-    await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
+    if(!await quest.count())await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
+    if(!await quest.isVisible())await click('.quest-nav-practice > summary');
    };
    for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
    await open();await quest.click();

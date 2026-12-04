@@ -61,7 +61,7 @@
         "src/link-choice.js": "f8af061dafa25b524ede06fce2792f3c07acf10a58472a00f871773a1eb246af",
         "tests/transport-needs.test.js": "eb42c8e4e0276cb44826823525121b6966a72166862494f890fdf28583eea851",
         "tests/link-choice.test.js": "025005acfeee888b4747c9070a877274038f34c51a7c41ace71fa544d7d92794",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Applications:学習成果:CS Core:2": {
@@ -74,7 +74,7 @@
         "src/link-choice.js": "f8af061dafa25b524ede06fce2792f3c07acf10a58472a00f871773a1eb246af",
         "tests/transport-needs.test.js": "eb42c8e4e0276cb44826823525121b6966a72166862494f890fdf28583eea851",
         "tests/link-choice.test.js": "025005acfeee888b4747c9070a877274038f34c51a7c41ace71fa544d7d92794",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "DM-Security:トピック:Non-core:9": {
@@ -115,7 +115,7 @@
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:トピック:KA Core:4": {
@@ -126,7 +126,7 @@
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:学習成果:KA Core:3": {
@@ -137,7 +137,7 @@
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:学習成果:KA Core:4": {
@@ -148,7 +148,7 @@
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:トピック:KA Core:1": {
@@ -159,7 +159,7 @@
       "files": {
         "src/cellular-registration.js": "6368e169f9fb41fac5da4009a80d1c9d6aae78d34d3a27183c847894097d87ba",
         "tests/cellular-registration.test.js": "e3f608ee319a2a3c33526f1608cbf4c03265357cef257a8ccaf1be0f8d911ad8",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:学習成果:KA Core:1": {
@@ -170,7 +170,7 @@
       "files": {
         "src/cellular-registration.js": "6368e169f9fb41fac5da4009a80d1c9d6aae78d34d3a27183c847894097d87ba",
         "tests/cellular-registration.test.js": "e3f608ee319a2a3c33526f1608cbf4c03265357cef257a8ccaf1be0f8d911ad8",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:トピック:KA Core:2": {
@@ -181,7 +181,7 @@
       "files": {
         "src/wireless-roaming.js": "978c981078b354bd5f5eb8d7f678297ab5ec9acc2bebf7241510d1a692bcafac",
         "tests/wireless-roaming.test.js": "796ec674475adf4c1141a316c2f0a4ccba2e54dd3d812f3da8f11647b76db507",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Mobility:学習成果:KA Core:2": {
@@ -192,7 +192,7 @@
       "files": {
         "src/wireless-roaming.js": "978c981078b354bd5f5eb8d7f678297ab5ec9acc2bebf7241510d1a692bcafac",
         "tests/wireless-roaming.test.js": "796ec674475adf4c1141a316c2f0a4ccba2e54dd3d812f3da8f11647b76db507",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Security:トピック:KA Core:3c": {
@@ -207,7 +207,7 @@
         "tests/firewall-state.test.js": "b77d388a2e0f162895d39f584a3ff898e0d156bb774dfe06f654c0425ae7085b",
         "tests/intrusion-threshold.test.js": "217a9a3980cc96a64f70effc18b875026efbde075fab40d2688bc6215228f775",
         "tests/signature-lab.test.js": "ceb28b6a9d70177294963911813733d933ae53d2c1306135d3086f4ca8acc094",
-        "tests/new-entrances.test.js": "02891c69ebeb790e21f741c2a836a58396fbb9249103cd30964ab2b28099a309"
+        "tests/new-entrances.test.js": "18590fe5fca2d499b36e53e096da6c44aeb6a0752b56cbb3d7cd5a5e95a4b755"
       }
     },
     "NC-Routing:トピック:KA Core:2": {
