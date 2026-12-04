@@ -7,6 +7,7 @@ import {parse} from 'acorn';
 import {newEntrances, newEntranceIds} from '../src/new-entrances.js';
 import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
 import {readQuestAreas} from '../src/quest-board.js';
+import {questDefinitions,gatheringQuest} from '../src/quest-registry.js';
 
 test('production separates the adventure entry, lessons, and later views',async()=>{
   execFileSync(process.execPath,['scripts/build.mjs']);
@@ -30,9 +31,16 @@ test('production separates the adventure entry, lessons, and later views',async(
   await readGameModule(gameEntry);
   const game=[...gameSources.values()].join('\n');
   assert.ok(Buffer.byteLength(game)<1_200_000,'Starting the adventure should keep experiments and restore validation deferred');
+  assert.match(game,/以前の冒険の記録を読み込めませんでした/);
   const index=JSON.parse(await readFile('dist/quest-area-index.json','utf8'));
   const expectedAreas=readQuestAreas(await readFile('docs/curriculum-verification.csv','utf8'));
   assert.deepEqual(index,Object.fromEntries([...expectedAreas].map(([id,areas])=>[id,[...areas]])));
+  const learningNotes=JSON.parse(await readFile('dist/learning-legacy-index.json','utf8'));
+  const legacyIds=[...questDefinitions.values(),gatheringQuest].filter(({activity})=>activity!=='scenarios').map(({id})=>id);
+  assert.deepEqual(Object.keys(learningNotes).sort(),legacyIds.sort());
+  assert.ok(Object.values(learningNotes).every(note=>typeof note==='string'&&note.trim()));
+  assert.match(learningNotes['workshop-opening'],/順次処理/);
+  assert.match(learningNotes[gatheringQuest.id],/時刻つきの記録/);
   const manifest=JSON.parse(await readFile('dist/lesson-modules.json','utf8'));
   assert.deepEqual(Object.keys(manifest).filter(key=>!key.startsWith('view:')).sort(),[...newEntranceIds].sort());
   const lesson=manifest['workshop-steps'];

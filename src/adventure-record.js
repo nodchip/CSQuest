@@ -1,7 +1,7 @@
 import {showAdventureModal} from './adventure-modal.js';
 import {curriculumAreas, curriculumProgress, loadQuestCurriculum} from './quest-board.js';
 
-export function openAdventureRecord(container, {opener, visited, milestones, completed, recent = []}) {
+export function openAdventureRecord(container, {opener, visited, milestones, completed, recent = [], titleFor, lessonFor}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board adventure-record';
   dialog.setAttribute('aria-labelledby', 'adventure-record-heading');
@@ -12,6 +12,10 @@ export function openAdventureRecord(container, {opener, visited, milestones, com
       <h3 id="record-recent-heading">最近達成した依頼</h3>
       ${recent.length ? '<ul class="record-recent"></ul>' : '<p>達成した依頼がここに並びます。</p>'}
     </section>
+    <details class="learning-notes">
+      <summary>学びのまとめ</summary>
+      ${completed.size?'<p>達成した依頼の「情報科学とのつながり」を、最近達成した順に読み返せます。</p><label>分野 <select id="learning-notes-area" disabled><option value="">すべての分野</option></select></label><p class="learning-notes-status" role="status"></p><ul class="learning-notes-list"></ul><button type="button" class="learning-notes-more" hidden>もっと見る</button>':'<p>依頼を達成すると、ここで解説を読み返せます。</p>'}
+    </details>
     <section aria-labelledby="curriculum-progress-heading">
       <h3 id="curriculum-progress-heading">CS2023 全17分野の進み具合</h3>
       <p>関連する依頼をすべて達成した項目を数えます。</p>
@@ -38,6 +42,20 @@ export function openAdventureRecord(container, {opener, visited, milestones, com
     const item = document.createElement('li');
     item.textContent = text;
     footprints.append(item);
+  }
+  const notes=dialog.querySelector('.learning-notes');
+  if(completed.size){
+    let loading;
+    notes.ontoggle=()=>{
+      if(!notes.open||loading)return;
+      const status=notes.querySelector('.learning-notes-status');
+      status.textContent='まとめを読み込んでいます……';
+      loading=import('./learning-notes.js').then(({mountLearningNotes})=>
+        notes.isConnected&&mountLearningNotes(notes,{completed,titleFor,lessonFor})).catch(()=>{
+        loading=undefined;
+        status.textContent='まとめを読み込めませんでした。いったん閉じてから開き直してください。';
+      });
+    };
   }
   const status = dialog.querySelector('.record-status');
   const retry = dialog.querySelector('.record-retry');

@@ -1,0 +1,91 @@
+async page=>{
+ const runs=[];
+ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+  const context=await page.context().browser().newContext({viewport,reducedMotion:'reduce'});
+  const p=await context.newPage(),errors=[];
+  p.on('pageerror',error=>errors.push(error.message));
+  try{
+   await p.goto(new URL('./',page.url()).href);
+   const click=selector=>p.locator(selector).click();
+   const dismiss=async()=>{
+    for(let i=0;i<5;i++){
+     const overlay=p.locator('#story-conversation-next, #unlock-continue').first();
+     if(!await overlay.isVisible())break;
+     await overlay.click();
+    }
+   };
+   const within=async selector=>{
+    const control=p.locator(selector).first();
+    await control.waitFor();
+    const box=await control.boundingBox();
+    if(box.y<0||box.y+box.height>viewport.height+1){
+     throw Error(selector+' outside first view: '+JSON.stringify(box));
+    }
+    return Math.ceil(box.y+box.height);
+   };
+   for(const selector of ['#new','#next','#accept','[data-command=forward]','[data-command=forward]','#execute'])await click(selector);
+   await click('#success-dialog .next-quest');
+   await p.locator('#forest-accept').waitFor();
+   await click('#forest-accept');
+   for(const id of ['forward','right','forward'])await click('[data-command='+id+']');
+   await click('#execute');
+   await p.locator('#success-dialog .next-quest').waitFor();
+   await click('#return');await click('#back');
+   await dismiss();
+   await p.evaluate(()=>scrollTo(0,0));
+   const talk=await within('#talk'),intro=await within('.regional-visual .speech');
+   await click('#talk');
+   await p.locator('#next-scene').waitFor();
+   await click('#workshop-open-quests');
+   const lesson=p.locator('[data-board-quest="workshop-steps"]');
+   if(!await lesson.isVisible())await click('.quest-nav-practice > summary');
+   await lesson.click();await p.locator('#new-check').waitFor();
+   await p.evaluate(()=>scrollTo(0,0));
+   const check=await within('#new-check'),back=await within('#quest-return');
+   if(viewport.width===1280){
+    const left=await p.locator('.task-visual').boundingBox(),right=await p.locator('.task-controls').boundingBox();
+    if(left.x+left.width>right.x+1)throw Error('board and choices do not have separate columns');
+   }
+   await click('[data-step-choice="1"]');
+   if(await p.locator('[data-new-choice="1"]').getAttribute('aria-pressed')!=='true')throw Error('the board did not select the answer');
+   await click('#step-preview');
+   await p.locator('.step-activity-preview .step-visited').first().waitFor();
+   await click('#new-check');
+   const west=p.locator('[data-step-choice="0"]');
+   await west.focus();await p.keyboard.press('Space');
+   if(await p.locator('[data-new-choice="0"]').getAttribute('aria-pressed')!=='true')throw Error('keyboard did not select a cell');
+   await click('#new-check');
+   await p.locator('#success-dialog[open]').waitFor();
+   await p.keyboard.press('Escape');
+   await p.locator('#success-dialog').waitFor({state:'hidden'});
+   await click('#quest-return');
+   await dismiss();
+   await p.locator('.windmill-quest-menu').waitFor();
+   if(!await lesson.count())throw Error('did not return to the same quest list');
+   await click('#windmill-menu-back');
+   if(await p.locator('.windmill-quest-menu').isVisible())await click('#windmill-menu-back');
+   await click('.open-quest-board');
+   await p.locator('#quest-board-name').fill('ノノへのお願いを並べる');
+   await p.locator('#quest-board-completed').check();
+   const row=p.locator('#quest-board-results .quest-board-row').filter({hasText:'ノノへのお願いを並べる'});
+   await row.locator('strong').click();
+   await p.locator('#quest-board-heading').waitFor({state:'hidden'});
+   if(await p.locator('#quest-return').isVisible())await click('#quest-return');
+   await dismiss();
+   await p.locator('.windmill-quest-menu').waitFor();
+   await click('#windmill-menu-back');
+   if(await p.locator('.windmill-quest-menu').isVisible())await click('#windmill-menu-back');
+   await click('.open-quest-board');
+   await p.locator('#quest-board-name').fill('木立');
+   const keyboardRow=p.locator('#quest-board-results .quest-board-row').filter({hasText:'木立'}).first();
+   await keyboardRow.focus();
+   await p.keyboard.press('Enter');
+   await p.locator('#accept').waitFor();
+   if(errors.length)throw Error(errors.join(' / '));
+   runs.push({viewport,talk,intro,check,back});
+  }catch(error){
+   throw Error(error.message+' at '+(await p.locator('h1').allTextContents()).join(' / ')+' Errors: '+errors.join(' / '));
+  }finally{await context.close();}
+ }
+ return {ok:true,runs};
+}

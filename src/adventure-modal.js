@@ -34,6 +34,7 @@ export function showAdventureModal(dialog) {
     }
   }
   dialog.showModal();
+  dialog.dispatchEvent(new Event('adventure-modal-open', {bubbles:true}));
 }
 
 export function confirmAdventure(message) {

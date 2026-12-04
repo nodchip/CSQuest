@@ -12,9 +12,11 @@ async page=>{
     await dismiss();
     await p.evaluate(()=>scrollTo(0,0));
     const measure=selector=>p.locator(selector).evaluate(node=>Math.ceil(node.getBoundingClientRect().bottom));
+    const speech=p.locator('.regional-visual .speech').first();
     hubs[region]={
      quests:await measure('#'+region+'-open-quests'),
      journal:await measure('#travel-journal-title'),
+     ...(await speech.isVisible()?{dialogue:await speech.evaluate(node=>Math.ceil(node.getBoundingClientRect().bottom))}:{}),
     };
    };
    const dismiss=async()=>{

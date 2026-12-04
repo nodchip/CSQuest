@@ -7,6 +7,7 @@ import {newEntrances} from '../src/new-entrances.js';
 import {getWorkshopExperiment} from '../src/workshop-experiments.js';
 import {readQuestAreas} from '../src/quest-board.js';
 import {lessonBundles} from './lesson-bundles.mjs';
+import {legacyLearningNotes} from './learning-bundles.mjs';
 
 const out='dist';
 await mkdir(out,{recursive:true});
@@ -22,8 +23,9 @@ for(const file of await readdir(`${out}/data/art`,{withFileTypes:true})){
   if(file.isFile()&&!sourceArt.has(file.name))await rm(`${out}/data/art/${file.name}`,{force:true});
 }
 
+const appSource=await readFile('src/app.js','utf8');
 const {entries,plugin}=await lessonBundles(
-  await readFile('src/app.js','utf8'),await readFile('src/new-entrances.js','utf8'),newEntrances,
+  appSource,await readFile('src/new-entrances.js','utf8'),newEntrances,
   await readFile('src/workshop-experiments.js','utf8'));
 const {metafile}=await build({
   entryPoints:[{in:'src/startup.js',out:'app'},...entries],
@@ -70,6 +72,7 @@ await writeFile(`${out}/lesson-modules.json`,JSON.stringify(lessonFiles));
 const questAreas=readQuestAreas(await readFile('docs/curriculum-verification.csv','utf8'));
 await writeFile(`${out}/quest-area-index.json`,JSON.stringify(Object.fromEntries(
   [...questAreas].map(([id,areas])=>[id,[...areas]]))));
+await writeFile(`${out}/learning-legacy-index.json`,JSON.stringify(legacyLearningNotes(appSource)));
 
 const currentOutputs=new Set(outputs.map(([file])=>outputName(file)));
 for(const dir of ['','chunks/','lessons/','views/']){

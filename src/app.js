@@ -472,6 +472,11 @@ titleReturn.type='button';
 titleReturn.textContent='タイトルへ戻る';
 titleReturn.hidden=true;
 headerActions.prepend(titleReturn);
+const questReturn=document.createElement('button');
+questReturn.id='quest-return';
+questReturn.type='button';
+questReturn.hidden=true;
+headerActions.prepend(questReturn);
 mountSettings();
 titleReturn.onclick=async()=>{
   if(error&&!await confirmAdventure('このタブの進行を保存できていません。タイトルへ戻りますか？'))return;
@@ -1073,7 +1078,7 @@ async function initializeAdventure(){
  if(lastSaved!==null){
   try{state=await readAdventureSave(lastSaved);}catch{saveProtected=true;}
  }
- if(saveProtected)error='????????????????????????????????????';
+ if(saveProtected)error='以前の冒険の記録を読み込めませんでした。元の記録はそのまま残しています。';
 }
 function soundMilestones(){
  const groups=Object.values(state?.questGroups?.pending??{}).reduce((total,items)=>total+items.length,0);
@@ -1109,11 +1114,53 @@ function questCatalogTitle(id){
  return getQuestDefinition(id)?.title;
 }
 
-let requestedQuest=null,plannedDestination=null;
+let requestedQuest=null,plannedDestination=null,questListOrigin=null;
 function openRegionalQuest(region,id){
  requestedQuest={region:region.id,id};
  show(region.target);
 }
+function regionalRecommendations(region){
+ return region==='workshop'?['forest','branch','loop']:(worldRegionQuests[region]??[]).slice(0,2);
+}
+function displayQuestReturn(definition){
+ questReturn.hidden=!definition;
+ if(!definition)return;
+ const fromList=questListOrigin?.id===definition.id?questListOrigin:null;
+ const opening=definition.id==='workshop-opening'&&!state.executed;
+ questReturn.textContent=opening?'← 依頼の説明へ戻る':fromList?'← 依頼一覧へ戻る':'← 拠点へ戻る';
+ questReturn.onclick=()=>{
+  if(opening){show('introduction');return;}
+  const region=travelPlaces.find(place=>place.id===definition.region);
+  if(fromList)requestedQuest={region:region.id,group:fromList.group};
+  show(region.target);
+ };
+}
+app.addEventListener('adventure-modal-open',event=>{
+ const dialog=event.target;
+ if(dialog.id!=='success-dialog'||dialog.querySelector('.next-quest'))return;
+ const definition=questAtView(state.place,state);
+ if(!definition)return;
+ const finish=dialog.querySelector('.actions .primary');
+ if(!finish)return;
+ const region=travelPlaces.find(place=>place.id===definition.region);
+ const available=availableQuestGroups(region.id,allQuestGroups(state)[region.id]).flatMap(group=>group.available);
+ const next=regionalRecommendations(region.id).find(id=>id!==definition.id&&!state.completed.includes(id)&&available.includes(id));
+ if(!next)return;
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='next-quest';
+ button.textContent='次のおすすめ依頼へ進む';
+ const title=document.createElement('span');
+ title.textContent=questCatalogTitle(next);
+ button.append(title);
+ button.onclick=()=>{
+  finish.click();
+  if(state.completed.includes(definition.id)||definition.id==='workshop-opening'&&state.executed){
+   openRegionalQuest(region,next);
+  }
+ };
+ finish.parentElement.append(button);
+});
 function showAdventureRecord(opener){
  const discovered=new Set(availableTravelPlaces(state).map(place=>place.id));
  const visited=travelPlaces.filter(place=>discovered.has(place.id)&&(state.mapVisited??[]).includes(place.id)).map(place=>place.name);
@@ -1121,10 +1168,12 @@ function showAdventureRecord(opener){
  if(state.executed)milestones.push('工房に灯りを届けた');
  if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
  if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
- const completed=new Set(state.executed?[...state.completed,'workshop-opening']:state.completed);
+ const completed=new Set([...(state.executed?['workshop-opening']:[]),...state.completed]);
+ if(state.storyClimaxComplete)completed.add('world-finale');
  const recent=[...(state.executed?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
   .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
- openAdventureRecord(app,{opener,visited,milestones,completed,recent});
+ openAdventureRecord(app,{opener,visited,milestones,completed,recent,titleFor:questCatalogTitle,
+  lessonFor:async id=>Object.hasOwn(newEntrances,id)?(await loadNewEntrance(id)).quest:undefined});
 }
 function questBoardButton(){
  const button=document.createElement('button');
@@ -1288,6 +1337,7 @@ function title(){
  animatedPlace=null;
  delete app.dataset.activeQuest;
  titleReturn.hidden=true;
+ questReturn.hidden=true;
  document.documentElement.dataset.region='workshop';
  adventureHeader.querySelector('small').textContent='はじまりの工房';
  renderTitle(app,{hasSave:!!state,warning:error,start:startNewAdventure,resume:resumeAdventure});
@@ -1450,7 +1500,7 @@ function choices(){
   if(state.storyClimaxComplete&&festivalReady(state.completed)){
    const section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>工房に届いた新しい依頼</h2><p>花の数を数える仕掛けを作りましょう。</p><button id="flower-lab">花びらの仕分け機${state.completed.includes('workshop-flower-lab')?'（達成済み）':''}</button>`;app.querySelector('h2').before(section);section.querySelector('#flower-lab').onclick=()=>show('workshop-flower-lab');
   }
-  app.querySelector('#talk').onclick=()=>{state.place='talk';persist();choices();app.querySelector('#next-scene').focus();};
+  app.querySelector('#talk').onclick=()=>{show('talk');app.querySelector('#next-scene')?.focus();};
   app.querySelector('#outside').onclick=()=>show('outside');
   app.querySelectorAll('[data-encounter]').forEach(button=>button.onclick=()=>{state.activeQuest=button.dataset.encounter;show('encounter');});
   app.querySelector('#travel')?.addEventListener('click',()=>show('travel'));
@@ -1774,7 +1824,25 @@ function setupMidQuestNavigation(region){
  const dashboard=document.createElement('div');
  dashboard.className='regional-dashboard';
  scene.classList.add('regional-hub');
- scene.querySelector('h1').after(dashboard);
+ const heading=scene.querySelector('h1');
+ heading.after(dashboard);
+ const illustration=scene.querySelector(':scope > img:first-child');
+ const conversations=[...scene.querySelectorAll(':scope > .speech')];
+ const talk=scene.querySelector('#talk')?.parentElement;
+ if(illustration||conversations.length||talk){
+  const visual=document.createElement('div');
+  visual.className='regional-visual';
+  heading.after(visual);
+  if(illustration)visual.append(illustration);
+  visual.append(...conversations);
+  if(talk){
+   const talkHeading=talk.previousElementSibling;
+   if(talkHeading?.tagName==='H2')visual.append(talkHeading);
+   visual.append(talk);
+   const conversation=scene.querySelector('#next-scene');
+   if(conversation)visual.append(conversation);
+  }
+ }
  dashboard.append(entry);
  entry.querySelector('h2').className='region-quests-heading';
  const bridgeButton=scene.querySelector('#bridge');
@@ -1797,7 +1865,7 @@ function setupMidQuestNavigation(region){
  const visibleGroups=availableGroups.filter(group=>group.available.length||group.complete)
   .sort((a,b)=>Number(b.remaining>0)-Number(a.remaining>0));
  const directGroup=visibleGroups.length===1?visibleGroups[0].id:null;
- const storyQuests=workshopRegion?['forest','branch','loop']:(worldRegionQuests[region]??[]).slice(0,2);
+ const storyQuests=regionalRecommendations(region);
  const recommended=new Set(storyQuests.filter(id=>!state.completed.includes(id)));
  let groupPage=0;
  let hiddenSiblings=[];
@@ -1854,6 +1922,7 @@ function setupMidQuestNavigation(region){
     button.append(title);
     if(detail){const desc=document.createElement('span');desc.textContent=detail;button.append(desc);}
     button.onclick=()=>{
+     questListOrigin={id,group:group.id};
      if(newEntrances[id]?.region===region){beginQuest(id);return;}
      if(cityRegion&&(id==='city-sort'||id==='city-queue')&&original){state.cityQuest=id;state.cityFrom='city';show('city-quest');const heading=app.querySelector('h1');heading.tabIndex=-1;heading.focus();return;}
      if(original){original.click();if(document.activeElement===document.body){const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus();}}return;}
@@ -1904,7 +1973,7 @@ function setupMidQuestNavigation(region){
   const selection=requestedQuest;
   requestedQuest=null;
   const group=availableGroups.find(group=>group.available.includes(selection.id));
-  openMenu(group?.id??directGroup);
+  openMenu(group?.id??selection.group??directGroup);
   if(group)panel.querySelector(`[data-board-quest="${selection.id}"]`)?.click();
  }
 }
@@ -5318,7 +5387,18 @@ function fourQuest(){
  const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],draft=state.fourDrafts[id]??[],selected=state.fourSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
  const gate=id==='garden-logic';
  const gateTrials=gate?readGardenGateTrials(draft.length,state.gardenGateTrials?.[draft.length]):[];
- app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(person.id,q.intro)}`,goal:`${q.goal}`,body:`<p>進み具合：${draft.length} / ${q.scenarios.length}</p>${done?'<p>すべての場面を終えました。</p>':gate?gardenGateExperimentMarkup(draft.length,gateTrials):`<p>${scenario.prompt}</p>${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、並べ終えたら「確かめる」を押してください。必要のない作業も混ざっています。':'当てはまるものを選び、「確かめる」を押してください。'}選んだものはもう一度押すと外せます。</p><div class="actions">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div><p><button id="four-check" class="primary">確かめる</button></p><details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`}<p id="four-status" role="status" tabindex="-1">${done?'目標を達成しました！':gate?'':'選んだものを確かめながら進めましょう。'}</p>${warning()}<div class="actions"><button id="four-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="four-back">${fourRegions[q.region].name}へ戻る</button></div>`,after:`${done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"four-success",title:`${q.title}`,lesson:fourResults[state.fourActive].lesson,body:`${dialogue(person.id,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ const visual=!done&&!gate?fourActivity(id,scenario,selected):'';
+ const choices=done?'<p>すべての場面を終えました。</p>':gate?gardenGateExperimentMarkup(draft.length,gateTrials):`
+  <p>${scenario.prompt}</p><div class="actions task-choices">${scenario.choices.map((label,i)=>`<button data-four-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>
+  <div class="actions task-submit"><button id="four-check" class="primary">確かめる</button></div>
+  <details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`;
+ const task=`<div class="task-columns${visual?' has-task-visual':''}">
+  ${visual?`<div class="task-visual">${visual}</div>`:''}
+  <div class="task-controls"><p>進み具合：${draft.length} / ${q.scenarios.length}</p>
+   ${choices}<p id="four-status" role="status" tabindex="-1">${done?'目標を達成しました！':gate?'':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
+   ${warning()}<div class="actions task-secondary"><button id="four-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="four-back">${fourRegions[q.region].name}へ戻る</button></div>
+  </div></div>`;
+ app.innerHTML=questActivityLayout({title:q.title,speech:dialogue(person.id,q.intro),goal:q.goal,body:task,panelClass:'additional-quest',after:`${done?`<section class="panel result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"four-success",title:`${q.title}`,lesson:fourResults[state.fourActive].lesson,body:`${dialogue(person.id,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  app.querySelectorAll('[data-four-choice]').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.fourChoice);state.fourSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];recordQuestProgress();fourQuest();app.querySelector(`[data-four-choice="${i}"]`)?.focus({preventScroll:true});});
  app.querySelector('#garden-gate-test')?.addEventListener('click',()=>{
   const setting=Number(app.querySelector('#garden-gate-red').checked)+2*Number(app.querySelector('#garden-gate-blue').checked);
@@ -5418,12 +5498,12 @@ function renderDeferredView(name,args){
 }
 
 const stepExamples=[
- {cols:3,rows:3,start:[0,0],direction:1,goal:[1,1],walls:[],available:['forward','right'],program:['forward','right','forward']},
- {cols:3,rows:2,start:[1,0],direction:2,goal:[0,0],walls:[],available:['forward','right'],program:['right','forward']},
+ {cols:3,rows:3,start:[0,0],direction:1,goal:[1,1],answers:[[2,0],[1,1],[0,2]],walls:[],available:['forward','right'],program:['forward','right','forward']},
+ {cols:3,rows:2,start:[1,0],direction:2,goal:[0,0],answers:[[0,0],[2,0],[1,1]],walls:[],available:['forward','right'],program:['right','forward']},
 ];
 function newActivity(id,scenario,selected,index){
  if(id==='workshop-steps')return `<div class="step-activity-preview">
-  ${nonoBoard(stepExamples[index],{name:'ノノの練習盤',target:'目的地',showGoal:false})}
+  ${nonoBoard(stepExamples[index],{name:'ノノの練習盤',target:'目的地',showGoal:false,answers:stepExamples[index].answers,selected})}
   <button id="step-preview">お願いの動きを見る</button>
   <p id="step-preview-status" role="status"></p>
  </div>`;
@@ -6696,7 +6776,8 @@ const operationTrials={
 function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
  const {prompt,controls,observations,history,pending,picture,disclosure,swipe,done}=experiment;
  const disabled=history.length>=workshopExperimentLimit;
- return `<p>${prompt}</p>${timetableReaders?'<div id="experiment-timetable"></div>':'<dl id="experiment-readings"></dl>'}
+ const visual=`${timetableReaders?'<div id="experiment-timetable"></div>':'<dl id="experiment-readings"></dl>'}${picture?`<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas>${picture.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}</figure>`:''}`;
+ const controlsMarkup=`<p>${prompt}</p>
  ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
  `<div class="actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!(practiceDialog||timetableReaders)||action==="run").map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
@@ -6705,16 +6786,17 @@ function workshopExperimentMarkup(experiment,practiceDialog,timetableReaders){
  <p>確認を閉じても、書きかけは作業帳に残ります。</p>
  <form method="dialog" class="actions"><button value="cancel" autofocus>書きかけに戻る</button><button value="confirm">今の内容を保存する</button></form></dialog>`:''}
  <p id="experiment-status" role="status"></p>
- ${picture?`<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas>${picture.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}</figure>`:''}
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
  ${observations.length?'<details><summary>作業の記録</summary><ol id="experiment-observations"></ol></details>':''}
  <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
+ return {visual,controls:controlsMarkup};
 }
 
 function newQuest(){
  const content=lessonPackage(newQuest);
  if(!content)return;
- const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],selected=state.newSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
+ const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
+ let selected=state.newSelections[id]??[];
  const experiment=!done?replayWorkshopTrial(content.experiment,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
  const practiceDialog=id==="workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it"&&draft.length===0;
  const timetableReaders=id==="workshop-reuse-a-web-component-with-two-timetable-api-responses"&&draft.length===0;
@@ -6736,7 +6818,25 @@ function newQuest(){
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
  let trialsPassed=false;
- app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,{...scenario,choices:choiceLabels},selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>`,after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ const bench=!done&&experiment?workshopExperimentMarkup(experiment,practiceDialog,timetableReaders):null;
+ const table=reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:'';
+ const picture=!done&&!experiment?newActivity(id,scenario,selected,draft.length)+fourActivity(id,{...scenario,choices:choiceLabels},selected):'';
+ const visual=bench?.visual??table+picture+(trialName&&!reference?`<div id="${trialResults}"></div>`:'');
+ const choices=done?'':bench?bench.controls:`
+  ${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}
+  <p id="new-prompt"></p>
+  <div class="actions task-choices">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>
+  <div class="actions task-submit">${trialName?`<button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:''}
+   <button id="new-check" class="primary">確かめる</button>
+  </div>
+  <details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`;
+ const task=`<div class="task-columns${visual?' has-task-visual':''}">
+  ${visual?`<div class="task-visual">${visual}</div>`:''}
+  <div class="task-controls"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
+   ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
+   ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
+  </div></div>`;
+ app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:task,panelClass:'additional-quest',after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  if(done&&q.lessonSources?.length){
   const sources=document.createElement('details');
   const summary=document.createElement('summary');
@@ -6771,16 +6871,28 @@ function newQuest(){
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
   app.querySelector('#new-hint').textContent=scenario.hint;
   app.querySelectorAll('#new-instructions li').forEach((item,i)=>{item.textContent=scenario.instructions[i];});
+  const choose=(i,source)=>{
+   selected=state.newSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];
+   recordQuestProgress();
+   if(id==='workshop-steps'){
+    for(const choice of app.querySelectorAll('[data-step-choice],[data-new-choice]')){
+     const index=Number(choice.dataset.stepChoice??choice.dataset.newChoice);
+     choice.setAttribute('aria-pressed',String(selected.includes(index)));
+    }
+   }else newQuest();
+   app.querySelector(`[data-${source}-choice="${i}"]`)?.focus({preventScroll:true});
+  };
+  for(const button of app.querySelectorAll('[data-step-choice]')){
+   const i=Number(button.dataset.stepChoice);
+   button.setAttribute('aria-label',choiceLabels[i]);
+   button.onclick=()=>choose(i,'step');
+  }
   app.querySelectorAll('[data-new-choice]').forEach(button=>{
    const i=Number(button.dataset.newChoice);
    const position=selected.indexOf(i);
    const prefix=position<0?'':scenario.mode==='sequence'?`${position+1}番：`:'✓ ';
-   button.textContent=prefix+choiceLabels[i];
-   button.onclick=()=>{
-    state.newSelections[id]=position>=0?selected.filter(n=>n!==i):[...selected,i];
-    recordQuestProgress();newQuest();
-    app.querySelector(`[data-new-choice="${i}"]`)?.focus({preventScroll:true});
-   };
+   button.textContent=prefix+(id==='workshop-steps'?`${i+1}. `:'')+choiceLabels[i];
+   button.onclick=()=>choose(i,'new');
   });
  }
  if(experiment){
@@ -7113,6 +7225,8 @@ function storyConversation(kind,region){
 function render(){
  titleReturn.hidden=!state;
  const definition=state&&questAtView(state.place,state);
+ const pendingQuest=state?.place==='outside'?'forest':state?.place==='encounter'?state.activeQuest:null;
+ displayQuestReturn(definition??getQuestDefinition(pendingQuest));
  if(definition)app.dataset.activeQuest=definition.id;
  else delete app.dataset.activeQuest;
  renderView();
@@ -7372,6 +7486,9 @@ function renderView(){
   finaleNotice();
 }
 applySettings();
+export async function validateAdventureBackup(raw){
+ return readAdventureSave(raw);
+}
 export async function enterAdventure(action){
  await initializeAdventure();
  if(action==='start')return startNewAdventure();

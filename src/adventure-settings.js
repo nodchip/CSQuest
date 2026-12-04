@@ -30,6 +30,7 @@ function openSettings(){
    <label>画面の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label>
   </div>
   <p role="status">${settingsProtected?'設定を保存できません。':''}</p>
+  <section class="settings-record" aria-labelledby="settings-record-heading"><h2 id="settings-record-heading">冒険の記録</h2><p role="status"></p></section>
   <form method="dialog"><button class="primary">設定を閉じる</button></form>`;
  const sound=dialog.querySelector('#settings-sound'),size=dialog.querySelector('#size');
  const contrast=dialog.querySelector('#contrast'),motion=dialog.querySelector('#motion');
@@ -43,6 +44,12 @@ function openSettings(){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  document.body.append(dialog);
  showAdventureModal(dialog);
+ const record=dialog.querySelector('.settings-record');
+ import('./adventure-backup.js').then(({mountAdventureBackup})=>{
+  if(record.isConnected)mountAdventureBackup(record);
+ }).catch(()=>{
+  if(record.isConnected)record.querySelector('[role=status]').textContent='記録の操作を読み込めませんでした。設定を開き直してもう一度試してください。';
+ });
 }
 
 export function mountSettings(){

@@ -130,12 +130,13 @@ export function openQuestBoard(container, { opener, entries, completed, discover
         <div><input type="checkbox" name="status" id="quest-board-completed" value="completed"> <label for="quest-board-completed">達成済みの依頼</label></div>
       </fieldset>
       <div class="quest-board-filters">
-        <label for="quest-board-name">名前や地域</label>
-        <input autofocus type="search" name="q" autocapitalize="none" spellcheck="false" id="quest-board-name">
-        <label for="quest-board-area">CS2023 の分野</label>
-        <select name="area" id="quest-board-area" disabled><option value="">すべての分野</option></select>
+        <label>名前や地域
+          <input autofocus type="search" name="q" autocapitalize="none" spellcheck="false" id="quest-board-name">
+        </label>
+        <label>CS2023 の分野
+          <select name="area" id="quest-board-area" disabled><option value="">すべての分野</option></select>
+        </label>
       </div>
-      <button type="submit" class="primary">依頼を探す</button>
     </form>
     </search>
     <p id="quest-board-load" role="status"></p>
@@ -180,27 +181,31 @@ export function openQuestBoard(container, { opener, entries, completed, discover
     list.replaceChildren();
     for (const entry of matches.slice(first, first + pageSize)) {
       const card = document.createElement('li');
-      const summary = document.createElement('div');
       const title = document.createElement('strong');
       const details = questBoardDetails(entry, context);
       title.textContent = details.title;
       const detail = document.createElement('span');
       const status = { ready: '受けられます', locked: '', completed: '達成済み' }[details.status];
       detail.textContent = [details.region, details.group, status, ...details.areas].filter(Boolean).join('・');
-      summary.append(title, detail);
-      card.append(summary);
-      if (details.status === 'locked') {
-        const hint = document.createElement('span');
-        hint.textContent = lockHint(entry);
-        summary.append(hint);
-      } else if (discovered.has(entry.region.id)) {
+      if (details.status !== 'locked' && discovered.has(entry.region.id)) {
         const action = document.createElement('button');
         action.type = 'button';
         action.dataset.questId = entry.id;
-        action.textContent = entry.ready ? '依頼を開く' : '地域の依頼を見る';
+        action.className = 'quest-board-row';
         action.setAttribute('aria-label', `${entry.title}の${entry.ready ? '依頼を開く' : '地域の依頼を見る'}`);
+        const verb = document.createElement('span');
+        verb.className = 'quest-board-row-action';
+        verb.textContent = entry.ready ? '開く' : '地域へ';
+        action.append(title, detail, verb);
         action.onclick = () => { dialog.close(); onChoose(entry); };
         card.append(action);
+      } else {
+        card.append(title, detail);
+        if (details.status === 'locked') {
+          const hint = document.createElement('span');
+          hint.textContent = lockHint(entry);
+          card.append(hint);
+        }
       }
       list.append(card);
     }
