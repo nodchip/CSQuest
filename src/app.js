@@ -5984,11 +5984,36 @@ function bayesScrollsLab(kind){
 
 function fileAccessLab(kind){
  const keys={read:'fileAccessReadHistory',remove:'fileAccessRemoveHistory',compare:'fileAccessCompareHistory'},titles={read:'名前から本を開いて読む',remove:'本の名前を消す許可を調べる',compare:'二つの許可を比べる'},key=keys[kind],id=`archive-fileaccess-${kind}`,history=state[key]??[],p=replayFileAccess(kind,history);let body='';
- if(kind==='compare')body=p.done?'<p>名前の削除は棚で名前を探す許可と、棚の名簿を書き換える許可、名前から本を新しく開いて読むには棚で名前を探す許可と、本を読む許可を調べます。</p>':'<p>本に書込み許可がなくても、棚で名前を探す許可と、棚の名簿を書き換える許可があれば名前を削除できる例がありました。削除で調べるのは？</p><div class="actions"><button data-fileaccess-action="answer:file">本を書き換える許可だけ</button><button data-fileaccess-action="answer:parent">棚で名前を探す許可と、棚の名簿を書き換える許可</button><button data-fileaccess-action="answer:read">本を読む許可だけ</button></div>';
+ if(kind==='compare')body=p.done?'<p>名前の削除は棚で名前を探す許可と、棚の名簿を書き換える許可、名前から本を新しく開いて読むには棚で名前を探す許可と、本を読む許可を調べます。</p>':'<p>書庫では本を読むことはできますが、本文は変えられません。本を指す名前を棚の名簿から消すとき、どの許可を確かめますか？</p><div class="actions"><button data-fileaccess-action="answer:file">本を書き換える許可だけ</button><button data-fileaccess-action="answer:parent">棚で名前を探す許可と、棚の名簿を書き換える許可</button><button data-fileaccess-action="answer:read">本を読む許可だけ</button></div>';
  else {const cases=fileAccessCases[kind],c=cases[p.step];body=`<p>確認 ${p.step}／2件。</p>${c?`<p>棚：名前を探す ${c.dir&1?'許可':'不許可'}、名簿を書き換える ${c.dir&2?'許可':'不許可'}。本：読む ${c.file&4?'許可':'不許可'}、書き換える ${c.file&2?'許可':'不許可'}。</p><p>この本を${kind==='read'?'名前から新しく開いて読む':'指す名前を棚の名簿から消す'}ことはできますか？</p><div class="actions"><button data-fileaccess-action="guess:yes">できる</button><button data-fileaccess-action="guess:no">できない</button></div>`:!p.done?'<p>2件を確認しました。</p><button data-fileaccess-action="check">結果を確かめる</button>':''}<ol>${history.filter(x=>x.startsWith('guess:')).map((x,i)=>`<li>${i+1}件目：${x==='guess:yes'?'できる':'できない'}</li>`).join('')}</ol>`;}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('aoi','本と扉の許可を分けて確かめましょう。')}`,goal:`${kind==='compare'?'必要な許可の違いを調べる':kind==='read'?'名前から本を開いて読む':'名前を消す許可を調べる'}`,briefing:`<p>名前と棚の場所は分かっています。棚までは行けるので、各場面に出てくる棚と本の許可を調べましょう。</p><p>本を開くときと、棚の名簿から本の名前を消すときでは、必要な許可が違います。</p><ul><li>本を開く：棚で名前を探す許可と、本を読む許可。</li><li>名前を消す：棚で名前を探す許可と、棚の名簿を書き換える許可。</li></ul><p>すでに開いている本を読む場合は、この練習では扱いません。</p>`,body:`${body}${p.done?`<p>${kind==='read'?'本を読む許可があっても、棚で名前を探せなければ本を開けません。':kind==='remove'?'本を書き換える許可がなくても、棚で名前を探し、棚の名簿を書き換えられれば名前を消せます。':'名前から新しく開く操作と名前を削除する操作は、異なる許可を調べます。'}</p><button id="fileaccess-restart">もう一度試す</button>`:'<button data-fileaccess-action="reset">最初から</button>'}<p id="fileaccess-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'やりたい操作に必要な、棚と本の許可を確かめましょう。'}</p>${warning()}<p><button id="fileaccess-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"fileaccess-success",title:`${titles[kind]}`,lesson:"この依頼の「棚の名簿」はディレクトリに当たります。ファイルを読む許可と、ディレクトリから名前を消す許可は別です。この練習は通常の許可ビットだけを見ます。ACL、sticky bit、特権、読み取り専用媒体などは追加の条件です。",body:`<p>${kind==='read'?'名前から本を開くには、棚で名前を探す許可と、本を読む許可が必要でした。':kind==='remove'?'名前を消すには、棚で名前を探す許可と、棚の名簿を書き換える許可が必要でした。':'操作ごとに必要な許可を分けて調べました。'}</p>${dialogue('aoi','扉と本の許可を調べてくれてありがとう！')}<button id="fileaccess-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-fileaccess-action]:not(:disabled):not([data-fileaccess-action="reset"])')??app.querySelector('#fileaccess-status');
- const act=choice=>{const next=advanceFileAccess(kind,history,choice),v=next&&replayFileAccess(kind,next);if(!v){const status=app.querySelector('#fileaccess-status');status.textContent='棚の名簿と本に、どの許可があるか確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);fileAccessLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#fileaccess-status');
+ const caseReason=kind==='read'?(p.step===0?
+  '棚で名前を探せるので本にたどり着けます。本を読む許可もあるので、新しく開いて読めます。':
+  '本を読む許可はありますが、棚で名前を探せません。本にたどり着けないため、名前から新しく開くことはできません。'):
+  p.step===0?'棚で名前は探せますが、名簿を書き換えられません。本文を読めても、棚からこの名前を消すことはできません。':
+   '棚で名前を探せて、名簿を書き換える許可もあります。消すのは名簿の名前なので、本の本文を書き換える許可がなくても消せます。';
+ const finalReason=kind==='compare'?'名前を消すと変わるのは棚の名簿です。棚で名前を探す許可と、名簿を書き換える許可が必要になります。本を開いて読むときは、名簿で名前を探せることと、本を読めることを調べます。':caseReason;
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const act=choice=>{
+  const next=advanceFileAccess(kind,history,choice),value=next&&replayFileAccess(kind,next);
+  if(!value){
+   status.textContent=kind==='compare'?(choice==='answer:file'?
+    '本を書き換える許可は本文に対するものです。本文を書き換えられても、棚の名簿を書き換えられなければ名前は消せません。':
+    '本を読む許可は本文を見るためのものです。名前を消すときは、棚の名簿を探して書き換える許可が要ります。'):caseReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);fileAccessLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(choice.startsWith('guess:')){
+   app.querySelectorAll('[data-fileaccess-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:caseReason,anchor:status,label:'次の場面へ',advance});
+   button.id='fileaccess-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-fileaccess-action]').forEach(b=>b.onclick=()=>act(b.dataset.fileaccessAction));app.querySelector('#fileaccess-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();fileAccessLab(kind);first().focus({preventScroll:true});});app.querySelector('#fileaccess-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#fileaccess-status').focus({preventScroll:true});});app.querySelector('#fileaccess-back').onclick=()=>show('mid-archive');
 }
 
@@ -5998,7 +6023,33 @@ function fileNamesLab(kind){
  const body=`<p>残る名前：「太陽」${s.sun?'あり':'なし'}、「月」${s.moon?'あり':'なし'}。開いた参照：${s.opened?'あり':'なし'}。${s.done?'本の領域は再利用できる状態です。':'本の内容：星の地図。'}</p><p>${s.message}</p>${p.step<plan.length?`<p>手順 ${p.step+1}／${plan.length}：${labels[plan[p.step]]} を選びましょう。</p><div class="actions">${Object.entries(labels).map(([a,label])=>`<button data-filenames-action="do:${a}">${label}</button>`).join('')}</div>`:!p.done?`<p>${resultQuestion}</p><div class="actions">${(kind==='alias'?[['sun','太陽'],['moon','月'],['none','どの名前でも探せない']]:kind==='open'?[['name','消えた名前で新しく開く'],['opened','すでに開いた参照を使う'],['none','どの参照でも読めない']]:[['opened','開いた参照が残っている'],['reusable','領域を再利用できる状態になる'],['erased','内容の物理的な完全消去が保証される']]).map(([v,label])=>`<button data-filenames-action="answer:${v}">${label}</button>`).join('')}</div>`:''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('aoi','本の名前と、開いたままの参照を調べましょう。')}`,goal:`名前と参照の違いを確かめる`,briefing:`<p>通常の一冊の本に「太陽」という名前があります。別名「月」を作ると、二つの名前が同じ実体を指し、内容は複製されません。名前を消す操作は名前と実体の結び付きを外します。</p><p>この模型では他の名前・開いた参照はありません。最後の名前を消しても、すでに開いた参照があればその参照から読めます。最後の開いた参照も閉じると、本の領域は再利用できる状態になります。物理的な完全消去を意味するわけではありません。</p><p>実際の保管庫では、誰が操作できるかや、ほかの人がすでに本を開いているかも関係します。ここでは見本の順に試します。</p>`,body:`${body}${p.done?`<p>${kind==='alias'?'残った「月」は同じ本を指します。':kind==='open'?'名前がなくても、すでに開いた参照から読めました。':'最後の参照を閉じ、領域は再利用できる状態になりました。'}</p><button id="filenames-restart">もう一度試す</button>`:'<button data-filenames-action="reset">最初から</button>'}<p id="filenames-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'残る名前と開いた参照を確かめましょう。'}</p>${warning()}<p><button id="filenames-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"filenames-success",title:`${titles[kind]}`,lesson:"ファイルシステムでは、ファイル名はディレクトリから中身を参照する手がかりです。一つの名前を消しても、別の参照が同じ中身を指していれば、そちらから引き続き利用できます。",body:`<p>${kind==='alias'?'残った名前は同じ本を指します。':kind==='open'?'開いた参照は名前がなくても使えます。':'最後の参照を閉じ、領域は再利用できる状態です。'}</p>${dialogue('aoi','本の名前を調べてくれてありがとう！')}<button id="filenames-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>{const now=replayFileNames(kind,state[key]??[]),next=plan[now.step];return (next&&app.querySelector(`[data-filenames-action="do:${next}"]`))??app.querySelector('[data-filenames-action]:not([data-filenames-action="reset"])')??app.querySelector('#filenames-status');};
- const act=choice=>{const next=advanceFileNames(kind,history,choice),v=next&&replayFileNames(kind,next);if(!v){const status=app.querySelector('#filenames-status');status.textContent='指定された手順と、残る名前や開いた参照を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);fileNamesLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#filenames-status');
+ const reason={
+  alias:'「太陽」と「月」は同じ本を指します。「太陽」を名簿から消しても「月」が残るので、そこから同じ星の地図を開けます。',
+  open:'両方の名前を消した後は、名簿から新しく本を探せません。先に開いた参照は閉じるまで同じ本を指すので、そのまま星の地図を読めます。',
+  release:'名前も開いた参照もなくなったので、保管庫は別の本にこの領域を使えます。再利用できるという記録だけでは、元の内容が物理的に消えたかまでは分かりません。',
+ }[kind];
+ const wrong={
+  sun:'「太陽」は名簿から消したので、その名前で本は開けません。「月」は同じ本を指したままです。',
+  name:'「太陽」と「月」はどちらも名簿から消えました。ここから新しく開くには使えませんが、すでに開いた参照があります。',
+  none:kind==='alias'?'「月」はまだ名簿にあり、同じ本を指しています。':
+   '名前を消したとき、先に開いた本までは閉じませんでした。開いた参照を使えば地図を読めます。',
+  opened:'最後に本を閉じたため、開いた参照も残っていません。名前からも、開いた参照からも、この本を指す手がかりがなくなりました。',
+  erased:'別の本に使える領域として扱われても、その時点で元の内容を上書きしたとは限りません。完全に消したかは、この操作からは分かりません。',
+ };
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=choice=>{
+  const next=advanceFileNames(kind,history,choice),value=next&&replayFileNames(kind,next);
+  if(!value){
+   const [operation,selected]=choice.split(':');
+   status.textContent=operation==='answer'?wrong[selected]:
+    selected==='open'&&!s.moon&&plan[p.step]==='link'?'今は「太陽」の別名を作る場面です。先に本を開くと、別名だけを変えた場合と参照を残した場合を比べられません。':
+     `今は「${labels[plan[p.step]]}」を試す場面です。「${labels[selected]}」を先に行うと、この順番で何が残るか確かめられません。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);fileNamesLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-filenames-action]').forEach(b=>b.onclick=()=>act(b.dataset.filenamesAction));app.querySelector('#filenames-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();fileNamesLab(kind);first().focus({preventScroll:true});});app.querySelector('#filenames-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#filenames-status').focus({preventScroll:true});});app.querySelector('#filenames-back').onclick=()=>show('mid-archive');
 }
 
