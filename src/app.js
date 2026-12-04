@@ -287,7 +287,7 @@ import {queueComparison,queueComparisonCases,queueScenes,replayQueue} from './en
 import {accessCases,replayAccess} from './endgame-security.js';
 import {replayPaths} from './endgame-paths.js';
 import {queryJoinCases,expectedRows,replayQueryJoin} from './endgame-query-join.js';
-import {tableCases,replayTables} from './endgame-tables.js';
+import {tableCases,tableExpected,replayTables} from './endgame-tables.js';
 import {integrityCases,applyIntegrity,replayIntegrity} from './endgame-integrity.js';
 import {schedulingCases,planSchedule,replayScheduling} from './endgame-scheduling.js';
 import {pageTables,pageCases,replayPages} from './endgame-pages.js';
@@ -434,7 +434,7 @@ import {productShape,productShapeCases,replayProductShape} from './endgame-produ
 import {cpuCases,replayCpu} from './endgame-cpu.js';
 import {osCases,replayOs} from './endgame-os.js';
 import {invariantDecisionReason,invariantInputs,proofCards,replayInvariant} from './endgame-invariant.js';
-import {parcels,villages,helpers,jobs,modelingOneCases,modelingManyCases,modelingLookupCases,loanBoxes,loanTags,loanAttempts,replayModeling} from './endgame-modeling.js';
+import {parcels,villages,helpers,jobs,modelingOneCases,modelingManyCases,modelingLookupCases,loanBoxes,loanTags,loanAttempts,loanVerdict,replayModeling} from './endgame-modeling.js';
 import {weatherCases,riskCases,replayAgent} from './endgame-agent.js';
 import {loads,elapsed,replayPerformance} from './endgame-parallel-performance.js';
 import {snapshotCases,mergeCases,releaseCases,releaseReview,replayVersioning} from './endgame-versioning.js';
@@ -2601,22 +2601,52 @@ function gaussianLab(){
     activity=`<h3 id="gaussian-step" tabindex="-1">${question}</h3>${table}<div class="actions">${choices.map(([value,label])=>`<button data-gaussian-action="${value}">${label}</button>`).join('')}</div>`;
   }
   const success=progress.done?`${questSuccessDialog({headingId:"gaussian-success",title:`${title}`,lesson:'行の交換、0でない数による行の割り算、他の行の倍数を引く操作で解集合は変わりません。ピボットがない変数は、矛盾がなければ自由に選べます。',body:`${dialogue('yuno','合計を守れる配分と、報告の食い違いを区別できました。')}<button id="gaussian-finish" class="primary">結果を見る</button>`})}`:'';
-  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','三つの荷の重さを量り直しました。重さの補正量を x、y、z として、報告に合う値を調べてください。')}`,goal:`行基本変形で解の種類と値を求める`,body:`<p>${progress.scene} / ${gaussianCases.length} 件を確認</p><p>拡大行列では係数と右辺を並べます。各列で基準となる0でない数をピボットと呼びます。ピボットを1にし、その列の他の係数を0にします。</p>${activity}<p id="gaussian-feedback" tabindex="-1"></p>${outcomes.length?`<details${progress.done?' open':''}><summary>求めた解を振り返る</summary><ol>${outcomes.join('')}</ol></details>`:''}${warning()}<p><button id="gaussian-back">谷の記録所へ戻る</button></p>`,after:`${success}`});
+  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','三つの荷の重さを量り直しました。重さの補正量を x、y、z として、報告に合う値を調べてください。')}`,goal:`行基本変形で解の種類と値を求める`,body:`<p>${progress.scene} / ${gaussianCases.length} 件を確認</p><p>拡大行列では係数と右辺を並べます。各列で基準となる0でない数をピボットと呼びます。ピボットを1にし、その列の他の係数を0にします。</p>${activity}<p id="gaussian-feedback" role="status" tabindex="-1"></p>${outcomes.length?`<details${progress.done?' open':''}><summary>求めた解を振り返る</summary><ol>${outcomes.join('')}</ol></details>`:''}${warning()}<p><button id="gaussian-back">谷の記録所へ戻る</button></p>`,after:`${success}`});
   const focusStep=()=>app.querySelector('#gaussian-step').focus();
+  const feedback=app.querySelector('#gaussian-feedback');
+  const answerReason=item=>{
+    if(item.type==='one')return '最後の行列ではx、y、zの係数が一つずつ1で、ほかは0です。各行の右辺からx＝2、y＝1、z＝3と一意に決まります。';
+    if(item.type==='many')return '最後の二つの条件はx−z＝−1とy＋z＝4です。zを任意の値tにすると、x＝−1＋t、y＝4−tと決まり、残りの行の0＝0も満たします。';
+    return '最後の行はx、y、zの係数がすべて0ですが、右辺が1です。どんな補正量でも0＝1を満たせないため、三つの報告を同時に満たす解はありません。';
+  };
+  const operationReason=operation=>{
+    const [kind,target,source,factor]=operation,col=['x','y','z'][step.col];
+    if(kind==='swap')return `${source+1}行の${col}の係数${step.rows[source][step.col]}を${target+1}行に移せます。式の順が入れ替わっても、満たす条件は同じです。`;
+    if(kind==='divide')return `${target+1}行の${col}の係数${step.rows[target][step.col]}を${source}で割ると1になります。行全体を同じ数で割っても、その式を満たす値は変わりません。`;
+    return `${target+1}行の${col}の係数${step.rows[target][step.col]}から${source+1}行の係数${step.rows[source][step.col]}の${factor}倍を引くと0です。これでその行から${col}を消せます。`;
+  };
+  const wrongOperation=operation=>{
+    const [kind,target,source,factor]=operation,col=['x','y','z'][step.col];
+    if(kind==='divide'&&source===0)return '0で割ることはできません。係数が0の行を基準にするには、まず同じ列で係数が0でない行を上に移します。';
+    if(kind==='swap'){
+      const coefficient=step.rows[source][step.col];
+      return coefficient===0?`${source+1}行の${col}の係数も0なので、この行は基準にできません。`:`${source+1}行の${col}の係数${coefficient}も基準に使えます。今回は上から最初に見つかる${step.operation[2]+1}行を使う手順です。`;
+    }
+    if(kind==='divide')return `${target+1}行を${source}で割ると、${col}の係数は${step.rows[target][step.col]/source}です。この列の基準として1になる数で割ります。`;
+    if(target!==step.operation[1])return `${target+1}行を書き換えても、消したい${step.operation[1]+1}行の${col}の係数は変わりません。`;
+    return `その倍数を引くと${col}の係数は${step.rows[target][step.col]-factor*step.rows[source][step.col]}になり、0にはなりません。`;
+  };
+  if(progress.done)addInlineCompletionReview(answerReason(gaussianCases.at(-1)),feedback);
   for(const button of app.querySelectorAll('[data-gaussian-action]')){
     button.onclick=()=>{
-      const next=[...history,button.dataset.gaussianAction],updated=replayGaussian(next);
+      const action=button.dataset.gaussianAction,next=[...history,action],updated=replayGaussian(next);
       if(!updated){
-        const feedback=app.querySelector('#gaussian-feedback');
-        feedback.textContent=step?'指定の係数を1または0にするには、行全体にどの操作をすればよいか考えましょう。0で割ることはできません。':'残った行を式として読みましょう。0 = 1 のような矛盾や、自由に値を選べる変数があるか確かめます。';
-        feedback.focus();
+        feedback.textContent=step?wrongOperation(gaussianChoices(step).find(choice=>choice.value===action).operation):answerReason(example);
+        feedback.focus({preventScroll:true});
         return;
       }
-
-      recordQuestProgress(id,{gaussianHistory:next},updated.done);
-      gaussianLab();
-      if(updated.done)showAdventureModal(app.querySelector('#success-dialog'));
-      else focusStep();
+      const advance=()=>{
+        recordQuestProgress(id,{gaussianHistory:next},updated.done);gaussianLab();
+        if(updated.done)focusCompletionReview();else focusStep();
+      };
+      if(updated.done)advance();else{
+        feedback.textContent='';
+        app.querySelectorAll('[data-gaussian-action]').forEach(button=>{button.disabled=true;});
+        const reason=step?operationReason(step.operation):answerReason(example);
+        const label=updated.scene!==progress.scene?'次の報告へ':updated.classified?'解を選ぶ':updated.step===example.steps.length?'解の数を考える':'次の操作へ';
+        const nextButton=addInlineQuestReview({reason,anchor:feedback,label,advance});
+        nextButton.id='gaussian-next';focusCompletionReview(nextButton);
+      }
     };
   }
   app.querySelector('#gaussian-restart')?.addEventListener('click',()=>{
@@ -2798,7 +2828,32 @@ function tablesLab(){
  const history=state.tablesHistory??[],p=replayTables(history),task=tableCases[p.scene],labels={union:'どちらかの名簿にある番号を集める（和）',intersection:'両方の名簿にある番号を集める（共通）',difference:'左にはあり、右にはない番号を集める（左から右を引く差）'};
  app.innerHTML=questActivityLayout({title:`二つの名簿を照らし合わせる`,speech:`${dialogue('yuno','二つの土地から届いた名簿を比べて、知らせを届ける番号を集めたいの。手伝ってくれる？')}`,goal:`六つの場面で条件に合う番号を集める`,briefing:`<p>名簿には、それぞれ重複のない番号が並びます。同じ番号が両方にある場合も、結果では一件にします。「左から右を引く差」は、左にはあって右にはない番号です。</p>`,body:`<p>進み具合：${p.scene} / ${tableCases.length}</p>${task?`<h3 tabindex="-1">${p.scene+1}つ目：${labels[task.operation]}</h3><p>左の名簿：${task.left.join('・')}。<br>右の名簿：${task.right.join('・')}。</p><p>結果に入れる番号をすべて選び、確かめましょう。もう一度押すと外せます。該当がなければ何も選ばず確かめます。</p><p>集めた番号：${p.selected.length?p.selected.join('・'):'なし'}。</p><div class="actions">${[...new Set([...task.left,...task.right])].map(id=>`<button data-table="choose:${id}" aria-pressed="${p.selected.includes(id)}">${p.selected.includes(id)?'✓ ':''}${id}番</button>`).join('')}<button data-table="check">確かめる</button></div>`:`<h3 tabindex="-1">六つの名簿を確かめました</h3><p>結果：${p.results.map((ids,i)=>`${i+1}つ目 ${ids.length?ids.join('・'):'該当なし'}`).join('、')}。</p><p>名簿を合わせる和、両方にある共通、左から右を除く差では、集まる番号が変わります。差は左右を入れ替えると結果が変わることがあります。</p><button id="tables-restart">もう一度試す</button>`}<p id="tables-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'名簿と条件を確かめましょう。'}</p>${warning()}<button id="tables-back">谷の記録所へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"tables-success",title:`二つの名簿を照らし合わせる`,lesson:"和集合は少なくとも一方にある要素、共通部分は両方にある要素、差集合は左にあって右にない要素を集めます。同じ要素は結果に一度だけ現れます。",body:`${dialogue('yuno','必要な番号を集められたわ。ありがとう！')}${dialogue('nono','同じ名簿でも、比べ方で結果が変わるんだね。')}<button id="tables-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#tables-status'),first=app.querySelector('[data-table]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayTables(next);if(!value){status.textContent=`${labels[task.operation]}。左と右を一つずつ見比べましょう。`;status.focus();return;}recordQuestProgress('valley-tables-lab',{tablesHistory:next},value.done);tablesLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const target=app.querySelector('#tables-status');target.textContent=value.scene!==p.scene?'次の名簿を確かめましょう。':`集めた番号：${value.selected.length?value.selected.join('・'):'なし'}。`;target.focus();}};
+ const presence=(example,id)=>example.left.includes(id)&&example.right.includes(id)?'左右の名簿の両方にあります':example.left.includes(id)?'左の名簿にだけあります':'右の名簿にだけあります';
+ const reasonFor=example=>{
+  const expected=tableExpected(example);
+  if(example.operation==='union')return `どちらかに載る番号を集めると${expected.join('、')}番になります。20番は両方にあっても、同じ番号なので一つにします。`;
+  if(!expected.length)return example.operation==='intersection'?'左の10番と30番はどちらも右にありません。左右の両方に載る番号がないため、結果は空です。':'左の10番と20番はどちらも右にあるため除きます。30番は右にしかないので、左から残せる番号はありません。';
+  return `${expected.join('と')}番は${example.operation==='intersection'?'左右の両方に載っています。片方にしかないほかの番号は共通しないので除きます。':'左に載り、右にないため残ります。右にも載る番号は左の名簿から除きます。'}`;
+ };
+ if(p.done)addInlineCompletionReview(reasonFor(tableCases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayTables(next);
+  if(!value){
+   const expected=tableExpected(task),extra=p.selected.find(id=>!expected.includes(id)),missing=expected.find(id=>!p.selected.includes(id));
+   status.textContent=extra!==undefined?`${extra}番は${presence(task,extra)}。${task.operation==='difference'?'左にだけある番号を残すので':'両方にある番号を残すので'}、この番号は外します。`:missing!==undefined?`${missing}番は${presence(task,missing)}。条件に合うので結果に加えます。`:reasonFor(task);
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('valley-tables-lab',{tablesHistory:next},value.done);tablesLab();
+   if(value.done)focusCompletionReview();else app.querySelector('#tables-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-table]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasonFor(task),anchor:status,label:'次の名簿へ',advance});
+   button.id='tables-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-table]').forEach(b=>b.onclick=()=>act(b.dataset.table));app.querySelector('#tables-restart')?.addEventListener('click',()=>{state.tablesHistory=[];recordQuestProgress();tablesLab();app.querySelector('section.panel h3').focus();});app.querySelector('#tables-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#tables-back').onclick=()=>show('valley');
 }
 function integrityLab(){
@@ -2809,7 +2864,33 @@ function integrityLab(){
  app.innerHTML=questActivityLayout({title:`届け先の記録を守る`,speech:`${dialogue('yuno','荷物と届け先の帳面を直すとき、番号の重複や、存在しない届け先への記録を防ぎたいの。手伝ってくれる？')}`,goal:`三つの記録を条件に合うように変更する`,briefing:`<p>この帳面では、荷物番号と届け先番号はそれぞれ重複できません。荷物の届け先番号は、届け先表にある番号を使います。また、荷物から参照されている届け先は削除しない規則です。空欄は扱いません。</p>`,body:`<p>進み具合：${p.scene} / ${integrityCases.length}</p>${previous?`<p>直前の変更後：届け先 ${previous.destinations.join('・')}、荷物 ${previous.parcels.map(([id,n])=>`${id}→${n}`).join('・')}。</p>`:''}${task?`<h3 tabindex="-1">${p.scene+1}つ目：${goals[p.scene]}</h3><p>届け先表：${task.destinations.join('・')}。<br>荷物表：${task.parcels.map(([id,n])=>`${id}→${n}`).join('・')}。</p><p>目的に合う変更を選びましょう。ルールに合わない変更も試せます。</p><div class="actions">${actions[p.scene].map(action=>`<button data-integrity="${action}">${label(action)}</button>`).join('')}</div>`:`<h3 tabindex="-1">三つの記録を確かめました</h3><p>番号が重なっていないか、荷物の札にある届け先が帳面に載っているかを確かめました。この帳面では、荷物がまだ向かう届け先は消せません。</p><button id="integrity-restart">もう一度試す</button>`}<p id="integrity-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'表と目的を確かめましょう。'}</p>${warning()}<button id="integrity-back">谷の記録所へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"integrity-success",title:`届け先の記録を守る`,lesson:"主キーは行を一意に識別し、外部キーは別の表の行を参照します。参照先の存在やキーの重複を確かめると、矛盾した記録を防げます。",body:`${dialogue('yuno','帳面を確かめてくれてありがとう。')}${dialogue('nono','届け先の番号も大事なんだね。')}<button id="integrity-finish" class="primary">結果を見る</button>`})}`:''}`});
  const note=document.createElement('p');note.textContent='各場面は別の帳面です。直前の変更後と、次の帳面をそれぞれ確かめましょう。';app.querySelector('section.panel h2').after(note);
  const status=app.querySelector('#integrity-status'),first=app.querySelector('[data-integrity]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayIntegrity(next);if(!value){const attempt=applyIntegrity(task,action);status.textContent=attempt.ok?'この変更は帳面の規則に合いますが、今回の目的とは異なります。':attempt.reason;status.focus();return;}recordQuestProgress('valley-integrity-lab',{integrityHistory:next},value.done);integrityLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const target=app.querySelector('#integrity-status');target.textContent='変更できました。次の記録を確かめましょう。';target.focus();}};
+ const reasons=[
+  '荷物Bの番号は帳面にまだなく、届け先20番は登録済みです。そのため荷物Bの行を追加しても、荷物番号の重複や行き先が不明な荷物は生まれません。',
+  '届け先30番はまだ使っていない番号なので追加できます。既存の10番を追加し直すと、同じ番号が二つの行を指すため受け付けられません。',
+  '届け先20番を使う荷物はありません。20番を消しても荷物Aの行き先は10番のままで、行き先をたどれなくなる荷物はありません。'
+ ];
+ if(p.done)addInlineCompletionReview(reasons.at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replayIntegrity(next);
+  if(!value){
+   const attempt=applyIntegrity(task,action),[operation,id,destination]=action.split(':');
+   if(attempt.ok)status.textContent=operation==='destination'&&id==='40'?'40番は空いているので追加できます。今回の新しい届け先は30番なので、40番を追加してもその荷物を受け付けられません。':'30番を追加しても、使われていない20番は帳面に残ります。今回は20番の行を取り除きます。';
+   else if(operation==='parcel')status.textContent=task.parcels.some(row=>row[0]===id)?`荷物${id}はすでに${task.parcels.find(row=>row[0]===id)[1]}番宛てです。同じ番号で別の行を作ると、荷物${id}の行き先が二つになります。`:`届け先${destination}番は帳面にないため、荷物${id}を受け付けても運ぶ場所を調べられません。`;
+   else if(operation==='delete')status.textContent=`荷物${task.parcels.find(row=>row[1]===Number(id))[0]}は${id}番に向かいます。${id}番を消すと、この荷物の行き先が分からなくなります。`;
+   else status.textContent=`届け先${id}番はすでに使われています。同じ番号を付けると、荷物の届け先を一つに決められません。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('valley-integrity-lab',{integrityHistory:next},value.done);integrityLab();
+   if(value.done)focusCompletionReview();else app.querySelector('#integrity-status').focus({preventScroll:true});
+  };
+  if(value.done)advance();else{
+   status.textContent='';
+   app.querySelectorAll('[data-integrity]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasons[p.scene],anchor:status,label:'次の帳面へ',advance});
+   button.id='integrity-next';focusCompletionReview(button);
+  }
+ };
  app.querySelectorAll('[data-integrity]').forEach(b=>b.onclick=()=>act(b.dataset.integrity));app.querySelector('#integrity-restart')?.addEventListener('click',()=>{state.integrityHistory=[];recordQuestProgress();integrityLab();app.querySelector('section.panel h3').focus();});app.querySelector('#integrity-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#integrity-back').onclick=()=>show('valley');
 }
 function recordLab(){
@@ -2823,7 +2904,48 @@ function recordLab(){
  if(task&&p.phase===3)work=`<p>発送札には荷物の札番号だけを渡します。残す項目を選びましょう。</p><div class="actions"><button data-record="column:place">地名だけ</button><button data-record="column:id">荷物の札番号だけ</button><button data-record="column:all">すべての項目</button></div>`;
  app.innerHTML=questActivityLayout({title:`届け先の発送札を作る`,speech:`${dialogue('yuno','荷物と届け先の記録をつなぎ、各地に送る札を用意したいの。手伝ってくれる？')}`,goal:`三つの場面で発送札を作る`,briefing:`<p>荷物の表には札番号・届け先番号・準備状態があります。届け先の表には番号と地名があります。同じ番号を使って表を結び、準備済みで指定された地名に届く札を探します。</p>`,body:`<p>進み具合：${p.scene} / ${recordCases.length}</p>${task?`<h3 tabindex="-1">${p.scene+1}つ目：${task.target}へ届ける札</h3><h4>荷物の表</h4><ul>${displayRows}</ul><h4>届け先の表</h4><ul>${destinations}</ul>${work}`:`<h3 tabindex="-1">三つの発送札を作りました</h3><p>結果：${p.results.map((ids,i)=>`${i+1}つ目 ${ids.length?ids.join('・'):'該当なし'}`).join('、')}。</p><p>行を条件で選ぶ操作を選択、番号を手がかりに表を組み合わせる操作を結合、必要な項目だけ取り出す操作を射影といいます。</p><button id="record-restart">もう一度試す</button>`}<p id="record-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'記録を見て作業しましょう。'}</p>${warning()}<button id="record-back">谷の記録所へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"record-success",title:`届け先の発送札を作る`,lesson:"届け先番号で荷物と地名を結ぶのが結合、届け先の条件に合う行を残すのが選択、札番号の列だけを残すのが射影です。",body:`${dialogue('yuno','届け先を確かめられたわ。ありがとう！')}${dialogue('nono','該当する札がないときも分かったね！')}<button id="record-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#record-status'),firstAction=app.querySelector('[data-record]');if(firstAction)firstAction.before(status);
- const act=action=>{const next=[...history,action],value=replayRecords(next);if(!value){const hints=['準備済みの札をすべて選び、準備中の札は外しましょう。','荷物と届け先の番号が同じ組み合わせを選び、すべて結びましょう。','結んだ記録から指定の地名を探しましょう。該当がなければ何も選びません。','発送札には荷物の札番号だけが必要です。'];app.querySelector('#record-status').textContent=hints[p.phase];app.querySelector('#record-status').focus();return;}recordQuestProgress('valley-query-lab',{recordHistory:next},value.done);recordLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const changed=value.phase!==p.phase||value.scene!==p.scene;const same=changed?null:app.querySelector(`[data-record="${action}"]:not(:disabled)`);(same??app.querySelector('[data-record]:not(:disabled)')??app.querySelector('section.panel h3')).focus({preventScroll:true});}};
+ const destinationOf=(example,number)=>example.places.find(place=>place[0]===number)[1];
+ const reasonFor=(example,phase)=>{
+  const ready=example.packages.filter(row=>row[2]),matches=ready.filter(row=>destinationOf(example,row[1])===example.target);
+  if(phase===0){
+   const pending=example.packages.filter(row=>!row[2]);
+   return `札${ready.map(row=>row[0]).join('と')}は準備済みです。札${pending.map(row=>row[0]).join('と')}はまだ準備中なので、この発送には含めません。`;
+  }
+  if(phase===1)return `${ready.map(([id,number])=>`札${id}の${number}番は${destinationOf(example,number)}に対応します`).join('。')}。地名が荷物の表になくても、番号が同じ行を結べば届け先が分かります。`;
+  if(!matches.length)return `準備済みの札は${ready.map(([id,number])=>`${id}が${destinationOf(example,number)}`).join('、')}に向かいます。${example.target}に向かう札はないので、何も選びません。`;
+  return phase===2?`準備済みで${example.target}へ向かうのは札${matches.map(row=>row[0]).join('と')}です。ほかの札は届け先が違うか、準備が終わっていません。`:`${example.target}向けと分かった札${matches.map(row=>row[0]).join('と')}を、発送係が一つずつ照合できるよう、札番号を渡します。地名と準備状態はこの一覧には要りません。`;
+ };
+ if(p.done)addInlineCompletionReview(reasonFor(recordCases.at(-1),3),status);
+ const act=action=>{
+  const next=[...history,action],value=replayRecords(next);
+  if(!value){
+   const [,id,number]=action.split(':');
+   if(action.startsWith('join:')){
+    const [,expected]=task.packages.find(row=>row[0]===id);
+    status.textContent=`札${id}には${expected}番と書いてあります。${number}番の${destinationOf(task,Number(number))}と結ぶと、実際の届け先と違ってしまいます。`;
+   }else if(p.phase===1){
+    const missing=task.packages.find(row=>row[2]&&!p.pairs.includes(row[0]));
+    status.textContent=`札${missing[0]}をまだ結んでいません。番号が一致する${missing[1]}番の行と結ぶと、届け先が${destinationOf(task,missing[1])}だと分かります。`;
+   }else if(p.phase===3)status.textContent=action==='column:place'?'地名だけだと、発送係がどの荷物を探せばよいか分かりません。選んだ荷物を識別する札番号を渡します。':'札番号があれば、発送係は対象の荷物を特定できます。同じ地名や準備状態は一覧に入れる必要はありません。';
+   else status.textContent=reasonFor(task,p.phase);
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('valley-query-lab',{recordHistory:next},value.done);recordLab();
+   if(value.done)focusCompletionReview();else{
+    const changed=value.phase!==p.phase||value.scene!==p.scene;
+    const same=changed?null:app.querySelector(`[data-record="${action}"]:not(:disabled)`);
+    (same??app.querySelector('[data-record]:not(:disabled)')??app.querySelector('section.panel h3')).focus({preventScroll:true});
+   }
+  };
+  if(!value.done&&(action==='check'||action==='column:id')){
+   status.textContent='';
+   app.querySelectorAll('[data-record]').forEach(button=>{button.disabled=true;});
+   const label=['届け先と結ぶ','届ける札を選ぶ','発送札の欄を選ぶ','次の発送札へ'][p.phase];
+   const button=addInlineQuestReview({reason:reasonFor(task,p.phase),anchor:status,label,advance});
+   button.id='record-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-record]').forEach(b=>b.onclick=()=>act(b.dataset.record));app.querySelector('#record-restart')?.addEventListener('click',()=>{state.recordHistory=[];recordQuestProgress();recordLab();app.querySelector('section.panel h3').focus();});app.querySelector('#record-back').onclick=()=>show('valley');app.querySelector('#record-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));
 }
 const expansionQuestLessons={'search-bfs':'幅優先探索は、初めて見つけた場所を待ち列に入れ、先頭から調べます。道を同じ長さとみなすと、道の数が最少の経路を求められます。','search-weighted':'ダイクストラ法は、負でない重みの道で、仮の距離が最小の候補を順に確定し、短い経路を見つけたら更新します。','search-compare':'幅優先探索は道の数、ダイクストラ法は重みの合計を比べます。すべての道の重みが同じなら、道の数を最小にする方法で重みの合計も最小にできます。','data-record':'一つの行をレコード、番号や名前を列として表せます。ここでは番号が届け先を一意に区別します。','data-filter':'二つの条件を両方満たす行を選ぶ操作は、条件による選択の例です。','data-join':'共通する番号を使って荷物と届け先を結びつける操作は、等しい値による結合の例です。'};
@@ -5396,7 +5518,53 @@ function modelingLab(kind){
   }
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','記録を見やすく整理して、一緒に確かめましょう。')}`,goal:`${kind==='one'?'三つの荷物に村番号を記録する':kind==='many'?'手伝う組をすべて記録する':'手伝う人を探し、貸出表の条件を選ぶ'}`,body:`${loanPhase?'':`<p>進み具合：${p.scene} / 2</p>`}${body}<p id="modeling-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="modeling-restart">もう一度試す</button>':loanPhase?'':'<div class="actions"><button data-modeling-action="check" class="primary">記録を確かめる</button><button data-modeling-action="reset">最初から試す</button></div>'}${warning()}<p><button id="modeling-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"modeling-success",title:`${title}`,lesson:"データモデルでは、対象どうしが一対多か多対多かで記録の仕方が変わります。多対多では、どの対象とどの対象が結びつくかを別の表に記録できます。",body:`${dialogue('yuno','つながりを整理できたわ。ありがとう！')}<button id="modeling-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayModeling(kind,next);if(!value){const status=app.querySelector('#modeling-status');status.textContent=loanPhase?(p.loanStep===null?'同じ箱を別の札に、同じ札を別の箱に登録できない条件を選びましょう。':'箱と札の番号が両方あるか、名簿に載っているか、すでに使われていないかを確かめましょう。'):kind==='one'?'各荷物の届け先と選んだ村番号を比べましょう。':kind==='many'?'手伝う人と依頼を比べ、余分な組も確かめましょう。':'指定された依頼の行にある人と、二つの追加の結果を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);modelingLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const loanHeading=app.querySelector('#modeling-loan-step');if(loanHeading){loanHeading.focus();return;}const status=app.querySelector('#modeling-status');status.textContent=action==='duplicate'?'同じ組は主キーの条件で拒否されました。':action==='missing'?'人3は名簿にないため外部キーの条件で拒否されました。':action==='reset'?'この場面を最初の状態に戻しました。':action==='check'?'次の場面を確かめましょう。':'現在の記録を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#modeling-status');
+ const describePair=pair=>{const [person,job]=pair.split(':');return `${personLabel(person)}と${jobLabel(job)}`;};
+ const loanReason=([box,tag],before)=>{
+  const verdict=loanVerdict(before,[box,tag]);
+  if(verdict==='missing')return `箱${box}に付ける札番号が空欄です。どの札が使われたかを追えなくなるため、番号がない組は登録できません。`;
+  if(verdict==='reference')return `箱${box}は箱の名簿にありません。名簿にある箱と札の組だけを登録できるので、追加できません。`;
+  if(verdict==='box')return `箱${box}にはすでに札${before.find(row=>row[0]===box)[1]}が付いています。札${tag}も登録すると、一つの箱に二つの札が付くことになります。`;
+  if(verdict==='tag')return `札${tag}はすでに箱${before.find(row=>row[1]===tag)[0]}に付いています。箱${box}にも登録すると、一つの札が二つの箱を指すことになります。`;
+  return `箱${box}と札${tag}は名簿にあり、まだどちらも使われていません。この組を加えても、箱と札が一つずつ対応します。`;
+ };
+ const lookupPeople=lookupCase.pairs.filter(pair=>pair.endsWith(`:${lookupCase.job}`)).map(pair=>pair.split(':')[0]);
+ const reason=kind==='one'?`${parcels.map(parcel=>`${codeText(parcel)}は${villageLabel(oneCase[parcel])}`).join('、')}へ届きます。同じ村への荷物も別々なので、荷物番号ごとに届け先を1件ずつ記録します。`:kind==='many'?
+  `${manyCase.map(describePair).join('、')}の${manyCase.length}組です。同じ人や依頼が再び出ても、相手が違えば別の組として残します。`:
+  `${jobLabel(lookupCase.job)}を手伝う${lookupPeople.map(personLabel).join('と')}は、この依頼番号の行を集めると分かります。同じ組は二重に数えず、名簿にいない人は追加できません。`;
+ const schemaReason='箱番号と札番号のそれぞれで重複を防ぐと、一つの箱に二つの札を付けたり、同じ札を二つの箱に付けたりできません。';
+ if(p.done)addInlineCompletionReview(kind==='lookup'?loanReason(loanAttempts.at(-1),p.loans.slice(0,-1)):reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayModeling(kind,next);
+  if(!value){
+   if(loanPhase)status.textContent=p.loanStep!==null?loanReason(loanAttempts[p.loanStep],p.loans):action==='schema:box'?'箱だけ重複を防いでも、札1を箱Aと箱Bの両方に付けられます。札番号も一つの箱だけに使えるようにします。':'組だけ重複を防ぐと、箱A・札1と箱A・札2は別の組なので両方登録できます。箱番号と札番号のそれぞれを一度しか使えないようにします。';
+   else if(kind==='one'){
+    const parcel=parcels.find(parcel=>p.assignments[parcel]!==oneCase[parcel]);
+    status.textContent=`${codeText(parcel)}の届け先は${villageLabel(oneCase[parcel])}です。${p.assignments[parcel]?`今の番号だと${villageLabel(p.assignments[parcel])}へ運ばれます。`:'村番号が入っていないため、発送係が運ぶ村を特定できません。'}`;
+   }else if(kind==='many'){
+    const extra=p.pairs.find(pair=>!manyCase.includes(pair)),missing=manyCase.find(pair=>!p.pairs.includes(pair));
+    status.textContent=extra?`${describePair(extra)}は、頼まれた組にありません。この余分な組を残すと、手伝わない人が名簿に載ります。`:`${describePair(missing)}の組が抜けています。同じ人が別の依頼を手伝っていても、この組は別に記録します。`;
+   }else if(!p.duplicate||!p.missing)status.textContent=!p.duplicate?'同じ人と依頼の組を加えて、2回数えてしまわないか試します。':'名簿にない人を加えて、連絡先をたどれない記録が作られないか試します。';
+   else status.textContent=reason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);modelingLab(kind);
+   if(value.done)focusCompletionReview();else{
+    const target=app.querySelector('#modeling-loan-step')??app.querySelector('#modeling-status');
+    if(action==='duplicate')target.textContent=`${describePair(lookupCase.duplicate)}はすでにあります。同じ組を足すと、一人を2件として数えてしまうので拒まれます。`;
+    if(action==='missing')target.textContent=`人3は名簿に載っていません。${jobLabel(lookupCase.job)}を手伝うと記録しても、誰に連絡すればよいか分からないので拒まれます。`;
+    target.focus({preventScroll:true});
+   }
+  };
+  if(!value.done&&(loanPhase||action==='check')){
+   status.textContent='';
+   app.querySelectorAll('[data-modeling-action]').forEach(button=>{button.disabled=true;});
+   const feedback=loanPhase?(p.loanStep===null?schemaReason:loanReason(loanAttempts[p.loanStep],p.loans)):reason;
+   const button=addInlineQuestReview({reason:feedback,anchor:status,label:loanPhase?'次の記録へ':'次の場面へ',advance});
+   button.id='modeling-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-modeling-action]').forEach(button=>button.onclick=()=>act(button.dataset.modelingAction));app.querySelector('#modeling-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();modelingLab(kind);app.querySelector('#modeling-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');if(loanPhase)dialog?.addEventListener('close',()=>app.querySelector('#modeling-loan-step').focus());app.querySelector('#modeling-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#modeling-back').onclick=()=>show('valley');
 }
 function invariantLab(kind){

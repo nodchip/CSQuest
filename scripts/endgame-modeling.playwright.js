@@ -8,7 +8,7 @@ async page=>{
    await p.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await p.reload();await p.locator('#continue').click();
    const open=async()=>{
     await p.locator('#valley-open-quests').click();
-    const group=p.getByRole('button',{name:/記録の関係を整理する/});
+    const group=p.getByRole('button',{name:/^記録の関係を整理する/});
     for(let i=0;i<25;i++){
      if(await group.count()){await group.click();return;}
      await p.getByRole('button',{name:'次の種類 →'}).click();
@@ -20,7 +20,7 @@ async page=>{
    const lookupQuest=p.getByRole('button',{name:/手伝う人と記録の条件を確かめる/});
    await open();
    if(await lookupQuest.count())throw Error('advanced opened early');
-   const act=async a=>{await p.locator(`[data-modeling-action="${a}"]`).click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#modeling-finish').click();await p.locator('#modeling-back').click();};
+   const advance=async()=>{if(await p.locator('#modeling-next').count()){await p.locator('#inline-quest-reason').waitFor();await p.keyboard.press('Enter');}};const act=async a=>{await p.locator(`[data-modeling-action="${a}"]`).click();await advance();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},finish=async()=>{await p.locator('#inline-quest-reason').waitFor();await p.locator('#open-result').click();if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#modeling-finish').click();await p.locator('#modeling-back').click();};
    const one=async()=>{for(const a of ['set:荷１:村１','set:荷２:村１','set:荷３:村２','check','set:荷１:村２','set:荷２:村３','set:荷３:村２','check'])await act(a);};
    stage='one';await oneQuest.click();
    await p.getByText('荷1は森の村', {exact:false}).waitFor();
@@ -31,9 +31,9 @@ async page=>{
    await lookupQuest.click();
    const status=p.locator('#modeling-status');
    await act('duplicate');
-   if(!(await status.innerText()).includes('主キー'))throw Error('duplicate rejection missing');
+   if(!(await status.innerText()).includes('一人を2件'))throw Error('duplicate rejection missing');
    await act('missing');
-   if(!(await status.innerText()).includes('外部キー'))throw Error('reference rejection missing');
+   if(!(await status.innerText()).includes('誰に連絡すれば'))throw Error('reference rejection missing');
    for(const a of ['select:人１','check','duplicate','missing','select:人１','select:人２','check'])await act(a);
    stage='one-to-one';
    const heading=p.locator('#modeling-loan-step');
@@ -43,6 +43,8 @@ async page=>{
    await assertFocused(status);
    await p.locator('[data-modeling-action="schema:unique"]').focus();
    await p.keyboard.press('Enter');
+   await p.getByText(/箱番号と札番号のそれぞれで重複/).waitFor();
+   await advance();
    await assertFocused(heading);
    await act('loan:record');
    await assertFocused(status);
@@ -52,6 +54,7 @@ async page=>{
    await p.locator('#continue').click();
    await p.getByText('箱D・札3',{exact:false}).waitFor();
    for(const a of ['loan:reference','loan:missing','loan:record'])await act(a);
+   await p.locator('#open-result').click();
    const dialog=p.locator('#success-dialog[open]');
    if(!await dialog.isVisible())throw Error('success missing');
    await p.keyboard.press('Escape');
@@ -76,6 +79,7 @@ async page=>{
    await p.locator('#continue').click();
    if(!(await heading.innerText()).includes('貸出表を選ぶ'))throw Error('older history did not continue');
    for(const a of ['schema:unique','loan:box','loan:tag','loan:reference','loan:missing','loan:record'])await act(a);
+   await p.locator('#open-result').click();
    await dialog.locator('#modeling-finish').click();
    await p.locator('#modeling-restart').click();
    if(!await p.locator('[data-modeling-action="duplicate"]').isVisible())throw Error('retry failed');

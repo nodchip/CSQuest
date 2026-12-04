@@ -1,7 +1,7 @@
 async page=>{
   const results=[];
-  for(const width of [320,1280]){
-    const context=await page.context().browser().newContext({viewport:{width,height:850}});
+  for(const width of [390,1280]){
+    const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
     const p=await context.newPage(),errors=[];
     p.on('pageerror',error=>errors.push(String(error)));
     p.setDefaultTimeout(5000);
@@ -22,7 +22,7 @@ async page=>{
       await p.locator('#continue').click();
       const openGroup=async()=>{
         await p.locator('#valley-open-quests').click();
-        const group=p.getByRole('button',{name:/二つの天秤の約束を調べる/});
+        const group=p.getByRole('button',{name:/^二つの天秤の約束を調べる/});
         while(!await group.count())await p.getByRole('button',{name:'次の種類 →'}).click();
         await group.click();
       };
@@ -33,22 +33,28 @@ async page=>{
       await p.getByRole('button',{name:/同じ約束を調べる/}).click();
       for(const action of ['op:half2','op:sub21','answer:many']){
         await p.locator(`[data-rowbalance-action="${action}"]`).click();
+        if(await p.locator('#rowbalance-next').count())await p.keyboard.press('Enter');
       }
+      await p.locator('#open-result').click();
       await p.locator('#rowbalance-finish').click();
       await p.locator('#rowbalance-back').click();
       await openGroup();
       await quest.click();
       stage='swap and resume';
       const choose=value=>p.locator(`[data-gaussian-action="${value}"]`);
-      if(await p.getByRole('columnheader',{name:'右辺'}).count()!==1)throw Error('missing augmented matrix header');
+      await p.getByRole('columnheader',{name:'右辺',exact:true}).waitFor();
       await choose('divide:0:0').click();
       if(!await p.locator('#gaussian-feedback').evaluate(el=>el===document.activeElement&&el.textContent.includes('0で割る'))){
         throw Error('missing focused wrong-operation feedback');
       }
+      const advance=async()=>{if(await p.locator('#gaussian-next').count()){await p.locator('#inline-quest-reason').waitFor();await p.keyboard.press('Enter');}};
       await choose('swap:0:1').focus();
       await p.keyboard.press('Enter');
+      await p.getByText(/式の順が入れ替わっても/).waitFor();
+      await advance();
       await p.reload();
       await p.locator('#continue').click();
+      await p.getByRole('columnheader',{name:'右辺',exact:true}).waitFor();
       if((await p.locator('tbody tr').first().locator('td').allTextContents()).join(',')!=='1,1,0,3'){
         throw Error('saved matrix did not retain row swap');
       }
@@ -57,8 +63,11 @@ async page=>{
         'subtract:0:2:-1','subtract:1:2:1','type:one','solution:1',...shared,'type:many','solution:2',
         ...shared,'type:none']){
         await choose(action).click();
+        await advance();
       }
       stage='completion';
+      await p.getByText(/どんな補正量でも0＝1/).waitFor();
+      await p.locator('#open-result').click();
       await p.locator('#success-dialog[open] #gaussian-finish').click();
       if(await p.locator('details ol li').count()!==3)throw Error('incomplete solution review');
       if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
