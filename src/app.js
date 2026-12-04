@@ -5504,35 +5504,155 @@ function vectorLab(kind){
 function ropeGcdLab(kind){
  const key={first:'ropeGcdFirstHistory',second:'ropeGcdSecondHistory',third:'ropeGcdThirdHistory'}[kind],id=`mountain-ropegcd-${kind}`,title={first:'二本の綱を切り分ける',second:'別の綱を切り分ける',third:'長い綱を切り分ける'}[kind],history=state[key]??[],p=replayRopeGcd(kind,history),initial=ropeGcdCases[kind],opts=[3,12,0,6,18,1,11];
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sora','二本とも余らない、一番長い切り方を探そう。')}`,goal:`余りを使い、二本を余らせず切れる最大の長さを求める`,body:`<p>二本の綱の長さは ${initial[0]} と ${initial[1]}（整数の単位）です。候補ボタンはこの例のための一部の数で、すべての正の数を列挙したものではありません。</p><p>大きい数を小さい数で割り、余りを求めます。次は「割る数と余り」の組に替え、余りが0になるまで繰り返します。0になったら直前の割る数が最大公約数で、二本を余らせず切れる最大の整数の長さです。</p><p>元の2数を割り切る数は、「割られる数 − 割る数×商」である余りも割り切ります。逆に割る数と余りを割り切る数は元の数も割り切るため、共通の約数は組を替えても変わりません。この教材は固定の正の整数例で、一般の証明や実コードの作成は評価しません。</p><p>現在の組：${p.a} と ${p.b}。</p><ol>${p.trace.map(t=>`<li>${t.a} ＝ ${t.b} × ${t.q} ＋ ${t.r}</li>`).join('')}</ol>${p.done?`<p>最大公約数は ${p.a}。${initial[0]} は ${p.a} × ${initial[0]/p.a}、${initial[1]} は ${p.a} × ${initial[1]/p.a} です。</p><button id="ropegcd-restart">もう一度試す</button>`:p.b?`<p>${p.a} を ${p.b} で割った余りはいくつですか？</p><div class="actions">${opts.map(n=>`<button data-ropegcd-action="remainder:${n}">${n}</button>`).join('')}</div>`:`<p>余りが0になりました。最大の共通の長さはいくつですか？</p><div class="actions">${opts.map(n=>`<button data-ropegcd-action="answer:${n}">${n}</button>`).join('')}</div>`}${p.done?'':'<button data-ropegcd-action="reset">最初から</button>'}<p id="ropegcd-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'割る数と余りを確かめましょう。'}</p>${warning()}<p><button id="ropegcd-back">山の中継所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"ropegcd-success",title:`${title}`,lesson:"ユークリッドの互除法は、大きい数を小さい数で割った余りを使って問題を小さくします。余りが0になったときの割る数が最大公約数です。",body:`<p>二本の最大の共通の長さは ${p.a} です。</p>${dialogue('sora','綱の長さを調べてくれてありがとう！')}<button id="ropegcd-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-ropegcd-action]:not([data-ropegcd-action="reset"])')??app.querySelector('#ropegcd-status');const act=action=>{const next=advanceRopeGcd(kind,history,action),v=next&&replayRopeGcd(kind,next);if(!v){const status=app.querySelector('#ropegcd-status');status.textContent=p.b?'割る数を何回取れるかと残りを確かめましょう。':'余りが0になった直前の割る数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);ropeGcdLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=action==='reset'?null:app.querySelector(`[data-ropegcd-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const first=()=>app.querySelector('[data-ropegcd-action]:not([data-ropegcd-action="reset"])')??app.querySelector('#ropegcd-status');
+ const status=app.querySelector('#ropegcd-status');
+ if(p.done){
+  const last=p.trace.at(-1);
+  addInlineCompletionReview(`最後は ${last.a} を ${p.a} で割り切れました。組を替えても共通の約数は変わらないので、元の ${initial[0]} と ${initial[1]} も、これより長い同じ長さには切り分けられません。`,status);
+ }
+ const act=action=>{
+  const next=advanceRopeGcd(kind,history,action),v=next&&replayRopeGcd(kind,next);
+  if(!v){
+   const chosen=Number(action.split(':')[1]);
+   if(p.b){
+    const quotient=Math.floor(p.a/p.b),cut=p.b*quotient;
+    status.textContent=chosen>=p.b?`余りが${chosen}なら、長さ${p.b}をまだ1本取れます。これ以上取れなくなるまで切った後の長さを考えます。`:
+     `長さ${p.b}を${quotient}本取ると合計${cut}です。残りが${chosen}なら合わせて${cut+chosen}になり、元の長さ${p.a}と合いません。`;
+   }else if(chosen===0)status.textContent='0は残った長さです。0の長さでは綱を切り分けられないので、余りが0になった直前に使った長さを選びます。';
+   else {
+    const indivisible=initial.find(length=>length%chosen!==0);
+    status.textContent=indivisible?`長さ${chosen}で切ると、${indivisible}の綱に${indivisible%chosen}が余ります。`:
+     `長さ${chosen}でも両方を切れますが、${p.a}で切っても余りません。求めるのは一番長い長さです。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);ropeGcdLab(kind);
+   if(v.done)focusCompletionReview();
+   else first().focus({preventScroll:true});
+  };
+  if(action.startsWith('remainder:')){
+   const {a,b,q,r}=v.trace.at(-1);
+   const explanation=r?`長さ${a}から${b}を${q}本取ると${r}が残ります。元の二本を切れる長さは、その余りも切り分けられるので、次は${b}と${r}を比べます。`:
+    `長さ${a}を${q}本に分け切れたので、余りは0です。元の二本にも同じ共通の約数が使えるため、次は切り出した1本分の長さを確かめます。`;
+   app.querySelectorAll('[data-ropegcd-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:explanation,anchor:status,label:'次の場面へ',advance});
+   button.id='ropegcd-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-ropegcd-action]').forEach(b=>b.onclick=()=>act(b.dataset.ropegcdAction));app.querySelector('#ropegcd-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();ropeGcdLab(kind);first().focus({preventScroll:true});});app.querySelector('#ropegcd-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#ropegcd-status').focus({preventScroll:true});});app.querySelector('#ropegcd-back').onclick=()=>show('mountain');
 }
 function negativeJourneyLab(kind){
  const keys={greedy:'negativeJourneyGreedyHistory',relax:'negativeJourneyRelaxHistory',compare:'negativeJourneyCompareHistory'},titles={greedy:'小さい候補から確定する',relax:'道を繰り返し確かめる',compare:'二つの結果を比べる'},key=keys[kind],id=`mountain-negativejourney-${kind}`,history=state[key]??[],p=replayNegativeJourney(kind,history),t=p.trial;let body='';
- if(kind==='compare')body=p.done?'<p>確定型は4で終わりますが、S→B→A→G は 5−4＋2＝3です。負辺があると、この確定の方法は正しいとは限りません。</p>':'<p>確定型ではS→A→Gの4、繰返しの緩和ではS→B→A→Gの3です。何が分かりますか？</p><div class="actions"><button data-negativejourney-action="answer:always">負の辺があると確定型は必ず失敗する</button><button data-negativejourney-action="answer:negative">負の辺があると確定型の正しさは保証されない</button><button data-negativejourney-action="answer:four">4より小さい経路はない</button></div>';
+ if(kind==='compare')body=p.done?'<p>S→A→G は4、S→B→A→G は3。</p>':'<p>確定型ではS→A→Gの4、繰返しの緩和ではS→B→A→Gの3です。何が分かりますか？</p><div class="actions"><button data-negativejourney-action="answer:always">負の辺があると確定型は必ず失敗する</button><button data-negativejourney-action="answer:negative">負の辺があると確定型の正しさは保証されない</button><button data-negativejourney-action="answer:four">4より小さい経路はない</button></div>';
  else {const dist=Object.entries(t.dist).map(([n,d])=>`${n}：${d===null?'未到達':d}`).join('、');body=`<p>候補：${dist}。${kind==='greedy'?`確定済み：${t.settled.join('・')||'なし'}。`:`${t.round}周目、確認済み：${t.seen.map(e=>({sa:'S→A',sb:'S→B',ba:'B→A',ag:'A→G'})[e]).join('・')||'なし'}。`}</p><p>${t.message}</p>${t.done?!p.done?'<button data-negativejourney-action="check">結果を確かめる</button>':'':kind==='greedy'?`<p>未確定のうち候補が最も小さい地点を選びます。目的地Gを確定したら終了し、確定済みの値は戻しません。</p><div class="actions">${['S','A','B','G'].map(n=>`<button data-negativejourney-action="node:${n}" ${t.settled.includes(n)||t.dist[n]===null?"disabled":""}>${n}</button>`).join('')}</div>`:`<p>各周に4本の道を一度ずつ調べます。出発点が未到達なら更新せず、到達済みなら候補＋辺の重みが小さいとき更新します。1周で更新がなければ終了です。</p><div class="actions">${[['sa','S→A：2'],['sb','S→B：5'],['ba','B→A：−4'],['ag','A→G：2']].map(([n,label])=>`<button data-negativejourney-action="edge:${n}" ${t.seen.includes(n)?'disabled':''}>${label}</button>`).join('')}</div>`}`;}
- app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('sora','返礼のある道の費用を確かめよう。')}`,goal:`道の費用を調べる`,briefing:`<p>出発地Sから目的地Gまで、費用の安い道を探しましょう。道は矢印の向きにだけ通れます。</p><ul><li>S→A：費用2</li><li>S→B：費用5</li><li>B→A：返礼を受け取り、費用が4減る</li><li>A→G：費用2</li></ul><p>通った道の費用を足して比べます。ここで扱うのは通行にかかる費用です。</p><p>この地図には、道を一周して同じ場所へ戻る経路はありません。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="negativejourney-restart">もう一度試す</button>':'<button data-negativejourney-action="reset">最初から</button>'}<p id="negativejourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'地点の候補と道の向きを確かめましょう。'}</p>${warning()}<p><button id="negativejourney-back">山の中継所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"negativejourney-success",title:`${titles[kind]}`,lesson:"負の費用を持つ辺があると、後から通った道でそれまでの最小費用が下がることがあります。負の辺を扱える最短路の方法では、辺を繰り返し調べて費用を更新します。出発地から進めて目的地にもつながる負の閉路があれば、何周もして費用をいくらでも下げられる場合があります。この例には閉路がありません。",body:`<p>${kind==='greedy'?'確定型は費用4で終了しました。':kind==='relax'?'緩和を繰り返し、Gの候補は3になりました。':'この例では負辺により、確定型が最小費用を逃します。'}</p>${dialogue('sora','道の費用を調べてくれてありがとう！')}<button id="negativejourney-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('sora','返礼のある道の費用を確かめよう。')}`,goal:`道の費用を調べる`,briefing:`<p>出発地Sから目的地Gまで、費用の安い道を探しましょう。道は矢印の向きにだけ通れます。</p><ul><li>S→A：費用2</li><li>S→B：費用5</li><li>B→A：返礼を受け取り、費用が4減る</li><li>A→G：費用2</li></ul><p>通った道の費用を足して比べます。ここで扱うのは通行にかかる費用です。</p><p>この地図には、道を一周して同じ場所へ戻る経路はありません。</p>`,body:`${body}${p.done?'<button id="negativejourney-restart">もう一度試す</button>':'<button data-negativejourney-action="reset">最初から</button>'}<p id="negativejourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'地点の候補と道の向きを確かめましょう。'}</p>${warning()}<p><button id="negativejourney-back">山の中継所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"negativejourney-success",title:`${titles[kind]}`,lesson:"負の費用を持つ辺があると、後から通った道でそれまでの最小費用が下がることがあります。負の辺を扱える最短路の方法では、辺を繰り返し調べて費用を更新します。出発地から進めて目的地にもつながる負の閉路があれば、何周もして費用をいくらでも下げられる場合があります。この例には閉路がありません。",body:`<p>${kind==='greedy'?'確定型は費用4で終了しました。':kind==='relax'?'緩和を繰り返し、Gの候補は3になりました。':'この例では負辺により、確定型が最小費用を逃します。'}</p>${dialogue('sora','道の費用を調べてくれてありがとう！')}<button id="negativejourney-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const reasons={
+  greedy:'Aを費用2で確定したあと、Gの4をBの5より先に選びました。その時点で終えたため、BからAへ進むと費用が1に下がる道を試していません。',
+  relax:'Bまでの5にBからAの返礼 −4 を足すと、Aは2から1に下がります。AからGは2なので、Gも4から3に下がりました。',
+  compare:'費用5でBへ行った後、返礼4を受け取るとAまでの費用は1です。Aを2で確定して値を変えない方法ではこの道を見逃し、目的地への費用4で止まります。',
+ };
+ const status=app.querySelector('#negativejourney-status');
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
  const first=()=>app.querySelector('[data-negativejourney-action]:not(:disabled):not([data-negativejourney-action="reset"])')??app.querySelector('#negativejourney-status');
- const act=action=>{const next=advanceNegativeJourney(kind,history,action),v=next&&replayNegativeJourney(kind,next);if(!v){const status=app.querySelector('#negativejourney-status');status.textContent='候補の小ささ、道の向き、今の周で確認した道を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);negativeJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const act=action=>{
+  const next=advanceNegativeJourney(kind,history,action),v=next&&replayNegativeJourney(kind,next);
+  if(!v){
+   if(action==='answer:always')status.textContent='返礼が4でなく1なら、BからAを通る経路は5−1＋2＝6です。返礼があっても、費用4で終わった結果が最小になる場合があります。';
+   else if(action==='answer:four')status.textContent='SからBへの5、BからAへの返礼4、AからGへの2を合わせると3です。4より安い経路があります。';
+   else {
+    const chosen=action.split(':')[1];
+    const candidates=Object.entries(t.dist).filter(([node,cost])=>cost!==null&&!t.settled.includes(node));
+    const [least,cost]=candidates.reduce((earlier,current)=>earlier[1]<=current[1]?earlier:current);
+    status.textContent=`${chosen}の費用は${t.dist[chosen]}です。まだ確定していない${least}の候補は${cost}で、先にそちらを調べる規則です。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);negativeJourneyLab(kind);
+  if(v.done)focusCompletionReview();
+  else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-negativejourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.negativejourneyAction));app.querySelector('#negativejourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();negativeJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#negativejourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#negativejourney-status').focus({preventScroll:true});});app.querySelector('#negativejourney-back').onclick=()=>show('mountain');
 }
 
 function primRoadsLab(kind){
  const key={forest:'primRoadsForestHistory',ties:'primRoadsTiesHistory',compare:'primRoadsCompareHistory'}[kind],id=`mountain-primroads-${kind}`,title={forest:'五つの集落をつなぐ',ties:'同じ費用の道を選ぶ',compare:'二つの道のつなぎ方を比べる'}[kind],history=state[key]??[],p=replayPrimRoads(kind,history),summary=p.results.map(r=>`${r.case==='forest'?'五つの集落':'四つの集落'}：${r.chosen.join('・')}、合計 ${r.total}`).join('。');let body='';
- if(p.current){const c=primCases[p.current],s=p.state,shift=s.chosen.length%c.edges.length,ordered=[...c.edges.slice(shift),...c.edges.slice(0,shift)];body=`<p>集落：${c.nodes.join('・')}。現在つながっている集落：${s.visited.join('・')}。選んだ道：${s.chosen.join('・')||'まだなし'}。費用の合計：${s.total}。</p><div class="actions">${ordered.map(([edge,cost])=>`<button data-primroads-action="edge:${edge}" ${s.done||s.chosen.includes(edge)?'disabled':''}>${edge[0]} と ${edge[1]} の道：費用 ${cost}${s.chosen.includes(edge)?'（選択済み）':''}</button>`).join('')}</div>${s.done?`<p>すべての集落をつなぎました。費用の合計は ${s.total} です。</p><button data-primroads-action="next">結果を確かめる</button>`:''}<button data-primroads-action="reset">この地図を最初から</button>`;}
- else if(!p.done)body=`<p>${summary}。</p><p>この方法は何を目指していますか？</p><div class="actions"><button data-primroads-action="answer:shortest">集落Aから各集落へ行く費用をそれぞれ抑える</button><button data-primroads-action="answer:spanning">すべての集落をつなぐ道の合計費用を抑える</button></div>`;
- if(p.done)body=`<p>${summary}。</p><p>この方法はすべての集落をつなぐ道全体の費用を小さくします。Aから各地点までの道をそれぞれ最短にする目的とは異なります。</p><button id="primroads-restart">もう一度試す</button>`;
+ const roundReason=total=>p.current==='ties'||kind==='ties'?
+  `AからBとCにそれぞれ費用1でつながります。最後のDはBからでもCからでも費用3でつながるので、違う道を選んでも合計${total}です。`:
+  `別のつなぎ方に最安の道を足して輪ができたら、その輪にある、つながった側と外を結ぶ別の道を外せます。外す道は最安の道より安くないので、つながりを保ちつつ費用を増やさずに済みます。この地図では合計${total}です。`;
+ if(p.current){const c=primCases[p.current],s=p.state,shift=s.chosen.length%c.edges.length,ordered=[...c.edges.slice(shift),...c.edges.slice(0,shift)];body=`<p>集落：${c.nodes.join('・')}。現在つながっている集落：${s.visited.join('・')}。選んだ道：${s.chosen.join('・')||'まだなし'}。費用の合計：${s.total}。</p><div class="actions">${ordered.map(([edge,cost])=>`<button data-primroads-action="edge:${edge}" ${s.done||s.chosen.includes(edge)?'disabled':''}>${edge[0]} と ${edge[1]} の道：費用 ${cost}${s.chosen.includes(edge)?'（選択済み）':''}</button>`).join('')}</div>${s.done?`<div class="task-review"><p id="primroads-round-reason">${roundReason(s.total)}</p><button data-primroads-action="next" class="primary" aria-describedby="primroads-round-reason">${kind==='compare'?'次の場面へ':'結果を確かめる'}</button></div>`:''}<button data-primroads-action="reset">この地図を最初から</button>`;}
+ else if(!p.done)body=`<p>${summary}。</p><p>移動の費用を比べるときは、元の地図の道をすべて通れるとし、通行する費用にも同じ数字を使います。この方法で最小にするのは、どの費用ですか？</p><div class="actions"><button data-primroads-action="answer:shortest">集落Aから各集落へ行く費用をそれぞれ抑える</button><button data-primroads-action="answer:spanning">すべての集落をつなぐ道の合計費用を抑える</button></div>`;
+ if(p.done)body=`<p>${summary}。</p><button id="primroads-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sora','集落をつなぐ道を一緒に選んでくれる？')}`,goal:`${kind==='compare'?'二つの地図をつなぎ、道全体の目的を確かめる':'すべての集落を道でつなぐ'}`,briefing:`<p>集落Aを出発点に、どの集落にも行き来できるよう道を整えます。道に付いている数字は、整えるための費用です。</p><ol><li>すでにつながった集落から、まだつながっていない集落へ伸びる道を探します。</li><li>その中で最も安い道を選びます。同じ費用なら、どちらでも構いません。</li><li>すべての集落がつながるまで繰り返します。</li></ol><p>道はどちら向きにも通れます。</p>`,body:`${summary?`<p>これまでの結果：${summary}。</p>`:''}${body}<p id="primroads-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'今つながる集落と道の費用を確かめましょう。'}</p>${warning()}<p><button id="primroads-back">山の中継所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"primroads-success",title:`${title}`,lesson:"プリム法は、つないだ地点とまだつないでいない地点を結ぶ最安の辺を順に加え、辺の総費用が最小になる最小全域木を作ります。同じ費用の候補が複数あると、異なる最小全域木ができる場合があります。二地点間の最短路は、実際に通る辺だけの費用を比べる別の問題です。",body:`<p>${summary}。</p>${dialogue('sora','集落をつないでくれてありがとう！')}<button id="primroads-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayPrimRoads(kind,[...history,action]);if(!v){const status=app.querySelector('#primroads-status');status.textContent=action.startsWith('edge:')&&p.state&&!p.state.available.includes(action.slice(5))?'つながる集落と、まだつながっていない集落を結ぶ道を選びましょう。':'つながる道の中で最小の費用か、道全体の目的を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);primRoadsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action.startsWith('edge:')){const button=app.querySelector(`[data-primroads-action="${action}"]`);if(button&&!button.disabled)button.focus({preventScroll:true});else (app.querySelector('[data-primroads-action="next"]')??app.querySelector('#primroads-status')).focus({preventScroll:true});}else app.querySelector('#primroads-status').focus({preventScroll:true});};
+ const status=app.querySelector('#primroads-status');
+ const compareReason='五つの集落で選んだ道は合計10です。この道をたどってAからEへ行くと10かかりますが、元の地図でB・Eも通れるならA・C・B・Eは9です。全体を安くつなぐことと、一回の移動を安くすることでは答えが変わります。';
+ if(p.done)addInlineCompletionReview(kind==='compare'?compareReason:roundReason(p.results[0].total),status);
+ const act=action=>{
+  const v=replayPrimRoads(kind,[...history,action]);
+  if(!v){
+   if(action==='answer:shortest')status.textContent='選んだ道でAからEまではA・C・B・D・Eで10です。BからEへ直接通れるならA・C・B・Eで9です。全体の費用を最小にした道でも、各地点へ最短で行けるとは限りません。';
+   else{
+    const s=p.state,edge=action.slice(5),[a,b]=edge;
+    const c=primCases[p.current];
+    if(!s.available.includes(edge))status.textContent=s.visited.includes(a)?
+     `${a}も${b}もすでにつながっています。この道を足しても、新しい集落は増えません。`:
+     `${a}も${b}もまだつながっていません。この道を選んでも出発点Aからは行けません。`;
+    else{
+     const cost=c.edges.find(([name])=>name===edge)[1];
+     const cheaper=c.edges.filter(([name,value])=>s.available.includes(name)&&value===s.minimum).map(([name])=>name[0]+'・'+name[1]);
+     status.textContent=`${a}・${b}は費用${cost}です。${cheaper.join('、')}の道なら費用${s.minimum}で、新しい集落を一つつなげます。`;
+    }
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:[...history,action]},v.done);primRoadsLab(kind);
+  if(v.done)focusCompletionReview();
+  else if(v.state?.done)focusCompletionReview(app.querySelector('[data-primroads-action="next"]'));
+  else app.querySelector('#primroads-status').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-primroads-action]').forEach(b=>b.onclick=()=>act(b.dataset.primroadsAction));app.querySelector('#primroads-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();primRoadsLab(kind);app.querySelector('#primroads-status').focus({preventScroll:true});});app.querySelector('#primroads-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#primroads-status').focus({preventScroll:true});});app.querySelector('#primroads-back').onclick=()=>show('mountain');
 }
 function astarGuideLab(kind){
  const key={uniform:'astarGuideUniformHistory',astar:'astarGuideAstarHistory',compare:'astarGuideCompareHistory'}[kind],id=`mountain-astar-${kind}`,title={uniform:'かかった費用で道を探す',astar:'費用と見積もりで道を探す',compare:'二つの見積もりの使い方を比べる'}[kind],history=state[key]??[],p=replayAstarGuide(kind,history),s=p.state,modeName=m=>({uniform:'ここまでの費用で選ぶ',astar:'ここまでの費用と残りの見積もりで選ぶ',greedy:'残りの見積もりだけで選ぶ'}[m]),summary=p.results.map(r=>`${modeName(r.mode)}：費用 ${r.cost}、道 S → ${r.parent} → G。`).join(' ');
- let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='compare'?'残りの見積もりだけで選ぶとBを経由して費用7でした。ここまでにかかった費用も足す方法では、もっと安い候補を見つけて費用3でした。':'候補を順に調べ、目的地を選んだときに探索を終えました。'}</p><button id="astar-guide-restart">もう一度試す</button>`;
+ let body='';if(p.done)body=`<p>${summary}</p><button id="astar-guide-restart">もう一度試す</button>`;
  else if(!p.mode)body=`<p>${summary}</p><p>この例で費用の小さい道を見つけたのは？</p><div class="actions"><button data-astar-guide-action="answer:greedy">残りの見積もりだけで選ぶ方法</button><button data-astar-guide-action="answer:astar">ここまでの費用も足す方法</button></div>`;
  else {const entries=Object.entries(s.open);body=`<p>方法：${modeName(p.mode)}。${p.mode==='uniform'?'かかった費用 g が最小':p.mode==='greedy'?'残りの見積もり h が最小':'かかった費用 g と見積もり h の合計 g+h が最小'}の候補を選びます。</p><p>調べた順：${s.closed.join(' → ')||'まだなし'}。</p><ul>${entries.map(([x,g])=>`<li>${x}：費用 ${g}、見積もり ${guideEstimate[x]}、合計 ${g+guideEstimate[x]}${x==='G'?`（${s.parent.G}経由）`:''}</li>`).join('')||'<li>候補なし</li>'}</ul>${s.found?`<p>目的地 G を選びました。費用 ${s.cost}、道 S → ${s.parent.G} → G。</p><button data-astar-guide-action="check">この道を確かめる</button>`:`<div class="actions">${['B','G','A'].map(x=>`<button data-astar-guide-action="visit:${x}">${x} を調べる</button>`).join('')}</div>`}<button data-astar-guide-action="reset">この方法を最初から</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sora','道の費用と残りの見積もりを、一緒に確かめよう。')}`,goal:`${kind==='compare'?'二つの方法で目的地までの費用を比べる':'候補から目的地を選ぶ'}`,briefing:`<p>一方向の道と費用：S → A は1、S → B は2、A → G は2、B → G は5です。出発地 S は調査済みで、A と B が候補です。</p><p>下の見積もりを使って、次に調べる場所を選びます。どの見積もりも実際の費用以下です。</p><ul><li>AからG：見積もり2、実際の最小費用2。</li><li>BからG：見積もり0、実際の最小費用5。</li><li>Gは目的地なので、残りの費用は0。</li></ul><p>候補までの費用がもっと小さくなる道を見つけたら、記録を更新します。Gを候補に入れてから、次に調べる場所としてGを選んだ時点で終えます。</p>`,body:`${body}${summary?`<p>確かめた結果：${summary}</p>`:''}<p id="astar-guide-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'候補の費用と見積もりを確かめましょう。'}</p><p>これは決まった小さな道の例で、一般の探索や最適性の証明は扱いません。</p>${warning()}<p><button id="astar-guide-back">山の中継所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"astar-guide-success",title:`${title}`,lesson:"一様費用探索は出発点からの費用 g、貪欲最良優先探索は残りの見積もり h、A*探索は g+h が小さい順に候補を調べます。A*探索で最短路が得られるかは、見積もりが実際の最小費用を超えないかなどの条件に左右されます。",body:`<p>${summary}</p>${dialogue('sora','道の探し方を一緒に調べてくれてありがとう！')}<button id="astar-guide-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayAstarGuide(kind,next);if(!value){const status=app.querySelector('#astar-guide-status');status.textContent='候補と、この方法で比べる数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);astarGuideLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#astar-guide-status').focus({preventScroll:true});};
+ const status=app.querySelector('#astar-guide-status');
+ const reasons={
+  uniform:'Aまで1、そこからGまで2なので、目的地の候補は3です。Bまで2だったので先に調べましたが、そこからの費用はさらに5かかり、Gの候補3は変わりません。',
+  astar:'最初はBの合計2が小さいので先に調べ、Gの候補は7になります。その7よりAの合計3が小さいので先にAを調べると、Gの候補が3に下がります。',
+  greedy:'残りの見積もりだけだと、Bの見積もり0を先に選び、Gが候補に出ると残りが0のため費用7で終わります。Aからは費用3で行けます。',
+  compare:'見積もりだけではBまでに使った費用が比べられず、Bを経由して7かかりました。ここまでの費用も足すと、Gの候補7よりAの合計3が小さいと分かり、Aを経由する道を見つけられます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ else if(s.found){
+  const button=app.querySelector('[data-astar-guide-action="check"]');
+  addInlineQuestReview({reason:reasons[p.mode],anchor:button,label:kind==='compare'?'次の場面へ':'この道を確かめる',advance:()=>act('check'),button});
+ }
+ const act=action=>{
+  const next=[...history,action],value=replayAstarGuide(kind,next);
+  if(!value){
+   const chosen=action.split(':')[1];
+   if(action==='answer:greedy')status.textContent='残りの見積もりだけでは、Bまでに使った2と、BからGまで実際に必要な5が判断に入りません。選んだ道は費用7で、Aを通る道は3です。';
+   else if(s.closed.includes(chosen))status.textContent=`${chosen}はもう調べました。次は候補の一覧にある地点を選びます。`;
+   else if(!Object.hasOwn(s.open,chosen))status.textContent=`${chosen}に行ける道がまだ候補に載っていません。候補の地点を調べて、その先にどこへ進めるか確認します。`;
+   else {
+    const score=([id,cost])=>p.mode==='uniform'?cost:p.mode==='greedy'?guideEstimate[id]:cost+guideEstimate[id];
+    const options=Object.entries(s.open);
+    const selected=options.find(([id])=>id===chosen);
+    const best=options.reduce((a,b)=>score(a)<=score(b)?a:b);
+    const basis=p.mode==='uniform'?'ここまでの費用':p.mode==='greedy'?'残りの見積もり':'費用と見積もりの合計';
+    status.textContent=`${basis}で比べると、${chosen}は${score(selected)}、${best[0]}は${score(best)}です。先に小さい方を調べます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);astarGuideLab(kind);
+  if(value.done)focusCompletionReview();
+  else if(value.state.found)focusCompletionReview(app.querySelector('[data-astar-guide-action="check"]'));
+  else app.querySelector('#astar-guide-status').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-astar-guide-action]').forEach(b=>b.onclick=()=>act(b.dataset.astarGuideAction));app.querySelector('#astar-guide-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();astarGuideLab(kind);app.querySelector('#astar-guide-status').focus({preventScroll:true});});app.querySelector('#astar-guide-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#astar-guide-back').onclick=()=>show('mountain');
 }
 function roundingStonesLab(kind){
