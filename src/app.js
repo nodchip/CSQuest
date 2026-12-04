@@ -358,7 +358,7 @@ import {replayConfusionCards,advanceConfusionCards,confusionData,classificationM
 import {replayDialogRoute,advanceDialogRoute} from './endgame-dialog-route.js';
 import {replayFoldChoice,advanceFoldChoice,foldScores} from './endgame-fold-choice.js';
 import {replayRadixParcel,advanceRadixParcel} from './endgame-radix-parcel.js';
-import {radixCases} from './radix-sort.js';
+import {decimalDigit,radixCases} from './radix-sort.js';
 import {replayGardenConstraint} from './endgame-garden-constraint.js';
 import {replayFlowerUnion,flowerSets} from './endgame-flower-union.js';
 import {replayOneBox} from './endgame-one-box.js';
@@ -5090,11 +5090,37 @@ function hashLab(kind){
 }
 function dependencyFlowLab(kind){
  const key={line:'depflowLineHistory',branch:'depflowBranchHistory',cycle:'depflowCycleHistory'}[kind],id=`city-depflow-${kind}`,title={line:'先に必要な準備を進める',branch:'二つの準備をつなぐ',cycle:'進まない約束を調べる'}[kind],history=state[key]??[],p=replayDependencyFlow(kind,history),task=dependencyFlowCases[kind];
- let body='';if(p.done)body=`<p>${kind==='cycle'?'BとCは互いを先に要求する循環です。DはCを待っていますが、循環そのものの一員ではありません。':'約束を守って、すべての準備を終えました。'}</p><button id="depflow-restart">もう一度試す</button>`;
+ const taskName=letter=>`${letter}「${task.tasks[letter]}」`;
+ const remaining=Object.keys(task.tasks).filter(letter=>!p.order.includes(letter));
+ const prerequisites=letter=>task.edges.filter(([before,after])=>after===letter&&!p.order.includes(before)).map(([before])=>before);
+ const reasons={
+  line:'会場を整えてから道具を運んだので、灯りを取り付けるときには会場も道具もそろっています。',
+  branch:'灯りと飾り布は別々に用意できます。両方を用意してから組み立てたので、飾りを完成させて門に掛けられます。',
+  cycle:'灯り札を作るには案内札が、案内札を作るには灯り札が先に要ります。門に掲げる仕事は案内札を待っていますが、2枚の札は門の仕事を待っていません。',
+ };
+ let body='';if(p.done)body='<button id="depflow-restart">もう一度試す</button>';
  else if(p.stopped)body='<p>残った仕事のうち、互いに先行を要求し合うのはどれですか？</p><div class="actions"><button data-depflow-action="cycle:B,C,D">B・C・D</button><button data-depflow-action="cycle:B,C">B・C</button><button data-depflow-action="cycle:A,B">A・B</button></div>';
  else body=`<p>完了：${p.order.length?p.order.map(x=>`${x} を完了`).join(' → '):'まだありません'}。</p><div class="actions">${Object.entries(task.tasks).filter(([x])=>!p.order.includes(x)).map(([x,name])=>`<button data-depflow-action="task:${x}">${x}：${name}</button>`).join('')}</div><div class="actions"><button data-depflow-action="check">すべて終えたと確かめる</button>${kind==='cycle'?'<button data-depflow-action="stop">進める仕事がない</button>':''}<button data-depflow-action="reset">最初から試す</button></div>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('mina','灯花祭の準備を、約束を守って進めよう。')}`,goal:`${kind==='cycle'?'進める仕事を進め、止まる理由を調べる':'先に必要な仕事を終えて準備を進める'}`,briefing:`<p>A→Bは、Aを終えてからBを始める約束です。すべての先行する仕事を終えたものから進めます。同時に始められるものが複数あるときは、どちらから進めても構いません。</p>`,body:`<h3>仕事と約束</h3><ul>${Object.entries(task.tasks).map(([x,name])=>`<li>${x}：${name}</li>`).join('')}</ul><p>${task.edges.map(([a,b])=>`${a} → ${b}`).join('、')}。</p>${body}<p id="depflow-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'先に必要な仕事を確かめましょう。'}</p><p>この依頼は決まった仕事と約束の模型です。</p>${warning()}<p><button id="depflow-back">灯花の街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"depflow-success",title:`${title}`,lesson:"前提になる仕事から順に並べることをトポロジカルソートと呼びます。依存関係に輪があると、輪の中に先に取りかかれる仕事がなく、すべてを並べられません。",body:`<p>${kind==='cycle'?'BとCが循環し、Dはその先で待ちます。':'先行する仕事を確かめて準備を進めました。'}</p>${dialogue('mina','準備の約束を確かめてくれてありがとう！')}<button id="depflow-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDependencyFlow(kind,next);if(!value){const status=app.querySelector('#depflow-status');status.textContent=p.stopped?'互いに先を要求する仕事と、その先で待つ仕事を確かめましょう。':'先に必要な仕事と、まだ進める仕事がないか確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);dependencyFlowLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#depflow-status').focus({preventScroll:true});};
+ const status=app.querySelector('#depflow-status');
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayDependencyFlow(kind,next);
+  if(!value){
+   if(action==='cycle:B,C,D')status.textContent='Dは案内札ができるのを待ちますが、BとCはDを待っていません。Dを除いてもBとCは始められません。';
+   else if(action==='cycle:A,B')status.textContent='Aはすでに終わっています。Bが待っているのは、まだ終わっていないCです。';
+   else if(action==='check')status.textContent=`まだ ${remaining.map(taskName).join('、')} が終わっていません。`;
+   else if(action==='stop')status.textContent=`${remaining.filter(letter=>!prerequisites(letter).length).map(taskName).join('、')} は、先に終える仕事が残っていないので始められます。`;
+   else {
+    const letter=action.split(':')[1];
+    status.textContent=`${taskName(letter)} の前に ${prerequisites(letter).map(taskName).join('、')} を終えてください。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);dependencyFlowLab(kind);
+  if(value.done)focusCompletionReview();
+  else app.querySelector('#depflow-status').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-depflow-action]').forEach(b=>b.onclick=()=>act(b.dataset.depflowAction));app.querySelector('#depflow-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();dependencyFlowLab(kind);app.querySelector('#depflow-status').focus({preventScroll:true});});app.querySelector('#depflow-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#depflow-back').onclick=()=>show('city');
 }
 function coinPlanLab(kind){
@@ -5103,15 +5129,65 @@ function coinPlanLab(kind){
  const greedyPanel=()=>`<section><h3>大きい札から選ぶ</h3><p>選んだ札：${p.taken.join('＋')||'なし'}。残り ${p.remain}。</p>${!p.done&&!greedyDone?`<p>残りを超えない最も大きい札を選びます。</p><div class="actions">${[3,1,4].map(n=>`<button data-coinplan-action="take:${n}">${n}の札</button>`).join('')}</div>`:''}</section>`;
  const tablePanel=()=>{const n=p.dp.counts.length;return `<section><h3>少額から表を作る</h3><p>記録：${p.dp.counts.map((v,i)=>`${i}は${v}枚`).join('、')}。</p>${tableDone?`<p>表をたどると6は ${used().join('＋')}、${p.dp.counts[6]} 枚です。</p>`:!p.done?`<p>次は合計${n}を作ります。候補の札を1枚使うと、あと何枚で足りるかを表で調べます。今の1枚も含めて、いちばん少なくなる札を選んでください。</p><ul>${coinCandidates(p.dp).map(c=>`<li>${c.coin}の札：残り ${c.remainder} の ${p.dp.counts[c.remainder]} 枚＋1＝${c.count} 枚</li>`).join('')}</ul><div class="actions">${[4,1,3].map(c=>`<button data-coinplan-action="table:${c}">${c}の札を選ぶ</button>`).join('')}</div>`:''}</section>`;};
  const ready=kind==='greedy'?greedyDone:kind==='table'?tableDone:greedyDone&&tableDone;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara','合計が6になるように、なるべく少ない枚数で品札を選んでね。')}`,goal:`${kind==='compare'?'二つの選び方を試して枚数を比べる':kind==='greedy'?'大きい札から選び、使った枚数を確かめる':'合計の小さい順に表を埋め、合計6を作る最少枚数を求める'}`,briefing:`<p>使える品札は、1・3・4。どの札も必要なだけ使えます。</p>${kind==='greedy'?'':'<p>表は合計0を0枚と書くところから始めます。</p>'}`,body:`${kind!=='table'?greedyPanel():''}${kind!=='greedy'?tablePanel():''}${!p.done&&ready?(kind==='compare'?'<p>この例でより少ない枚数になったのは？</p><div class="actions"><button data-coinplan-action="answer:greedy">大きい札から</button><button data-coinplan-action="answer:table">表で調べる方法</button></div>':`<p>価値6を${kind==='greedy'?'大きい札から':'最少枚数で'}用意した枚数は？</p><div class="actions"><button data-coinplan-action="answer:3">3枚</button><button data-coinplan-action="answer:2">2枚</button></div>`):''}${p.done?`<p>${kind==='greedy'?'4＋1＋1で3枚です。':kind==='table'?'3＋3で2枚です。':'大きい札からは4＋1＋1の3枚、表では3＋3の2枚です。'}</p><button id="coinplan-restart">もう一度試す</button>`:'<button data-coinplan-action="reset">最初から</button>'}<p id="coinplan-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'残りと表の枚数を確かめましょう。'}</p>${warning()}<p><button id="coinplan-back">灯花の街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"coinplan-success",title:`${title}`,lesson:"大きい札から取る貪欲法は、札の種類によっては最少枚数を求められません。少ない金額の最少枚数を保存して使う動的計画法なら、この模型の最少枚数を求められます。",body:`<p>${kind==='greedy'?'4＋1＋1で3枚。':kind==='table'?'3＋3で2枚。':'3枚と2枚の違いを確かめました。'}</p>${dialogue('sara','品札の枚数を調べてくれてありがとう！')}<button id="coinplan-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-coinplan-action]:not([data-coinplan-action="reset"])')??app.querySelector('#coinplan-status');const act=action=>{const next=advanceCoinPlan(kind,history,action),v=next&&replayCoinPlan(kind,next);if(!v){const status=app.querySelector('#coinplan-status');status.textContent='残りを超えない札と、表の候補の枚数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);coinPlanLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=action==='reset'?null:app.querySelector(`[data-coinplan-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const reasons={
+  greedy:'最初に4の札を取ると残りは2です。3の札は使えず、1の札が2枚必要になり、合計3枚です。',
+  table:'3の札を取ると残りは3なので、もう1枚の3で合計6になります。6の札はなく、1枚では足りないので2枚が最少です。',
+  compare:'最初に4を取ると残り2を1の札2枚で埋めるため、合計3枚です。表で3を取る案も調べると、残り3をもう1枚で埋められるので2枚で済みます。',
+ };
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara',kind==='greedy'?'大きい札から選ぶと、合計6を作るのに何枚かかるか調べてね。':'合計6を作るのに必要な品札の枚数を調べてね。')}`,goal:`${kind==='compare'?'二つの選び方を試して枚数を比べる':kind==='greedy'?'大きい札から選び、使った枚数を確かめる':'合計の小さい順に表を埋め、合計6を作る最少枚数を求める'}`,briefing:`<p>使える品札は、1・3・4。どの札も必要なだけ使えます。</p>${kind==='greedy'?'':'<p>表は合計0を0枚と書くところから始めます。</p>'}`,body:`${kind!=='table'?greedyPanel():''}${kind!=='greedy'?tablePanel():''}${!p.done&&ready?(kind==='compare'?'<p>この例でより少ない枚数になったのは？</p><div class="actions"><button data-coinplan-action="answer:greedy">大きい札から</button><button data-coinplan-action="answer:table">表で調べる方法</button></div>':`<p>価値6を${kind==='greedy'?'大きい札から':'最少枚数で'}用意した枚数は？</p><div class="actions"><button data-coinplan-action="answer:3">3枚</button><button data-coinplan-action="answer:2">2枚</button></div>`):''}${p.done?'<button id="coinplan-restart">もう一度試す</button>':'<button data-coinplan-action="reset">最初から</button>'}<p id="coinplan-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'残りと表の枚数を確かめましょう。'}</p>${warning()}<p><button id="coinplan-back">灯花の街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"coinplan-success",title:`${title}`,lesson:"大きい札から取る貪欲法は、札の種類によっては最少枚数を求められません。少ない金額の最少枚数を保存して使う動的計画法なら、この模型の最少枚数を求められます。",body:`<p>${kind==='greedy'?'4＋1＋1で3枚。':kind==='table'?'3＋3で2枚。':'3枚と2枚の違いを確かめました。'}</p>${dialogue('sara','品札の枚数を調べてくれてありがとう！')}<button id="coinplan-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#coinplan-status');
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const first=()=>app.querySelector('[data-coinplan-action]:not([data-coinplan-action="reset"])')??app.querySelector('#coinplan-status');
+ const act=action=>{
+  const next=advanceCoinPlan(kind,history,action),v=next&&replayCoinPlan(kind,next);
+  if(!v){
+   const [step,selected]=action.split(':'),coin=Number(selected);
+   if(step==='take'){
+    const largest=[4,3,1].find(n=>n<=p.remain);
+    status.textContent=coin>p.remain?`${coin}の札を足すと残りの${p.remain}を超えます。`:`残り${p.remain}には、${coin}より大きい${largest}の札が入ります。ここでは入る一番大きな札を使います。`;
+   }else if(step==='table'){
+    const amount=p.dp.counts.length,candidates=coinCandidates(p.dp);
+    const chosen=candidates.find(candidate=>candidate.coin===coin);
+    const best=Math.min(...candidates.map(candidate=>candidate.count));
+    status.textContent=chosen?`${coin}の札を1枚使うと、残り${chosen.remainder}に必要な分と合わせて${chosen.count}枚です。表には合計${best}枚で済む候補があります。`:`${coin}の札を1枚置くだけで、作りたい合計${amount}を超えます。`;
+   }else {
+    status.textContent={greedy:'4を取った後に残る2は、1の札2枚で埋めます。最初の4の札も数えると3枚です。',table:'4＋1＋1でも合計6ですが、3＋3なら1枚少ない2枚でそろいます。',compare:'大きい札から取ると、残り2のために1の札が2枚要ります。表では3の札2枚で済む組み合わせが見つかっています。'}[kind];
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);coinPlanLab(kind);
+  if(v.done)focusCompletionReview();
+  else {const target=action==='reset'?null:app.querySelector(`[data-coinplan-action="${action}"]`);(target??first()).focus({preventScroll:true});}
+ };
  app.querySelectorAll('[data-coinplan-action]').forEach(b=>b.onclick=()=>act(b.dataset.coinplanAction));app.querySelector('#coinplan-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();coinPlanLab(kind);first().focus({preventScroll:true});});app.querySelector('#coinplan-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#coinplan-status').focus({preventScroll:true});});app.querySelector('#coinplan-back').onclick=()=>show('city');
 }
 function radixParcelLab(kind){
  const key={ones:'radixParcelOnesHistory',full:'radixParcelFullHistory',stable:'radixParcelStableHistory'}[kind],id=`city-radixparcel-${kind}`,title={ones:'一の位で品札を分ける',full:'二つの桁で品札を並べる',stable:'同じ番号の順を確かめる'}[kind],history=state[key]??[],p=replayRadixParcel(kind,history),t=p.trial,fmt=a=>a.length?a.map(x=>`${x.id}（${x.value}）`).join('、'):'なし',source=radixCases[kind==='full'?'second':'first'].items;
- let body='';if(!p.done){if(kind==='ones'&&t.pass==='tens')body=`<p>一の位で集めた順：${fmt(t.source)}。</p><button data-radixparcel-action="check">結果を確かめる</button>`;else if(t.pass==='done')body=kind==='stable'?`<p>完成した順：${fmt(t.source)}。番号11のBとEは元の順でどうなりましたか？</p><div class="actions"><button data-radixparcel-action="answer:EB">Eが先、Bが後</button><button data-radixparcel-action="answer:BE">Bが先、Eが後</button></div>`:`<p>完成した順：${fmt(t.source)}。</p><button data-radixparcel-action="check">結果を確かめる</button>`;else body=`<p>今の列：${fmt(t.source)}。</p><p>分ける桁：${t.pass==='ones'?'一の位':'十の位'}。${t.cursor<t.source.length?`次の札：${fmt([t.source[t.cursor]])}`:'すべての札を箱に入れました。'}</p><ul>${t.buckets.map((b,i)=>`<li>${i}の箱：${fmt(b)}</li>`).join('')}</ul>${t.cursor<t.source.length?`<div class="actions">${[3,1,2,0].map(n=>`<button data-radixparcel-action="bucket:${n}">${n}の箱へ</button>`).join('')}</div>`:'<button data-radixparcel-action="gather">0の箱から順に集める</button>'}`;}
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara','番号の桁を見て、品札を箱に分けましょう。')}`,goal:`${kind==='ones'?'一の位で札を分けて集める':kind==='full'?'一の位、十の位の順に分けて並べる':'二つの桁で並べ、同じ番号の順序を確かめる'}`,body:`<p>札には2桁の番号があります。文字は同じ番号の札を見分けるための目印です。</p><ol><li>先頭の札から、一の位と同じ番号の箱に入れます。</li><li>箱0から順に取り出します。同じ箱の札は、入れた順に取り出します。</li>${kind==='ones'?'':'<li>集めた札を、今度は十の位で同じように分けて集めます。</li>'}</ol>${p.done?'':`<p>最初の順番は ${fmt(source)} です。</p>`}${p.done?`<p>${kind==='ones'?`一の位で集めた順：${fmt(t.source)}。`:kind==='full'?`小さい順：${fmt(t.source)}。`:'番号11のBとEは元のB、Eの順で残りました。'}</p><button id="radixparcel-restart">もう一度試す</button>`:body}${p.done?'':'<button data-radixparcel-action="reset">最初から</button>'}<p id="radixparcel-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'次の札と注目する桁を確かめましょう。'}</p>${warning()}<p><button id="radixparcel-back">灯花の街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"radixparcel-success",title:`${title}`,lesson:"基数ソートでは、下の桁から順に、同じ桁の値の札をまとめます。同じ値の札の前後を保つと、前の桁で整えた順序が後からの並べ替えでも残ります。この依頼では2桁の札で確かめました。",body:`<p>${kind==='stable'?'同じ番号11のBとEは元の順番を保ちました。':`集めた順：${fmt(t.source)}。`}</p>${dialogue('sara','品札を並べてくれてありがとう！')}<button id="radixparcel-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-radixparcel-action]:not([data-radixparcel-action="reset"])')??app.querySelector('#radixparcel-status');const act=action=>{const next=advanceRadixParcel(kind,history,action),v=next&&replayRadixParcel(kind,next);if(!v){const status=app.querySelector('#radixparcel-status');status.textContent=t.pass==='done'?'同じ番号の札の元の順番を確かめましょう。':'次の札の一の位・十の位と箱の番号を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);radixParcelLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=action==='reset'?null:app.querySelector(`[data-radixparcel-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ let body='';if(!p.done){if(kind==='ones'&&t.pass==='tens')body=`<p>一の位で集めた順：${fmt(t.source)}。</p><button data-radixparcel-action="check">結果を確かめる</button>`;else if(t.pass==='done')body=kind==='stable'?`<p>完成した順：${fmt(t.source)}。番号11のBとEは、どちらが先に並びましたか？</p><div class="actions"><button data-radixparcel-action="answer:EB">Eが先、Bが後</button><button data-radixparcel-action="answer:BE">Bが先、Eが後</button></div>`:`<p>完成した順：${fmt(t.source)}。</p><button data-radixparcel-action="check">結果を確かめる</button>`;else body=`<p>今の列：${fmt(t.source)}。</p><p>分ける桁：${t.pass==='ones'?'一の位':'十の位'}。${t.cursor<t.source.length?`次の札：${fmt([t.source[t.cursor]])}`:'すべての札を箱に入れました。'}</p><ul>${t.buckets.map((b,i)=>`<li>${i}の箱：${fmt(b)}</li>`).join('')}</ul>${t.cursor<t.source.length?`<div class="actions">${[3,1,2,0].map(n=>`<button data-radixparcel-action="bucket:${n}">${n}の箱へ</button>`).join('')}</div>`:'<button data-radixparcel-action="gather">0の箱から順に集める</button>'}`;}
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sara','番号の桁を見て、品札を箱に分けましょう。')}`,goal:`${kind==='ones'?'一の位で札を分けて集める':kind==='full'?'一の位、十の位の順に分けて並べる':'二つの桁で並べ、同じ番号の順序を確かめる'}`,body:`<p>札には2桁の番号があります。文字は同じ番号の札を見分けるための目印です。</p><ol><li>先頭の札から、一の位と同じ番号の箱に入れます。</li><li>箱0から順に取り出します。同じ箱の札は、入れた順に取り出します。</li>${kind==='ones'?'':'<li>集めた札を、今度は十の位で同じように分けて集めます。</li>'}</ol>${p.done?'':`<p>最初の順番は ${fmt(source)} です。</p>`}${p.done?`<p>集めた順：${fmt(t.source)}。</p><button id="radixparcel-restart">もう一度試す</button>`:body}${p.done?'':'<button data-radixparcel-action="reset">最初から</button>'}<p id="radixparcel-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'次の札と注目する桁を確かめましょう。'}</p>${warning()}<p><button id="radixparcel-back">灯花の街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"radixparcel-success",title:`${title}`,lesson:"基数ソートでは、下の桁から順に、同じ桁の値の札をまとめます。同じ値の札の前後を保つと、前の桁で整えた順序が後からの並べ替えでも残ります。この依頼では2桁の札で確かめました。",body:`<p>${kind==='stable'?'同じ番号11のBとEは元の順番を保ちました。':`集めた順：${fmt(t.source)}。`}</p>${dialogue('sara','品札を並べてくれてありがとう！')}<button id="radixparcel-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#radixparcel-status');
+ const reasons={
+  ones:'箱を0から順に空けると、一の位が1の札は2の札より先に並びます。同じ箱では入れた順に出すので、21・11・11の前後は変わりません。',
+  full:'十の位の小さい箱から出すので、12・13は21・23より前に来ます。十の位が同じ札は箱に入れた順に出すので、一の位で先に整えた順も残ります。',
+  stable:'BとEは一の位も十の位も同じなので、2回とも同じ箱に入ります。先に入れたBを先に出すたびに、最初のB、Eの順が保たれます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const first=()=>app.querySelector('[data-radixparcel-action]:not([data-radixparcel-action="reset"])')??app.querySelector('#radixparcel-status');
+ const act=action=>{
+  const next=advanceRadixParcel(kind,history,action),v=next&&replayRadixParcel(kind,next);
+  if(!v){
+   if(action==='answer:EB')status.textContent='最初の列でBはEより前にありました。2回とも同じ箱に入り、先に入れた札から出すので、EがBを追い越すことはありません。';
+   else {
+    const item=t.source[t.cursor],tens=t.pass==='tens';
+    const digit=decimalDigit(item.value,tens?1:0),chosen=Number(action.split(':')[1]);
+    status.textContent=`${item.value}の${tens?'十の位':'一の位'}は${digit}です。${chosen}の箱に入れると、その桁が${chosen}の札と一緒に出てしまいます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);radixParcelLab(kind);
+  if(v.done)focusCompletionReview();
+  else {const target=action==='reset'?null:app.querySelector(`[data-radixparcel-action="${action}"]`);(target??first()).focus({preventScroll:true});}
+ };
  app.querySelectorAll('[data-radixparcel-action]').forEach(b=>b.onclick=()=>act(b.dataset.radixparcelAction));app.querySelector('#radixparcel-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();radixParcelLab(kind);first().focus({preventScroll:true});});app.querySelector('#radixparcel-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#radixparcel-status').focus({preventScroll:true});});app.querySelector('#radixparcel-back').onclick=()=>show('city');
 }
 function mergeRunsLab(kind){
