@@ -14,7 +14,7 @@ CS2023 の SEP-History を扱う。ストーンヘンジの配置、アンティ
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [English Heritage のストーンヘンジ資料](https://www.english-heritage.org.uk/siteassets/home/visit/places-to-visit/stonehenge/school-visits/accordion/stonehenge-teachers-kit-2023.pdf)
 - [アンティキティラ機構の破片を調べた研究](https://www.nature.com/articles/nature05357)
-- [ソールズベリー大聖堂の時計](https://www.salisburycathedral.org.uk/more/about-us/)
+- [ソールズベリー大聖堂の時計](https://www.salisburycathedral.org.uk/discover/what-to-see/)
 - [ユークリッド『原論』第7巻命題2](https://web.calstatela.edu/faculty/hmendel/Ancient%20Mathematics/17th.%20Cent./Euclid/Euclid%20VII/Euclid.7.2/Euclid.7.2.html)
 - [Computer History Museum のラブレスの資料](https://www.computerhistory.org/babbage/adalovelace)
 - [IAS のゲーデルの記録](https://www.ias.edu/scholars/kurt-godel)

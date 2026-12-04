@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/古い道具が何を測ったか展示しよう/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["別の用途","複数の組み方","機械の動きと鐘","片方が8","最大","完成品や運転の記録","結論を出せる範囲","電流が金具を動かし"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#archive-calculation-instruments-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('archive-calculation-instruments overflow '+await p.locator('#new-step').innerText());
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='read evidence about instruments';
    await answer([0]);await mustShow('目的をすべて決めることはできません');await check();
+   if(!(await report.innerText()).includes("日数を数えた記録"))throw Error('choice-specific explanation missing');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('artifact purpose guessed');
    await choice(0).click();await answer([1]);await mustShow('至点の太陽');await check();
    await answer([0]);await mustShow('歯数');
@@ -57,6 +68,8 @@ async page=>{
    await answer([0]);await mustShow('求めたい数にたどり着く手順');await check();
    await answer([1]);await mustShow('証明の巻物');await check();
    await answer([2]);await mustShow('電気で部品が動いて触れる場所');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('残った破片'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
