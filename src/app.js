@@ -4434,23 +4434,41 @@ function retryEffectLab(kind){
  const first=()=>app.querySelector('[data-retryeffect-action]:not([data-retryeffect-action="reset"])')??app.querySelector('#retryeffect-status');
  const focusHeading=()=>(app.querySelector('#retryeffect-heading')??app.querySelector('#retryeffect-status')).focus();
  if(comparing){const control=first();if(control!==status)(control.closest('.actions')??control).before(status);}
+ const outcome={
+  set:'依頼は灯りを点灯状態にすることです。2回目を処理するときにはもう点灯しているので、同じ状態が続きます。',
+  increment:'返事が消えても、最初の処理で数は0から1になりました。再送でも1を加えるため、合計は2になります。',
+  key:'最初の依頼で番号Kを記録し、数を1にしました。次の依頼も同じKなので、塔は前の結果を返し、数をもう一度増やしません。'
+ }[kind];
+ if(p.done)addInlineCompletionReview(kind==='key'?endToEndQuestions.at(-1).explanation:outcome,status);
  const act=action=>{
-  const next=advanceRetryEffect(kind,history,action);
-  if(!next){
-   status.textContent=p.trial?'手紙や返事の位置と、Aが返事を待っているかを確かめましょう。'
-    :comparing?endToEndQuestions[p.reviewIndex].explanation:'塔が何回処理し、その結果がどう変わったか確かめましょう。';
-   status.focus();return;
+  const next=advanceRetryEffect(kind,history,action),value=next&&replayRetryEffect(kind,next);
+  if(!value){
+   if(p.trial){
+    const {phase,packet,delivered}=p.trial;
+    status.textContent=action==='send'?'Aは前に出した手紙の返事を待っています。返事を待つ時間が切れるまでは同じ手紙を重ねて送りません。':
+     action==='hop'?`いま道の途中に手紙や返事はありません。${phase==='ready'?'Aから手紙を出すと次へ進めます。':delivered?'Bは受け取りましたが、Aには返事がありません。待ち時間が切れたら再送できます。':'Bに手紙が届いていないため、返事もありません。'}`:
+      action==='timeout'&&packet?`まだ${packet.kind==='data'?'手紙':'返事'}が道の途中にあります。この場面は消失を確認してから待ち時間を切ります。`:`${p.trial.message} 返事がAに着いていなければ、この場面はまだ終わっていません。`;
+   }else if(comparing){
+    const extra=action==='review:core'?'中継器の控えに残るのは通過した手紙です。Bが利用者に手渡したかまでは分かりません。':action==='review:once'?'最初の手紙が消えた場合、Aが再送しなければBは一通も受け取りません。':'';
+    status.textContent=`${extra} ${endToEndQuestions[p.reviewIndex].explanation}`.trim();
+   }else status.textContent=outcome;
+   status.focus({preventScroll:true});return;
   }
-  const result=replayRetryEffect(kind,next);
-
-  recordQuestProgress(id,{[key]:next},result.done);retryEffectLab(kind);
-  if(result.done){
-   if(comparing)focusHeading();
-   showAdventureModal(app.querySelector('#success-dialog'));
-  }else if(kind==='key'&&result.step===4){
-   if(!comparing||result.trial?.id!==p.trial?.id||result.reviewIndex!==p.reviewIndex)focusHeading();
-   else app.querySelector('#retryeffect-status').focus();
-  }else first().focus({preventScroll:true});
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);retryEffectLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(kind==='key'&&value.step===4){
+    if(!comparing||value.trial?.id!==p.trial?.id||value.reviewIndex!==p.reviewIndex)focusHeading();
+    else app.querySelector('#retryeffect-status').focus({preventScroll:true});
+   }else first().focus({preventScroll:true});
+  };
+  if(!value.done&&(action.startsWith('answer:')||action.startsWith('review:'))){
+   status.textContent='';
+   app.querySelectorAll('[data-retryeffect-action]').forEach(button=>{button.disabled=true;});
+   const reason=comparing?endToEndQuestions[p.reviewIndex].explanation:outcome;
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='retryeffect-next';focusCompletionReview(button);
+  }else advance();
  };
  app.querySelectorAll('[data-retryeffect-action]').forEach(b=>b.onclick=()=>act(b.dataset.retryeffectAction));app.querySelector('#retryeffect-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();retryEffectLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#retryeffect-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#retryeffect-back').onclick=()=>show('sky');
 }
@@ -4493,8 +4511,37 @@ function parityLanternLab(kind){
  const status=app.querySelector('#paritylantern-status');
  app.querySelector('#parity-correction-actions')?.before(status);
  const focusHeading=()=>(app.querySelector('#paritylantern-heading')??app.querySelector('#paritylantern-status')).focus();
- const first=()=>app.querySelector('[data-paritylantern-action]:not(:disabled):not([data-paritylantern-action="reset"])')??app.querySelector('#paritylantern-status');const act=action=>{const v=replayParityLantern(kind,[...history,action]);if(!v){const hints={checks:'各組に含まれる灯りの番号を見て、点灯数が奇数になる組を選びましょう。',single:'奇数だった検査の番号を足し、その合計に当たる灯りを選びましょう。',confirm:'検査がすべて偶数でも、送信した並びと異なっています。'};
-  status.textContent=p.correction?hints[p.correction]:kind==='make'?'4灯の点灯数が偶数になるよう、確認灯を調整しましょう。':p.checked?'点灯数が奇数なら検出、偶数なら検査では検出できません。':`指定された数の灯りを変えてから確かめましょう。`;status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);parityLanternLab(kind);if(v.done){if(v.correction)focusHeading();showAdventureModal(app.querySelector('#success-dialog'));}else if(v.correction&&v.correction!==p.correction)focusHeading();else{const target=app.querySelector(`[data-paritylantern-action="${action}"]:not(:disabled)`);(target??first()).focus({preventScroll:true});}};
+ const first=()=>app.querySelector('[data-paritylantern-action]:not(:disabled):not([data-paritylantern-action="reset"])')??app.querySelector('#paritylantern-status');
+ const makeReason='最初の3灯がすべて点灯しているので、点灯の数は3です。確認灯も点ければ合計4灯になり、送るときの点灯数を偶数にできます。';
+ const simpleReason=`受け取った並び${p.bits.join('・')}で点灯しているのは${count}灯です。${p.odd?'送ったときの偶数から奇数になったため、少なくとも一つ変わったと分かります。':'点灯数は偶数のままなので、この検査では二つ変わったことを見つけられません。'}`;
+ const single=parityCorrectionTrial('single'),double=parityCorrectionTrial('double');
+ const groups=Object.entries(single.groups).map(([id,positions])=>[Number(id),positions.filter(pos=>single.bits[pos-1]===1).length]);
+ const checksReason=`${groups.map(([id,lit])=>`検査${id}は${lit}灯で${lit%2?'奇数':'偶数'}`).join('、')}です。奇数の2と4を足した6が、1灯だけ変わったときの位置を示します。`;
+ const singleReason='変化は1灯だけという前提なので、検査2と4の合計6が位置6を示します。6番を戻せば、送った並びに戻ります。';
+ const doubleReason=`実際に変わったのは${double.changed.join('番と')}番です。6番を反転してすべての検査が偶数になっても、元の並びとは違います。変化した灯りが一つと分からないときは、この検査だけで訂正を決められません。`;
+ const correctionReason={checks:checksReason,single:singleReason,double:doubleReason,confirm:doubleReason};
+ if(p.done)addInlineCompletionReview(kind==='make'?makeReason:kind==='single'?simpleReason:doubleReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayParityLantern(kind,next);
+  if(!value){
+   status.textContent=p.correction?correctionReason[p.correction]:kind==='make'?makeReason:p.checked?simpleReason:
+    `今は${p.flips.length}灯が送った並びと違います。${kind==='single'?'一つだけ':'二つだけ'}変わった例で何が分かるかを調べるので、変える灯りの数を合わせます。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);parityLanternLab(kind);
+   if(value.done)focusCompletionReview();else if(value.correction&&value.correction!==p.correction)focusHeading();else{
+    const target=app.querySelector(`[data-paritylantern-action="${action}"]:not(:disabled)`);(target??first()).focus({preventScroll:true});
+   }
+  };
+  const decision=action.startsWith('answer:')||action==='hamming:check'||action.startsWith('hamming:correct:');
+  if(decision&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-paritylantern-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:p.correction?correctionReason[p.correction]:simpleReason,anchor:status,label:'次の場面へ',advance});
+   button.id='paritylantern-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-paritylantern-action]').forEach(b=>b.onclick=()=>act(b.dataset.paritylanternAction));app.querySelector('#paritylantern-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();parityLanternLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#paritylantern-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#paritylantern-back').onclick=()=>show('sky');
 }
 function etagMapLab(kind){
@@ -4658,7 +4705,35 @@ function congestionBridgeLab(kind){
  const status=app.querySelector('#congestion-status');
  app.querySelector('#congestion-signal-actions')?.before(status);
  const focusHeading=()=>(app.querySelector('#congestion-heading')??app.querySelector('#congestion-status')).focus();
- const act=action=>{const next=[...history,action],value=replayCongestionBridge(kind,next);if(!value){status.textContent=signal?.hint??'到着と混雑の知らせ、それに応じた枠の調整を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);congestionBridgeLab(kind);focusHeading();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));};
+ const adjustReason=attempt=>attempt.congested?
+  `${attempt.sent}通はこの橋の1回の上限2通を超えました。この模型では枠を半分にして端数を切り捨て、次回は${Math.max(1,Math.floor(attempt.sent/2))}通だけ送ります。`:
+  `${attempt.sent}通がすべて届いたので、次回は1通多い${attempt.sent+1}通を試せます。2通が届いても、3通が同じように届くとは限りません。`;
+ const explainSignals=[
+  '送る側と受ける側が印を使えないので、印を付けても混雑が伝わりません。この見本では橋が新しい知らせを捨てます。',
+  '知らせが届いていないので、受け手は混雑の印を返せません。送った側は返事の待ち時間が切れたことから損失を推定します。',
+  '混雑を疑うときに5通へ増やすと、道の待ち列をさらに埋める可能性があります。この模型では4通から半分の2通に減らします。',
+  '待ち列には1通分の空きがあり、受け手も印を読めます。新しい知らせに混雑の印を付けて届けられるので、この例では捨てなくて済みます。',
+  '到着だけ返すと、送信側は橋が混雑の印を付けたことを知りません。受信側は返事にも混雑の印を付けます。',
+  '知らせは届きましたが、返事の印から道が混雑していると分かります。さらに送る数を増やさず、模型の決まりで4通から2通へ減らします。',
+  '最初は知らせが消えたため返事がなく、時間切れから損失を推定しました。二つ目では知らせが届き、返事に付いた混雑の印を見て同じように枠を減らしました。'
+ ];
+ if(p.done)addInlineCompletionReview(kind==='recover'?explainSignals.at(-1):adjustReason(p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayCongestionBridge(kind,next);
+  const reason=signal?explainSignals[p.signalIndex]:p.pending?adjustReason(p.pending):'';
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);congestionBridgeLab(kind);
+   if(value.done)focusCompletionReview();else focusHeading();
+  };
+  if(!value.done&&reason&&action!=='reset'){
+   status.textContent='';
+   app.querySelectorAll('[data-congestion-action]').forEach(button=>{button.disabled=true;});
+   const label=signal?'次の場面へ':value.round===task.rounds?'結果の確認へ':'次の送信へ';
+   const button=addInlineQuestReview({reason,anchor:status,label,advance});
+   button.id='congestion-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-congestion-action]').forEach(b=>b.onclick=()=>act(b.dataset.congestionAction));app.querySelector('#congestion-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();congestionBridgeLab(kind);app.querySelector('#congestion-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#congestion-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#congestion-back').onclick=()=>show('sky');
 }
 function pagerankJourneyLab(kind){
@@ -6841,7 +6916,44 @@ function eventsLab(kind){
   const task=toggleCases[Math.min(p.scene,total-1)];body=`<p>押すことをイベントとし、呼ばれた処理で灯りの状態を変えます。点灯中なら消し、消灯中なら点ける処理を選び、指定回数押しましょう。</p>${p.done?'<p>異なる初期状態から切り替えました。</p>':`<h3>${p.scene+1}つ目の場面</h3><p>最初は${task.initial?'点灯':'消灯'}。${task.presses}回押して消灯にしましょう。</p><p>処理：${p.rule?{toggle:'状態を反転',on:'点灯',off:'消灯'}[p.rule]:'未登録'}。現在：${p.lit?'点灯':'消灯'}。押した回数：${p.presses} / ${task.presses}。</p><div class="actions">${[['on','点灯する'],['toggle','状態を反転する'],['off','消灯する']].map(([r,label])=>`<button data-events-action="rule:${r}" aria-pressed="${p.rule===r}">${label}処理を登録</button>`).join('')}</div><div class="actions"><button data-events-action="press" ${!p.rule||p.presses===task.presses?'disabled':''}>押すイベントを発生</button><button data-events-action="reset">最初の状態に戻す</button><button data-events-action="check" class="primary">結果を確かめる</button></div>`}`;
  }else body=`<p>この模型では、知らせは届いた順に待ち箱へ入り、先頭から1件ずつ処理されます。水辺の知らせで東の灯り、港の知らせで西の灯りを点けます。実際のあらゆる仕組みで順序が保証されるわけではありません。</p>${p.done?'<p>2通りの到着順を処理しました。</p>':`<h3>${p.scene+1}つ目の到着</h3><p>到着順：${queueCases[p.scene].map(x=>`${x.id}（${type(x.type)}）`).join(' → ')}。</p><p>待ち箱：${p.queue.length?p.queue.map(x=>x.id).join(' → '):'空'}。東：${p.lights.east?'点灯':'消灯'}、西：${p.lights.west?'点灯':'消灯'}。</p><p>処理した順：${p.log.length?p.log.map(x=>`${x.id}（${light(x.light)}）`).join(' → '):'まだありません'}。</p>${p.queue.length?'<button data-events-action="dispatch">先頭の知らせを処理</button>':'<button data-events-action="next" class="primary">次へ進む</button>'}`}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','知らせ灯の仕組みを一緒に試してくれる？')}`,goal:`二つの場面を試す`,body:`<p>進み具合：${p.scene} / ${total}</p>${body}<p id="events-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="events-restart">もう一度試す</button>':''}${warning()}<p><button id="events-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"events-success",title:`${title}`,lesson:"イベント駆動のプログラムでは、起きた出来事に応じて登録した処理を動かします。出来事が起きる順に画面や記録の状態が変わります。",body:`${dialogue('alto','知らせ灯を一緒に試してくれてありがとう！')}<button id="events-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayTowerEvents(kind,next);if(!value){const status=app.querySelector('#events-status');status.textContent=kind==='register'?'指定された処理を登録し、両方の知らせを試しましょう。':kind==='toggle'?'押すたびに状態を反転する処理を登録し、指定回数試しましょう。':'待ち箱の先頭から知らせを処理しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);eventsLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#events-status');status.textContent=action==='check'||action==='next'?'次の場面を試しましょう。':'操作した結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#events-status'),index=Math.min(p.scene,total-1);
+ const connected=eventBindings[index],toggle=toggleCases[index],arrivals=queueCases[index];
+ const reason=kind==='register'?`水辺の処理を${light(connected.river)}、港の処理を${light(connected.port)}に登録しました。届いた知らせの種類が呼び出す処理を決めるので、別々の灯りを点けられます。`:
+  kind==='toggle'?`最初は${toggle.initial?'点灯':'消灯'}でした。押すたびに今の状態を反転するので、${toggle.presses===2?'1回目で点灯し、2回目で消灯':'1回押すと消灯'}します。`:
+  `${arrivals[0].id}が先に来て、${arrivals[1].id}が後ろに並びました。待ち箱の先頭から扱うので、この場面では${arrivals[0].id}、${arrivals[1].id}の順に処理します。`;
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayTowerEvents(kind,next);
+  if(!value){
+   if(kind==='register'){
+    const missing=['river','port'].find(name=>p.bindings[name]!==connected[name]);
+    const untested=['river','port'].find(name=>!p.log.some(event=>event.type===name&&event.light===p.bindings[name]));
+    status.textContent=missing?`${type(missing)}の知らせで点けるのは${light(connected[missing])}です。${p.bindings[missing]?`今の登録だと${light(p.bindings[missing])}が点きます。`:'処理が未登録なので、今のままでは何も起きません。'}`:
+     `${type(untested)}の知らせではまだ登録後の処理を試していません。知らせを送ると、登録した灯りが本当に点くか分かります。`;
+   }else if(kind==='toggle')status.textContent=!p.rule?'押したときに呼び出す処理が未登録です。今の状態に応じて変える処理を登録します。':p.rule!=='toggle'?`毎回${p.rule==='on'?'点灯':'消灯'}させる処理だと、押す前の状態を見ません。状態を反転すれば、点灯しているときは消え、消えているときは点きます。`:`今は${p.presses}回押しました。指定された${toggle.presses}回押した後の状態を確かめます。`;
+   else status.textContent=`待ち箱に${p.queue.map(item=>item.id).join('、')}が残っています。このままでは次の知らせを処理した結果を確認できません。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);eventsLab(kind);
+   if(value.done){focusCompletionReview();return;}
+   const updated=app.querySelector('#events-status');
+   if(action.startsWith('fire:')){
+    const event=value.log.at(-1);
+    updated.textContent=event.light?`${type(event.type)}の知らせが届いたので、その種類に登録した処理が${light(event.light)}を点けました。`:`${type(event.type)}の知らせは届きましたが、その種類には処理が登録されていないので灯りは変わりません。`;
+   }else if(action==='dispatch'){
+    const event=value.log.at(-1);
+    updated.textContent=`先に着いた${event.id}を待ち箱から取り出し、${type(event.type)}の処理が${light(event.light)}を点けました。`;
+   }
+   updated.focus({preventScroll:true});
+  };
+  if(!value.done&&(action==='check'||action==='next')){
+   status.textContent='';
+   app.querySelectorAll('[data-events-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='events-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-events-action]').forEach(button=>button.onclick=()=>act(button.dataset.eventsAction));app.querySelector('#events-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();eventsLab(kind);app.querySelector('#events-status').focus();});app.querySelector('#events-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#events-back').onclick=()=>show('sky');
 }
 function instructionsLab(kind){
