@@ -3,21 +3,21 @@ import {parameterCopies, refValue, evaluateArgument} from './workshop-passing-la
 
 const board = '机の黒板に書いてある数字';
 const passMode = {
-  copy: '別の黒板で計算する',
+  copy: '計算用の黒板を使う',
   direct: '机の黒板に直接書く',
-  forward: '別の黒板で計算し、足した順に書き戻す',
-  reverse: '別の黒板で計算し、逆の順で書き戻す',
+  forward: '計算用の黒板を使い、1を足した答えから書き戻す',
+  reverse: '計算用の黒板を使い、2を足した答えから書き戻す',
 };
 const boardModes = {copy:'value', direct:'reference', forward:'copyback', reverse:'copyback'};
 const needModes = {before:'value', each:'name', first:'need'};
 
 const passing = changingConditions([
-  measurement('リラが机の黒板に「10」と書きました。ノノは「1を足す」「2を足す」の順に作業します。別の黒板を使うときは、どちらの作業も「10」から始めます。四通りを試して、机の黒板の数字を比べましょう。',
+  measurement('机の黒板には10が書いてあります。ノノは1を足してから、次に2を足します。計算用の黒板を使う場合は、作業ごとに10を書いた黒板を1枚ずつ用意します。黒板の使い方を選び、最後に机の黒板に何と書いてあるか比べましょう。',
     [['mode','黒板の使い方',passMode]], ({mode}) => {
       const {firstResult, localValues, outside} = parameterCopies(boardModes[mode], mode === 'reverse' ? ['b','a'] : ['a','b']);
       return [['1を足したときの答え',firstResult],['2を足したときの答え',localValues[1]],[board,outside]];
     }, Object.keys(passMode).map(mode => ({mode}))),
-  measurement('机の黒板には「10」、棚の黒板には「99」が書いてあります。リラは「机の黒板」と書いた札を写してノノに渡します。ノノは机の黒板の数字に1を足します。そのあと、ノノが手元の札を書き換える場合と、書き換えない場合を比べましょう。',
+  measurement('リラもノノも、「机の黒板」と書いた札を持っています。ノノは、その黒板に書かれた10に1を足しました。ノノが自分の札を「棚の黒板」に書き換えると、2人はそれぞれどの黒板を見るでしょうか。棚の黒板には99が書いてあります。',
     [['where','ノノの札',{desk:'「机の黒板」のままにする',shelf:'「棚の黒板」に書き換える'}]], ({where}) => {
       const [nono,lira] = refValue(where === 'shelf');
       return [['ノノの札が示す黒板の数字',nono],['リラの札が示す黒板','机'],[board,lira]];
@@ -28,8 +28,8 @@ const passing = changingConditions([
       const [turns,sum] = evaluateArgument(needModes[when], Number(uses));
       return [['道具を動かした回数',turns],['使った数字の合計',sum]];
     }, [{when:'before',uses:2},{when:'each',uses:2},{when:'first',uses:2},{when:'before',uses:0},{when:'first',uses:0}]),
-  measurement('机の黒板に「10」と書いて始めます。ノノが最初の足し算をしたところで作業を中断すると、机の黒板に書いてある数字はどう変わるでしょう？ どちらの方法でも作業を中断し、書き戻す方法だけは最後まで続けた場合も試しましょう。',
-    [['mode','黒板の使い方',{direct:passMode.direct,forward:'別の黒板で計算し、作業が終わってから書き戻す'}],
+  measurement('机の黒板に10を書いて、もう一度足し算をします。まず、1を足したところで止めてみましょう。ノノが使う黒板によって、机の黒板に書いてある数字はどう変わるでしょうか。計算用の黒板を使う場合は、作業を最後まで続けた結果も確かめてください。',
+    [['mode','黒板の使い方',{direct:passMode.direct,forward:'計算用の黒板を使い、作業が終わってから書き戻す'}],
      ['stop','作業',{early:'1を足したところで中断する',finish:'2を足す作業まで終える'}]], ({mode,stop}) => {
       const {outside} = parameterCopies(boardModes[mode], undefined, stop === 'early');
       return [[board,outside],['書き戻し',mode === 'forward' && stop === 'finish' ? '行った' : '行わなかった']];
@@ -49,7 +49,7 @@ const passing = changingConditions([
 ]);
 
 const procedures = changingConditions([
-  measurement('工房の壁と奥の作業室に、「合計」と書いた黒板があります。壁の黒板には「1」、作業室の黒板には「2」が書いてあります。工房には「上限 4」と書いた封印つきの札もあります。足し算をする場所を変え、黒板と札に書いてある数字を比べましょう。',
+  measurement('壁の黒板には1、奥の作業室の黒板には2が書いてあります。2枚とも「合計」と書かれています。どちらかに数を足すと、もう片方の黒板は変わるでしょうか。「上限4」と書いた封印つきの札にも、数を足せるか試してみましょう。',
     [['room','書き込む場所',{inside:'奥の作業室の黒板',outside:'工房の壁の黒板',limit:'封印つきの札'}],
      ['amount','足す数',{'1':'1を足す','2':'2を足す'}]], ({room,amount}) => {
       const limit = 4;

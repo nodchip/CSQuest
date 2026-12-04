@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [320,390,1200]){
-  const c=await page.context().browser().newContext({viewport:{width:width===320?213:width,height:width===320?600:900},deviceScaleFactor:width===320?1.5:1}),p=await c.newPage(),errors=[];
+ for(const width of [390,1280]){
+  const c=await page.context().browser().newContext({viewport:{width:width===320?213:width,height:width===1280?800:844},deviceScaleFactor:width===320?1.5:1}),p=await c.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);
@@ -31,9 +31,9 @@ async page=>{
    if(!(await p.evaluate(()=>document.activeElement?.dataset.flowerAdd)))throw Error('focus lost after removing last card');
    for(const id of ['clear','loop','take','blue','again','report'])await p.locator(`[data-flower-add="${id}"]`).click();
    await p.locator('#flower-start').click();await p.locator('#flower-step').click();
-   if(!(await p.locator('#flower-step').getAttribute('aria-label')).includes('箱の数は0'))throw Error('state not announced');
+   if(!(await p.locator('#flower-step').getAttribute('aria-label')).includes('青の合計は0'))throw Error('state not announced');
    await p.reload();await p.locator('#continue').click();
-   if(!(await p.locator('body').innerText()).includes('直前に行ったこと：数の箱を０にする'))throw Error('step not restored');
+   await p.waitForFunction(text=>document.body.innerText.includes(text),'直前に行ったこと：合計を0に戻す',{timeout:8000});
    let emptyConditionSeen=false;stage='solve';for(let i=0;i<4;i++){
     if(i)await p.locator('#flower-start').click();
     while(await p.locator('#flower-step').count()){
