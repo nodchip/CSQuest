@@ -201,6 +201,7 @@ import {replayRowBalance,advanceRowBalance} from './endgame-row-balance.js';
 import {gaussianCases,gaussianChoices,replayGaussian} from './endgame-gaussian.js';
 import {replayGateAvailability,advanceGateAvailability} from './endgame-gate-availability.js';
 import {replayTlbJourney,advanceTlbJourney} from './endgame-tlb-journey.js';
+import {tlbSwitchState} from './tlb-switch.js';
 import {leftJoinRows,leftJoinResults,replayLeftJoin,advanceLeftJoin} from './endgame-left-join.js';
 import {replayRingParcels,advanceRingParcels} from './endgame-ring-parcels.js';
 import {lampStates,truthForLampNegation,replayLampNegation,advanceLampNegation} from './endgame-lamp-negation.js';
@@ -4601,7 +4602,33 @@ function cowPagesLab(kind){
  const key={shared:'cowPagesSharedHistory',cow:'cowPagesCowHistory',compare:'cowPagesCompareHistory'}[kind],id=`station-cowpages-${kind}`,title={shared:'共有する頁に書く',cow:'書込み時に頁を複製する',compare:'二つの頁の使い方を比べる'}[kind],history=state[key]??[],p=replayCowPages(kind,history),modes=kind==='compare'?['shared','cow']:[kind],complete=modes.every(m=>p.stages[m]===3);
  const panel=mode=>{const s=p[mode],stage=p.stages[mode],label=mode==='shared'?'意図的に書込みを共有':'書込み時に複製';let button='';if(!p.done){if(stage===0)button=`<button data-cowpages-action="${mode}:fork">親から子を作る</button>`;else if(stage===1)button=`<button data-cowpages-action="${mode}:write">子が9を書き込む</button>`;else if(stage===2)button=`<button data-cowpages-action="${mode}:copy">複製して子の書込みを再開する</button>`;}return `<section><h3>${label}</h3><p>親の頁 → 枠 ${s.parentFrame}、値 ${s.parentValue}。${s.forked?`子の頁 → 枠 ${s.childFrame}、値 ${s.childValue}。`:'子はまだいません。'}物理枠は ${s.frames} 個。</p>${s.readOnly?'<p>共有中の頁は書込みを保護しています。</p>':''}${s.fault?'<p>子の書込みで保護障害が起きました。まだ値は変わらず、複製と対応付けの変更が必要です。</p>':''}${stage===3?'<p>子の書込みが完了しました。</p>':button}</section>`;};
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('haru','親子の頁がどの枠を見ているか調べよう。')}`,goal:`${kind==='compare'?'二つの設定で子の書込み後を比べる':'子の書込み後に親が読む値を確かめる'}`,briefing:`<p>初めに親の頁は物理枠1の値7を読みます。子を作ると親子は枠1を共有し、子は9を書こうとします。数字は固定の例です。</p><p>「共有」は書込みも反映されるよう意図的に設定した頁です。「複製」は元は書込み可能な私有頁で、子を作った後は共有中の頁を保護します。この例では子が書こうとするといったん止まり、枠の写しを作ります。子が使う表を写しの枠に替えてから続きを行います。</p><p>この見本では、二人が同じ枠を使っているときに写しを作ります。もとの枠をそのまま使える条件や、かかる時間はここでは試しません。</p>`,body:`${modes.map(panel).join('')}${!p.done&&complete?(kind==='compare'?'<p>子の書込み後に、親の値を7のまま保つのはどちらですか？</p><div class="actions"><button data-cowpages-action="answer:shared">共有書込み</button><button data-cowpages-action="answer:private">書込み時に複製</button></div>':'<p>親が読む値はいくつですか？</p><div class="actions"><button data-cowpages-action="answer:9">9</button><button data-cowpages-action="answer:7">7</button></div>'):''}${p.done?`<p>${kind==='shared'?'共有書込みでは親子とも9になります。':kind==='cow'?'複製後は親が7、子が9を読みます。':'共有書込みは親子とも9、複製では親7・子9です。'}</p><button id="cowpages-restart">もう一度試す</button>`:'<button data-cowpages-action="reset">最初から</button>'}<p id="cowpages-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'頁の対応先と値を確かめましょう。'}</p>${warning()}<p><button id="cowpages-back">風待ちの駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cowpages-success",title:`${title}`,lesson:"コピーオンライトでは、親子が最初は同じメモリを読み、書き込むときに書き込み側のページを分けます。共有したまま書き換える場合と、親から見える値が異なります。OSは書き込みを検出し、ページ表を変更します。すでに共有していないページなら枠を再利用できる場合があります。",body:`<p>親子の頁と物理枠を確かめました。</p>${dialogue('haru','頁の使い方を調べてくれてありがとう！')}<button id="cowpages-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-cowpages-action]:not([data-cowpages-action="reset"])')??app.querySelector('#cowpages-status');const act=action=>{const next=advanceCowPages(kind,history,action),v=next&&replayCowPages(kind,next);if(!v){const status=app.querySelector('#cowpages-status');status.textContent='頁の対応先と保護、親が読む値を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);cowPagesLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-cowpages-action]:not([data-cowpages-action="reset"])')??app.querySelector('#cowpages-status');
+ const status=app.querySelector('#cowpages-status');
+ const shared='親も子も同じ物理枠1を読んでいます。子が枠1を9に書き換えたため、親が読み直しても9です。';
+ const copied='子が書く直前に写しを作り、子の頁だけを枠2へ付け替えました。子が枠2を9にしても、親が使う枠1には元の7が残ります。';
+ if(p.done)addInlineCompletionReview(kind==='shared'?shared:kind==='cow'?copied:`${shared} ${copied}`,status);
+ const act=action=>{
+  const next=advanceCowPages(kind,history,action),value=next&&replayCowPages(kind,next);
+  if(!value){
+   status.textContent=kind==='shared'||kind==='compare'?shared:copied;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);cowPagesLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  const explanations={
+   'shared:write':shared,
+   'cow:write':'親子で同じ枠を読んでいる間は書き込みが止められます。この時点では親も子も7を読み、どちらの値もまだ変わっていません。',
+   'cow:copy':copied
+  };
+  if(explanations[action]){
+   status.textContent='';
+   app.querySelectorAll('[data-cowpages-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:explanations[action],anchor:status,label:'次の操作へ',advance});
+   button.id='cowpages-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-cowpages-action]').forEach(b=>b.onclick=()=>act(b.dataset.cowpagesAction));app.querySelector('#cowpages-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();cowPagesLab(kind);first().focus({preventScroll:true});});app.querySelector('#cowpages-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#cowpages-status').focus({preventScroll:true});});app.querySelector('#cowpages-back').onclick=()=>show('station');
 }
 function tlbJourneyLab(kind){
@@ -4609,7 +4636,36 @@ function tlbJourneyLab(kind){
  const body=`<p>方式：${kind==='unsafe'?'空間の区別なく控えを残す（混同する例）':kind==='flush'?'切替時にすべての控えを消す':'控えに空間の印を付ける'}。現在の作業：${p.process}。操作 ${p.stage}／5。</p><p>控え：${entries}。見つかった回数 ${p.hits}、見つからなかった回数 ${p.misses}。</p>${p.last?`<p>直前の読取り：${p.last.process}は控えが${p.last.hit?'見つかり':'見つからず'}、枠${p.last.frame}を使いました。頁表の枠は${p.last.expected}です。${p.last.frame!==p.last.expected?'別の空間の控えを使ってしまいました。':''}</p>`:''}${p.stage===5?!p.done?'<button data-tlbjourney-action="check">結果を確かめる</button>':'':p.stage===1||p.stage===3?`<p>${p.stage===1?'Q':'P'}へ切り替えます。</p><button data-tlbjourney-action="switch">作業を切り替える</button>`:`<p>${p.process}の頁10を読みます。控えに見つかるかと、使う枠を選びましょう。</p><div class="actions"><button data-tlbjourney-action="read:hit:1">見つかる・枠1</button><button data-tlbjourney-action="read:miss:1">見つからない・枠1</button><button data-tlbjourney-action="read:hit:2">見つかる・枠2</button><button data-tlbjourney-action="read:miss:2">見つからない・枠2</button></div>`}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('haru','二人の控えをどう使うか確かめよう。')}`,goal:`読取りと切替を順に試す`,body:`<p>PとQは別々の頁表を使います。どちらも頁10を使いますが、Pの頁表では棚の枠1、Qでは枠2に入っています。手元の控えには、一度調べた頁と枠の対応を書きます。控えは最初は空です。</p><p>控えが見つからなければ、現在の頁表から対応する枠を取得して控えに入れます。Pを読む→Qへ切替→Qを読む→Pへ切替→Pを読む順です。印を付ける方式では、空間と頁番号の両方で控えを照合します。</p><p>この例では控えの容量は足り、頁表は変わらず、印は使い回しません。この試行では、控えを使った場合に、どの枠を読んだかを比べます。</p>${body}${p.done?'<p>目標を達成しました！</p><button id="tlbjourney-restart">もう一度試す</button>':'<button data-tlbjourney-action="reset">最初から</button>'}<p id="tlbjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'現在の作業と控え、頁表を確かめましょう。'}</p>${warning()}<p><button id="tlbjourney-back">駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"tlbjourney-success",title:`${titles[kind]}`,lesson:"TLB はアドレス変換の結果を控える仕組みです。処理を切り替えるときは、同じ仮想ページ番号でも別の処理の変換結果を使わないようにします。",body:`<p>${kind==='unsafe'?'QでPの控えを誤って使いました。':kind==='flush'?'切替のたびに控えを消し、それぞれの頁表を使いました。':'空間の印を使い、Pへ戻った際にはPの控えを再利用しました。'}</p>${dialogue('haru','控えを調べてくれてありがとう！')}<button id="tlbjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-tlbjourney-action]:not(:disabled):not([data-tlbjourney-action="reset"])')??app.querySelector('#tlbjourney-status');
- const act=action=>{const next=advanceTlbJourney(kind,history,action),v=next&&replayTlbJourney(kind,next);if(!v){const status=app.querySelector('#tlbjourney-status');status.textContent='作業中の空間と控え、頁表の枠を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);tlbJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#tlbjourney-status');
+ const finalReason={
+  unsafe:'控えが頁番号10だけで記録されていると、QもPが記録した枠1を見つけます。Qの頁表は枠2を指すため、枠1を使うと別の作業の頁を読んでしまいます。',
+  flush:'切り替えるたび控えを消すので、QはPの枠1を使いません。それぞれの頁表の枠を使えますが、Pへ戻ったときも控えを作り直します。',
+  tagged:'空間の印と頁番号を照合すると、Qの頁10はPの控えと区別できます。Pへ戻ったときはPの印が付いた枠1を再び使えます。'
+ }[kind];
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const readReason=reading=>{
+  if(!reading.hit)return `${reading.process}の頁10に使える控えはありません。${reading.process}の頁表を調べて、見つけた枠${reading.frame}を控えに記録します。`;
+  if(reading.frame!==reading.expected)return `空間の印がないので、Qの頁10にもPの枠${reading.frame}が見つかります。Qの頁表の枠${reading.expected}には届かず、別の作業の頁を読むことになります。`;
+  return `${kind==='tagged'?'Pの印と頁10が両方とも一致した':'頁10の控えに枠1が残っている'}ため、頁表を引き直さず枠${reading.frame}を使えます。`;
+ };
+ const act=action=>{
+  const next=advanceTlbJourney(kind,history,action),value=next&&replayTlbJourney(kind,next);
+  const reading=action.startsWith('read:');
+  if(!value){
+   status.textContent=readReason(tlbSwitchState(kind,p.stage+1).last);
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);tlbJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(reading){
+   status.textContent='';
+   app.querySelectorAll('[data-tlbjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:readReason(value.last),anchor:status,label:value.stage===5?'結果の確認へ':'次の操作へ',advance});
+   button.id='tlbjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-tlbjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.tlbjourneyAction));app.querySelector('#tlbjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();tlbJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#tlbjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#tlbjourney-status').focus({preventScroll:true});});app.querySelector('#tlbjourney-back').onclick=()=>show('station');
 }
 
@@ -4619,7 +4675,29 @@ function ringParcelsLab(kind){
  else {const target=kind==='wrap'?5:6;body=`<p>手順：A・B・Cの順に入れ、${kind==='full'?'満杯のままDを入れようとしてから、':''}先頭を取り出し、Dを入れます。実行済み ${p.seen}／${target}。</p><p>棚の枠：${p.slots.map((x,i)=>`${i}番 ${x??'空'}`).join('、')}。先頭位置 ${p.head}、次の書込み位置 ${p.write}、個数 ${p.count}／3。</p><p>取り出す順番：${p.order.length?p.order.join(' → '):'なし'}。${p.notice}</p>${p.seen<target?'<div class="actions"><button data-ringparcel-action="put:A">Aを入れる</button><button data-ringparcel-action="put:B">Bを入れる</button><button data-ringparcel-action="put:C">Cを入れる</button><button data-ringparcel-action="put:D">Dを入れる</button><button data-ringparcel-action="take">先頭を取り出す</button></div>':!p.done?'<p>荷物の順番を確かめましょう。</p><button data-ringparcel-action="check">結果を確かめる</button>':''}`;}
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('haru','棚の端を越えたら先頭へ戻して、順番を守ろう。')}`,goal:`${kind==='compare'?'空と満杯を個数で区別する':kind==='full'?'満杯の拒否と再利用を試す':'書込み位置が棚の先頭に戻る様子を調べる'}`,briefing:`<p>棚は0・1・2の3枠で、最初は空です。先頭位置は次の取出し位置、書込み位置は、空きがあるとき次に入れる枠の位置です。満杯のときは追加できません。末尾の次は0へ戻ります。</p><p>個数が0なら取り出せず、3なら新しい荷物を入れられません。追加順に取り出します。空と満杯では位置が一致することがあるので、個数も記録します。棚は拡張しません。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="ringparcel-restart">もう一度試す</button>':'<button data-ringparcel-action="reset">最初から</button>'}<p id="ringparcel-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'手順と棚の位置を確かめましょう。'}</p>${warning()}<p><button id="ringparcel-back">駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"ringparcel-success",title:`${titles[kind]}`,lesson:"リングバッファは配列の末尾の次を先頭とし、空いた枠を再利用します。読み書きの位置が一致した場合、別に記録した個数などで空と満杯を区別できます。",body:`<p>${kind==='compare'?'同じ位置でも個数で空と満杯を区別します。':'棚の物理順はD・B・C、取出し順はB・C・Dです。'}</p>${dialogue('haru','順番を守ってくれてありがとう！')}<button id="ringparcel-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>{const steps={wrap:["put:A","put:B","put:C","take","put:D","check"],full:["put:A","put:B","put:C","put:D","take","put:D","check"]};const action=steps[kind]?.[replayRingParcels(kind,state[key]??[]).seen];return (action&&app.querySelector(`[data-ringparcel-action="${action}"]`))??app.querySelector('[data-ringparcel-action]:not(:disabled):not([data-ringparcel-action="reset"])')??app.querySelector('#ringparcel-status');};
- const act=action=>{const next=advanceRingParcels(kind,history,action),v=next&&replayRingParcels(kind,next);if(!v){const status=app.querySelector('#ringparcel-status');status.textContent='手順と棚の個数を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);ringParcelsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#ringparcel-status');
+ const countReason='空のときは次に取り出す位置も書き込む位置も0です。3つ入れると書き込む位置が末尾から0に戻るので、二つの位置が同じでも、個数0と3で区別します。';
+ if(p.done)addInlineCompletionReview(kind==='compare'?countReason:
+  `${kind==='full'?'満杯のままDを入れると荷物を上書きするので、棚は追加を拒みました。':''}Aを取り出すと0番が空き、Dを置けます。次の取り出し位置は1番なので、棚の番号順と違い、取り出す順はB、C、Dです。`,status);
+ const act=action=>{
+  const next=advanceRingParcels(kind,history,action),value=next&&replayRingParcels(kind,next);
+  if(!value){
+   const item=action.slice(4),missing=['A','B','C'].find(item=>!p.slots.includes(item));
+   if(kind==='compare')status.textContent=action==='answer:always'?'空の棚も位置は両方0です。これを満杯とすると、空いているのに最初の荷物を置けません。':'先頭も書き込み位置も0という状態は、空のときにも満杯のときにも現れます。この二つの位置だけでは区別できません。';
+   else if(action==='take')status.textContent=p.count===0?'棚に荷物がないので、取り出せる物はありません。まずAを入れます。':p.count===3?'満杯のままDを入れるとどうなるかを先に試します。取り出してからでは、満杯のときの動きを観察できません。':`いま取り出すと${p.slots[p.head]}が先に出て、A・B・Cの3つがそろう前に順が変わります。`;
+   else if(p.count===3)status.textContent='空いている枠はありません。追加してしまうと、まだ取り出していない札を上書きします。';
+   else if(p.slots.includes(item))status.textContent=`${item}はすでに棚にあるので、もう一つ置くと同じ荷物が2つになります。`;
+   else status.textContent=`${item}を今入れると、先に入れる予定の${p.seen>=3?'D':missing}より先に取り出されます。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);ringParcelsLab(kind);
+  if(value.done)focusCompletionReview();
+  else if(action==='put:D'&&p.count===3){
+   const updated=app.querySelector('#ringparcel-status');
+   updated.textContent='3枠が全部埋まっているため、Dは入りません。A・B・Cは上書きされず、そのまま残ります。';
+   updated.focus({preventScroll:true});
+  }else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-ringparcel-action]').forEach(b=>b.onclick=()=>act(b.dataset.ringparcelAction));app.querySelector('#ringparcel-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();ringParcelsLab(kind);first().focus({preventScroll:true});});app.querySelector('#ringparcel-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#ringparcel-status').focus({preventScroll:true});});app.querySelector('#ringparcel-back').onclick=()=>show('station');
 }
 
@@ -4627,7 +4705,32 @@ function spaceFitLab(kind){
  const key={first:'spaceFitFirstHistory',best:'spaceFitBestHistory',compare:'spaceFitCompareHistory'}[kind],id=`station-spacefit-${kind}`,title={first:'先頭から空きを選ぶ',best:'最小の空きを選ぶ',compare:'空きの残り方を比べる'}[kind],history=state[key]??[],p=replaySpaceFit(kind,history),modes=kind==='compare'?['first','best']:[kind],allDone=modes.every(m=>p.trials[m].stage==='done');
  const panel=mode=>{const t=p.trials[mode],runs=freeRuns(t.cells),total=runs.reduce((a,r)=>a+r.length,0),max=Math.max(0,...runs.map(r=>r.length)),label=mode==='first'?'先頭適合':'最小適合';let buttons='';if(!p.done){if(t.stage==='first')buttons=`<p>4箱を続けて確保しましょう。</p><div class="actions"><button data-spacefit-action="${mode}:allocate4:4">4番から</button><button data-spacefit-action="${mode}:allocate4:11">11番から</button></div>`;else if(t.stage==='second'||t.stage==='recover')buttons=`<p>6箱を続けて確保しましょう。</p><div class="actions">${runs.filter(r=>r.length>=6).map(r=>`<button data-spacefit-action="${mode}:allocate6:${r.start}">${r.start}番から</button>`).join('')}<button data-spacefit-action="${mode}:allocate6:none">入る場所がない</button></div>`;else if(t.stage==='blocked')buttons=`<p>続く6箱がありません。先ほど確保した4箱を返し、隣の空きとつなげます。</p><button data-spacefit-action="${mode}:free4">4箱を返す</button>`;}return `<section><h3>${label}</h3><p>空き区間：${runs.map(r=>`${r.start}番から${r.length}箱`).join('、')||'なし'}。空きの合計 ${total} 箱、最大で連続 ${max} 箱。</p><p>箱：${t.cells.map((v,i)=>`${i}:${v==='.'?'空':v}`).join('、')}。</p>${t.stage==='done'?'<p>6箱の確保が終わりました。</p>':buttons}</section>`;};
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('haru','続いた空き箱を選んでみよう。')}`,goal:`${kind==='compare'?'両方式を試して空きの残り方を比べる':'4箱と6箱を順に確保する'}`,briefing:`<p>0〜14番の箱を使います。空きは0〜2番、4〜9番、11〜14番で、3番と10番の R は使用中です。4箱を確保した後、続いた6箱を求めます。A・Bは新しく確保した箱です。</p><p>先頭適合は番号の小さい空きから調べ、入る最初の区間を選びます。最小適合は入る区間のうち最も短いものを選び、同じ長さなら番号の小さい方を選びます。返した箱と隣の空きは連続した1区間として扱います。</p><p>空きの合計が足りても、連続する1区間が足りなければ確保できません。この固定例は一般の性能や方式の優劣を示しません。</p>`,body:`${modes.map(panel).join('')}${!p.done&&allDone?(kind==='compare'?'<p>先頭適合で6箱を確保できなかった理由は？</p><div class="actions"><button data-spacefit-action="answer:total">空きの合計が0だった</button><button data-spacefit-action="answer:fragment">空きが分かれ、連続6箱がなかった</button></div>':'<button data-spacefit-action="check">結果を確かめる</button>'):''}${p.done?`<p>${kind==='first'?'この例では、空きが分かれて6箱を確保できず、4箱を返すと隣の空きとつながりました。':kind==='best'?'この例では、4箱を11番から置いた後も6箱の空きが残りました。':'この例では、先頭適合は空きが分かれて6箱を確保できず、最小適合では6箱が残りました。'}</p><button id="spacefit-restart">もう一度試す</button>`:'<button data-spacefit-action="reset">最初から</button>'}<p id="spacefit-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'空き区間の長さを確かめましょう。'}</p>${warning()}<p><button id="spacefit-back">風待ちの駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"spacefit-success",title:`${title}`,lesson:"空き領域を最初に見つけた所から取る方法と、要求を収められる最小の所から取る方法を比べました。使い方によって、後の要求を受けられる大きさの空きが残るかが変わります。",body:`<p>空きの合計と、続いている長さを確かめました。</p>${dialogue('haru','箱の置き方を確かめてくれてありがとう！')}<button id="spacefit-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-spacefit-action]:not([data-spacefit-action="reset"])')??app.querySelector('#spacefit-status');const act=action=>{const v=replaySpaceFit(kind,[...history,action]);if(!v){const status=app.querySelector('#spacefit-status');status.textContent='空き区間の開始番号と長さ、選ぶ方式を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);spaceFitLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-spacefit-action]:not([data-spacefit-action="reset"])')??app.querySelector('#spacefit-status');
+ const status=app.querySelector('#spacefit-status');
+ const firstReason='4番から4箱取ると、空きは0〜2番の3箱、8〜9番の2箱、11〜14番の4箱です。合計9箱でも、一続きの6箱はありません。';
+ const bestReason='11〜14番の4箱で最初の要求を満たすと、4〜9番の6箱がそっくり残ります。そのため次の6箱を続けて取れます。';
+ if(p.done)addInlineCompletionReview(kind==='first'?'4番から取った4箱を返すと、隣の8番と9番とつながります。4〜9番が一続きに空くので、今度は6箱を確保できます。':kind==='best'?bestReason:`${firstReason} ${bestReason}`,status);
+ const act=action=>{
+  const next=[...history,action],value=replaySpaceFit(kind,next),[mode,op,start]=action.split(':');
+  if(!value){
+   if(action==='answer:total')status.textContent=firstReason;
+   else if(op==='allocate4')status.textContent=mode==='first'?'11番にも4箱入りますが、番号の小さい方から調べると、4〜9番で先に必要な4箱がそろいます。':'4番からでも入りますが、6箱ある区間を使うので2箱だけが残ります。11〜14番はちょうど4箱です。';
+   else if(op==='allocate6'&&start==='none')status.textContent='4〜9番が続けて空いているので、6箱を一つのまとまりで確保できます。';
+   else status.textContent=firstReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);spaceFitLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  const reason=op==='allocate4'?mode==='first'?firstReason:bestReason:op==='free4'?'返した4〜7番は、8〜9番の空きと隣り合っています。つなげると4〜9番の6箱が使えます。':op==='allocate6'?start==='none'?firstReason:'4番から9番までの箱が続けて空いていたので、6箱を分けずに確保できました。':'';
+  if(reason){
+   status.textContent='';
+   app.querySelectorAll('[data-spacefit-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の操作へ',advance});
+   button.id='spacefit-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-spacefit-action]').forEach(b=>b.onclick=()=>act(b.dataset.spacefitAction));app.querySelector('#spacefit-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();spaceFitLab(kind);first().focus({preventScroll:true});});app.querySelector('#spacefit-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#spacefit-status').focus({preventScroll:true});});app.querySelector('#spacefit-back').onclick=()=>show('station');
 }
 function agingWorkLab(kind){
@@ -4638,7 +4741,30 @@ function agingWorkLab(kind){
  }else if(!p.done)body=`<p>${summary}。</p><p>この5刻の例で、修理を進めた方式では何が起きましたか？</p><div class="actions"><button data-agingwork-action="answer:guarantee">どんな条件でも、すべての仕事の公平性が証明された</button><button data-agingwork-action="answer:backlog">修理が完了し、手紙が1通残った</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>${kind==='fixed'?'この5刻では修理は進まず、手紙は残りませんでした。':kind==='aging'?'この5刻では修理が進み、手紙が1通残りました。':'この5刻では待機中の優先度を上げると修理が進み、手紙が1通残りました。'}5刻だけでは、無限に待ち続けることや一般の公平性は証明できません。</p><button id="agingwork-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('haru','急ぎの手紙と古い道具の修理、順番を一緒に考えよう。')}`,goal:`${kind==='compare'?'5刻ずつ試し、二つの結果を比べる':'5刻の仕事の順番を選ぶ'}`,briefing:`<p>手紙を先に扱うと、修理にはいつ順番が回るでしょうか。2つの決まりを5刻ずつ試します。</p><ul><li>最初は修理が1件待っています。手紙は各刻の初めに1通届きます。</li><li>1刻で終えられるのは、手紙1通か修理1件です。未処理の手紙は次の刻へ残ります。</li><li>手紙の優先度は3、修理の最初の優先度は1です。大きいほうを選び、同じなら修理を選びます。</li></ul><p>修理を終えたら、残りの刻では手紙だけを扱います。</p><p>決まりを切り替え、修理に順番が回るかを比べましょう。</p><ul><li>優先度を固定する：修理の優先度は1のままです。</li><li>待つほど優先する：各刻が終わったときに修理が待っていれば、優先度を1上げます。次の刻からその優先度を使います。</li></ul><p>この練習では、手紙の来る間隔や修理の件数を固定しています。</p>`,body:`${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="agingwork-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'優先度と仕事の状態を確かめましょう。'}</p>${warning()}<p><button id="agingwork-back">風待ちの駅へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"agingwork-success",title:`${title}`,lesson:"エージングは、長く待った仕事の優先度を上げる方法です。優先度の低い仕事に順番が回らない状態を防ぐために使えます。",body:`<p>${summary}。</p>${dialogue('haru','待っている仕事を考えてくれてありがとう！')}<button id="agingwork-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-agingwork-action]:not([data-agingwork-action="reset"]):not(:disabled)')??app.querySelector('#agingwork-status');const act=action=>{const v=replayAgingWork(kind,[...history,action]);if(!v){const status=app.querySelector('#agingwork-status');status.textContent='その刻の優先度を比べ、同じなら修理を選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);agingWorkLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-agingwork-action]:not([data-agingwork-action="reset"]):not(:disabled)')??app.querySelector('#agingwork-status');
+ const status=app.querySelector('#agingwork-status');
+ const explain=mode=>mode==='fixed'?'修理の優先度は5刻の間ずっと1で、毎刻届く手紙の3を上回りません。毎刻1通ずつ届けたので手紙は残りませんが、修理には順番が回りません。':
+  '修理は2刻待つと優先度が1から3になり、3刻目の手紙と並びます。同じなら修理を先にするため、その刻の手紙が次へ持ち越され、5刻目にも1通残ります。';
+ if(p.done)addInlineCompletionReview(kind==='compare'?`${explain('aging')} この5刻の試行から、別の到着条件でも公平になることは言えません。`:explain(kind),status);
+ const act=action=>{
+  const next=[...history,action],value=replayAgingWork(kind,next),priority=starvationLowPriority(p.state);
+  if(!value){
+   if(action==='answer:guarantee')status.textContent='手紙1通と修理1件を5刻だけ比べました。別の間隔で手紙が届いたり、修理が何件も待ったりする場合を、この結果だけで判断することはできません。';
+   else if(action==='low')status.textContent=`この刻は修理の優先度が${priority}、手紙は3です。先に修理を選ぶと、優先度が高い手紙を後回しにしてしまいます。`;
+   else status.textContent=`この刻は修理と手紙の優先度が${priority}で並んでいます。同じときに手紙を選ぶと、修理を先にする決まりに反します。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);agingWorkLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action==='next'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-agingwork-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:explain(p.mode),anchor:status,label:value.mode?'次の方式へ':'二つの方式を比べる',advance});
+   button.id='agingwork-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-agingwork-action]').forEach(b=>b.onclick=()=>act(b.dataset.agingworkAction));app.querySelector('#agingwork-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();agingWorkLab(kind);first().focus({preventScroll:true});});app.querySelector('#agingwork-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#agingwork-status').focus({preventScroll:true});});app.querySelector('#agingwork-back').onclick=()=>show('station');
 }
 function writePolicyLab(kind){
