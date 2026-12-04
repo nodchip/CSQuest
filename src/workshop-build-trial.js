@@ -3,7 +3,7 @@ import {debugInputs,replayDebug} from './endgame-debug.js';
 const countFlowers=(rule,input)=>input.filter(color=>rule==='all'||color==='赤').length;
 const buildCards=[
  ['build-original','元の指示書で動かせる版を作ってみる'],
- ['fix-syntax','２番の「返す」の書き方を直す'],
+ ['fix-syntax','2番の「返す」の書き方を直す'],
  ['build-fixed','直した指示書で動かせる版を作る'],
  ['run','赤・青・赤で実行する'],
 ];
@@ -26,7 +26,7 @@ export function runWorkshopBuildTrial(phase,choices){
   const [op]=cards[choice];
   if(op==='fix-syntax'){
    source={...source,output:'return'};
-   lines.push('２番の手順書を直しました。道具は組み直していません。');
+   lines.push('2番の手順書を直しました。道具は組み直していません。');
   }else if(op==='fix-condition'){
    source={...source,rule:'red'};
    lines.push('手順書の条件を直しました。道具は組み直していません。');
@@ -35,7 +35,7 @@ export function runWorkshopBuildTrial(phase,choices){
     lines.push('その版の指示書が用意されていません。');
    }else if(source.output!=='return'){
     failed=true;
-    lines.push('組み立てが止まりました。２番の指図には「返す」が必要です。');
+    lines.push('組み立てが止まりました。2番の指図には「返す」が必要です。');
    }else{
     built={...source};
     lines.push('道具を組み上げました。新しい手順で動かせます。');
@@ -45,7 +45,7 @@ export function runWorkshopBuildTrial(phase,choices){
   }else{
    const empty=op==='run-empty',input=empty?[]:debugInputs[0];
    const actual=countFlowers(built.rule,input),expected=countFlowers('red',input);
-   lines.push(`${empty?'空の列':input.join('・')}。期待は${expected}枚、実際は${actual}枚。`);
+   lines.push(`${empty?'札を入れずに試しました':`${input.join('・')}の札で試しました`}。道具は${actual}枚と答えました。${actual===expected?'赤い札の枚数と同じです。':`赤い札は${expected}枚です。`}`);
    if(empty)checkedEmpty=built.rule==='red'&&actual===expected;
    else{
     observedWrong=actual!==expected;
@@ -57,10 +57,10 @@ export function runWorkshopBuildTrial(phase,choices){
 }
 
 const debuggerCards=[
- ['point:1','１枚目を数える前に止まるよう印を置く'],
- ['point:2','２枚目を数える前に止まるよう印を置く'],
+ ['point:1','1枚目を数える前に止まるよう印を置く'],
+ ['point:2','2枚目を数える前に止まるよう印を置く'],
  ['run','装置を動かして印の所で止める'],
- ['step','止まった場所から１回分進める'],
+ ['step','止まった場所から1回分進める'],
  ['mark','数えるはずの枚数と違うところを記録する'],
 ];
 export const workshopDebuggerCards=debuggerCards.map(([,label])=>label);
@@ -79,9 +79,9 @@ export function runWorkshopDebuggerTrial(choices){
   history.push(op);
   state=next;
   if(op==='run'){
-   lines.push(`${state.point}枚目を処理する直前で停止。期待は${state.expected}枚、実際は${state.actual}枚。`);
+   lines.push(`${state.point}枚目の札を調べる前に止めました。道具は${state.actual}枚と数えています。ここまでに赤い札は${state.expected}枚あります。`);
   }else if(op==='step'){
-   lines.push(`${state.index}枚目の${debugInputs[0][state.index-1]}を処理しました。期待は${state.expected}枚、実際は${state.actual}枚。`);
+   lines.push(`${state.index}枚目の${debugInputs[0][state.index-1]}の札を調べました。道具は${state.actual}枚と数えました。ここまでに赤い札は${state.expected}枚あります。`);
   }else{
    lines.push(`${label}。`);
   }

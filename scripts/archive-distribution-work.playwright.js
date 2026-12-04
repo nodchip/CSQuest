@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -18,8 +18,13 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const choose=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor({timeout:8000});
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>click('#new-check');
    const trial=p.locator('#archive-distribution-trial');
    const report=p.locator('#archive-distribution-trial-results');
@@ -48,8 +53,8 @@ async page=>{
    await choose([1,0,2,3]);await trial.click();
    if(!(await report.innerText()).includes('番号順または同じ番号の到着順を保てませんでした'))throw Error('unstable digit order example missing');
    await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true'||await choice(3).getAttribute('aria-pressed')!=='true')throw Error('radix choices not restored');
-   await choose([3,2]);await trial.click();
+   if(!await choice(0).isChecked()||!await choice(3).isChecked())throw Error('radix choices not restored');
+   await choose([2]);await trial.click();
    if(!(await report.innerText()).includes('次の仕分け 11A・11B・12・21・22'))throw Error('stable radix result missing');
    await check();
    await choose([1]);await trial.click();

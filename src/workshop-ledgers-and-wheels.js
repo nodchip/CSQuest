@@ -53,17 +53,17 @@ const trace={
   },
 };
 const argumentsTrial={
-  prompt:'机に「5」と書いた札があります。札を写して隣に渡す場合と、元の札を渡す場合を比べます。隣の机で2を足し、元の札と返された答えを確かめてね。',
-  controls:{copy:'数を写した札を渡す',original:'元の札を渡す',work:'渡した札に2を足して答えを返す'},
+  prompt:'机に「5」と書いた札があります。隣の人に札を渡すと、その人は書いてある数に2を足し、同じ札に答えを書きます。写しを渡す場合と元の札を渡す場合で、元の札に書かれた数を比べてください。',
+  controls:{copy:'写しを渡す',original:'元の札を渡す',work:'隣の人に、数を足してもらう'},
   start:()=>({mode:null,original:5,answer:null}),
   send(s,a){
-    if(a!=='work')return {mode:a,original:5,answer:null,note:'「5」と書いた札を渡した。'};
-    if(!s.mode||s.answer!==null)return {...s,note:s.mode?'足し終えた。もう一度試すには札を渡し直そう。':'札を渡してから仕事を始めよう。'};
+    if(a!=='work')return {mode:a,original:5,answer:null,note:a==='copy'?'「5」と書いた写しを渡しました。':'「5」と書いた元の札を渡しました。'};
+    if(!s.mode||s.answer!==null)return {...s,note:s.mode?'この札にはもう答えを書きました。別の渡し方を試せます。':'先に札を渡してください。'};
     const answer=s.original+2;
-    return {...s,answer,original:s.mode==='original'?answer:s.original,note:'受け取った札に2を足した。'};
+    return {...s,answer,original:s.mode==='original'?answer:s.original,note:'隣の人が5に2を足して、受け取った札の数を「7」に書き直しました。'};
   },
   read:s=>[['渡し方',s.mode==='copy'?'写し':s.mode==='original'?'元の札':'まだ渡していない'],
-    ['元の札',s.original],['返す答え',s.answer??'まだ届いていない']],
+    ['元の札に書かれた数',s.original],['隣の人が出した答え',s.answer??'まだ出ていない']],
   checks:{
     '写しに足しても元の札は5のまま':s=>s.mode==='copy'&&s.answer===7&&s.original===5,
     '元の札に足すと元の数も7に変わる':s=>s.mode==='original'&&s.answer===7&&s.original===7,

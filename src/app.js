@@ -6764,7 +6764,7 @@ const operationTrials={
  'counter-repair':{button:'workshop-build-trial',label:'この順で試す',success:'修正版の二つの結果を確認できました',run:choices=>runWorkshopBuildTrial('repair',choices)},
  'guide-notices':{button:'guide-release-trial',label:'配布する内容を確かめる',success:'利用条件と出典を確認できました',run:runGuideNoticeTrial},
  'guide-correction':{button:'guide-release-trial',label:'この順で試す',success:'二つの窓口で案内を訂正できました',run:runGuideCorrectionTrial},
- dispenser:{button:'workshop-dispenser-trial',label:'２台を作って試す',success:'２台を別々に使えました',run:runDispenserTrial},
+ dispenser:{button:'workshop-dispenser-trial',label:'2台を作って試す',success:'2台を別々に使えました',run:runDispenserTrial},
  'harbor-format':{button:'harbor-board-trial',label:'重さの表示を試す',success:'荷物の重さを北の船の書き方で表示できました',run:runHarborFormatTrial},
  'harbor-board':{button:'harbor-board-trial',label:'通知を送って試す',success:'到着と出発の通知が正しい欄に載りました',run:runHarborBoardTrial},
  'archive-style':{button:'archive-style-trial',label:'指示書を試す',success:'読みやすい説明と動作がそろいました',run:runArchiveStyleTrial},
@@ -7065,7 +7065,7 @@ function newQuest(){
    return;
   }
   if(groups&&trialName&&!trialsPassed){
-   status.textContent=`「${trialName}」を押して、掲示板にどう表示されるか確かめてください。`;
+   status.textContent=`「${trialName}」を押して、選んだとおりに動くか確かめてください。`;
    status.focus({preventScroll:true});
    return;
   }

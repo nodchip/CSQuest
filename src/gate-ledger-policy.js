@@ -28,12 +28,12 @@ function decision(cards,{verified,role,action}){
 
 export function runGateLedgerPolicy(cards){
  if([0,2,4,6].some(i=>cards.includes(i)===cards.includes(i+1))){
-  return {ok:false,lines:['権限の範囲、規則にない操作、本人確認ができない場合、記録方法を一つずつ選びましょう。']};
+  return {ok:false,lines:['4つの項目から、門番が守る決まりを一つずつ選んでください。']};
  }
  const tests=cases.map(test=>{
   const reason=decision(cards,test),allowed=reason===null;
   const log=allowed?'':cards.includes(6)?` 記録に「${test.name}・${reason}」を残しました。`:' 拒否を記録していません。';
-  return {match:allowed===test.allow,line:`${test.name} → ${allowed?'許可':'拒否'}。期待は${test.allow?'許可':'拒否'}。${log}`};
+  return {match:allowed===test.allow,line:`「${test.name}」場合、門番は操作を${allowed?'通しました':'断りました'}。${allowed===test.allow?'':test.allow?'この人は帳面を使えるはずです。':'この操作は通さないでください。'}${log}`};
  });
  return {ok:cards.includes(6)&&tests.every(test=>test.match),lines:tests.map(test=>test.line)};
 }

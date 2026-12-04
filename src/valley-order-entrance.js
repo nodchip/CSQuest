@@ -2,16 +2,16 @@ import {herbNames,orderInventoryCases} from './order-inventory.js';
 import {orderProgramCustom,orderProgramRun} from './order-program.js';
 
 export const orderInputOutputCards=[
- '最初の注文だけを入力として受け取る',
- '注文の列と現在の在庫を入力として受け取る',
+ '最初の注文だけを受け取る',
+ '届いた注文をすべて受け取り、今の在庫を調べる',
  '各注文の結果を、受け取った順に知らせる',
  '最後に残った薬草の総数だけを知らせる',
 ];
 export const orderRuleCards=[
- '在庫が１以上なら、１個渡し、在庫に「在庫 − １」を代入する',
- '在庫が１以上なら、在庫切れを知らせる',
- '在庫が０なら、在庫切れを知らせ、在庫は変えない',
- '在庫が０でも、１個渡して在庫を１減らす',
+ '在庫があれば薬草を1個渡し、在庫を1個減らす',
+ '在庫が1以上なら、在庫切れを知らせる',
+ '在庫が0なら、在庫切れを知らせ、在庫は変えない',
+ '在庫が0でも、1個渡して在庫を1減らす',
  '未登録なら、在庫切れを知らせる',
  '未登録なら、未登録と知らせ、登録を確かめてもらう',
  'どの結果でも、次の注文へ進む',
@@ -24,7 +24,7 @@ const display=records=>records.map(({key,result})=>`${herbNames[key]}は${result
 
 export function runValleyOrderIO(choices){
  if([0,2].some(i=>choices.includes(i)===choices.includes(i+1))){
-  return {ok:false,lines:['入力と出力の札を一つずつ選びましょう。']};
+  return {ok:false,lines:['受け取るものと、注文した人に知らせることを一つずつ選んでください。']};
  }
  const source=orderInventoryCases.mixed;
  const orders=choices.includes(1)?source.orders:source.orders.slice(0,1);
@@ -43,7 +43,7 @@ export function runValleyOrderIO(choices){
 
 export function runValleyOrderRules(choices){
  if([0,2,4,6].some(i=>choices.includes(i)===choices.includes(i+1))){
-  return {ok:false,lines:['在庫あり・０・未登録の処理と、注文を進める方法を一つずつ選びましょう。']};
+  return {ok:false,lines:['4つの項目から、注文を受けたときの扱いを一つずつ選んでください。']};
  }
  const program={
   positive:choices.includes(0)?'take':'empty',
@@ -55,7 +55,7 @@ export function runValleyOrderRules(choices){
   const result=orderProgramRun(program,id);
   const trace=result.trace.map(({index,key,action,before,after})=>
    `${index+1}件目 ${herbNames[key]}は${resultNames[action]}${before===null?'':`（在庫${before} → ${after}）`}`);
-  const line=`${name}。 ${trace.join('、')||'処理なし'}。${result.finished?'最後まで処理しました。':'８回で打ち切りました。同じ注文を処理し続けています。'}`;
+  const line=`${name}。 ${trace.join('、')||'処理なし'}。${result.finished?'最後まで処理しました。':'同じ注文から先に進めないため、途中で止めました。'}`;
   return {ok:result.pass,line};
  });
  return {ok:trials.every(trial=>trial.ok),lines:trials.map(trial=>trial.line)};

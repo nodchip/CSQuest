@@ -1,9 +1,9 @@
 export const workshopContractCards=[
- '注文数は０〜３の整数を受け付ける',
- '注文数は１〜３の整数を受け付ける',
+ '注文数は0〜3の整数を受け付ける',
+ '注文数は1〜3の整数を受け付ける',
  '成功すると渡した束の数を返す',
  '成功すると残りの在庫数を返す',
- '在庫が足りないときは在庫不足を返し、１束も渡さない',
+ '在庫が足りないときは在庫不足を返し、1束も渡さない',
  '在庫が足りないときは残っている分だけ渡す',
  '成功したときだけ、渡した数を在庫から引く',
  '成功・失敗にかかわらず、注文した数を在庫から引く',
@@ -34,13 +34,13 @@ function dispense({requested,stock}){
 
 export function runWorkshopContractTrial(cards){
  if([0,2,4,6].some(index=>cards.includes(index)===cards.includes(index+1))){
-  return {ok:false,lines:['入力・成功・在庫不足・在庫更新について、説明を一つずつ選びましょう。']};
+  return {ok:false,lines:['4つの項目から、説明を一つずつ選んでください。']};
  }
  const results=trials.map(input=>{
   const documented=documentedOrder(cards,input),actual=dispense(input);
   const matches=documented.result===actual.result&&documented.stock===actual.stock;
-  const describe=({result,stock})=>`${result}・在庫${stock}束`;
-  return {matches,line:`注文${input.requested}束・在庫${input.stock}束 → 説明は${describe(documented)}。道具は${describe(actual)}。${matches?'一致':'不一致'}。`};
+  const describe=({result,stock})=>`「${result}」と知らせ、在庫は${stock}束になります`;
+  return {matches,line:`在庫${input.stock}束で${input.requested}束の注文を受けました。道具は${describe(actual)}。${matches?'説明どおりです。':`選んだ説明では、${describe(documented)}。`}`};
  });
  return {ok:results.every(({matches})=>matches),lines:results.map(({line})=>line)};
 }

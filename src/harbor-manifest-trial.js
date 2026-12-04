@@ -2,15 +2,15 @@ import {createLinkedTrial,linkedReach,stepLinked} from './linked-list.js';
 import {stackPop} from './endgame-stack.js';
 
 export const harborShelfCards=[
- '荷札の組から、１つ目を番号、２つ目を品名としてレコードを作る',
- '荷札の組から、１つ目を品名、２つ目を番号としてレコードを作る',
- '空きも一つの位置として残し、番号で指定された棚を読む',
- '空きを取り除いて詰めてから、番号で指定された棚を読む',
+ '荷札の左側を番号、右側を品名として控える',
+ '荷札の左側を品名、右側を番号として控える',
+ '空き棚も残し、指定された番号の棚を調べる',
+ '空きを詰めてから、指定された番号の棚を調べる',
 ];
 
 export function runHarborShelfTrial(cards){
  if([0,2].some(i=>cards.includes(i)===cards.includes(i+1))){
-  return {ok:false,lines:['レコードの作り方と、配列から棚を読む方法を一つずつ選びましょう。']};
+  return {ok:false,lines:['荷札の番号と品名、棚から荷札を探す方法を、それぞれ一つ選んでください。']};
  }
  const tuples=[['A','薬草'],null,['B','手紙']];
  const shelf=tuples.map(tuple=>{

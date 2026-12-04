@@ -25,7 +25,7 @@ test('first and subsequent orders read updated values, and zero differs from mis
 test('corrupt stock, wrong outcomes and lack of progress are shown separately',()=>{
  assert.match(runValleyOrderRules([0,3,5,6]).lines[0],/在庫0 → -1/);
  assert.match(runValleyOrderRules([0,2,4,6]).lines[1],/星草は在庫切れ/);
- assert.match(runValleyOrderRules([0,2,5,7]).lines[0],/８回で打ち切りました/);
+ assert.match(runValleyOrderRules([0,2,5,7]).lines[0],/同じ注文から先に進めないため、途中で止めました/);
  assert.equal(runValleyOrderRules([0,2,5,7]).ok,false);
 });
 

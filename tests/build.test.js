@@ -48,7 +48,7 @@ test('production separates the adventure entry, lessons, and later views',async(
   assert.match(lesson,/^lessons\/workshop-steps-[A-Z0-9]+\.js$/);
   assert.match(view,/^views\/fourRegion-[A-Z0-9]+\.js$/);
   assert.ok(!app.includes(lesson) && !app.includes(view));
-  assert.match(await readFile(`dist/${lesson}`,'utf8'),/お願いを順番にたどって目的地を確かめる/);
+  assert.ok((await readFile(`dist/${lesson}`,'utf8')).includes(newEntrances['workshop-steps'].goal));
   const expressions=await readFile(`dist/${manifest['workshop-expressions']}`,'utf8');
   const {intro,lesson:connection}=newEntrances['workshop-expressions'];
   const {prompt}=replayWorkshopExperiment('workshop-expressions',0,[]);

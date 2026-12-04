@@ -32,3 +32,16 @@
 ## 今後の精読順
 
 序盤から中盤の本編と地域の入口、項目別選択と結果表示、残りの依頼の順に見直す。候補を修正したかどうかは、複数の言い換えに置換できたかだけで判定せず、対象画面の前提・操作・結果に同じ言葉を使えているかで確認する。
+
+## 序盤・地域の入口と設問の見直し
+
+港のモデルケースに続き、次の22件の文章または設問を修正した。依頼IDと既存の正答番号は維持した。
+
+| 地域 | 修正した依頼ID |
+| --- | --- |
+| 工房 | `workshop-steps`、`workshop-expressions`、`workshop-flower-trace`、`workshop-functions`、`workshop-two-dispensers`、`workshop-order-contract`、`workshop-build-counter`、`workshop-reused-call-frames` |
+| 港・水辺・風車 | `harbor-manifest-tools`、`harbor-parallel`、`river-signals`、`windmill-signals` |
+| 書庫 | `archive-searches`、`archive-title-work`、`archive-style-handoff`、`archive-pattern-work`、`archive-distribution-work` |
+| 鍛冶街・谷・関所 | `forge-link-and-load`、`forge-memory-layout`、`valley-records`、`valley-prepare-orders`、`gate-ledger-policy` |
+
+この時点の機械抽出件数は、比喩0件、用語225件、ログ7件、項目別選択12件、係り受け・条件442件、表記730件。表記の抽出は依頼内に半角と全角が両方ある場合を数えるため、場面の一部を半角にそろえた依頼が新たに候補となる場合がある。上の一覧は変更した範囲を示す。手を付けていない場面を含め、全件の精読は継続中。

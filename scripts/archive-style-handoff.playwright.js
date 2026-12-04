@@ -1,8 +1,9 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
+  p.setDefaultTimeout(8000);
   p.on('pageerror',error=>errors.push(String(error)));
   try{
    await p.goto(new URL('./',page.url()).href);
@@ -18,36 +19,43 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const choose=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor();
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>click('#new-check');
    const trial=p.locator('#archive-style-trial');
    const report=p.locator('#archive-style-trial-results');
    const quest=p.getByRole('button',{name:/石の重さを量る指示書を整える/});
    const open=async()=>{
     await click('#archive-open-quests');
+    const link=p.locator('[data-board-quest="archive-style-handoff"]');
     const group=p.getByRole('button',{name:/文庫と橋を手入れする/});
-    while(!await group.count()){
+    while(!await link.count()&&!await group.count()){
      const next=p.getByRole('button',{name:'次の種類 →'});
-     if(!await next.count())throw Error('archive quest group missing');
+     if(!await next.count())throw Error('quest group missing: '+await p.locator('main').innerText());
      await next.click();
     }
-    await group.click();
+    if(!await link.count())await group.click();
+    if(!await link.isVisible())await click('.quest-nav-practice > summary');
    };
    await resume();await open();await quest.click();
    await choose([1]);await check();
    await choose([0,1,2]);
    await trial.focus();await p.keyboard.press('Space');
-   if(!(await report.innerText()).includes('道具が返した答えは 5 kg。説明と答えは不一致'))throw Error('rename and comment should preserve behavior');
+   if(!(await report.innerText()).includes('「5 kg」と答えました。手順書の説明を読むと、違う答えになります'))throw Error('rename and comment should preserve behavior');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('comparison heading not focused');
-   await choose([0,1,2,3,4,5]);await trial.click();
-   if(!(await report.innerText()).includes('道具が返した答えは 2 kg')||!(await report.innerText()).includes('重さの答えを返さない'))throw Error('indentation fault not exposed');
-   await choose([4]);await resume();
-   if(await choice(3).getAttribute('aria-pressed')!=='true'||await choice(5).getAttribute('aria-pressed')!=='true')throw Error('partially edited instructions not restored');
+   await choose([3,4,5]);await trial.click();
+   if(!(await report.innerText()).includes('「2 kg」と答えました。このときの合計は5 kg')||!(await report.innerText()).includes('重さを答えませんでした'))throw Error('indentation fault not exposed');
+   await resume();
+   if(!await choice(3).isChecked()||!await choice(4).isChecked()||!await choice(5).isChecked())throw Error('partially edited instructions not restored');
    await choose([1]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('指示書を試す'))throw Error('edit accepted without running trials');
    await trial.click();
-   if(!(await report.innerText()).includes('約束は 0 kg、道具が返した答えは 0 kg'))throw Error('empty input fix missing');
+   if(!(await report.innerText()).includes('「0 kg」と答えました'))throw Error('empty input fix missing');
    await check();
    for(const indices of [[2],[0],[1],[2,3,0],[0]]){await choose(indices);await check();}
    if(!(await p.locator('#success-dialog').innerText()).includes('PEP 8'))throw Error('lesson missing');

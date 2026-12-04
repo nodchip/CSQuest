@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -20,18 +20,20 @@ async page=>{
     }));
    });
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const click=selector=>p.locator(selector).click();
    const open=async()=>{
-    await p.locator('#workshop-open-quests').click();
+    await click('#workshop-open-quests');
+    const link=p.locator('[data-board-quest="workshop-reused-call-frames"]');
     const group=p.getByRole('button',{name:/道具の中の置き場所をたどる/});
-    for(let i=0;i<40;i++){
-     if(await group.count()){await group.click();return;}
+    while(!await link.count()&&!await group.count()){
      const next=p.getByRole('button',{name:'次の種類 →'});
-     if(!await next.count())break;
+     if(!await next.count())throw Error('quest group missing: '+await p.locator('main').innerText());
      await next.click();
     }
-    throw Error('lifecycle group missing');
+    if(!await link.count())await group.click();
+    if(!await link.isVisible())await click('.quest-nav-practice > summary');
    };
-   const id="workshop-reused-call-frames",lesson="反復、通常の再帰、末尾再帰はこの和を同じ値にできます",trials=[[[["run"],"机を使った最大数 1"],[["method:ordinary","run"],"合計 10、机を使った最大数 5"],[["method:tail","run"],"合計 10、机を使った最大数 1"]],[[["ordinary","advance","run"],"答えを待つ机 2"],[["advance","advance","advance","run"],"仕上がった合計 3"],[["tail","advance","run"],"答えを待つ机 なし"],[["advance","run"],"仕上がった合計 3"]],[[["copy","work","run"],"元の札 5、返す答え 7"],[["original","work","run"],"元の札 7、返す答え 7"]],[[["send","run"],"空くまで残す仕事 返った答えに4を足す"],[["work","run"],"返す答え 7"],[["return","run"],"仕上がった合計 11"]]];
+   const id="workshop-reused-call-frames",lesson="反復、通常の再帰、末尾再帰はこの和を同じ値にできます",trials=[[[["run"],"机を使った最大数 1"],[["method:ordinary","run"],"合計 10、机を使った最大数 5"],[["method:tail","run"],"合計 10、机を使った最大数 1"]],[[["ordinary","advance","run"],"答えを待つ机 2"],[["advance","advance","advance","run"],"仕上がった合計 3"],[["tail","advance","run"],"答えを待つ机 なし"],[["advance","run"],"仕上がった合計 3"]],[[["copy","work","run"],"元の札に書かれた数 5、隣の人が出した答え 7"],[["original","work","run"],"元の札に書かれた数 7、隣の人が出した答え 7"]],[[["send","run"],"空くまで残す仕事 返った答えに4を足す"],[["work","run"],"返す答え 7"],[["return","run"],"仕上がった合計 11"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

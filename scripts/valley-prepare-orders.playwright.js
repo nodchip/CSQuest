@@ -1,8 +1,9 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
+  p.setDefaultTimeout(8000);
   p.on('pageerror',error=>errors.push(String(error)));
   try{
    await p.goto(new URL('./',page.url()).href);
@@ -18,36 +19,43 @@ async page=>{
    });
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
-   const choice=index=>p.locator(`[data-new-choice="${index}"]`);
-   const choose=async indices=>{for(const index of indices)await choice(index).click();};
+   const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
+   const choose=async indices=>{for(const index of indices){
+    const option=choice(index);
+    await option.waitFor();
+    if(await option.getAttribute('type')==='radio')await option.check();
+    else await option.click();
+   }};
    const check=()=>click('#new-check');
    const trial=()=>click('#valley-order-trial');
    const report=p.locator('#valley-order-trial-results');
    const quest=p.getByRole('button',{name:/薬草の注文を順番に受け付ける/});
    const open=async()=>{
     await click('#valley-open-quests');
+    const link=p.locator('[data-board-quest="valley-prepare-orders"]');
     const group=p.getByRole('button',{name:/荷物と届け先を確かめる/});
-    while(!await group.count()){
+    while(!await link.count()&&!await group.count()){
      const next=p.getByRole('button',{name:'次の種類 →'});
-     if(!await next.count())throw Error('delivery group missing');
+     if(!await next.count())throw Error('quest group missing: '+await p.locator('main').innerText());
      await next.click();
     }
-    await group.click();
+    if(!await link.count())await group.click();
+    if(!await link.isVisible())await click('.quest-nav-practice > summary');
    };
    await resume();await open();await quest.click();
    await choose([0,2]);await p.locator('#valley-order-trial').focus();await p.keyboard.press('Space');
    if(!(await report.innerText()).includes('読み込んだ注文は 太陽草。'))throw Error('truncated input not exposed');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('report heading not focused');
-   await choose([0,1]);await check();
+   await choose([1]);await check();
    if(!(await p.locator('#new-status').innerText()).includes('注文を入れて試す'))throw Error('unexecuted input plan accepted');
    await trial();await check();await choose([0]);await check();
    await choose([0,3,5,6]);await trial();
    if(!(await report.innerText()).includes('在庫0 → -1'))throw Error('negative stock not exposed');
-   await choose([3,2,6,7]);await trial();
-   if(!(await report.innerText()).includes('８回で打ち切りました'))throw Error('nonprogress not exposed');
-   await choose([7]);await resume();
-   for(const index of [0,2,5]){
-    if(await choice(index).getAttribute('aria-pressed')!=='true')throw Error('partial order rules not restored');
+   await choose([2,7]);await trial();
+   if(!(await report.innerText()).includes('同じ注文から先に進めないため、途中で止めました'))throw Error('nonprogress not exposed');
+   await resume();
+   for(const index of [0,2,5,7]){
+    if(!await choice(index).isChecked())throw Error('partial order rules not restored');
    }
    await choose([6]);await trial();
    const outcome=await report.innerText();

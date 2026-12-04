@@ -14,15 +14,15 @@ test('the role, default, verification and log must each be set according to the 
 test('roles permit only required work, and unknown or unverified work is refused',()=>{
  const {ok,lines}=runGateLedgerPolicy([0,2,4,6]);
  assert.equal(ok,true);
- assert.match(lines[0],/伝令が読む → 許可/);
- assert.match(lines[1],/伝令が書く → 拒否.*操作の権限がない/);
- assert.match(lines[2],/記録係が書く → 許可/);
- assert.match(lines[3],/役割が未登録の人が読む → 拒否.*役割の登録がない/);
- assert.match(lines[4],/確認ができないとき、記録係が書く → 拒否.*本人確認ができない/);
- assert.match(lines[5],/記録係が権限を変える → 拒否.*操作が規則にない/);
- assert.match(runGateLedgerPolicy([1,2,4,6]).lines[1],/→ 許可。期待は拒否/);
- assert.match(runGateLedgerPolicy([0,3,4,6]).lines[5],/→ 許可。期待は拒否/);
- assert.match(runGateLedgerPolicy([0,2,5,6]).lines[4],/→ 許可。期待は拒否/);
+ assert.match(lines[0],/伝令が読む」場合、門番は操作を通しました/);
+ assert.match(lines[1],/伝令が書く」場合、門番は操作を断りました.*操作の権限がない/);
+ assert.match(lines[2],/記録係が書く」場合、門番は操作を通しました/);
+ assert.match(lines[3],/役割が未登録の人が読む」場合、門番は操作を断りました.*役割の登録がない/);
+ assert.match(lines[4],/確認ができないとき、記録係が書く」場合、門番は操作を断りました.*本人確認ができない/);
+ assert.match(lines[5],/記録係が権限を変える」場合、門番は操作を断りました.*操作が規則にない/);
+ assert.match(runGateLedgerPolicy([1,2,4,6]).lines[1],/通しました。この操作は通さないでください/);
+ assert.match(runGateLedgerPolicy([0,3,4,6]).lines[5],/通しました。この操作は通さないでください/);
+ assert.match(runGateLedgerPolicy([0,2,5,6]).lines[4],/通しました。この操作は通さないでください/);
  assert.match(runGateLedgerPolicy([0,2,4,7]).lines[4],/拒否を記録していません/);
 });
 

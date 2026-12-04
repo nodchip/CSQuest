@@ -1,8 +1,8 @@
 export const styleScrollLevel={id:'archive-style-scroll',number:'555',kind:'style-scroll',name:'伝わる指示書を整える',tag:'名前・字下げ・コメント',title:'次の人が読める指示書にしよう',story:'書庫の精霊は石の重さを集計する指示書を引き継ぎます。名前や説明と、実際の動きを確かめましょう。'};
 export const styleNames={sum:'石の重さ合計',count:'石の個数',vague:'しらべる'};
-export const styleComments={sum:'石の重さをすべて足し、空なら０を返す',count:'石の個数を返す',max:'最も重い石の重さを返し、空なら０を返す'};
+export const styleComments={sum:'石の重さをすべて足し、石がなければ0と答える',count:'石の個数を返す',max:'最も重い石の重さを返し、石がなければ0と答える'};
 export const stylePlacements={after:'繰り返しの後に返す',early:'繰り返しの中で返す'};
-export const styleCases={pair:{name:'重さ２と３の石',weights:[2,3]},empty:{name:'石がない',weights:[]},single:{name:'重さ４の石',weights:[4]}};
+export const styleCases={pair:{name:'2 kgと3 kgの石で試しました',weights:[2,3]},empty:{name:'石を入れずに試しました',weights:[]},single:{name:'4 kgの石で試しました',weights:[4]}};
 export function styleActual(placement,weights){if(!Object.hasOwn(stylePlacements,placement)||!Array.isArray(weights)||weights.some(x=>!Number.isFinite(x)||x<0))throw new RangeError('条件が不正です。');if(placement==='early')return weights.length?weights[0]:null;return weights.reduce((a,b)=>a+b,0);}
 export function styleClaim(choice,weights){if(choice==='sum')return weights.reduce((a,b)=>a+b,0);if(choice==='count')return weights.length;if(choice==='max')return weights.length?Math.max(...weights):0;if(choice==='vague')return null;throw new RangeError('説明が不正です。');}
 export function styleCaseResult(s,id){if(!Object.hasOwn(styleCases,id)||!Object.hasOwn(styleNames,s.name)||!Object.hasOwn(styleComments,s.comment))throw new RangeError('条件が不正です。');const weights=styleCases[id].weights,actual=styleActual(s.placement,weights),name=styleClaim(s.name,weights),comment=styleClaim(s.comment,weights);return {actual,name,comment,nameMatch:name===null?null:actual===name,commentMatch:actual===comment};}

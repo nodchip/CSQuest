@@ -31,7 +31,7 @@ test('依頼の開放条件とゲームの全判定を照合する',()=>{
 
 test('trial results determine advancement',()=>{
  const id="workshop-reused-call-frames";
- const trials=[[[["run"],"机を使った最大数 1"],[["method:ordinary","run"],"合計 10、机を使った最大数 5"],[["method:tail","run"],"合計 10、机を使った最大数 1"]],[[["ordinary","advance","run"],"答えを待つ机 2"],[["advance","advance","advance","run"],"仕上がった合計 3"],[["tail","advance","run"],"答えを待つ机 なし"],[["advance","run"],"仕上がった合計 3"]],[[["copy","work","run"],"元の札 5、返す答え 7"],[["original","work","run"],"元の札 7、返す答え 7"]],[[["send","run"],"空くまで残す仕事 返った答えに4を足す"],[["work","run"],"返す答え 7"],[["return","run"],"仕上がった合計 11"]]];
+ const trials=[[[["run"],"机を使った最大数 1"],[["method:ordinary","run"],"合計 10、机を使った最大数 5"],[["method:tail","run"],"合計 10、机を使った最大数 1"]],[[["ordinary","advance","run"],"答えを待つ机 2"],[["advance","advance","advance","run"],"仕上がった合計 3"],[["tail","advance","run"],"答えを待つ机 なし"],[["advance","run"],"仕上がった合計 3"]],[[["copy","work","run"],"元の札に書かれた数 5、隣の人が出した答え 7"],[["original","work","run"],"元の札に書かれた数 7、隣の人が出した答え 7"]],[[["send","run"],"空くまで残す仕事 返った答えに4を足す"],[["work","run"],"返す答え 7"],[["return","run"],"仕上がった合計 11"]]];
  for(const [stage,comparisons] of trials.entries()){
   const actions=[];
   assert.equal(replayWorkshopExperiment(id,stage,actions).done,false);
