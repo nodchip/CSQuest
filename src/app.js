@@ -6288,7 +6288,35 @@ function rendezvousLab(kind){
  else if(!p.done)body=`<p>${summary}</p><p>待ち合わせありでは、何が集計の前にそろいましたか？</p><div class="actions"><button data-rendezvous-action="answer:fast">先に到着した精霊だけが先に集計</button><button data-rendezvous-action="answer:wait">二人とも到着してから集計</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>この順序では、待たずに読むと結果が食い違い、二人が到着してから読むとどちらも5個でした。</p><button id="rendezvous-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','二人の精霊と、荷物を数える順番を調べよう。')}`,goal:`${kind==='free'?'二人の集計が食い違う順番を試す':kind==='barrier'?'一人が待つ場面を作り、二人で5個を読む':'二つの集計を操作し、待ち合わせの働きを比べる'}`,briefing:`<p>精霊Aと精霊Bは、それぞれ自分の棚に荷物を置いてから、2つの棚の合計を読みます。</p><ul><li>Aは荷物を2個、Bは3個置きます。どちらの棚も初めは空です。</li><li>荷物を置くと、その個数はもう一人にも見えます。</li><li>「待ち合わせあり」では、二人とも荷物を置き、待ち合わせ場所に来るまで、合計を読みません。</li></ul><p>ボタンを押して、選んだ精霊を一手ずつ進めましょう。</p>`,body:`${body}<p id="rendezvous-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.mode?s.message:'二つの結果を確かめましょう。'}</p>${warning()}<p><button id="rendezvous-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"rendezvous-success",title:`${title}`,lesson:"バリアは、必要な処理がすべて所定の地点まで進むまで先に進んだ処理を待たせます。集計で使うと、片方の作業が終わる前に合計を読むことを防げます。",body:`<p>${summary}。</p>${dialogue('ren','二人の順番を確かめてくれてありがとう！')}<button id="rendezvous-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayRendezvous(kind,[...history,action]);if(!v){const status=app.querySelector('#rendezvous-status');status.textContent=action.startsWith('step:')?'相手の到着を待っています。もう一人を進めましょう。':'二人がいつ集計できたか、結果を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);rendezvousLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#rendezvous-status').focus({preventScroll:true});};
+ const status=app.querySelector('#rendezvous-status');
+ const freeReason=result=>{
+  const first=result.A<result.B?'A':'B',second=first==='A'?'B':'A';
+  return `${first}が先に読んだ時点では${second}の棚が空だったので、合計は${result[first]}個でした。${second}が荷物を置いた後は、二つの棚で${result[second]}個です。`;
+ };
+ const barrierReason='最初に着いた精霊は、二人目が荷物を置いて着くまで合計を読みません。読む時点ではAの2個とBの3個がそろっているので、二人とも5個になります。';
+ if(p.done)addInlineCompletionReview(kind==='free'?freeReason(p.results[0]):kind==='barrier'?barrierReason:
+  '待ち合わせがないと、もう一人が荷物を置く前に合計を読むことがあります。待ち合わせでは二人とも荷物を置いてから読むので、いつ到着したかに関係なく二人が5個を読みます。',status);
+ const act=action=>{
+  const next=[...history,action],v=replayRendezvous(kind,next);
+  if(!v){
+   const who=action.split(':')[1],other=who==='A'?'B':'A';
+   status.textContent=action.startsWith('step:')?
+    `${who}はまだ${other}の到着を待っています。${other}に荷物を置いて待ち合わせへ来てもらうと、合計を読めます。`:
+    '先に着いた精霊は、自分の棚の数だけを先に読みません。二人とも着くまで待つので、2個と3個がそろいます。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);rendezvousLab(kind);
+   if(v.done)focusCompletionReview();
+   else app.querySelector('#rendezvous-status').focus({preventScroll:true});
+  };
+  if(action==='next'&&!v.done){
+   app.querySelectorAll('[data-rendezvous-action]').forEach(button=>button.disabled=true);
+   const reason=p.mode==='free'?freeReason(v.results.at(-1)):barrierReason;
+   const nextButton=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   nextButton.id='rendezvous-next';focusCompletionReview(nextButton);
+  }else advance();
+ };
  app.querySelectorAll('[data-rendezvous-action]').forEach(b=>b.onclick=()=>act(b.dataset.rendezvousAction));app.querySelector('#rendezvous-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();rendezvousLab(kind);});app.querySelector('#rendezvous-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#rendezvous-back').onclick=()=>show('harbor');
 }
 function parallelMapLab(kind){
@@ -6297,7 +6325,34 @@ function parallelMapLab(kind){
  let body;if(!values)body=`<p>二組の札を調べました。${p.results.map((r,i)=>`${i+1}組目：${kind==='map'?`変換 ${r.mapped.join('・')}`:`小計 ${r.pairs.join('と')}、合計 ${r.total}`}`).join('。')}。</p><button id="parallel-map-restart">もう一度試す</button>`;
  else {body=`<p>元の札：${values.map((n,i)=>`${i+1}番 ${n}`).join('、')}。同じ数でも札ごとに扱います。</p><p>作業後の札：${p.mapped.map((n,i)=>`${i+1}番 ${n===null?'未完了':n}`).join('、')}。</p>${kind!=='reduce'?`<div class="actions">${[2,0,3,1].map(i=>`<button data-parallel-map-action="map:${i}">${i+1}番を2倍にする</button>`).join('')}</div>`:''}${kind!=='map'?`<p>小計：左 ${p.pairs[0]??'未完了'}、右 ${p.pairs[1]??'未完了'}。全体 ${p.total??'未完了'}。</p><div class="actions"><button data-parallel-map-action="pair:1">右2枚を足す</button><button data-parallel-map-action="combine">小計を合わせる</button><button data-parallel-map-action="pair:0">左2枚を足す</button></div>`:''}<p><button data-parallel-map-action="check" class="primary">確かめる</button><button data-parallel-map-action="reset">この組を最初から</button></p>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('ren','札の仕事を分けて、みんなで進めよう。')}`,goal:`二組の札を${kind==='map'?'それぞれ2倍にする':kind==='reduce'?'分けて合計する':'2倍にしてから合計する'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${description}</p><p>ここでは操作で作業の依存関係を確かめます。実際に同時実行したり、処理時間を測ったりするものではありません。</p>${body}<p id="parallel-map-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札と途中の結果を確かめましょう。'}</p>${warning()}<p><button id="parallel-map-back">風の港町へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"parallel-map-success",title:`${title}`,lesson:"マップは個々の要素を変換し、リデュースは複数の結果を一つにまとめます。要素ごとの変換が互いに独立していれば、分けて同時に進められます。",body:`<p>${kind==='map'?'それぞれの札を2倍にしました。':'二つの小計を合わせました。'}</p>${dialogue('ren','分けた仕事を一緒に確かめてくれてありがとう！')}<button id="parallel-map-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayParallelMap(kind,next);if(!value){const status=app.querySelector('#parallel-map-status');status.textContent=kind==='map'?'各札は一度ずつ2倍にし、すべて終えてから確かめます。':kind==='pipeline'&&p.mapped.some(x=>x===null)?'この模型では4枚すべてを2倍にしてから小計を作ります。同じ札は二度変えません。':'左右の小計を一度ずつ作り、両方できてから合わせましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);parallelMapLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#parallel-map-status');status.textContent=action==='check'?'次の組を調べましょう。':action==='reset'?'この組を最初に戻しました。':'作業を進めました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#parallel-map-status');
+ const roundReason=result=>kind==='map'?
+  `どの札も元の数だけを使うので、札を変える順を入れ替えても${result.mapped.join('・')}になります。同じ数の札があっても、一枚ずつ2倍にします。`:
+  `左の${result.mapped[0]}と${result.mapped[1]}で${result.pairs[0]}、右の${result.mapped[2]}と${result.mapped[3]}で${result.pairs[1]}です。${kind==='pipeline'?'先に各札を2倍にしたので、小計も変えた札から求めます。':'足し算は括り方を変えても同じ値になるので、左右を別々に計算できます。'}`;
+ if(p.done)addInlineCompletionReview(roundReason(p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayParallelMap(kind,next);
+  if(!value){
+   const [step,index]=action.split(':'),i=Number(index),mapped=p.mapped;
+   const unfinished=mapped.flatMap((n,j)=>n===null?[`${j+1}番`]:[]);
+   if(step==='map')status.textContent=`${i+1}番は、${values[i]}から${mapped[i]}に変わっています。もう一度2倍にすると、この札だけ他とは違う変え方になります。`;
+   else if(step==='pair'&&p.pairs[i]!==null)status.textContent=`${i===0?'左':'右'}の小計は${p.pairs[i]}です。同じ二枚はすでに使ったので、残る作業を続けます。`;
+   else if(unfinished.length)status.textContent=`まだ ${unfinished.join('と')} が変わっていません。${kind==='pipeline'?'この場面では4枚を2倍にしてから小計を作ります。':'4枚をそれぞれ2倍にしてから確かめます。'}`;
+   else if(p.pairs.some(n=>n===null))status.textContent=`まだ ${p.pairs.flatMap((n,j)=>n===null?[j===0?'左':'右']:[]).join('と')} の小計がありません。両方がそろってから合わせます。`;
+   else status.textContent=p.total===null?'左右の小計はそろいました。二つを足して全体の数を求めてから確かめます。':`全体はもう${p.total}と分かりました。もう一度足さず、結果を確かめます。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);parallelMapLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#parallel-map-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-parallel-map-action]').forEach(button=>button.disabled=true);
+   const button=addInlineQuestReview({reason:roundReason(value.results.at(-1)),anchor:status,label:'次の場面へ',advance});
+   button.id='parallel-map-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-parallel-map-action]').forEach(b=>b.onclick=()=>act(b.dataset.parallelMapAction));app.querySelector('#parallel-map-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();parallelMapLab(kind);app.querySelector('#parallel-map-status').focus({preventScroll:true});});app.querySelector('#parallel-map-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#parallel-map-back').onclick=()=>show('harbor');
 }
 function oneBoxLab(kind){
