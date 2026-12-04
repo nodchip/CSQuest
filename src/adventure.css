@@ -799,6 +799,18 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 .task-choices { display: grid; gap: .35rem; justify-items: stretch; }
 .task-choices button { min-block-size: 44px; text-align: start; padding: .35rem .65rem; }
 .task-submit { margin-block-start: .4rem; }
+.task-conditions { margin-block: .35rem .65rem; padding-inline-start: 1.5rem; }
+.task-choice-groups { display: grid; gap: .45rem; }
+.task-choice-groups fieldset {
+  min-inline-size: 0;
+  padding: .2rem .55rem .35rem;
+  border: 1px solid #aabb9f;
+  border-radius: .4rem;
+}
+.task-choice-groups legend { font-weight: 675; padding-inline: .25rem; }
+.task-choice-radio { display: flex; align-items: center; gap: .55rem; }
+.task-choice-radio input { flex: none; margin: 0; }
+.task-choice-radio label { display: flex; align-items: center; flex: 1; min-block-size: 44px; cursor: pointer; }
 .task-secondary { margin-block-start: .5rem; font-size: .88rem; }
 .task-secondary button { padding: .3rem .6rem; min-block-size: 44px; }
 .step-board .step-cell-answer {

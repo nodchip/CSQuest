@@ -6765,8 +6765,8 @@ const operationTrials={
  'guide-notices':{button:'guide-release-trial',label:'配布する内容を確かめる',success:'利用条件と出典を確認できました',run:runGuideNoticeTrial},
  'guide-correction':{button:'guide-release-trial',label:'この順で試す',success:'二つの窓口で案内を訂正できました',run:runGuideCorrectionTrial},
  dispenser:{button:'workshop-dispenser-trial',label:'２台を作って試す',success:'２台を別々に使えました',run:runDispenserTrial},
- 'harbor-format':{button:'harbor-board-trial',label:'この数で試す',success:'船向けの数の表記になりました',run:runHarborFormatTrial},
- 'harbor-board':{button:'harbor-board-trial',label:'通知を送って試す',success:'到着と出発を正しい欄に掲示できました',run:runHarborBoardTrial},
+ 'harbor-format':{button:'harbor-board-trial',label:'重さの表示を試す',success:'荷物の重さを北の船の書き方で表示できました',run:runHarborFormatTrial},
+ 'harbor-board':{button:'harbor-board-trial',label:'通知を送って試す',success:'到着と出発の通知が正しい欄に載りました',run:runHarborBoardTrial},
  'archive-style':{button:'archive-style-trial',label:'指示書を試す',success:'読みやすい説明と動作がそろいました',run:runArchiveStyleTrial},
  'test-boundary':{button:'workshop-gate-trial',label:'試験を実行する',success:'選んだ試験で不具合を見つけました',run:runWorkshopBoundaryTests},
  'test-state':{button:'workshop-gate-trial',label:'試験を実行する',success:'選んだ試験で不具合を見つけました',run:runWorkshopStateTests},
@@ -6797,6 +6797,11 @@ function newQuest(){
  if(!content)return;
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
  let selected=state.newSelections[id]??[];
+ const groups=scenario?.choiceGroups;
+ if(groups){
+  // Older saves may contain several cards from one group. Resume with the last choice in each.
+  selected=groups.map(({indices})=>selected.findLast(i=>indices.includes(i))).filter(i=>i!==undefined);
+ }
  const experiment=!done?replayWorkshopTrial(content.experiment,draft.length,state.workshopExperiments?.[id]?.[draft.length]):null;
  const practiceDialog=id==="workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it"&&draft.length===0;
  const timetableReaders=id==="workshop-reuse-a-web-component-with-two-timetable-api-responses"&&draft.length===0;
@@ -6825,7 +6830,12 @@ function newQuest(){
  const choices=done?'':bench?bench.controls:`
   ${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}
   <p id="new-prompt"></p>
-  <div class="actions task-choices">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>
+  ${scenario.conditions?.length?`<ul class="task-conditions">${scenario.conditions.map(()=>'<li></li>').join('')}</ul>`:''}
+  ${groups?`<div class="task-choice-groups">${groups.map(({indices},index)=>`
+   <fieldset><legend></legend>${indices.map(i=>`
+    <div class="task-choice-radio"><input type="radio" name="task-group-${index}" id="task-option-${i}" data-group-choice="${i}" ${selected.includes(i)?'checked':''}>
+    <label for="task-option-${i}"></label></div>`).join('')}</fieldset>`).join('')}</div>`:
+   `<div class="actions task-choices">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>`}
   <div class="actions task-submit">${trialName?`<button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:''}
    <button id="new-check" class="primary">確かめる</button>
   </div>
@@ -6833,7 +6843,7 @@ function newQuest(){
  const task=`<div class="task-columns${visual?' has-task-visual':''}">
   ${visual?`<div class="task-visual">${visual}</div>`:''}
   <div class="task-controls"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
-   ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
+   ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':groups?'':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
    ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
   </div></div>`;
  app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:task,panelClass:'additional-quest',after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
@@ -6868,6 +6878,23 @@ function newQuest(){
   }
   if(q.briefing)app.querySelector('#new-briefing').textContent=q.briefing;
   app.querySelector('#new-prompt').textContent=scenario.prompt;
+  app.querySelectorAll('.task-conditions li').forEach((item,i)=>{item.textContent=scenario.conditions[i];});
+  app.querySelectorAll('.task-choice-groups fieldset').forEach((field,index)=>{
+   const {label,indices}=groups[index];
+   field.querySelector('legend').textContent=label;
+   for(const input of field.querySelectorAll('input')){
+    const i=Number(input.dataset.groupChoice);
+    input.labels[0].textContent=choiceLabels[i];
+    input.onchange=()=>{
+     if(!input.checked)return;
+     selected=state.newSelections[id]=[...selected.filter(choice=>!indices.includes(choice)),i];
+     trialsPassed=false;
+     app.querySelector('#new-status').textContent='';
+     if(trialName)app.querySelector(reference?'#new-trial-feedback':'#'+trialResults)?.replaceChildren();
+     recordQuestProgress();
+    };
+   }
+  });
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
   app.querySelector('#new-hint').textContent=scenario.hint;
   app.querySelectorAll('#new-instructions li').forEach((item,i)=>{item.textContent=scenario.instructions[i];});
@@ -7032,6 +7059,16 @@ function newQuest(){
  app.querySelector('#new-check')?.addEventListener('click',()=>{
   const answer=experiment?.done?scenario.answer:selected;
   const status=app.querySelector('#new-status');
+  if(groups&&selected.length!==groups.length){
+   status.textContent='各項目から1つずつ選んでください。';
+   status.focus({preventScroll:true});
+   return;
+  }
+  if(groups&&trialName&&!trialsPassed){
+   status.textContent=`「${trialName}」を押して、掲示板にどう表示されるか確かめてください。`;
+   status.focus({preventScroll:true});
+   return;
+  }
   if(!matchesEntranceAnswer(scenario,answer)){
    status.textContent=choiceFeedback??`もう一度考えてみよう。${scenario.hint}`;
    status.focus({preventScroll:true});
