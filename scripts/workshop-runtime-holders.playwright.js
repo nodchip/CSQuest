@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,22 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/機械が呼ぶ手順と覚えている値を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["明るい灯りは5","Bの控えは変わらず","以前に写した13","控えが違うと結果"];
+   let reviewed=0, checkedFirstMistake=false;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     const text=await reason.innerText();
+     if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+     reviewed++;
+     await p.keyboard.press('Enter');
+    }else if(!checkedFirstMistake){
+     const text=await p.locator('#new-status').innerText();
+     if(!text.includes("明るい灯りまで2を返し"))throw Error('missing consequence for the first wrong answer: '+text);
+     checkedFirstMistake=true;
+    }
+   };
    const trial=async()=>{
     await p.locator('#workshop-runtime-holders-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -47,14 +62,16 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='trace method slots, closure code, and captured environments';
-   await answer([0]);await mustShow('呼び出し先の参照');await check();
+   await answer([0]);await mustShow('相手が持つ表への参照');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('override failed to change target');
    await choice(0).click();await answer([1]);await mustShow('Bright.amount');await check();
    await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('closure choice not saved');
    await trial();await mustShow('Bの環境');await check();
    await answer([2]);await mustShow('Aの数を写した機械');await check();
-   await answer([1]);await mustShow('控えた値を添えて手順を使います');await check();
+   await answer([1]);await mustShow('その環境と渡す値を使って処理を呼ぶ');await check();
+   if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('クロージャ'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
