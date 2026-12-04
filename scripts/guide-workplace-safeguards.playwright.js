@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/職員と記録を守る決まりを整える/});
    const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["その仕事に要らない記録","長い合言葉を覚える負担","すぐ止めれば","保管期限と見る係","10分以内に3回","後に加わった職員","改めて相談します"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-workplace-safeguards-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-workplace-safeguards overflow '+await p.locator('#new-step').innerText());
@@ -54,6 +64,7 @@ async page=>{
    await answer([2]);await mustShow('安全な利用の回復');await check();
    await answer([1]);await mustShow('必要性');await check();
    await answer([0,1,2,4,6]);await mustShow('多すぎます');await check();
+   await mustShow("私的な伝言の本文を読まなくても");
    if(!(await p.locator('#new-step').innerText()).includes('5 / 7'))throw Error('excess logging accepted');
    await choice(6).focus();await p.keyboard.press('Space');await resume();
    if(await choice(6).isChecked())throw Error('removed field was restored');
@@ -61,6 +72,8 @@ async page=>{
    if(await report.getByRole('table',{name:'調査に使う記録と期限'}).getByRole('rowheader').count()!==4)throw Error('log inspection missing');await check();
    await answer([0]);await mustShow('小さく試して');await check();
    await answer([2]);await mustShow('守りやすい環境');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    const dialog=p.locator('#success-dialog');
    if(!(await dialog.innerText()).includes('NIST SP 800-63B-4は最低15文字'))throw Error('lesson missing');
    const sources=dialog.locator('details').filter({hasText:'出典'});

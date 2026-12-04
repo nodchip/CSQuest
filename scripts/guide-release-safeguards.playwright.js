@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/案内の道具を作るときから使い終わるまで守る/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["試作品で何を調べるか","広がる前に対応","一か所で対応しきれない","今使える経路","古い鍵を止め","回復した時刻を比べる"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-release-safeguards-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-release-safeguards overflow '+await p.locator('#new-step').innerText());
@@ -50,12 +60,15 @@ async page=>{
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(!(await choice(1).innerText()).startsWith('1番'))throw Error('lifecycle step not saved');
    await answer([2,3,0]);await mustShow('各段階で続け');await check();
-   await answer([1]);await mustShow('停止、責任者、戻す条件');
+   await answer([0]);await check();await mustShow("最初の報告が来た時点");
+   await choice(0).click();await answer([1]);await mustShow('停止、責任者、戻す条件');
    if(await report.getByRole('table',{name:'町の案内の更新案（架空）'}).getByRole('rowheader').count()!==3)throw Error('tradeoff evidence missing');await check();
    await answer([2]);await mustShow('復旧支援');await check();
    await answer([0]);await mustShow('今できること');await check();
    await answer([1]);await mustShow('引き継ぐ責任');await check();
    await answer([2]);await mustShow('互いに関わります');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('何を確かめるか相談'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

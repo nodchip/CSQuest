@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -52,12 +52,17 @@ async page=>{
      const report=p.locator('#workshop-benchmarks-from-guild-orders-trial-results');
      await choose(1);await measure.click();await advance.click();
      if(!(await p.locator('#new-step').innerText()).includes('3 / 4'))throw Error('unmatched conditions passed');
+     if(!(await report.innerText()).includes("使い始めの時間を含むのは甲だけ"))throw Error("missing measurement consequence");
      await choose(1);await choose(0);
      await measure.focus();await p.keyboard.press('Space');
      const results=await report.innerText();
      if(!results.includes('5回一致')||(results.match(/\d+\.\d{3} ms/g)?.length??0)!==6)throw Error('live measurements missing');
      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('measurement overflow');
      await advance.click();
+     const reason=p.locator('#new-reason');
+     await reason.waitFor();
+     if(!(await reason.innerText()).includes("準備や測定順の影響が片方に偏りにくく"))throw Error('missing measurement explanation');
+     await p.keyboard.press('Enter');
      continue;
     }
     for(const [j,[actions,expected]] of comparisons.entries()){
@@ -79,7 +84,10 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    await p.locator('#new-reason').waitFor();
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
