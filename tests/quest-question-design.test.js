@@ -4,9 +4,10 @@ import {newEntrances} from '../src/new-entrances.js';
 import {climaxSteps} from '../src/story-climax.js';
 import {getWorkshopExperiment} from '../src/workshop-experiments.js';
 import {fourQuests} from '../src/four-regions.js';
+import {levels,runScenarios} from '../src/engine.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
-import {experimentReviewReason,trialReviewReason} from '../src/quest-question-review.js';
+import {experimentReviewReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
 import {looksLikeHeading} from '../scripts/question-design-checks.mjs';
 
 test('設問を繰り返すだけのヒントを与えない',()=>{
@@ -161,4 +162,14 @@ test('実行した条件の結果は、その後に設定を変えても確認�
 test('操作試行の確認は問いや正解選択肢をそのまま表示しない',()=>{
  const scenario={prompt:'どの道を選べば水が届きますか？',choices:['東へ進む'],answer:[0],hint:'東へ進む'};
  assert.equal(trialReviewReason(scenario,['東の溝が低く、そこから畑へ水が流れました。']), '東の溝が低く、そこから畑へ水が流れました。');
+});
+
+test('ノノの説明は、道ごとの向きと実際に進んだ距離を使う',()=>{
+ const level=levels.find(level=>level.id==='two-paths');
+ const success=pathReview(runScenarios(level,['forward','ifWall','forward']),'灯り');
+ assert.match(success,/曲がり道.*壁があるので右を向きました.*右へ1マス、続いて下へ1マス/u);
+ assert.match(success,/まっすぐな道.*壁がないので、そのまま.*右へ2マス/u);
+ const failure=pathReview(runScenarios(level,['forward','forward']),'灯り');
+ assert.match(failure,/曲がり道.*壁に向かって進もうとして/u);
+ assert.doesNotMatch(failure,/まっすぐな道/u);
 });

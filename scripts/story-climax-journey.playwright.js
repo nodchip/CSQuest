@@ -7,8 +7,13 @@ async page=>{
   const dismiss=async()=>{for(let i=0;i<8;i++){if(await p.locator('#story-conversation-next').count())await p.locator('#story-conversation-next').click();else if(await p.locator('#unlock-continue').count())await p.locator('#unlock-continue').click();else break;}};
   const waitForLesson=()=>p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
   const click=async s=>{
-   await dismiss();await p.locator(s).click({timeout:10000});await waitForLesson();
-   if(s==='#new-check'||s==='#four-check'||s.startsWith('[data-climax-action=')){
+   await dismiss();
+   if(s==='#return'||s==='#finish'){
+    await p.locator(`#open-result:visible, ${s}:visible`).first().waitFor({timeout:10000});
+    if(!await p.locator(s).isVisible())await p.locator('#open-result').click();
+   }
+   await p.locator(s).click({timeout:10000});await waitForLesson();
+   if(s==='#new-check'||s==='#four-check'||s==='[data-expansion-action="hops"]'||s.startsWith('[data-climax-action=')){
     const proceed=p.locator('#new-next');
     if(await proceed.isVisible()){
      if(!(await p.locator('#new-reason').innerText()).trim())throw Error('正答の理由が表示されません');

@@ -53,3 +53,29 @@ export function trialReviewReason(scenario,report){
  const outcome=report?.map(clean).find(describesResult);
  return outcome?completeSentence(outcome):'';
 }
+
+export function pathReview(result,target){
+ const failed=result.cases.find(trial=>!trial.success);
+ if(failed){
+  const setting=result.cases.length>1?`${failed.name}では、`:'';
+  return setting+(failed.trace.some(step=>step.message.startsWith('前は壁'))?
+   `壁に向かって進もうとして、そのお願いでは動けませんでした。足跡で壁の手前の向きを確かめてください。`:
+   `お願いの最後まで動きました。足跡の終点と${target}の位置を見比べて、向きを変える場所と進む回数を確かめてください。`);
+ }
+ const directions=['上','右','下','左'];
+ return result.cases.map(trial=>{
+  const legs=[];
+  for(const [i,step] of trial.trace.entries()){
+   if(i===0)continue;
+   const previous=trial.trace[i-1];
+   if(step.x===previous.x&&step.y===previous.y)continue;
+   const leg=legs.at(-1);
+   if(leg?.direction===step.direction)leg.steps++;
+   else legs.push({direction:step.direction,steps:1});
+  }
+  const path=legs.map(({direction,steps})=>`${directions[direction]}へ${steps}マス`).join('、続いて');
+  const setting=result.cases.length>1?`${trial.name}では、`:'';
+  const branch=trial.trace.find(step=>step.message.startsWith('壁があるので')||step.message.startsWith('壁がないので'));
+  return setting+(branch?branch.message:'')+`ノノは${path}進み、${target}に着きました。`;
+ }).join('');
+}
