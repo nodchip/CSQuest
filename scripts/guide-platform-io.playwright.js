@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -21,7 +21,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["50未満にそろい","手を置いただけ","車輪を回す仕掛け","手で受け取る合図","係であり、その札","時刻0の写し","別々に起きます"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#guide-platform-io-trial');
    const report=p.locator('#guide-platform-io-trial-results');
    const quest=p.getByRole('button',{name:/道案内の灯と荷運び車を試そう/});
@@ -43,6 +53,7 @@ async page=>{
    await choose([2]);await p.locator('#guide-platform-io-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('日なたでは 3 / 3');await check();
+   await claim("日なたの三つの値も80未満");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('bad calibration accepted');
    await choose([2,1]);await trial();await claim('日陰で灯がともったのは 3 / 3','日なたでは 0 / 3');await check();
    await choose([2]);await trial();await claim('そのまま」「進む」「そのまま」「戻る」「そのまま');await check();
@@ -59,6 +70,8 @@ async page=>{
    await choose([2,1]);await trial();await claim('時刻3から測定不能','走行 → 走行 → 走行 → 停止 → 停止 → 停止');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('可用性'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

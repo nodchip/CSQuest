@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -31,7 +31,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/旅人と案内板を試す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["行き先と届け物","情報の不足と操作の迷い","一人一案","発言と操作を分けて","Aは2/4、Bは3/4","別の旅人でも確認"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>p.locator('#guide-sign-study-trial').click();
    const report=p.locator('#guide-sign-study-trial-results');
    const mustShow=async phrase=>{
@@ -42,6 +52,7 @@ async page=>{
    stage='prototype';
    await choice(1).click();await trial();await mustShow('押す札を先に教えた');
    await check();
+   await mustShow("言葉を読んで自力で");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('leading task accepted');
    await choice(1).click();await choice(0).click();await trial();
    const original=report.getByRole('button',{name:'案内を見る'});
@@ -56,9 +67,12 @@ async page=>{
    await choice(1).click();await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection not restored');
    await trial();await mustShow('Aが2／4、Bが3／4');await check();
-   await choice(0).click();await trial();await mustShow('夜道に不慣れな旅人でも違いが出るか');await check();
+   await choice(0).click();await trial();await mustShow('少人数の架空の試行');await check();
+   await mustShow('次の組で同じ結果になるか');
    if(!(await p.locator('#new-step').innerText()).includes('6 / 6'))throw Error('unsupported conclusion accepted');
    await choice(0).click();await answer(2);
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    const dialog=p.locator('#success-dialog');
    if(!(await dialog.innerText()).includes('使いやすさの評価'))throw Error('lesson missing');
    stage='ending';

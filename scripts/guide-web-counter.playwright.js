@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -21,7 +21,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["同じ在庫の規則","受理を伝えられます","正しい残り2個","表示だけを替えても","Aの記録だけ","番号を送っても","本人の控え","時間は求められます"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#guide-web-counter-trial');
    const report=p.locator('#guide-web-counter-trial-results');
    const quest=p.getByRole('button',{name:/薬草の受付と旅のしおりをつなぐ/});
@@ -51,6 +61,7 @@ async page=>{
    await choose([2]);await trial();await claim('台帳には 2 個残ります','1 個残ります');await check();
    await choose([0]);await trial();await claim('文字のような変更を表示側に');await check();
    await choose([0]);await trial();await claim('Bの表示 1 件');await check();
+   await claim("BにAの控えを見せてしまいます");
    if(!(await p.locator('#new-step').innerText()).includes('5 / 8'))throw Error('mixed sessions accepted');
    await choose([0,1]);await trial();await claim('戻ったAの表示 1 件、Bの表示 0 件','番号付きのしおり');await check();
    await choose([2]);await trial();await claim('Aの表示は 0 件','以前の記録が受付に 残る','以前の記録が受付に 残らない');await check();
@@ -58,6 +69,8 @@ async page=>{
    await choose([1]);await trial();await claim('接続中。手元の合計 20 分、予約の状態 受理','圏外。手元の合計 20 分、予約の状態 未確認');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('3層モデル'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

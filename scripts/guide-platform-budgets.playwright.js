@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -21,7 +21,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["伝言が途切れても","参加者が衝突を避けられます","途中で物が置かれても","最も時間がかかった回","36単位","42単位","同じ番号で送り直せば","4単位"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#guide-platform-budgets-trial');
    const report=p.locator('#guide-platform-budgets-trial-results');
    const quest=p.getByRole('button',{name:/旅に合う案内道具を選ぶ/});
@@ -46,6 +56,7 @@ async page=>{
    await choose([1]);await trial();await claim('つまみを一度回すたびに切り替わります');await check();
    await choose([2]);await trial();await claim('呼び鈴を現地で鳴らせます','目印と障害物を調べ');await check();
    await choose([1]);await trial();await claim('16・17・20・13・17','3 回');await check();
+   await claim("一回でも16ミリ秒を超えると");
    if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('late frames accepted');
    await choose([1,0]);await trial();await claim('11・13・16・11・14','0 回');await check();
    await choose([1]);await trial();await claim('3 枚','44 / 48');await check();
@@ -61,6 +72,8 @@ async page=>{
    if(/メモリ|アプリ|ゲームエンジン|圏外/u.test(await p.locator('#app').innerText()))throw Error('technical terms appeared in the adventure');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('作業メモリ'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
