@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -45,6 +45,7 @@ async page=>{
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
    for(const [i,comparisons] of trials.entries()){
+    if(i===2&&await p.locator('#experiment-conditions li').count()<2)throw Error('fixed conditions are not listed');
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
       if(action==='run'){

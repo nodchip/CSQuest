@@ -12,12 +12,12 @@ const boardModes = {copy:'value', direct:'reference', forward:'copyback', revers
 const needModes = {before:'value', each:'name', first:'need'};
 
 const passing = changingConditions([
-  measurement('机の黒板には10が書いてあります。ノノは1を足してから、次に2を足します。計算用の黒板を使う場合は、作業ごとに10を書いた黒板を1枚ずつ用意します。黒板の使い方を選び、最後に机の黒板に何と書いてあるか比べましょう。',
+  measurement(['黒板の使い方を変えて、作業の後に机の黒板に何と書いてあるか比べましょう。','机の黒板には最初、10が書いてあります。','ノノは1を足してから、次に2を足します。','計算用の黒板を使う場合は、作業ごとに10を書いた黒板を1枚ずつ用意します。'],
     [['mode','黒板の使い方',passMode]], ({mode}) => {
       const {firstResult, localValues, outside} = parameterCopies(boardModes[mode], mode === 'reverse' ? ['b','a'] : ['a','b']);
       return [['1を足したときの答え',firstResult],['2を足したときの答え',localValues[1]],[board,outside]];
     }, Object.keys(passMode).map(mode => ({mode}))),
-  measurement('リラもノノも、「机の黒板」と書いた札を持っています。ノノは、その黒板に書かれた10に1を足しました。ノノが自分の札を「棚の黒板」に書き換えると、2人はそれぞれどの黒板を見るでしょうか。棚の黒板には99が書いてあります。',
+  measurement(['ノノが自分の札を「棚の黒板」に書き換えると、2人はそれぞれどの黒板を見るでしょうか。','リラもノノも、「机の黒板」と書いた札を持っています。','ノノは、机の黒板に書かれた10に1を足しました。','棚の黒板には99が書いてあります。'],
     [['where','ノノの札',{desk:'「机の黒板」のままにする',shelf:'「棚の黒板」に書き換える'}]], ({where}) => {
       const [nono,lira] = refValue(where === 'shelf');
       return [['ノノの札が示す黒板の数字',nono],['リラの札が示す黒板','机'],[board,lira]];
@@ -49,7 +49,7 @@ const passing = changingConditions([
 ]);
 
 const procedures = changingConditions([
-  measurement('壁の黒板には1、奥の作業室の黒板には2が書いてあります。2枚とも「合計」と書かれています。どちらかに数を足すと、もう片方の黒板は変わるでしょうか。「上限4」と書いた封印つきの札にも、数を足せるか試してみましょう。',
+  measurement(['黒板の使い分けを試します。片方の黒板に数を足すと、もう片方も変わるでしょうか。封印つきの札にも、数を足せるか試しましょう。','壁の黒板に書いてある数字は1、奥の作業室の黒板に書いてある数字は2です。','どちらの黒板にも「合計」と書いてあります。','封印つきの札には「上限4」と書いてあります。'],
     [['room','書き込む場所',{inside:'奥の作業室の黒板',outside:'工房の壁の黒板',limit:'封印つきの札'}],
      ['amount','足す数',{'1':'1を足す','2':'2を足す'}]], ({room,amount}) => {
       const limit = 4;

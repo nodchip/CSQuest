@@ -67,7 +67,7 @@ const learning = changingConditions([
         ['左右が赤で真ん中が青の並び', n === 2 ? '３か所あるときに調べる' : arrangements.has('赤青赤') ? '作れた' : '作れない']];
     }, [{rule: 'end', size: 2}, {rule: 'middle', size: 2}, {rule: 'middle', size: 3}],
     ({rule,size}) => bar(Math.round(12 * placements(Number(size), rule).size / (2 ** Number(size))), '作れた並びが占める分')),
-  measurement('先に16通りの分け方を用意しました。この中に、ふだん１割以上の札を間違える分け方があったとします。同じ場所から独立に札を引き、20枚すべてに当たる場合と100枚すべてに当たる場合で、間違いやすい分け方が紛れ込む見込みの上限を比べよう。',
+  measurement(['間違いやすい分け方が、試した札をたまたますべて当てることがあります。試す札を増やしたとき、その可能性の上限がどう変わるか比べましょう。','候補の分け方は16通りです。ふだん1割以上の札を間違える分け方もあるとします。','同じ場所から、前に引いた結果に影響されずに札を引きます。','20枚すべてに当たる場合と、100枚すべてに当たる場合を比べます。'],
     [samples], ({count}) => {
       const one = .9 ** Number(count);
       const any = 16 * one;

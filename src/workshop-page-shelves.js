@@ -2,7 +2,7 @@ import {createPageTrial,processPageCases,processPageStep} from './process-pages.
 import {changingConditions,measurement,playEvents} from './workshop-measurements.js';
 
 const shelves=changingConditions([
-  measurement('番号は二百五十六ずつ帳面を分けています。東の職人の一番の帳面は三番棚、西の職人の一番の帳面は五番棚です。案内番号291と302で帳面の中の位置を見て、同じ291でも職人が変わると棚の通し番号が変わることを確かめよう。',
+  measurement(['案内番号291と302を、東と西の職人の棚で探しましょう。同じ案内番号でも、棚で使う番号は変わるでしょうか。','案内番号を256個ずつ分けます。帳面0は案内番号0〜255、帳面1は256〜511です。','帳面1は、東の職人が3番棚、西の職人が5番棚に置きます。'],
     [['person','案内の持ち主',{east:'東の職人',west:'西の職人'}],['place','手元の案内番号',{'291':'291','302':'302'}]],
     ({person,place})=>{
       const address=Number(place), leaf=Math.floor(address/256), offset=address%256;

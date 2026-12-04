@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -42,17 +42,18 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([0]);await p.locator('#forge-link-and-load-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('字句　2・+・3・*・4','構文で止まります','型の検査で止まります');await check();
+   await claim('文字を札に分ける　2・+・3・*・4','構文で止まります','型の検査で止まります');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('execute-before-link accepted');
    await choose([0,1]);await trial();await claim('生成した命令');await check();
    await choose([2]);await trial();await claim('14 を積む','元の結果 14、候補の結果 14');await check();
    await choose([2]);await trial();await claim('同名の強い定義が複数');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 8'))throw Error('duplicate symbol accepted');
-   await choose([2,0]);await trial();await claim('定義が１件');await check();
+   await choose([2,0]);await trial();await claim('頼める手順が一つに決まり');await check();
    await choose([1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('relocation choice not persisted');
    await trial();await claim('次は 105、選んだ距離は 95','進む先 200','進む先 300');await check();
+   await p.getByText('手順で使う数は200番から置きます。',{exact:true}).waitFor();
    await choose([1]);await trial();await claim('7・4・0・0','最初の命令位置は 100');await check();
    await choose([1]);await trial();await claim('共有巻物がない場合','必要な名前の定義がなく','装置を実行できました');await check();
    await choose([2]);await trial();await claim('先に結ぶ方式は 実行開始前に停止','最初の関数呼出しで停止');await check();

@@ -48,10 +48,10 @@ function bellFit(center, spread) {
   return -.5 * (pressures.length * Math.log(2 * Math.PI * spread) + squaredError / spread);
 }
 const readings = changingConditions([
-  measurement('見張りの灯りは10回試すと６回点きました。１回ごとに同じ条件で、前に点いたかどうかは次に影響しないとします。１回で点く見込みを変え、点いたところと消えたところが帳面の並びと同じになる見込みを比べよう。',
+  measurement(['灯りが1回で点く確率を変えます。帳面どおりの順に点いたり消えたりする見込みが、どの確率でいちばん高いか比べましょう。','灯りを10回試し、6回点きました。','各回の条件は同じです。前の回の結果は次の回に影響しないとします。'],
     [chance], ({chance}) => [['帳面と同じ並びが出る見込み', pretty(orderedChance(Number(chance) / 10, 10), 6)]],
     [{chance: 4}, {chance: 8}, {chance: 6}], ({chance}) => bars([Math.round(orderedChance(Number(chance) / 10, 10) * 1e4)], 12, '帳面と同じ並びが出る見込み')),
-  measurement('灯りの試験中に風車の針を三度読むと、１、３、５を指しました。針はいつもの値の近くを指すことが多く、遠くを指すことは少ないと考えます。中心と広がりの目盛りを動かし、三つの記録にどれだけ合うか比べよう。帳面との相性は一番合う組み合わせを100%とします。',
+  measurement(['風車の針が指しやすい値と、その周りにどれくらいばらつくかを変えて、記録に合う組み合わせを探します。','針を3回読んだ値は、1、3、5です。','針は、ふだんの値から遠く離れることが少ないと考えます。','今回試す組み合わせの中で、記録に最もよく合うものを100%として比べます。'],
     [['center', '山の中心', {2: '中心２', 3: '中心３', 4: '中心４'}],
       ['variance', '山の広がり', {narrow: '狭い（目盛り１）', fitted: '中くらい（目盛り８を３等分）', wide: '広い（目盛り６）'}]], ({center, variance}) => {
       const spread = {narrow: 1, fitted: 8 / 3, wide: 6}[variance];

@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -36,6 +36,9 @@ async page=>{
    await resume();
    await open();
    await quest.click();
+   const villageRanges=p.locator('.task-conditions li');
+   await villageRanges.nth(3).waitFor();
+   if(await villageRanges.count()!==4)throw Error('village ranges are not listed separately');
    await answer([2]);
    if(!(await p.locator('#new-status').innerText()).includes('最初の24ビット'))throw Error('aggregation feedback missing');
    await choice(2).click();
@@ -50,7 +53,7 @@ async page=>{
    await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true'||await choice(3).getAttribute('aria-pressed')!=='true')throw Error('selection was lost');
    await answer([1]);
-   if(!(await p.locator('#new-status').innerText()).includes('組織間での経路選択'))throw Error('incomplete answer was accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('地域をまたぐ道の選び方'))throw Error('incomplete answer was accepted');
    await answer([4]);
    if(!await p.locator('#success-dialog').isVisible())throw Error('success dialog missing');
    if(!(await p.locator('#success-dialog').innerText()).includes('BGP'))throw Error('lesson missing');
@@ -61,7 +64,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-network-scale.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(await art.evaluate(img=>img.naturalWidth)===0)throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();

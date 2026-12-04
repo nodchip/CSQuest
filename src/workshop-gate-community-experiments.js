@@ -62,7 +62,7 @@ function estimateDeskHours({years,annual}) {
 const period=['years','使う年数',{1:'一年',3:'三年'}];
 const estimate=['annual','案内のつど手を止めずに済む見込み',{22:'一年に22時間',14:'一年に14時間'}];
 const timeLedger=changingConditions([
-  measurement('道の案内を一人で確かめられるように札を直すには、最初に40時間、見回りに毎年6時間かかります。道を聞かれる時間は一年に22時間減る見込みです。一年と三年で、工房にかかる時間がどう変わるか比べましょう。',[
+  measurement(['旅人が一人で道を確かめられるように案内を直します。工房の仕事にかかる時間は、1年間と3年間でどのくらい変わるでしょうか。','最初に案内を直すのに40時間かかります。','点検に毎年6時間かかります。','道を聞かれて答える時間は、毎年22時間減る見込みです。'],[
     period,
   ],settings=>{
     const {outlay,gain,balance,returnRate}=estimateDeskHours({...settings,annual:22});

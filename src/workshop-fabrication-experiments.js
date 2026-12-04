@@ -31,7 +31,7 @@ function visibleTrays(original,second){
 }
 const copyMode=['mode','置いた台の型',{linked:'元の型を共用する',copy:'先に型の写しを取る'}];
 const placed=changingConditions([
-  measurement('同じ台を別の棚にも置きます。元のくぼみは（14、12）の所にあります。横へ60 mmずらすだけの場合と、台を左に直角に回す場合を比べましょう。回す、ずらすの順を逆にすると、くぼみはどこへ行くでしょうか。',
+  measurement(['同じ台を別の棚に置きます。台を動かしたときに、くぼみが棚のどこに来るか比べましょう。','元のくぼみは（14、12）にあります。','台を横へ60 mmずらすか、左へ直角に回してからずらします。','ずらしてから回すと、くぼみの場所が変わるか確かめます。'],
     [['order','台の置き方',{move:'横へずらすだけ',turnMove:'回す → ずらす',moveTurn:'ずらす → 回す'}]],({order})=>{
       const {hole,x,y}=outline(25,order);
       return [['くぼみの中心（横、縦、高さ）',pair([...hole,4])+' mm'],['横の端',x.join('〜')+' mm'],['縦の端',y.join('〜')+' mm']];

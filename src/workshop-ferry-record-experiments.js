@@ -103,7 +103,7 @@ const readSeals = changingConditions([
         ['一人で両方を見た', Object.entries(record).filter(([, checked]) => checked.every(Boolean))
           .map(([person]) => guard[person]).join('・') || '該当なし']];
     }, [{north: 'store', south: 'tower'}, {north: 'both', south: 'none'}]),
-  measurement('扉の帳面とは別に、札が門前と川辺でどれくらい使われたかの記録があります。門前は1、川辺は0.8。最初はどちらも目盛りの0に石を置き、記録を読むたびにその数へ半分だけ近づけます。読む回数を変えてみよう。',
+  measurement(['門前と川辺で札を使った記録を、目盛りの石に反映します。記録を読む回数を変え、石の位置を比べましょう。','門前の記録は1、川辺の記録は0.8です。','石はどちらも0から始めます。記録を読むたび、今の位置と記録の値のちょうど中間へ動かします。'],
     [['gate', '門前の記録を読む回数', {0: 'まだ読まない', 1: '一回', 3: '三回'}],
       ['river', '川辺の記録を読む回数', {0: 'まだ読まない', 1: '一回', 3: '三回'}]],
     ({gate, river}) => [['門前の目盛り', learnedMark(1, gate)], ['川辺の目盛り', learnedMark(.8, river)]],

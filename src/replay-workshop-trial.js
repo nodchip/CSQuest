@@ -3,6 +3,7 @@ export const experimentFields = Symbol('experimentFields');
 
 export function replayWorkshopTrial(experiment, stage, actions) {
   if (!experiment?.prompts[stage]) return null;
+  const [prompt, ...conditions] = [experiment.prompts[stage]].flat();
   const controls = experiment.controls(stage);
   const history = Array.isArray(actions) && actions.length <= workshopExperimentLimit &&
     actions.every(action => typeof action === 'string' && Object.hasOwn(controls, action)) ? actions : [];
@@ -16,7 +17,7 @@ export function replayWorkshopTrial(experiment, stage, actions) {
   const fields = controls[experimentFields];
   const selected = fields?.values(state);
   return {
-    prompt: experiment.prompts[stage], controls, history,
+    prompt, conditions, controls, history,
     groups: fields?.options.map(([name, label, choices]) => ({
       label,
       options: Object.entries(choices).map(([value, label]) => ({

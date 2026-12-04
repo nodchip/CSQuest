@@ -24,3 +24,14 @@ test('custom experiments keep the selected component or wire in its own group', 
   assert.equal(lamps.groups[0].options.find(option => option.selected).action, '0:left');
   assert.equal(lamps.groups[1].options.find(option => option.selected).action, '1:direct');
 });
+
+
+test('fixed conditions are restored independently of the selected experiment settings', () => {
+  const id = 'workshop-find-where-each-page-is-kept';
+  const initial = replayWorkshopExperiment(id, 0, []);
+  const sampled = replayWorkshopExperiment(id, 0, ['run']);
+  assert.match(initial.prompt, /案内番号291と302を.*探しましょう/);
+  assert.deepEqual(initial.conditions, ['案内番号を256個ずつ分けます。帳面0は案内番号0〜255、帳面1は256〜511です。', '帳面1は、東の職人が3番棚、西の職人が5番棚に置きます。']);
+  assert.deepEqual(sampled.conditions, initial.conditions);
+  assert.equal(sampled.observations.length, 1);
+});
