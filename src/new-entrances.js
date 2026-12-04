@@ -1,4 +1,5 @@
 import {workshopQuestPlacements} from './workshop-regional-assignments.js';
+import {matchesEntranceAnswer} from './entrance-answers.js';
 import {communicateAiLimitsAndSafeguards} from "./workshop-show-the-public-what-a-notice-assistant-can-do-and-where-to-challenge-it.js";
 import {assignAiProfessionalDuties} from "./workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper.js";
 import {auditAiAssistedReporting} from "./workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability.js";
@@ -20585,13 +20586,12 @@ for (const [id, {region, person}] of workshopQuestPlacements) {
  Object.assign(newEntrances[id], {region, person});
 }
 export const newEntranceIds=Object.keys(newEntrances);
-export async function loadNewEntrance(id){return {quest:newEntrances[id],operationTrials:{}};}
+export async function loadNewEntrance(id){
+ const {getWorkshopExperiment}=await import('./workshop-experiments.js');
+ return {quest:newEntrances[id],operationTrials:{},experiment:getWorkshopExperiment(id)};
+}
 export function checkNewEntrance(id,index,selection){
- const scenario=newEntrances[id]?.scenarios[index];
- if(!scenario||!Array.isArray(selection)||new Set(selection).size!==selection.length)return false;
- const answers=[scenario.answer,...(scenario.alternateAnswers??[])];
- return answers.some(expected=>selection.length===expected.length&&selection.every((n,i)=>
-  scenario.mode==='sequence'?n===expected[i]:expected.includes(n)));
+ return matchesEntranceAnswer(newEntrances[id]?.scenarios[index],selection);
 }
 export function validNewEntranceDrafts(drafts,selections){
  if(!drafts||typeof drafts!=='object'||Array.isArray(drafts)||!selections||typeof selections!=='object'||Array.isArray(selections))return false;

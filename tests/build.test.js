@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {access, readFile} from 'node:fs/promises';
+import {posix} from 'node:path';
+import {parse} from 'acorn';
 import {newEntrances, newEntranceIds} from '../src/new-entrances.js';
 import {replayWorkshopExperiment} from '../src/workshop-experiments.js';
+import {readQuestAreas} from '../src/quest-board.js';
 
 test('production separates the adventure entry, lessons, and later views',async()=>{
   execFileSync(process.execPath,['scripts/build.mjs']);
@@ -15,6 +18,21 @@ test('production separates the adventure entry, lessons, and later views',async(
   const app=await readFile(`dist/${entry}`,'utf8');
   assert.match(app,/import\("\.\/chunks\//);
   assert.ok(Buffer.byteLength(app)<25_000,'The title entry should stay small');
+  const gameEntry=app.match(/import\("\.\/(chunks\/[^"]+)"\)/)[1];
+  const gameSources=new Map();
+  async function readGameModule(file){
+    if(gameSources.has(file))return;
+    const source=await readFile(`dist/${file}`,'utf8');
+    gameSources.set(file,source);
+    const imports=parse(source,{ecmaVersion:'latest',sourceType:'module'}).body.filter(node=>node.type==='ImportDeclaration');
+    for(const node of imports)await readGameModule(posix.join(posix.dirname(file),node.source.value));
+  }
+  await readGameModule(gameEntry);
+  const game=[...gameSources.values()].join('\n');
+  assert.ok(Buffer.byteLength(game)<1_200_000,'Starting the adventure should keep experiments and restore validation deferred');
+  const index=JSON.parse(await readFile('dist/quest-area-index.json','utf8'));
+  const expectedAreas=readQuestAreas(await readFile('docs/curriculum-verification.csv','utf8'));
+  assert.deepEqual(index,Object.fromEntries([...expectedAreas].map(([id,areas])=>[id,[...areas]])));
   const manifest=JSON.parse(await readFile('dist/lesson-modules.json','utf8'));
   assert.deepEqual(Object.keys(manifest).filter(key=>!key.startsWith('view:')).sort(),[...newEntranceIds].sort());
   const lesson=manifest['workshop-steps'];
@@ -31,6 +49,7 @@ test('production separates the adventure entry, lessons, and later views',async(
   assert.doesNotMatch(intro,/JavaScript|オペランド/);
   assert.ok(expressions.includes(intro) && expressions.includes(connection));
   assert.ok(!app.includes(intro) && !app.includes(connection));
+  assert.ok(!game.includes(intro) && !game.includes(connection) && !game.includes(prompt));
   assert.match(await readFile(`dist/${view}`,'utf8'),/掲示板の相談/);
   await assert.rejects(access('dist/app.js'),{code:'ENOENT'});
   assert.ok((await readFile('dist/src/adventure-title.js','utf8')).includes('csquest-workshop-journey-story-v2'));

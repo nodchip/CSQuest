@@ -1,3 +1,4 @@
+import {replayWorkshopTrial} from './replay-workshop-trial.js';
 import {workshopWorkOrder} from './workshop-work-order.js';
 import {workshopMeasurements} from './workshop-measurements.js';
 import {workshopCircuitExperiments} from './workshop-circuit-experiments.js';
@@ -1154,30 +1155,10 @@ const experiments = {
   ...workshopCartMotionExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
-export const workshopExperimentLimit = 24;
+export {workshopExperimentLimit} from './replay-workshop-trial.js';
+
+export const getWorkshopExperiment = id => Object.hasOwn(experiments, id) ? experiments[id] : undefined;
 
 export function replayWorkshopExperiment(id, stage, actions) {
-  const experiment = experiments[id];
-  if (!experiment?.prompts[stage]) return null;
-  const controls = experiment.controls(stage);
-  const history = Array.isArray(actions) && actions.length <= workshopExperimentLimit &&
-    actions.every(action => typeof action === 'string' && Object.hasOwn(controls, action)) ? actions : [];
-  let state = experiment.start(stage);
-  const traces = history.map(action => {
-    const before = state;
-    const result = experiment.apply(state, action, stage);
-    state = result[0];
-    return {action, before, text: result[1]};
-  });
-  return {
-    prompt: experiment.prompts[stage], controls, history,
-    swipe: experiment.swipe?.(stage,state),
-    keys: experiment.keys, repeatKeyAction: experiment.repeatKeyAction?.(stage),
-    observations: traces.map(trace => trace.text),
-    readings: experiment.view(state, stage),
-    pending: experiment.pending?.(stage, state) ?? [],
-    picture: experiment.picture?.(stage, state),
-    disclosure: experiment.disclosure?.(stage, state),
-    done: experiment.complete(stage, state, traces),
-  };
+  return replayWorkshopTrial(getWorkshopExperiment(id), stage, actions);
 }

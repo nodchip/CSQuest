@@ -91,6 +91,19 @@ export function searchQuestCatalog(entries, { query = '', area = '', statuses = 
 }
 
 let areaRequest;
+let questAreaRequest;
+export function loadQuestAreas() {
+  questAreaRequest ??= fetch('./quest-area-index.json')
+    .then(async response => {
+      if (response.status === 404) return (await loadQuestCurriculum()).byQuest;
+      if (!response.ok) throw new Error('Quest area index unavailable');
+      const index = await response.json();
+      return new Map(Object.entries(index).map(([id, areas]) => [id, new Set(areas)]));
+    })
+    .catch(error => { questAreaRequest = undefined; throw error; });
+  return questAreaRequest;
+}
+
 export function loadQuestCurriculum() {
   areaRequest ??= fetch('./docs/curriculum-verification.csv')
     .then(response => {
@@ -225,7 +238,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   container.append(dialog);
   update();
   showAdventureModal(dialog);
-  loadQuestCurriculum().then(({byQuest}) => {
+  loadQuestAreas().then(byQuest => {
     if (!dialog.isConnected) return;
     context.byQuest = byQuest;
     for (const [id, label] of Object.entries(curriculumAreas)) area.add(new Option(label, id));

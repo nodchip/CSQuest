@@ -4,6 +4,8 @@ import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {relative, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {newEntrances} from '../src/new-entrances.js';
+import {getWorkshopExperiment} from '../src/workshop-experiments.js';
+import {readQuestAreas} from '../src/quest-board.js';
 import {lessonBundles} from './lesson-bundles.mjs';
 
 const out='dist';
@@ -20,7 +22,9 @@ for(const file of await readdir(`${out}/data/art`,{withFileTypes:true})){
   if(file.isFile()&&!sourceArt.has(file.name))await rm(`${out}/data/art/${file.name}`,{force:true});
 }
 
-const {entries,plugin}=lessonBundles(await readFile('src/app.js','utf8'),await readFile('src/new-entrances.js','utf8'),newEntrances);
+const {entries,plugin}=await lessonBundles(
+  await readFile('src/app.js','utf8'),await readFile('src/new-entrances.js','utf8'),newEntrances,
+  await readFile('src/workshop-experiments.js','utf8'));
 const {metafile}=await build({
   entryPoints:[{in:'src/startup.js',out:'app'},...entries],
   outdir:out,
@@ -48,7 +52,11 @@ if(!appEntry||Object.keys(lessonFiles).length!==entries.length)throw new Error('
 for(const [id,file] of Object.entries(lessonFiles)){
   if(id.startsWith('view:'))continue;
   try{
-    const {quest,operationTrials}=await import(pathToFileURL(resolve(out,file)).href);
+    const {quest,operationTrials,experiment}=await import(pathToFileURL(resolve(out,file)).href);
+    const expectedExperiment=getWorkshopExperiment(id);
+    if(JSON.stringify(experiment?.prompts)!==JSON.stringify(expectedExperiment?.prompts)){
+      throw new Error(`Experiment package does not match the quest: ${id}`);
+    }
     for(const {operationTrial} of quest.scenarios){
       if(operationTrial&&typeof operationTrials[operationTrial]?.run!=='function'){
         throw new Error(`Missing operation trial: ${operationTrial}`);
@@ -59,6 +67,9 @@ for(const [id,file] of Object.entries(lessonFiles)){
   }
 }
 await writeFile(`${out}/lesson-modules.json`,JSON.stringify(lessonFiles));
+const questAreas=readQuestAreas(await readFile('docs/curriculum-verification.csv','utf8'));
+await writeFile(`${out}/quest-area-index.json`,JSON.stringify(Object.fromEntries(
+  [...questAreas].map(([id,areas])=>[id,[...areas]]))));
 
 const currentOutputs=new Set(outputs.map(([file])=>outputName(file)));
 for(const dir of ['','chunks/','lessons/','views/']){

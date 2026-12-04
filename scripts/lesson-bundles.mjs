@@ -1,5 +1,7 @@
 import { parse } from 'acorn';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import {getWorkshopExperiment,workshopExperimentIds} from '../src/workshop-experiments.js';
 
 function identifiers(node, result = new Set()) {
   if (!node || typeof node !== 'object') return result;
@@ -34,7 +36,42 @@ function deferredViews(functions) {
   return selected;
 }
 
-export function lessonBundles(appSource, entranceSource, quests) {
+async function experimentModules(source) {
+  const ast = parseModule(source);
+  const imports = new Map(ast.body.filter(node => node.type === 'ImportDeclaration')
+    .flatMap(node => node.specifiers.map(specifier => [specifier.local.name, {node, specifier}])));
+  const table = variableNamed(ast, 'experiments');
+  const locations = new Map();
+  const localProperties = [];
+  for (const property of table.init.properties) {
+    if (property.type === 'SpreadElement') {
+      const {node, specifier} = imports.get(property.argument.name);
+      const library = await import(pathToFileURL(resolve('src', node.source.value)).href);
+      const name = specifier.imported.name;
+      for (const [id, experiment] of Object.entries(library[name])) {
+        if (getWorkshopExperiment(id) === experiment) {
+          locations.set(id, `import {${name} as experimentGroup} from ${JSON.stringify(node.source.value)}; export const experiment=experimentGroup[${JSON.stringify(id)}];`);
+        }
+      }
+    } else {
+      const id = property.key.name ?? property.key.value;
+      localProperties.push(property);
+      locations.set(id, `import {localExperiments} from 'experiment:locals'; export const experiment=localExperiments[${JSON.stringify(id)}];`);
+    }
+  }
+  const localDeclarations = ast.body.filter(node => node.type !== 'ImportDeclaration' && node.end < table.start
+    && !node.declarations?.includes(table));
+  const localReferences = identifiers([...localDeclarations, ...localProperties]);
+  const localSource = [
+    ...new Set([...imports].filter(([name]) => localReferences.has(name)).map(([, {node}]) => source.slice(node.start, node.end))),
+    ...localDeclarations.map(node => source.slice(node.start, node.end)),
+    `export const localExperiments={${localProperties.map(node => source.slice(node.start, node.end)).join(',\n')}};`,
+  ].join('\n');
+  if (workshopExperimentIds.some(id => !locations.has(id))) throw new Error('Missing workshop experiment package');
+  return {locations, localSource};
+}
+
+export async function lessonBundles(appSource, entranceSource, quests, experimentSource) {
   const app = parseModule(appSource);
   const appPath = resolve('src/app.js');
   const trialTable = variableNamed(app, 'operationTrials')?.init;
@@ -49,6 +86,7 @@ export function lessonBundles(appSource, entranceSource, quests) {
   const imports = app.body.filter(node => node.type === 'ImportDeclaration');
   const functions = new Map(app.body.filter(node => node.type === 'FunctionDeclaration').map(node => [node.id.name, node]));
   const views = deferredViews(functions);
+  views.set('readAdventureSave', functions.get('readAdventureSave'));
   const appBindings = new Set([
     ...functions.keys(),
     ...app.body.flatMap(node => node.type === 'VariableDeclaration' ? node.declarations.flatMap(({ id }) => [...identifiers(id)]) : []),
@@ -70,21 +108,25 @@ export function lessonBundles(appSource, entranceSource, quests) {
       `import {${fromApp.join(',')}} from './app.js';`,
       `export ${appSource.slice(node.start, node.end)}`,
     ].join('\n'));
-    edits.push([node.start, node.end, `function ${name}(...args){return renderDeferredView(${JSON.stringify(name)},args);}`]);
+    const wrapper = name === 'readAdventureSave'
+      ? "async function readAdventureSave(raw){const view=await loadAdventureView('readAdventureSave');return view.readAdventureSave(raw);}"
+      : `function ${name}(...args){return renderDeferredView(${JSON.stringify(name)},args);}`;
+    edits.push([node.start, node.end, wrapper]);
   }
   let core = appSource;
   for (const [start, end, replacement] of edits.sort((a, b) => b[0] - a[0])) core = core.slice(0, start) + replacement + core.slice(end);
   core += `\nexport {${[...shared].join(',')}};\n`;
 
-  const catalog = {};
+  const catalog = {}, saveCatalog = {};
   const modules = new Map();
+  const experiments = await experimentModules(experimentSource);
   const coveredTrials = new Set();
   for (const [id, quest] of Object.entries(quests)) {
     catalog[id] = {
       title: quest.title,
       region: quest.region,
-      goal: quest.goal,
-      resultTitle: quest.resultTitle,
+    };
+    saveCatalog[id] = {
       scenarios: quest.scenarios.map(({ choices, answer, alternateAnswers, mode }) => ({ choices: { length: choices.length }, answer, alternateAnswers, mode })),
     };
     const names = new Set(quest.scenarios.map(item => item.operationTrial).filter(Boolean));
@@ -97,6 +139,7 @@ export function lessonBundles(appSource, entranceSource, quests) {
     const references = identifiers(trialNodesForQuest);
     modules.set(id, [
       ...dependenciesFor(references),
+      experiments.locations.get(id) ?? 'export const experiment=undefined;',
       `export const quest=${JSON.stringify(quest)};`,
       `export const operationTrials={${trialNodesForQuest.map(node => appSource.slice(node.start, node.end)).join(',\n')}};`,
     ].join('\n'));
@@ -113,7 +156,11 @@ export function lessonBundles(appSource, entranceSource, quests) {
     `export const newEntrances=${JSON.stringify(catalog)};`,
     'export const newEntranceIds=Object.keys(newEntrances);',
     "export {loadNewEntrance} from './load-lesson-package.js';",
-    ...validators,
+  ].join('\n');
+  const saveSource = [
+    "import {matchesEntranceAnswer} from './entrance-answers.js';",
+    `export const entranceSaveCatalog=${JSON.stringify(saveCatalog)};`,
+    ...validators.map(source => source.replaceAll('newEntrances[', 'entranceSaveCatalog[')),
   ].join('\n');
 
   return {
@@ -129,8 +176,13 @@ export function lessonBundles(appSource, entranceSource, quests) {
         build.onLoad({ filter: /.*/, namespace: 'lesson' }, ({ path }) => ({ contents: modules.get(path), resolveDir: resolve('src') }));
         build.onResolve({ filter: /^view:/ }, ({ path }) => ({ path: path.slice('view:'.length), namespace: 'view' }));
         build.onLoad({ filter: /.*/, namespace: 'view' }, ({ path }) => ({ contents: viewModules.get(path), resolveDir: resolve('src') }));
+        build.onResolve({ filter: /^experiment:locals$/ }, () => ({ path: 'locals', namespace: 'experiment' }));
+        build.onLoad({ filter: /^locals$/, namespace: 'experiment' }, () => ({ contents: experiments.localSource, resolveDir: resolve('src') }));
         build.onResolve({ filter: /^\.\/new-entrances\.js(\?.*)?$/ }, () => ({ path: 'catalog', namespace: 'lesson-catalog' }));
         build.onLoad({ filter: /^catalog$/, namespace: 'lesson-catalog' }, () => ({ contents: lightCatalog, resolveDir: resolve('src') }));
+        build.onResolve({ filter: /^\.\/new-entrance-validation\.js$/ }, () => ({ path: 'validation', namespace: 'lesson-catalog' }));
+        build.onLoad({ filter: /^validation$/, namespace: 'lesson-catalog' }, () => ({ contents: saveSource, resolveDir: resolve('src') }));
+        build.onResolve({ filter: /^\.\/.+\.js\?v=/ }, ({ path, resolveDir }) => ({ path: resolve(resolveDir, path.split('?')[0]) }));
       },
     },
   };
