@@ -6,10 +6,11 @@ async page=>{
    await p.goto(new URL('./',page.url()).href);const fixture=await p.evaluate(async()=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place:'choices',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};});
    await p.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await p.reload();await p.locator('#continue').click();
    const open=async()=>{await p.locator('#workshop-open-quests').click();for(let i=0;i<20;i++){const group=p.getByRole('button',{name:/同じ名前の光を調べる/});if(await group.count()){await group.click();return;}const next=p.getByRole('button',{name:'次の種類 →'});if(!await next.count())throw Error('category missing');await next.click();}throw Error('too many pages');};
-   const act=async x=>p.locator(`[data-scopelight-action="${x}"]`).click(),sequence=async xs=>{for(const x of xs)await act(x);};
+   const advance=async()=>{const button=p.locator('#scopelight-next');if(await button.count()){if(await p.evaluate(()=>document.activeElement.id)!=='scopelight-next'||!(await p.locator('#inline-quest-reason').innerText()).trim())throw Error('next reason missing');await p.keyboard.press('Enter');}};
+   const act=async x=>{await p.locator(`[data-scopelight-action="${x}"]`).click();await advance();},sequence=async xs=>{for(const x of xs)await act(x);};
    await open();if(await p.getByRole('button',{name:/手順を書いた場所と頼んだ場所を比べる/}).count())throw Error('advanced opened early');
-   stage='lexical';await p.getByRole('button',{name:/定義した場所から箱を探す/}).focus();await p.keyboard.press('Enter');await p.locator('[data-scopelight-action="box:room"]').focus();await p.keyboard.press('Enter');if(!(await p.locator('#scopelight-status').innerText()).includes('手順を書いた部屋'))throw Error('wrong answer hint missing');await act('box:workshop');await p.reload();await p.locator('#continue').click();await p.waitForFunction(text=>document.body.innerText.includes(text),'作業部屋から読み取りを呼びます',{timeout:8000});await act('box:workshop');await p.locator('#scopelight-finish').click();await p.locator('#scopelight-back').click();await open();if(await p.getByRole('button',{name:/手順を書いた場所と頼んだ場所を比べる/}).count())throw Error('advanced opened after one');
-   stage='dynamic';await p.getByRole('button',{name:/呼び出した場所から箱を探す/}).click();await sequence(['box:workshop','box:room']);await p.locator('#scopelight-finish').click();await p.locator('#scopelight-back').click();await open();
+   stage='lexical';await p.getByRole('button',{name:/定義した場所から箱を探す/}).focus();await p.keyboard.press('Enter');await p.locator('[data-scopelight-action="box:room"]').focus();await p.keyboard.press('Enter');if(!(await p.locator('#scopelight-status').innerText()).includes('手順を置いた工房'))throw Error('wrong answer hint missing');await act('box:workshop');await p.reload();await p.locator('#continue').click();await p.waitForFunction(text=>document.body.innerText.includes(text),'作業部屋から読み取りを呼びます',{timeout:8000});await act('box:workshop');await p.locator('#open-result').click();await p.locator('#scopelight-finish').click();await p.locator('#scopelight-back').click();await open();if(await p.getByRole('button',{name:/手順を書いた場所と頼んだ場所を比べる/}).count())throw Error('advanced opened after one');
+   stage='dynamic';await p.getByRole('button',{name:/呼び出した場所から箱を探す/}).click();await sequence(['box:workshop','box:room']);await p.locator('#open-result').click();await p.locator('#scopelight-finish').click();await p.locator('#scopelight-back').click();await open();
    stage='compare';
    const comparison=p.getByRole('button',{name:/手順を書いた場所と頼んだ場所を比べる/});
    await comparison.click();
@@ -31,6 +32,7 @@ async page=>{
    const firstAnswer=p.locator('[data-scopelight-action="output:4"]');
    await firstAnswer.focus();
    await p.keyboard.press('Enter');
+   await advance();
    await assertFocused(heading);
    if(!(await heading.innerText()).includes('行 B'))throw Error('wrong next question');
    await p.reload();
@@ -41,6 +43,8 @@ async page=>{
    await assertFocused(status);
    await act('output:reference-error');
    const dialog=p.locator('#success-dialog[open]');
+   if(await dialog.isVisible()||!(await p.locator('#inline-quest-reason').innerText()).includes('ReferenceError'))throw Error('end reason missing');
+   await p.locator('#open-result').click();
    if(!await dialog.isVisible())throw Error('success missing');
    await p.keyboard.press('Escape');
    await assertFocused(heading);
@@ -63,6 +67,7 @@ async page=>{
    await p.locator('#continue').click();
    if(!(await heading.innerText()).includes('行 A'))throw Error('older save did not open the program');
    await sequence(['output:4','output:2','output:reference-error']);
+   await p.locator('#open-result').click();
    await dialog.locator('#scopelight-finish').click();
    await assertFocused(heading);
    await p.locator('#scopelight-restart').click();

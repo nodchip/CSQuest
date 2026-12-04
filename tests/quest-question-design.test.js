@@ -18,6 +18,8 @@ import {invariantDecisionReason,replayInvariant} from '../src/endgame-invariant.
 import {instructionCases} from '../src/endgame-instructions.js';
 import {replayScrollTokens,scrollTokenReason} from '../src/endgame-scroll-tokens.js';
 import {boxCollectionReason,replayBoxCollection} from '../src/endgame-box-collection.js';
+import {scopeLightDecisionReason,scopeLightProgramQuestions,scopeLightScenes} from '../src/endgame-scope-light.js';
+import {refactorDecisionReason,replayRefactor} from '../src/endgame-refactor.js';
 import {recursionAttemptReason,recursionSceneReason,replayRecursion} from '../src/endgame-recursion.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
@@ -147,6 +149,25 @@ test('箱の片づけは、根からつながる箱と回収の残りを伝え�
  const sweep=replayBoxCollection('chain',['toggle:A','toggle:B','toggle:C','toggle:D','check']);
  assert.match(boxCollectionReason('chain',sweep,'sweep:B'),/箱Bは根から/u);
  assert.match(boxCollectionReason('chain',sweep,'finish'),/箱Eがまだ残って/u);
+});
+
+test('同じ名前の箱を探す理由は、呼ぶ部屋と宣言した場所を区別する',()=>{
+ const room=scopeLightScenes.lexical[1];
+ assert.match(scopeLightDecisionReason(room,null,'box:room'),/手順を置いた工房/u);
+ assert.match(scopeLightDecisionReason(scopeLightScenes.dynamic[1],null,'box:room'),/その部屋から探し/u);
+ const lineC=scopeLightProgramQuestions[2];
+ assert.match(scopeLightDecisionReason(null,lineC,'output:undefined'),/名前そのものが見つかりません/u);
+ assert.match(scopeLightDecisionReason(null,lineC,'output:reference-error'),/ReferenceError/u);
+});
+
+test('仕分け機の見直しは、同じ入力での出力と以前の呼び方を根拠にする',()=>{
+ const tried=choice=>[choice,'try:0','try:1','try:2'];
+ const drop=replayRefactor('structure',tried('select:drop'));
+ assert.match(refactorDecisionReason('structure',drop),/「赤・青」.*「赤」が戻る/u);
+ const rename=replayRefactor('migration',tried('select:rename'));
+ assert.match(refactorDecisionReason('migration',rename),/以前の名前「仕分け」/u);
+ const alias=replayRefactor('migration',[...tried('select:alias'),'check']);
+ assert.match(refactorDecisionReason('migration',alias),/「整理」.*「仕分け」.*青・赤/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{

@@ -332,7 +332,7 @@ import {replayRayProjection,rayProjectionValues} from './endgame-ray-projection.
 import {replayRendezvous} from './endgame-rendezvous.js';
 import {dnsExpiryScenes,replayDnsExpiry} from './endgame-dns-expiry.js';
 import {textContrastScenes,contrastOnWhite,replayTextContrast} from './endgame-text-contrast.js';
-import {scopeLightScenes,scopeLightProgram,scopeLightProgramQuestions,replayScopeLight} from './endgame-scope-light.js';
+import {scopeLightScenes,scopeLightProgram,scopeLightProgramQuestions,replayScopeLight,scopeLightDecisionReason} from './endgame-scope-light.js';
 import {independenceDraws,independenceTotals,replayEventIndependence} from './endgame-event-independence.js';
 import {barrierCaseCorrect} from './barrier.js';
 import {orthogonalCases,orthogonalResult} from './orthogonal-projection.js';
@@ -398,7 +398,7 @@ import {windowScripts,windowTiming,windowReview,replayWindow} from './endgame-wi
 import {journalCases,replayJournal} from './endgame-journal.js';
 import {studyOptions,reviewSteps,replayStudyReview} from './endgame-study-review.js';
 import {logicCases,replayLogic} from './endgame-logic.js';
-import {refactorCases,refactorChoices,runRefactor,replayRefactor} from './endgame-refactor.js';
+import {refactorCases,refactorChoices,runRefactor,replayRefactor,refactorDecisionReason} from './endgame-refactor.js';
 import {conditionScripts,replayCondition} from './endgame-condition.js';
 import {countCases,lockCases,advanceCount,replayCount,joinCases,joinTaskNames,replayJoin} from './endgame-cooperation.js';
 import {boundaryCases,expectedAcceptance,boundaryDevice,replayBoundary,validationCases,replayValidation,regressionDevice,replayRegression} from './endgame-validation.js';
@@ -4897,22 +4897,33 @@ function scopeLightLab(kind){
   const model=p.programStep===null?`<p>「光」と書いた箱が、工房と作業部屋に一つずつあります。</p><ul><li>工房の箱には1が書いてあります。</li><li>作業部屋の箱には2が書いてあります。</li><li>精霊に渡す「光の箱を読む」という手順は、工房に置いてあります。</li></ul><p>工房と作業部屋の両方から精霊に声をかけます。手順を置いた部屋と、声をかけた部屋のどちらを探すか、決まりごとに比べましょう。</p>${summary&&!p.done?`<p>調べた結果：${summary}。</p>`:''}`:'';
   app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','同じ名前の箱が二つあるの。精霊が読む箱を調べてね。')}`,goal:`${kind==='compare'?'名前を探す規則と変数を使える範囲を調べる':'声をかける部屋を変えて、精霊が読む箱を選ぶ'}`,body:`${model}${body}<p id="scopelight-status" role="status" tabindex="-1"></p>${warning()}<p><button id="scopelight-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scopelight-success",title:`${title}`,lesson:"静的スコープ（レキシカルスコープ）では、変数名を手順が定義された場所の周囲から探します。動的スコープでは、その仕事を呼び出した順にたどって探します。この JavaScript の例では、関数が外側の変数を書き換える副作用も確かめました。",body:`<p>${kind==='compare'?'変数を使える範囲と、関数がどの変数を変えたかを確かめました。':`${summary}。`}</p>${dialogue('lira','読む箱を確かめてくれてありがとう！')}<button id="scopelight-finish" class="primary">結果を見る</button>`})}`:''}`});
   const focusQuestion=()=>app.querySelector('#scopelight-question').focus();
+  const status=app.querySelector('#scopelight-status');
+  if(p.done){
+    const reason=kind==='compare'?scopeLightProgramQuestions.at(-1).explanation:
+      scopeLightDecisionReason(scopeLightScenes[kind].at(-1),null,history.at(-1));
+    addInlineCompletionReview(reason,status);
+  }
   const act=action=>{
     const next=[...history,action];
     const result=replayScopeLight(kind,next);
     if(!result){
-      const status=app.querySelector('#scopelight-status');
-      status.textContent=programQuestion
-        ? '名前を使う行がどの { } の内側にあるかと、adjust をどこで定義したかを確かめましょう。'
-        : '手順を書いた部屋と、実際に仕事を頼んだ部屋のどちらから探すか確かめましょう。';
+      status.textContent=scopeLightDecisionReason(item,programQuestion,action);
       status.focus();
       return;
     }
-
-    recordQuestProgress(id,{[key]:next},result.done);
-    scopeLightLab(kind);
-    if(result.done)showAdventureModal(app.querySelector('#success-dialog'));
-    else focusQuestion();
+    const advance=()=>{
+      recordQuestProgress(id,{[key]:next},result.done);
+      scopeLightLab(kind);
+      if(result.done)focusCompletionReview();
+      else focusQuestion();
+    };
+    if(result.done){advance();return;}
+    app.querySelectorAll('[data-scopelight-action]').forEach(button=>button.disabled=true);
+    status.textContent='';
+    const button=addInlineQuestReview({reason:scopeLightDecisionReason(item,programQuestion,action),
+      anchor:status,label:'次の場面へ',advance});
+    button.id='scopelight-next';
+    focusCompletionReview(button);
   };
   app.querySelectorAll('[data-scopelight-action]').forEach(b=>b.onclick=()=>act(b.dataset.scopelightAction));
   app.querySelector('#scopelight-restart')?.addEventListener('click',()=>{
@@ -4932,7 +4943,16 @@ function refactorLab(kind){
  const explanation=kind==='structure'?'いまの機械は、受け取った札を同じ順に写します。外から使ったときの動きを保ち、機械の中の手順を分かりやすく整えましょう。':kind==='interface'?'機械は「仕分け」という名前で公開され、札を受け取った順のまま返すと約束しています。既存の利用者がこの名前と順番を使えるか確かめましょう。':'旧名「仕分け」は公開済みです。順番は約束に書かれていませんが、ある利用者は今まで通りの順に依存しています。新名「整理」を加えつつ、この利用者の旧名・順番も保ちたいです。未知の利用者が何に依存するかは、この例だけでは分かりません。';
  const showResult=r=>r.error??(r.output.length?r.output.join('・'):'札なし'),report=p.selected?p.trials.map(i=>{const task=tasks[i],old=runRefactor('interface','preserve',{...task,command:task.command??'仕分け'}),after=runRefactor(kind,p.selected,task);return `${i+1}：${task.command?task.command+'／':''}${task.input.length?task.input.join('・'):'札なし'} → 以前 ${showResult(old)}、候補 ${showResult(after)}`;}).join('。 '):'';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','使ってくれる人のことも考えながら、機械を整えたいの。')}`,goal:`候補を選び、3つの使い方で試して確かめる`,body:`<p>${explanation}</p><p>限られた例が一致しても、試していない入力や知らない利用者について安全と証明できません。</p>${p.done?`<p>3つの例を確かめました。${kind==='migration'?'旧名を残しながら新名を加えました。':'例で結果を保つ候補を選びました。'}</p><p>${report}</p><button id="refactor-restart">もう一度試す</button>`:`<p>候補を変えると試した記録は消えます。選んでから、3つの例をそれぞれ試しましょう。</p><div class="actions">${refactorChoices[kind].map(x=>`<button data-refactor-action="select:${x}" aria-pressed="${p.selected===x}">${labels[x]}</button>`).join('')}</div>${p.selected?`<p>選択：${labels[p.selected]}。</p><div class="actions">${tasks.map((t,i)=>`<button data-refactor-action="try:${i}">例${i+1}：${t.command?t.command+'／':''}${t.input.length?t.input.join('・'):'札なし'}${p.trials.includes(i)?'（確認済み）':''}</button>`).join('')}</div><p>${report||'まだ試していません。'}</p>`:''}<button data-refactor-action="check" class="primary">候補を確かめる</button>`}<p id="refactor-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'候補と使い方を確かめましょう。'}</p>${warning()}<p><button id="refactor-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"refactor-success",title:`${title}`,lesson:"リファクタリングでは、外から見える動作を保ちながら仕組みを整理します。変更前後で同じ入力を試し、同じ結果になるかを確かめました。",body:`<p>${kind==='migration'?'例の利用者に必要な旧名と順番を保ち、新名を加えました。':'試した例の使い方を保つ候補を選びました。'}</p>${dialogue('lira','機械の使い方も確かめてくれてありがとう。')}<button id="refactor-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRefactor(kind,next);if(!value){const status=app.querySelector('#refactor-status');status.textContent=p.trials.length<tasks.length?'候補を選び、3つの例をすべて試しましょう。':kind==='migration'?'旧名と新名、旧名を使う人の順番を比べましょう。':'以前と候補の名前や札の順を比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);refactorLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#refactor-status');status.textContent=action.startsWith('select:')?'候補を選びました。3つの例を試しましょう。':'例を比べました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#refactor-status');
+ if(p.done)addInlineCompletionReview(refactorDecisionReason(kind,p),status);
+ const act=action=>{
+  const next=[...history,action],value=replayRefactor(kind,next);
+  if(!value){status.textContent=refactorDecisionReason(kind,p);status.focus({preventScroll:true});return;}
+  recordQuestProgress(id,{[key]:next},value.done);
+  refactorLab(kind);
+  if(value.done)focusCompletionReview();
+  else app.querySelector('#refactor-status').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-refactor-action]').forEach(b=>b.onclick=()=>act(b.dataset.refactorAction));app.querySelector('#refactor-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();refactorLab(kind);app.querySelector('#refactor-status').focus({preventScroll:true});});app.querySelector('#refactor-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#refactor-back').onclick=()=>show('choices');
 }
 function debugLab(kind){
