@@ -352,6 +352,7 @@ import {replayBoxCollection,advanceBoxCollection,boxCollectionReason} from './en
 import {gcCases} from './garbage-collection.js';
 import {refCounts} from './reference-counting.js';
 import {replayNondeterministicGate,advanceNondeterministicGate,nondeterministicWords} from './endgame-nondeterministic-gate.js';
+import {subsetNext} from './subset-automaton.js';
 import {replayRetryEffect,advanceRetryEffect,endToEndQuestions} from './endgame-retry-effect.js';
 import {endToEndActions,endToEndCases} from './end-to-end.js';
 import {replayRopeGcd,advanceRopeGcd,ropeGcdCases} from './endgame-rope-gcd.js';
@@ -3101,7 +3102,43 @@ function nfaGateLab(kind){
  const key={one:'nfaGateOneHistory',accept:'nfaGateAcceptHistory',reject:'nfaGateRejectHistory'}[kind],id=`gate-nfagate-${kind}`,title={one:'赤い印の行き先を調べる',accept:'赤青の印を読み終える',reject:'赤青赤の印を読み終える'}[kind],history=state[key]??[],p=replayNondeterministicGate(kind,history),word=nondeterministicWords[kind],names=mask=>[1,2,4].filter(x=>mask&x).map(x=>({1:'A',2:'B',4:'C'}[x])).join('・')||'なし';
  let body='';if(!p.done){if(p.index<word.length)body=`<p>次の印：${word[p.index]==='a'?'赤':'青'}。現在の各状態から行ける先をすべて選びましょう。</p><div class="actions">${[2,4,1].map(x=>`<button data-nfagate-action="toggle:${x}" aria-pressed="${!!(p.selected&x)}">状態 ${names(x)}</button>`).join('')}</div><p>選んだ行き先：${names(p.selected)}。</p><button data-nfagate-action="check">行き先を確かめる</button>`;else body='<p>すべての印を読み終えました。行き先の候補に、門が開くCの部屋はありますか？</p><div class="actions"><button data-nfagate-action="answer:reject">門は開かない</button><button data-nfagate-action="answer:accept">門が開く</button></div>';}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','分かれた道の先を、全部見落とさずに調べよう。')}`,goal:`印を順に読み、最後の行き先で門が開くかを調べる`,body:`<p>最初はAにいます。最後にCに着くと門が開きます。印は ${word.map(x=>x==='a'?'赤':'青').join(' → ')} の順に読みます。この門では、印を一枚読むたびに一つ先へ進みます。</p><p>道の規則：Aは赤でAとB、青でAへ進めます。Bは青でCへ進め、赤では進めません。Cは赤・青とも進めません。複数の状態にいるときは、それぞれから進める先を合わせます。行ける部屋がなくなれば、次にどの印を読んでも進めません。</p><p>すべての印を読んだあと、たどり着ける部屋にCがあれば門が開きます。ほかにCへ着かない道があっても構いません。</p><p>読んだ印 ${p.index}／${word.length}。今いる状態：${names(p.mask)}。</p><p>状態の記録：${p.trace.map(names).join(' → ')}。</p>${p.done?`<p>最後の状態は ${names(p.mask)}。${p.mask&4?'Cに着く道があるので、門が開きます。':'Cに着く道がないので、門は開きません。'}</p><button id="nfagate-restart">もう一度試す</button>`:body}${p.done?'':'<button data-nfagate-action="reset">最初から</button>'}<p id="nfagate-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'各状態からの道と、最後のCを確かめましょう。'}</p>${warning()}<p><button id="nfagate-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"nfagate-success",title:`${title}`,lesson:"非決定性有限オートマトンでは、一つの入力から複数の状態に進めます。入力を読み終え、進み得る状態の集合に受理状態が含まれていれば受理します。",body:`<p>最後の状態は ${names(p.mask)}。${p.mask&4?'受理します。':'受理しません。'}</p>${dialogue('shino','分かれる道を調べてくれてありがとう！')}<button id="nfagate-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-nfagate-action]:not([data-nfagate-action="reset"])')??app.querySelector('#nfagate-status');const act=action=>{const next=advanceNondeterministicGate(kind,history,action),v=next&&replayNondeterministicGate(kind,next);if(!v){const status=app.querySelector('#nfagate-status');status.textContent=p.index<word.length?'現在のすべての状態から行ける先を確かめましょう。':'すべての印を読んだ後の状態にCがあるか確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);nfaGateLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=action==='reset'?null:app.querySelector(`[data-nfagate-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const first=()=>app.querySelector('[data-nfagate-action]:not([data-nfagate-action="reset"])')??app.querySelector('#nfagate-status');
+ const status=app.querySelector('#nfagate-status');
+ const outcome=kind==='one'?'赤い印一枚でAとBには着けますが、BからCへ行くにはさらに青い印が要ります。もう印がないため、門は開きません。':kind==='accept'?
+  '赤の後にBへ進んだ道は、青でCに着きます。Aに残る道があっても、印を全部読んだ時点でCに着く道が一つあるので門が開きます。':
+  '2枚目の青でCに着く道はありますが、最後の赤ではCから進めません。最後に行けるのはAとBなので、門は開きません。';
+ const stepReason=()=>{
+  const ink=word[p.index],color=ink==='a'?'赤':'青';
+  const routes=[1,2,4].filter(bit=>p.mask&bit).map(bit=>{
+   const destinations=subsetNext(bit,ink);
+   return destinations?`${names(bit)}から${names(destinations)}に進めます`:`${names(bit)}からは進めません`;
+  });
+  return routes.length?`${color}を読むと、${routes.join('。')}。`:'行ける部屋が残っていないので、次の印を読んでも新しく進める部屋はありません。';
+ };
+ if(p.done)addInlineCompletionReview(outcome,status);
+ const act=action=>{
+  const next=advanceNondeterministicGate(kind,history,action),value=next&&replayNondeterministicGate(kind,next);
+  if(!value){
+   if(p.index<word.length){
+    const expected=subsetNext(p.mask,word[p.index]),extra=p.selected&~expected,missing=expected&~p.selected;
+    status.textContent=`${stepReason()}${extra?`選んだ${names(extra)}にはこの印で進めません。`:''}${missing?`${names(missing)}に進める道が残っているので、候補に含めます。`:''}`;
+   }else status.textContent=outcome;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);nfaGateLab(kind);
+   if(value.done)focusCompletionReview();else{
+    const target=action==='reset'?null:app.querySelector(`[data-nfagate-action="${action}"]`);
+    (target??first()).focus({preventScroll:true});
+   }
+  };
+  if(action==='check'){
+   status.textContent='';
+   app.querySelectorAll('[data-nfagate-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:stepReason(),anchor:status,label:value.index===word.length?'門が開くか考える':'次の印へ',advance});
+   button.id='nfagate-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-nfagate-action]').forEach(b=>b.onclick=()=>act(b.dataset.nfagateAction));app.querySelector('#nfagate-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();nfaGateLab(kind);first().focus({preventScroll:true});});app.querySelector('#nfagate-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#nfagate-status').focus({preventScroll:true});});app.querySelector('#nfagate-back').onclick=()=>show('mist');
 }
 function gateAvailabilityLab(kind){
@@ -3110,14 +3147,62 @@ function gateAvailabilityLab(kind){
  const body=`<p>送信元：${kind==='distributed'?'妨害はX・Y・Z、村は別の「村」':kind==='shared'?'妨害も村も同じX':'妨害はX、村は別の「村」'}。</p>${rows('制限なし',p.unlimited)}${rows('送信元ごとの制限あり',p.limited)}${p.none<4?'<button data-availability-action="tick:none">制限なしで1刻進める</button>':p.limit<4?'<button data-availability-action="tick:limit">制限ありで1刻進める</button>':!p.done?'<p>制限ありで、4刻のうち村の依頼は何通処理されましたか？</p><div class="actions"><button data-availability-action="answer:0">0通</button><button data-availability-action="answer:1">1通</button><button data-availability-action="answer:2">2通</button><button data-availability-action="answer:4">4通</button></div>':''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('shino','知らせが多いとき、受付がどう動くか試しましょう。')}`,goal:`制限なしとありを4刻ずつ比べる`,briefing:`<p>受付が混み合うときに、村の依頼をどれだけ受け取れるか確かめます。</p><ul><li>各刻に、妨害の知らせ3通が先に届き、村の依頼1通が後に届きます。</li><li>届いた順に受付の制限を確認します。制限を通った知らせを待合に入れ、4通で満杯になったら断ります。</li><li>待合に先に入った知らせから、各刻に2通まで処理します。</li></ul><p>知らせを送り直すことはありません。</p><p>制限ありでは、送信元ごとに各刻の先着1通だけ通し、2通目以降を拒否します。制限の対象になるかは送信元だけで決めます。「村」「妨害」の区別は結果を観察するための模型上の事前ラベルで、制限が正当性を見分けているわけではありません。</p><p>送信元を共有する利用者もあり、複数送信元に分かれた負荷もあります。この固定例だけで DDoS 全般への防御や実際の性能を保証しません。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="availability-restart">もう一度試す</button>':'<button data-availability-action="reset">最初から</button>'}<p id="availability-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'到着順と、各刻の受付・処理を確かめましょう。'}</p>${warning()}<p><button id="availability-back">関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"availability-success",title:`${titles[kind]}`,lesson:"送信元ごとに一定時間内の受付数を制限すると、受け口が一つの送信元に占有されにくくなります。効果は送信元の分かれ方や、正当な依頼と送信元を共有するかで変わります。",body:`<p>制限ありでは村の依頼を${villageCount(p.limited)}通処理しました。${kind==='single'?'この模型では一つの送信元からの妨害を減らせました。':kind==='distributed'?'複数の送信元に分かれると、この制限だけでは負荷を抑えられませんでした。':'村と妨害が同じ送信元なので、村の依頼も制限されました。'}</p>${dialogue('shino','受付の動きを調べてくれてありがとう！')}<button id="availability-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-availability-action]:not(:disabled):not([data-availability-action="reset"])')??app.querySelector('#availability-status');
- const act=action=>{const next=advanceGateAvailability(kind,history,action),v=next&&replayGateAvailability(kind,next);if(!v){const status=app.querySelector('#availability-status');status.textContent='各刻に処理された村の依頼を数えて、手順を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);gateAvailabilityLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#availability-status');
+ const causal={
+  single:'村と混雑を起こす知らせを別々に数えたため、村の依頼が毎刻受け付けられ、処理枠も間に合いました。',
+  distributed:'受付の制限を通っても、待合に空きがなければ入れません。この場面では最初の村の依頼は先に入った知らせの後で処理され、次の村の依頼は待合が満杯で断られました。',
+  shared:'村とほかの知らせを同じ受付枠で数えるため、村の依頼が届いたときには受付枠が埋まっています。待合に空きがあっても村の依頼は受け付けられません。'
+ }[kind];
+ const reason=()=>{
+  const served=p.limited.events.flatMap(event=>event.processed.filter(request=>request.kind==='village').map(request=>`${event.tick}刻目の${request.name}`));
+  return `${served.length?`処理した村の依頼は${served.join('、')}の${served.length}通です。`:'4刻の間に村の依頼を処理した記録はありません。'} ${causal}`;
+ };
+ if(p.done)addInlineCompletionReview(reason(),status);
+ const act=action=>{
+  const next=advanceGateAvailability(kind,history,action),value=next&&replayGateAvailability(kind,next);
+  if(!value){
+   status.textContent=reason();status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);gateAvailabilityLab(kind);
+  if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-availability-action]').forEach(b=>b.onclick=()=>act(b.dataset.availabilityAction));app.querySelector('#availability-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();gateAvailabilityLab(kind);first().focus({preventScroll:true});});app.querySelector('#availability-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#availability-status').focus({preventScroll:true});});app.querySelector('#availability-back').onclick=()=>show('mist');
 }
 
 function gateTestsLab(kind){
  const key={outcomes:'gateTestsOutcomesHistory',lower:'gateTestsLowerHistory',both:'gateTestsBothHistory'}[kind],id=`gate-gatetests-${kind}`,title={outcomes:'通る道と止まる道を試す',lower:'1人の境界を試す',both:'二つの変更を見つける'}[kind],goal={outcomes:'元の門の両方の道を通し、変更を見逃す組合せを確かめる',lower:'仕様と変更Bの違いを見つける',both:'通る・止まるの両方を試し、変更BとCの両方を見つける'}[kind],history=state[key]??[],p=replayGateTests(kind,history),word=x=>x?'通る':'止まる';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','試験石で門の動きを確かめよう。')}`,goal:`${goal}`,briefing:`<p>仕様では人数1〜5なら通り、それ以外は止まります。元の門はこの仕様どおりです。変更Bは2〜5、変更Cは1〜6なら通ります。試験石は0・1・2・5・6人の中から3つまで選べます。</p><p>ここでの道は、元の門にある1つの人数判定の「通る」「止まる」の2結果です。両方を通っても境界の変更を見逃す場合があります。ここで確かめるのは、人数で道が分かれるこの見本だけです。ほかの門の仕掛けまで正しいとは分かりません。</p>`,body:`<div class="actions">${[0,1,2,5,6].map(n=>`<button data-gatetests-action="toggle:${n}" aria-pressed="${p.selected.includes(n)}" ${p.done?'disabled':''}>${n}人</button>`).join('')}</div><p>選んだ人数：${p.selected.join('、')||'なし'}。</p>${!p.done?'<div class="actions"><button data-gatetests-action="run">選んだ石で試す</button><button data-gatetests-action="check">目標を確かめる</button><button data-gatetests-action="reset">最初から</button></div>':''}${p.results?`<h3>試験結果</h3><ul>${p.results.rows.map(r=>`<li>${r.n}人：仕様の期待 ${word(r.original)}、元の門 ${word(r.original)}、変更B ${word(r.lower)}、変更C ${word(r.upper)}。</li>`).join('')}</ul><p>元の門：通る ${p.results.accepted?'確認':'未確認'}、止まる ${p.results.rejected?'確認':'未確認'}。仕様との差：B ${p.results.lowerCaught?'発見':'未発見'}、C ${p.results.upperCaught?'発見':'未発見'}。</p>`:''}${p.done?'<p>選んだ試験石で目標を達成しました。</p><button id="gatetests-restart">もう一度試す</button>':''}<p id="gatetests-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'人数を選んで試しましょう。'}</p>${warning()}<p><button id="gatetests-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"gatetests-success",title:`${title}`,lesson:"条件の境目に十分近いテストを選ぶと、通ってよい範囲のずれを見つけられます。通る分岐と止まる分岐を一度ずつ試しても、すべての境界を確かめたことにはなりません。分岐網羅はどの分岐を通ったかを示し、あらゆる入力で正しく動くこととは別です。",body:`<p>${goal}ことができました。</p>${dialogue('shino','試験石を選んでくれてありがとう！')}<button id="gatetests-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-gatetests-action="run"]')??app.querySelector('#gatetests-status');const act=action=>{const v=replayGateTests(kind,[...history,action]);if(!v){const status=app.querySelector('#gatetests-status');status.textContent=kind==='outcomes'&&p.results?.accepted&&p.results?.rejected&&p.results?.lowerCaught&&p.results?.upperCaught?'両方の変更を見つけました。どちらかを見逃す組合せを選び直して試しましょう。':'試験石を選んで実行し、目標に必要な結果が出たか確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);gateTestsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const target=app.querySelector(`[data-gatetests-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const first=()=>app.querySelector('[data-gatetests-action="run"]')??app.querySelector('#gatetests-status');
+ const status=app.querySelector('#gatetests-status');
+ const reasons=results=>{
+  const positive=results.rows.find(row=>row.original),negative=results.rows.find(row=>!row.original);
+  const paths=positive&&negative?`${positive.n}人で元の門を通り、${negative.n}人では止まりました。 `:'';
+  if(kind==='outcomes'){
+   const gaps=[results.lowerCaught?'':'1人を試していないため、1人を止めるようになった変更B',results.upperCaught?'':'6人を試していないため、6人を通すようになった変更C'].filter(Boolean);
+   return `${paths}${gaps.length?`${gaps.join('と、')}は見つかりませんでした。両方の道を試しても、人数の境目のずれを見落とすことがあります。`:'試験した人数には、変更BとCで通るかどうかが変わる1人と6人の両方が含まれていました。'}`;
+  }
+  return kind==='lower'?'仕様では1人でも通れますが、変更Bは2人以上しか通しません。1人を試したときだけ、選べる人数の中で変更Bとの差が現れます。':
+   `${paths}1人を試すと変更Bだけが止め、6人を試すと変更Cだけが通します。元の門と結果が変わった人数から、二つの境界の変更を見つけられます。`;
+ };
+ if(p.done)addInlineCompletionReview(reasons(p.results),status);
+ const act=action=>{
+  const next=[...history,action],value=replayGateTests(kind,next);
+  if(!value){
+   if(action.startsWith('toggle:'))status.textContent='試験石は3つまでです。新しい人数を試すには、選んだ人数を一つ外します。';
+   else if(!p.results)status.textContent=p.selected.length?'まだこの組み合わせでは門を動かしていません。試すと、どの門で通るかを比べられます。':'人数が選ばれていないため、どの門も通るか止まるかを試せません。';
+   else if(kind==='outcomes'&&p.results.lowerCaught&&p.results.upperCaught)status.textContent='1人と6人を試すと、どちらの変更も見つかります。ここでは境目を一方以上外しても、元の門の「通る」「止まる」を確かめられる組を探します。';
+   else if(kind!=='lower'&&!p.results.accepted)status.textContent='今の人数は元の門ですべて止まりました。1〜5人の中からも選ぶと、通る場合を確かめられます。';
+   else if(kind!=='lower'&&!p.results.rejected)status.textContent='今の人数は元の門ですべて通りました。0人か6人も選ぶと、元の門で止まる場合を確かめられます。';
+   else if(!p.results.lowerCaught)status.textContent='選んだ人数では変更Bと元の門は同じ結果でした。仕様では通る1人を変更Bが止めるので、1人も試します。';
+   else status.textContent='選んだ人数では変更Cと元の門は同じ結果でした。仕様では止まる6人を変更Cが通すので、6人も試します。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);gateTestsLab(kind);
+  if(value.done)focusCompletionReview();else{
+   const target=app.querySelector(`[data-gatetests-action="${action}"]`);
+   (target??first()).focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-gatetests-action]').forEach(b=>b.onclick=()=>act(b.dataset.gatetestsAction));app.querySelector('#gatetests-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();gateTestsLab(kind);app.querySelector('[data-gatetests-action="toggle:0"]').focus({preventScroll:true});});app.querySelector('#gatetests-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#gatetests-status').focus({preventScroll:true});});app.querySelector('#gatetests-back').onclick=()=>show('mist');
 }
 function sealSignatureLab(kind){
@@ -3125,7 +3210,36 @@ function sealSignatureLab(kind){
  let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='identity'?'検証の成功と、鍵が誰のものかの確認は別です。':'この模型で本文・鍵と署名の検証結果を確かめました。'}</p><button id="seal-signature-restart">もう一度試す</button>`;
  else {const message=sealSignatureMessages[task.caseId],needed=task.key==='mira'?'ミラ':'ノノ';body=`<h3>${p.scene+1}通目</h3><p>本文：「${message.text}」。${task.binding==='unverified'?'「ミラ」と書かれた鍵を提示されましたが、鍵の持ち主は未確認です。':'この場面では、名簿で鍵名と持ち主の対応が正しく確認されていると仮定します。'}</p><p>「${needed}」と書かれた鍵で検証しましょう。</p><div class="actions"><button data-seal-signature-action="key:nono" aria-pressed="${p.key==='nono'}">ノノと書かれた鍵</button><button data-seal-signature-action="key:mira" aria-pressed="${p.key==='mira'}">ミラと書かれた鍵</button><button data-seal-signature-action="verify">この鍵で検証</button></div><p>選んだ鍵：${p.key==='mira'?'ミラ':p.key==='nono'?'ノノ':'まだなし'}。検証結果：${p.verified===null?'まだなし':p.verified?'成功':'失敗'}。</p>${p.verified===null?'':kind==='identity'?'<p>ミラからの手紙と判断できますか？</p><div class="actions"><button data-seal-signature-action="answer:mira">ミラと判断できる</button><button data-seal-signature-action="answer:other">確認した鍵はノノのもの</button><button data-seal-signature-action="answer:unknown">鍵の持ち主が未確認で判断できない</button></div>':'<p>この鍵での検証結果を記録しましょう。</p><div class="actions"><button data-seal-signature-action="answer:invalid">失敗</button><button data-seal-signature-action="answer:valid">成功</button></div>'}<button data-seal-signature-action="reset">最初から試す</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','署名と鍵の関係を一緒に確かめましょう。')}`,goal:`${kind==='identity'?'検証結果と鍵の持ち主の確認を分けて考える':'2通の手紙を検証して結果を記録する'}`,briefing:`<p>デジタル署名は秘密鍵で作り、対応する公開鍵で本文と署名を検証します。この依頼の判定は、あらかじめ決められた手紙と鍵の模型で、実際の暗号計算は行いません。</p><p>検証の失敗だけでは、本文の変更・鍵の違い・署名の破損などの原因を一つに決められません。成功しても、鍵と人物の対応を別に確認しなければ本人を判断できません。</p>`,body:`${body}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="seal-signature-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'手紙と鍵、検証結果を確かめましょう。'}</p><p>この例は鍵が安全に管理されていることや、手紙の内容が正しいことを保証しません。</p>${warning()}<p><button id="seal-signature-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"seal-signature-success",title:`${title}`,lesson:"デジタル署名は対応する公開鍵で検証します。検証に通ったことに加え、その公開鍵が本当に意図した相手のものかも確かめる必要があります。",body:`<p>${summary}</p>${dialogue('shino','鍵と署名を確かめてくれてありがとう。')}<button id="seal-signature-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replaySealSignature(kind,next);if(!value){const status=app.querySelector('#seal-signature-status');status.textContent='指定された鍵と検証結果、鍵の持ち主の確認を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);sealSignatureLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#seal-signature-status').focus({preventScroll:true});};
+ const status=app.querySelector('#seal-signature-status');
+ const keyLabel=key=>key==='mira'?'ミラ':'ノノ';
+ const reasonFor=example=>{
+  const message=sealSignatureMessages[example.caseId];
+  if(example.binding==='unverified')return 'この鍵で署名の検証には通りましたが、鍵を本当にミラが持つかは確認していません。鍵の札に名前があるだけでは、送り主をミラと判断できません。';
+  if(example.caseId==='modified')return `署名を作ったときの本文は「${message.signedText}」ですが、届いた本文は「${message.text}」です。この模型では、鍵が合っても本文が変わったため検証に通りません。`;
+  if(example.caseId==='wrongkey')return '本文は署名を作ったときと同じですが、署名に対応するのはミラの鍵です。指定されたノノの鍵では検証に通りません。';
+  return `署名を作った鍵に対応する${keyLabel(example.key)}の鍵を使い、届いた本文も署名を作ったときと同じなので、検証に通ります。${example.answer==='other'?'名簿ではノノの鍵だと分かっているため、ミラの手紙とは判断できません。':''}`;
+ };
+ if(p.done)addInlineCompletionReview(reasonFor(cases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replaySealSignature(kind,next);
+  if(!value){
+   if(!p.key)status.textContent='まだ鍵を選んでいません。使う鍵が決まらなければ、署名に対応する鍵かどうかを調べられません。';
+   else if(p.verified===null)status.textContent=`${keyLabel(p.key)}と書かれた鍵は選びましたが、検証していないため、結果はまだ分かりません。`;
+   else if(p.key!==task.key)status.textContent=`試したのは${keyLabel(p.key)}と書かれた鍵です。この場面で調べるのは${keyLabel(task.key)}と書かれた鍵で、鍵を替えると結果が変わることがあります。`;
+   else status.textContent=reasonFor(task);
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);sealSignatureLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#seal-signature-status').focus({preventScroll:true});
+  };
+  if(action.startsWith('answer:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-seal-signature-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasonFor(task),anchor:status,label:'次の手紙へ',advance});
+   button.id='seal-signature-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-seal-signature-action]').forEach(b=>b.onclick=()=>act(b.dataset.sealSignatureAction));app.querySelector('#seal-signature-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();sealSignatureLab(kind);app.querySelector('#seal-signature-status').focus({preventScroll:true});});app.querySelector('#seal-signature-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#seal-signature-back').onclick=()=>show('mist');
 }
 function injectionLab(kind){
