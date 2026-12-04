@@ -340,6 +340,30 @@ test('花の分類方法を決める前に、同じ検証例での結果を読�
  assert.match(scenarios[4].conditions[0],/予測したのは11件.*本当にヴァージニカ.*全部で10件/u);
 });
 
+test('確認候補だった場面は、選んだ札か順番に応じた理由を持つ',()=>{
+ const reviewed={
+  'workshop-build-counter':5,'valley-recover-reading':7,'valley-ledger-io':4,
+  'archive-copy-tape':4,'archive-mirror-rules':4,'archive-state-elimination':4,
+  'archive-distribution-work':4,'archive-run-sorting':4,'archive-sort-work':3,
+  'valley-document-model':6,'valley-map-reduce':1,'valley-parallel-queries':6,
+  'harbor-work-span':3,'garden-bend-path':3,'garden-mirror-directions':6,
+  'observatory-pattern-summary':3,'observatory-pulse-rates':1,
+ };
+ for(const [id,number] of Object.entries(reviewed)){
+  const place=`${id} 場面${number}`,scene=newEntrances[id].scenarios[number-1];
+  assert.ok(scene.reason?.trim(),place);
+  assert.notEqual(scene.reason,scene.hint,place);
+  if(scene.mode==='sequence'){
+   assert.equal(scene.orderFeedback?.length,scene.answer.length,place);
+   assert.equal(new Set(scene.orderFeedback).size,scene.answer.length,place);
+  }
+  for(const index of scene.choices.keys()){
+   if(scene.answer.includes(index))continue;
+   assert.ok(scene.choiceFeedback?.[index]?.trim(),`${place} 選択肢${index+1}`);
+  }
+ }
+});
+
 test('四つの土地の専用設問には根拠があり、誤った札と順序を説明する',()=>{
  for(const [id,{scenarios}] of Object.entries(fourQuests)){
   for(const [index,scene] of scenarios.entries()){
