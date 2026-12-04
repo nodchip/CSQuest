@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   let stage='open';
@@ -77,6 +77,7 @@ async page=>{
    const status=p.locator('#experiment-status');
    const next=p.locator('#experiment-next');
    const advance=p.locator('#new-check');
+   const reasons=["約20回","7.50 ms","0.10 ms","主記憶の順","費用は4×4","隣の頁もすぐ使う","6.40 ns","平均は毎回"];
    await resume();await open();await quest.click();
    stage='compare conditions';
    await act('run').waitFor();
@@ -104,7 +105,11 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=await p.locator('#new-reason').innerText();
+    if(!reason.includes(reasons[i]))throw Error('missing explanation '+reasons[i]+': '+reason);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();

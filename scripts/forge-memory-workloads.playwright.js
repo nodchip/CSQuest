@@ -65,6 +65,7 @@ async page=>{
    const status=p.locator('#experiment-status');
    const next=p.locator('#experiment-next');
    const advance=p.locator('#new-check');
+   const reasons=["控えはSSD","まとまり13","2×16","最初の2回だけ","計7回ミス","4飛ばし"];
    await resume();await open();await quest.click();
    stage='compare conditions';
    await act('run').waitFor();
@@ -92,7 +93,11 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=await p.locator('#new-reason').innerText();
+    if(!reason.includes(reasons[i]))throw Error('missing explanation '+reasons[i]+': '+reason);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await click('#open-result');await click('#finish');await resume();
