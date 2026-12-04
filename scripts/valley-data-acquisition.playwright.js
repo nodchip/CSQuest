@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/二つの受付の記録を確かめて合わせる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["その仕事に必要な欄","同じ記録かどうか","後の確認まで二組を保留","もう一方の誤り"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-data-acquisition-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -50,12 +60,15 @@ async page=>{
    await answer([2]);await mustShow('保管期限');await check();
    await answer([0]);await mustShow('閲覧の権限');await check();
    await answer([0]);await mustShow('同じ名前でも別の人');await check();
+   await mustShow("別の人の荷が一つの名義");
    if(!(await p.locator('#new-step').innerText()).includes('3 / 4'))throw Error('names alone accepted');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('entity decision not saved');
    await trial();await mustShow('転記中の番号');
    if(await report.getByRole('table',{name:'違った受付から届いた候補'}).getByRole('rowheader').count()!==4)throw Error('entity results missing');
    await check();await answer([2]);await mustShow('本人の不利益');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('別人'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

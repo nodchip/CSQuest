@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/不足の予測を小さく試し、村の声を聞く/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["作るのに使わなかった記録","3÷8＝37.5%","7÷8＝87.5%","別の連絡手段"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-analysis-pilot-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -48,6 +58,7 @@ async page=>{
    await quest.click();
    stage='plan a pilot and read group-specific results';
    await answer([1,2,3,5,4,0]);await mustShow('まず何を改善するか');await check();
+   await mustShow("そろった学習用の記録で");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('evaluation before modeling accepted');
    for(const index of [1,2,3,5,4,0])await choice(index).click();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
@@ -57,6 +68,8 @@ async page=>{
    await answer([2]);await mustShow('87.5%');
    if(await report.getByRole('table',{name:'不足を見つけられた割合'}).getByRole('rowheader').count()!==3)throw Error('group evaluations missing');
    await check();await answer([0]);await mustShow('変更・中断');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('使う人'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

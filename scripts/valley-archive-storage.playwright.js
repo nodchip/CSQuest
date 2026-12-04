@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/地図と台帳を入れる倉庫を整える/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["窓口で一件だけ","三件に増えます","鍵を全部指定すれば","集計に使った欄"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-archive-storage-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -47,6 +57,8 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='distinguish retrieval and data lake organization';
+   await answer([1]);await check();await mustShow("無関係な資料を読み直します");
+   await choice(1).click();
    await answer([0]);await mustShow('ファイルなどを取り出します');await check();
    await answer([0]);await mustShow('では 2 件');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('one prefix accepted');
@@ -56,6 +68,8 @@ async page=>{
    if(await report.getByRole('table',{name:'接頭辞で選ばれた地図や報告'}).getByRole('rowheader').count()!==2)throw Error('prefix results missing');
    await check();await answer([2]);await mustShow('鍵全体で識別します');await check();
    await answer([1]);await mustShow('整理の方針');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('目録'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

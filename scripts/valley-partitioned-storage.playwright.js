@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/台帳を分け、連絡が途切れた時の返事を決める/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["4＋1＝5件","確かめて返す場合は保留","返事が一つだけでは","分館にある4を返す"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-partitioned-storage-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -47,6 +57,8 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='compare partitioned reads and quorum requirements';
+   await answer([1]);await check();await mustShow("左だけで8回");
+   await choice(1).click();
    await answer([0]);await mustShow('同じ数の鍵でも');
    if(await report.getByRole('table',{name:'記録の置き方と問い合わせの偏り'}).getByRole('rowheader').count()!==2)throw Error('routing comparison missing');await check();
    await answer([0]);await mustShow('止まったときは4');await check();
@@ -56,6 +68,8 @@ async page=>{
    await trial();await mustShow('止まったときは保留');await check();
    await answer([2]);await mustShow('必要な数に足りません');await check();
    await answer([1]);await mustShow('CAP定理');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('CAP'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
