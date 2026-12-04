@@ -348,6 +348,12 @@ test('確認候補だった場面は、選んだ札か順番に応じた理由�
   'valley-document-model':6,'valley-map-reduce':1,'valley-parallel-queries':6,
   'harbor-work-span':3,'garden-bend-path':3,'garden-mirror-directions':6,
   'observatory-pattern-summary':3,'observatory-pulse-rates':1,
+  'garden-infinite-patterns':5,'garden-trellis-recurrences':6,'garden-feast-counts':6,
+  'guide-community-notices':2,'guide-ethical-lenses':5,'guide-travel-data':2,
+  'guide-mentored-work':5,'guide-notice-review':1,'tower-internet-networks':3,
+  'tower-routing-choices':5,'guide-web-counter':5,'guide-technology-values':2,
+  'guide-river-observations':5,'archive-calculation-instruments':5,'guide-rights-exhibit':2,
+  'guide-source-review':1,'guide-release-safeguards':1,'valley-record-lifecycle':1,
  };
  for(const [id,number] of Object.entries(reviewed)){
   const place=`${id} 場面${number}`,scene=newEntrances[id].scenarios[number-1];
