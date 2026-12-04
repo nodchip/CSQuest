@@ -3380,27 +3380,34 @@ function queueLab(){
  const buttons=app.querySelector('[data-queue-action]')?.parentElement;
  buttons?.before(status);
  const focusHeading=()=>app.querySelector('#queue-heading').focus();
+ const finalReason='毎分2通が届いても、共有回線が送れるのは毎分1通です。4分で8通届き、4通が待ち列に残ります。A村専用ならA村は待たずに送れますが、B村はこの道を使えません。';
+ if(progress.done)addInlineCompletionReview(finalReason,status);
  const act=action=>{
-  const next=[...history,action];
-  const result=replayQueue(next);
+  const next=[...history,action],result=replayQueue(next);
   if(!result){
-   status.textContent=comparison?comparison.explanation:
-    progress.pending.length?`今は ${progress.pending[0]} が待ち列の先頭です。先に送りましょう。`:'今は知らせがありません。1分待って次の到着を確かめましょう。';
-   status.focus();return;
+   const id=action.startsWith('send:')?action.slice(5):null;
+   const arrives=tasks?.find(([note])=>note===id)?.[1];
+   if(comparison)status.textContent=progress.minutes<4?'4分目まで進めないと、両村が送った数の違いを比べられません。':comparison.explanation;
+   else if(progress.sent.includes(id))status.textContent=`${id}はすでに送ったので、もう一度送ると同じ知らせを二重に届けます。`;
+   else if(id&&arrives>progress.time)status.textContent=`${id}が届くのは${arrives}分です。今は${progress.time}分なので、まだ送信口にありません。`;
+   else if(progress.pending.length)status.textContent=`${progress.pending[0]}が待ち列の先頭です。${id?`${id}を先に送ると到着順が変わります。`:'待つと、すでに届いた知らせを送れる時間が空いたままになります。'}`;
+   else status.textContent='いま待ち列には知らせがないので送信できません。1分進めると、次の知らせが届いたか分かります。';
+   status.focus({preventScroll:true});return;
   }
-
-  recordQuestProgress('tower-queue-lab',{queueHistory:next},result.done);
-  queueLab();
-  if(result.done){
-   focusHeading();showAdventureModal(app.querySelector('#success-dialog'));
-  }else if(result.scene!==progress.scene||result.comparison!==progress.comparison||result.minutes===4){
-   focusHeading();
-  }else{
-   const feedback=app.querySelector('#queue-status');
-   feedback.textContent=comparison?`${result.minutes}分経過しました。`:
-    `今は${result.time}分。待ち列は${result.pending.length?result.pending.join('、'):'空'}。`;
-   feedback.focus();
-  }
+  const advance=()=>{
+   recordQuestProgress('tower-queue-lab',{queueHistory:next},result.done);queueLab();
+   if(result.done)focusCompletionReview();else if(result.scene!==progress.scene||result.comparison!==progress.comparison||result.minutes===4)focusHeading();
+   else app.querySelector('#queue-status').focus({preventScroll:true});
+  };
+  if(!result.done&&action!=='switch:tick'){
+   status.textContent='';
+   app.querySelectorAll('[data-queue-action]').forEach(button=>{button.disabled=true;});
+   const [id,wait]=(result.scene===progress.scene?result.waits:result.results.at(-1))?.at(-1)??[];
+   const reason=comparison?comparison.explanation:action==='wait'?`時刻${progress.time}分には待ち列が空なので、送信口を空けたまま次の到着を待ちます。`:
+    `先頭の${id}を時刻${progress.time}分に送ります。${progress.time-wait}分に届いたので、送信を始めるまでに${wait}分待ちました。`;
+   const button=addInlineQuestReview({reason,anchor:status,label:comparison||result.scene!==progress.scene?'次の場面へ':'次の時刻へ',advance});
+   button.id='queue-next';focusCompletionReview(button);
+  }else advance();
  };
  app.querySelectorAll('[data-queue-action]').forEach(button=>button.onclick=()=>act(button.dataset.queueAction));
  app.querySelector('#queue-restart')?.addEventListener('click',()=>{state.queueHistory=[];recordQuestProgress();queueLab();focusHeading();});
@@ -3413,29 +3420,25 @@ function nameLab(){
  const history=state.nameHistory??[];
  const progress=replayNames(history);
  const scene=nameScenes[progress.scene];
- const step=dnsTrace[progress.trace];
+ const step=scene?null:dnsTrace[progress.trace];
  const heading=scene?`${progress.scene+1}つ目：${scene.name}`:
   step?`名前帳の調べ方 ${progress.trace+1} / ${dnsTrace.length}　${step.title}`:'名前から宛先を調べました';
  const controls=options=>`<div class="actions">${options.map(([action,label])=>`<button data-name-action="${action}">${label}</button>`).join('')}</div>`;
 
  let activity;
- let feedback;
  if(scene&&progress.phase==='start'){
   const saved=progress.cache[scene.name];
   const valid=saved&&scene.time<saved.until;
   activity=`<p>今は ${scene.time} 分。${scene.goal==='cache'?'有効な控えを使い、問い合わせを減らしましょう。':'名前帳を調べ、宛先を確かめましょう。'}</p>
    <p>この名前の控え：${saved?`${saved.address}番（${saved.until}分になるまで有効。${valid?'今は有効':'期限切れ'}）`:'ありません'}</p>
    ${controls([['cache','一時控えを使う'],['lookup','名前帳を調べる']])}`;
-  feedback=scene.goal==='cache'?'控えの番号と期限を確かめましょう。':'期限切れや控えがない場合は名前帳を調べます。';
  }else if(scene){
   activity=`<h4>名前帳</h4><ul>${scene.records.map(([name,address])=>`<li>${name}：${address}番</li>`).join('')}</ul>
    <p>目的の名前に一致する番号を選びましょう。なければ「登録なし」を選びます。</p>
    ${controls([...scene.records.map(([,address])=>[`address:${address}`,`${address}番`]),['missing','登録なし']])}`;
-  feedback='名前帳で目的の名前と番号を照らし合わせ、なければ登録なしを選びましょう。';
  }else if(step){
   activity=`<p>${step.situation}</p><p>${step.question}</p>
    ${controls(Object.entries(step.options).map(([id,label])=>[`dns:${id}`,label]))}`;
-  feedback=step.feedback;
  }else{
   activity=`<p>塔の宛先：${progress.answers.map((answer,index)=>`${index+1}つ目 ${answer===null?'登録なし':`${answer}番`}`).join('、')}。</p>
    <p>書庫の窓口に名前と欲しい記録の種類を伝えました。窓口は、手元に控えがなければ担当を紹介してもらい、番地を調べて返します。</p>
@@ -3458,19 +3461,39 @@ function nameLab(){
  const actions=app.querySelector('[data-name-action]')?.parentElement;
  actions?.before(status);
  const focusHeading=()=>app.querySelector('#name-heading').focus();
+ const traceReasons=[
+  '書庫は短い書き方の番地を求めています。同じ名前でも、Aならその番地が返り、AAAAやNSを選ぶと別の種類の記録が返ります。',
+  '最初の帳面には書庫の番地がありませんが、末尾が.exampleの名前を受け持つ係は分かります。その紹介をたどれば、書庫の名前に近い範囲の帳面を開けます。',
+  '書庫の名前はarchive.csquest.example.です。csquest.example.を担当する係がその名前の記録を持つので、番地を直接尋ねられます。',
+  'もとの問い合わせはAなので192.0.2.42を返します。名前が同じでも、長い方の番地や帳面の係の紹介を返すだけでは問い合わせに答えられません。',
+  '10時00分から120秒後は10時02分ちょうどです。10時01分59秒なら控えが有効ですが、10時02分には期限に達したので、記録を持つ係に調べ直します。'
+ ];
+ if(progress.done)addInlineCompletionReview(traceReasons.at(-1),status);
  const act=action=>{
-  const next=[...history,action];
-  const result=replayNames(next);
+  const next=[...history,action],result=replayNames(next);
+  const saved=scene?progress.cache[scene.name]:null,entry=scene?.records.find(row=>row[0]===scene.name);
   if(!result){
-   status.textContent=feedback;
-   status.focus();
-   return;
+   if(step)status.textContent=traceReasons[progress.trace];
+   else if(progress.phase==='start')status.textContent=action==='cache'?saved?`今は${scene.time}分で、控えの期限${saved.until}分に達しました。${saved.address}番を使うと、名前帳が変わっていた場合に前の宛先へ送ってしまいます。`:'この名前の控えはまだありません。番号を知るには名前帳を開きます。':`控えの${saved.address}番は${saved.until}分まで使えます。今は${scene.time}分なので、再び名前帳を開かなくても番号が分かります。`;
+   else if(action==='missing')status.textContent=`名前帳に「${scene.name}」があり、右に${entry[1]}番と書かれています。`;
+   else{
+    const number=Number(action.split(':')[1]),other=scene.records.find(row=>row[1]===number);
+    status.textContent=`${number}番は「${other[0]}」の番号です。${entry?`探している「${scene.name}」は${entry[1]}番です。`:`「${scene.name}」はこの名前帳に載っていません。`}`;
+   }
+   status.focus({preventScroll:true});return;
   }
-
-  recordQuestProgress('tower-name-lab',{nameHistory:next},result.done);
-  nameLab();
-  focusHeading();
-  if(result.done)showAdventureModal(app.querySelector('#success-dialog'));
+  const advance=()=>{
+   recordQuestProgress('tower-name-lab',{nameHistory:next},result.done);nameLab();
+   if(result.done)focusCompletionReview();else focusHeading();
+  };
+  if(!result.done){
+   status.textContent='';
+   app.querySelectorAll('[data-name-action]').forEach(button=>{button.disabled=true;});
+   const reason=step?traceReasons[progress.trace]:action==='cache'?`控えの${saved.address}番は${saved.until}分まで有効で、今は${scene.time}分です。期限内なので名前帳を開き直さず使えます。`:
+    action==='lookup'?saved?`今は${scene.time}分で、${saved.until}分までの控えは期限に達しました。今の番号を知るため名前帳を調べます。`:'この名前の控えがないので、番号を載せた名前帳を開きます。':entry?`探していた「${scene.name}」と名前が同じ行には${entry[1]}番とあります。この番号を宛先に使います。`:`名前帳を端まで見ても「${scene.name}」は載っていないので、この帳面では番号が分かりません。`;
+   const button=addInlineQuestReview({reason,anchor:status,label:action==='lookup'?'名前帳を読む':'次の場面へ',advance});
+   button.id='name-next';focusCompletionReview(button);
+  }else advance();
  };
  app.querySelectorAll('[data-name-action]').forEach(button=>button.onclick=()=>act(button.dataset.nameAction));
  app.querySelector('#name-restart')?.addEventListener('click',()=>{
@@ -4971,7 +4994,46 @@ function httpLab(kind){
  const status=app.querySelector('#http-status');
  app.querySelector('#http-uri-choices')?.before(status);
  const focusHeading=()=>(app.querySelector('#http-uri-heading')??app.querySelector('#http-status')).focus();
- const act=action=>{const next=[...history,action],value=replayHttp(kind,next);if(!value){status.textContent=question?question.explanation:kind==='repair'&&!p.diagnosed?'状態と本文を登録表・目標と比べましょう。':kind==='compare'?'目標の道で二つの頼み方を両方試し、返事を比べましょう。':'目標の道と「記録を頼む」を選び、返事を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);httpLab(kind);const heading=app.querySelector('#http-uri-heading');if(heading)heading.focus();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(!heading){const status=app.querySelector('#http-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='send'?'受付からの返事を表示しました。':action==='reset'?'この場面を最初に戻しました。':'選んだ内容を表示しました。';status.focus({preventScroll:true});}};
+ const diagnose=c.fault==='missing'?'状態404は、この受付に指定の道がないことを示します。返事には「見つかりません」と書かれ、目的の丘の記録は届いていません。':
+  '状態200は要求が受け付けられたことを知らせます。届いた本文は丘の道の話で、水辺の水位の記録ではないため、本文の照合が必要です。';
+ const completedReason=kind==='compare'?'「記録を頼む」と地図の本文が届き、「添え書きだけ頼む」と状態や記録の種類は分かっても本文は届きません。読む目的によって頼み方を変えられます。':
+  c.target==='missing'?'古い記録の道はこの受付に登録されていません。状態404と「見つかりません」という本文で、その道からは記録を受け取れないと分かります。':
+   `${names[c.target]}の道を選び、本文を頼んだので「${httpRecords[c.target]}」が届きました。状態だけで判断せず、本文で目的の記録か確かめられます。`;
+ const counterexamples=[{scheme:'やり取りの方法が同じでも、書庫は別々の番地にあります。方法の名だけでは接続先を決められません。',path:'書庫の中の道を知らせても、名前の窓口はどの書庫の番地を答えるか分かりません。'},
+  {old:'前の番地は最新の返事と違います。そこへつなぐと、現在の書庫へ届かない場合があります。',rename:'新しい番地は接続先です。書庫の中で地図を探す道を番地に替えると、欲しい地図を指定できません。'},
+  {nested:'今の頁と同じ階層から進むと、先頭の「../」で一段上へ戻る意味が抜けます。',base:'今いる頁は出発点です。地図の札をたどると今の頁とは別の場所を開きます。'},
+  {path:'道だけを送ると「?」の後ろにある地図の条件を伝えられません。',fragment:'「#」の後ろは、届いた地図の中で読み手が見る場所です。注文の最初の行に書きません。'},
+  {dns:'名前の窓口は書庫の名前から番地を探します。地図の中の目印は番地を変えません。',server:'書庫は地図を送ります。送った地図でどこを表示するかは、橋の目印を持つ読み手の道具が決めます。'}];
+ if(p.done)addInlineCompletionReview(kind==='compare'?uriReview.at(-1).explanation:completedReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayHttp(kind,next);
+  if(!value){
+   if(question)status.textContent=`${counterexamples[p.uriIndex][action.slice(4)]??''} ${question.explanation}`.trim();
+   else if(kind==='repair'&&!p.diagnosed)status.textContent=diagnose;
+   else if(action==='send')status.textContent=!p.path&&!p.method?'道と頼み方の両方が空欄で、受付へ注文を出せません。':!p.path?'頼み方は決まりましたが、受付にはどの記録の道か伝わりません。':'道は決まりましたが、受付には本文か添え書きだけか伝わりません。';
+   else if(!p.response)status.textContent='まだ注文を出していないため、届いた状態や本文を確認できません。';
+   else if(p.response.path!==c.target)status.textContent=`最後に届いた返事は${names[p.response.path]}のものです。目標の${names[c.target]}とは別の道に注文を出したため、道を選び直して注文します。`;
+   else if(kind==='compare')status.textContent=`${p.seen.includes('GET')?'添え書きだけを頼む場合':'本文を頼む場合'}を、この道でまだ試していません。両方の返事があると本文が届くかを比べられます。`;
+   else status.textContent='最後に頼んだのは添え書きだけなので、記録の本文は届いていません。本文を読む場合は記録を頼みます。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);httpLab(kind);
+   if(value.done){focusCompletionReview();return;}
+   const heading=app.querySelector('#http-uri-heading');
+   if(heading){heading.focus({preventScroll:true});return;}
+   const updated=app.querySelector('#http-status');
+   if(action==='send')updated.textContent=value.response.status===404?`この受付には${httpPaths[value.response.path]}の道がないので、状態404です。`:value.response.method==='HEAD'?'道は受付に登録されているので状態200です。添え書きだけを頼んだため、本文は返りません。':`道が登録されており、本文を頼んだので「${value.response.body}」が届きました。`;
+   updated.focus({preventScroll:true});
+  };
+  if(!value.done&&(action==='check'||action.startsWith('judge:')||Boolean(question))){
+   status.textContent='';
+   app.querySelectorAll('[data-http-action]').forEach(button=>{button.disabled=true;});
+   const reason=question?question.explanation:action.startsWith('judge:')?diagnose:completedReason;
+   const button=addInlineQuestReview({reason,anchor:status,label:action.startsWith('judge:')?'注文を直す':'次の場面へ',advance});
+   button.id='http-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-http-action]').forEach(button=>button.onclick=()=>act(button.dataset.httpAction));app.querySelector('#http-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();httpLab(kind);app.querySelector('#http-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#http-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#http-back').onclick=()=>show('sky');
 }
 function depthLab(kind){
@@ -6713,7 +6775,39 @@ function layersLab(kind){
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','知らせの札を一緒に整えてくれる？')}`,goal:`${kind==='route'?'荷札を使って届け、通信の層を確かめる':`${cases.length}つの場面を確かめる`}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>内側の札は最終届け先、外側の札はこの区間の次の場所を表す模型です。中継時に外側の札を付け替えても、内側の届け先と内容はそのままです。札で包むことは暗号化ではなく、内容を秘密にはしません。</p>${reviewing?reviewContent:p.done?'<p>二つの場面を確かめました。</p>':`<h3>${p.scene+1}つ目の知らせ</h3><p>${instruction}</p>${kind==='route'?`<p>現在地：${name(task.route[p.hop])}。通った先：${p.log.length?p.log.map(name).join(' → '):'まだありません'}。</p>`:''}<p>内容：「花を届けよう」。内側の最終届け先：${name(p.inner)}。外側の次の場所：${name(p.outer)}。</p>${p.finished?`<p>${kind==='wrap'?'指定された札を包みました。':'指定された場所へ送りました。'}</p><button data-layers-action="next" class="primary">${p.scene+1===cases.length?(kind==='route'?'通信の層を確かめる':'結果をまとめる'):'次へ進む'}</button>`:controls}`}<p id="layers-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':reviewing?'':'札を選んで試しましょう。'}</p>${p.done?'<button id="layers-restart">もう一度試す</button>':''}${warning()}<p><button id="layers-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"layers-success",title:`${title}`,lesson:kind==='route'?overview:"通信のカプセル化では、届けたい内容に各層で使う情報を付けます。最終の宛先を示す情報と、区間ごとに使う宛先情報は役割が異なります。",body:`${dialogue('alto','知らせの道を整えてくれてありがとう！')}<button id="layers-finish" class="primary">結果を見る</button>`})}`:''}`});
  const reviewChoices=app.querySelector('#layers-review-choices');
  if(reviewChoices)reviewChoices.before(app.querySelector('#layers-status'));
- const act=action=>{const next=[...history,action],value=replayNetworkLayers(kind,next);if(!value){const status=app.querySelector('#layers-status');status.textContent=question?question.explanation:kind==='wrap'?'内側の最終届け先と外側の次の場所を、指定と照らして確かめましょう。':kind==='relay'?'到着した外側の札を外し、次の区間の場所を選びましょう。':'道順と外側の札を比べ、次の場所を選びましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);layersLab(kind);const heading=app.querySelector('#layers-review-heading');if(heading)heading.focus();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(!heading){const status=app.querySelector('#layers-status');status.textContent=action==='next'?'次の場面を試しましょう。':value.finished?'この場面を確かめました。':'札と現在地を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#layers-status');
+ const scene=networkLayerCases[kind][Math.min(p.scene,networkLayerCases[kind].length-1)];
+ const stageReason=kind==='wrap'?`内側の最終届け先は${name(scene.destination)}です。外側にはこの区間で先に渡す${name(scene.next)}を書きます。外側の札を替えても、内側の届け先は残ります。`:
+  kind==='relay'?`${name(scene.here)}に着くまでの札はここで役目を終えました。内側の最終届け先${name(scene.destination)}は残し、次の区間で渡す${name(scene.next)}を外側の新しい札に書きます。`:
+   `道順は${scene.route.map(name).join('から')}です。次の区間ごとに外側を付け替え、内側の${name(scene.route.at(-1))}は最後まで変えません。`;
+ const wrongReview=[{network:'道を選ぶ役は知らせを運ぶ方向を決めます。記録の頼み方や注文の書き方は決めません。',transport:'窓口番号を付けても、何の記録を頼んだかは分かりません。'},
+  {link:'次の中継所の印では、その先の村でどの窓口に渡すかを決められません。',ip:'村の番地は同じなので、番地だけではその中の窓口を選べません。'},
+  {port:'窓口番号は届け先で使います。中継所でどの区間を通るかは、届け先の番地で決まります。',path:'書庫の中の道を知っても、どの書庫に向かう知らせかは分かりません。'},
+  {get:'頼む内容は同じなので、注文札を作り直す必要はありません。',tcp:'届け先の窓口は同じなので、その番号や添え札は引き継ぎます。'},
+  {link:'包みを付けると次の相手が分かりますが、道へ流す光や電気の合図は別の役が作ります。',network:'次の区間を選んでも、その区間へ送るための光や電気の合図はまだできていません。'},
+  {http:'書庫への注文にそろえると、名前の番地を尋ねる意味が失われます。',ethernet:'電波しか使えない道具もあります。回線をそろえる方法では、今の二つの道を共通には使えません。'}];
+ if(p.done)addInlineCompletionReview(kind==='route'?layerReview.at(-1).explanation:stageReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayNetworkLayers(kind,next);
+  if(!value){
+   if(question)status.textContent=`${wrongReview[p.reviewIndex][action.slice(6)]??''} ${question.explanation}`.trim();
+   else if(kind==='wrap')status.textContent=`${p.inner!==scene.destination?`内側の最終届け先は${name(scene.destination)}です。今の${name(p.inner)}では最後に届ける場所が違います。`:`外側に${name(p.outer)}を書くと、この区間で渡す相手が違います。`} ${stageReason}`;
+   else if(kind==='relay')status.textContent=`外側の札は${name(p.outer)}です。次の区間では${name(scene.next)}に渡すので、前の札を外し、正しい相手の札に替えます。`;
+   else status.textContent=`道順では次に${name(scene.route[p.hop+1])}へ渡します。外側の${name(p.outer)}では、この区間の相手に届きません。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);layersLab(kind);
+   if(value.done)focusCompletionReview();else (app.querySelector('#layers-review-heading')??app.querySelector('#layers-status')).focus({preventScroll:true});
+  };
+  if(!value.done&&(action==='check'||action==='send'||Boolean(question))){
+   status.textContent='';
+   app.querySelectorAll('[data-layers-action]').forEach(button=>{button.disabled=true;});
+   const reason=question?question.explanation:kind==='route'?`この区間の相手は${name(scene.route[p.hop+1])}です。そこまで外側の札を使い、受け取った先でも${name(p.inner)}への知らせだと分かります。`:stageReason;
+   const button=addInlineQuestReview({reason,anchor:status,label:question?'次の場面へ':'操作を続ける',advance});
+   button.id='layers-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-layers-action]').forEach(button=>button.onclick=()=>act(button.dataset.layersAction));app.querySelector('#layers-set-inner')?.addEventListener('click',()=>act(`inner:${app.querySelector('#layers-inner').value}`));app.querySelector('#layers-set-outer')?.addEventListener('click',()=>act(`outer:${app.querySelector('#layers-outer').value}`));app.querySelector('#layers-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();layersLab(kind);app.querySelector('#layers-status').focus();});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',()=>(app.querySelector('#layers-review-heading')??app.querySelector('#layers-status')).focus());app.querySelector('#layers-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#layers-back').onclick=()=>show('sky');
 }
 function cryptoLab(kind){
@@ -6723,9 +6817,26 @@ function cryptoLab(kind){
  else if(kind==='encrypt')body=`<p>見本の知らせに鍵で封をします。別の鍵で開いたときと、封に使った鍵で開いたときの結果を比べましょう。今回は、鍵も封をするたびに添える目印も新しく用意します。同じ鍵と同じ目印の組は使い回しません。</p><p>元の知らせ：「灯りを届けて」。</p>${packet}${p.wrong?'<p>別の鍵：認証に失敗し、開けませんでした。</p>':''}${p.right?'<p>元の鍵：認証され、「灯りを届けて」を取り出しました。</p>':''}${p.done?'':!p.packet?'<button data-crypto-action="seal">知らせに封をする</button>':!p.wrong?'<button data-crypto-action="wrong">別の鍵で開く</button>':!p.right?'<button data-crypto-action="right">元の鍵で開く</button>':'<button data-crypto-action="finish" class="primary">結果を確かめる</button>'}`;
  else body=`<p>封をした知らせの最初の印を一箇所変えます。それを開くときと、印を元に戻してから開くときを、同じ鍵で比べましょう。この仕掛けでも、あらゆる書き換えを確実に見つけられるわけではありません。開けなかったときは、それだけで理由までは分かりません。</p><p>元の知らせ：「灯りを届けて」。</p>${packet}${p.modified?'<p>封をした知らせの最初の印を変えています。</p>':''}${p.changed?'<p>印を変えた知らせ：確かめられず、開けませんでした。</p>':''}${p.right?'<p>印を元に戻した知らせ：確かめられ、中身を読めました。</p>':''}${p.done?'':!p.packet?'<button data-crypto-action="seal">知らせに封をする</button>':!p.modified&&!p.changed?'<button data-crypto-action="alter">最初の印を一箇所変える</button>':p.modified&&!p.changed?'<button data-crypto-action="changed">印を変えた知らせを開く</button>':p.modified?'<button data-crypto-action="restore">印を元に戻す</button>':!p.right?'<button data-crypto-action="right">印を元に戻した知らせを開く</button>':'<button data-crypto-action="finish" class="primary">結果を確かめる</button>'}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','知らせを守る仕組みを一緒に試してくれる？')}`,goal:`${kind==='digest'?'三つの知らせから作った印を比べる':kind==='encrypt'?'2つの鍵で開く':'変更前後を確かめる'}`,briefing:`<p>これは教材用の固定された知らせです。鍵などの見本は今使っている閲覧の道具に保存されます。実際の秘密や個人情報は入力しないでください。鍵の安全な共有や相手の本人確認はこの模型では扱いません。</p>`,body:`${body}<p id="crypto-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="crypto-restart">もう一度試す</button>':''}${warning()}<p><button id="crypto-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"crypto-success",title:`${title}`,lesson:kind==='digest'?"SHA-256 は同じ入力から同じ長さのハッシュ値（摘要）を作ります。ハッシュ値は内容の変化を調べる手がかりで、値の一致だけで同一の内容や送信者を証明することはできません。":kind==='encrypt'?"共通鍵を使う AES-GCM は、本文を暗号化し、同じ鍵で復号するときに認証タグを検証します。同じ鍵と nonce の組を再利用しません。":"AES-GCM は暗号文に対応する認証タグを検証して、書き換えを検出します。認証の失敗だけで、暗号文の変更と誤った鍵などの原因を区別することはできません。",body:`${dialogue('alto','知らせを守る仕組みを試してくれてありがとう！')}<button id="crypto-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const outcome={
+  digest:'1と2は文字がすべて同じなので、同じ計算から同じ印が出ます。3は末尾の記号で入力が変わり、この試行では印も変わりました。',
+  encrypt:'元の鍵を使うと受け取った封を確かめ、本文を取り出せました。別の鍵では同じ知らせの封を確かめられず、中身は返りませんでした。',
+  integrity:'元の鍵で試しても、封をした知らせの一部を変えると照合に失敗しました。変えた部分を戻すと同じ鍵で本文を読めたので、違いは今回変えた印にあります。'
+ }[kind];
+ if(p.done)addInlineCompletionReview(outcome,app.querySelector('#crypto-status'));
  let busy=false;const act=async action=>{if(busy)return;busy=true;app.querySelectorAll('button').forEach(button=>button.disabled=true);const status=app.querySelector('#crypto-status');status.textContent='計算しています。';
   try{let recorded=action;if(action==='seal'){const packet=await makeDemoPacket();recorded=`sealed:${packet.key}:${packet.iv}:${packet.ciphertext}`;}else if(action.startsWith('digest:')){const index=Number(action.slice(7));recorded=`digest:${index}:${await demoDigest(index)}`;}else if(['wrong','right','changed'].includes(action)){const result=await openDemoPacket(p.packet,{wrong:action==='wrong',modified:action==='changed'});if(action==='right'?(!result.ok||result.text!=='灯りを届けて'):result.ok)throw Error('unexpected result');}
-   const next=[...history,recorded],value=replayCrypto(kind,next);if(!value)throw Error('invalid operation');recordQuestProgress(id,{[key]:next},value.done);cryptoLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const nextStatus=app.querySelector('#crypto-status');nextStatus.textContent='計算結果を表示しました。';nextStatus.focus({preventScroll:true});}
+   const next=[...history,recorded],value=replayCrypto(kind,next);
+   if(!value)throw Error('invalid operation');
+   recordQuestProgress(id,{[key]:next},value.done);cryptoLab(kind);
+   if(value.done)focusCompletionReview();else{
+    const feedback={wrong:'違う鍵では届いた封と照合できないため、本文は返りません。次に元の鍵で開いたときと比べましょう。',
+     changed:'元の鍵でも封の一部が変わると照合できません。変えた部分を元に戻した場合と比べましょう。',
+     right:outcome,
+     restore:'変えた部分を元に戻しました。同じ鍵で照合できれば、本文を読めます。'}[action];
+    const nextStatus=app.querySelector('#crypto-status');
+    if(feedback)nextStatus.textContent=feedback;
+    nextStatus.focus({preventScroll:true});
+   }
   }catch{cryptoLab(kind);const nextStatus=app.querySelector('#crypto-status');nextStatus.textContent='計算できませんでした。ブラウザの暗号機能を使える環境で、もう一度試してください。';nextStatus.focus();}finally{busy=false;}};
  app.querySelectorAll('[data-crypto-action]').forEach(button=>button.onclick=()=>act(button.dataset.cryptoAction));app.querySelector('#crypto-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();cryptoLab(kind);app.querySelector('#crypto-status').focus();});app.querySelector('#crypto-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#crypto-back').onclick=()=>show('sky');
 }

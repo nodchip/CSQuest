@@ -20,20 +20,20 @@ async page=>{
    const requestQuest=()=>p.getByRole('button',{name:/記録を頼んで返事を読む/});
    const compareQuest=()=>p.getByRole('button',{name:/二つの頼み方を比べる/});
    const repairQuest=()=>p.getByRole('button',{name:/返事の違いを調べ直す/});
-   const act=async a=>{await p.locator(`[data-http-action="${a}"]`).click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},seq=async xs=>{for(const a of xs)await act(a);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#http-finish').click();await p.locator('#http-back').click();await open();};
+   const advance=async()=>{if(await p.locator('#http-next').count()){await p.locator('#inline-quest-reason').waitFor();await p.keyboard.press('Enter');}};const act=async a=>{await p.locator(`[data-http-action="${a}"]`).click();await advance();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},seq=async xs=>{for(const a of xs)await act(a);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible()){await p.locator('#inline-quest-reason').waitFor();await p.locator('#open-result').click();}await p.locator('#http-finish').click();await p.locator('#http-back').click();await open();};
    const get=x=>[`path:${x}`,'method:GET','send','check'],request=[...get('river'),...get('hill'),...get('missing')];
    stage='request';await open();await requestQuest().focus();await p.keyboard.press('Enter');
    await p.locator('#http-status').waitFor();
    const firstScreen=await p.locator('body').innerText();
    if(/HTTP|\bGET\b|\bHEAD\b|URL|アドレス/.test(firstScreen))throw Error('technical wording on the request screen');
    if(!await p.getByRole('button',{name:'記録を頼む',exact:true}).isVisible())throw Error('request action lacks a plain label');await seq(['path:hill','method:GET','send','path:river','check']);if(!(await p.locator('#http-status').innerText()).includes('目標'))throw Error('wrong response accepted');await p.reload();await p.locator('#continue').click();await p.locator('#http-status').waitFor();if(!(await p.locator('body').innerText()).includes('丘の道は通れます'))throw Error('response not restored');await seq(['send','check',...get('hill'),'path:missing','method:GET','send']);if(!(await p.locator('body').innerText()).includes('状態 404'))throw Error('404 not displayed');await act('check');
-   if(!(await p.locator('#success-dialog').innerText()).includes('HTTP'))throw Error('HTTP missing from achievement lesson');
+   await p.locator('#open-result').click();if(!(await p.locator('#success-dialog').innerText()).includes('HTTP'))throw Error('HTTP missing from achievement lesson');
    await finish();if(await repairQuest().count())throw Error('advanced opened after one');
    stage='replay';await requestQuest().click();await p.locator('#http-restart').click();await seq(request);await finish();if(await repairQuest().count())throw Error('replay opened advanced');
    stage='compare';await compareQuest().click();await seq(['path:river','method:HEAD','send','check']);if(!(await p.locator('#http-status').innerText()).includes('両方'))throw Error('premature comparison accepted');await seq(['method:GET','send']);if(!(await p.locator('body').innerText()).includes('本文：送られていない'))throw Error('HEAD body absent not shown');await seq(['check','path:hill','method:GET','send','method:HEAD','send','check']);
    stage='uri';const heading=p.locator('#http-uri-heading');
    if(!(await heading.innerText()).includes('地図を預かる書庫の名前'))throw Error('URI practice did not open');
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await heading.waitFor();};
    if(width===1280){
     await p.evaluate(()=>{
      const key='csquest-workshop-journey-story-v2',saved=JSON.parse(localStorage.getItem(key));
@@ -44,7 +44,7 @@ async page=>{
    }
    await act('uri:scheme');
    if(!(await p.locator('#http-status').innerText()).includes('library.example'))throw Error('DNS host hint missing');
-   await p.locator('[data-http-action="uri:host"]').focus();await p.keyboard.press('Space');
+   await p.locator('[data-http-action="uri:host"]').focus();await p.keyboard.press('Space');await p.locator('#inline-quest-reason').waitFor();await advance();
    if(await p.evaluate(()=>document.activeElement.id)!=='http-uri-heading')throw Error('next URI heading lost focus');
    if(/URL|アドレス/.test(await p.locator('#http-uri-choices').innerText()))throw Error('technical wording in the map choices');
    await act('uri:reuse');await resume();
@@ -52,6 +52,7 @@ async page=>{
    await act('uri:resolved');await act('uri:fragment');
    if(!(await p.locator('#http-status').innerText()).includes('注文の最初の行に書きません'))throw Error('request target hint missing');
    await seq(['uri:target','uri:browser']);
+   await p.locator('#open-result').click();
    const uriLesson=await p.locator('#success-dialog').innerText();
    if(!uriLesson.includes('URL')||!uriLesson.includes('IP アドレス'))throw Error('address terminology missing from the achievement lesson');
    await p.locator('#http-finish').click();
