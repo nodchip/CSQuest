@@ -34,8 +34,11 @@ async page=>{
     if(await p.locator('#new-check').isVisible())throw Error('answer can still be submitted');
     const button=p.locator('#new-next');
     if(!await button.evaluate(element=>element===document.activeElement))throw Error('continue button did not receive focus');
-    const rect=await button.boundingBox();
-    if(!rect||rect.y<0||rect.y+rect.height>(width===390?844:800))throw Error(`continue button is outside the viewport (${word}: ${JSON.stringify(rect)})`);
+    const bounds=await p.evaluate(()=>{
+     const parts=[document.querySelector('#new-prompt'),document.querySelector('.task-choices,.task-choice-groups'),document.querySelector('.task-review:not([hidden])')];
+     return parts.map(element=>{const r=element.getBoundingClientRect();return {top:r.top,bottom:r.bottom,viewport:innerHeight};});
+    });
+    if(bounds.some(({top,bottom,viewport})=>top<-.75||bottom>viewport+.75))throw Error(`question, choices, and review are not visible together (${word}: ${JSON.stringify(bounds)})`);
     await p.keyboard.press('Enter');
    };
    const wrong=async(index,word)=>{

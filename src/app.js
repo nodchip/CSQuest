@@ -7654,6 +7654,12 @@ function showTaskReview(reason,nextAction){
  review.hidden=false;
  next.focus({preventScroll:true});
  review.scrollIntoView({block:'nearest'});
+ const prompt=app.querySelector('#new-prompt');
+ if(prompt){
+  const {top}=prompt.getBoundingClientRect(),{bottom}=review.getBoundingClientRect();
+  // Keep the question with its explanation when the whole interaction fits.
+  if(top<0&&bottom-top<=innerHeight)window.scrollBy(0,top);
+ }
 }
 
 function firstUnmetOrderRule(scenario,selection){
