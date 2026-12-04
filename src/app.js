@@ -286,7 +286,7 @@ import {dnsTrace,nameScenes,replayNames} from './endgame-names.js';
 import {queueComparison,queueComparisonCases,queueScenes,replayQueue} from './endgame-queue.js';
 import {accessCases,replayAccess} from './endgame-security.js';
 import {replayPaths} from './endgame-paths.js';
-import {queryJoinCases,replayQueryJoin} from './endgame-query-join.js';
+import {queryJoinCases,expectedRows,replayQueryJoin} from './endgame-query-join.js';
 import {tableCases,replayTables} from './endgame-tables.js';
 import {integrityCases,applyIntegrity,replayIntegrity} from './endgame-integrity.js';
 import {schedulingCases,planSchedule,replayScheduling} from './endgame-scheduling.js';
@@ -2267,7 +2267,39 @@ function ledgerDecompositionLab(kind){
   else {body+=`<p>結合結果 ${p.rows.length} 行：${format(p.rows)}。</p>`;if(!p.done)body+=`<p>元の3行と比べるとどうなりましたか？</p><div class="actions"><button data-ledgersplit-action="answer:spurious">元になかった組がある</button><button data-ledgersplit-action="answer:restored">元の3行に戻った</button></div>`;else body+=`<p>${kind==='village'?'このデータでは元の3行に戻りました。':'同じ村名で結ぶと、元になかった3つの組もできました。'}</p>`;}}
  if(p.done)body+='<button id="ledgersplit-restart">もう一度試す</button>';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','村の台帳をどう整えるか、一緒に調べましょう。')}`,goal:`${kind==='update'?'一行だけの更新で起きることを調べる':'分けた台帳を結び、元の記録と比べる'}`,body:`<p>元の台帳（注文番号・村番号・村名）：${format(ledgerRows)}。V1 と V2 は別の村ですが、どちらも「森」という同じ村名です。これは3行の固定例で、元に戻る例だけでは任意のデータでの無損失性や依存性保存は証明できません。</p>${body}<p id="ledgersplit-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'台帳の行を確かめましょう。'}</p>${warning()}<p><button id="ledgersplit-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"ledgersplit-success",title:`${title}`,lesson:"同じ村名を複数の行に書くと、一部だけを更新したときに不一致が生じます。村の情報と注文を分け、村番号で結合すると元の記録を組み立てられます。",body:`<p>${kind==='update'?'同じ V1 の村名が食い違いました。':`${p.rows.length} 行：${format(p.rows)}。`}</p>${dialogue('yuno','台帳のつながりを確かめてくれてありがとう！')}<button id="ledgersplit-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayLedgerDecomposition(kind,[...history,action]);if(!v){const status=app.querySelector('#ledgersplit-status');status.textContent=p.phase===0&&kind!=='update'?`${kind==='village'?'村番号':'村名'}が等しい行の組をすべて確かめましょう。`:'元の台帳と結果を比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);ledgerDecompositionLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action.startsWith('pair:'))app.querySelector(`[data-ledgersplit-action="${action}"]`).focus({preventScroll:true});else app.querySelector('#ledgersplit-status').focus({preventScroll:true});};
+ const status=app.querySelector('#ledgersplit-status');
+ const reason=kind==='update'?'V1の名前をO1とO2に別々に書いているため、O1だけを書き換えると、同じV1なのに「新森」と「森」の二つの名前が残ります。':kind==='village'?
+  '注文に書いた村番号は一つの村の行だけに合います。そのためO1とO2はV1、O3はV2に結ばれ、元の3行に戻ります。':
+  'V1もV2も名前は「森」です。村名で結ぶと、注文3件がそれぞれ両方の村に結ばれて6行になり、元になかった組が3行増えます。';
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayLedgerDecomposition(kind,next);
+  if(!value){
+   const expected=p.rows?.map(row=>`${row.order},${row.village}`)??[];
+   const extra=p.selected.find(pair=>!expected.includes(pair)),missing=expected.find(pair=>!p.selected.includes(pair));
+   if(p.phase===0&&extra){
+    const [order,village]=extra.split(','),original=ledgerRows.find(row=>row.order===order);
+    status.textContent=`${order}に書いてある村番号は${original.village}です。${village}とは番号が違うので、この組は作りません。`;
+   }else if(p.phase===0&&missing){
+    const [order,village]=missing.split(',');
+    status.textContent=`${order}と${village}の組が抜けています。${kind==='village'?'村番号が同じなので、一つの組になります。':'名前がどちらも「森」なので、元の注文と違う村でもこの結び方では一つの組になります。'}`;
+   }else status.textContent=reason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);ledgerDecompositionLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action.startsWith('pair:'))app.querySelector(`[data-ledgersplit-action="${action}"]`).focus({preventScroll:true});
+   else app.querySelector('#ledgersplit-status').focus({preventScroll:true});
+  };
+  if(action==='check'){
+   status.textContent='';
+   app.querySelectorAll('[data-ledgersplit-action]').forEach(button=>{button.disabled=true;});
+   const checkReason=kind==='village'?'V1の番号に合う注文はO1とO2、V2に合う注文はO3です。二つの村は名前が同じでも、番号で見分けられます。':'各注文に書いた名前は「森」です。村の表には同じ名前が2行あるので、注文1件につき2組できます。';
+   const button=addInlineQuestReview({reason:checkReason,anchor:status,label:'元の台帳と比べる',advance});
+   button.id='ledgersplit-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-ledgersplit-action]').forEach(b=>b.onclick=()=>act(b.dataset.ledgersplitAction));app.querySelector('#ledgersplit-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();ledgerDecompositionLab(kind);app.querySelector('#ledgersplit-status').focus({preventScroll:true});});app.querySelector('#ledgersplit-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#ledgersplit-status').focus({preventScroll:true});});app.querySelector('#ledgersplit-back').onclick=()=>show('valley');
 }
 function twoPhaseJourneyLab(kind){
@@ -2604,7 +2636,35 @@ function rowBalanceLab(kind){
  const body=`<p>現在の式（左から x の係数、y の係数、右辺を同じ行で変形します）：</p><ol>${rows}</ol>${p.step<plan.length?`<p>この模型の手順 ${p.step+1}／${plan.length}：${labels[plan[p.step]]} を選びましょう。</p><div class="actions">${Object.entries(labels).map(([a,label])=>`<button data-rowbalance-action="op:${a}">${label}</button>`).join('')}</div>`:!p.done?'<p>この連立方程式の実数解は何組ですか？</p><div class="actions"><button data-rowbalance-action="answer:none">ない</button><button data-rowbalance-action="answer:one">1組</button><button data-rowbalance-action="answer:many">無数にある</button></div>':''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','二つの式を整えて、値の約束を確かめましょう。')}`,goal:`式を変形し解の種類を調べる`,briefing:`<p>x と y は実数です。1行を0でない数で倍する操作と、一方の行に他方の行の倍数を足す操作では、元の連立方程式の解集合は変わりません。この依頼では指定された順に行全体を操作します。</p><p>0×x＋0×y＝1 は矛盾なので解がありません。0＝0 は新しい条件を加えませんが、それだけで必ず解が無数と決まるわけではありません。</p>`,body:`${body}${p.done?`<p>${kind==='one'?'x＝3、y＝2の1組です。':kind==='clash'?'0＝1という矛盾があり、解はありません。':'x＋y＝4だけが残り、任意の実数 t に対して x＝4−t、y＝t と表せます。例えば (0,4)、(1,3) が解で、無数にあります。'}</p><button id="rowbalance-restart">もう一度試す</button>`:'<button data-rowbalance-action="reset">最初から</button>'}<p id="rowbalance-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'行全体と右辺を確かめましょう。'}</p>${warning()}<p><button id="rowbalance-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"rowbalance-success",title:`${titles[kind]}`,lesson:"行全体を0でない数で倍したり、一方の行に他方の行の倍数を足したりしても解集合は変わりません。変形後の矛盾や自由に選べる変数から、解の種類を見分けられます。",body:`<p>${kind==='one'?'x＝3、y＝2の1組です。':kind==='clash'?'0＝1の矛盾があり、解はありません。':'任意の実数 t に対し x＝4−t、y＝t とでき、解は無数にあります。'}</p>${dialogue('yuno','式を整えてくれてありがとう！')}<button id="rowbalance-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>{const now=replayRowBalance(kind,state[key]??[]),next=plan[now.step];return (next&&app.querySelector(`[data-rowbalance-action="op:${next}"]`))??app.querySelector('[data-rowbalance-action]:not([data-rowbalance-action="reset"])')??app.querySelector('#rowbalance-status');};
- const act=action=>{const next=advanceRowBalance(kind,history,action),v=next&&replayRowBalance(kind,next);if(!v){const status=app.querySelector('#rowbalance-status');status.textContent='指定された行の操作と、残った式を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);rowBalanceLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#rowbalance-status');
+ const reasons={
+  one:['2行から1行を引くとxが消え、−2y＝−4になります。','2行の両辺を半分にすると−y＝−2になります。','2行の両辺の符号を変えると、y＝2が読み取れます。','1行から2行を引くとyが消え、x＝3が読み取れます。'],
+  clash:['2行から1行を引くとx＋y＝5になります。1行のx＋y＝4と、左側が同じになりました。','同じ左側を引き合うとxとyが消えます。右側だけが5−4で1になり、0＝1が残ります。'],
+  same:['2行の両辺を半分にすると、1行と同じx＋y＝4になります。','同じ式を引くと両辺が0になります。2行目には新しい条件がありません。']
+ };
+ const answerReason=kind==='one'?'最後の二つの行がx＝3、y＝2を別々に決めるため、別の値の組はどちらかの式に合わなくなります。':kind==='clash'?
+  '最後に残った0＝1は、xとyにどんな値を入れても成立しません。元の二つの式を同時に満たす組もありません。':
+  '0＝0の行はどの値でも成立します。残った条件はx＋y＝4だけなので、yを自由に決め、xを4−yにすれば解を作れます。';
+ if(p.done)addInlineCompletionReview(answerReason,status);
+ const act=action=>{
+  const next=advanceRowBalance(kind,history,action),value=next&&replayRowBalance(kind,next);
+  if(!value){
+   const chosen=action.slice(3),expected=plan[p.step];
+   const consequence=chosen==='half2'&&p.rows[1].some(value=>value%2!==0)?'2行には奇数があり、半分にすると小数が出ます。この模型では整数のまま進めます。':chosen==='neg2'?'符号を変えるだけでは、0になっていない係数は残ります。':chosen==='sub12'?'この操作で書き換えるのは1行目です。':chosen==='sub21'?'この操作は1行を引いて2行目を書き換えます。':'この操作では2行の数が半分になります。';
+   status.textContent=action.startsWith('op:')?`${consequence} 今回の手順は「${labels[expected]}」です。${reasons[kind][p.step]}`:answerReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);rowBalanceLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action.startsWith('op:')){
+   status.textContent='';
+   app.querySelectorAll('[data-rowbalance-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasons[kind][p.step],anchor:status,label:value.step===plan.length?'解の数を考える':'次の操作へ',advance});
+   button.id='rowbalance-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-rowbalance-action]').forEach(b=>b.onclick=()=>act(b.dataset.rowbalanceAction));app.querySelector('#rowbalance-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();rowBalanceLab(kind);first().focus({preventScroll:true});});app.querySelector('#rowbalance-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#rowbalance-status').focus({preventScroll:true});});app.querySelector('#rowbalance-back').onclick=()=>show('valley');
 }
 
@@ -2695,7 +2755,43 @@ function queryJoinLab(kind){
   else{const choices=kind==='select'?c.left.map(([name,n],i)=>({id:String(i),label:`${name}・村${n}`})):c.left.flatMap(([name,n],i)=>c.right.map(([item,m],j)=>({id:`${i}-${j}`,label:`${name}・村${n} と 荷物${j+1}：${item}・村${m}`})));body+=`<p>${kind==='select'?'条件に合う人の行をすべて選びます。':kind==='join'?'番号が等しい組をすべて選びます。':'番号が等しく、指定の村に合う組をすべて選びます。'}該当がなければ何も選ばず確かめます。もう一度押すと選択を外せます。</p><div class="actions">${(p.scene%2===0?choices.reverse():choices).map(x=>`<button data-query-action="row:${x.id}" aria-pressed="${p.selected.includes(x.id)}">${x.label}</button>`).join('')}</div><p>選択中：${p.selected.length}件。</p>`;}
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','二つの表から、届ける記録を確かめましょう。')}`,goal:`${cases.length}つの表を調べる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${explanation}</p>${body}${kind==='compose'&&p.results.length?`<p>これまでの発送札：${p.results.map((rows,i)=>`${i+1}つ目 ${rows.length?rows.map(row=>{const [a,b]=row.split('-').map(Number);return `${cases[i].left[a][0]}・${cases[i].right[b][0]}`;}).join('、'):'該当なし'}`).join(' / ')}。</p>`:''}<p id="query-join-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'表と条件を確かめましょう。'}</p>${p.done?'<button id="query-join-restart">もう一度試す</button>':`<button data-query-action="check" class="primary">確かめる</button><button data-query-action="reset">この表を最初から</button>`}${warning()}<p><button id="query-join-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"query-join-success",title:`${title}`,lesson:"表を共通する番号で組み合わせるのが結合です。必要な行を条件で選び、必要な列を取り出すことで、発送札に載せる記録を作れます。",body:`<p>結果は ${p.results.map((r,i)=>`${i+1}つ目 ${r.length}件`).join('、')} でした。</p>${dialogue('yuno','必要な記録を一緒に確かめられたわ。ありがとう！')}<button id="query-join-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayQueryJoin(kind,next);if(!value){const status=app.querySelector('#query-join-status');status.textContent=p.phase==='columns'?'発送札に必要な列は「人」と「品物」です。':'番号と条件を一つずつ比べ、該当する行や組をすべて選びましょう。一致しない場合は選びません。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);queryJoinLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#query-join-status');status.textContent=action==='check'?(value.phase==='columns'?'次は必要な列を選びます。':'次の表を調べましょう。'):action==='reset'?'この表を最初に戻しました。':'選択を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#query-join-status');
+ const matchReason=(test,rows)=>{
+  if(!rows.length)return `${test.left[0][0]}の届け先は村${test.left[0][1]}ですが、荷物は村${test.right[0][1]}に向かいます。番号が違うので発送札は0枚です。`;
+  if(kind==='select')return `${rows.map(row=>test.left[Number(row)][0]).join('と')}の届け先は指定どおり村${test.wanted}です。ほかの行の村番号は異なるため除きます。`;
+  const matches=rows.map(row=>{const [person,parcel]=row.split('-').map(Number);return `${test.left[person][0]}と荷物${parcel+1}`;});
+  return `${matches.join('、')}の組は人と荷物の村番号が一致します。${kind==='compose'?'指定の村の組だけが残り、同じ品物でも別々の荷物なら両方残します。':'同じ村へ届ける荷物が複数あれば、一致する荷物ごとに1組作ります。'}`;
+ };
+ if(p.done)addInlineCompletionReview(matchReason(cases.at(-1),p.results.at(-1)),status);
+ const rows=c?expectedRows(kind,c):[];
+ const columnsReason='発送札を読む係が必要なのは人の名前と品物です。村番号は組を作るのに使いましたが、発送札の欄には載せません。';
+ const act=action=>{
+  const next=[...history,action],value=replayQueryJoin(kind,next);
+  if(!value){
+   const extra=p.selected.find(id=>!rows.includes(id)),missing=rows.find(id=>!p.selected.includes(id));
+   if(p.phase==='columns')status.textContent=p.columns.includes('key')?`村番号は発送札の欄にありません。 ${columnsReason}`:`${p.columns.includes('name')?'品物':p.columns.includes('item')?'人':'人と品物'}の欄が足りません。 ${columnsReason}`;
+   else if(extra){
+    const [person,parcel]=extra.split('-').map(Number),[name,key]=c.left[person];
+    const target=c.right?.[parcel]?.[1];
+    status.textContent=target!==undefined&&key!==target?`${name}は村${key}、荷物${parcel+1}は村${target}に向かいます。届け先が違うので、この組を外します。`:`${name}の届け先は村${key}です。指定は村${c.wanted}なので、この行${kind==='select'?'':'の組'}を外します。`;
+   }else if(missing){
+    const [person,parcel]=missing.split('-').map(Number),[name,key]=c.left[person];
+    status.textContent=kind==='select'?`${name}も指定された村${key}に向かうので、行を選びます。`:`${name}と荷物${parcel+1}はどちらも村${key}に向かいます。この組も結果に加えます。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);queryJoinLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#query-join-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-query-action]').forEach(button=>{button.disabled=true;});
+   const label=value.phase==='columns'?'発送札の欄を選ぶ':'次の表へ';
+   const button=addInlineQuestReview({reason:p.phase==='columns'?columnsReason:matchReason(c,rows),anchor:status,label,advance});
+   button.id='query-join-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-query-action]').forEach(b=>b.onclick=()=>act(b.dataset.queryAction));app.querySelector('#query-join-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();queryJoinLab(kind);app.querySelector('#query-join-status').focus({preventScroll:true});});app.querySelector('#query-join-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#query-join-back').onclick=()=>show('valley');
 }
 function tablesLab(){
@@ -3537,7 +3633,44 @@ function transactionLab(kind){
  const key={commit:'transactionCommitHistory',rollback:'transactionRollbackHistory',isolation:'transactionIsolationHistory'}[kind],id=`valley-transaction-${kind}`,title={commit:'移動をまとめて確定する',rollback:'途中の作業を取り消す',isolation:'別の人の読み取りを確かめる'}[kind],history=state[key]??[],p=replayTransaction(kind,history),cases=transactionCases[kind],c=cases[Math.min(p.scene,cases.length-1)],pair=xs=>`村A ${xs[0]}個、村B ${xs[1]}個`,phase={idle:'開始前',begun:'作業開始',debit:'村Aを更新済み',credit:'両方を更新済み',committed:'確定済み',rolledback:'取消し済み'}[p.phase];
  const goal=kind==='commit'?`村Aから村Bへ${c.amount}個移す両方の更新を行い、確定します。`:kind==='rollback'?`村Aから${c.amount}個減らし${c.after==='credit'?'、村Bへ加えた後':'た後'}に作業が失敗したとして、取り消します。`:`村Aから村Bへ${c.amount}個移す途中と${c.finish==='commit'?'確定':'取消し'}の後に、別の人が新しく読み取ります。${c.finish==='commit'?'両方を更新して確定しましょう。':'村Aを減らした後に取り消しましょう。'}`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','二つの村の帳面を、確かめながら更新しましょう。')}`,goal:`二つの場面で${kind==='commit'?'移動を確定する':kind==='rollback'?'作業を取り消す':'読み取りを比べる'}`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>トランザクションは実行した更新を一まとまりとして確定（COMMIT）または取消し（ROLLBACK）する作業です。この模型では、確定前の変更は作業中の帳面にあり、取消しでは捨てられます。</p><p>片側の更新だけを行って確定することもできます。原子性は実行しなかった更新を自動で補いません。両村の移動が目的の場面で片側だけ確定したら、この場面を最初からやり直しましょう。</p>${kind==='isolation'?'<p>この模型では別の人は未確定の変更を読めません。「別の人が読む」たびに新しい読み取りを行います。すべてのデータベースや分離設定の振る舞いを表すものではありません。</p>':''}${p.done?'<p>二つの場面を確かめました。</p>':`<p>今回の目標：${goal}</p><p>状態：${phase}。</p><p>確定した帳面：${pair(p.committed)}。</p><p>作業中の帳面：${p.draft?pair(p.draft):'なし'}。</p>${kind==='isolation'?`<p>別の人が新しく読んだ記録：${p.reads.map(r=>`${r.phase==='debit'||r.phase==='credit'?'確定前':'作業終了後'}に ${pair(r.values)}`).join(' / ')||'まだなし'}。</p>`:''}<div class="actions"><button data-transaction-action="begin">作業を始める</button><button data-transaction-action="debit">村Aを${c.amount}個減らす</button><button data-transaction-action="credit">村Bを${c.amount}個増やす</button><button data-transaction-action="rollback">作業を取り消す</button><button data-transaction-action="commit">作業を確定する</button>${kind==='isolation'?'<button data-transaction-action="read">別の人が新しく読む</button>':''}</div><button data-transaction-action="check" class="primary">帳面を確かめる</button>`}<p id="transaction-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'帳面の状態を確かめましょう。'}</p>${p.done?'<button id="transaction-restart">もう一度試す</button>':'<button data-transaction-action="reset">この場面を最初から</button>'}${warning()}<p><button id="transaction-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"transaction-success",title:`${title}`,lesson:"トランザクションでは、実行した更新を一まとまりとして確定または取り消します。確定前の変更が他の読み手から見えるかは、分離の規則によります。",body:`${dialogue('yuno','帳面の更新を確かめられました。ありがとう！')}<button id="transaction-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayTransaction(kind,next);if(!value){const status=app.querySelector('#transaction-status');status.textContent=p.phase==='committed'?'確定された内容と目標を比べましょう。片側だけ確定した場合は、この場面を最初からやり直せます。':kind==='rollback'?'指定された段階まで作業し、取り消して確定帳面を確かめましょう。':kind==='isolation'?'作業の途中と終了後に別の人が新しく読み、指定された段階で確定または取消しをしましょう。違う段階で終えた場合は最初からやり直せます。':'作業を始め、村Aと村Bの両方を更新してから確定しましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);transactionLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#transaction-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':action==='read'?'新しい読み取りの結果を表示しました。':'帳面の状態を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#transaction-status');
+ const moved=[c.initial[0]-c.amount,c.initial[1]+c.amount];
+ const reason=kind==='commit'?`両方の更新を確定したので、帳面は${pair(moved)}になりました。村Aの減少分と村Bの増加分が同じ${c.amount}個なので、二つの村を合わせた荷物の総数は変わりません。`:
+  kind==='rollback'?`減らした分${c.after==='credit'?'と増やした分':''}は作業中の帳面だけにありました。取り消してその帳面を捨てたので、確定した帳面には元の${pair(c.initial)}が残ります。`:
+  `作業中に別の人が読めたのは、確定した帳面の${pair(c.initial)}です。${c.finish==='commit'?`確定後に読むと、二つの更新が反映されて${pair(moved)}になります。`:'取り消すと作業中の変更が捨てられるため、その後に読んでも同じ値です。'}`;
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayTransaction(kind,next);
+  if(!value){
+   const ended=p.phase==='committed'||p.phase==='rolledback';
+   if(action==='check'&&p.phase==='committed'&&p.committed[1]!==moved[1])status.textContent=`村Aだけを減らした状態を確定したので、片側の更新だけが帳面に残っています。村Bは${p.committed[1]}個のままです。やり直して村Bにも${c.amount}個を加えます。`;
+   else if(action==='check'&&kind==='rollback'&&ended)status.textContent=p.phase==='committed'?'確定した変更は作業中の帳面を捨てても戻せません。最初から試し、確定する前に取り消します。':`元の数には戻りましたが、この場面は指定された${c.after==='credit'?'両村を更新した後':'村Aだけを更新した後'}に取り消す試行です。この場面をやり直すと違いを確かめられます。`;
+   else if(action==='check'&&kind==='isolation'&&ended)status.textContent=p.phase!==(c.finish==='commit'?'committed':'rolledback')?`今回は${c.finish==='commit'?'確定':'取消し'}の後に別の人が何を読めるかを調べます。先に作業を終えたので、この場面をやり直します。`:!p.reads.some(r=>r.phase==='debit'||r.phase==='credit')?'作業中の読み取りがなかったため、確定前は何が見えたか比べられません。やり直して作業中の値も読みます。':!p.reads.some(r=>r.phase==='committed'||r.phase==='rolledback')?'作業前後を比べるには、作業を終えた後の帳面も別の人が読み取る必要があります。':'この場面は村Aだけを更新した時点で取り消します。両方を更新してから取り消した場合は、最初から試し直します。';
+   else if(action==='check')status.textContent=p.draft?`作業中の帳面が${pair(p.draft)}になっても、確定した帳面は${pair(p.committed)}のままです。この場面の条件に沿って作業を終えると、結果を比べられます。`:'作業を始めていないので、荷物は移動していません。';
+   else if(ended)status.textContent='この作業はすでに終了しています。確定した帳面を読み取るか、この場面をやり直します。';
+   else if(action==='begin')status.textContent='すでに作業中の帳面があります。この帳面を使って荷物の数を変えます。';
+   else if(p.phase==='idle')status.textContent='作業中の帳面がまだありません。作業を始めてから荷物の数を更新します。';
+   else if(action==='debit')status.textContent='村Aの分はすでに減らしました。もう一度減らすと移動する数が多くなります。';
+   else if(action==='credit')status.textContent=p.phase==='begun'?'村Aから荷物を取る前に村Bだけ増やすと、まだ移していない分まで数えてしまいます。':'村Bの分はすでに増やしました。もう一度増やすと受け取った荷物を二重に数えます。';
+   else status.textContent='作業を始めた直後は、どちらの村の数も変えていません。更新した後で、帳面がどう変わるか確かめます。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);transactionLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='read'){
+    const updated=app.querySelector('#transaction-status');
+    updated.textContent=value.draft?`別の人は確定した帳面の${pair(value.committed)}を読みました。作業中の${pair(value.draft)}はまだ見えません。`:`作業が終わった後なので、別の人は確定した帳面の${pair(value.committed)}を読みました。`;
+    updated.focus({preventScroll:true});
+   }else app.querySelector('#transaction-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-transaction-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='transaction-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-transaction-action]').forEach(button=>button.onclick=()=>act(button.dataset.transactionAction));app.querySelector('#transaction-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();transactionLab(kind);app.querySelector('#transaction-status').focus({preventScroll:true});});app.querySelector('#transaction-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#transaction-back').onclick=()=>show('valley');
 }
 function energyWindowLab(kind){
