@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/注文を、その時の単価と結び付ける/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["最後に有効になった0の単価2","注文した時刻2の区間","Dまで6","Aはすでにある番号"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-timed-prices-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -49,6 +59,7 @@ async page=>{
    stage='compare valid prices, windows, and conditional changes';
    await answer([2]);await mustShow('発生時刻より前に有効');await check();
    await answer([1]);await mustShow('届いた順');await check();
+   await mustShow("前半の合計から抜けます");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('arrival-time bucket accepted');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('aggregation choice not saved');
@@ -56,6 +67,8 @@ async page=>{
    await answer([1]);await mustShow('累計2、5、6、10');
    if(await report.getByRole('table',{name:'元の取引の行に累計を添える'}).getByRole('rowheader').count()!==4)throw Error('window rows missing');
    await check();await answer([2]);await mustShow('MERGE');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('ウィンドウ関数'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

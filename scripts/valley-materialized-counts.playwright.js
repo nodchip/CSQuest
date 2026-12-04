@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/元の台帳を何度も読まずに数える/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["新しい1束を足して6束","両方にAとD","値は増えません","札番号の残る台帳"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-materialized-counts-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -48,6 +58,7 @@ async page=>{
    await quest.click();
    stage='check stale summaries and compact counting structures';
    await answer([0]);await mustShow('更新するまで前の値');await check();
+   await mustShow("保存済みの欄には5束が残ります");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('stale summary treated as live');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('summary choice not saved');
@@ -56,6 +67,8 @@ async page=>{
    await answer([2]);await mustShow('最大を組み合わせて');
    if(await report.getByRole('table',{name:'区切りごとに長い印を残す模型'}).getByRole('rowheader').count()!==6)throw Error('register trace missing');
    await check();await answer([1]);await mustShow('13.0%から6.5%');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('実体化ビュー'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

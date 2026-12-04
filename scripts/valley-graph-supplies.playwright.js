@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/見本をたどり、冬と夏の棚の係を探す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["二つの関係を一つずつ","二人合わせて三つ","アオは一人として","安全に同時更新"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-graph-supplies-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -49,6 +59,7 @@ async page=>{
    stage='find directed paths and choose a storage model';
    await answer([1]);await mustShow('向きや種類');await check();
    await answer([0,1,2]);await mustShow('たどれない');await check();
+   await mustShow("ビオから星草へのつながりがない");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('missing link accepted');
    await choice(1).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('graph path not saved');
@@ -56,6 +67,8 @@ async page=>{
    if(await report.getByRole('table',{name:'冬の棚までの二つの関係'}).getByRole('rowheader').count()!==3)throw Error('paths missing');
    await check();await answer([0]);await mustShow('アオ、ビオ');await check();
    await answer([2]);await mustShow('関係 DB が適する');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('複数の経路'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

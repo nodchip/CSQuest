@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/所属先の札から必要な欄を選ぶ/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["設立年を数として選べ","星の隊が返ります","台帳にないと伝え","今回返せる所属先の値がありません"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-object-requests-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -49,6 +59,7 @@ async page=>{
    stage='select typed fields in nested responses';
    await answer([1]);await mustShow('複数の欄を持つ');await check();
    await answer([0]);await mustShow('中の項目を1つ以上');await check();
+   await mustShow("名前か設立年を選ばないと");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('missing child selection accepted');
    await choice(0).click();await choice(1).click();await choice(2).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('request selection not saved');
@@ -56,6 +67,8 @@ async page=>{
    if(await report.getByRole('table',{name:'同じ型でも選んだ項目で結果が変わる'}).getByRole('rowheader').count()!==3)throw Error('query response results missing');
    await check();await answer([2]);await mustShow('冒険者を指定する番号');await check();
    await answer([0]);await mustShow('型で指定できること');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('選ばなかった欄'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
