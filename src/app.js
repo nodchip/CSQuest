@@ -5464,7 +5464,57 @@ function hashLab(kind){
   body=`<h3>${p.scene+1}つ目：番号4を${p.scene===0?'空にする':'削除済みの印にする'}</h3><p>はじめの配置は棚0に7、棚1に1、棚2に4。番号7は余り1から探します。</p><p>${view}</p><p>${p.last}</p>${p.phase==='delete'?`<div class="actions"><button data-hash-action="delete:empty">番号4の棚を空にする</button><button data-hash-action="delete:mark">削除済みの印を残す</button></div>`:p.phase==='probe'?`<p>番号7の余りから順に棚を調べましょう。</p><div class="actions">${[0,1,2].map(i=>`<button data-hash-action="probe:${i}">棚${i}を調べる</button>`).join('')}</div>`:`<button data-hash-action="next" class="primary">${p.scene===0?'次の方法を試す':'結果をまとめる'}</button>`}<p id="hash-status" role="status" tabindex="-1">操作して確かめましょう。</p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','本の番号を手早く探す仕組みを一緒に調べてくれる？')}`,goal:`${total}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${total}</p><p>${intro}</p>${body}${p.done?`<p>${explanation}</p>`:''}${warning()}<p><button id="hash-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"hash-success",title:`${title}`,lesson:"ハッシュ関数は鍵から置き場所の手がかりを求めます。異なる鍵が同じ場所になる衝突があるため、衝突後も探せる規則が必要です。",body:`<p>${explanation}</p>${dialogue('aoi','番号棚を一緒に調べてくれてありがとう！')}<button id="hash-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayHash(kind,next);if(!v){const status=app.querySelector('#hash-status');status.textContent=kind==='chain'?'番号を3で割った余りと、今の目標を確かめましょう。':kind==='linear'?'余りの棚から始め、埋まっていれば次の棚へ進みましょう。':'今試す削除方法と、余りから始める探索の順序を確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},v.done);hashLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#hash-status');status.textContent=v.last||'次の場面を確かめましょう。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#hash-status');
+ const reasons={
+  chain:'番号10を3で割ると余りは1です。余りが同じ1、4、7は棚1にありますが、番号そのものは10と違うので、探していた札はありません。',
+  linear:'10は余り1から棚1、2、0の順に探します。どの棚にも10はなく、次は最初の棚1に戻るので、ここで探索を止められます。',
+  deletion:'棚2が空だと探すのを止め、棚0の7に届きません。削除済みの印があれば棚2を通れるので、7を置いた棚0まで探せます。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],v=replayHash(kind,next);
+  if(!v){
+   const selected=action.split(':').at(-1);
+   if(kind==='chain'){
+    const [,key]=chainSteps[p.scene].split(':');
+    status.textContent=`番号${key}を3で割った余りは${Number(key)%3}です。棚${selected}に置くと、この番号を探すときに開く棚と合いません。`;
+   }else if(kind==='deletion'&&p.phase==='delete'){
+    status.textContent=p.scene===0?'先に棚2を空にして、7を探したときにどこで止まるかを見ます。印は二つ目の場面で試します。':
+     '今度は棚2に削除済みの印を残します。空の棚にしたときと、7までたどれるかを比べます。';
+   }else{
+    const key=kind==='linear'?linearSteps[p.scene].key:7;
+    const expected=(key%3+p.probes)%3;
+    status.textContent=p.probes===0?
+     `番号${key}を3で割った余りは${key%3}です。棚${selected}から始めると、最初の置き場所を調べずに通り過ぎます。`:
+     `次は棚${expected}です。棚${selected}を調べると、順番で先に来る候補を飛ばしてしまいます。棚2の次は棚0です。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);hashLab(kind);
+   if(v.done)focusCompletionReview();
+   else{
+    const nextStatus=app.querySelector('#hash-status');
+    nextStatus.textContent=v.last||'次の場面を確かめましょう。';nextStatus.focus({preventScroll:true});
+   }
+  };
+  if(v.scene>p.scene&&!v.done&&kind!=='deletion'){
+   let reason;
+   if(kind==='chain'){
+    const [work,key]=chainSteps[p.scene].split(':');
+    reason=work==='put'?`番号${key}の余りは${Number(key)%3}です。余りが同じ札も棚1に並べ、探すときは札の番号で見分けます。`:
+     `棚1の札の番号を一枚ずつ照合したので、余りが同じ別の札と取り違えずに${key}を見つけられました。`;
+   }else{
+    const task=linearSteps[p.scene],slot=action.split(':')[1];
+    reason=task.op==='put'
+     ?`余りの棚${task.key%3}から順に調べ、棚${slot}で最初の空きに着きました。探すときも同じ順ならこの札に届きます。`
+     :`余りの棚${task.key%3}から順に進んだので、棚${slot}に置かれた札まで見つけられました。`;
+   }
+   app.querySelectorAll('[data-hash-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='hash-review-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-hash-action]').forEach(b=>b.onclick=()=>act(b.dataset.hashAction));app.querySelector('#hash-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();hashLab(kind);app.querySelector('#hash-status').focus();});app.querySelector('#hash-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#hash-back').onclick=()=>show('mid-archive');
 }
 function dependencyFlowLab(kind){
