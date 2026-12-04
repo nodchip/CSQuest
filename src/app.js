@@ -392,7 +392,7 @@ import {instructionCases,replayInstructions} from './endgame-instructions.js';
 import {replayBstDelete} from './endgame-bst-delete.js';
 import {switchCases,replaySwitch} from './endgame-switch.js';
 import {injectionSamples,injectionExample,replayInjection} from './endgame-injection.js';
-import {planningCases,planningActions,replayPlanning} from './endgame-planning.js';
+import {planningCases,planningActions,planningApplicable,replayPlanning} from './endgame-planning.js';
 import {crossingDepths,depthCases,replayDepth,visibilityQuestions} from './endgame-depth.js';
 import {ioSchedules,replayIo} from './endgame-io.js';
 import {parallelMapCases,replayParallelMap} from './endgame-parallel-map.js';
@@ -4229,7 +4229,34 @@ function localSearchLab(kind){
  const edges=Object.entries(c.map.edges).flatMap(([a,bs])=>bs.filter(b=>a<b).map(b=>`${name(a)}―${name(b)}`)).join('、');
  const result=p.ended?`<p>${p.place==='G'?'灯台に到着しました。':'この規則で進める未訪問の隣がなく、探索を止めました。'}</p><p>全体の値：${Object.entries(values).map(([k,v])=>`${name(k)} ${v}`).join('、')}。道：${edges}。</p><p>${p.place!=='G'?'見えていなかった場所にもっと小さい値があっても、近くの比較だけでは見つけられない場合があります。':'この場面では探索機が目標に着きました。いつも到達できる保証ではありません。'}</p><button data-local-action="next" class="primary">${p.scene+1===cases.length?'結果をまとめる':'次の場面へ'}</button>`:`<p>現在：${name(p.place)}（値 ${values[p.place]}）。通った場所：${p.visited.map(name).join(' → ')}。</p>${p.place==='G'?'<p>灯台に到着しました。「探索結果を確かめる」を押しましょう。</p>':`<p>隣の場所をすべて調べ、値を比べます。訪問済みの場所へは戻りません。</p><div class="actions">${neighbors.map(x=>`<button data-local-action="inspect:${x}">${name(x)}を調べる</button>`).join('')}</div><p>隣の値：${neighbors.map(x=>`${name(x)} ${p.inspected.includes(x)?values[x]:'未確認'}${p.visited.includes(x)?'（訪問済み）':''}`).join('、')}。</p><div class="actions">${neighbors.map(x=>`<button data-local-action="move:${x}">${name(x)}へ進む</button>`).join('')}</div>`}<button data-local-action="check" class="primary">探索結果を確かめる</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','探索機で光の値を調べて、灯台を見つけよう。')}`,goal:`二つの場面で探索機の進み方を比べる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>場所ごとの値は光の弱さを表し、探索機は小さい値を目指します。値0の灯台が目標です。値は通った道の費用ではなく、場所そのものの評価です。</p><p>まず隣をすべて調べ、未訪問の隣のうち現在より${c.equal?'小さいか同じ':'小さい'}値だけを候補にします。その中で最も小さい値へ進みます。候補がなければ止まり、灯台に着いたときも止まります。${c.equal?'同じ値への移動も許しますが、行き来を繰り返さないよう訪問済みは除きます。':'同じ値への移動はしません。'}</p><p>近くの値で進む局所探索は、場所のつながりや出発点によって結果が変わります。常に最良の場所を見つける保証はありません。</p>${p.done?'<p>二つの場面を確かめました。</p>':result}<p id="local-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'隣を調べて進み方を確かめましょう。'}</p>${p.done?'<button id="local-restart">もう一度試す</button>':'<button data-local-action="reset">この場面を最初から</button>'}${warning()}<p><button id="local-back">観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"local-success",title:`${title}`,lesson:"局所探索は現在地の近くの候補を評価し、改善できる場所へ進みます。近くに改善先がない地点で止まっても、離れた場所にさらに良い解がある場合があります。",body:`${dialogue('sena','探索機の進み方が分かったよ。ありがとう！')}<button id="local-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayLocalSearch(kind,next);if(!value){const status=app.querySelector('#local-status');status.textContent='隣をすべて調べ、未訪問で規則に合う最も小さい値を選びましょう。進める候補がなければ結果を確かめます。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);localSearchLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#local-status');status.textContent=action==='next'?'次の場面を確かめましょう。':action==='check'?'探索結果と全体の道を表示しました。':action==='reset'?'この場面を最初に戻しました。':'探索機の状態を更新しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#local-status');
+ const eligible=neighbors.filter(place=>!p.visited.includes(place)&&(c.equal?values[place]<=values[p.place]:values[place]<values[p.place]));
+ const finalReason=p.place==='G'?`通った道は ${p.visited.map(name).join(' → ')} です。値が0の灯台に着いたので、これ以上進みません。`:
+  `${name(p.place)}で調べた隣には、${c.equal?'今より小さいか同じ':'今より小さい'}値の未訪問の場所がありません。灯台の値は0でも、いまの場所から直接つながる道がないので止まります。`;
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayLocalSearch(kind,next),[,picked]=action.split(':');
+  if(!value){
+   const remaining=neighbors.filter(key=>!p.inspected.includes(key));
+   const best=eligible.reduce((choice,key)=>choice===null||values[key]<values[choice]?key:choice,null);
+   status.textContent=remaining.length?`隣の ${remaining.map(name).join('と')}をまだ調べていません。隣の値がそろってから、行き先を比べます。`:
+    picked&&p.visited.includes(picked)?`${name(picked)}はすでに通った場所です。同じ道の行き来を繰り返さないよう、未訪問の道から選びます。`:
+    best!==null?`${picked?`${name(picked)}の値は ${values[picked]} です。`:''}未訪問で進める中では、${name(best)}の ${values[best]} が最小です。まだ探索を続けられます。`:finalReason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);localSearchLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#local-status');
+    if(action==='check')current.textContent=finalReason;
+    else if(action.startsWith('move:'))current.textContent=`未訪問の隣で最も小さい値は ${values[picked]} なので、${name(picked)}に進みました。`;
+    current.focus({preventScroll:true});
+   }
+  };
+  advance();
+ };
  app.querySelectorAll('[data-local-action]').forEach(button=>button.onclick=()=>act(button.dataset.localAction));app.querySelector('#local-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();localSearchLab(kind);app.querySelector('#local-status').focus({preventScroll:true});});app.querySelector('#local-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#local-back').onclick=()=>show('observatory');
 }
 function heapLab(kind){
@@ -6916,7 +6943,32 @@ function guardianLab(kind){
  const key={first:'guardianFirstHistory',second:'guardianSecondHistory',horizon:'guardianHorizonHistory'}[kind],id=`observatory-guardian-${kind}`,title={first:'二つの道を見比べる',second:'別の組合せを調べる',horizon:'見積もりと先の結果を比べる'}[kind],history=state[key]??[],p=replayGuardianStrategy(kind,history),c=strategyTrials[kind],offset=kind==='horizon'?1:0,stage=p.step-offset,east=Math.min(...c.east),west=Math.min(...c.west),best=east>west?'東':'西';
  let prompt='',buttons='';if(!p.done){if(kind==='horizon'&&p.step===0){prompt='1手先の仮の見積もりだけで選ぶなら、どちらですか？';buttons='<button data-guardian-action="estimate:west">西を選ぶ</button><button data-guardian-action="estimate:east">東を選ぶ</button>';}else if(stage===0||stage===1){const side=stage===0?'east':'west',label=stage===0?'東':'西';prompt=`${label}の道で、守護者が選ぶ値はいくつですか？`;buttons=[...c[side]].reverse().map(x=>`<button data-guardian-action="${side}:${x}">${x}</button>`).join('');}else {prompt='両方を比べると、より大きい値を保証できるのはどちらですか？';buttons='<button data-guardian-action="choose:east">東を選ぶ</button><button data-guardian-action="choose:west">西を選ぶ</button>';}}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','守護者が選ぶ手まで考えてみよう。')}`,goal:`相手の応手を考え、保証される値が大きい道を選ぶ`,briefing:`<p>自分が東か西を選んだ後、守護者がその道の二つの結果から選びます。数は自分にとって大きいほどよく、守護者は自分の数を小さくする方を選ぶと仮定します。自分はその結果が大きい方を選びます。この3例で二つの道の保証値は同じにならず、同値の場合の選択は扱いません。</p>`,body:`<p>東の終端の結果：${c.east.join('・')}。西の終端の結果：${c.west.join('・')}。どちらも全情報が分かる決定的な2手の固定例です。</p>${kind==='horizon'?`<p>1手先の仮の見積もりは東 ${c.estimate.east}、西 ${c.estimate.west} です。これは終端の値ではありません。見積もりで選んだ後、2手先の実際の結果を調べます。</p>`:'<p>手数を制限して途中で止める場合は終端ではなく仮の見積もりを使うため、この結果と異なることがあります。</p>'}<p>${p.step>offset?`東で保証される値：${east}。`:''}${p.step>offset+1?`西で保証される値：${west}。`:''}</p>${p.done?`<p>東は ${east}、西は ${west}。${best}の道なら ${Math.max(east,west)} を保証できます。${kind==='horizon'?'仮の見積もりでは東でしたが、終端まで考えると西です。':''}</p><button id="guardian-restart">もう一度試す</button>`:`<p>${prompt}</p><div class="actions">${buttons}<button data-guardian-action="reset">最初から</button></div>`}<p id="guardian-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'自分と守護者の選び方を確かめましょう。'}</p>${warning()}<p><button id="guardian-back">天文台へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"guardian-success",title:`${title}`,lesson:"ミニマックス法では、相手はこちらの評価を下げる手を選ぶと考えます。それぞれの手の最悪の結果を比べ、その中で最も良い手を選びます。",body:`<p>東 ${east}、西 ${west}。${best}の道で ${Math.max(east,west)} を保証できます。</p>${dialogue('sena','守護者の手まで考えてくれてありがとう！')}<button id="guardian-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-guardian-action]:not([data-guardian-action="reset"])')??app.querySelector('#guardian-status');const act=action=>{const v=replayGuardianStrategy(kind,[...history,action]);if(!v){const status=app.querySelector('#guardian-status');status.textContent=kind==='horizon'&&p.step===0?'仮の見積もりは東8・西5です。大きい方を選びましょう。':stage<2?'守護者は自分の値を小さくする方を選びます。':'それぞれの道で保証される値の大きい方を選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);guardianLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-guardian-action]:not([data-guardian-action="reset"])')??app.querySelector('#guardian-status');
+ const status=app.querySelector('#guardian-status');
+ const conclusion=`守護者は東で ${east}、西で ${west} を選びます。こちらは、その二つのうち大きい ${Math.max(east,west)} を確保できる ${best} を選びます。`+
+  (kind==='horizon'?'1手先の見積もりでは東が高く見えますが、守護者が選ぶ先まで見れば西のほうが高くなります。':'');
+ if(p.done)addInlineCompletionReview(conclusion,status);
+ const act=action=>{
+  const next=[...history,action],value=replayGuardianStrategy(kind,next);
+  const [type,picked]=action.split(':');
+  const branch=stage===0?'east':'west';
+  const reason=type==='estimate'?`仮の見積もりは東が ${c.estimate.east}、西が ${c.estimate.west} です。ここで見えている値だけなら東を選びます。`:
+   stage<2?`${branch==='east'?'東':'西'}の先は ${c[branch].join(' と ')} です。守護者はこちらの値を小さくするので、二つの値のうち ${Math.min(...c[branch])} を残します。`:conclusion;
+  if(!value){
+   status.textContent=(type==='east'||type==='west'?`値 ${picked} を選びました。`:'')+reason;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);guardianLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action!=='reset'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-guardian-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:stage===1?'二つの道を比べる':'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-guardian-action]').forEach(b=>b.onclick=()=>act(b.dataset.guardianAction));app.querySelector('#guardian-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();guardianLab(kind);first().focus({preventScroll:true});});app.querySelector('#guardian-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#guardian-status').focus({preventScroll:true});});app.querySelector('#guardian-back').onclick=()=>show('observatory');
 }
 function planningLab(kind){
@@ -6928,7 +6980,58 @@ function planningLab(kind){
   body=`<p>この場面の目標：${target}。</p><p>現在地：${s.location}。棚の鍵：${s.shelf?'あり':'なし'}。手元の鍵：${s.held?'あり':'なし'}。門：${s.door?'開いている':'閉まっている'}。荷物：${s.parcel?'手元':'手元にない'}。配達：${s.delivered?'済み':'まだ'}。</p>${kind==='rules'?'<p>どれも条件を満たさない場合は「できる行動はない」を選びます。</p>':`<p>試した行動：${p.steps.length?p.steps.map(x=>labels[x]).join(' → '):'まだなし'}。条件を満たさない行動では状態は変わりません。目標に到達したら確かめます。</p>`}<div class="actions">${[...planningActions,...(kind==='rules'?['none']:[])].slice().reverse().map(a=>`<button data-planning-action="${kind==='rules'?'choose':'do'}:${a}" ${kind==='rules'?`aria-pressed="${p.answer===a}"`:''}>${labels[a]}</button>`).join('')}</div><p><button data-planning-action="check" class="primary">確かめる</button><button data-planning-action="reset">この場面を最初から</button></p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','配達人形が庭へ荷物を届けられるよう、一緒に考えよう。')}`,goal:`${cases.length}つの状態を調べる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${description}</p><p>この模型の状態と行動は決まっており、実際の計画器による探索や最短手順の保証は行いません。</p>${body}<p id="planning-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'状態と行動の条件を確かめましょう。'}</p>${warning()}<p><button id="planning-back">夢見の観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"planning-success",title:`${title}`,lesson:"計画問題では、現在の状態で各行動の前提を満たすかを調べ、その行動で変わる事実を反映します。目標を満たす状態まで、実行できる行動をつなぎます。",body:`<p>${kind==='rules'?'現在の状態でできる行動を確かめました。':'行動による状態の変化を確かめました。'}</p>${dialogue('sena','人形の行動を一緒に考えてくれてありがとう！')}<button id="planning-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayPlanning(kind,next);if(!value){const status=app.querySelector('#planning-status');status.textContent=action==='check'?'目標と現在の状態、行動の条件をもう一度確かめましょう。':'その行動の条件を満たしていません。状態は変わりません。入口・鍵・門・荷物を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);planningLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#planning-status');status.textContent=action==='check'?'次の場面を確かめましょう。':action==='reset'?'この場面を最初の状態に戻しました。':action.startsWith('choose:')?'行動を選びました。':'行動を試し、状態が変わりました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#planning-status');
+ const effects={
+  take:'棚にあった鍵が手元に移りました。入口にいるので、その鍵を使って閉じた門を開けます。',
+  open:'手元の鍵を使い、閉じた門が開きました。門を通って庭へ進めます。',
+  pass:'門が開いていたので、入口から庭へ移れました。荷物が手元にあれば、ここで渡せます。',
+  deliver:'庭に着いた時点で荷物を持っていたので、荷物を渡して配達を終えられます。',
+  none:'配達が終わって庭にいるので、入口の棚や門は扱えません。手元に荷物がなく、もう一度届けることもできません。',
+ };
+ const applicable={
+  take:'入口にいて、棚の鍵をまだ持っていないので、棚から鍵を取れます。',
+  open:'入口にいて、手元に鍵があるので、閉まっている門を開けられます。',
+  pass:'入口にいて、門が開いているので、庭へ通れます。',
+  deliver:'庭にいて、手元に荷物があるので、ここで届けられます。',
+  none:effects.none,
+ };
+ const blocked=(state,action)=>{
+  if(action==='none')return `今できる行動があります。${applicable[planningActions.find(key=>planningApplicable(state,key))]}`;
+  if(action==='deliver')return state.location!=='庭'?'いまは入口にいます。荷物は庭で渡すので、門を通ってから届けます。':'手元に荷物がありません。配達を終えた荷物をもう一度渡すことはできません。';
+  if(state.location!=='入口')return 'いまは庭にいます。この行動には入口にいる必要があります。';
+  if(action==='take')return '棚に鍵がないか、手元にすでに鍵があります。棚から新しく鍵を取れるのは、鍵が棚にあるときです。';
+  if(action==='pass')return '門が閉じているので通れません。手元の鍵で先に門を開けます。';
+  return state.door?'門はすでに開いています。開いた門を使って庭へ進めます。':'手元に鍵がありません。棚に鍵があれば、先に取る必要があります。';
+ };
+ const checked=result=>kind==='rules'?applicable[result.answer]:
+  result.state.delivered?effects.deliver:result.state.location==='庭'?effects.pass:effects.open;
+ if(p.done)addInlineCompletionReview(checked(p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayPlanning(kind,next);
+  const step=action.split(':')[1];
+  if(!value){
+   status.textContent=action.startsWith('do:')?blocked(s,step):
+    kind==='rules'?(p.answer?blocked(s,p.answer):'行動をまだ選んでいません。現在地や手元の鍵、門を見て一つ選びます。'):
+    c.goal==='door'?'門はまだ閉まっています。手元に鍵を用意し、入口にいるうちに門を開けます。':
+    s.location==='入口'?'人形は入口にいます。庭へ行くには、門を開いて通ります。':'人形は庭に着きましたが、まだ手元に荷物があります。ここで荷物を渡します。';
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);planningLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#planning-status');
+    if(action.startsWith('do:'))current.textContent=effects[step];
+    current.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-planning-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:checked(value.results.at(-1)),anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-planning-action]').forEach(b=>b.onclick=()=>act(b.dataset.planningAction));app.querySelector('#planning-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();planningLab(kind);app.querySelector('#planning-status').focus({preventScroll:true});});app.querySelector('#planning-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#planning-back').onclick=()=>show('observatory');
 }
 function agentLab(kind){
@@ -6938,7 +7041,44 @@ function agentLab(kind){
  else if(kind==='observe')body=`${intro}<p>雲の観測だけでは、晴れと雨のどちらか決まりません。この模型では雲を見た後、追加の観測器を使うと天気を確実に区別でき、観測中に天気は変わらないとします。追加観測の時間や費用は扱いません。実際の観測器は誤る場合もあります。</p><p>晴れなら屋外の近道、雨なら屋根下の道を選びましょう。二つの場面で試します。</p>${p.done?'<p>同じ雲から始まる二つの場面で道を選びました。</p>':`<p>進み具合：${p.scene} / ${weatherCases.length}。</p><p>人形の観測：${p.cloud?'雲が見えます':'まだ見ていません'}。追加観測：${p.sensor?weather(weatherCases[p.scene]):'まだありません'}。</p><div class="actions"><button data-agent-action="cloud">雲を見る</button><button data-agent-action="sensor" ${p.cloud?'':'disabled'}>追加の観測器を使う</button><button data-agent-action="choose:shelter">屋根下の道を選ぶ</button><button data-agent-action="choose:outside">屋外の近道を選ぶ</button></div>`}`;
  else {const task=riskCases[Math.min(p.scene,riskCases.length-1)];body=`${intro}<p>この模型の目的は、道にかかる損失の平均を小さくすることです。屋外の近道の損失は晴れなら0、雨なら10。屋根下の道は天気に関係なく3です。雨の確率は既知とし、各回で同じ確率・損失が続くと仮定します。</p><p>屋外の期待損失は、晴れと雨の損失をそれぞれの確率で重み付けして足します。屋根下は常に3です。平均の比較であり、一回ごとに雨を避けられる保証ではありません。</p>${p.done?'<p>雨20％なら屋外の期待損失は2で、屋根下の3より小さいです。雨50％なら屋外は5で、屋根下の3のほうが小さくなります。</p>':`<p>進み具合：${p.scene} / ${riskCases.length}。雨の確率：${task.rain}％、晴れの確率：${100-task.rain}％。</p><p>屋外は 0 × 晴れの確率 ＋ 10 × 雨の確率。どちらの期待損失が小さいでしょうか。</p><div class="actions">${(p.scene===0?['shelter','outside']:['outside','shelter']).map(x=>`<button data-agent-action="choose:${x}">${path(x)}</button>`).join('')}</div>`}`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','案内人形が旅人を助けられるよう、一緒に確かめよう。')}`,goal:`${kind==='rule'?'天気に合う二つの規則を試す':kind==='observe'?'二つの場面で観測して道を選ぶ':'二つの雨の見込みで道を比べる'}`,body:`${body}<p id="agent-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="agent-restart">もう一度試す</button>':`${kind==='rule'?'<button data-agent-action="check" class="primary">規則を確かめる</button>':''}<button data-agent-action="reset">この場面を最初から</button>`}${warning()}<p><button id="agent-back">夢見の観測所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"agent-success",title:`${title}`,lesson:"エージェントは観測した情報を使って行動を選びます。観測に不確かさがあるときは、起こり得る結果とその見込みを組み合わせて選択肢を比べられます。",body:`${dialogue('sena','人形の案内を一緒に確かめられたよ。ありがとう！')}<button id="agent-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayAgent(kind,next);if(!value){const status=app.querySelector('#agent-status');status.textContent=kind==='rule'?'晴れは屋外、雨は屋根下を設定し、それぞれ試してみましょう。':kind==='observe'?(p.sensor?'追加観測の天気と、晴れ・雨それぞれの道を確かめましょう。':'雲だけでは天気を決められません。追加観測を使ってみましょう。'):`屋外の期待損失は ${riskCases[p.scene].outside}、屋根下は3です。小さいほうを選びましょう。`;status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);agentLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#agent-status');status.textContent=action.startsWith('test:')?`${weather(action.split(':')[1])}の案内を試しました。`:action==='cloud'?'雲だけでは晴れと雨を区別できません。':action==='sensor'?`追加観測は${weather(weatherCases[value.scene])}です。`:action.startsWith('choose:')?'次の場面を確かめましょう。':action==='reset'?'この場面を最初に戻しました。':'規則を設定しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#agent-status');
+ const ruleReason='晴れでは屋外の近道を、雨では屋根下の道を選ぶ規則にしました。それぞれを試して、同じ人形でも観測した天気によって選ぶ道が変わることを確認できました。';
+ const observeReason=when=>when==='sun'?'追加観測で晴れだと分かりました。雨を避ける必要がないので、この模型の晴れの規則に従って屋外の近道を選びます。':
+  '追加観測で雨だと分かりました。屋外を通ると雨に当たるので、この模型の雨の規則に従って屋根下の道を選びます。';
+ const riskReason=task=>`雨が ${task.rain}％なので、屋外の損失の平均は 0 × ${100-task.rain}％ + 10 × ${task.rain}％ = ${task.outside} です。屋根下はいつも3なので、平均が小さい ${path(task.answer)} を選びます。`;
+ if(p.done)addInlineCompletionReview(kind==='rule'?ruleReason:kind==='observe'?observeReason(weatherCases.at(-1)):riskReason(riskCases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayAgent(kind,next);
+  const chosen=action.split(':')[1];
+  if(!value){
+   if(kind==='rule'){
+    const expected={sun:'outside',rain:'shelter'};
+    const wrong=weatherCases.find(w=>p.rules[w]!==expected[w]),missing=weatherCases.find(w=>!p.trials[w]);
+    status.textContent=wrong?`${weather(wrong)}の案内は${p.rules[wrong]?`「${path(p.rules[wrong])}」`:'未設定'}です。${observeReason(wrong).split('。').slice(1).join('。')}`:
+     `${weather(missing)}の道をまだ試していません。設定を変えると前の試行が消えるので、今の設定のまま両方を試します。`;
+   }else if(kind==='observe')status.textContent=p.sensor?`「${path(chosen)}」を選びました。${observeReason(weatherCases[p.scene])}`:
+    '雲だけでは晴れと雨を区別できません。雲を見た後、追加の観測器を使うとどちらか分かります。';
+   else status.textContent=`「${path(chosen)}」を選びました。${riskReason(riskCases[p.scene])}`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);agentLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#agent-status');
+    if(action==='sensor')current.textContent=`追加観測は${weather(weatherCases[value.scene])}です。`;
+    if(action.startsWith('test:'))current.textContent=`${weather(chosen)}では、設定どおり「${path(value.trials[chosen])}」へ向かいました。`;
+    current.focus({preventScroll:true});
+   }
+  };
+  if(action.startsWith('choose:')&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-agent-action]').forEach(button=>button.disabled=true);
+   const reason=kind==='observe'?observeReason(weatherCases[p.scene]):riskReason(riskCases[p.scene]);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-agent-action]').forEach(button=>button.onclick=()=>act(button.dataset.agentAction));app.querySelector('#agent-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();agentLab(kind);app.querySelector('#agent-status').focus({preventScroll:true});});app.querySelector('#agent-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#agent-back').onclick=()=>show('observatory');
 }
 function modelingLab(kind){
@@ -10006,7 +10146,39 @@ function conflictLab(){
  else body='<p>古い版での保存を拒否し、下書きを残しました。現在の版を読んだうえで、自分の変更を明示的に加え直し、二人の変更を残しました。この模型では比較と更新を一体に行い、その間に第三者の変更はない前提です。</p><p>同じ項目を二人が違う値にした場合、どちらを残すかは自動的には決められません。読み直した後に別の変更があれば再び衝突することもあります。版による編集の競合検出と、再送時の番号による重複排除は別の役割です。</p>';
  const summaries=p.results.map(r=>`${r.first}が先：版${r.server.version}、風 ${r.server.wind}、空 ${r.server.sky}。`);
  app.innerHTML=questActivityLayout({title:`二人の観測帳を合わせる`,speech:`${dialogue('sena','二人が別の場所から同じ観測帳を直したんだ。互いの変更を残せるように確かめよう。')}`,goal:`二つの保存順で、二人の変更を残す`,body:`<p>進み具合：${p.scene} / 2</p><p id="conflict-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'版と下書きを確かめましょう。'}</p>${summaries.length?`<h3>これまでの結果</h3><ul>${summaries.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${body}${p.done?'<button id="conflict-restart">もう一度試す</button>':''}${warning()}<p><button id="conflict-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"conflict-success",title:`二人の観測帳を合わせる`,lesson:"複数の人が同じ元の版から変更すると、後で保存した内容が先の変更を消すことがあります。作業内容を照合して変更を統合すると、その上書きを防げます。",body:`<p>二つの順番で、風は西、空は曇りになりました。</p>${dialogue('sena','二人の観測を残せたよ。ありがとう！')}${dialogue('nono','新しい記録を見てから変更を加え直すんだね。')}<button id="conflict-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayConflict(next);if(!value){const status=app.querySelector('#conflict-status');status.textContent='今の目標と、受付の版・下書きの元の版を確かめましょう。';status.focus();return;}recordQuestProgress('observatory-conflict',{conflictHistory:next},value.done);conflictLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#conflict-status');status.textContent=action==='check'?'二人の変更を確かめました。次の順番を試しましょう。':value.state.last+'。';status.focus();}};
+ const status=app.querySelector('#conflict-status');
+ const summary='最初に保存した人の変更を含む版を読み直し、その上に後の人の変更を加えました。元の版と受付の版が一致したので上書きでき、風は西、空は曇りになりました。';
+ if(p.done)addInlineCompletionReview(summary,status);
+ const act=action=>{
+  const next=[...history,action],value=replayConflict(next);
+  const [type,who]=action.split(':'),other=task.first==='A'?'B':'A';
+  if(!value){
+   const expected=[`まず ${task.first} の下書きを保存し、受付を版2にします。`,`次は ${other} の版1の下書きを送ると、受付の版2との違いを試せます。`,
+    `いまの受付は版 ${s.server.version} です。${other} がこれを読み直すと、先に保存された変更を使えます。`,
+    `${other} は版 ${s.fresh?.version} を読みました。先の人の変更を残したまま、自分の変更を加え直します。`,
+    `${other} の下書きと受付はどちらも版 ${s.server.version} が元なので、この下書きを保存します。`,
+    '風の変更と空の変更を両方とも保存できました。二つの値が残っているかを確かめます。'][s.step];
+   const detail=type==='send'?`${who} の下書きの元は版 ${s.drafts[who].base}、受付は版 ${s.server.version} です。`:
+    type==='merge'&&!s.fresh?'受付の現在の版を読んでいないため、先に保存された変更を引き継げません。':'';
+   status.textContent=detail+expected;
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress('observatory-conflict',{conflictHistory:next},value.done);conflictLab();
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#conflict-status');
+    current.textContent=s.step===1?`${other} の元は版 ${s.drafts[other].base}、受付は版 ${s.server.version} でした。保存しなかったので、${task.first} の変更も ${other} の下書きも残ります。`:`${value.state.last}。`;
+    current.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-conflict]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:summary,anchor:status,label:'次の順番を試す',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-conflict]').forEach(b=>b.onclick=()=>act(b.dataset.conflict));app.querySelector('#conflict-restart')?.addEventListener('click',()=>{state.conflictHistory=[];recordQuestProgress();conflictLab();app.querySelector('#conflict-status').focus();});app.querySelector('#conflict-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#conflict-back').onclick=()=>show('observatory');
 }
 function mobileLab(offline){
@@ -10021,7 +10193,51 @@ function mobileLab(offline){
  }
  const progress=offline?p.stage:p.scene,total=offline?6:layerCases.length;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena',offline?'旅先で観測した記録を、通信できないときも大切にしたいな。':'旅の観測帳から記録を届ける仕組みを一緒に確かめよう。')}`,goal:`${offline?'二つの観測を預かり、受領を確かめる':'三つの要求と返事を届ける'}`,body:`<p>進み具合：${progress} / ${total}</p><p id="mobile-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'今の状態を見て選びましょう。'}</p>${body}${p.done?'<button id="mobile-restart">もう一度試す</button>':''}${warning()}<p><button id="mobile-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"mobile-success",title:`${title}`,lesson:"ネットワークが使えない間は、未送信の記録を端末に保持できます。接続が戻って送った後も、相手による受領を確かめてから未送信の扱いを終えます。",body:`<p>${offline?'AとBの受領を確認し、受付には別々に1件ずつ記録されました。':`保存できなかったと端末へ伝わり、記録庫は${p.results.at(-1).stored}のままです。`}</p>${dialogue('sena','観測の記録を一緒に確かめてくれてありがとう！')}${dialogue('nono','知らせがどこまで届いたか考えることも大切だね。')}<button id="mobile-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=offline?replayOffline(next):replayLayers(next);if(!value){const status=app.querySelector('#mobile-status');status.textContent=offline?p.stage===1?'圏外では送れません。端末に残して通信の回復を待ちましょう。':p.stage===3?'返事がなく結果は未確認です。同じ番号のまま再送できます。':'通信、受領未確認の棚、受領の状態を確かめましょう。':'端末と記録庫は受付を通じてやり取りします。目的と今の位置を確かめましょう。';status.focus();return;}recordQuestProgress(place,{[key]:next},value.done);mobileLab(offline);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#mobile-status');if(offline)status.textContent=value.last+'。';else if(value.scene!==p.scene){const r=value.results.at(-1);status.textContent=r.response==='failed'?'受付から端末に、保存できなかったと伝わりました。':r.response==='saved'?'受付から端末に、保存できたと伝わりました。':`受付から端末に、${r.stored}と伝わりました。`;}else status.textContent='知らせを進めました。次の行き先を確かめましょう。';status.focus();}};
+ const status=app.querySelector('#mobile-status');
+ const offlineReason='観測Aは返事だけが失われました。同じ番号で送り直すと受付は二重に記録せず、端末は返事を確認して棚から出せます。観測Bは値が同じ7でも番号が違うので、別の1件です。';
+ const layerReason=result=>result.response==='failed'?
+  `受付が記録庫に届かなかったので、値は ${result.stored} のままです。端末には保存できなかったことを返します。`:
+  result.response==='saved'?`受付から保存を頼んだ結果、記録庫の値は ${result.stored} に変わりました。受付を通って端末に保存の返事が戻ります。`:
+   `読み取りでは、記録庫の値 ${result.stored} を変えずに取得しました。端末は受付が戻した値を受け取ります。`;
+ if(p.done)addInlineCompletionReview(offline?offlineReason:layerReason(p.results.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=offline?replayOffline(next):replayLayers(next),task=layerCases[p.scene];
+  if(!value){
+   if(offline){
+    const notes=['Aはまだ端末の棚にありません。圏外でも、端末に置いておけば通信が戻った後で送れます。',
+     '圏外では受付に送れません。端末の棚にAを残し、通信が回復するまで待ちます。',
+     '通信が回復しました。Aはまだ端末の棚にあるので、初めて受付へ送ります。',
+     'Aを受付が記録したか、端末にはまだ分かりません。棚から消すと、届いていなかった場合に送り直せなくなります。同じ番号でAを再送します。',
+     'Aの受領は確認済みです。BはAと同じ値でも別の観測なので、別の番号を付けて端末に預かります。',
+     'Bが端末の棚にあり、受領はまだ確認できていません。AではなくBを送ります。'];
+    status.textContent=notes[p.stage];
+   }else{
+    const steps=[task.operation==='save'?'今回は値を変えるので「保存」を頼みます。「読み取り」では元の値のままです。':'今回は値を知りたいので「読み取り」を頼みます。「保存」では値を変えるよう求めてしまいます。',
+     '端末の要求を受け取るのは受付です。端末から記録庫に直接送ると、受付の処理を通りません。',
+     '受付は要求を記録庫へ送ります。この時点で端末へ返すと、読んだ値や保存できたかが分かりません。',
+     '記録庫への照会が終わったので、まず受付が結果を受け取ります。記録庫から端末へ直接は返しません。',
+     '受付は照会結果を受け取っています。最後に、その結果を要求した端末へ返します。'];
+    status.textContent=steps[p.step];
+   }
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(place,{[key]:next},value.done);mobileLab(offline);
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#mobile-status');
+    if(offline)current.textContent=value.last+'。';
+    else if(value.scene!==p.scene)current.textContent=layerReason(value.results.at(-1));
+    current.focus({preventScroll:true});
+   }
+  };
+  if(!offline&&value.scene!==p.scene&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-mobile]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:layerReason(value.results.at(-1)),anchor:status,label:'次の知らせへ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-mobile]').forEach(b=>b.onclick=()=>act(b.dataset.mobile));app.querySelector('#mobile-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();mobileLab(offline);app.querySelector('#mobile-status').focus();});app.querySelector('#mobile-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#mobile-back').onclick=()=>show('observatory');
 }
 function recoveryLab(){
@@ -10519,7 +10735,44 @@ function forecastLab(errors){
  }
  const previous=!errors&&p.scene>0&&p.scene<=6?`<p>直前の記録：実際は${weather(forecastCases[p.scene-1].actual)}、予測は${p.results[p.scene-1]?'当たり':'外れ'}でした。</p>`:'';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena',errors?'予測と空の記録を整理して、どんな間違いがあるか調べよう。':'決めておいた二つの予測の規則を、空の記録で比べてみよう。')}`,goal:`${errors?'四つの記録を分け、使う案を選ぶ':'二つの規則を試し、結果を比べる'}`,body:`<p>進み具合：${p.scene} / ${errors?5:8}</p>${previous}<p id="forecast-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'記録を見て選びましょう。'}</p>${body}${p.done?'<button id="forecast-restart">もう一度試す</button>':''}${warning()}<p><button id="forecast-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"forecast-success",title:`${title}`,lesson:"予測の評価では、作った予測と実際の値の違いを測ります。同じ記録で規則を選んだ結果と、別の記録での成績を区別すると、これからの予測に使えるかを判断しやすくなります。",body:`${dialogue('sena','記録を一緒に調べてくれてありがとう！')}${dialogue('nono','予測と実際を比べることが大切なんだね。')}<button id="forecast-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replay(next);if(!value){const status=app.querySelector('#forecast-status');status.textContent=errors?'予測と実際、または今回の優先条件を確かめましょう。':'規則と雲の記録、または比較結果を確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);forecastLab(errors);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#forecast-status');if(errors&&value.scene<=4)status.textContent=`「${{hit:'雨を当てた',miss:'雨を見逃した','false-alarm':'雨の空振り',clear:'晴れを当てた'}[action]}」に分けました。次の場面を確かめましょう。`;else if(!errors&&value.scene<=6)status.textContent=`実際は${weather(forecastCases[value.scene-1].actual)}、予測は${value.results[value.scene-1]?'当たり':'外れ'}でした。次の場面を確かめましょう。`;else status.textContent='結果を確かめて次の場面に進みましょう。';status.focus();}};
+ const status=app.querySelector('#forecast-status');
+ const errorReason=record=>{
+  const descriptions={hit:'予測も実際も雨なので、雨を当てました。',miss:'晴れと予測したのに実際は雨なので、雨を見逃しました。',
+   'false-alarm':'雨と予測したのに実際は晴れなので、雨の予測は空振りです。',clear:'予測も実際も晴れなので、晴れを当てました。'};
+  return descriptions[record.answer];
+ };
+ const selectedPlan='案Aは9件当てましたが、雨が降った1件を見逃します。案Bには空振りが2件あっても、優先する条件の「雨の見逃し0件」を満たします。';
+ const limitation='別の2件では、どちらの規則も雲を見て雨と予測し、実際に雨だった1件しか当たりません。観測する記録が変わると成績も変わるので、最初の3件から今後の優劣は決まりません。';
+ if(p.done)addInlineCompletionReview(errors?selectedPlan:limitation,status);
+ const act=action=>{
+  const next=[...history,action],value=replay(next);
+  let reason;
+  if(errors)reason=errorCases[p.scene]?errorReason(errorCases[p.scene]):selectedPlan;
+  else if(forecastCases[p.scene]){
+   const record=forecastCases[p.scene],prediction=record.rule==='always'||record.cloud?'rain':'sun';
+   const rule=record.rule==='always'?'規則Bは雲に関係なく雨と予測します。':
+    `規則Aでは、雲${record.cloud?'があるので雨':'がないので晴れ'}と予測します。`;
+   reason=rule+(value?`実際は${weather(record.actual)}なので、予測は${prediction===record.actual?'当たり':'外れ'}です。`:'');
+  }else if(p.scene===6){
+   const hitsA=p.results.slice(0,3).filter(Boolean).length,hitsB=p.results.slice(3).filter(Boolean).length;
+   reason=`同じ3件で、規則Aは ${hitsA} 件、規則Bは ${hitsB} 件当たりました。規則Bは雲がない記録でも雨と予測し、晴れを見逃しました。`;
+  }else reason=limitation;
+  if(!value){
+   status.textContent=reason;
+   status.focus();
+   return;
+  }
+  if(value.done){
+   recordQuestProgress(id,{[key]:next},true);forecastLab(errors);focusCompletionReview();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},false);forecastLab(errors);app.querySelector('#forecast-status').focus({preventScroll:true});
+  };
+  status.textContent='';
+  app.querySelectorAll('[data-forecast]').forEach(button=>button.disabled=true);
+  focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+ };
  app.querySelectorAll('[data-forecast]').forEach(b=>b.onclick=()=>act(b.dataset.forecast));app.querySelector('#forecast-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();forecastLab(errors);app.querySelector('#forecast-status').focus();});app.querySelector('#forecast-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#forecast-back').onclick=()=>show('observatory');
 }
 function guideLab(accessible){
