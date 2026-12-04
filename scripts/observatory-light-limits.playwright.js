@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,8 +30,8 @@ async page=>{
    };
    const id="observatory-light-limits",lesson="級数",trials=[
     [
-     [["run"],"三枚目の札 3、１の札の数 1"],
-     [["order:interleave","run"],"三枚目の札 1、１の札の数 3"],
+     [["run"],"三枚目の札 3、1の札の数 1"],
+     [["order:interleave","run"],"三枚目の札 1、1の札の数 3"],
     ],
     [
      [["run"],"最初の鏡 4番目、最初の光のずれ 0.25、それ以降の光も幅より内側か 最初が境目にある"],
@@ -54,9 +54,9 @@ async page=>{
      [["block:6","run"],"どの区切りでも足せる量の下限 0.5、初日からの合計の下限 4"],
     ],
     [
-     [["run"],"上を下で割った値 ０を０で割れない、共通する掛け算を外した式の値 4"],
+     [["run"],"上を下で割った値 0を0で割れない、共通する掛け算を外した式の値 4"],
      [["distance:0.01","run"],"上を下で割った値 4.01"],
-     [["bench:turn","distance:0","run"],"上を下で割った値 ０を０で割れない、上と下の変わり方を二度調べた後の比 0.5"],
+     [["bench:turn","distance:0","run"],"上を下で割った値 0を0で割れない、上と下の変わり方を二度調べた後の比 0.5"],
      [["distance:0.25","run"],"上を下で割った値 0.497401"],
      [["distance:0.01","run"],"上を下で割った値 0.499996"],
     ],

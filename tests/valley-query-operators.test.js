@@ -21,7 +21,7 @@ test('射影の重複と、整列した場合の重複除去を区別する',()=
  assert.match(runProjectionCost([0]).lines[2],/入力の 8 頁/);
 });
 
-test('三つの結合の結果が同じで、同じ番号の４組をすべて保つ',()=>{
+test('三つの結合の結果が同じで、同じ番号の4組をすべて保つ',()=>{
  const expected=['A・甲','A・乙','B・甲','B・乙','D・丁'].sort();
  for(const index of [0,1,2])assert.deepEqual(queryJoin(index).pairs.sort(),expected);
  assert.deepEqual([0,1,2].map(index=>queryJoin(index).comparisons),[20,4,11]);
@@ -34,7 +34,7 @@ test('ブロックの再読、ハッシュの読書き、整列済みと未整�
  assert.equal(runOperatorCost([0]).ok,false);
 });
 
-test('９段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
+test('9段階の試行と達成判定は正答を受理し、未選択は受理しない',()=>{
  const id='valley-query-operators',steps=newEntrances[id].scenarios;
  const trials=[runExternalOperator,runSortCost,runProjectionOperator,runProjectionCost,choice=>runJoinOperator(choice,0),
   choice=>runJoinOperator(choice,1),runJoinGroup,choice=>runJoinOperator(choice,2),runOperatorCost];

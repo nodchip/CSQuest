@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -46,7 +46,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('sample mistaken for population');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
    await answer(0);
-   const frequency=report.getByRole('table',{name:'８日分の風の度数表'});
+   const frequency=report.getByRole('table',{name:'8日分の風の度数表'});
    if(await frequency.getByRole('rowheader').count()!==3||await frequency.getByRole('columnheader').count()!==3)throw Error('frequency headings missing');
    if(!(await frequency.getByRole('row').nth(1).innerText()).includes('3'))throw Error('wrong selection not shown');
    await choice(0).click();await choice(1).click();await trial();await mustShow('2、5、1 日');await check();

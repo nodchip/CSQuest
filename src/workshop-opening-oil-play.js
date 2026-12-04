@@ -1,8 +1,8 @@
 import {changingConditions,measurement} from './workshop-measurements.js';
 
-const amounts={'5':'５本','2':'２本'};
-const note=measurement('油は何本あるか、棚の札にその日の数が書いてあるよ。「棚の本数に３を足す」という札を置いて、棚の本数が変わる日も試してみよう。',
- [['oil','棚の札',amounts],['add','足す分',{'3':'３本','1':'１本'}]],
+const amounts={'5':'5本','2':'2本'};
+const note=measurement('油は何本あるか、棚の札にその日の数が書いてあるよ。「棚の本数に3を足す」という札を置いて、棚の本数が変わる日も試してみよう。',
+ [['oil','棚の札',amounts],['add','足す分',{'3':'3本','1':'1本'}]],
  ({oil,add})=>[['棚の札から読んだ数',oil],['合わせた本数',Number(oil)+Number(add)+'本'],['計算したあとの棚の札',oil+'本のまま']],
  [{oil:5,add:3},{oil:2,add:3},{oil:2,add:1}]);
 const cards={count:['本数の札',5],place:['棚の名札','東'],check:['点検の札',true]};
@@ -12,19 +12,19 @@ const slips=measurement('棚には何本あるか、どの棚か、もう点検�
   const [,value]=cards[card];
   return [['札の中身',{number:'数 ',string:'言葉 ',boolean:'はい・いいえの印 '}[typeof value]+(value===true?'はい':value)]];
  },Object.keys(cards).map(card=>({card})));
-const grouping={outside:'二つの箱とは別に３本置く',inside:'二つの箱それぞれに３本足す'};
-const stock=measurement('５本ずつ入った箱を二つ用意します。箱とは別に３本置く日と、箱それぞれに３本足す日では、全部で何本になるかな？',
- [['plan','３本をどこに置くか',grouping]],
- ({plan})=>[['全部の本数',(plan==='outside'?5*2+3:(5+3)*2)+'本'],['元の箱の札','５本のまま']],
+const grouping={outside:'二つの箱とは別に3本置く',inside:'二つの箱それぞれに3本足す'};
+const stock=measurement('5本ずつ入った箱を二つ用意します。箱とは別に3本置く日と、箱それぞれに3本足す日では、全部で何本になるかな？',
+ [['plan','3本をどこに置くか',grouping]],
+ ({plan})=>[['全部の本数',(plan==='outside'?5*2+3:(5+3)*2)+'本'],['元の箱の札','5本のまま']],
  [{plan:'outside'},{plan:'inside'}]);
-const brackets=measurement('今度は中身が少ない２本入りの箱を使う日もあります。一箱に３本足す手順を先に済ませ、同じ箱を二つ並べると合計はいくつになるかな？',
+const brackets=measurement('今度は中身が少ない2本入りの箱を使う日もあります。一箱に3本足す手順を先に済ませ、同じ箱を二つ並べると合計はいくつになるかな？',
  [['oil','用意した箱',amounts]],
  ({oil})=>{
   const box=Number(oil)+3;
   return [['足した後の一箱',box+'本'],['並べた二箱',box*2+'本']];
  },[{oil:2},{oil:5}]);
-const marks=measurement('棚番号は数字を左から並べて作ります。５を本数に使う数字として渡した時と、札に書いた文字として渡した時で、そこへ３を足す道具は何を返すか比べよう。',
- [['value','５の札',{count:'本数を表す数の５',name:'棚の名に使う文字の「５」'}]],
+const marks=measurement('棚番号は数字を左から並べて作ります。5を本数に使う数字として渡した時と、札に書いた文字として渡した時で、そこへ3を足す道具は何を返すか比べよう。',
+ [['value','5の札',{count:'本数を表す数の5',name:'棚の名に使う文字の「5」'}]],
  ({value})=>{
   const input=value==='count'?5:'5',result=input+3;
   return [['道具が返したもの',typeof result==='number'?'本数 '+result+'本':'棚の印「'+result+'」']];
@@ -33,24 +33,24 @@ const reverse=measurement('点検が終わった棚には「はい」と書き�
  [['inspected','点検したか',{yes:'はい',no:'いいえ'}]],
  ({inspected})=>[['まだ点検が必要か',!(inspected==='yes')?'はい':'いいえ']],
  [{inspected:'yes'},{inspected:'no'}]);
-const minus=measurement('帳面では、入れる５本を「＋５」、出す５本を「−５」と書きます。出す分を書く場合と、棚に残る分を「５−２」で求める場合を比べよう。',
- [['mode','帳面に書くこと',{remove:'５本から２本を渡す',opposite:'５本入れるのと反対の動き'}]],
- ({mode})=>[['帳面に書かれる数',mode==='remove'?String(5-2):String(-5)],['使った数',mode==='remove'?'５と２の二つ':'５だけ']],
+const minus=measurement('帳面では、入れる5本を「＋5」、出す5本を「−5」と書きます。出す分を書く場合と、棚に残る分を「5−2」で求める場合を比べよう。',
+ [['mode','帳面に書くこと',{remove:'5本から2本を渡す',opposite:'5本入れるのと反対の動き'}]],
+ ({mode})=>[['帳面に書かれる数',mode==='remove'?String(5-2):String(-5)],['使った数',mode==='remove'?'5と2の二つ':'5だけ']],
  [{mode:'remove'},{mode:'opposite'}]);
-const dispatch=measurement('油を配る棚は、３本以上あり、点検が終わっている棚です。片方だけを満たす場合も札を替えて、配ってよいか確かめよう。',
- [['oil','棚の油',{'3':'３本','2':'２本'}],['inspected','点検したか',{yes:'はい',no:'いいえ'}]],
+const dispatch=measurement('油を配る棚は、3本以上あり、点検が終わっている棚です。片方だけを満たす場合も札を替えて、配ってよいか確かめよう。',
+ [['oil','棚の油',{'3':'3本','2':'2本'}],['inspected','点検したか',{yes:'はい',no:'いいえ'}]],
  ({oil,inspected})=>{
   const enough=Number(oil)>=3,ready=inspected==='yes';
   const missing=[['油の本数',enough],['点検',ready]].filter(([,passed])=>!passed).map(([name])=>name);
   return [['油を配れるか',enough&&ready?'配る':'まだ配らない'],['足りない条件',missing.join('と')||'なし']];
  },[{oil:3,inspected:'yes'},{oil:3,inspected:'no'},{oil:2,inspected:'yes'}]);
-const update=measurement('始めの帳面は５本。３本が届いた後、翌日さらに１本来る時の見込みを立てます。最初に見込みを求めるだけの場合と、届いた３本を先に帳面へ書く場合で比べよう。',
- [['save','届いた３本の扱い',{read:'３本足した数を読むだけ',save:'３本足した数を帳面に書く'}]],
+const update=measurement('始めの帳面は5本。3本が届いた後、翌日さらに1本来る時の見込みを立てます。最初に見込みを求めるだけの場合と、届いた3本を先に帳面へ書く場合で比べよう。',
+ [['save','届いた3本の扱い',{read:'3本足した数を読むだけ',save:'3本足した数を帳面に書く'}]],
  ({save})=>{
   const first=5,delivered=first+3;
   const recorded=save==='save'?delivered:first;
-  return [['３本足した答え',delivered+'本'],['その後、帳面に書かれている数',recorded+'本'],
-   ['帳面を読んで１本足した見込み',recorded+1+'本']];
+  return [['3本足した答え',delivered+'本'],['その後、帳面に書かれている数',recorded+'本'],
+   ['帳面を読んで1本足した見込み',recorded+1+'本']];
  },[{save:'read'},{save:'save'}]);
 
 export const workshopOpeningOilPlay={

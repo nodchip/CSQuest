@@ -10,7 +10,7 @@ test('公平な番号、点灯の有無、点灯回数、最初に点灯する�
  assert.deepEqual(countTrials.bernoulli.run([1]).plot.rows,[[0,'3/4'],[1,'1/4']]);
  assert.deepEqual(countTrials.binomial.run([2]).plot.rows,[[0,'1/16'],[1,'4/16'],[2,'6/16'],[3,'4/16'],[4,'1/16']]);
  assert.deepEqual(countTrials.geometric.run([0]).plot.rows,[[1,'1/2'],[2,'1/4'],[3,'1/8'],[4,'1/16'],['5以上','1/16']]);
- assert.match(countTrials.geometric.run([1]).lines[0],/最初に点灯したのは１回目/);
+ assert.match(countTrials.geometric.run([1]).lines[0],/最初に点灯したのは1回目/);
 });
 
 test('すべての組で積を確かめ、共分散が零でも積が合わない例を区別する',()=>{
@@ -18,7 +18,7 @@ test('すべての組で積を確かめ、共分散が零でも積が合わな�
  assert.deepEqual(rows.map(r=>r.counts),[[1,1],[1,1]]);
  const dependent=countTrials.dependent.run([2]);
  assert.deepEqual(dependent.plot.joint.map(r=>r.counts),[[0,1],[2,0],[0,1]]);
- assert.match(dependent.lines[0],/共分散は 0.*同時確率は０.*積は 1\/4/);
+ assert.match(dependent.lines[0],/共分散は 0.*同時確率は0.*積は 1\/4/);
 });
 
 test('観測の二つの依頼のあとで開き、六つの場面で正答だけが進む',()=>{

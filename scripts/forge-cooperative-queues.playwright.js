@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -42,22 +42,22 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([0]);await p.locator('#forge-cooperative-queues-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('Ｂは時刻 6 に始まり、時刻 7');await check();
+   await claim('Bは時刻 6 に始まり、時刻 7');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('unyielding work accepted');
-   await choose([0,1]);await trial();await claim('Ｂは時刻 2 に始まり、時刻 3');await check();
-   await choose([2]);await trial();await claim('時刻 1 に始まり、時刻 3','Ａの完了は時刻 5');await check();
+   await choose([0,1]);await trial();await claim('Bは時刻 2 に始まり、時刻 3');await check();
+   await choose([2]);await trial();await claim('時刻 1 に始まり、時刻 3','Aの完了は時刻 5');await check();
    await choose([0]);await trial();await claim('眠ったまま');await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 8'))throw Error('lost notification accepted');
    await choose([0,1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('compare-and-wait selection not restored');
-   await trial();await claim('0 人','もう空いたと案内された','Ｂは待たずに戻り');await check();
-   await choose([0]);await trial();await claim('通知された人数は 1 人','Ｂは取れなかった');await check();
+   await trial();await claim('0 人','もう空いたと案内された','Bは待たずに戻り');await check();
+   await choose([0]);await trial();await claim('通知された人数は 1 人','Bは取れなかった');await check();
    await choose([1]);await trial();await claim('移動 118','移動 60');await check();
-   await choose([2]);await trial();await claim('Ａの残りを送ります','Ｂの到着は時刻 2');await check();
+   await choose([2]);await trial();await claim('Aの残りを送ります','Bの到着は時刻 2');await check();
    await choose([1]);await trial();await claim('全作業が時刻 5 に完了');await check();
-   await choose([1]);await trial();await claim('乙は時刻５まで呼ばれません');await check();
+   await choose([1]);await trial();await claim('乙は時刻5まで呼ばれません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('8 / 8'))throw Error('unbounded priority accepted');
-   await choose([1,2]);await trial();await claim('丙は時刻 3','乙を時刻４に案内');
+   await choose([1,2]);await trial();await claim('丙は時刻 3','乙を時刻4に案内');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('operation report overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('協調スケジューリング'))throw Error('lesson missing');

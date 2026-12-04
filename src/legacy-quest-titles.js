@@ -227,7 +227,7 @@ export const legacyQuestTitles={
   "archive-treeorders-in": "左の後に自分を灯す",
   "archive-treeorders-post": "最後に自分を灯す",
   "archive-linkedletters-insert": "手紙を間に挟む",
-  "archive-linkedletters-remove": "手紙を鎖から外す",
+  "archive-linkedletters-remove": "手紙をたどる順から外す",
   "archive-linkedletters-compare": "つなぐ順番を比べる",
   "archive-scrollretrieval-narrow": "薬の題名で探す",
   "archive-scrollretrieval-broad": "月草の題名で探す",

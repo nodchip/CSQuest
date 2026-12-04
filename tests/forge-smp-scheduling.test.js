@@ -29,7 +29,7 @@ test('a dirty owner supplies the latest contents then an upgrade invalidates pee
  assert.deepEqual(trace.map(step=>[step.caches.A.state,step.caches.B.state]),
   [['M','I'],['S','S'],['I','M'],['S','S']]);
  assert.deepEqual(trace.filter(step=>step.kind==='read').map(step=>[step.read,step.source]),[[6,'peer'],[7,'peer']]);
- assert.match(runEviction([0]).lines.join('\n'),/炉１ I ／ 炉２ I ／ 主記憶 7.*\n.*主記憶から 7/);
+ assert.match(runEviction([0]).lines.join('\n'),/炉1 I ／ 炉2 I ／ 主記憶 7.*\n.*主記憶から 7/);
 });
 
 test('all 32,768 length-five two-core traces retain a single writer and agree with a serial register',()=>{

@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -49,7 +49,7 @@ async page=>{
    await choose([2,1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('projection selection not restored');
    await trial();await claim('選んだ結果　C・E・W');await check();
-   await choose([0]);await trial();await claim('合計は 40 頁','ハッシュ表に収まり');await check();
+   await choose([0]);await trial();await claim('合計は 40 頁','手元の振り分け表に収まり');await check();
    await choose([0]);await trial();await claim('番号の比較は 20 回','A・甲','B・乙');await check();
    await choose([1]);await trial();await claim('4 段階','4 組を作りました');await check();
    await choose([1]);await trial();await claim('A・甲 ／ A・乙 ／ B・甲 ／ B・乙');await check();

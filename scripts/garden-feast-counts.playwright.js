@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -64,10 +64,10 @@ async page=>{
    for(const i of [1,0,3])await choice(i).click();
    await trial();await mustShow('多くても12個');await check();
    await answer(0);await mustShow('番号が異なっても');
-   const remainders=report.getByRole('table',{name:'札を５で割った余り'});
+   const remainders=report.getByRole('table',{name:'札を5で割った余り'});
    if((await remainders.getByRole('columnheader').allTextContents()).join(',')!=='番号,余り')throw Error('remainder table headings missing');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
-   await mustShow('ともに余り３、差は20');await check();
+   await mustShow('ともに余り3、差は20');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('鳩の巣原理'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

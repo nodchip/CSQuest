@@ -30,7 +30,7 @@ test('等比の和の公式と、調和級数の各区間の下限を確かめ�
   assert.equal(value.bound,0.5);
   assert.ok(value.total>=value.bound);
  }
- assert.match(lightLimitTrials.techniques.run([0]).lines[0],/極限は４.*極限は 1\/2/);
+ assert.match(lightLimitTrials.techniques.run([0]).lines[0],/極限は4.*極限は 1\/2/);
 });
 
 test('観測の調べ方のあとで開き、六つの場面で正答だけが進む',()=>{
@@ -49,8 +49,8 @@ test('指定した条件で実際の結果を計算してから進む',()=>{
  const id="observatory-light-limits";
  const expected=[
   [
-   [["run"],"三枚目の札 3、１の札の数 1"],
-   [["order:interleave","run"],"三枚目の札 1、１の札の数 3"],
+   [["run"],"三枚目の札 3、1の札の数 1"],
+   [["order:interleave","run"],"三枚目の札 1、1の札の数 3"],
   ],
   [
    [["run"],"最初の鏡 4番目、最初の光のずれ 0.25、それ以降の光も幅より内側か 最初が境目にある"],
@@ -73,9 +73,9 @@ test('指定した条件で実際の結果を計算してから進む',()=>{
    [["block:6","run"],"どの区切りでも足せる量の下限 0.5、初日からの合計の下限 4"],
   ],
   [
-   [["run"],"上を下で割った値 ０を０で割れない、共通する掛け算を外した式の値 4"],
+   [["run"],"上を下で割った値 0を0で割れない、共通する掛け算を外した式の値 4"],
    [["distance:0.01","run"],"上を下で割った値 4.01"],
-   [["bench:turn","distance:0","run"],"上を下で割った値 ０を０で割れない、上と下の変わり方を二度調べた後の比 0.5"],
+   [["bench:turn","distance:0","run"],"上を下で割った値 0を0で割れない、上と下の変わり方を二度調べた後の比 0.5"],
    [["distance:0.25","run"],"上を下で割った値 0.497401"],
    [["distance:0.01","run"],"上を下で割った値 0.499996"],
   ],

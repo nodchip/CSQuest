@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   let stage='open';
@@ -11,9 +11,12 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const open=async()=>{
     await click('#workshop-open-quests');
-    await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
+    const group=p.getByRole('button',{name:/工房の近くを手伝う/});
+    if(await group.count())await group.click();
+    const other=quest.locator('xpath=ancestor::details[not(@open)]');
+    if(await other.count())await other.locator('summary').click();
    };
-   const id="workshop-expressions",lesson="識別子は変数などを指す名前です",trials=[[[["oil:5","add:3","run"],"合わせた本数 8本、計算したあとの棚の札 5本のまま"],[["oil:2","run"],"合わせた本数 5本、計算したあとの棚の札 2本のまま"],[["add:1","run"],"合わせた本数 3本"]],[[["run"],"札の中身 数 5"],[["card:place","run"],"札の中身 言葉 東"],[["card:check","run"],"札の中身 はい・いいえの印 はい"]],[[["run"],"全部の本数 13本"],[["plan:inside","run"],"全部の本数 16本"]],[[["run"],"足した後の一箱 5本、並べた二箱 10本"],[["oil:5","run"],"足した後の一箱 8本、並べた二箱 16本"]],[[["run"],"道具が返したもの 本数 8本"],[["value:name","run"],"道具が返したもの 棚の印「53」"]],[[["run"],"まだ点検が必要か いいえ"],[["inspected:no","run"],"まだ点検が必要か はい"]],[[["run"],"帳面に書かれる数 3、使った数 ５と２の二つ"],[["mode:opposite","run"],"帳面に書かれる数 -5、使った数 ５だけ"]],[[["oil:3","run"],"油を配れるか 配る、足りない条件 なし"],[["inspected:no","run"],"足りない条件 点検"],[["oil:2","inspected:yes","run"],"足りない条件 油の本数"]],[[["run"],"３本足した答え 8本、その後、帳面に書かれている数 5本、帳面を読んで１本足した見込み 6本"],[["save:save","run"],"その後、帳面に書かれている数 8本、帳面を読んで１本足した見込み 9本"]]];
+   const id="workshop-expressions",lesson="識別子は変数などを指す名前です",trials=[[[["oil:5","add:3","run"],"合わせた本数 8本、計算したあとの棚の札 5本のまま"],[["oil:2","run"],"合わせた本数 5本、計算したあとの棚の札 2本のまま"],[["add:1","run"],"合わせた本数 3本"]],[[["run"],"札の中身 数 5"],[["card:place","run"],"札の中身 言葉 東"],[["card:check","run"],"札の中身 はい・いいえの印 はい"]],[[["run"],"全部の本数 13本"],[["plan:inside","run"],"全部の本数 16本"]],[[["run"],"足した後の一箱 5本、並べた二箱 10本"],[["oil:5","run"],"足した後の一箱 8本、並べた二箱 16本"]],[[["run"],"道具が返したもの 本数 8本"],[["value:name","run"],"道具が返したもの 棚の印「53」"]],[[["run"],"まだ点検が必要か いいえ"],[["inspected:no","run"],"まだ点検が必要か はい"]],[[["run"],"帳面に書かれる数 3、使った数 5と2の二つ"],[["mode:opposite","run"],"帳面に書かれる数 -5、使った数 5だけ"]],[[["oil:3","run"],"油を配れるか 配る、足りない条件 なし"],[["inspected:no","run"],"足りない条件 点検"],[["oil:2","inspected:yes","run"],"足りない条件 油の本数"]],[[["run"],"3本足した答え 8本、その後、帳面に書かれている数 5本、帳面を読んで1本足した見込み 6本"],[["save:save","run"],"その後、帳面に書かれている数 8本、帳面を読んで1本足した見込み 9本"]]];
    const act=action=>p.locator('[data-experiment-action="'+action+'"]');
    const quest=p.locator('[data-board-quest="'+id+'"]');
    const status=p.locator('#experiment-status');

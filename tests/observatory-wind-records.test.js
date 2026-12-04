@@ -19,7 +19,7 @@ test('区間の境目を重複させず、密度の棒の面積と観測の割�
  assert.deepEqual(summaryTrials.density.run([1]).plot.heights,[2,5,1]);
 });
 
-test('８日の平均、中央値、四分位範囲と範囲を区別する',()=>{
+test('8日の平均、中央値、四分位範囲と範囲を区別する',()=>{
  assert.match(summaryTrials.center.run([2]).lines[0],/平均は 3.1875.*中央値 3/);
  assert.match(summaryTrials.center.run([2]).lines[1],/0.875.*5.*4.125.*7.25/);
 });

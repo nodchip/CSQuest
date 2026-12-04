@@ -8,7 +8,7 @@ import {forgeStationQuestGroups} from '../src/forge-station-quest-groups.js';
 
 const id='forge-memory-recovery';
 
-test('確認ビットは８つの１ビット誤りと全28組の２ビット誤りを区別する',()=>{
+test('確認ビットは8つの1ビット誤りと全28組の2ビット誤りを区別する',()=>{
  const clean=inspectForgeEcc([]);
  assert.deepEqual(clean,{received:[0,1,1,0,0,1,1,0],syndrome:0,parity:0,diagnosis:'none'});
  for(let i=1;i<=8;i++){
@@ -28,12 +28,12 @@ test('確認ビットは８つの１ビット誤りと全28組の２ビット誤
 
 test('巡回が二つの誤りを分けると訂正でき、復旧には検査済みの必要な版を使う',()=>{
  const patrol=forgeRecoveryTrials.patrol.run([0]);
- assert.match(patrol.lines[0],/読取りで２ビット.*利用を止めました/);
- assert.match(patrol.lines[1],/巡回で１ビット.*読取りで１ビット.*受取りができました/);
+ assert.match(patrol.lines[0],/読取りで2ビット.*利用を止めました/);
+ assert.match(patrol.lines[1],/巡回で1ビット.*読取りで1ビット.*受取りができました/);
  assert.equal(forgeRecoveryCopy(0),null);
  assert.equal(forgeRecoveryCopy(2),null);
- assert.equal(forgeRecoveryCopy(1).value,'灯の油は７本');
- assert.match(forgeRecoveryTrials.integrity.run([2]).lines[0],/確定した版２/);
+ assert.equal(forgeRecoveryCopy(1).value,'灯の油は7本');
+ assert.match(forgeRecoveryTrials.integrity.run([2]).lines[0],/確定した版2/);
 });
 
 test('短い符号から元の記録へ戻り、表を含めた容量の優劣が変わる',()=>{
@@ -51,7 +51,7 @@ test('短い符号から元の記録へ戻り、表を含めた容量の優劣�
  assert.match(format.lines[1],/98 ビット.*100 ビット/);
 });
 
-test('７段階の選択と進行判定が一致し、記憶の行の依頼を終えると開く',()=>{
+test('7段階の選択と進行判定が一致し、記憶の行の依頼を終えると開く',()=>{
  const trials=Object.values(forgeRecoveryTrials);
  const quest=newEntrances[id];
  assert.equal(quest.scenarios.length,7);

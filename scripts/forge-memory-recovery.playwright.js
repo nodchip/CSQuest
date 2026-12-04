@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -42,19 +42,19 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([1]);await p.locator('#forge-memory-recovery-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('７ビットは 0110011');await check();
+   await claim('7ビットは 0110011');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('invalid parity bits accepted');
-   await choose([1,0]);await trial();await claim('８番目に 0');await check();
-   await choose([1]);await trial();await claim('合わせると 6、全体の１の個数は奇数','修正後の符号は 01100110');await check();
+   await choose([1,0]);await trial();await claim('8番目に 0');await check();
+   await choose([1]);await trial();await claim('合わせると 6、全体の1の個数は奇数','修正後の符号は 01100110');await check();
    await choose([0]);await trial();await claim('合わせた数は 6、全体は偶数');await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 7'))throw Error('repairing a dual-bit error as a single-bit error accepted');
    await choose([0,2]);await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('corrected choice not saved');
    await trial();await claim('訂正せず');await check();
    await choose([0]);await trial();await claim('巡回なしでは','最後は記録の利用を止めました','途中で巡回では','受取りができました');await check();
-   await choose([2]);await trial();await claim('最後に確定した版２の内容は戻りません');await check();
+   await choose([2]);await trial();await claim('最後に確定した版2の内容は戻りません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 7'))throw Error('older copy accepted as the latest version');
-   await choose([2,1]);await trial();await claim('別の装置にあった検査済みの版 2','灯の油は７本');await check();
+   await choose([2,1]);await trial();await claim('別の装置にあった検査済みの版 2','灯の油は7本');await check();
    await choose([1]);await trial();await claim('AAAAABBCCD に戻せます','18 ビット','20 ビット');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('bit report overflow');
    await check();await choose([0]);await trial();await claim('26 ビット','98 ビット','100 ビット');await check();

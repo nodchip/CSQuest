@@ -17,8 +17,8 @@ export function inspectForgeEcc(flips){
 
 const copies=[
  {address:'元の枠',version:2,checked:false,value:null},
- {address:'別の装置',version:2,checked:true,value:'灯の油は７本'},
- {address:'以前の控え',version:1,checked:true,value:'灯の油は５本'},
+ {address:'別の装置',version:2,checked:true,value:'灯の油は7本'},
+ {address:'以前の控え',version:1,checked:true,value:'灯の油は5本'},
 ];
 
 export function forgeRecoveryCopy(index){
@@ -57,7 +57,7 @@ function select(choices,answer,describe){
   choices,answer,
   run(selection){
    if(selection.length!==1||choices[selection[0]]===undefined){
-    return {ok:false,lines:['試す札を１枚選びましょう。']};
+    return {ok:false,lines:['試す札を1枚選びましょう。']};
    }
    return {ok:selection[0]===answer,lines:describe(selection[0])};
   },
@@ -66,51 +66,51 @@ function select(choices,answer,describe){
 
 export const forgeRecoveryTrials={
  encode:select([
-  '位置１・２・４に、順に０・１・０',
-  '位置１・２・４に、順に１・０・１',
-  '確認用の３つには、すべて１',
+  '位置1・2・4に、順に0・1・0',
+  '位置1・2・4に、順に1・0・1',
+  '確認用の3つには、すべて1',
  ],0,()=>{
   return [
-   '確認用の位置１・２・４は '+[code[0],code[1],code[3]].join('・')+'。７ビットは '+code.join('')+' になります。',
-   'それぞれの組にある１が偶数個になるように確認用のビットを加えます。全体でも偶数個になるよう、８番目に '+parity+' を加えます。',
+   '確認用の位置1・2・4は '+[code[0],code[1],code[3]].join('・')+'。7ビットは '+code.join('')+' になります。',
+   'それぞれの組にある1が偶数個になるように確認用のビットを加えます。全体でも偶数個になるよう、8番目に '+parity+' を加えます。',
   ];
  }),
  correct:select([
-  '８番目だけを変え、位置６はそのまま',
-  '位置６を反転し、確認が通ってから利用する',
-  '位置６と７を反転してから使う',
+  '8番目だけを変え、位置6はそのまま',
+  '位置6を反転し、確認が通ってから利用する',
+  '位置6と7を反転してから使う',
  ],1,index=>{
   const error=inspectForgeEcc([6]);
   const tried=error.received.slice();
   for(const position of [[8],[6],[6,7]][index])tried[position-1]^=1;
   const after=secdedStatus(tried.slice(0,7),tried[7]);
   return [
-   '届いた８ビットは '+error.received.join('')+'。不一致の番号を合わせると '+error.syndrome+'、全体の１の個数は奇数です。',
+   '届いた8ビットは '+error.received.join('')+'。不一致の番号を合わせると '+error.syndrome+'、全体の1の個数は奇数です。',
    '選んだ修正後の符号は '+tried.join('')+'。不一致を合わせた数は '+after.syndrome+'、全体は '+(after.parity?'奇数':'偶数')+' です。',
-   'この符号で１ビットだけが変わった場合は、不一致を合わせた数で該当の位置を求めます。',
+   'この符号で1ビットだけが変わった場合は、不一致を合わせた数で該当の位置を求めます。',
   ];
  }),
  reject:select([
-  '確認で出た番号が６なので、全体の１の個数を確かめずに位置６を直す',
-  '１は偶数個なので、届いた記録に誤りはないと判断して使う',
-  '２ビットの誤りを検出したと判断し、この写しを使わず係へ知らせる',
+  '確認で出た番号が6なので、全体の1の個数を確かめずに位置6を直す',
+  '1は偶数個なので、届いた記録に誤りはないと判断して使う',
+  '2ビットの誤りを検出したと判断し、この写しを使わず係へ知らせる',
  ],2,()=>{
   const error=inspectForgeEcc([3,5]);
   return [
-   '届いた８ビットは '+error.received.join('')+'。不一致を合わせた数は '+error.syndrome+'、全体は偶数です。',
-   '位置３と５が変わったときも不一致を合わせると６です。８番目を含めた確認によって、位置６だけが変化した場合と区別できます。',
+   '届いた8ビットは '+error.received.join('')+'。不一致を合わせた数は '+error.syndrome+'、全体は偶数です。',
+   '位置3と5が変わったときも不一致を合わせると6です。8番目を含めた確認によって、位置6だけが変化した場合と区別できます。',
    'この場合は訂正せず、壊れた値を配らないよう使用を止めます。',
   ];
  }),
  patrol:select([
-  '前の１ビットの誤りが残っているうちに別の誤りが加わらないよう、途中で点検して訂正し書き戻す',
-  '２ビットの誤りをためておき、最後に一度の点検で同時に直す',
+  '前の1ビットの誤りが残っているうちに別の誤りが加わらないよう、途中で点検して訂正し書き戻す',
+  '2ビットの誤りをためておき、最後に一度の点検で同時に直す',
   '点検でどんな誤りでも直せるから、記録を別の場所へ保つ必要はない',
  ],0,()=>[
   ...messages.map(([name,trial])=>name+'では、'+trial.observations.map(({action,diagnosis})=>
-   (action==='scrub'?'巡回':'読取り')+'で'+(diagnosis==='single'?'１ビット':'２ビット')+'の誤り').join('、')+
+   (action==='scrub'?'巡回':'読取り')+'で'+(diagnosis==='single'?'1ビット':'2ビット')+'の誤り').join('、')+
    '。最後は記録の'+(trial.output==='delivered'?'受取りができました。':'利用を止めました。')),
-  '巡回で直せるうちに書き戻すことで、誤りが重なる状況を減らします。２ビットが先に変われば、この模型では検出しても訂正できません。',
+  '巡回で直せるうちに書き戻すことで、誤りが重なる状況を減らします。2ビットが先に変われば、この模型では検出しても訂正できません。',
  ]),
  integrity:select([
   '同じ物理枠で誤りが繰り返し出ても、直せた回だけ数えて使い続ける',
@@ -121,31 +121,31 @@ export const forgeRecoveryTrials={
   return [
    copy?'元の枠を隔離しました。'+copy.address+'にあった検査済みの版 '+copy.version+' を戻しました。「'+copy.value+'」。':
     index===0?'同じ場所で訂正後に誤りが繰り返されました。元の枠の内容を確かめられないので、復旧できません。':
-     '版１の控えは正しく読めますが、最後に確定した版２の内容は戻りません。',
+     '版1の控えは正しく読めますが、最後に確定した版2の内容は戻りません。',
    '誤りを検出すること、記録の内容を確認できること、必要な版であること、故障した場所から離すことをそれぞれ確かめます。',
   ];
  }),
  compress:select([
-  '短い符号は重なっていてもよいので、すべての印に０を割り当てる',
+  '短い符号は重なっていてもよいので、すべての印に0を割り当てる',
   'よく出る印に短い符号を割り当て、どの符号も別の符号の先頭にならない表を使う',
   '一番よく出る印に最長の符号を付けると、合計のビット数が最小になる',
  ],1,()=>{
   const {dictionary,packed,dataBits,fixedBits}=forgePackedRecord();
   return [
-   '４つの印の符号は '+Object.entries(dictionary).map(([symbol,value])=>symbol+' は '+value).join('、')+' です。',
+   '4つの印の符号は '+Object.entries(dictionary).map(([symbol,value])=>symbol+' は '+value).join('、')+' です。',
    text+' は '+packed+'。同じ表で左から読み、'+decodeForgePacked(packed,dictionary)+' に戻せます。',
-   'データ部分は '+dataBits+' ビット。４つの印に同じ長さを割り当てる場合の '+fixedBits+' ビットと比べます。',
+   'データ部分は '+dataBits+' ビット。4つの印に同じ長さを割り当てる場合の '+fixedBits+' ビットと比べます。',
   ];
  }),
  format:select([
-  'この短い記録を１件だけ保存して表も必要なら、固定長が小さい。表を共有して何件も保存すると条件が変わる',
-  'データが２ビット短くなったので、表を記録する分を足しても必ず小さい',
+  'この短い記録を1件だけ保存して表も必要なら、固定長が小さい。表を共有して何件も保存すると条件が変わる',
+  'データが2ビット短くなったので、表を記録する分を足しても必ず小さい',
   '表を共有しても、送る記録の数が増えれば短い符号の効果はなくなる',
  ],0,()=>{
   const {dataBits,fixedBits}=forgePackedRecord();
   return [
-   '表を残す費用を仮に８ビットとすると、１件は '+(dataBits+8)+' ビット。固定長の '+fixedBits+' ビットより大きいです。',
-   '表を１回だけ置く５件なら '+(dataBits*5+8)+' ビット、固定長は '+(fixedBits*5)+' ビット。表を使い回すと１件当たりの費用が減ります。',
+   '表を残す費用を仮に8ビットとすると、1件は '+(dataBits+8)+' ビット。固定長の '+fixedBits+' ビットより大きいです。',
+   '表を1回だけ置く5件なら '+(dataBits*5+8)+' ビット、固定長は '+(fixedBits*5)+' ビット。表を使い回すと1件当たりの費用が減ります。',
    '保存するデータ本体と、読み戻すための付帯情報を合わせて比べます。実際の表の大きさや処理時間は方式と入力によって変わります。',
   ];
  }),

@@ -37,14 +37,14 @@ test('命令とデータの割合により、共通と分離の優劣が逆転�
  assert.deepEqual(memoryWorkloadTrials.instruction.run([2]).plot.rows.at(-1),['全体','8.50 ns','18.50 ns']);
 });
 
-test('同じ総容量で転送する量を変え、ミス１回の費用と回数を両方数える',()=>{
+test('同じ総容量で転送する量を変え、ミス1回の費用と回数を両方数える',()=>{
  const result=memoryWorkloadTrials.block.run([1]);
  assert.equal(result.ok,true);
  assert.match(result.lines[0],/ミス 4 回 × 12 ns.*56 ns/);
  assert.match(result.lines[1],/ミス 2 回 × 16 ns.*40 ns/);
 });
 
-test('４バンクで早く終えられるのは競合や依存がない場合',()=>{
+test('4バンクで早く終えられるのは競合や依存がない場合',()=>{
  assert.deepEqual(summarizeBanks().map(({one,four,first})=>[one,four,first]),
   [[32,11,4],[32,32,4],[32,32,4]]);
  const result=memoryWorkloadTrials.banks.run([1]);
@@ -52,7 +52,7 @@ test('４バンクで早く終えられるのは競合や依存がない場合',
  assert.match(result.lines[1],/0\.25件／刻と約0\.73件／刻/);
 });
 
-test('６段階の選択と進行判定が一致し、遅延の依頼の達成後に開く',()=>{
+test('6段階の選択と進行判定が一致し、遅延の依頼の達成後に開く',()=>{
  const trials=Object.values(memoryWorkloadTrials);
  const quest=newEntrances[id];
  assert.equal(quest.scenarios.length,6);

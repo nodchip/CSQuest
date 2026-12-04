@@ -23,7 +23,7 @@ export function pathEdges(depth){
  return [-2,2].map(offset=>perspective([depth+offset,-1,depth],2));
 }
 
-const singleSelection={ok:false,lines:['試す札を１枚選びましょう。']};
+const singleSelection={ok:false,lines:['試す札を1枚選びましょう。']};
 function trial(choices,answer,describe){
  return {choices,answer,run:choice=>choice.length===1?
   {ok:choice[0]===answer,...describe(choice[0])}:singleSelection};
@@ -38,30 +38,30 @@ export const viewingTrials={
    '目の場合は、角膜や水晶体が光を曲げて奥の網膜に像を結びます。小さな穴は光路と像の位置を理解するための模型です。',
   ]};
  }),
- similar:trial(['どちらも元の x と y の値のままになる','Ａは（１・２・１）、Ｂは（0.25・0.5・１）に写る','Ａは（0.5・１・１）、Ｂは（２・４・１）に写る'],1,index=>{
+ similar:trial(['どちらも元の x と y の値のままになる','Aは（1・2・1）、Bは（0.25・0.5・1）に写る','Aは（0.5・1・1）、Bは（2・4・1）に写る'],1,index=>{
   const points=[[2,4,2],[2,4,8]];
   const observed=points.map(point=>perspective(point));
   const positions=index===1?observed:index===0?points.map(([x,y])=>[x,y,1]):[[.5,1,1],[2,4,1]];
   return {lines:[
-   '透視投影の結果。Ａ '+coordinates(observed[0])+'、Ｂ '+coordinates(observed[1])+'。',
+   '透視投影の結果。A '+coordinates(observed[0])+'、B '+coordinates(observed[1])+'。',
    '相似な三角形から、正面の像では x と y の両方を奥行き z で割ります。奥行きの大きい方は中心に近く写ります。',
-  ],plot:{caption:'選んだ答えの位置。Ａ '+coordinates(positions[0])+'、Ｂ '+coordinates(positions[1])+'。',
+  ],plot:{caption:'選んだ答えの位置。A '+coordinates(positions[0])+'、B '+coordinates(positions[1])+'。',
    points:positions.map(([x,y],i)=>({x,y,label:['A','B'][i]}))}};
  }),
- lens:trial(['投影面を遠ざけると、透視投影のＡとＢは両方とも中心から遠ざかる','投影面を遠ざけると、遠いＢだけが中心から遠ざかる','平行投影でも透視投影と同じように、奥行きの大きいＢが中心に寄る'],0,()=>{
+ lens:trial(['投影面を遠ざけると、透視投影のAとBは両方とも中心から遠ざかる','投影面を遠ざけると、遠いBだけが中心から遠ざかる','平行投影でも透視投影と同じように、奥行きの大きいBが中心に寄る'],0,()=>{
   const points=[[2,4,2],[2,4,8]];
   const planes=[1,2].map(f=>points.map(point=>coordinates(perspective(point,f))));
   return {lines:[
-   '投影面までの距離１。Ａ '+planes[0][0]+'、Ｂ '+planes[0][1]+'。',
-   '投影面までの距離２。Ａ '+planes[1][0]+'、Ｂ '+planes[1][1]+'。x と y は２倍です。',
-   '平行投影のこの例では両方とも（２・４）です。奥行きによる縮みを入れない模型なので、設計図で長さを比べる場面に使えます。',
+   '投影面までの距離1。A '+planes[0][0]+'、B '+planes[0][1]+'。',
+   '投影面までの距離2。A '+planes[1][0]+'、B '+planes[1][1]+'。x と y は2倍です。',
+   '平行投影のこの例では両方とも（2・4）です。奥行きによる縮みを入れない模型なので、設計図で長さを比べる場面に使えます。',
   ]};
  }),
- ray:trial(['ＡとＣが同じ場所に写り、Ｂは別の場所に写る','ＡとＢが同じ場所に写り、Ｃは別の場所に写る','三つはどれも同じ場所に写る'],1,()=>{
+ ray:trial(['AとCが同じ場所に写り、Bは別の場所に写る','AとBが同じ場所に写り、Cは別の場所に写る','三つはどれも同じ場所に写る'],1,()=>{
   const image=[[1,2,2],[2,4,4],[2,2,2]].map(point=>coordinates(perspective(point)));
   return {lines:[
-   '投影面上の像。Ａ '+image[0]+'、Ｂ '+image[1]+'、Ｃ '+image[2]+'。',
-   '同じ方向に２倍進んだ点は、穴から出る同じ光の線にあります。三つの座標を同じ倍率で変えても、z で割ると像の位置は同じです。',
+   '投影面上の像。A '+image[0]+'、B '+image[1]+'、C '+image[2]+'。',
+   '同じ方向に2倍進んだ点は、穴から出る同じ光の線にあります。三つの座標を同じ倍率で変えても、z で割ると像の位置は同じです。',
    'この投影の座標は、最後の成分で割って尺度をそろえます。奥行きの違う二つの点が、同じ像の位置を持つ場合があります。',
   ]};
  }),
@@ -74,29 +74,29 @@ export const viewingTrials={
    '動かない地図を基準にした位置はそのままです。別の原点と軸で測った位置は、カメラが移動したり回ったりすると変わります。',
   ],plot:{caption:'カメラから見た点の像は '+coordinates(image)+'。',points:[{x:image[0],y:image[1],label:'A'}]}};
  }),
- motion:trial(['Ａの模型を右に動かすと両方が右にずれる。カメラを右に動かせばＡだけがずれる','Ａの模型を右に動かすとＡが右にずれる。カメラを右に動かすとＡ・Ｂとも左にずれる','同じ向きに動かしたので、どちらでも同じ両方の像が得られる'],1,()=>{
+ motion:trial(['Aの模型を右に動かすと両方が右にずれる。カメラを右に動かせばAだけがずれる','Aの模型を右に動かすとAが右にずれる。カメラを右に動かすとA・Bとも左にずれる','同じ向きに動かしたので、どちらでも同じ両方の像が得られる'],1,()=>{
   const source=[[0,1,4],[2,1,4]];
   const base=source.map(point=>perspective(point)[0]);
   const movedModel=[[1,1,4],source[1]].map(point=>perspective(point)[0]);
   const movedCamera=source.map(point=>perspective(inCamera(point,[1,0,0],0))[0]);
   return {lines:[
-   'Ａ・Ｂの横の位置は最初 '+base.join('・')+'。Ａの模型だけを動かすと '+movedModel.join('・')+'。',
-   'カメラを右へ１動かすと、横の位置は '+movedCamera.join('・')+'。',
+   'A・Bの横の位置は最初 '+base.join('・')+'。Aの模型だけを動かすと '+movedModel.join('・')+'。',
+   'カメラを右へ1動かすと、横の位置は '+movedCamera.join('・')+'。',
    '模型を動かすと、その模型を含む場面の位置が変わります。カメラを動かすと、場面全体をカメラから見直します。',
   ]};
  }),
- vanish:trial(['奥へ続く同じ向きの２辺の像が、遠くで近づく点を目印にする','道の２辺は離れているため、どんな投影でも像が近づくことはない','奥行きが増えるほど２辺の像が左右に離れていく'],0,()=>{
+ vanish:trial(['奥へ続く同じ向きの2辺の像が、遠くで近づく点を目印にする','道の2辺は離れているため、どんな投影でも像が近づくことはない','奥行きが増えるほど2辺の像が左右に離れていく'],0,()=>{
   const near=pathEdges(2),far=pathEdges(8);
   return {lines:[
-   '近い所の２辺は '+near.map(coordinates).join(' と ')+'。遠い所では '+far.map(coordinates).join(' と ')+'。',
-   '道の前へ向かう横の変化と奥行きの変化が同じなので、十分遠くでは横の値が２に近づきます。奥行きを持つ同じ向きの線が集まって見える位置が消失点です。',
+   '近い所の2辺は '+near.map(coordinates).join(' と ')+'。遠い所では '+far.map(coordinates).join(' と ')+'。',
+   '道の前へ向かう横の変化と奥行きの変化が同じなので、十分遠くでは横の値が2に近づきます。奥行きを持つ同じ向きの線が集まって見える位置が消失点です。',
   ],plot:{caption:'手前、奥、消失点の順に並べた像。',points:[
    ...near.map(([x,y],i)=>({x,y,label:['A','B'][i]})),
    ...far.map(([x,y],i)=>({x,y,label:['C','D'][i]})),
    {x:2,y:0,label:'V'},
   ]}};
  }),
- stereo:trial(['遠い灯の方が左右の位置の差が大きくなる','二つのカメラの間隔を変えても、左右の位置の差は同じになる','間隔が同じなら近い灯の左右の位置の差が大きく、間隔を０にすると差がなくなる'],2,()=>{
+ stereo:trial(['遠い灯の方が左右の位置の差が大きくなる','二つのカメラの間隔を変えても、左右の位置の差は同じになる','間隔が同じなら近い灯の左右の位置の差が大きく、間隔を0にすると差がなくなる'],2,()=>{
   const pairs=[[2,2],[8,2],[2,0]].map(([depth,baseline])=>({depth,baseline,...gardenStereo(depth,baseline)}));
   return {lines:[
    ...pairs.map(({depth,baseline,left,right,disparity})=>'奥行き '+depth+'、カメラ間隔 '+baseline+'。左の像 '+left+'、右の像 '+right+'、差 '+disparity+'。'),
@@ -106,7 +106,7 @@ export const viewingTrials={
  single:trial(['手前の鉢が奥の鉢を隠す様子と、同じ大きさの鉢が遠いほど小さく映ることを使う','左右で別々の絵を見て位置の違いを判断することだけに頼る','色だけで奥行きを示し、どちらの鉢が前かの説明をなくす'],0,()=>{
   const sizes=[2,8].map(depth=>perspective([0,2,depth])[1]);
   return {lines:[
-   '同じ高さ２の鉢が、手前では '+sizes[0]+'、奥では '+sizes[1]+' の高さで映ります。',
+   '同じ高さ2の鉢が、手前では '+sizes[0]+'、奥では '+sizes[1]+' の高さで映ります。',
    '手前の物に一部が隠れることや、同じ大きさの物が奥で小さく見えることは、片方の画像から使える手がかりです。',
   ]};
  }),

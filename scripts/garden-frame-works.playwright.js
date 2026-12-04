@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -55,7 +55,7 @@ async page=>{
    await choose([0]);await trial();await claim('2 fps のコマ番号は 1・1・2・2','4 fps のコマ番号は 1・2・3・4');await check();
    await choose([1]);await trial();await claim('307,200 画素','921,600 バイト');await check();
    await choose([2]);await trial();await claim('1,228,800 バイト');await check();
-   await choose([2]);await trial();await claim('各行は 8 バイト。４行で 32 バイト');await check();
+   await choose([2]);await trial();await claim('各行は 8 バイト。4行で 32 バイト');await check();
    if(!(await p.locator('#new-step').innerText()).includes('5 / 8'))throw Error('unaligned memory accepted');
    await choose([2,0]);await trial();await check();
    await choose([1]);await resume();

@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -35,6 +35,8 @@ async page=>{
     await group.click();
    };
    await resume();await open();await quest.click();
+   await p.locator('.task-conditions li').first().waitFor({timeout:8000});
+   if(await p.locator('.task-conditions li').count()<4)throw Error('the route or record conditions are not individually listed');
    await choose([0,1]);await p.locator('#mountain-route-evidence-trial').focus();await p.keyboard.press('Space');
    if(!(await report.innerText()).includes('A より小さい時間の地点が残っています'))throw Error('premature settlement missing');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');

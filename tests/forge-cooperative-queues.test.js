@@ -23,7 +23,7 @@ test('disk movement and equal-sized packet dispatch are evaluated against differ
  assert.match(cooperativeTrials.disk.run([1]).lines[0],/移動 118.*移動 60/);
  assert.deepEqual(dispatchPackets(false),{sent:['A','A','A','A','B'],firstB:5});
  assert.deepEqual(dispatchPackets(true),{sent:['A','B','A','A','A'],firstB:2});
- assert.equal(cooperativeTrials.network.run([1]).lines[0],'Ｂの札が届きません。');
+ assert.equal(cooperativeTrials.network.run([1]).lines[0],'Bの札が届きません。');
 });
 
 test('parallel work saves time only when respecting resources and prerequisites',()=>{

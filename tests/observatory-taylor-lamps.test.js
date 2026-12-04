@@ -22,7 +22,7 @@ test('正弦と指数の近似値を直接計算し、テイラーの誤差上�
   const error=Math.abs(Math.exp(x)-taylorPolynomial([1,1,1,1],x));
   assert.ok(error<taylorErrorLimit(Math.exp(Math.max(0,x)),x,3));
  }
- assert.match(taylorLampTrials.radius.run([2]).lines[1],/1\.875.*１、０、１、０/);
+ assert.match(taylorLampTrials.radius.run([2]).lines[1],/1\.875.*1、0、1、0/);
 });
 
 test('変化率と積分の依頼のあとに開き、六つの場面で正答だけが進む',()=>{
