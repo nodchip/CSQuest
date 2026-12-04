@@ -13,6 +13,8 @@ import {replaySharingJourney,sharingJourneyReason} from '../src/endgame-sharing-
 import {closureJourneyReason} from '../src/endgame-closure-journey.js';
 import {replayStreamJourney,streamJourneyReason} from '../src/endgame-stream-journey.js';
 import {fibLanternReason,replayFibLantern} from '../src/endgame-fib-lantern.js';
+import {debugDecisionReason,replayDebug} from '../src/endgame-debug.js';
+import {invariantDecisionReason,replayInvariant} from '../src/endgame-invariant.js';
 import {recursionAttemptReason,recursionSceneReason,replayRecursion} from '../src/endgame-recursion.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
@@ -80,6 +82,24 @@ test('入れ子の依頼は、数え残した札と終わらない呼び出し�
  const repair=replayRecursion('repair',[]);
  assert.match(recursionAttemptReason('repair',repair,'check'),/次も空のまま/u);
  assert.match(recursionSceneReason('repair',{scene:3}),/空の列で1.*途中に0/u);
+});
+
+test('赤い札の数え方は、残り枚数と証明で説明する順を根拠にする',()=>{
+ const trace=replayInvariant('trace',['step']);
+ assert.match(invariantDecisionReason('trace',trace,'check'),/まだ2枚/u);
+ const proof=replayInvariant('proof',[]);
+ assert.match(invariantDecisionReason('proof',proof,'card:2'),/すべてめくり終えた.*最初の0枚/u);
+ const compare=replayInvariant('compare',['step-wrong','step-correct','step-wrong','step-correct','step-correct','check']);
+ assert.match(invariantDecisionReason('compare',compare),/2枚.*1枚/u);
+});
+
+test('点検の説明は、最初の食い違いと新しい反例を示す',()=>{
+ const trace=replayDebug('trace',['step','step','step']);
+ assert.match(debugDecisionReason('trace',trace,'mark'),/最初の食い違い.*2枚目/u);
+ const repair=['rule:赤','test:0','test:1','test:2','review'];
+ assert.match(debugDecisionReason('repair',replayDebug('repair',repair),'review'),/0になり、三つの試験/u);
+ const probe=replayDebug('repair',[...repair,'probe:2']);
+ assert.match(debugDecisionReason('repair',probe,'conclude:all'),/赤が2枚.*1枚と数え/u);
 });
 
 test('設問を繰り返すだけのヒントを与えない',()=>{

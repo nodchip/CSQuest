@@ -7,6 +7,38 @@ export function compareDebugProbe(input){
  const actual=input.filter((color,index)=>color==='赤'&&input[index-1]!=='赤').length;
  return {expected,actual};
 }
+
+export function debugDecisionReason(kind,progress,action){
+ if(kind==='repair'){
+  if(progress.done)return progress.phase==='review'
+   ?'青・赤・赤では赤が2枚続きます。続く赤を1枚にまとめる別の装置は1枚と数えるので、最初の3通りが合っていても、この並びで食い違います。'
+   :'赤い札のときだけ数が増える設定にしたので、青だけの列では0枚、赤が2枚ある列では2枚になりました。';
+  if(progress.phase==='review'){
+   if(action==='review')return '青い札では増やさず、赤い札のときだけ増やしました。赤が2枚の並びでは2、青だけの並びと札のない並びでは0になり、三つの試験が合いました。';
+   const result=compareDebugProbe(debugProbes[progress.probe]);
+   if(action==='conclude:never')return '試した三つの並びでは、赤の枚数と装置の数が同じでした。その三つについては一致を確認できています。';
+   if(action==='conclude:all')return result.expected===result.actual
+    ?'この並びで合っていても、未確認の並びの答えはまだ分かりません。たとえば赤が続く並びも試してください。'
+    :`この並びには赤が${result.expected}枚ありますが、装置は${result.actual}枚と数えました。すべての並びで合うという主張は、この一例で崩れます。`;
+   return `いまの並びでは赤の枚数も装置の数も${result.expected}枚です。この並びだけでは、どこで食い違うか確かめられません。`;
+  }
+  if(!progress.rule)return 'どの色で数を増やすか決まっていません。条件を選ぶと、各並びで装置が何枚と数えるか試せます。';
+  if(progress.rule==='青')return '青だけの並びでは赤は0枚です。青を数えると装置はその並びで2枚と記録するため、欲しい答えとずれます。';
+  if(progress.rule==='all')return '赤、青、赤をすべて数えると3枚です。青のときにも増えるため、赤の2枚より一枚多くなります。';
+  return `選んだ条件では、あと${debugTests.length-Object.keys(progress.tests).length}通りを試していません。札がない場合も含めて確認します。`;
+ }
+ const input=debugInputs[Math.min(progress.scene,debugInputs.length-1)];
+ if(progress.done||progress.marked){
+  const firstBlue=input.indexOf('青')+1;
+  return `${firstBlue}枚目は青です。装置は色を見ずに1を足したので、赤の本当の枚数が変わらないところで数が食い違いました。`;
+ }
+ if(kind==='breakpoint')return `止めた${progress.point}枚目は赤です。装置は1を足して、赤の本当の枚数も1枚増えるため、この札では新しい食い違いは起きません。`;
+ if(!progress.index)return 'まだ札を処理していないので、装置の数も赤の枚数も0です。まず次の札を処理します。';
+ const firstBlue=input.indexOf('青')+1;
+ if(progress.actual===progress.expected)return `${progress.index}枚目までは赤の枚数と装置の数が${progress.actual}で合っています。次の札を処理して、数がどう変わるか見ます。`;
+ return `いまの表示には${progress.index}枚目までが含まれます。最初の食い違いは、青を初めて数えた${firstBlue}枚目です。この並びを最初から動かして、その札の直後で知らせます。`;
+}
+
 export function replayDebug(kind,history){
  if(!['trace','breakpoint','repair'].includes(kind)||!Array.isArray(history))return null;
  let scene=0,index=0,actual=0,expected=0,marked=false,phase='choose',point=null,rule=null,tests={},probe=null,done=false;

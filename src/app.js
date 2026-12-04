@@ -419,7 +419,7 @@ import {chainSteps,linearSteps,replayHash} from './endgame-hash.js';
 import {relationCases,replayRelation} from './endgame-relations.js';
 import {stringCases,replayStrings} from './endgame-strings.js';
 import {complexityCases,searchResourceCases,replayComplexity} from './endgame-complexity.js';
-import {compareDebugProbe,debugInputs,debugProbes,debugTests,replayDebug} from './endgame-debug.js';
+import {compareDebugProbe,debugDecisionReason,debugInputs,debugProbes,debugTests,replayDebug} from './endgame-debug.js';
 import {eventBindings,toggleCases,queueCases,replayEvents as replayTowerEvents} from './endgame-events.js';
 import {functionalCases,replayFunctional} from './endgame-functional.js';
 import {colorCases,replayColor,colorHex} from './endgame-color.js';
@@ -433,7 +433,7 @@ import {matrixOperationCases,matrixOperationLabels,matrixOperationResult,matrixS
 import {productShape,productShapeCases,replayProductShape} from './endgame-product-shape.js';
 import {cpuCases,replayCpu} from './endgame-cpu.js';
 import {osCases,replayOs} from './endgame-os.js';
-import {invariantInputs,proofCards,replayInvariant} from './endgame-invariant.js';
+import {invariantDecisionReason,invariantInputs,proofCards,replayInvariant} from './endgame-invariant.js';
 import {parcels,villages,helpers,jobs,modelingOneCases,modelingManyCases,modelingLookupCases,loanBoxes,loanTags,loanAttempts,replayModeling} from './endgame-modeling.js';
 import {weatherCases,riskCases,replayAgent} from './endgame-agent.js';
 import {loads,elapsed,replayPerformance} from './endgame-parallel-performance.js';
@@ -4463,7 +4463,26 @@ function invariantLab(kind){
   body=`${intro}<p>札は左から赤、青、赤の3枚です。最後の1枚までめくる仕掛けと、最後の1枚を残して止まる仕掛けを動かし、見つけた赤い札の枚数を比べましょう。</p><p>最後の1枚までめくる：めくった札 ${p.correct} 枚、赤い札 ${p.correctCount} 枚。${p.correct===3?'終了':'続行'}。</p><p>最後の1枚を残す：めくった札 ${p.wrong} 枚、赤い札 ${p.wrongCount} 枚。${p.wrong===2?'終了':'続行'}。</p>${p.done?'<p>誤った条件では最後の赤を数えず、1になります。正しい条件では2になります。この列は誤った手順への反例です。</p>':`<div class="actions"><button data-invariant-action="step-wrong" ${p.wrong===2?'disabled':''}>誤った条件で次へ</button><button data-invariant-action="step-correct" ${p.correct===3?'disabled':''}>正しい条件で次へ</button></div><button data-invariant-action="check">結果を比べる</button><button data-invariant-action="reset">両方を最初から</button>`}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','仕掛けの数え方を一緒に確かめましょう。')}`,goal:`${kind==='trace'?'二つの列で途中の数を確かめる':kind==='proof'?'数え方と終了の理由を組み立てる':'二つの止め方を比べる'}`,body:`${body}<p id="invariant-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="invariant-restart">もう一度試す</button>':''}${warning()}<p><button id="invariant-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"invariant-success",title:`${title}`,lesson:"ループ不変条件は、繰り返す前と各回の後に成り立つ性質です。その性質と停止条件を組み合わせると結果の正しさを、停止まで減り続ける量を示すと終了を説明できます。",body:`${dialogue('lira','数える仕掛けを確かめてくれてありがとう！')}<button id="invariant-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayInvariant(kind,next);if(!value){const status=app.querySelector('#invariant-status');status.textContent=kind==='trace'?'すべての札を数えてから確かめましょう。':kind==='proof'?'初め、1回の処理、終了時、終了する理由の順に考えましょう。':'両方が止まるまで動かし、数を比べましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);invariantLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#invariant-status');status.textContent=action==='check'?'次の列を確かめましょう。':action==='reset'?'最初の状態に戻しました。':'現在の状態を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#invariant-status');
+ if(p.done)addInlineCompletionReview(invariantDecisionReason(kind,p),status);
+ const act=action=>{
+  const next=[...history,action],value=replayInvariant(kind,next);
+  if(!value){status.textContent=invariantDecisionReason(kind,p,action);status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);
+   invariantLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#invariant-status').focus({preventScroll:true});
+  };
+  if(kind==='trace'&&action==='check'&&!value.done){
+   app.querySelector('[data-invariant-action="check"]').disabled=true;
+   status.textContent='';
+   const button=addInlineQuestReview({reason:invariantDecisionReason(kind,p),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='invariant-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-invariant-action]').forEach(button=>button.onclick=()=>act(button.dataset.invariantAction));app.querySelector('#invariant-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();invariantLab(kind);app.querySelector('#invariant-status').focus({preventScroll:true});});app.querySelector('#invariant-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#invariant-back').onclick=()=>show('choices');
 }
 function replacementLab(kind){
@@ -4873,7 +4892,29 @@ function debugLab(kind){
   body=p.done?`<h3 id="debug-result" tabindex="-1">試験で分かる範囲を見きわめました</h3><p>赤が連続する入力では、赤2枚を1枚と数える装置もあります。3つの結果は一致しましたが、すべての入力で正しいとは証明できません。新しい試験でも、期待値が間違っていれば不具合を見逃すことがあります。</p>`:`<h3 id="debug-review" tabindex="-1">別の装置でも試す</h3><p>別の装置も先ほどの3つの試験に合格しました。まだ試していない並びを選び、赤の数を正しく数えられない例を見つけましょう。</p><div class="actions" role="group" aria-labelledby="debug-review">${debugProbes.map((cards,i)=>`<button data-debug-action="probe:${i}">${list(cards)}を試す</button>`).join('')}</div>${result?`<p id="debug-probe-result" tabindex="-1">${list(debugProbes[p.probe])}で試すと、装置は${result.actual}枚と数えました。赤い札は${result.expected}枚です。</p><h4 id="debug-conclusion">3つの試験に合格して何が分かりますか？</h4><div class="actions" role="group" aria-labelledby="debug-conclusion"><button data-debug-action="conclude:all">どの並びでも正しく数える</button><button data-debug-action="conclude:untested">試した並びでは一致した。他の並びには不具合が残り得る</button><button data-debug-action="conclude:never">試した並びについても何も分からない</button></div>`:''}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('lira','花を数える装置の様子を一緒に調べてくれる？')}`,goal:`${kind==='repair'?(p.phase==='review'?'試験の結果から何が言えるか確かめる':'条件を直して3つの入力を試す'):'2つの並びを調べる'}`,body:`${kind==='repair'?'':`<p>進み具合：${p.scene} / ${debugInputs.length}</p>`}${p.phase==='review'?'':`<p>${intro}</p>`}${body}<p id="debug-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="debug-restart">もう一度試す</button>':''}${warning()}<p><button id="debug-back">工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"debug-success",title:`${title}`,lesson:"動作が期待と違ったら、入力と途中の状態を追って、最初に違いが出た場所を探せます。修正後のテストは試した場合を確かめるために役立ちます。",body:`${dialogue('lira','装置を調べてくれてありがとう！')}<button id="debug-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDebug(kind,next);if(!value){const status=app.querySelector('#debug-status');status.textContent=kind==='trace'?'装置が数えた枚数と赤い札の枚数を比べ、最初に食い違ったところを探しましょう。':kind==='breakpoint'?'青い札を処理する前に止め、処理後の数を確認しましょう。':p.phase==='review'?'赤い札の数を数え間違える並びを見つけましょう。':'3通りの札で試し、装置が数えた枚数を赤い札の枚数と比べましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);debugLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='review')app.querySelector('#debug-review').focus();else if(action.startsWith('probe:'))app.querySelector('#debug-probe-result').focus();else{const status=app.querySelector('#debug-status');status.textContent=action.startsWith('test:')?'装置が数えた枚数を赤い札の枚数と比べましょう。':action==='next'?'次の並びを試しましょう。':'操作した結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#debug-status');
+ if(p.done)addInlineCompletionReview(debugDecisionReason(kind,p),status);
+ else if(p.marked)status.textContent=debugDecisionReason(kind,p);
+ const act=action=>{
+  const next=[...history,action],value=replayDebug(kind,next);
+  if(!value){status.textContent=debugDecisionReason(kind,p,action);status.focus();return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);
+   debugLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='review')app.querySelector('#debug-review').focus();
+   else if(action.startsWith('probe:'))app.querySelector('#debug-probe-result').focus();
+   else app.querySelector('#debug-status').focus({preventScroll:true});
+  };
+  if(action==='review'){
+   app.querySelector('[data-debug-action="review"]').disabled=true;
+   status.textContent='';
+   const button=addInlineQuestReview({reason:debugDecisionReason(kind,value,action),anchor:status,
+    label:'次の場面へ',advance});
+   button.id='debug-next';
+   focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-debug-action]').forEach(button=>button.onclick=()=>act(button.dataset.debugAction));app.querySelector('#debug-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();debugLab(kind);app.querySelector('#debug-status').focus();});app.querySelector('#debug-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));if(p.phase==='review'&&p.done)app.querySelector('#success-dialog').addEventListener('close',()=>app.querySelector('#debug-result').focus());app.querySelector('#debug-back').onclick=()=>show('choices');
 }
 function complexityLab(kind){
