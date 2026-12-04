@@ -105,3 +105,18 @@ export function pathReview(result,target){
   return setting+(branch?branch.message:'')+`ノノは${path}進み、${target}に着きました。`;
  }).join('');
 }
+
+export function flowerAttemptReason(run,input){
+ if(run.output===null)return run.reason;
+ const blue=input.filter(color=>color==='blue').length;
+ if(run.output===blue)return input.length?
+  `この組の青い札は${blue}枚です。赤い札を除いた枚数と、知らせた${run.output}が一致しました。`:
+  '札が一枚もないので青い札も0枚です。手順が知らせた0が、その枚数と合っています。';
+ const last=run.history.at(-1);
+ const unread=last.remaining.filter(color=>color==='blue').length;
+ if(run.output<blue&&unread)return `知らせた数は${run.output}ですが、まだ青い札が${unread}枚残っています。残りの札をめくってから知らせます。`;
+ const blueSteps=run.history.filter(step=>step.command==='blue'&&step.current==='blue');
+ const countedCards=new Set(blueSteps.map(step=>step.remaining.length));
+ if(run.output>blue&&countedCards.size<blueSteps.length)return `知らせた数は${run.output}ですが、この組の青い札は${blue}枚です。次の札をめくらず、同じ青い札をもう一度数えています。`;
+ return `この組の青い札は${blue}枚でしたが、手順は${run.output}と知らせました。動きの記録で、青い札をめくったときに合計が一つ増えるか確かめてください。`;
+}

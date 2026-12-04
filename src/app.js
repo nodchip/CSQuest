@@ -30,7 +30,7 @@ import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {replayWorkshopTrial,workshopExperimentLimit} from './replay-workshop-trial.js';
-import {experimentReviewReason,pathReview,trialReviewReason} from './quest-question-review.js';
+import {experimentReviewReason,flowerAttemptReason,pathReview,trialReviewReason} from './quest-question-review.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -1368,6 +1368,27 @@ function finishInlineQuest(dialog){
  if(panel)panel.dataset.questResult=panel.dataset.questId;
  dialog.close();
 }
+function addInlineCompletionReview(reason,anchor){
+ const dialog=app.querySelector('#success-dialog');
+ const previous=app.querySelector('#open-result');
+ const review=document.createElement('div'),message=document.createElement('p');
+ const open=previous??document.createElement('button');
+ review.className='task-review';
+ message.id='inline-quest-reason';
+ message.textContent=reason;
+ open.id='open-result';
+ open.classList.add('primary');
+ open.textContent='達成の場面を見る';
+ open.setAttribute('aria-describedby',message.id);
+ open.onclick=()=>showAdventureModal(dialog);
+ (previous??anchor).before(review);
+ review.append(message,open);
+}
+function focusCompletionReview(){
+ const open=app.querySelector('#open-result');
+ open.focus({preventScroll:true});
+ open.parentElement.scrollIntoView({block:'nearest'});
+}
 function questResultLayout({title,body,art=''}) {
  const definition=questAtView(state?.place,state);
  return `<section class="scene story-split${art?' has-visual':''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}</div></section>`;
@@ -1512,17 +1533,18 @@ function flowerLab(){
  const names={clear:'合計を0に戻す',loop:'花札が残っていれば繰り返す',take:'花札を1枚めくる',blue:'青なら合計に1を足す',again:'繰り返しの終わり',report:'合計を知らせる'};
  const program=state.flowerProgram,caseIndex=state.flowerCase,finished=caseIndex===flowerCases.length,input=flowerCases[caseIndex],run=finished?null:runFlowers(program,input),trace=run?.history??[],shown=state.flowerShown,last=shown?trace[shown-1]:null,atEnd=state.flowerStarted&&shown===trace.length;
  const colors=xs=>xs.length?xs.map(x=>x==='blue'?'青':'赤').join('・'):'なし';
- app.innerHTML=questActivityLayout({title:`花びらの仕分け機`,speech:`${dialogue('lira','青い花びらには青い花札を、赤い花びらには赤い花札を付けたの。青い札だけを数える仕掛けを作ってくれる？')}`,goal:`4組の花札で、青い花札だけを数える手順を試す`,briefing:`<p>花札を順にめくり、青い札を数えましょう。</p><ul><li>試すたびに合計は0に戻ります。</li><li>「花札を1枚めくる」と、次の札が見えます。</li><li>「青なら合計に1を足す」は、今見えている札を数えます。めくらずに繰り返すと同じ札を数えます。</li></ul><p>繰り返しの始まりと終わりは1組使えます。</p><ul><li>始まりで残りの花札を見て、なければ繰り返しの外へ進みます。</li><li>「繰り返しの終わり」まで進んだら、始まりへ戻ります。</li><li>「合計を知らせる」を行うと、仕掛けが止まります。</li></ul>`,body:`<h3>手順を組み立てる</h3><p>下の手順札から選び、使いたい順に並べます。8枚まで置けます。並びを変えたら、1組目の花札から試し直します。</p><ol>${program.map(id=>`<li>${names[id]}</li>`).join('')||'<li>まだ札がありません。</li>'}</ol><div class="actions">${flowerCommands.map(id=>`<button data-flower-add="${id}" ${program.length>=8?'disabled':''}>${names[id]}</button>`).join('')}</div><button id="flower-undo" ${program.length?'':'disabled'}>最後の札を外す</button><h3 tabindex="-1" id="flower-trial">花札で試す</h3><p>進み具合：${caseIndex} / ${flowerCases.length}</p>${finished?'<p>4つの例すべてで、青い札を正しく数えられました。</p><button id="flower-restart">もう一度作る</button>':`<p>${caseIndex+1}組目の花札：${colors(input)}。青い花札の枚数を知らせましょう。</p><p>今の札：${last?.current?(last.current==='blue'?'青':'赤'):'なし'}、青の合計：${last?.count??0}、残りの札：${colors(last?.remaining??input)}</p>${last?`<p>直前に行ったこと：${names[last.command]}。</p>`:''}${!state.flowerStarted?'<button id="flower-start">この手順を試す</button>':!atEnd?'<button id="flower-step">一歩進める</button>':`<p>${run.output===null?run.reason:`知らせた数：${run.output}。${run.output===flowerExpected[caseIndex]?'この花札では正しく数えられました。':`この花札の青は${flowerExpected[caseIndex]}枚です。手順を直して試しましょう。`}`}</p>${run.output===flowerExpected[caseIndex]?'<button id="flower-next" class="primary">次の花札へ</button>':''}`}`}<p id="flower-status" role="status">${finished?'目標を達成しました！':'手順を組み立てて試しましょう。'}</p>${warning()}<button id="flower-back">工房へ戻る</button>`,after:`${finished?`${questSuccessDialog({headingId:"flower-success",title:`花びらの仕分け機`,lesson:'青い花札だけを数えるのは条件分岐、札がなくなるまで調べるのは繰り返しです。青の合計を記録する場所を変数と呼びます。',body:`${dialogue('lira','どの花札も数えられたわ。仕掛けを作ってくれてありがとう！')}${dialogue('nono','一つずつ試すと、青の合計が変わる様子も分かるね！')}<button id="flower-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({title:`花びらの仕分け機`,speech:`${dialogue('lira','青い花びらには青い花札を、赤い花びらには赤い花札を付けたの。青い札だけを数える仕掛けを作ってくれる？')}`,goal:`4組の花札で、青い花札だけを数える手順を試す`,briefing:`<p>花札を順にめくり、青い札を数えましょう。</p><ul><li>試すたびに合計は0に戻ります。</li><li>「花札を1枚めくる」と、次の札が見えます。</li><li>「青なら合計に1を足す」は、今見えている札を数えます。めくらずに繰り返すと同じ札を数えます。</li></ul><p>繰り返しの始まりと終わりは1組使えます。</p><ul><li>始まりで残りの花札を見て、なければ繰り返しの外へ進みます。</li><li>「繰り返しの終わり」まで進んだら、始まりへ戻ります。</li><li>「合計を知らせる」を行うと、仕掛けが止まります。</li></ul>`,body:`<h3>手順を組み立てる</h3><p>下の手順札から選び、使いたい順に並べます。8枚まで置けます。並びを変えたら、1組目の花札から試し直します。</p><ol>${program.map(id=>`<li>${names[id]}</li>`).join('')||'<li>まだ札がありません。</li>'}</ol><div class="actions">${flowerCommands.map(id=>`<button data-flower-add="${id}" ${program.length>=8?'disabled':''}>${names[id]}</button>`).join('')}</div><button id="flower-undo" ${program.length?'':'disabled'}>最後の札を外す</button><h3 tabindex="-1" id="flower-trial">花札で試す</h3><p>進み具合：${caseIndex} / ${flowerCases.length}</p>${finished?'<p>4つの例すべてで、青い札を正しく数えられました。</p><button id="flower-restart">もう一度作る</button>':`<p>${caseIndex+1}組目の花札：${colors(input)}。青い花札の枚数を知らせましょう。</p><p>今の札：${last?.current?(last.current==='blue'?'青':'赤'):'なし'}、青の合計：${last?.count??0}、残りの札：${colors(last?.remaining??input)}</p>${last?`<p>直前に行ったこと：${names[last.command]}。</p>`:''}${!state.flowerStarted?'<button id="flower-start">この手順を試す</button>':!atEnd?'<button id="flower-step">一歩進める</button>':`<p>${flowerAttemptReason(run,input)}</p>${run.output===flowerExpected[caseIndex]?'<button id="flower-next" class="primary">次の花札へ</button>':''}`}`}<p id="flower-status" role="status">${finished?'目標を達成しました！':'手順を組み立てて試しましょう。'}</p>${warning()}<button id="flower-back">工房へ戻る</button>`,after:`${finished?`${questSuccessDialog({headingId:"flower-success",title:`花びらの仕分け機`,lesson:'青い花札だけを数えるのは条件分岐、札がなくなるまで調べるのは繰り返しです。青の合計を記録する場所を変数と呼びます。',body:`${dialogue('lira','どの花札も数えられたわ。仕掛けを作ってくれてありがとう！')}${dialogue('nono','一つずつ試すと、青の合計が変わる様子も分かるね！')}<button id="flower-finish" class="primary">結果を見る</button>`})}`:''}`});
  if(last?.command==='loop'){const note=document.createElement('p');note.textContent=last.remaining.length?'札が残っているので、繰り返しの中へ進みます。':'札が残っていないので、繰り返しを終えます。';app.querySelector('#flower-status').before(note);}
  const redraw=()=>{recordQuestProgress();flowerLab();};
  app.querySelectorAll('[data-flower-add]').forEach(button=>button.onclick=()=>{state.flowerProgram=[...program,button.dataset.flowerAdd];state.flowerCase=0;state.flowerShown=0;state.flowerStarted=false;redraw();(app.querySelector(`[data-flower-add="${button.dataset.flowerAdd}"]:not(:disabled)`)??app.querySelector('#flower-undo')).focus({preventScroll:true});});
  app.querySelector('#flower-undo').onclick=()=>{state.flowerProgram=program.slice(0,-1);state.flowerCase=0;state.flowerShown=0;state.flowerStarted=false;redraw();(app.querySelector('#flower-undo:not(:disabled)')??app.querySelector('[data-flower-add]')).focus({preventScroll:true});};
  app.querySelector('#flower-start')?.addEventListener('click',()=>{state.flowerStarted=true;redraw();const next=app.querySelector('#flower-step')??app.querySelector('#flower-retry')??app.querySelector('#flower-trial');if(!trace.length&&run.reason)next.setAttribute('aria-label',`${run.reason} ${next.textContent}`);next.focus({preventScroll:true});});
  if(atEnd&&run?.output!==flowerExpected[caseIndex]){const retry=document.createElement('button');retry.id='flower-retry';retry.textContent='同じ花札をもう一度試す';app.querySelector('#flower-status').before(retry);retry.onclick=()=>{state.flowerShown=0;state.flowerStarted=false;redraw();app.querySelector('#flower-start').focus();};}
- app.querySelector('#flower-step')?.addEventListener('click',()=>{state.flowerShown++;const current=run.history[state.flowerShown-1],ended=state.flowerShown===trace.length;redraw();const next=app.querySelector('#flower-step')??app.querySelector('#flower-next')??app.querySelector('#flower-retry')??app.querySelector('#flower-trial');const branch=current.command==='loop'?(current.remaining.length?'繰り返しの中へ進みます。':'繰り返しを終えます。'):'';const result=ended?(run.output===null?run.reason:`知らせた数は${run.output}。${run.output===flowerExpected[caseIndex]?'正しく数えられました。':`青は${flowerExpected[caseIndex]}枚です。`}`):'';next.setAttribute('aria-label',`${names[current.command]}。青の合計は${current.count}、今の札は${current.current?(current.current==='blue'?'青':'赤'):'なし'}、残りは${colors(current.remaining)}。${branch}${result}${next.textContent}`);next.focus({preventScroll:true});});
- app.querySelector('#flower-next')?.addEventListener('click',()=>{state.flowerCase++;state.flowerShown=0;state.flowerStarted=false;if(state.flowerCase===flowerCases.length)markQuestComplete('workshop-flower-lab');redraw();if(state.flowerCase===flowerCases.length)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#flower-trial').focus({preventScroll:true});});
+ app.querySelector('#flower-step')?.addEventListener('click',()=>{state.flowerShown++;const current=run.history[state.flowerShown-1],ended=state.flowerShown===trace.length;redraw();const next=app.querySelector('#flower-step')??app.querySelector('#flower-next')??app.querySelector('#flower-retry')??app.querySelector('#flower-trial');const branch=current.command==='loop'?(current.remaining.length?'繰り返しの中へ進みます。':'繰り返しを終えます。'):'';const result=ended?flowerAttemptReason(run,input):'';next.setAttribute('aria-label',`${names[current.command]}。青の合計は${current.count}、今の札は${current.current?(current.current==='blue'?'青':'赤'):'なし'}、残りは${colors(current.remaining)}。${branch}${result}${next.textContent}`);next.focus({preventScroll:true});});
+ app.querySelector('#flower-next')?.addEventListener('click',()=>{state.flowerCase++;state.flowerShown=0;state.flowerStarted=false;if(state.flowerCase===flowerCases.length)markQuestComplete('workshop-flower-lab');redraw();if(state.flowerCase===flowerCases.length)focusCompletionReview();else app.querySelector('#flower-trial').focus({preventScroll:true});});
  app.querySelector('#flower-restart')?.addEventListener('click',()=>{state.flowerProgram=[];state.flowerCase=0;state.flowerShown=0;state.flowerStarted=false;redraw();app.querySelector('#flower-trial').focus();});
  app.querySelector('#flower-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#flower-back').onclick=()=>show('choices');
+ if(finished)addInlineCompletionReview('青が2枚の組では2、赤だけの組と空の組では0、青が1枚の組では1になりました。札の枚数や色が変わっても、青い札を数えられています。',app.querySelector('#flower-status'));
 }
 function forestEncounter(){
   app.innerHTML=`<section class="scene story-split has-visual"><h1>森の入口での出会い</h1><div class="hero-visual"><div class="characters"><figure><img src="./data/art/kaede.webp" width="633" height="950" decoding="async" loading="lazy" alt="外套をまとった森の配達人カエデの全身"><figcaption><strong>カエデ</strong><br>森を行き来する配達人</figcaption></figure></div></div><div class="story-copy"><p>工房の外へ出ると、森の入口で旅支度をした人が地図を広げていました。</p>${dialogue('kaede','森の奥に薬草を置いてきてしまって。荷物を持ったままだと、細い道を通れないんだ。')}${dialogue('nono','わたしなら通れるよ！ 道を教えてくれない？')}<p>ノノに道を教え、薬草のところまで案内しましょう。</p>${warning()}<div class="actions"><button class="primary" id="forest-accept">手伝う</button><button id="forest-back">いったん工房へ戻る</button></div></div></section>`;
@@ -1640,7 +1662,11 @@ function cityQuest(){
   let activity='';
   if(sorting){
     const row=sort.values.map((value,index)=>`<span class="stone" aria-label="${index+1}番目は${value}">${value}</span>${index<sort.values.length-1?`<button data-swap="${index}" aria-label="${value}と${sort.values[index+1]}を入れ替える" ${done||state.citySort.length>=500?'disabled':''}>⇄</button>`:''}`).join('');
-    activity=`<p>左から小さい数字の順に並べます。隣り合う品札の間の矢印を押すと、2枚を入れ替えられます。</p><div class="stones" aria-label="品札の並び">${row}</div><p role="status">${done?'品札が小さい順に並びました。':'まだ小さい順には並んでいません。'}</p>`;
+    const index=state.citySort.at(-1),left=sort.values[index],right=sort.values[index+1];
+    const feedback=index===undefined?'隣り合う品札の数を比べてください。':left<right?
+     `${right}と${left}を替えると、小さい${left}が左に来ました。`:
+     `${right}は${left}より小さい数でした。替えると大きい${left}が左に来て、順番が逆になりました。`;
+    activity=`<p>左から小さい数字の順に並べます。隣り合う品札の間の矢印を押すと、2枚を入れ替えられます。</p><div class="stones" aria-label="品札の並び">${row}</div><p role="status">${done?'品札が小さい順に並びました。':feedback}</p>`;
   }else{
     const next=containerEvents[queue.history.length];
     const actions=next?.put?`<button id="queue-put">荷物 ${next.put} を受け付ける</button>`:next?.take?queue.items.map(item=>`<button data-take="${item}">荷物 ${item} を届ける</button>`).join(''):'';
@@ -1648,9 +1674,19 @@ function cityQuest(){
   }
   app.innerHTML=questActivityLayout({title:`${questTitle}`,speech:`${dialogue(speaker,sorting?'品札を小さい順に並べてほしいの。お客さんが欲しい品を見つけやすくなるわ。':'祭りの飾りや品物が入った荷物を、受け付けた順に届けたいんだ。順番を一緒に見てくれる？')}`,goal:`${sorting?'品札を小さい順に並べる':'すべての荷物を受け付けた順に届ける'}`,body:`${activity}<details><summary>手がかりを聞く</summary><p>${sorting?'隣同士を比べて、左の数字が大きければ入れ替えてみましょう。':'待っている荷物を左から見て、残っている中で最初に受け付けたものを選びましょう。'}</p></details><details><summary>操作の記録を見る</summary><p>${log.length?log.join(' → '):'まだ操作はありません。'}</p></details>${warning()}<div class="actions"><button id="reset">この依頼を最初からやり直す</button><button id="back">依頼の受付へ戻る</button></div>`,after:`${done?`<section class="panel result"><h2>${sorting?'品札が並びました！':'荷物を届けました！'}</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"city-success-title",title:`${sorting?'品札が並びました！':'荷物を届けました！'}`,lesson:sorting?'隣り合う品札を比べて入れ替え、小さい順に並べました。データを決まった順に並べる操作を整列（ソート）と呼びます。':'先に受け付けた荷物から届けました。先に入れたものから取り出す順番を先入れ先出し（FIFO）と呼び、キュー（待ち行列）で扱えます。',body:`${dialogue(speaker,sorting?'ありがとう！ これでお客さんが探しやすくなるわ。':'ありがとう！ 届いた順に、みんなに渡せたよ。')}<div class="actions"><button id="finish" class="primary">結果を伝える</button><button id="review">操作の記録を見る</button></div>`})}`:''}`});
   if(state.cityFrom==='city')app.querySelector('#back').textContent='街へ戻る';
-  app.querySelectorAll('[data-swap]').forEach(button=>button.onclick=()=>{const index=button.dataset.swap;state.citySort.push(Number(index));recordQuestProgress();cityQuest();if(restoreCitySort(state.citySort).done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector(`[data-swap="${index}"]:not(:disabled)`)?.focus();});
+  if(done){
+   const reason=sorting?`品札は${sort.values.join('、')}の順です。隣の札をすべて比べて、左の数が右より大きい場所がなくなりました。`:
+    `待っている荷物を、先に受け付けた順に送りました。Dはあとから入ったので、先に待っていたA、B、Cの後に出発します。`;
+   addInlineCompletionReview(reason);
+  }
+  app.querySelectorAll('[data-swap]').forEach(button=>button.onclick=()=>{
+   const index=Number(button.dataset.swap);
+   state.citySort.push(index);recordQuestProgress();cityQuest();
+   if(restoreCitySort(state.citySort).done){focusCompletionReview();return;}
+   app.querySelector(`[data-swap="${index}"]:not(:disabled)`)?.focus();
+  });
   app.querySelector('#queue-put')?.addEventListener('click',()=>{const event=containerEvents[queue.history.length];state.cityQueue.push(`put:${event.put}`);recordQuestProgress();cityQuest();(app.querySelector('[data-take]')||app.querySelector('#queue-put'))?.focus();});
-  app.querySelectorAll('[data-take]').forEach(button=>button.onclick=()=>{const action=`take:${button.dataset.take}`,next=containerStep(queue,action);if(next.history.length===queue.history.length){app.querySelector('#queue-message').textContent=next.message;return;}state.cityQueue.push(action);recordQuestProgress();cityQuest();if(state.cityQueue.length===containerEvents.length)showAdventureModal(app.querySelector('#success-dialog'));else (app.querySelector('[data-take]')||app.querySelector('#queue-put'))?.focus();});
+  app.querySelectorAll('[data-take]').forEach(button=>button.onclick=()=>{const action=`take:${button.dataset.take}`,next=containerStep(queue,action);if(next.history.length===queue.history.length){app.querySelector('#queue-message').textContent=next.message;return;}state.cityQueue.push(action);recordQuestProgress();cityQuest();if(state.cityQueue.length===containerEvents.length)focusCompletionReview();else (app.querySelector('[data-take]')||app.querySelector('#queue-put'))?.focus();});
   app.querySelector('#reset').onclick=async()=>{if(!await confirmAdventure('この依頼の途中の操作を最初からやり直しますか？'))return;if(sorting)state.citySort=[];else state.cityQueue=[];recordQuestProgress();cityQuest();app.querySelector('#reset').focus();};
   app.querySelector('#back').onclick=()=>{const from=state.cityFrom;show(from);if(from==='city')app.querySelector('#city-open-quests')?.focus();else{const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus();}}};
   const dialog=app.querySelector('#success-dialog');if(dialog){let reviewing=false;app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>{reviewing=true;dialog.close();};app.querySelector('#finish').onclick=()=>{dialog.close();markQuestComplete(state.cityQuest);show('city-result');};dialog.addEventListener('close',()=>{if(!app.contains(dialog))return;if(reviewing){reviewing=false;const details=app.querySelectorAll('details')[1];details.open=true;details.querySelector('summary').focus();}else app.querySelector('#open-result')?.focus();});}
@@ -1685,7 +1721,20 @@ function harborQuest(){
   const route=state.harborRoute,current=route.at(-1)??'port',next=harborNext(route),done=harborDelivered(route);
   const nodes=['port','light','fog','village','hill','home'].map(id=>`<button class="route-node route-${id}${id===current?' current':''}${route.includes(id)?' visited':''}" data-point="${id}" aria-label="${harborNodes[id]}${id===current?'、知らせの現在地':''}">${id===current?'✉ ':''}${harborNodes[id]}</button>`).join('');
   app.innerHTML=questActivityLayout({title:`家族へ知らせを届けよう`,speech:`${dialogue('ren','港に着いた旅人が、家族に無事を伝えたいんだ。中継所をたどって、知らせを届けよう！')}`,goal:`知らせを家まで届ける`,briefing:`<p>線でつながった次の場所を選ぶと、✉ がそこへ進みます。霧の岬からは先へ進めません。</p>`,body:`<div class="route-map" role="group" aria-label="知らせを届ける地図"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 50 L38 17 L63 50 M12 50 L38 50 M12 50 L38 83 L63 50 M63 50 L88 50"/></svg>${nodes}</div><p id="route-status" role="status">知らせの現在地：${harborNodes[current]}。${done?'家に届きました！':next.length?'線でつながった次の場所を選んでください。':'ここからは先へ進めません。一つ前に戻って別の道を選びましょう。'}</p><details><summary>通った道を見る</summary><p>${['port',...route].map(id=>harborNodes[id]).join(' → ')}</p></details><details><summary>手がかりを聞く</summary><p>灯台か浜辺の中継所から丘の中継所へ進むと、家へ届けられます。</p></details>${warning()}<div class="actions"><button id="undo" ${route.length?'':'disabled'}>直前の操作を取り消す</button><button id="back">港へ戻る</button></div>`,after:`${done?`<section class="panel result"><h2>知らせが届きました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"harbor-success",title:`知らせが届きました！`,lesson:'知らせを中継所から次の場所へ渡しました。コンピュータの通信でも、途中の機器が次の送り先へデータを転送します。',body:`${dialogue('ren','届いたよ！ 家族も安心してくれるね。')}<div class="actions"><button id="finish" class="primary">結果を伝える</button><button id="review">通った道を見る</button></div>`})}`:''}`});
-  app.querySelectorAll('[data-point]').forEach(button=>button.onclick=()=>{const id=button.dataset.point;if(!next.includes(id)){app.querySelector('#route-status').textContent='そこへは今いる場所から直接進めません。線でつながる次の場所を選んでください。';return;}state.harborRoute.push(id);recordQuestProgress();harborQuest();if(harborDelivered(state.harborRoute))showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector(`[data-point="${id}"]`).focus();});
+  if(done)addInlineCompletionReview(`港から${route.slice(0,-1).map(id=>harborNodes[id]).join('と')}を通り、家へ届けました。どの中継所にも次の場所へつながる道があるので、一通の知らせを最後まで渡せます。`);
+  app.querySelectorAll('[data-point]').forEach(button=>button.onclick=()=>{
+   const id=button.dataset.point;
+   if(!next.includes(id)){
+    const options=next.map(place=>harborNodes[place]).join('か、');
+    app.querySelector('#route-status').textContent=options?
+     `${harborNodes[current]}から${harborNodes[id]}へ直接つながる道はありません。ここからは${options}へ渡せます。`:
+     `${harborNodes[current]}から先へ渡せる道がありません。一つ前に戻って別の道を選びましょう。`;
+    return;
+   }
+   state.harborRoute.push(id);recordQuestProgress();harborQuest();
+   if(harborDelivered(state.harborRoute))focusCompletionReview();
+   else app.querySelector(`[data-point="${id}"]`).focus();
+  });
   app.querySelector('#undo').onclick=()=>{state.harborRoute.pop();recordQuestProgress();harborQuest();app.querySelector(`[data-point="${state.harborRoute.at(-1)??'port'}"]`).focus();};
   app.querySelector('#back').onclick=()=>show('harbor');
   const dialog=app.querySelector('#success-dialog');if(dialog){let reviewing=false;app.querySelector('#open-result').onclick=()=>showAdventureModal(dialog);app.querySelector('#review').onclick=()=>{reviewing=true;dialog.close();};app.querySelector('#finish').onclick=()=>{dialog.close();markQuestComplete('harbor-message');show('harbor-result');};dialog.addEventListener('close',()=>{if(!app.contains(dialog))return;if(reviewing){reviewing=false;const details=app.querySelector('details');details.open=true;details.querySelector('summary').focus();}else app.querySelector('#open-result')?.focus();});}
@@ -1982,15 +2031,41 @@ function searchLab(){
  const labels=['60を左から','60を真ん中から','25を左から','25を真ん中から','10を左から','10を真ん中から'];
  app.innerHTML=questActivityLayout({title:`棚の探し方を比べる`,speech:`${dialogue('aoi','同じ棚を二通りに探して、見つかるまでに番号を何回比べるか調べたいの。手伝ってくれる？')}`,goal:`三つの番号を二通りの方法で探す`,briefing:`<p>棚の番号は小さい順で、重複はありません。左から探す方法は、見つかるか最後まで調べるまで一枚ずつ比べます。真ん中から探す方法は、比べた番号より小さいか大きいかで残す範囲を半分にします。候補が偶数枚なら左寄りの中央を選びます。</p><p>番号との照合を一回ずつ数えます。候補がなくなったら「見つからない」を押してください。</p>`,body:`<p>進み具合：${progress.stage} / ${searchCases.length}</p>${current?`<h3>${labels[progress.stage]}</h3><p>${current.target}番を${current.method==='linear'?'左から順に':'残った範囲の真ん中から'}探しましょう。今回の照合：${progress.comparisons}回</p><div class="actions">${shelf.map((n,i)=>`<button data-shelf="${i}" ${i<progress.low||i>progress.high?'disabled':''}>${n}</button>`).join('')}</div><button id="search-missing" ${progress.low<=progress.high?'disabled':''}>見つからない</button>`:`<h3>三つの番号を探し終えました</h3><p>60番：左から ${progress.counts[0]}回、真ん中から ${progress.counts[1]}回。25番：左から ${progress.counts[2]}回、真ん中から ${progress.counts[3]}回。10番：左から ${progress.counts[4]}回、真ん中から ${progress.counts[5]}回。</p><p>比べる回数は、探す番号や棚の並び、探し方によって変わります。この棚では先頭の10番は左からのほうが少ない回数で見つかりました。</p><button id="search-restart">もう一度試す</button>`}<p id="search-status" role="status" tabindex="-1">${progress.done?'目標を達成しました！':'次に比べる番号を選びましょう。'}</p>${warning()}<button id="search-back">森の文庫へ戻る</button>`,after:`${progress.done?`${questSuccessDialog({headingId:"search-success",title:`棚の探し方を比べる`,lesson:'左から順に調べる方法は線形探索、中央を比べて候補を半分ずつ減らす方法は二分探索です。二分探索を使うには、番号が順に並んでいる必要があります。',body:`${dialogue('aoi','探し方の違いが分かったわ。手伝ってくれてありがとう。')}${dialogue('nono','見つける場所でも回数が変わるんだね！')}<button id="search-finish" class="primary">結果を見る</button>`})}`:''}`});
  const heading=app.querySelector('section.panel h3');heading.tabIndex=-1;
+ const status=app.querySelector('#search-status');
+ if(progress.done)addInlineCompletionReview('番号順なので、中央で比べれば、探す範囲の片側を外せます。60のように後ろの番号を探すときは照合を減らせます。最初にある10なら、左から一回で見つかります。',status);
+ else status.insertAdjacentHTML('afterend',taskReviewMarkup(progress.stage+1===searchCases.length));
  if(history.length){
   const action=history.at(-1),before=replaySearch(history.slice(0,-1)),previous=searchCases[before.stage];let message='';
-  if(action==='missing')message=`${previous.target}番は候補がなくなったため、棚にはありませんでした。`;
-  else if(shelf[action]===previous.target)message=`${shelf[action]}番が見つかりました。`;
-  else if(previous.method==='linear')message=`${shelf[action]}番は${previous.target}番ではないため、次を調べます。`;
-  else message=`${shelf[action]}番は${previous.target}番より${shelf[action]<previous.target?'小さいので、右側':'大きいので、左側'}に候補を絞ります。`;
-  const feedback=document.createElement('p');feedback.textContent=message;heading.after(feedback);
+  if(before.stage===progress.stage){
+   if(previous.method==='linear')message=`${shelf[action]}番は${previous.target}番ではないため、次を調べます。`;
+   else message=`${shelf[action]}番は${previous.target}番より${shelf[action]<previous.target?'小さいので、右側':'大きいので、左側'}に候補を絞ります。`;
+   const feedback=document.createElement('p');feedback.textContent=message;heading.after(feedback);
+  }
  }
- const act=action=>{const next=[...history,action],value=replaySearch(next);if(!value){app.querySelector('#search-status').textContent=current.method==='linear'?'左から順に、まだ調べていない番号を選び直しましょう。':'残った範囲の中央を選び直しましょう。偶数枚なら左寄りの中央です。';app.querySelector('#search-status').focus({preventScroll:true});return;}recordQuestProgress('archive-search-lab',{searchHistory:next},value.done);searchLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('section.panel h3').focus({preventScroll:true});};
+ const act=action=>{
+  const next=[...history,action],value=replaySearch(next);
+  if(!value){
+   const {low,high}=progress;
+   status.textContent=low>high?'候補の札をすべて調べました。「見つからない」で記録できます。':
+    current.method==='linear'?`まだ確認していない札の先頭は${shelf[low]}番です。途中の札を飛ばすと、探している番号を見落とします。`:
+    `${shelf[low]}番から${shelf[high]}番までの中央は${shelf[Math.floor((low+high)/2)]}番です。そこを調べると、残る候補の範囲を大きく減らせます。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('archive-search-lab',{searchHistory:next},value.done);searchLab();
+   if(value.done)showAdventureModal(app.querySelector('#success-dialog'));
+   else app.querySelector('section.panel h3').focus({preventScroll:true});
+  };
+  if(value.stage===progress.stage){advance();return;}
+  const count=value.counts.at(-1);
+  const outcome=action==='missing'?`候補がなくなったので、${current.target}番は棚にありません。`:
+   `${shelf[action]}番が目標の番号と同じなので、ここで見つかりました。`;
+  const comparison=current.method==='binary'?`同じ番号を探すのに、左から順だと${value.counts.at(-2)}回、真ん中からだと${count}回比べました。`:
+   `左から順に${count}回比べました。`;
+  for(const control of app.querySelectorAll('[data-shelf], #search-missing'))control.disabled=true;
+  status.textContent='';
+  showTaskReview(outcome+comparison,advance);
+ };
  app.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>act(Number(b.dataset.shelf)));app.querySelector('#search-missing')?.addEventListener('click',()=>act('missing'));app.querySelector('#search-restart')?.addEventListener('click',()=>{state.searchHistory=[];recordQuestProgress();searchLab();app.querySelector('section.panel h3').focus();});app.querySelector('#search-back').onclick=()=>show('mid-archive');app.querySelector('#search-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));
 }
 const midQuestLessons={'archive-search':'番号順の記録は、比べた結果から探す範囲を狭められます。中央付近を調べる方法は、二分探索の考え方につながります。','archive-filter':'二つの条件を両方満たす記録だけを選ぶとき、「かつ（AND）」を使って考えられます。','windmill-lamp':'橋が丈夫で、向こうからの合図もあるときだけ灯る部品は、論理積（AND）の例です。すべての組み合わせで試すと、振る舞いを確かめられます。','windmill-order':'作業には、先に終えておく必要があるものがあります。互いに待つ必要のない仕事は、どちらから進めてもかまいません。'};

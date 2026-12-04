@@ -7,9 +7,10 @@ import {fourQuests} from '../src/four-regions.js';
 import {levels,runScenarios} from '../src/engine.js';
 import {forgeStationQuests,forgeStationReplay} from '../src/forge-station.js';
 import {towerGateQuests,towerGateReplay} from '../src/tower-gate.js';
+import {flowerTracePrograms,runFlowers} from '../src/endgame-workshop.js';
 import {replayWorkshopTrial} from '../src/replay-workshop-trial.js';
 import {changingConditions,measurement,playEvents} from '../src/workshop-measurements.js';
-import {experimentReviewReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
+import {experimentReviewReason,flowerAttemptReason,pathReview,trialReviewReason} from '../src/quest-question-review.js';
 import {looksLikeHeading} from '../scripts/question-design-checks.mjs';
 import {reviewEveryExperiment} from '../scripts/experiment-question-audit.mjs';
 
@@ -227,4 +228,14 @@ test('中継塔、関所、鍛冶街と駅の操作は、実際に足りない�
  assert.throws(()=>forgeStationReplay('station-fcfs',['A']),/荷物A.*9時20分.*荷物B.*9時/u);
  assert.throws(()=>forgeStationReplay('station-lock',['take:A','take:B']),/Aが使っています.*Bは返されてから/u);
  assert.throws(()=>forgeStationReplay('station-memory',['slot:0','slot:2','place']),/間にすき間/u);
+});
+
+test('花札の仕分けは、未確認の札と二度数えた札を区別する',()=>{
+ const mixed=['blue','red','blue'];
+ const all=flowerAttemptReason(runFlowers(flowerTracePrograms.all,mixed),mixed);
+ assert.match(all,/青い札は2枚.*知らせた2が一致/u);
+ const unfinished=flowerAttemptReason(runFlowers(flowerTracePrograms.first,mixed),mixed);
+ assert.match(unfinished,/知らせた数は1.*青い札が1枚残っています/u);
+ const repeated=flowerAttemptReason(runFlowers(['take','blue','blue','report'],['blue']),['blue']);
+ assert.match(repeated,/知らせた数は2.*同じ青い札をもう一度/u);
 });
