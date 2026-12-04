@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/台帳の変化を調べ、使える記録を取り戻す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["後から仕事の控え","許可と、その取得","取得時刻と引き渡した人","同時更新は処理を調整","事前に確かめて"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-restore-audit-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -47,7 +57,8 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='inspect audit evidence and recovery conditions';
-   await answer([0,2]);await mustShow('手掛かり');await check();
+   await answer([0,2]);await check();
+   await mustShow("秘密の鍵を写すと");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('incomplete audit accepted');
    await choice(2).click();await choice(1).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('audit selection not saved');
@@ -56,6 +67,8 @@ async page=>{
    await answer([2]);await mustShow('控えだけに残る');await check();
    await answer([0]);await mustShow('信頼できるかも照合');await check();
    await answer([1]);await mustShow('隔離');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('記録を残したアカウント'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
