@@ -297,7 +297,7 @@ import {usabilityCases,replayUsability} from './endgame-usability.js';
 import {forecastCases,replayForecast,errorCases,replayForecastErrors} from './endgame-ai.js';
 import {typeCases,tryTypeCards,replayTypeCards,typeBranchReason,branchCases,replayTypeBranch} from './endgame-types.js';
 import {fitScenes,fitImage,replayFit,pixelScenes,replayPixels} from './endgame-image.js';
-import {imageExamples,reduceImage,expandImage,replayResample} from './endgame-resample.js';
+import {imageExamples,sampleIndices,reduceImage,expandImage,replayResample} from './endgame-resample.js';
 import {stackScripts,replayStack} from './endgame-stack.js';
 import {replayScrollRetrieval} from './endgame-scroll-retrieval.js';
 import {replaySquareInduction} from './endgame-square-induction.js';
@@ -7414,7 +7414,45 @@ function colorLab(kind){
  const key={light:'colorLightHistory',filter:'colorFilterHistory',compare:'colorCompareHistory'}[kind],id=`garden-color-${kind}`,title={light:'光を重ねる',filter:'光を通す',compare:'二つの色作りを比べる'}[kind],history=state[key]??[],p=replayColor(kind,history),cases=colorCases[kind],task=cases[Math.min(p.scene,cases.length-1)],names={R:'赤い光',G:'緑の光',B:'青い光',C:'シアンのフィルター',M:'マゼンタのフィルター',Y:'黄色のフィルター'},bits={R:4,G:2,B:1,C:4,M:2,Y:1},colors=['黒','青','緑','シアン','赤','マゼンタ','黄','白'],components=p.mode==='rgb'?['R','G','B']:['C','M','Y'],selected=p.mode==='rgb'?p.rgb:p.cmy;
  const instructions=p.mode==='rgb'?'赤・緑・青の光を重ねます。光がないと黒、3色すべてで白になる理想的な模型です。':'白い光から、シアンは赤、マゼンタは緑、黄色は青を取り除く理想的なフィルターです。何も置かなければ白い光が通ります。';
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi','庭の灯り絵に色をつけたいんだ。一緒に試そう！')}`,goal:`${cases.length}つの色を作る`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>これは光の成分があるかないかだけを扱う模型です。実際の表示器や材料による色の違いは扱いません。</p>${kind==='compare'&&!p.done?`<p>それぞれの方法で同じ目標色を作り、「この方法を記録」を押しましょう。</p><fieldset><legend>色の作り方</legend><div class="actions"><button data-color-action="mode:rgb" aria-pressed="${p.mode==='rgb'}">光を重ねる</button><button data-color-action="mode:cmy" aria-pressed="${p.mode==='cmy'}">フィルターを使う</button></div></fieldset><p>記録：光 ${p.recorded.rgb?'済み':'まだ'}、フィルター ${p.recorded.cmy?'済み':'まだ'}。</p>`:''}${p.done?'<p>すべての色を確かめました。</p>':`<h3>${p.scene+1}つ目：${task.name}を作る</h3><p>${instructions}</p><fieldset><legend>${p.mode==='rgb'?'重ねる光':'使うフィルター'}</legend><div class="actions">${components.map(c=>`<button data-color-action="toggle:${c}" aria-pressed="${Boolean(selected&bits[c])}">${names[c]}：${selected&bits[c]?'選択中':'未選択'}</button>`).join('')}</div></fieldset><p>結果：${colors[p.output]}（赤 ${p.output&4?'あり':'なし'}、緑 ${p.output&2?'あり':'なし'}、青 ${p.output&1?'あり':'なし'}、${colorHex(p.output)}）。</p><div aria-hidden="true" style="height:3rem;max-width:12rem;border:1px solid currentColor;background:${colorHex(p.output)}"></div><div class="actions">${kind==='compare'?'<button data-color-action="record">この方法を記録</button>':''}<button data-color-action="check" class="primary">結果を確かめる</button></div>`}<p id="color-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'成分を選んで試しましょう。'}</p>${p.done?'<button id="color-restart">もう一度試す</button>':''}${warning()}<p><button id="color-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"color-success",title:`${title}`,lesson:"RGB 色モデルでは、光の赤・緑・青それぞれの強さを数で表します。三つの成分の組を変えて色を作れます。",body:`${dialogue('nagi','色の作り方が分かったよ。ありがとう！')}<button id="color-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayColor(kind,next);if(!value){const status=app.querySelector('#color-status');status.textContent=kind==='compare'&&action==='check'?'光とフィルターの両方で目標色を作り、それぞれ記録しましょう。':'目標色と、光の成分を比べてみましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);colorLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#color-status');status.textContent=action==='check'?'次の色を試しましょう。':action==='record'?'この方法を記録しました。':'選んだ成分と結果を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#color-status');
+ const maskText=(mask,names)=>[4,2,1].flatMap((bit,i)=>mask&bit?[names[i]]:[]).join('・');
+ const channels=mask=>maskText(mask,['赤','緑','青']);
+ const explain=(mode,target)=>{
+  if(mode==='rgb')return target?`足した ${channels(target)} の光がそのまま残るので、${colors[target]} になります。`:'どの光も足さないので、赤・緑・青のどの成分もなく黒になります。';
+  return target===7?'フィルターを置かないので、赤・緑・青をすべて含む白い光がそのまま通ります。':
+   `${maskText(7^target,[names.C,names.M,names.Y])}が白い光から ${channels(7^target)} を取り除くので、${channels(target)} が残ります。`;
+ };
+ const summary=target=>kind==='compare'?explain('rgb',target)+' '+explain('cmy',target):explain(p.mode,target);
+ if(p.done)addInlineCompletionReview(summary(task.target),status);
+ const act=action=>{
+  const next=[...history,action],value=replayColor(kind,next);
+  if(!value){
+   if(kind==='compare'&&action==='check'){
+    const waiting=[p.recorded.rgb?'':'光を重ねる方法',p.recorded.cmy?'':'フィルターを使う方法'].filter(Boolean).join('と');
+    status.textContent=`両方の方法の記録が必要です。「${waiting}」の現在の組み合わせはまだ記録されていません。`;
+   }else{
+    const missing=channels(task.target&~p.output),extra=channels(p.output&~task.target);
+    status.textContent=`目標色は ${task.name}、いま見える色は ${colors[p.output]} です。`+
+     (missing?`${missing} の成分が足りません。`:'')+(extra?`${extra} の成分が余っています。`:'')+explain(p.mode,task.target);
+   }
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);colorLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const current=app.querySelector('#color-status');
+    if(action==='record')current.textContent=explain(p.mode,task.target)+' この方法を記録しました。';
+    current.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-color-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:summary(task.target),anchor:status,label:'次の色へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-color-action]').forEach(button=>button.onclick=()=>act(button.dataset.colorAction));app.querySelector('#color-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();colorLab(kind);app.querySelector('#color-status').focus();});app.querySelector('#color-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#color-back').onclick=()=>show('garden');
 }
 function herbCombinationsLab(kind){
@@ -9806,7 +9844,34 @@ function resampleLab(){
  }else if(!p.done){body=`<p>1枚目と2枚目の元の絵は異なりましたが、同じ白一色に縮まりました。3枚目の紫一色の絵は元どおりになりました。</p>${grid(imageExamples[0],4,'1枚目の元絵')}${grid(imageExamples[1],4,'2枚目の元絵')}${grid(p.results[0].small,2,'どちらも同じ縮小結果')}<p>白一色の縮小結果だけを見て、元が1枚目か2枚目か決められますか？</p><div class="actions"><button data-resample="certain">必ず1枚に決められる</button><button data-resample="ambiguous">どちらも候補なので決められない</button></div>`;
  }else body='<p>異なる元絵が同じ縮小結果になることがあります。その結果だけでは元を一意に決められません。一方、紫一色のようにこの方法で元どおりになる絵もあります。元の控えや追加の情報があれば、判断できる場合もあります。</p><p>画素を複製して大きくしても、残されなかった細部をいつも取り戻せるわけではありません。この依頼は縮小と拡大の一例です。</p>';
  app.innerHTML=questActivityLayout({title:`消えた星を探す`,speech:`${dialogue('nagi','小さくした灯り絵を広げたら、星が消えてしまったんだ。何が起きたのか一緒に調べよう。')}`,goal:`三つの絵を縮めて広げ、結果を比べる`,body:`<p>進み具合：${Math.min(p.scene,3)} / 3 枚${p.scene===3?'・最後の比較':''}</p><p id="resample-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'画素と目標を確かめましょう。'}</p>${body}${p.done?'<button id="resample-restart">もう一度試す</button>':''}${warning()}<p><button id="resample-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"resample-success",title:`消えた星を探す`,lesson:"画像の解像度を変えるときは、元の画素から新しい画素の値を決め直します。縮小で失った細部は、後から拡大しても常に元に戻るわけではありません。",body:`${dialogue('nagi','残した画素と消えた模様が分かったよ。ありがとう！')}${dialogue('nono','同じ結果からは元の絵を決められないこともあるんだね。')}<button id="resample-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayResample(next);if(!value){const status=app.querySelector('#resample-status');status.textContent=p.scene===3?'2枚の元絵と縮小結果を比べましょう。':'各2×2区画の左上を一つずつ選びましょう。';status.focus();return;}recordQuestProgress('garden-image-resample',{resampleHistory:next},value.done);resampleLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action.startsWith('cell:'))app.querySelector(`[data-resample="${action}"]`)?.focus();else{const status=app.querySelector('#resample-status');status.textContent=action==='reduce'?'残した画素で縮めました。':action==='expand'?'残した画素を複製して広げました。':'次の絵を確かめましょう。';status.focus();}};
+ const status=app.querySelector('#resample-status');
+ const compare='1枚目と2枚目の紫のマスは違う場所にありますが、残す4マスにはどちらも入りません。どちらも白一色になるので、縮小した絵だけでは元がどちらか決まりません。';
+ const sampleReason=scene=>{
+  const original=imageExamples[scene],large=expandImage(reduceImage(original));
+  return original.every((cell,i)=>cell===large[i])?'各区画はすべて紫です。左上の紫を4マスに写しても色が変わらないので、元の絵と同じです。':
+   '紫のマスはどの区画でも左上にありません。残った白だけを4マスに複製するので、紫のマスは広げても戻りません。';
+ };
+ if(p.done)addInlineCompletionReview(compare,status);
+ const act=action=>{
+  const next=[...history,action],value=replayResample(next);
+  if(!value){
+   const label=i=>`${Math.floor(i/4)+1}行${i%4+1}列`;
+   const missing=sampleIndices.filter(i=>!p.selected.includes(i)).map(label).join('、');
+   const extra=p.selected.filter(i=>!sampleIndices.includes(i)).map(label).join('、');
+   status.textContent=p.scene===3?compare:(extra?`${extra}は区画の左上ではありません。`:'')+(missing?`左上の ${missing} がまだ選ばれていません。`:'');
+   status.focus();
+   return;
+  }
+  recordQuestProgress('garden-image-resample',{resampleHistory:next},value.done);
+  resampleLab();
+  if(value.done)focusCompletionReview();
+  else if(action.startsWith('cell:'))app.querySelector(`[data-resample="${action}"]`).focus();
+  else{
+   const current=app.querySelector('#resample-status');
+   current.textContent=action==='reduce'?'各区画の左上を1マスずつ残したので、4×4の絵は2×2になりました。':action==='expand'?sampleReason(p.scene):'次の絵を確かめましょう。';
+   current.focus();
+  }
+ };
  app.querySelectorAll('[data-resample]').forEach(b=>b.onclick=()=>act(b.dataset.resample));app.querySelector('#resample-mark')?.addEventListener('click',()=>{const row=Number(app.querySelector('#resample-row').value),column=Number(app.querySelector('#resample-column').value),cell=row*4+column,selected=!p.selected.includes(cell);act(`cell:${cell}`);app.querySelector('details')?.setAttribute('open','');app.querySelector('#resample-row').value=String(row);app.querySelector('#resample-column').value=String(column);app.querySelector('#resample-status').textContent=`上から${row+1}行、左から${column+1}列を${selected?'選びました':'解除しました'}。`;app.querySelector('#resample-mark').focus();});app.querySelector('#resample-restart')?.addEventListener('click',()=>{state.resampleHistory=[];recordQuestProgress();resampleLab();app.querySelector('#resample-status').focus();});app.querySelector('#resample-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#resample-back').onclick=()=>show('garden');
 }
 function imageLab(pixels){
@@ -9823,7 +9888,44 @@ function imageLab(pixels){
  }
  const total=pixels?3:fitScenes.length;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('nagi',pixels?'祭りの灯り絵に細い線を描きたいんだ。一緒に試してくれる？':'祭りの灯り絵を枠に飾りたいんだ。見え方を確かめよう。')}`,goal:`${pixels?'二つの絵に線を描き、細さを比べる':'四つの掲示を完成させる'}`,body:`<p>進み具合：${p.scene} / ${total}</p><p id="image-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'目標を確かめて試しましょう。'}</p>${body}${p.done?'<button id="image-restart">もう一度試す</button>':''}${warning()}<p><button id="image-back">${fourRegions.garden.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"image-success",title:`${title}`,lesson:"画像をどのように表すかで、拡大したときや線の太さを変えたときに必要な処理が変わります。画素の列と、図形の形を記録する方法を比べました。",body:`${dialogue('nagi','灯り絵ができたよ。手伝ってくれてありがとう！')}${dialogue('nono','見え方を比べると違いが分かるね。')}<button id="image-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=pixels?replayPixels(next):replayFit(next);if(!value){const status=app.querySelector('#image-status');status.textContent=pixels?'指定された列だけを塗ったか、二つの絵の幅を確かめましょう。':'表示された全体・余白・形を、今回の目標と比べましょう。';status.focus();return;}recordQuestProgress(place,{[key]:next},value.done);imageLab(pixels);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='run'){const status=app.querySelector('#image-status');status.textContent='目標に合いました。次の場面を確かめましょう。';status.focus();}else app.querySelector(`[data-image-action="${action}"]`)?.focus();};
+ const status=app.querySelector('#image-status');
+ const widthReason='同じ幅を4列に分けると1列は幅の4分の1、8列に分けると8分の1です。横8の絵では1列が半分の幅なので、線が細くなります。';
+ const fitReason=(task,mode)=>{
+  if(task.width*4===task.height*8)return '絵は横8・縦4、枠は横4・縦2で、どちらも横が縦の2倍です。同じ倍率で縮めるだけで、絵が切れず、丸い模様のまま枠を埋められます。';
+  if(mode==='contain')return '横長の絵を枠の横幅に合わせると、横も縦も同じ倍率で縮みます。全体が入り、丸い模様のままですが、上下に余白が残ります。';
+  if(mode==='crop')return '絵を枠の高さまで大きくすると、横が枠より広くなります。空白は残らず丸い模様のままですが、左右が枠からはみ出して切れます。';
+  return '幅と高さを別々の倍率で合わせます。絵は切れず、上下に余白も残りませんが、丸い模様が縦長に変わります。';
+ };
+ if(p.done)addInlineCompletionReview(pixels?widthReason:fitReason(fitScenes.at(-1),p.results.at(-1).mode),status);
+ const act=action=>{
+  const next=[...history,action],value=pixels?replayPixels(next):replayFit(next);
+  const scene=pixels?pixelScenes[p.scene]:fitScenes[p.scene];
+  if(!value){
+   if(!pixels)status.textContent=`この方法では、今回の目標をすべて満たせません。${fitReason(scene,p.mode)}`;
+   else if(!scene)status.textContent=widthReason;
+   else{
+    const missing=Array.from({length:scene.height},(_,y)=>y).filter(y=>!p.painted.includes(y*scene.width+scene.column));
+    const extra=p.painted.filter(i=>i%scene.width!==scene.column);
+    status.textContent=`指定された列は左から ${scene.column+1} 列目です。`+
+     (missing.length?`その列の ${missing.map(y=>y+1).join('、')} 行目が空いています。`:'')+
+     (extra.length?`${extra.map(i=>`${Math.floor(i/scene.width)+1}行${i%scene.width+1}列`).join('、')} は指定された列の外です。`:'');
+   }
+   status.focus();
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(place,{[key]:next},value.done);imageLab(pixels);
+   if(value.done)focusCompletionReview();
+   else if(action==='run')app.querySelector('#image-status').focus();
+   else app.querySelector(`[data-image-action="${action}"]`)?.focus();
+  };
+  if(action==='run'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-image-action],#image-run,#image-mark').forEach(button=>button.disabled=true);
+   const reason=pixels?`左から ${scene.column+1} 列目の ${scene.height} マスだけが塗られています。上から下まで途切れず、隣の列にはみ出さないので、1画素幅の縦の線になります。`:fitReason(scene,p.mode);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-image-action]').forEach(b=>b.onclick=()=>act(b.dataset.imageAction));app.querySelector('#image-mark')?.addEventListener('click',()=>{const row=Number(app.querySelector('#image-row').value),column=Number(app.querySelector('#image-column').value),cell=row*pixelScenes[p.scene].width+column,painted=!p.painted.includes(cell);act(`cell:${cell}`);app.querySelector('details')?.setAttribute('open','');app.querySelector('#image-row').value=String(row);app.querySelector('#image-column').value=String(column);app.querySelector('#image-status').textContent=`上から${row+1}行、左から${column+1}列を${painted?'塗りました':'消しました'}。`;app.querySelector('#image-mark').focus();});app.querySelector('#image-run')?.addEventListener('click',()=>act('run'));app.querySelector('#image-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();imageLab(pixels);app.querySelector('#image-status').focus();});app.querySelector('#image-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#image-back').onclick=()=>show('garden');
 }
 function typeLab(place){

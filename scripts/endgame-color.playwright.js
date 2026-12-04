@@ -20,7 +20,8 @@ async page=>{
     await p.locator('.adventure-board .adventure-modal-close').click();
     return visible;
    };
-   const act=async a=>p.locator(`[data-color-action="${a}"]`).click(),finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#color-finish').click();await p.locator('#color-back').click();};
+   const advance=async()=>{const button=p.locator('.task-review button');if(await button.count()){if(!(await p.locator('#inline-quest-reason').innerText()).includes('。'))throw Error('missing explanation');await p.keyboard.press('Enter');}};
+   const act=async a=>{await p.locator(`[data-color-action="${a}"]`).click();await advance();},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#color-finish').click();await p.locator('#color-back').click();};
    const light=async()=>{for(const x of ['toggle:R','toggle:G','check','toggle:R','toggle:G','toggle:B','check','check'])await act(x);};
    stage='light';await open('光を重ねる');await act('toggle:R');await act('check');if(!(await p.locator('#color-status').innerText()).includes('目標色'))throw Error('wrong color feedback missing');await p.reload();await p.locator('#continue').click();if(await p.locator('[data-color-action="toggle:R"]').getAttribute('aria-pressed')!=='true')throw Error('selection not restored');await act('toggle:G');if(!(await p.locator('body').innerText()).includes('結果：黄'))throw Error('yellow label missing');for(const x of ['check','toggle:R','toggle:G','toggle:B','check','check'])await act(x);await finish();if(await listed('二つの色作りを比べる'))throw Error('advanced opened after one');
    await open('光を重ねる',true);await p.locator('#color-restart').click();await light();await finish();if(await listed('二つの色作りを比べる'))throw Error('replay opened advanced');
