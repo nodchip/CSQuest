@@ -407,7 +407,7 @@ import {trusted,oneError,twoErrors,evenParity,replayRecovery} from './endgame-re
 import {layerCases,replayLayers,replayOffline,conflictCases,replayConflict} from './endgame-mobile.js';
 import {privacyCases,replayPrivacy} from './endgame-privacy.js';
 import {eventCases,replayEvents,drawCases,replayDraws} from './endgame-probability.js';
-import {weights,unsignedTargets,readingCases,additionCases,signed4,replayIntegers} from './endgame-integers.js';
+import {weights,unsignedTargets,readingCases,additionCases,add4,signed4,replayIntegers} from './endgame-integers.js';
 import {vectorCases,replayVectors} from './endgame-vectors.js';
 import {statisticsCases,replayStatistics} from './endgame-statistics.js';
 import {varianceCases,mean,populationVariance,replayVariance} from './endgame-variance.js';
@@ -2988,21 +2988,52 @@ function pagesLab(){
  const history=state.pagesHistory??[],p=replayPages(history),task=pageCases[p.scene];
  app.innerHTML=questActivityLayout({title:`道具ごとの番号札を調べる`,speech:`${dialogue('akari','二つの道具はそれぞれ自分の番号札で記録を探すんだ。実際の棚の場所を一緒に確かめよう。')}`,goal:`四つの番号札の置き場所を確かめる`,briefing:`<p>道具ごとに、番号札と実際の棚の枠を結ぶ表があります。番号札一枚につき、使う枠は一つです。同じ番号の札でも、使う道具が違えば別の表を見ます。この見本では、道具をまたいで同じ枠を使うことはありません。</p><p>表に対応がなければ、位置を特定できないため棚の管理役に知らせます。見つからない理由や、そのあとの対応は状況によって変わります。</p>`,body:`<p>進み具合：${p.scene} / ${pageCases.length}</p>${task?`<h3 tabindex="-1">${p.scene+1}つ目：道具 ${task[0]} のページ ${task[1]}</h3><p>道具Aの表：${Object.entries(pageTables.A).map(([page,frame])=>`ページ${page}→枠${frame}`).join('、')}。<br>道具Bの表：${Object.entries(pageTables.B).map(([page,frame])=>`ページ${page}→枠${frame}`).join('、')}。</p><p>この道具の表を見て物理棚の枠を選びましょう。対応がなければ「対応なし」を選びます。</p><div class="actions"><button data-page="frame:1">枠1</button><button data-page="frame:0">枠0</button><button data-page="frame:2">枠2</button><button data-page="unmapped">対応なし：棚の管理役に知らせる</button></div>`:`<h3 tabindex="-1">四つの番号札を確かめました</h3><p>結果：${p.results.map((frame,i)=>`${i+1}つ目 ${frame===null?'対応なし':`枠${frame}`}`).join('、')}。</p><p>同じ番号札でも、道具が違えば別の棚の枠を使いました。表にない番号札は、管理役に知らせました。</p><button id="pages-restart">もう一度試す</button>`}<p id="pages-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'道具と番号札を確かめましょう。'}</p>${warning()}<button id="pages-back">星鉄の鍛冶街へ戻る</button>`,after:`${p.done?`${questSuccessDialog({headingId:"pages-success",title:`道具ごとの番号札を調べる`,lesson:"アドレス変換では、使用中の対応表で仮想ページを物理メモリの枠に対応づけます。同じ仮想ページ番号でも、別の表を使うと対応先が変わります。対応が見つからないときにOSに通知され、その後の処理はページがまだ読み込まれていない場合など、原因によって変わります。",body:`${dialogue('akari','それぞれの道具の表を確かめられたよ。ありがとう！')}${dialogue('nono','同じ番号でも置き場所は違うんだね。')}<button id="pages-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#pages-status'),first=app.querySelector('[data-page]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayPages(next);if(!value){status.textContent='道具ごとの表でページ番号を探し、なければ対応なしを選びましょう。';status.focus();return;}recordQuestProgress('forge-pages-lab',{pagesHistory:next},value.done);pagesLab();if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const focus=app.querySelector('#pages-status');focus.textContent='次の道具と番号札を確かめましょう。';focus.focus();}};
+ if(p.done)addInlineCompletionReview('ページ0でも道具Aの表では枠2、道具Bの表では枠0にあります。Bのページ1は表に行がないため、表からは棚の場所を決められず管理役に知らせます。',status);
+ const act=action=>{
+  const next=[...history,action],value=replayPages(next),[tool,page]=task,frame=pageTables[tool][page];
+  const reason=frame===undefined?`道具${tool}の表にはページ${page}がありません。棚の位置を決められないので、管理役に知らせます。`:
+   `道具${tool}の表でページ${page}の行を読むと、枠${frame}を指しています。同じページ番号でも、別の道具の表は使いません。`;
+  if(!value){
+   status.textContent=action==='unmapped'?`道具ごとの表のうち、今は${tool}を使います。${reason}`:
+    `枠${action.split(':')[1]}を選びました。道具ごとの表のうち、今は${tool}を使います。${reason}`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress('forge-pages-lab',{pagesHistory:next},value.done);pagesLab();
+   if(value.done)focusCompletionReview();else app.querySelector('section.panel h3[tabindex]').focus({preventScroll:true});
+  };
+  if(!value.done){
+   app.querySelectorAll('[data-page]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='pages-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>act(b.dataset.page));app.querySelector('#pages-restart')?.addEventListener('click',()=>{state.pagesHistory=[];recordQuestProgress();pagesLab();app.querySelector('section.panel h3').focus();});app.querySelector('#pages-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#pages-back').onclick=()=>show('forge');
 }
 function swapLab(){
  state.swapProgram??=[];state.swapCase??=0;state.swapShown??=0;state.swapStarted??=false;
  const program=state.swapProgram,index=state.swapCase,done=index===swapCases.length,input=swapCases[index],run=done?null:runSwap(program,input),shown=state.swapShown,last=shown?run.history[shown-1]:null,boxes=last??(input?{A:input[0],B:input[1],C:'空'}:null),atEnd=state.swapStarted&&shown===run?.history.length;
  const describe=id=>{const [to,from]=id.split(':');return `${to}の箱に${from}の印を写す`;};
- app.innerHTML=questActivityLayout({title:`三つの箱で記録を入れ替える`,speech:`${dialogue('akari','道具が覚えている二つの印を入れ替えたいの。途中で印を失わないよう、手順を作ってくれる？')}`,goal:`同じ手順で三組の印を入れ替える`,briefing:`<p>AとBの箱の印を入れ替えます。Cは補助の箱で、最初は「空」という印が入っています。「写す」と、写す元の印は残り、写す先の印は上書きされます。「空」も他の印と同じように写せます。</p>`,body:`<h3>手順を組み立てる</h3><p>使いたい操作を順番に並べます。5枚まで。手順を直すと三組の確認は最初からやり直します。</p><ol>${program.map(id=>`<li>${describe(id)}</li>`).join('')||'<li>まだ操作がありません。</li>'}</ol><div class="actions">${swapBoxes.flatMap(to=>swapBoxes.filter(from=>to!==from).map(from=>`<button data-swap-add="${to}:${from}" ${program.length>=5?'disabled':''}>${describe(`${to}:${from}`)}</button>`)).join('')}</div><button id="swap-undo" ${program.length?'':'disabled'}>最後の操作を外す</button><h3 tabindex="-1" id="swap-trial">印で試す</h3><p>進み具合：${index} / ${swapCases.length}</p>${done?'<p>三組の印をすべて入れ替えました。</p><button id="swap-restart">もう一度作る</button>':`<p>${index+1}組目：はじめは A が ${input[0]}、B が ${input[1]}。最後に A を ${input[1]}、B を ${input[0]} にしましょう。</p><p>今の箱：A＝${boxes.A}、B＝${boxes.B}、C＝${boxes.C}</p>${last?`<p>直前に行ったこと：${describe(last.action)}。</p>`:''}${!state.swapStarted?'<button id="swap-start">この手順を試す</button>':!atEnd?'<button id="swap-step">一歩進める</button>':`<p>${run.success?'この組の印を入れ替えられました。':'この組では入れ替わりませんでした。途中で失われた印がないか確かめ、手順を直しましょう。'}</p>${run.success?'<button id="swap-next" class="primary">次の組へ</button>':'<button id="swap-retry">同じ組をもう一度試す</button>'}`}`}<p id="swap-status" role="status">${done?'目標を達成しました！':'操作を組み立てて試しましょう。'}</p>${warning()}<button id="swap-back">鍛冶街へ戻る</button>`,after:`${done?`${questSuccessDialog({headingId:"swap-success",title:`三つの箱で記録を入れ替える`,lesson:"代入で変数を上書きすると、元の値はその変数から読めなくなります。二つの値を入れ替えるときは、先に片方の値を一時変数に退避しておけます。",body:`${dialogue('akari','どの印も失わず入れ替えられたよ。ありがとう！')}${dialogue('nono','別の箱に写しておくと、あとで使えるんだね！')}<button id="swap-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const lost=atEnd&&!done&&!run.success?run.history.find((step,i)=>{
+  const before=i?run.history[i-1]:{A:input[0],B:input[1],C:'空'};
+  const destination=step.action.split(':')[0],mark=before[destination];
+  return input.includes(mark)&&!swapBoxes.some(box=>step[box]===mark);
+ }):null;
+ const lostIndex=lost?run.history.indexOf(lost):-1;
+ const lostMark=lost?(lostIndex===0?{A:input[0],B:input[1],C:'空'}:run.history[lostIndex-1])[lost.action.split(':')[0]]:null;
+ const reason=!atEnd||done?'':run.success?
+  `元のAの印「${input[0]}」も、元のBの印「${input[1]}」も失わずに写しました。最後はAが${boxes.A}、Bが${boxes.B}になり、この組の印を入れ替えられました。`:
+  lost?`${lostIndex+1}番目に「${describe(lost.action)}」と、元の印「${lostMark}」がどの箱にも残らなくなりました。上書きする前に、別の箱に写して残しましょう。`:
+   `元の印は残っていますが、最後のAは${boxes.A}、Bは${boxes.B}です。Aに${input[1]}、Bに${input[0]}が入るように、写す順を変えましょう。`;
+ app.innerHTML=questActivityLayout({title:`三つの箱で記録を入れ替える`,speech:`${dialogue('akari','道具が覚えている二つの印を入れ替えたいの。途中で印を失わないよう、手順を作ってくれる？')}`,goal:`同じ手順で三組の印を入れ替える`,briefing:`<p>AとBの箱の印を入れ替えます。Cは補助の箱で、最初は「空」という印が入っています。「写す」と、写す元の印は残り、写す先の印は上書きされます。「空」も他の印と同じように写せます。</p>`,body:`<h3>手順を組み立てる</h3><p>使いたい操作を順番に並べます。5枚まで。手順を直すと三組の確認は最初からやり直します。</p><ol>${program.map(id=>`<li>${describe(id)}</li>`).join('')||'<li>まだ操作がありません。</li>'}</ol><div class="actions">${swapBoxes.flatMap(to=>swapBoxes.filter(from=>to!==from).map(from=>`<button data-swap-add="${to}:${from}" ${program.length>=5?'disabled':''}>${describe(`${to}:${from}`)}</button>`)).join('')}</div><button id="swap-undo" ${program.length?'':'disabled'}>最後の操作を外す</button><h3 tabindex="-1" id="swap-trial">印で試す</h3><p>進み具合：${index} / ${swapCases.length}</p>${done?'<p>三組の印をすべて入れ替えました。</p><button id="swap-restart">もう一度作る</button>':`<p>${index+1}組目：はじめは A が ${input[0]}、B が ${input[1]}。最後に A を ${input[1]}、B を ${input[0]} にしましょう。</p><p>今の箱：A＝${boxes.A}、B＝${boxes.B}、C＝${boxes.C}</p>${last?`<p>直前に行ったこと：${describe(last.action)}。</p>`:''}${!state.swapStarted?'<button id="swap-start">この手順を試す</button>':!atEnd?'<button id="swap-step">一歩進める</button>':`<p>${reason}</p>${run.success?'<button id="swap-next" class="primary">次の組へ</button>':'<button id="swap-retry">同じ組をもう一度試す</button>'}`}`}<p id="swap-status" role="status" tabindex="-1">${done?'目標を達成しました！':'操作を組み立てて試しましょう。'}</p>${warning()}<button id="swap-back">鍛冶街へ戻る</button>`,after:`${done?`${questSuccessDialog({headingId:"swap-success",title:`三つの箱で記録を入れ替える`,lesson:"代入で変数を上書きすると、元の値はその変数から読めなくなります。二つの値を入れ替えるときは、先に片方の値を一時変数に退避しておけます。",body:`${dialogue('akari','どの印も失わず入れ替えられたよ。ありがとう！')}${dialogue('nono','別の箱に写しておくと、あとで使えるんだね！')}<button id="swap-finish" class="primary">結果を見る</button>`})}`:''}`});
+ if(done)addInlineCompletionReview('写す先は上書きされるので、二つ目の印を写す前に元の印を別の箱に残しておきます。必要な印を後から読める状態を保ったため、同じ手順で三組とも入れ替えられました。',app.querySelector('#swap-status'));
  const redraw=()=>{recordQuestProgress();swapLab();};
  app.querySelectorAll('[data-swap-add]').forEach(button=>button.onclick=()=>{state.swapProgram=[...program,button.dataset.swapAdd];state.swapCase=0;state.swapShown=0;state.swapStarted=false;redraw();(app.querySelector(`[data-swap-add="${button.dataset.swapAdd}"]:not(:disabled)`)??app.querySelector('#swap-undo')).focus({preventScroll:true});});
  app.querySelector('#swap-undo').onclick=()=>{state.swapProgram=program.slice(0,-1);state.swapCase=0;state.swapShown=0;state.swapStarted=false;redraw();app.querySelector('#swap-trial').focus({preventScroll:true});};
  app.querySelector('#swap-start')?.addEventListener('click',()=>{state.swapStarted=true;redraw();(app.querySelector('#swap-step')??app.querySelector('#swap-trial')).focus({preventScroll:true});});
  app.querySelector('#swap-step')?.addEventListener('click',()=>{state.swapShown++;const current=run.history[state.swapShown-1];redraw();const next=app.querySelector('#swap-step')??app.querySelector('#swap-next')??app.querySelector('#swap-retry');next.setAttribute('aria-label',`${describe(current.action)}。今の箱はAが${current.A}、Bが${current.B}、Cが${current.C}。${next.textContent}`);next.focus({preventScroll:true});});
  app.querySelector('#swap-retry')?.addEventListener('click',()=>{state.swapShown=0;state.swapStarted=false;redraw();app.querySelector('#swap-start').focus();});
- app.querySelector('#swap-next')?.addEventListener('click',()=>{state.swapCase++;state.swapShown=0;state.swapStarted=false;if(state.swapCase===swapCases.length)markQuestComplete('forge-swap-lab');redraw();if(state.swapCase===swapCases.length)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#swap-trial').focus({preventScroll:true});});
+ app.querySelector('#swap-next')?.addEventListener('click',()=>{state.swapCase++;state.swapShown=0;state.swapStarted=false;if(state.swapCase===swapCases.length)markQuestComplete('forge-swap-lab');redraw();if(state.swapCase===swapCases.length)focusCompletionReview();else app.querySelector('#swap-trial').focus({preventScroll:true});});
  app.querySelector('#swap-restart')?.addEventListener('click',()=>{state.swapProgram=[];state.swapCase=0;state.swapShown=0;state.swapStarted=false;redraw();app.querySelector('#swap-trial').focus();});app.querySelector('#swap-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#swap-back').onclick=()=>show('forge');
 }
 const forgeStationQuestLessons={
@@ -5312,7 +5343,42 @@ function objectsLab(kind){
  const key={identity:'objectsIdentityHistory',encapsulation:'objectsEncapsulationHistory',interaction:'objectsInteractionHistory'}[kind],id=`forge-objects-${kind}`,title={identity:'道具ごとの状態を調べる',encapsulation:'道具の操作を確かめる',interaction:'二つの道具を使う'}[kind],history=state[key]??[],p=replayObjects(kind,history),cases=objectCases[kind],task=cases[Math.min(p.scene,cases.length-1)],label=event=>{const [who,op,result]=event.split(':');return `${who}の${{charge:'充電',use:'消費',direct:'直接変更'}[op]}：${result==='ok'?'できた':'拒否'}`;};
  const tools=['A','B'].map((who,i)=>`<fieldset><legend>道具${who}</legend><p>残量：${p.values[i]} / 3。</p>${p.done?'':`<div class="actions"><button data-objects-action="act:${who}:charge">${who}を1充電</button><button data-objects-action="act:${who}:use">${who}を1消費</button><button data-objects-action="act:${who}:direct">${who}の値を直接変えようとする</button></div>`}</fieldset>`).join('');
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','二つの灯り道具を作ったよ。一緒に動きを調べよう！')}`,goal:`${cases.length}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>道具AとBは、同じ設計で作った別々の道具です。それぞれの残量を見ながら、どちらかを充電したり使ったりしましょう。</p><ul><li>残量は0〜3です。</li><li>「1充電」で1増えます。残量が3なら充電できません。</li><li>「1消費」で1減ります。残量が0なら使えません。</li></ul><p>残量は道具の操作を通して変わります。</p>${p.done?'<p>二つの場面を確かめました。</p>':`<h3>${p.scene+1}つ目の場面</h3><p>初めの残量：A ${task.initial[0]}、B ${task.initial[1]}。${task.goal}</p>${tools}<p>操作の記録：${p.events.length?p.events.map(label).join('、'):'まだありません'}。</p><div class="actions"><button data-objects-action="check" class="primary">結果を確かめる</button><button data-objects-action="reset">この場面を最初から試す</button></div>`}<p id="objects-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'道具を選んで試しましょう。'}</p>${p.done?'<button id="objects-restart">もう一度試す</button>':''}${warning()}<p><button id="objects-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"objects-success",title:`${title}`,lesson:"オブジェクトは状態と、その状態を扱う操作をまとめます。同じ種類のオブジェクトを複数作っても、それぞれが自分の状態を持てます。",body:`${dialogue('akari','道具の動きを確かめてくれてありがとう！')}<button id="objects-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayObjects(kind,next);if(!value){const status=app.querySelector('#objects-status');status.textContent=kind==='identity'&&p.events.some(x=>x.startsWith('B:')&&x.endsWith(':ok'))?'Bを動かしたので、この場面を最初から試しましょう。':'場面の目標と操作の記録、2つの道具の残量を確かめましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);objectsLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#objects-status');status.textContent=action==='check'?'次の場面を試しましょう。':action==='reset'?'最初の状態に戻しました。':value.last;status.focus({preventScroll:true});}};
+ const status=app.querySelector('#objects-status');
+ const reasons={
+  identity:['Aを1から2にしても、Bの残量は変わりません。見た目の値が同じ2でも、残量の記録は道具ごとに別にあります。','Aの2を1にしても、Bは最初から1のままです。同じ設計でも、操作した道具の記録だけが変わります。'],
+  encapsulation:['値を外から直接変えられないので、決められた操作を使います。Aは残量0で、1消費すると下限を超えるため、操作を受け付けず0のままです。','充電ではAに1を足しますが、残量3は上限です。満杯のときに充電を断るので、直接変更もできないこの道具の値が4になることはありません。'],
+  interaction:['残量0のBは使えませんでした。Aを使うとAだけが0に、Bを充電するとBだけが1になります。二つの操作は別々の道具の状態を変えます。','Aは残量0なので消費できません。Bは残量2から1だけ増やせるので、Aを変えずにBを3にできます。'],
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind].at(-1),status);
+ const act=action=>{
+  const next=[...history,action],value=replayObjects(kind,next);
+  if(!value){
+   if(kind==='identity'&&p.events.some(event=>event.startsWith('B:')&&event.endsWith(':ok')))status.textContent='Bを動かしたため、Aだけを操作した場合にBが変わらないか確かめられません。「この場面を最初から試す」でAだけを操作しましょう。';
+   else{
+    const missing=task.requires.find(event=>!p.events.includes(event));
+    if(missing){
+     const [who,work,expected]=missing.split(':');
+     const names={charge:'充電',use:'消費',direct:'直接変更'};
+     status.textContent=`まだ${who}の${names[work]}が${expected==='ok'?'できたこと':'拒否されたこと'}を記録していません。今の残量はAが${p.values[0]}、Bが${p.values[1]}です。`;
+    }else status.textContent=`今の残量はAが${p.values[0]}、Bが${p.values[1]}です。Aが${task.target[0]}、Bが${task.target[1]}になるとこの場面の条件を満たします。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);objectsLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const nextStatus=app.querySelector('#objects-status');
+    nextStatus.textContent=action==='check'?'次の場面を試しましょう。':action==='reset'?'最初の状態に戻しました。':value.last;
+    nextStatus.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-objects-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasons[kind][p.scene],anchor:status,label:'次の場面へ',advance});
+   button.id='objects-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-objects-action]').forEach(button=>button.onclick=()=>act(button.dataset.objectsAction));app.querySelector('#objects-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();objectsLab(kind);app.querySelector('#objects-status').focus();});app.querySelector('#objects-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#objects-back').onclick=()=>show('forge');
 }
 function layersLab(kind){
@@ -6942,9 +7008,26 @@ function roundingStonesLab(kind){
  const summary=kind==='compare'?`左から：${p.tried.includes('left')?`${result.leftFirst} → ${result.left}`:'未確認'}。小さい方から：${p.tried.includes('right')?`${result.rightFirst} → ${result.right}`:'未確認'}。`:kind==='even'?'中間の1.0625は末尾が0の1に丸めました。':'中間の1.1875は末尾が0の1.25に丸めました。';
  let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='compare'?'各加算の後に丸めるため、この例では計算順で記録が変わりました。':'二つの候補から末尾が0の方を選びました。'}</p><button id="stone-round-restart">もう一度試す</button>`;
  else if(kind==='compare')body=`<p>三つの力は 1、0.0625、0.0625。各加算の後に丸めます。二つの順番を試しましょう。</p><div class="actions"><button data-stone-round-action="try:right">小さい二つを先に足す</button><button data-stone-round-action="try:left">左から足す</button></div><p>${summary}</p>${p.tried.length===2?'<p>二つの結果は同じですか？</p><div class="actions"><button data-stone-round-action="answer:same">同じ</button><button data-stone-round-action="answer:different">異なる</button></div>':'<p>二つとも試しましょう。</p>'}`;
- else body=`<p>${c.a} ＋ ${c.b} ＝ ${c.a+c.b}。${kind==='even'?'1（1.000₂）と1.125（1.001₂）のちょうど中間です。':'1.125（1.001₂）と1.25（1.010₂）のちょうど中間です。'}</p><p>この秤に記録する数を選びましょう。</p><div class="actions">${[1.125,1,1.25].map(n=>`<button data-stone-round-action="answer:${n}">${n}</button>`).join('')}</div>`;
+ else body=`<p>${c.a} ＋ ${c.b} ＝ ${c.a+c.b}。${kind==='even'?'1（1.000₂）と1.125（1.001₂）のちょうど中間です。':'1.125（1.001₂）と1.25（1.010₂）のちょうど中間です。'}</p><p>二つの候補までの距離が同じとき、最後の桁が0になるのはどの数ですか？</p><div class="actions">${[1.125,1,1.25].map(n=>`<button data-stone-round-action="answer:${n}">${n}</button>`).join('')}</div>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','魔石の力を量る秤の桁を、一緒に確かめよう。')}`,goal:`${kind==='compare'?'二つの順番で丸めた結果を比べる':'中間の値を規則に従って丸める'}`,briefing:`<p>この模型の秤は、2進数の正規数を先頭1と小数部3ビットで記録します。表せない値は近い方に丸め、ちょうど中間なら記録する最後のビットが0の方を選びます。これは「最近・中間偶数」の規則です。</p><p>たとえば 1.000₂ は1、1.001₂ は1.125、1.010₂ は1.25です。₂ は2進数を表します。</p>`,body:`${body}<p id="stone-round-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'候補と最後のビットを確かめましょう。'}</p>${!p.done?'<button data-stone-round-action="reset">最初から試す</button>':''}<p>この小さな模型は符号なしです。実数の和では順を変えても同じですが、各段階で丸めるとこの例のように記録が変わる場合があります。実際の形式のすべては扱いません。</p>${warning()}<p><button id="stone-round-back">星鉄の鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"stone-round-success",title:`${title}`,lesson:"有限の精度で計算すると、途中の値を丸めた誤差が後の演算に伝わります。同じ式でも計算の順番を変えると結果が変わることがあります。",body:`<p>${summary}</p>${dialogue('akari','秤の丸めを調べてくれてありがとう！')}<button id="stone-round-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRoundingStones(kind,next);if(!value){const status=app.querySelector('#stone-round-status');status.textContent='候補の最後のビットと、二つの結果を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);roundingStonesLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#stone-round-status').focus({preventScroll:true});};
+ const status=app.querySelector('#stone-round-status');
+ const reasons={
+  even:'1.0625から1と1.125までは、どちらも0.0625離れています。1.000₂の最後は0、1.001₂の最後は1なので、同じ距離なら1を記録します。',
+  odd:'1.1875から1.125と1.25までは、どちらも0.0625離れています。1.001₂の最後は1、1.010₂の最後は0なので、同じ距離なら1.25を記録します。',
+  compare:'左から足すと1.0625が1に丸められ、二度目も1.0625から1になります。小さい二つを先に足すと0.125はそのまま残り、1を足した結果は1.125です。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayRoundingStones(kind,next);
+  if(!value){
+   status.textContent=kind==='compare'?reasons.compare:action==='answer:1.125'?reasons[kind]:
+    kind==='even'?'1.25は1.0625から0.1875離れています。1と1.125のほうが近いので、まずこの二つを比べましょう。':
+     '1は1.1875から0.1875離れています。1.125と1.25のほうが近いので、まずこの二つを比べましょう。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);roundingStonesLab(kind);
+  if(value.done)focusCompletionReview();else app.querySelector('#stone-round-status').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-stone-round-action]').forEach(b=>b.onclick=()=>act(b.dataset.stoneRoundAction));app.querySelector('#stone-round-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();roundingStonesLab(kind);app.querySelector('#stone-round-status').focus({preventScroll:true});});app.querySelector('#stone-round-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#stone-round-back').onclick=()=>show('forge');
 }
 function flashShelvesLab(kind){
@@ -7153,7 +7236,43 @@ function integerLab(kind){
  else if(kind==='reading')body=`<h3>${p.scene+1}つ目：${binary(task.bits)}を${task.mode==='signed'?'2の補数':'符号なし'}として読みましょう</h3><div class="actions">${task.options.map(n=>`<button data-integer-choice="${n}" aria-pressed="${p.choice===n}">${n}</button>`).join('')}</div>`;
  else body=`<h3>${p.scene+1}つ目：${binary(task.a)} ＋ ${binary(task.b)}</h3><p>符号なしでは ${task.a} ＋ ${task.b}、2の補数では ${signed4(task.a)} ＋ ${signed4(task.b)} です。結果の下4桁を灯りで作り、繰り上がりと符号付きの範囲外をそれぞれ選びましょう。</p><div class="actions">${buttons}</div><p>結果：${binary(p.bits)}</p><p>5桁目への繰り上がり：</p><div class="actions">${['yes','no'].map(x=>`<button data-integer-carry="${x}" aria-pressed="${p.carry===(x==='yes')}">${x==='yes'?'あり':'なし'}</button>`).join('')}</div><p>2の補数で解釈したときの範囲外：</p><div class="actions">${['no','yes'].map(x=>`<button data-integer-overflow="${x}" aria-pressed="${p.overflow===(x==='yes')}">${x==='yes'?'あり':'なし'}</button>`).join('')}</div>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('akari','灯りの計数器を直したいの。一緒に試してくれる？')}`,goal:`${tasks.length}つの場面を確かめる`,body:`<p>進み具合：${p.scene} / ${tasks.length}</p><p>${explanation}</p>${body}${task!==undefined?`<p id="integer-status" role="status" tabindex="-1">操作してから確かめましょう。</p><p><button id="integer-check" class="primary">確かめる</button></p><p>${result}</p>`:''}${warning()}<p><button id="integer-back">鍛冶街へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"integer-success",title:`${title}`,lesson:"位取りの規則に従ってビット列を読むと整数になります。使える桁数が決まっている場合、表せる値の範囲も決まります。",body:`<p>${kind==='addition'?'同じ灯りの結果を二通りに読み、繰り上がりと範囲外を確かめました。':'4つの灯りと数の関係を確かめました。'}</p>${dialogue('akari','計数器を調べてくれて、ありがとう！')}<button id="integer-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayIntegers(kind,next);if(!v){const status=app.querySelector('#integer-status');status.textContent=kind==='addition'?'下4桁、5桁目への繰り上がり、2の補数の範囲をそれぞれ確かめましょう。':kind==='reading'?'選んだ読み方の灯りの値を足してみましょう。':'点いた灯りの値を足して、目標の数にしましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},v.done);integerLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='check'){const status=app.querySelector('#integer-status');status.textContent='確かめました。次の場面に進みましょう。';status.focus();}else{const [name,value]=action.split(':');const attr=name==='choose'?'choice':name;const focus=app.querySelector(`[data-integer-${attr}="${value}"]`);if(focus)focus.focus();}};
+ const status=app.querySelector('#integer-status');
+ const targetTask=task??tasks.at(-1);
+ const sum=kind==='addition'?add4(targetTask.a,targetTask.b):null;
+ const readingWeights=kind==='reading'&&targetTask.mode==='signed'?[-8,4,2,1]:weights;
+ const lit=(mask,values=weights)=>values.filter((_,i)=>mask&weights[i]).join('＋')||'0';
+ const signedReading=kind==='reading'&&targetTask.mode==='signed';
+ const readingReason=kind==='reading'?
+  `この読み方では左端が${signedReading?'−8':'8'}です。点いた灯りは${lit(targetTask.bits,readingWeights)}なので、合計は${signedReading?signed4(targetTask.bits):targetTask.bits}になります。`:'';
+ const additionReason=sum?
+  `符号なしの合計は${targetTask.a+targetTask.b}で、5桁目への繰り上がりは${sum.carry?'あります':'ありません'}。2の補数での合計は${sum.signedSum}なので、−8から7の範囲${sum.signedOverflow?'を超えます':'に収まります'}。`:'';
+ const reason=kind==='unsigned'?`点いた灯りの値${lit(targetTask)}だけを足すと${targetTask}です。消えている灯りの値は足しません。`:kind==='reading'?readingReason:additionReason;
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayIntegers(kind,next);
+  if(!value){
+   if(kind==='unsigned')status.textContent=`今は${lit(p.bits)}で、合計${p.bits}です。目標の数${task}にするには、点いている灯りの値を${p.bits>task?'減らし':'増やし'}ます。`;
+   else if(kind==='reading')status.textContent=p.choice===null?'まだ値を選んでいません。この場面の読み方で、点いた灯りの値を足して答えを選んでください。':readingReason;
+   else if(p.bits!==sum.value)status.textContent=`今の灯りは${binary(p.bits)}です。左端から先へ繰り上がった桁を除いた、合計の下4桁は${binary(sum.value)}になります。`;
+   else if(p.carry===null||p.overflow===null)status.textContent='灯りは合っています。5桁目への繰り上がりと、2の補数で表せる範囲に収まるかも選んでください。';
+   else status.textContent=additionReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);integerLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(action==='check')app.querySelector('#integer-status').focus({preventScroll:true});
+   else{
+    const [name,setting]=action.split(':'),attribute=name==='choose'?'choice':name;
+    app.querySelector(`[data-integer-${attribute}="${setting}"]`)?.focus({preventScroll:true});
+   }
+  };
+  if(action==='check'&&!value.done){
+   app.querySelectorAll('[data-integer-toggle],[data-integer-choice],[data-integer-carry],[data-integer-overflow],#integer-check').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:'次の場面へ',advance});
+   button.id='integer-next';focusCompletionReview(button);
+  }else advance();
+ };
  for(const name of ['toggle','choice','carry','overflow'])app.querySelectorAll(`[data-integer-${name}]`).forEach(b=>b.onclick=()=>act(`${name==='choice'?'choose':name}:${b.dataset['integer'+name[0].toUpperCase()+name.slice(1)]}`));app.querySelector('#integer-check')?.addEventListener('click',()=>act('check'));app.querySelector('#integer-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();integerLab(kind);app.querySelector('#integer-status').focus();});app.querySelector('#integer-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#integer-back').onclick=()=>show('forge');
 }
 function threeDrawsLab(kind){
