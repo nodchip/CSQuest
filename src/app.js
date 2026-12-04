@@ -310,7 +310,7 @@ import {replayEtagMap} from './endgame-etag-map.js';
 import {replayAgingWork} from './endgame-aging-work.js';
 import {replayPixelWindow} from './endgame-pixel-window.js';
 import {replayAvlBranches} from './endgame-avl-branches.js';
-import {avlHeight} from './avl-rotations.js';
+import {avlFind,avlHeight} from './avl-rotations.js';
 import {replayQuickStones} from './endgame-quick-stones.js';
 import {replayTreeOrders} from './endgame-tree-orders.js';
 import {traversalModes} from './tree-traversal.js';
@@ -5628,16 +5628,72 @@ function avlBranchesLab(kind){
  const key={ll:'avlBranchesLlHistory',rr:'avlBranchesRrHistory',lr:'avlBranchesLrHistory'}[kind],id=`archive-avlbranches-${kind}`,title={ll:'左に傾いた樹を整える',rr:'右に傾いた樹を整える',lr:'曲がった枝を整える'}[kind],keys={ll:[30,20,10],rr:[10,20,30],lr:[30,10,20]}[kind],history=state[key]??[],p=replayAvlBranches(kind,history),t=p.trial;
  const tree=n=>n?`<li>鍵 ${n.key}：左 ${n.left?.key??'なし'}、右 ${n.right?.key??'なし'}。左右の高さ ${avlHeight(n.left)}・${avlHeight(n.right)}。</li>${tree(n.left)}${tree(n.right)}`:'';
  const hint={ll:'30 を右に回すと、左の子 20 が親になります。',rr:'10 を左に回すと、右の子 20 が親になります。',lr:'まず 10 を左に回し、次に 30 を右に回してみましょう。'}[kind];
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','鍵の順番を守りながら、枝の高さを整えよう。')}`,goal:`3つの鍵を入れ、すべての節の左右の高さの差を1以下にする`,body:`<p>鍵は ${keys.join('、')} の順に入れます。小さい鍵は左、大きい鍵は右へ入ります。この模型の高さは空なら0、葉なら1です。各節について、左と右の部分木の高さの差が1以下なら釣り合っています。</p><p>枝の高さがそろうように、節を左右に動かします。</p><ul><li>右回転：選んだ節が右へ下がり、左の子が親になります。</li><li>左回転：選んだ節が左へ下がり、右の子が親になります。</li><li>間にある枝は、鍵の並びが「左が小さく、右が大きい」ままになる側につなぎます。</li></ul><p>回す方向の反対側に子が必要です。この練習では3つの鍵を使います。</p><p>今の根：${t.tree?.key??'なし'}。入れた鍵：${t.index} 個。</p><ul>${tree(t.tree)||'<li>まだ鍵はありません。</li>'}</ul>${p.done?'<p>すべての節で高さの差が1以下です。小さい順は 10、20、30 のままです。</p><button id="avlbranches-restart">もう一度試す</button>':t.index<3?`<p>次に入れる鍵：${keys[t.index]}。</p><button data-avlbranches-action="insert">鍵を入れる</button><button data-avlbranches-action="reset">最初から</button>`:`<p>ヒント：${hint}</p><div class="actions">${[10,20,30].map(n=>['left','right'].map(d=>`<button data-avlbranches-action="rotate:${n}:${d}">鍵 ${n} を${d==='left'?'左':'右'}へ回す</button>`).join('')).join('')}<button data-avlbranches-action="check">高さを確かめる</button><button data-avlbranches-action="reset">最初から</button></div>`}<p id="avlbranches-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'鍵を入れて枝の高さを確かめましょう。'}</p>${warning()}<p><button id="avlbranches-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"avlbranches-success",title:`${title}`,lesson:"AVL 木は二分探索木の規則に加えて、左右の部分木の高さの差を高々1に保ちます。挿入で崩れたときは、同じ順序を保つ回転で高さを調整します。",body:`<p>すべての節の高さの差が1以下になりました。鍵の順序も保たれています。</p>${dialogue('aoi','鍵の樹を整えてくれてありがとう！')}<button id="avlbranches-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-avlbranches-action]:not([data-avlbranches-action="reset"])')??app.querySelector('#avlbranches-status');const act=action=>{const v=replayAvlBranches(kind,[...history,action]);if(!v){const status=app.querySelector('#avlbranches-status');status.textContent=action==='check'?'左右の高さの差が2以上の節を確かめましょう。':'回す節と必要な子を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);avlBranchesLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','鍵の順番を守りながら、枝の高さを整えよう。')}`,goal:`3つの鍵を入れ、すべての節の左右の高さの差を1以下にする`,body:`<p>鍵は ${keys.join('、')} の順に入れます。小さい鍵は左、大きい鍵は右へ入ります。この模型の高さは空なら0、葉なら1です。各節について、左と右の部分木の高さの差が1以下なら釣り合っています。</p><p>枝の高さがそろうように、節を左右に動かします。</p><ul><li>右回転：選んだ節が右へ下がり、左の子が親になります。</li><li>左回転：選んだ節が左へ下がり、右の子が親になります。</li><li>間にある枝は、鍵の並びが「左が小さく、右が大きい」ままになる側につなぎます。</li></ul><p>回す方向の反対側に子が必要です。この練習では3つの鍵を使います。</p><p>今の根：${t.tree?.key??'なし'}。入れた鍵：${t.index} 個。</p><ul>${tree(t.tree)||'<li>まだ鍵はありません。</li>'}</ul>${p.done?'<p>すべての節で高さの差が1以下です。小さい順は 10、20、30 のままです。</p><button id="avlbranches-restart">もう一度試す</button>':t.index<3?`<p>次に入れる鍵：${keys[t.index]}。</p><button data-avlbranches-action="insert">鍵を入れる</button><button data-avlbranches-action="reset">最初から</button>`:`<p>どの鍵をどちらへ回すと、すべての鍵で左右の高さの差が1以下になるでしょうか？</p><details><summary>手がかり</summary><p>${hint}</p></details><div class="actions">${[10,20,30].map(n=>['left','right'].map(d=>`<button data-avlbranches-action="rotate:${n}:${d}">鍵 ${n} を${d==='left'?'左':'右'}へ回す</button>`).join('')).join('')}<button data-avlbranches-action="check">高さを確かめる</button><button data-avlbranches-action="reset">最初から</button></div>`}<p id="avlbranches-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'鍵を入れて枝の高さを確かめましょう。'}</p>${warning()}<p><button id="avlbranches-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"avlbranches-success",title:`${title}`,lesson:"AVL 木は二分探索木の規則に加えて、左右の部分木の高さの差を高々1に保ちます。挿入で崩れたときは、同じ順序を保つ回転で高さを調整します。",body:`<p>すべての節の高さの差が1以下になりました。鍵の順序も保たれています。</p>${dialogue('aoi','鍵の樹を整えてくれてありがとう！')}<button id="avlbranches-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#avlbranches-status');
+ const first=()=>app.querySelector('[data-avlbranches-action]:not([data-avlbranches-action="reset"])')??status;
+ const reason={
+  ll:'30を右に回すと20が根になり、10が左、30が右に残ります。左右の高さはどちらも1で、小さい順も10、20、30のままです。',
+  rr:'10を左に回すと20が根になり、10が左、30が右に残ります。左右の高さはどちらも1で、小さい順も10、20、30のままです。',
+  lr:'10の右にあった20を先に上げ、続けて30を右に回すと、20を根にできます。根が20なら10と30が左右に分かれ、両方の高さが1になります。',
+ }[kind];
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=[...history,action],v=replayAvlBranches(kind,next);
+  if(!v){
+   if(action==='check'){
+    const unbalanced=[10,20,30].map(n=>avlFind(t.tree,n)).find(n=>n&&Math.abs(avlHeight(n.left)-avlHeight(n.right))>1);
+    status.textContent=unbalanced
+     ?`鍵${unbalanced.key}では左の高さが${avlHeight(unbalanced.left)}、右が${avlHeight(unbalanced.right)}です。高さの差が2以上なので、まだこの枝が傾いています。`
+     :'すべての鍵を入れてから、枝の高さを確かめます。';
+   }else {
+    const [,n,direction]=action.split(':'),side=direction==='left'?'右':'左';
+    status.textContent=`鍵${n}を${direction==='left'?'左':'右'}に回すには、${side}の子を親に上げる必要があります。今の鍵${n}には${side}の子がいません。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);avlBranchesLab(kind);
+  if(v.done)focusCompletionReview();
+  else (app.querySelector('[data-avlbranches-action]:not([data-avlbranches-action="reset"])')??app.querySelector('#avlbranches-status')).focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-avlbranches-action]').forEach(b=>b.onclick=()=>act(b.dataset.avlbranchesAction));app.querySelector('#avlbranches-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();avlBranchesLab(kind);first().focus({preventScroll:true});});app.querySelector('#avlbranches-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#avlbranches-status').focus({preventScroll:true});});app.querySelector('#avlbranches-back').onclick=()=>show('mid-archive');
 }
 function shelfResizeLab(kind){
  const key={copy:'shelfResizeCopyHistory',rehash:'shelfResizeRehashHistory',compare:'shelfResizeCompareHistory'}[kind],id=`archive-shelfresize-${kind}`,title={copy:'元の棚番号に写す',rehash:'新しい棚番号に入れ直す',compare:'二つの移し方を比べる'}[kind],history=state[key]??[],p=replayShelfResize(kind,history),modes=kind==='compare'?['copy','rehash']:[kind],complete=modes.every(m=>p.steps[m]===5);
- const panel=mode=>{const x=p[mode],step=p.steps[mode],label=mode==='copy'?'元の番号へ写す':'7で計算し直す';let actions='';if(!p.done){if(step<3){const value=[1,4,7][step];actions=`<p>番号 ${value} を${step===2?'新たに入れる':'移す'}棚を選びます。</p><div class="actions">${[4,2,0,1].map(n=>`<button data-shelfresize-action="${mode}:place:${value}:${n}">${n}番の棚</button>`).join('')}</div>`;}else if(step===3)actions=`<p>番号4を新しい規則で探し始める棚はどこですか？</p><div class="actions">${[2,4,1,0].map(n=>`<button data-shelfresize-action="${mode}:probe:${n}">${n}番を調べる</button>`).join('')}</div>`;else if(step===4)actions=`<p>棚4は${x.found?'番号4があります':'空です'}。探索結果は？</p><div class="actions"><button data-shelfresize-action="${mode}:answer:found">見つかった</button><button data-shelfresize-action="${mode}:answer:missing">見つからなかった</button></div>`;}return `<section><h3>${label}</h3><p>新しい棚：${x.slots.map((v,i)=>`${i}番 ${v??'空'}`).join('、')}。</p>${step>=4?`<p>調べた棚：4番。${x.found?'番号4を見つけました。':'空なので探索を止め、番号4を見つけられません。'}</p>`:''}${step===5?'<p>この方法を確かめました。</p>':actions}</section>`;};
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','棚を広げたら、番号を探せるか確かめよう。')}`,goal:`${kind==='compare'?'二つの移し方と探索を比べる':'棚を広げ、番号4を探す'}`,briefing:`<p>元は棚0〜2の3つで、1番に番号1、2番に番号4があります。棚を0〜6の7つへ広げた後、番号7を新たに入れ、番号4を探します。棚番号は番号を棚数で割った余りです。</p><p>元の番号へ写す方法は、古い札を同じ番号の棚に置きます。入れ直す方法は新しい7で余りを求め、埋まっていたら空きまで次の棚を調べます。この例に削除済みの印はありません。</p><p>探索は新しい余りの棚から始め、空きに当たれば止めます。この打切りは新しい規則で正しく入れた表の前提に基づきます。位置をそのまま写した表では前提が崩れ、札が残っていても見逃すことがあります。満杯や削除済み印の扱い、一般の実装や性能はこの固定例では評価しません。</p>`,body:`${modes.map(panel).join('')}${!p.done&&complete&&kind==='compare'?'<p>この例で新しい規則の探索に合わせるには？</p><div class="actions"><button data-shelfresize-action="answer:copy">元の番号に写す</button><button data-shelfresize-action="answer:rehash">新しい棚数で入れ直す</button></div>':''}${p.done?`<p>${kind==='copy'?'番号4は2番に残りますが、4番が空なので探索は見逃します。':kind==='rehash'?'番号4を4番に入れ直したため、探索で見つかります。':'棚数を変えた後に新しい規則で入れ直すと、この例の探索で番号4を見つけられます。'}</p><button id="shelfresize-restart">もう一度試す</button>`:'<button data-shelfresize-action="reset">最初から</button>'}<p id="shelfresize-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'棚数と余り、探索する順番を確かめましょう。'}</p>${warning()}<p><button id="shelfresize-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"shelfresize-success",title:`${title}`,lesson:"ハッシュ表の置き場所が棚の大きさで変わるなら、棚を広げた後に各鍵の置き場所を計算し直します。前の場所に残したままでは、探し方と一致しない場合があります。",body:`<p>広げた棚と探索結果を確かめました。</p>${dialogue('aoi','棚の移し方を調べてくれてありがとう！')}<button id="shelfresize-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-shelfresize-action]:not([data-shelfresize-action="reset"])')??app.querySelector('#shelfresize-status');const act=action=>{const next=advanceShelfResize(kind,history,action),v=next&&replayShelfResize(kind,next);if(!v){const status=app.querySelector('#shelfresize-status');status.textContent='移し方、7で割った余り、空きで止まる規則を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);shelfResizeLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
- app.querySelectorAll('[data-shelfresize-action]').forEach(b=>b.onclick=()=>act(b.dataset.shelfresizeAction));app.querySelector('#shelfresize-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();shelfResizeLab(kind);first().focus({preventScroll:true});});app.querySelector('#shelfresize-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#shelfresize-status').focus({preventScroll:true});});app.querySelector('#shelfresize-back').onclick=()=>show('mid-archive');
+ const panel=mode=>{const x=p[mode],step=p.steps[mode],label=mode==='copy'?'元の番号へ写す':'7で計算し直す';let actions='';if(!p.done){if(step<3){const value=[1,4,7][step];actions=`<p>番号 ${value} を${step===2?'新たに入れる':'移す'}棚を選びます。</p><div class="actions">${[4,2,0,1].map(n=>`<button data-shelfresize-action="${mode}:place:${value}:${n}">${n}番の棚</button>`).join('')}</div>`;}else if(step===3)actions=`<p>番号4を新しい規則で探し始める棚はどこですか？</p><div class="actions">${[2,4,1,0].map(n=>`<button data-shelfresize-action="${mode}:probe:${n}">${n}番を調べる</button>`).join('')}</div>`;else if(step===4)actions=`<p>棚4は${x.found?'番号4があります':'空です'}。空の棚で探すのをやめる決まりに従うと、番号4は見つかりましたか？</p><div class="actions"><button data-shelfresize-action="${mode}:answer:found">見つかった</button><button data-shelfresize-action="${mode}:answer:missing">見つからなかった</button></div>`;}return `<section><h3>${label}</h3><p>新しい棚：${x.slots.map((v,i)=>`${i}番 ${v??'空'}`).join('、')}。</p>${step>=4?`<p>調べた棚：4番。${x.found?'番号4を見つけました。':'空なので探索を止め、番号4を見つけられません。'}</p>`:''}${step===5?'<p>この方法を確かめました。</p>':actions}</section>`;};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','棚を広げたら、番号を探せるか確かめよう。')}`,goal:`${kind==='compare'?'二つの移し方と探索を比べる':'棚を広げ、番号4を探す'}`,briefing:`<p>元は棚0〜2の3つで、1番に番号1、2番に番号4があります。棚を0〜6の7つへ広げた後、番号7を新たに入れ、番号4を探します。棚番号は番号を棚数で割った余りです。</p><p>元の番号へ写す方法は、古い札を同じ番号の棚に置きます。入れ直す方法は新しい7で余りを求め、埋まっていたら空きまで次の棚を調べます。この例に削除済みの印はありません。</p><p>探索は新しい余りの棚から始め、空きに当たれば止めます。この打切りは新しい規則で正しく入れた表の前提に基づきます。位置をそのまま写した表では前提が崩れ、札が残っていても見逃すことがあります。満杯や削除済み印の扱い、一般の実装や性能はこの固定例では評価しません。</p>`,body:`${modes.map(panel).join('')}${!p.done&&complete&&kind==='compare'?'<p>7で割った余りの棚から探すとき、番号4を見つけられるのはどちらの移し方ですか？</p><div class="actions"><button data-shelfresize-action="answer:copy">元の番号に写す</button><button data-shelfresize-action="answer:rehash">新しい棚数で入れ直す</button></div>':''}${p.done?`<p>${kind==='copy'?'番号4は2番に残りますが、4番が空なので探索は見逃します。':kind==='rehash'?'番号4を4番に入れ直したため、探索で見つかります。':'棚数を変えた後に新しい規則で入れ直すと、この例の探索で番号4を見つけられます。'}</p><button id="shelfresize-restart">もう一度試す</button>`:'<button data-shelfresize-action="reset">最初から</button>'}<p id="shelfresize-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'棚数と余り、探索する順番を確かめましょう。'}</p>${warning()}<p><button id="shelfresize-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"shelfresize-success",title:`${title}`,lesson:"ハッシュ表の置き場所が棚の大きさで変わるなら、棚を広げた後に各鍵の置き場所を計算し直します。前の場所に残したままでは、探し方と一致しない場合があります。",body:`<p>広げた棚と探索結果を確かめました。</p>${dialogue('aoi','棚の移し方を調べてくれてありがとう！')}<button id="shelfresize-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#shelfresize-status');
+ const first=()=>app.querySelector('[data-shelfresize-action]:not([data-shelfresize-action="reset"])');
+ const copyReason='番号4を古い2番の棚に写すと、札は残ります。ただし探索は7で割った余りの4番から始まり、空きで止まるので、2番の札にはたどり着きません。';
+ const rehashReason='番号4を7で割ると余りは4です。移すときも探すときも同じ計算を使うと、最初に調べる4番で札を見つけられます。';
+ if(p.done)addInlineCompletionReview(kind==='copy'?copyReason:kind==='rehash'?rehashReason:
+  '元の番号に写すと番号4は2番に残り、空の4番で探索が止まります。新しい棚数で入れ直すと、置く場所と探し始める場所がともに4番になり、札が見つかります。',status);
+ const act=action=>{
+  const next=advanceShelfResize(kind,history,action),v=next&&replayShelfResize(kind,next);
+  const [mode,operation,item,selected]=action.split(':');
+  if(!v){
+   if(action==='answer:copy')status.textContent=copyReason;
+   else if(operation==='place'){
+    const n=Number(item),sameShelf=mode==='copy'&&n!==7,expected=n%(sameShelf?3:7);
+    status.textContent=sameShelf
+     ?`番号${n}は元の${expected}番から動かさない決まりです。${selected}番に置くと、この方法で試す場所が変わってしまいます。`
+     :`番号${n}を7で割った余りは${expected}です。この棚は空いているので、${selected}番まで探す必要はありません。`;
+   }else if(operation==='probe')status.textContent=`番号4を7で割った余りは4です。${item}番から調べると新しい規則で入れた札を見落とすため、4番から始めます。`;
+   else status.textContent=mode==='copy'?copyReason:rehashReason;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);shelfResizeLab(kind);
+   if(v.done)focusCompletionReview();
+   else (first()??app.querySelector('#shelfresize-status')).focus({preventScroll:true});
+  };
+  if(!v.done&&operation==='answer'){
+   app.querySelectorAll('[data-shelfresize-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:mode==='copy'?copyReason:rehashReason,anchor:status,label:'次の場面へ',advance});
+   button.id='shelfresize-next';focusCompletionReview(button);return;
+  }
+  advance();
+ };
+ app.querySelectorAll('[data-shelfresize-action]').forEach(b=>b.onclick=()=>act(b.dataset.shelfresizeAction));app.querySelector('#shelfresize-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();shelfResizeLab(kind);(first()??app.querySelector('#shelfresize-status')).focus({preventScroll:true});});app.querySelector('#shelfresize-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#shelfresize-status').focus({preventScroll:true});});app.querySelector('#shelfresize-back').onclick=()=>show('mid-archive');
 }
 function quickStonesLab(kind){
  const key={first:'quickStonesFirstHistory',middle:'quickStonesMiddleHistory',duplicates:'quickStonesDuplicatesHistory'}[kind],id=`archive-quickstones-${kind}`,title={first:'先頭を基準に分ける',middle:'中央を基準に分ける',duplicates:'同じ数の魔石を分ける'}[kind],history=state[key]??[],p=replayQuickStones(kind,history),s=p.trial,j=s.job,list=a=>a.length?a.join('、'):'なし',start=kind==='duplicates'?'4、2、4、1、3、4、5':'1、2、3、4、5、6、7';
