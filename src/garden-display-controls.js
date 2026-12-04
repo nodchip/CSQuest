@@ -43,6 +43,7 @@ export const updateSteps=[
  'どのボタンが押されたか受け取る',
 ];
 export const updateAnswer=[3,1,0,2];
+export const updateAlternateAnswers=[[3,0,1,2]];
 
 export function simulateGardenRedraw(selection){
  let command=null,position=start,drawing=start,label=start,cleared=false;
@@ -69,7 +70,8 @@ export function simulateGardenRedraw(selection){
     break;
   }
  }
- const ok=selection.length===updateAnswer.length&&updateAnswer.every((item,index)=>item===selection[index]);
+ const ok=[updateAnswer,...updateAlternateAnswers].some(order=>
+  selection.length===order.length&&order.every((item,index)=>item===selection[index]));
  lines.push(drawing===null?'最後には灯が描かれていません。':
   '最後は、記録 '+(position+1)+' 番目、図 '+(drawing+1)+' 番目、文字 '+(label+1)+' 番目です。');
  if(!cleared)lines.push('古い絵を消していないので、動く前の灯も残ることがあります。');

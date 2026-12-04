@@ -39,6 +39,14 @@ test('入力前に状態を更新した場合や、新しい絵を消した場�
  assert.match(erased.lines.at(-1),/灯が描かれていません/);
 });
 
+test('押された操作を受け取ったあとなら、古い絵の消去を位置の記録より先にできる',()=>{
+ const selection=[3,0,1,2];
+ const alternate=simulateGardenRedraw(selection);
+ assert.equal(alternate.ok,true);
+ assert.match(alternate.lines.at(-1),/記録 3 番目、図 3 番目、文字 3 番目/);
+ assert.equal(checkNewEntrance(id,1,selection),true);
+});
+
 test('映像の画素量は軸、更新頻度、色ビット数で決まり、表示器と経路の両方を確認する',()=>{
  const fhd={width:1920,height:1080,refresh:60,bits:24};
  const uhd={width:3840,height:2160,refresh:60,bits:24};

@@ -300,6 +300,7 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
   'archive-common-work','archive-heap-work','garden-sampling-studio','harbor-scaling-tides',
   'archive-bounded-scroll','guide-study-findings','garden-media-choices','guide-bridge-briefing',
   'workshop-pure-lists','forge-cooperative-queues','archive-regex-work','mountain-spanning-work',
+  'valley-ledger-keys','archive-search-policy','garden-display-controls','guide-platform-workbench',
   'garden-vision-access','garden-frame-works','garden-subspace-paths','garden-color-perception',
   'garden-path-graphs','garden-nullspace-lights','observatory-learned-features','observatory-soft-clusters',
   'valley-database-pipeline','valley-query-operators','valley-query-plans',
@@ -326,7 +327,7 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
    }
   }
  }
- assert.equal(scenarios,329);
+ assert.equal(scenarios,352);
 });
 
 test('花の分類方法を決める前に、同じ検証例での結果を読める',()=>{
