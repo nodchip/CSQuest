@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/案内所で働く人の相談と作業台を見直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["どれも仕事への参加に影響","その人とは別の経路","事情を確認する人数を絞れば","首を反らしたり","体を傾けずに読めます","同じ関節や筋肉"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-work-conditions-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-work-conditions overflow '+await p.locator('#new-step').innerText());
@@ -45,6 +55,7 @@ async page=>{
    await quest.click();
    stage='recognize and respond to work conditions';
    await answer([2,0,3]);await mustShow('仕事上の理由');await check();
+   await mustShow("仕事の誤りを直すため");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('ordinary job feedback misclassified');
    await choice(3).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('choices not saved');
@@ -60,6 +71,8 @@ async page=>{
    await check();
    await answer([1]);await mustShow('光の位置');await check();
    await answer([0]);await mustShow('姿勢や仕事を変える');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('人間工学'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

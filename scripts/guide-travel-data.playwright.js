@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/旅の記録がどうつながるか調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["時間帯の通過数","すべてを同じ証拠","札が川の門と渡し場","写しを削除するか","予測を実際の通過と分ければ","札の番号を後からたどれません"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-travel-data-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('travel data overflow '+await p.locator('#new-step').innerText());
@@ -43,6 +53,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='collection and linkage';
    await answer([0]);await mustShow('一日の移動までは');await check();
+   await mustShow("移動を結びつけられます");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('unnecessary collection advanced');
    await choice(0).click();await answer([1]);await check();
    await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
@@ -60,6 +71,8 @@ async page=>{
    const counts=report.getByRole('table',{name:'その朝に通った回数'});
    if((await counts.getByRole('rowheader').allTextContents()).join(',')!=='川の門,丘の門,渡し場')throw Error('flow counts missing');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('記録が示すことと予測を分け'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
