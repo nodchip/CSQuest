@@ -146,6 +146,7 @@ test('鍛冶場・庭・観測所・文庫・谷で精読した試行は、各�
  const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry',
   'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing',
   'garden-vision-access','garden-frame-works','garden-subspace-paths','garden-color-perception',
+  'garden-path-graphs','garden-nullspace-lights','observatory-learned-features','observatory-soft-clusters',
   'valley-database-pipeline','valley-query-operators','valley-query-plans',
   'observatory-iris-fieldwork','observatory-lamp-regression','observatory-prepare-records','observatory-model-search',
   'observatory-cluster-map','observatory-som-grid','observatory-tree-votes','observatory-decision-tree',
@@ -169,7 +170,7 @@ test('鍛冶場・庭・観測所・文庫・谷で精読した試行は、各�
    }
   }
  }
- assert.equal(scenarios,190);
+ assert.equal(scenarios,215);
 });
 
 test('花の分類方法を決める前に、同じ検証例での結果を読める',()=>{
