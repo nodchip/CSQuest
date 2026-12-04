@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,22 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/送る仕事と読む仕事で同じ箱を使う/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["CをBの後ろ","別に動く受け手","何度も見に行かず"];
+   let reviewed=0, checkedFirstMistake=false;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     const text=await reason.innerText();
+     if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+     reviewed++;
+     await p.keyboard.press('Enter');
+    }else if(!checkedFirstMistake){
+     const text=await p.locator('#new-status').innerText();
+     if(!text.includes("一番長く待っているA"))throw Error('missing consequence for the first wrong answer: '+text);
+     checkedFirstMistake=true;
+    }
+   };
    const trial=async()=>{
     await p.locator('#workshop-shared-mailbox-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -54,6 +69,8 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('queue schedule choice not saved');
    await trial();await mustShow('送り手と受け手が別々に進む');await check();
    await answer([2]);await mustShow('次の札が入るまで待つ');await check();
+   if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('バッファ'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

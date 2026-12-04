@@ -292,6 +292,20 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  assert.match(scenarios[0].choiceFeedback[1],/2469 kg.*2470 kg/u);
 });
 
+test('工房の選択式の設問には、試行を終えた後に読む個別の理由がある',()=>{
+ for(const [id,quest] of Object.entries(newEntrances)){
+  if(quest.region!=='workshop'||getWorkshopExperiment(id))continue;
+  for(const [stage,scene] of quest.scenarios.entries()){
+   const place=`${id} 場面${stage+1}`;
+   assert.ok(scene.reason?.trim(),`${place} に正答理由がない`);
+   assert.notEqual(scene.reason,scene.prompt,place);
+   for(const index of scene.answer){
+    assert.notEqual(scene.reason,quest.choiceLabels?.[stage]?.[index]??scene.choices[index],place);
+   }
+  }
+ }
+});
+
 test('精読した各地域の試行は、各案が成り立つ条件を説明する',()=>{
  const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry',
   'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing',
