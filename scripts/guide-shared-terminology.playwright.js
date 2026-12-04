@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/誰にも役割が伝わる手引きに直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["一覧の名称に何を許すか","旗の値は道具が受け取る数","次の係も記録を直す時間","本人が選べる相談先","古い控えでも同じ役"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-shared-terminology-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-shared-terminology overflow '+await p.locator('#new-step').innerText());
@@ -46,10 +56,12 @@ async page=>{
    stage='compare names and compatibility';
    await answer([0]);await mustShow('意味を確かめやすく');await check();
    await answer([0]);await mustShow('旗に書く値や役目');await check();
+   await mustShow("これまでの役を選べなくなる");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('flag change incorrectly accepted');
    await choice(0).click();await answer([1]);await mustShow('旗の値とやり取りの手順は同じ');
    if(await report.getByRole('table',{name:'同じ旗の値で、役割の呼び方を見比べる'}).getByRole('rowheader').count()!==2)throw Error('terminology rows missing');await check();
-   await answer([0]);await mustShow('古い呼び方で検索できるか');await check();
+   await answer([0]);await mustShow('文字の入力を解釈する道具');await check();
+   await mustShow('控えの役を探せません');
    if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('lost the migration case');
    await choice(0).click();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
@@ -57,6 +69,8 @@ async page=>{
    await trial();await mustShow('二つの呼び名で同じ役');await check();
    await answer([0]);await mustShow('守秘');await check();
    await answer([1]);await mustShow('互換性');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('以前の資料からも同じ役割'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

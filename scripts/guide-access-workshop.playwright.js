@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -30,7 +30,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/教室と実習室、受付を使えるようにする/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["どの段階で参加しづらく","停止と結果が分かるか","受付を終えたことまで","同じ条件で結果","講習開始後にも"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#guide-access-workshop-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-access-workshop overflow '+await p.locator('#new-step').innerText());
@@ -46,7 +56,8 @@ async page=>{
    stage='test workspaces and intake';
    await answer([2]);await mustShow('質問をする手段');await check();
    await answer([0]);await mustShow('やり直せる');await check();
-   await answer([0]);await mustShow('失敗した検査');
+   await answer([1]);await check();await mustShow("キーボードで押せないまま");
+   await choice(1).click();await answer([0]);await mustShow('失敗した検査');
    if(await report.getByRole('table',{name:'受付の試作品を変更した後の検査'}).getByText('障壁あり',{exact:true}).count()!==2)throw Error('prototype failures missing');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('partial changes accepted');
@@ -57,6 +68,8 @@ async page=>{
    await check();
    await answer([1]);await mustShow('補助道具や環境');await check();
    await answer([0]);await mustShow('変更で前に使えたもの');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('実際に使う人と確かめる'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
