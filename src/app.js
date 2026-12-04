@@ -324,7 +324,7 @@ import {baseRateTable} from './base-rate.js';
 import {primCases} from './prim-tree.js';
 import {ledgerRows,changedRows,splitTables} from './decomposition.js';
 import {inductionSteps} from './induction.js';
-import {scrolls,searches} from './retrieval.js';
+import {scrolls,searches,searchResult,searchStats} from './retrieval.js';
 import {groupLedgerRows,groupLedgerStats,replayGroupLedger} from './endgame-group-ledger.js';
 import {utf8MessageCases,replayUtf8Message} from './endgame-utf8-message.js';
 import {modularAnswers,modularPractice,moduloWheelCases,replayModuloWheel} from './endgame-modulo-wheel.js';
@@ -5864,18 +5864,86 @@ function bloomJourneyLab(kind){
 }
 function lowerBoundLab(kind){
  const keys={duplicate:'lowerBoundDuplicateHistory',gap:'lowerBoundGapHistory',end:'lowerBoundEndHistory'},titles={duplicate:'同じ番号の先頭を探す',gap:'間に入れる位置を探す',end:'末尾に入れる位置を探す'},key=keys[kind],id=`archive-lowerbound-${kind}`,history=state[key]??[],p=replayLowerBound(kind,history);
- const body=`<p>目標 ${p.target}。今の候補は [${p.lo}, ${p.hi})。左は含み、右は含みません。${p.lo<p.hi?'中央位置を選びましょう。':'候補の境界が決まりました。'}</p><p>左より前は目標未満、右以降は目標以上と分かっています。</p>${p.lo<p.hi?`<div class="actions">${boundNumbers.map((n,i)=>`<button data-lowerbound-action="probe:${i}" aria-label="位置${i}、番号${n}">${i}番：${n}</button>`).join('')}</div>`:''}<ol>${p.checked.map(c=>`<li>範囲 [${c.lo}, ${c.hi}) の中央 ${c.index} は ${c.value}。${c.value<p.target?'目標未満なので左を中央＋1にします。':'目標以上なので右を中央にします。等しい場合も左側を残します。'}</li>`).join('')}</ol>${p.lo===p.hi&&!p.done?`<p>番号 ${p.target} 以上が初めて現れる位置、または挿入位置はどこですか？</p><div class="actions">${Array.from({length:7},(_,i)=>`<button data-lowerbound-action="answer:${i}">位置 ${i}</button>`).join('')}</div>`:''}`;
+ const body=`<p>探すのは、番号が${p.target}以上になる最初の位置です。今の候補は [${p.lo}, ${p.hi})。左は含み、右は含みません。${p.lo<p.hi?'中央位置を選びましょう。':'左右の境界が同じ位置になりました。'}</p><p>左より前は目標未満、右以降は目標以上と分かっています。</p>${p.lo<p.hi?`<div class="actions">${boundNumbers.map((n,i)=>`<button data-lowerbound-action="probe:${i}" aria-label="位置${i}、番号${n}">${i}番：${n}</button>`).join('')}</div>`:''}<ol>${p.checked.map(c=>`<li>範囲 [${c.lo}, ${c.hi}) の中央 ${c.index} は ${c.value}。${c.value<p.target?'目標未満なので左を中央＋1にします。':'目標以上なので右を中央にします。等しい場合も左側を残します。'}</li>`).join('')}</ol>${p.lo===p.hi&&!p.done?`<p>番号 ${p.target} 以上が初めて現れる位置、または挿入位置はどこですか？</p><div class="actions">${Array.from({length:7},(_,i)=>`<button data-lowerbound-action="answer:${i}">位置 ${i}</button>`).join('')}</div>`:''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('aoi','順番のそろった札から、入れる場所を探しましょう。')}`,goal:`番号以上の最初の位置を探す`,briefing:`<p>昇順の札は [1, 2, 2, 2, 4, 6]、位置は0から5です。同じ番号は別々の札です。位置6は札ではなく、末尾に挿入する位置です。</p><p>候補 [左,右) の中央は (左＋右)÷2の小数を切り捨てます。中央の値が目標未満なら左を中央＋1、それ以外は右を中央にします。等しいときも先頭を探すため右を中央にします。左と右が一致したらその位置が答えです。</p>`,body:`${body}${p.done?`<p>位置 ${p.lo} が答えです。${p.lo===boundNumbers.length?'すべて目標未満なので末尾です。':`この位置の札は ${boundNumbers[p.lo]} です。`}</p><button id="lowerbound-restart">もう一度試す</button>`:'<button data-lowerbound-action="reset">最初から</button>'}<p id="lowerbound-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'候補範囲と中央の位置を確かめましょう。'}</p>${warning()}<p><button id="lowerbound-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lowerbound-success",title:`${titles[kind]}`,lesson:"整列済みの列で、指定以上の値が初めて現れる位置は二分探索で求められます。中央の値を調べるたびに、候補の範囲を狭めます。",body:`<p>位置 ${p.lo} より前は目標未満、そこから右は目標以上です。${p.lo===boundNumbers.length?'位置6は末尾の挿入位置です。':''}</p>${dialogue('aoi','札の入る場所を探してくれてありがとう！')}<button id="lowerbound-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>{const now=replayLowerBound(kind,state[key]??[]);return (now.lo<now.hi&&app.querySelector(`[data-lowerbound-action="probe:${Math.floor((now.lo+now.hi)/2)}"]`))||app.querySelector('[data-lowerbound-action]:not([data-lowerbound-action="reset"])')||app.querySelector('#lowerbound-status');};
- const act=action=>{const next=advanceLowerBound(kind,history,action),v=next&&replayLowerBound(kind,next);if(!v){const status=app.querySelector('#lowerbound-status');status.textContent='候補範囲の中央と、目標以上になる最初の位置を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);lowerBoundLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#lowerbound-status');
+ const reason={
+  duplicate:'最初に位置3で2を見ても、その左にも2があるかもしれません。左を探し続けると位置0は1、位置1は2なので、位置1が最初の2です。',
+  gap:'位置3の2までは3より小さく、その次の位置4の4は3より大きくなります。3を位置4に入れると、前の2と後ろの4の大小順を守れます。',
+  end:'最後の札は位置5の6です。最も大きい6も目標の7より小さいため、7以上の札は一枚もありません。7を入れる場所は最後の札の次の位置6です。',
+ }[kind];
+ if(p.done)addInlineCompletionReview(reason,status);
+ const act=action=>{
+  const next=advanceLowerBound(kind,history,action),v=next&&replayLowerBound(kind,next);
+  if(!v){
+   const chosen=Number(action.split(':')[1]),mid=Math.floor((p.lo+p.hi)/2);
+   if(p.lo<p.hi)status.textContent=chosen<p.lo||chosen>=p.hi?
+    `位置${chosen}は今回の候補の範囲から外れています。左${p.lo}と右${p.hi}の平均を切り捨てた位置${mid}を調べます。`:
+     `この範囲の中央は位置${mid}です。位置${chosen}だと同じ幅に近い二つの範囲に分けられません。`;
+   else if(chosen<p.lo)status.textContent=`位置${chosen}の札は${boundNumbers[chosen]}です。目標の${p.target}より小さいので、ここを答えにすると条件から外れます。`;
+   else status.textContent=chosen===boundNumbers.length?
+    `位置${p.lo}に条件を満たす札があります。末尾まで進むと、先に見つかった札を飛ばしてしまいます。`:
+    `位置${chosen}も目標以上ですが、その前の位置${p.lo}が先に条件を満たしています。`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},v.done);lowerBoundLab(kind);
+  if(v.done)focusCompletionReview();else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-lowerbound-action]').forEach(b=>b.onclick=()=>act(b.dataset.lowerboundAction));app.querySelector('#lowerbound-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();lowerBoundLab(kind);first().focus({preventScroll:true});});app.querySelector('#lowerbound-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#lowerbound-status').focus({preventScroll:true});});app.querySelector('#lowerbound-back').onclick=()=>show('mid-archive');
 }
 
 function treeOrdersLab(kind){
  const key={pre:'treeOrdersPreHistory',in:'treeOrdersInHistory',post:'treeOrdersPostHistory'}[kind],id=`archive-treeorders-${kind}`,title={pre:'先に自分の灯りを灯す',in:'左の後に自分を灯す',post:'最後に自分を灯す'}[kind],history=state[key]??[],p=replayTreeOrders(kind,history),points={A:[50,15],B:[33,50],C:[72,50],D:[16,85],E:[50,85],F:[84,85]},order=['C','D','A','F','B','E'];
  const nodes=order.map(x=>`<button data-treeorders-action="visit:${x}" aria-label="灯り ${x}${p.visited.includes(x)?'、点灯済み':''}" ${p.visited.includes(x)||p.done?'disabled':''} style="position:absolute;left:${points[x][0]}%;top:${points[x][1]}%;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;padding:0">${x}</button>`).join('');
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','枝の灯りを、決めた順番で一緒に巡ろう。')}`,goal:`${traversalModes[kind].name}ですべての灯りを一度ずつ灯す`,body:`<p>どの部分の木でも、${traversalModes[kind].rule} の順に進みます。左や右の木がなければその部分は飛ばし、それぞれの木の中でも同じ規則を繰り返します。</p><p>木の根は A。A の左は B、右は C。B の左は D、右は E。C の左はなく右は F。D・E・F に子はありません。</p><div role="group" aria-label="二分木の灯り" style="position:relative;width:100%;max-width:480px;aspect-ratio:2/1;min-height:150px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M50 15 L33 50 M50 15 L72 50 M33 50 L16 85 M33 50 L50 85 M72 50 L84 85" fill="none" stroke="currentColor" stroke-width="1"/></svg>${nodes}</div><p>灯した順：${p.visited.join(' → ')||'まだなし'}。</p>${p.done?'<p>すべての灯りを巡りました。</p><button id="treeorders-restart">もう一度試す</button>':'<button data-treeorders-action="reset">最初から</button>'}<p id="treeorders-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'部分の木ごとに規則を確かめましょう。'}</p>${warning()}<p><button id="treeorders-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"treeorders-success",title:`${title}`,lesson:"木の深さ優先の走査では、節を枝の前・間・後のどの時点で訪れるかによって並びが変わります。規則どおりたどると、どの節も一度ずつ訪れます。",body:`<p>${traversalModes[kind].name}：${p.visited.join(' → ')}。</p>${dialogue('aoi','枝の灯りを巡ってくれてありがとう！')}<button id="treeorders-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-treeorders-action^="visit:"]:not(:disabled)')??app.querySelector('#treeorders-status');const act=action=>{const v=replayTreeOrders(kind,[...history,action]);if(!v){const status=app.querySelector('#treeorders-status');status.textContent=`${traversalModes[kind].rule} の順を、今いる部分の木で確かめましょう。`;status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);treeOrdersLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','枝の灯りを、決めた順番で一緒に巡ろう。')}`,goal:`${traversalModes[kind].name}ですべての灯りを一度ずつ灯す`,body:`<p>どの部分の木でも、${traversalModes[kind].rule} の順に進みます。左や右の木がなければその部分は飛ばし、それぞれの木の中でも同じ規則を繰り返します。</p><p>木の根は A。A の左は B、右は C。B の左は D、右は E。C の左はなく右は F。D・E・F に子はありません。今の規則で次に灯す灯りを選びましょう。</p><div role="group" aria-label="二分木の灯り" style="position:relative;width:100%;max-width:480px;aspect-ratio:2/1;min-height:150px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M50 15 L33 50 M50 15 L72 50 M33 50 L16 85 M33 50 L50 85 M72 50 L84 85" fill="none" stroke="currentColor" stroke-width="1"/></svg>${nodes}</div><p>灯した順：${p.visited.join(' → ')||'まだなし'}。</p>${p.done?'<p>すべての灯りを巡りました。</p><button id="treeorders-restart">もう一度試す</button>':'<button data-treeorders-action="reset">最初から</button>'}<p id="treeorders-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'部分の木ごとに規則を確かめましょう。'}</p>${warning()}<p><button id="treeorders-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"treeorders-success",title:`${title}`,lesson:"木の深さ優先の走査では、節を枝の前・間・後のどの時点で訪れるかによって並びが変わります。規則どおりたどると、どの節も一度ずつ訪れます。",body:`<p>${traversalModes[kind].name}：${p.visited.join(' → ')}。</p>${dialogue('aoi','枝の灯りを巡ってくれてありがとう！')}<button id="treeorders-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#treeorders-status');
+ const first=()=>app.querySelector('[data-treeorders-action^="visit:"]:not(:disabled)')??app.querySelector('#treeorders-status');
+ const reasons={
+  pre:[
+   '自分を最初に灯す規則なので、根のAを先に灯します。',
+   'Aを灯したので、左の枝へ進み、そこでも根のBを先に灯します。',
+   'Bを灯した後は、右のEへ行く前に左のDを灯します。',
+   'Bの左にあるDは済んだので、右のEを灯します。',
+   'Aの左の枝は全部済んだので、右の枝の根Cを灯します。',
+   'Cの左には灯りがないので、すぐ右のFを灯せます。',
+  ],
+  in:[
+   'Aを灯す前に左のBへ進みます。Bを灯す前にも左へ進み、左の枝がないDから灯します。',
+   'Dを灯したので、左が済んだBを灯します。右のEにはその後で進みます。',
+   'Bを灯したら、残っている右のEを灯します。',
+   'Aの左ではD、B、Eがすべて済んだので、Aを灯します。',
+   'Aの右に進みます。Cには左の枝がないので、右のFへ行く前にCを灯します。',
+   'Cまで灯したので、残っている右のFを灯します。',
+  ],
+  post:[
+   '親を灯す前に左へ進みます。AからB、BからDへ進み、子がないDを灯します。',
+   'Bを灯す前には右のEも済ませる必要があります。',
+   'DとEを灯したので、二つの枝が済んだBを灯します。',
+   'Aの左が済んだので右のCへ進みます。Cを灯す前に、まだ残っている右のFを灯します。',
+   'Cの左に子はなく、右のFも済んだのでCを灯します。',
+   'Aの左と右がすべて済んだので、最後に根のAを灯します。',
+  ],
+ };
+ const conclusions={
+  pre:'どの枝でも根から灯すので、Aが最初です。左の枝ではBを灯してからDとEを灯し、右の枝ではCを灯してからFを灯しました。',
+  in:'Aを灯す前に左のD・B・Eを済ませ、Aの後に右のC・Fを灯しました。左がないCでは、CがFより先になります。',
+  post:'子がある灯りは両側の子が終わるまで待ちます。DとEの後にB、Fの後にCを灯し、左右が済んでから根のAを最後に灯しました。',
+ };
+ if(p.done)addInlineCompletionReview(conclusions[kind],status);
+ const act=action=>{
+  const next=[...history,action],value=replayTreeOrders(kind,next);
+  if(!value){
+   status.textContent=`灯り${action.split(':')[1]}へ行く前に、まだ済んでいない場所があります。${reasons[kind][p.visited.length]}`;
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);treeOrdersLab(kind);
+  if(value.done)focusCompletionReview();
+  else {
+   if(action!=='reset')app.querySelector('#treeorders-status').textContent=`灯り${action.split(':')[1]}がともりました。`;
+   first().focus({preventScroll:true});
+  }
+ };
  app.querySelectorAll('[data-treeorders-action]').forEach(b=>b.onclick=()=>act(b.dataset.treeordersAction));app.querySelector('#treeorders-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();treeOrdersLab(kind);first().focus({preventScroll:true});});app.querySelector('#treeorders-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#treeorders-status').focus({preventScroll:true});});app.querySelector('#treeorders-back').onclick=()=>show('mid-archive');
 }
 function linkedLettersLab(kind){
@@ -5930,10 +5998,50 @@ function scrollRetrievalLab(kind){
  if(p.mode){const relevant=p.selected.filter(x=>scrolls[x].relevant).length,selected=p.selected.map(x=>scrolls[x].title).join('、')||'なし';body=`<p>条件：題名に「${searches[p.mode].term}」を含む。</p><p>薬師が必要と指定した3巻物には「必要」と記しています。必要かどうかに関わらず、まず題名が条件に合うものをすべて選びます。</p><div class="actions">${Object.entries(scrolls).map(([k,v])=>`<button data-scrollretrieval-action="toggle:${k}" aria-pressed="${p.selected.includes(k)}" ${p.phase==='select'?'':'disabled'}>${v.title}（${v.relevant?'必要':'不要'}）</button>`).join('')}</div><p>選んだ巻物：${selected}。検索結果 ${p.selected.length} 件、うち必要 ${relevant} 件。必要な巻物は全体で3件。</p>`;
  if(p.phase==='select')body+='<button data-scrollretrieval-action="check">条件に合う巻物を確かめる</button>';
  else {const precision=p.phase==='precision',options=precision?fractions:[...fractions].reverse();body+=`<p>${precision?'適合率：検索結果のうち必要な巻物は何件のうち何件？':'再現率：必要な巻物全体のうち見つかった巻物は何件のうち何件？'}</p><div class="actions">${options.map(x=>`<button data-scrollretrieval-action="${precision?'precision':'recall'}:${x}">${x}</button>`).join('')}</div>`;}}
- else if(!p.done)body=`<p>${summary}。</p><p>この二つの条件では、月草の題名で探すと何が高くなりましたか？</p><div class="actions"><button data-scrollretrieval-action="answer:broad-precision">適合率が高くなった</button><button data-scrollretrieval-action="answer:broad-recall">再現率が高くなった</button></div>`;
+ else if(!p.done)body=`<p>${summary}。</p><p>題名に「月草の薬」を含む資料と、「月草」を含む資料を探しました。条件を「月草」に広げると、適合率と再現率のどちらが高くなりますか？</p><div class="actions"><button data-scrollretrieval-action="answer:broad-precision">適合率が高くなった</button><button data-scrollretrieval-action="answer:broad-recall">再現率が高くなった</button></div>`;
  if(p.done)body=`<p>${summary}。</p><p>${kind==='narrow'?'見つかった2件はどちらも必要でしたが、必要な巻物を1件見逃しました。':kind==='broad'?'必要な3件をすべて見つけましたが、不要な2件も含まれました。':'この例では広い条件で必要な巻物をすべて見つけましたが、不要な巻物も増えました。'}</p><button id="scrollretrieval-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','薬師さんに必要な巻物を探しているんだ。一緒に検索を試そう。')}`,goal:`${kind==='compare'?'二つの検索で適合率と再現率を比べる':'条件に合う巻物を選び、適合率と再現率を調べる'}`,body:`<p>薬師が探しているのは、月草を使う薬の調合、保存、傷の手当ての3巻です。染料と栽培の巻物は使いません。題名から探し、次の2つの割合を比べましょう。</p><ul><li>適合率：見つけた巻物のうち、薬師に必要なものの割合。</li><li>再現率：薬師が必要としている3巻のうち、見つけたものの割合。</li></ul><p>この練習では、見つかる順番や検索結果が0件の場合は扱いません。</p>${summary?`<p>調べた結果：${summary}。</p>`:''}${body}<p id="scrollretrieval-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'題名と条件を確かめましょう。'}</p>${warning()}<p><button id="scrollretrieval-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"scrollretrieval-success",title:`${title}`,lesson:"適合率は見つけた資料のうち役に立つ資料の割合、再現率は役に立つ資料全体のうち見つけられた割合です。絞り方によって二つの値は異なる動きをします。",body:`<p>${summary}。</p>${dialogue('aoi','探し方と結果を確かめてくれてありがとう！')}<button id="scrollretrieval-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayScrollRetrieval(kind,[...history,action]);if(!v){const status=app.querySelector('#scrollretrieval-status');status.textContent=p.mode&&p.phase==='select'?'題名が条件の文字を含む巻物をすべて選びましょう。':'適合率と再現率の割合の分母を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);scrollRetrievalLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action.startsWith('toggle:'))app.querySelector(`[data-scrollretrieval-action="${action}"]`).focus({preventScroll:true});else app.querySelector('#scrollretrieval-status').focus({preventScroll:true});};
+ const status=app.querySelector('#scrollretrieval-status');
+ const reasons={
+  narrow:'「月草で傷を癒す」には「月草の薬」が入っていません。その巻を見逃すので再現率は2/3です。見つかった2件はどちらも必要なので、適合率は2/2です。',
+  broad:'「月草」だけなら手当ての巻も見つかり、再現率は3/3です。栽培と染料まで拾うので、見つかった5件のうち必要なのは3件で、適合率は3/5になります。',
+  compare:'「月草」だけなら見逃していた手当ての巻も拾うので、再現率は2/3から3/3になります。栽培と染料も拾うので、適合率は2/2から3/5に下がります。',
+ };
+ if(p.done)addInlineCompletionReview(reasons[kind],status);
+ const stats=p.mode?searchStats(p.mode):null;
+ const precisionReason=stats?`見つかった${stats.returned}件のうち、必要と書いてあるのは${stats.hits}件です。見つかったものを分母に取るので適合率は${stats.hits}/${stats.returned}です。`:'';
+ const recallReason=stats?`必要な巻は全部で${stats.total}件あり、そのうち見つかったのは${stats.hits}件です。必要な巻全体を分母に取るので再現率は${stats.hits}/${stats.total}です。`:'';
+ const act=action=>{
+  const next=[...history,action],v=replayScrollRetrieval(kind,next);
+  if(!v){
+   if(!p.mode)status.textContent='条件を広げると染料と栽培も見つかります。結果は2件から5件に増えても、必要なのは3件なので、適合率は下がります。';
+   else if(p.phase==='select'){
+    const matching=searchResult(p.mode);
+    const extra=p.selected.find(key=>!matching.includes(key)),missing=matching.find(key=>!p.selected.includes(key));
+    status.textContent=extra
+     ?`「${scrolls[extra].title}」の題名には「${searches[p.mode].term}」がありません。結果に入れると、題名で探した結果に余分な巻が混ざります。`
+     :`「${scrolls[missing].title}」の題名に「${searches[p.mode].term}」が入っています。まだ検索結果に加えていません。`;
+   }else {
+    const [hits,total]=action.split(':')[1].split('/').map(Number);
+    const precision=p.phase==='precision',expected=precision?stats.returned:stats.total;
+    status.textContent=hits!==stats.hits?
+     `選んだ分子は${hits}件ですが、見つかった巻の中で必要なのは${stats.hits}件です。`:
+     `選んだ分母は${total}件です。${precision?'適合率は見つけた巻全部':'再現率は薬師に必要な巻全部'}の${expected}件を分母にします。`;
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);scrollRetrievalLab(kind);
+   if(v.done)focusCompletionReview();
+   else if(action.startsWith('toggle:'))app.querySelector(`[data-scrollretrieval-action="${action}"]`).focus({preventScroll:true});
+   else app.querySelector('#scrollretrieval-status').focus({preventScroll:true});
+  };
+  if(!v.done&&(action.startsWith('precision:')||action.startsWith('recall:'))){
+   app.querySelectorAll('[data-scrollretrieval-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:p.phase==='precision'?precisionReason:recallReason,anchor:status,label:'次の場面へ',advance});
+   button.id='scrollretrieval-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-scrollretrieval-action]').forEach(b=>b.onclick=()=>act(b.dataset.scrollretrievalAction));app.querySelector('#scrollretrieval-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();scrollRetrievalLab(kind);});app.querySelector('#scrollretrieval-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#scrollretrieval-back').onclick=()=>show('mid-archive');
 }
 function stackLab(kind){
@@ -5961,7 +6069,62 @@ function collectionsLab(kind){
   body=`<h3>${p.scene+1}つ目：${task.prompt}</h3><p>${current}</p>${p.last?`<p>前の操作：${p.last}</p>`:''}<p>操作を選びます。</p>${buttons('op',ops,p.op,x=>label[x])}<p>${kind==='list'?'位置':'番号'}を選びます。</p>${kind==='list'?buttons('index',[1,2,3,4],p.index,x=>`${x}番目`):buttons('key',['11','12','13'],p.key,x=>`番号${x}`)}${(kind==='list'&&p.op==='insert'||kind==='map'&&p.op==='put')?`<p>${kind==='list'?'札':'名前'}を選びます。</p>${buttons('value',kind==='list'?['B','A']:['star','empty','moon'],p.value,x=>label[x]??`札 ${x}`)}`:''}<p>選択：${label[p.op]??'操作未選択'}、${kind==='list'?(p.index?`${p.index}番目`:'位置未選択'):(p.key?`番号${p.key}`:'番号未選択')}${p.value?`、${label[p.value]??`札 ${p.value}`}`:''}。</p><p id="collections-status" role="status" tabindex="-1">選んだ操作を試しましょう。</p><p><button id="collections-run" class="primary">操作する</button></p>`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','本を探しやすくするために、札と番号帳を一緒に調べてくれる？')}`,goal:`${kind==='choose'?'三つの仕事に合う道具を探す':'七つの操作を確かめる'}`,body:`<p>進み具合：${p.scene} / ${total}</p><p>${intro}</p>${body}${warning()}<p><button id="collections-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"collections-success",title:`${title}`,lesson:"データ構造は、行いたい操作に合わせて選びます。順番を保つ、重複をまとめる、鍵から値を探すなど、必要な性質から候補を比べられます。",body:`${dialogue('aoi','本の記録を整理してくれてありがとう！')}<button id="collections-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],v=replayCollections(kind,next);if(!v){const status=app.querySelector('#collections-status');status.textContent=kind==='choose'?'表示された操作を順に試し、仕事に必要な操作と比べましょう。':'目標の操作と位置・番号、必要なら札や名前を選び直しましょう。';status.focus();return;}recordQuestProgress(id,{[key]:next},v.done);collectionsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else if(action==='run'||action==='check'){const status=app.querySelector('#collections-status');status.textContent=v.last??'次の場面を確かめましょう。';status.focus({preventScroll:true});}else if(action.startsWith('trial:')){const status=app.querySelector('#collections-status');status.textContent=v.trialLast;status.focus({preventScroll:true});}else{const focus=[...app.querySelectorAll('[data-collections-action]')].find(b=>b.dataset.collectionsAction===action);focus?.focus({preventScroll:true});}};
+ const status=app.querySelector('#collections-status');
+ const chooseReasons={
+  queue:'アオイがナギより先に入ったので、先頭を取り出すとアオイが呼ばれます。来た順に呼ぶには、入れた順を保つ順番待ちが合います。',
+  map:'同じ11に星の本を登録したので、11を調べると更新後の名前が返ります。番号帳なら貸出番号から名前を直接調べられます。',
+  set:'アオイを二度加えても、名前がすでにあるので一人分のままです。重複を除いた名前だけが必要なとき、この集まりが合います。',
+ };
+ if(p.done)addInlineCompletionReview(kind==='choose'?chooseReasons.set:kind==='list'?
+  '2番目のBを取り除くと、右にあったAが左へ詰めて2番目になります。位置を読み直すとAになり、今の並びは2枚だけなので4番目はありません。':
+  '番号11へ書き直したので星の本が返ります。番号12には空の名前が登録されている一方、番号13には登録そのものがありません。名前が空でも、登録があるかどうかは確かめられます。',status);
+ const missingColumn=kind==='list'?'位置':'番号';
+ const wrongChoice={
+  queue:'順番待ちは先着順を守ります。同じ名前が来てもそのたびに並ぶため、名前を重複なくまとめる用途には合いません。',
+  map:'番号帳は番号で名前を探せます。ただし11への登録は古い値を上書きし、来た人を順番に残せません。',
+  set:'この集まりは同じ名前を一つにまとめます。登録した順は保証されず、貸出番号から本の名前を調べる仕組みもありません。',
+ };
+ const act=action=>{
+  const next=[...history,action],v=replayCollections(kind,next);
+  if(!v){
+   if(kind==='choose'){
+    const experiment=p.selection?trialOperations[p.selection]:[];
+    if(!p.selection)status.textContent='候補を選ぶと模型が出ます。まず一つ選んで、何ができるか試しましょう。';
+    else if(p.trialStep<experiment.length)status.textContent=`次は「${experiment[p.trialStep][1]}」です。まだ結果を比べるための操作が残っています。`;
+    else if(action==='check'){
+     status.textContent=task.answer==='map'&&p.selection==='queue'
+      ?'順番待ちでは先頭を一人ずつ取り出します。番号11だけを指定して、名前を調べたり上書きしたりはできません。'
+      :task.answer==='set'&&p.selection==='map'
+       ?'番号帳は同じ番号を一つにまとめますが、別々の番号に同じ名前があれば、同じ名前を二つ残します。'
+       :wrongChoice[p.selection];
+    }else status.textContent='この道具で結果を比べる操作はそろっています。表示を確かめ、仕事に合うか決めましょう。';
+   }else if(p.op!==task.op)status.textContent=p.op
+    ?`「${label[p.op]}」を使うと「${label[task.op]}」の作業が進みません。この場面の目標を見て、操作から選び直してください。`
+    :`まだ操作が決まっていません。「${label[task.op]}」を選んでください。`;
+   else if(kind==='list'&&p.index!==task.index)status.textContent=p.index
+    ?`今の札は${p.items.length}枚です。${p.index}番目を使うと目標の${task.index}番目の作業ができません。${p.op==='insert'&&p.index>p.items.length+1?'この位置は末尾の次より先なので札を置けません。':''}`
+    :`どの位置の札を${label[task.op]}か、${missingColumn}を選びましょう。`;
+   else if(kind==='map'&&p.key!==task.key)status.textContent=p.key
+    ?`番号${p.key}を選ぶと、今回の番号${task.key}とは別の登録を扱うことになります。`
+    :`番号${task.key}の記録を調べる場面です。番号を選んでください。`;
+   else status.textContent=`${p.value?`「${label[p.value]??p.value}」を選ぶと別の値を残します。`:''}入れるのは「${label[task.value]??task.value}」です。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},v.done);collectionsLab(kind);
+   if(v.done)focusCompletionReview();
+   else if(action==='run'||action==='check'||action.startsWith('trial:')){
+    const nextStatus=app.querySelector('#collections-status');
+    nextStatus.textContent=action.startsWith('trial:')?v.trialLast:(v.last??'次の場面を確かめましょう。');
+    nextStatus.focus({preventScroll:true});
+   }else [...app.querySelectorAll('[data-collections-action]')].find(button=>button.dataset.collectionsAction===action)?.focus({preventScroll:true});
+  };
+  if(kind==='choose'&&action==='check'&&!v.done){
+   app.querySelectorAll('[data-collections-action],#collections-check').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:chooseReasons[task.answer],anchor:status,label:'次の場面へ',advance});
+   button.id='collections-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-collections-action]').forEach(b=>b.onclick=()=>act(b.dataset.collectionsAction));app.querySelector('#collections-run')?.addEventListener('click',()=>act('run'));app.querySelector('#collections-check')?.addEventListener('click',()=>act('check'));app.querySelector('#collections-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();collectionsLab(kind);app.querySelector('#collections-status').focus();});app.querySelector('#collections-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#collections-back').onclick=()=>show('mid-archive');
 }
 function requirementsLab(kind){
