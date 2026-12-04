@@ -2385,7 +2385,38 @@ function shardJourneyLab(kind){
  const result=kind==='parity'?'K3 は左、K1〜K2 は左右2棚です。':kind==='range'?'K3 は右、K1〜K2 は左1棚です。':'この固定例では K1〜K2 に必要な棚は奇偶が2、範囲が1です。';
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','鍵をどの棚へ置くか、一緒に考えましょう。')}`,goal:`${kind==='compare'?'二つの分け方の検索先を比べる':'4つの鍵を置いて二つの検索先を確かめる'}`,briefing:`<p>鍵は K1・K2・K3・K4 の4つです。奇偶方式は奇数を左、偶数を右。範囲方式は K1〜K2 を左、K3〜K4 を右に置きます。検索先は必要な鍵のある棚を過不足なく選びます。</p><p>これは配置と検索先の固定模型です。実際の分割方式や通信時間、負荷の偏り、故障・再配置を評価するものではありません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="shardjourney-restart">もう一度試す</button>`:'<button data-shardjourney-action="reset">最初から</button>'}<p id="shardjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'配置の規則と必要な鍵を確かめましょう。'}</p>${warning()}<p><button id="shardjourney-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"shardjourney-success",title:`${titles[kind]}`,lesson:"鍵の規則で記録を複数の棚に分けることをシャーディングと呼びます。範囲を検索するときに何か所を調べるかは、棚の分け方によって変わります。",body:`<p>${result}</p>${dialogue('yuno','棚を調べてくれてありがとう！')}<button id="shardjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-shardjourney-action]:not(:disabled):not([data-shardjourney-action="reset"])')??app.querySelector('#shardjourney-status');
- const act=choice=>{const next=advanceShardJourney(kind,history,choice),v=next&&replayShardJourney(kind,next);if(!v){const status=app.querySelector('#shardjourney-status');status.textContent='配置の規則と必要な鍵を確かめ、棚を過不足なく選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);shardJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#shardjourney-status');
+ const queryReason=scope=>{
+  const keys=scope==='point'?['K3']:['K1','K2'];
+  return `${keys.map(key=>`${key}は${shelf(trial.placed[key])}の棚`).join('、')}にあります。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='compare'?
+  '範囲で分けると隣り合う番号K1とK2が同じ左の棚に入ります。奇数と偶数で分けると二つが別々の棚に入るため、この検索では1棚の代わりに2棚を調べます。':
+  `${queryReason('point')} ${queryReason('range')} 探す鍵の置き場所に合わせて棚を選ぶと、鍵のない棚を開けずに済みます。`,status);
+ const act=choice=>{
+  const next=advanceShardJourney(kind,history,choice),value=next&&replayShardJourney(kind,next);
+  const [operation,target,selected]=choice.split(':');
+  if(!value){
+   if(operation==='place'){
+    const number=Number(target.slice(1)),rule=kind==='parity'?(number%2?'奇数':'偶数'):(number<=2?'K1〜K2の範囲':'K3〜K4の範囲');
+    status.textContent=`${target}は${rule}に当てはまるので、${shelf(selected==='left'?'right':'left')}の棚に入ります。選んだ棚に置くと、この規則で探す人が見落とします。`;
+   }else if(operation==='query'){
+    const missed=(target==='point'?['K3']:['K1','K2']).filter(key=>selected!=='both'&&trial.placed[key]!==selected);
+    status.textContent=`${queryReason(target)} ${missed.length?`${shelf(selected)}だけを見ると${missed.join('と')}が見つかりません。`:'必要な鍵は片方の棚にそろっているので、もう片方を開ける必要はありません。'}`;
+   }else status.textContent='奇数と偶数に分けるとK1は左、K2は右に入ります。片方の棚だけでは二つがそろいません。';
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);shardJourneyLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(operation==='query'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-shardjourney-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:`${queryReason(target)} 選んだ棚だけで必要な鍵がそろいます。`,anchor:status,label:'次の検索へ',advance});
+   button.id='shardjourney-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-shardjourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.shardjourneyAction));app.querySelector('#shardjourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();shardJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#shardjourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#shardjourney-status').focus({preventScroll:true});});app.querySelector('#shardjourney-back').onclick=()=>show('valley');
 }
 function replicaJourneyLab(kind){
@@ -2394,7 +2425,31 @@ function replicaJourneyLab(kind){
  const actions=[['write','本館を3に更新'],['readPrimary','本館を読む'],['readReplica','分館を読む'],['deliver','更新を届ける'],['heal','伝令を復旧する']];
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','二つの台帳と伝令を一緒に調べましょう。')}`,goal:`${goal}`,briefing:`<p>本館と分館の在庫は最初どちらも4です。伝令が途切れた状態で、本館だけを3に更新します。分館は更新が届くまで4を返します。更新は一度だけで、他からの更新はありません。</p><p>この模型では通信の復旧と、待っている更新の配送は別の操作です。実際の仕組みには復旧後に自動で配送するものもあります。この一例は一般の整合性や障害後の永続性を証明しません。</p>`,body:`<p>本館：${m.primary}、分館：${m.replica}。伝令：${m.partition?'途切れている':'復旧済み'}。更新：${m.pending?'配送待ち':'配送待ちなし'}。</p><p>${m.message}</p><p>確認：更新後の本館 ${m.flags.primaryRead?'読んだ':'未読'}、配送前の分館 ${m.flags.stale?'読んだ':'未読'}、途切れ中の配送 ${m.flags.failedDelivery?'試した':'未実施'}、配送後の分館 ${m.flags.fresh?'読んだ':'未読'}。</p>${p.done?`<p>${kind==='stale'?'配送前は本館3・分館4でした。':'復旧だけでは分館は4のまま、配送後は3になりました。'}</p><button id="replicajourney-restart">もう一度試す</button>`:`<div class="actions">${actions.map(([action,label])=>`<button data-replicajourney-action="${action}" ${action==='write'&&m.flags.wrote||action==='heal'&&!m.partition?'disabled':''}>${label}</button>`).join('')}</div>${kind==='compare'&&p.ready?'<p>分館が3を返すようになったのはいつですか？</p><div class="actions"><button data-replicajourney-action="answer:instant">復旧した時点</button><button data-replicajourney-action="answer:delayed">更新が届いた後</button></div>':kind==='compare'?'': '<button data-replicajourney-action="check">目標を確かめる</button>'}<button data-replicajourney-action="reset">最初から</button>`}<p id="replicajourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'目標に必要な操作を試し、記録を確かめましょう。'}</p>${warning()}<p><button id="replicajourney-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"replicajourney-success",title:`${titles[kind]}`,lesson:"複製への更新が遅れると、同じ問い合わせでも場所によって新旧の値が返ります。この模型では、通信が戻った後に更新を届けると二つの値がそろいます。",body:`<p>${kind==='stale'?'本館3・分館4を読みました。':'通信の復旧と配送を区別し、分館が4から3になる様子を確かめました。'}</p>${dialogue('yuno','台帳を調べてくれてありがとう！')}<button id="replicajourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>{const current=replayReplicaJourney(kind,state[key]??[]).model,f=current.flags;let action=!f.wrote?'write':!f.stale?'readReplica':kind==='stale'&&!f.primaryRead?'readPrimary':kind!=='stale'&&!f.failedDelivery?'deliver':kind!=='stale'&&current.partition?'heal':kind!=='stale'&&current.pending?'deliver':kind!=='stale'&&!f.fresh?'readReplica':kind==='compare'?'answer:delayed':'check';return app.querySelector(`[data-replicajourney-action="${action}"]`)??app.querySelector('#replicajourney-status');};
- const act=choice=>{const next=advanceReplicaJourney(kind,history,choice),v=next&&replayReplicaJourney(kind,next);if(!v){const status=app.querySelector('#replicajourney-status');status.textContent='目標に必要な読取り、途切れ中の配送、復旧後の配送を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);replicaJourneyLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#replicajourney-status');
+ const staleReason='本館だけが更新されて在庫3になりました。伝令が途切れたままなので、分館はまだ更新を受け取っておらず、在庫4を返しました。';
+ const deliveryReason='伝令を復旧した時点では、更新は配送待ちでした。配送すると分館の台帳に在庫3が書き込まれ、その後の読み取りで3を返しました。';
+ if(p.done)addInlineCompletionReview(kind==='stale'?staleReason:deliveryReason,status);
+ const act=choice=>{
+  const next=advanceReplicaJourney(kind,history,choice),value=next&&replayReplicaJourney(kind,next);
+  if(!value){
+   if(choice==='answer:instant')status.textContent='復旧直後も更新が配送待ちだったので、分館には古い在庫4が残っていました。分館が3を返すのは、更新が分館に届いた後です。';
+   else if(choice==='deliver')status.textContent=m.flags.delivered?'更新はすでに分館に着いたので、配送待ちの記録はありません。分館を読むと在庫3が返ります。':'本館をまだ更新していないので、分館へ届ける新しい記録がありません。';
+   else if(!m.flags.wrote)status.textContent='台帳はまだ両方とも在庫4です。本館を3に変えると、配送前に二つの台帳で値が違うか確かめられます。';
+   else if(!m.flags.stale)status.textContent=m.flags.delivered?'更新が先に届いたため、今の分館は3です。配送前の在庫4を読むには、最初から試し直します。':'分館の値がまだ4か、更新が届く前に読み取ります。';
+   else if(kind==='stale')status.textContent='分館の古い在庫4を読みました。本館も読めば、更新した館だけが3を返すことを確かめられます。';
+   else if(!m.flags.failedDelivery)status.textContent=m.partition?'通信が途切れた状態で配送を試すと、更新が分館へ届かないことを確かめられます。':'通信を先に復旧したため、途切れている間の配送を試せません。最初から試し直します。';
+   else if(m.pending)status.textContent=m.partition?'通信がまだ途切れているため、更新は配送待ちです。伝令を復旧してから届けます。':'通信を復旧しても分館はまだ4です。配送待ちの更新を届けます。';
+   else status.textContent='更新は分館へ届きました。分館を読んで、新しい在庫3を返すことを確かめます。';
+   status.focus({preventScroll:true});return;
+  }
+  recordQuestProgress(id,{[key]:next},value.done);replicaJourneyLab(kind);
+  const updatedStatus=app.querySelector('#replicajourney-status');
+  if(value.done)focusCompletionReview();
+  else if(choice==='deliver'&&m.partition){
+   updatedStatus.textContent='伝令が途切れているので、更新された在庫3は本館で配送待ちのままです。分館の台帳は4から変わりません。';
+   updatedStatus.focus({preventScroll:true});
+  }else first().focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-replicajourney-action]').forEach(b=>b.onclick=()=>act(b.dataset.replicajourneyAction));app.querySelector('#replicajourney-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();replicaJourneyLab(kind);first().focus({preventScroll:true});});app.querySelector('#replicajourney-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#replicajourney-status').focus({preventScroll:true});});app.querySelector('#replicajourney-back').onclick=()=>show('valley');
 }
 function journalLab(kind){
@@ -2403,7 +2458,34 @@ function journalLab(kind){
  let body;if(!c)body=`<p>すべての台帳を確かめました。結果：${p.results.map((v,i)=>`${i+1}つ目 森${v[0]}・川${v[1]}`).join('、')}。</p><p>この模型では未確定なら変更前に戻し、確定済みなら変更後を再び反映します。これは一つの単純な復旧例です。</p><button id="journal-restart">もう一度試す</button>`;
  else {body=`<p>残った記録：${c.committed?'確定の記録あり':'確定の記録なし（未確定）'}。変更前は森 ${c.before[0]}・川 ${c.before[1]}、変更後は森 ${c.after[0]}・川 ${c.after[1]}。</p><p>停止直後の台帳：森 ${c.disk[0]}・川 ${c.disk[1]}。現在選んだ台帳：森 ${p.disk[0]}・川 ${p.disk[1]}。</p><p>各村で、記録の変更前か変更後を選び、両方を確かめます。すでに目的の数でも、どちらの記録を使うか選びましょう。</p>${[0,1].map(i=>`<fieldset><legend>${i?'川':'森'}の村</legend><div class="actions">${(p.scene%2?['after','before']:['before','after']).map(v=>`<button data-journal-action="set:${i}:${v}" aria-pressed="${p.chosen[i]===v}">${v==='before'?'変更前':'変更後'}の ${c[v][i]} にする</button>`).join('')}</div></fieldset>`).join('')}<button data-journal-action="check" class="primary">台帳を確かめる</button><button data-journal-action="reset">この場面を最初から</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','止まった台帳を、残った記録から一緒に立て直しましょう。')}`,goal:`${cases.length}つの停止後の台帳を整える`,body:`<p>進み具合：${p.scene} / ${cases.length}</p><p>${explanation}</p><p>この例では未確定の一部反映を戻し、確定済みで反映されていない変更を適用します。実際の記録方式はさまざまで、記録の書き込み順や故障をこの模型では確かめません。</p>${body}<p id="journal-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'確定の記録と台帳を見て選びましょう。'}</p>${warning()}<p><button id="journal-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"journal-success",title:`${title}`,lesson:"データベースの復旧では、ログに残った変更前後の値と確定の記録を手がかりにします。この模型では未確定の変更を取り消し、確定済みの変更を反映し直します。",body:`<p>確定の有無と残った記録から、台帳を整えました。</p>${dialogue('yuno','記録を一緒に確かめてくれてありがとう！')}<button id="journal-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayJournal(kind,next);if(!value){const status=app.querySelector('#journal-status');status.textContent='確定の記録がなければ変更前、あれば変更後を使います。森と川の両方を選びましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);journalLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#journal-status');status.textContent=action==='check'?'次の台帳を確かめましょう。':action==='reset'?'停止直後の台帳に戻しました。':'台帳の数を選びました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#journal-status');
+ const reasonFor=entry=>{
+  const [forest,river]=entry[entry.committed?'after':'before'];
+  return entry.committed?`確定の記録があるので、移動は成立しています。反映が途中で止まった分も書き戻し、両方の台帳を移動後の森${forest}、川${river}にそろえます。`:
+   `確定の記録がないので、荷物の移動は成立していません。途中で書かれた変更を戻し、両方の台帳を移動前の森${forest}、川${river}にそろえます。`;
+ };
+ if(p.done)addInlineCompletionReview(reasonFor(cases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replayJournal(kind,next);
+  if(!value){
+   const missing=p.chosen.map((value,i)=>!value?(i?'川':'森'):'').filter(Boolean),use=c.committed?'after':'before';
+   const mismatched=p.chosen.flatMap((value,i)=>value!==use?[i]:[]);
+   status.textContent=missing.length?`${missing.join('と')}の村に使う記録をまだ選んでいません。停止直後の数字が合っている場合も、どの記録を元に復旧するかを選びます。`:
+    `${mismatched.map(i=>`${i?'川':'森'}の村を${p.disk[i]}にすると`).join('、')}、${c.committed?'確定した移動の一部を取り消してしまいます。':'確定していない移動の一部が残ります。'} ${reasonFor(c)}`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);journalLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#journal-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-journal-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:reasonFor(c),anchor:status,label:'次の台帳へ',advance});
+   button.id='journal-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-journal-action]').forEach(b=>b.onclick=()=>act(b.dataset.journalAction));app.querySelector('#journal-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();journalLab(kind);app.querySelector('#journal-status').focus({preventScroll:true});});app.querySelector('#journal-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#journal-back').onclick=()=>show('valley');
 }
 function groupLedgerLab(kind){
@@ -2412,7 +2494,37 @@ function groupLedgerLab(kind){
  else if(kind==='compare'){const where=p.phase==='where';body=`<h3>${where?'WHERE：先に行を選ぶ':'HAVING：先に地域ごとに集計'}</h3><p>${where?'数量が3以上の行をすべて選びます。NULL は比較結果が不明なので残りません。':'全行を地域ごとに集計し、数量の合計が3以上の地域をすべて選びます。NULL との比較は不明です。'}</p>${where?'':`<p>集計：${['A','B','C'].map(a=>{const v=groupLedgerStats(groupLedgerRows,a).sum;return `${a}＝${v===null?'NULL':v}`;}).join('、')}。</p>`}<p>選択：${p.selected.join('・')||'なし'}。</p><div class="actions">${(where?groupLedgerRows.map(r=>r.id):['A','B','C']).map(x=>`<button data-group-ledger-action="toggle:${x}" aria-pressed="${p.selected.includes(x)}">${x}</button>`).join('')}</div><button data-group-ledger-action="check">選択を確かめる</button>`;}
  else {const rows=groupLedgerRows.filter(r=>r.area===area);body=`<p>確認済み：${p.scene} / 2。地域 ${area} の数量：${rows.map(r=>r.quantity===null?'NULL':r.quantity).join('、')}。</p><p>${kind==='sum'?'SUM(数量) はいくつですか？':p.phase==='all'?'COUNT(*)：行はいくつありますか？':'COUNT(数量)：数量が記入された行はいくつありますか？'}</p><div class="actions">${['0','1','2','3','4','6','null'].map(x=>`<button data-group-ledger-action="answer:${x}">${x==='null'?'NULL':x}</button>`).join('')}</div>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','地域ごとの帳面を、一緒に集計しよう。')}`,goal:`${kind==='compare'?'集計前と集計後の条件を比べる':kind==='count'?'行数と記入された数量の数を求める':'地域ごとの数量の合計を求める'}`,body:`<p>帳面の行：${groupLedgerRows.map(r=>`${r.id}（地域${r.area}、数量${r.quantity===null?'NULL':r.quantity}）`).join('、')}。</p><p>地域ごとにまとめます。COUNT(*) はすべての行、COUNT(数量) は数量が NULL でない行を数えます。SUM(数量) は NULL を除いて足し、数量がすべて NULL の群では NULL です。</p><p>論理上、WHERE は集計前に行を、HAVING は集計後に群を絞ります。実際のデータベース内部の処理順を示すものではありません。条件が不明の行や群は残しません。</p>${body}${summary?`<p>これまでの結果：${summary}。</p>`:''}<p id="group-ledger-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'数量と集計する順を確かめましょう。'}</p>${!p.done?'<button data-group-ledger-action="reset">最初から試す</button>':''}<p>これは固定された6行の模型で、他の SQL の問い合わせ全般を表すものではありません。</p>${warning()}<p><button id="group-ledger-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"group-ledger-success",title:`${title}`,lesson:"SQL の集計では、WHERE で元の行を絞り、グループごとの集計を行い、HAVING でグループを絞ります。COUNT(*) と COUNT(列名) は、列に NULL があると数え方が異なります。",body:`<p>${summary}。</p>${dialogue('yuno','帳面を集計してくれてありがとう！')}<button id="group-ledger-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayGroupLedger(kind,next);if(!value){const status=app.querySelector('#group-ledger-status');status.textContent='行・記入された数量と、集計する前後の条件を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);groupLedgerLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#group-ledger-status').focus({preventScroll:true});};
+ const status=app.querySelector('#group-ledger-status');
+ const numberReason=(phase,area)=>{
+  const rows=groupLedgerRows.filter(row=>row.area===area),values=rows.filter(row=>row.quantity!==null);
+  if(phase==='all')return `地域${area}には${rows.map(row=>row.id).join('、')}の${rows.length}行があります。数量が未記入でも、帳面に行があれば1行に数えます。`;
+  if(phase==='present')return values.length?`数量が書かれているのは${values.map(row=>row.id).join('と')}の${values.length}行です。未記入の行はこの数に入りません。`:'c1は帳面にありますが数量は書かれていません。数量が記入された行は0行です。';
+  return values.length?`a1とa2の数量を足すと2＋2で4です。a3は未記入なので足しません。`:'地域Cには数が書かれた行が一つもないので、合計は未記入を表すNULLです。数量が0と記録された場合とは意味が違います。';
+ };
+ const compareReason=phase=>phase==='where'?
+  '数量が3以上なのはb1とb2だけです。Aのa1とa2は合計すると4になりますが、集計前は各行とも2なので除かれます。':
+  '先に足すとAは2＋2で4、Bは3＋3で6です。どちらも3以上なので残り、数量が未記入のCは合計を比べられないため残りません。';
+ const currentReason=kind==='compare'?compareReason(p.phase):numberReason(p.phase,area);
+ if(p.done)addInlineCompletionReview(kind==='compare'?compareReason('having'):numberReason(kind==='count'?'present':'sum','C'),status);
+ const act=action=>{
+  const next=[...history,action],value=replayGroupLedger(kind,next);
+  if(!value){
+   const expected=p.phase==='where'?['b1','b2']:['A','B'];
+   const extra=p.selected.filter(id=>!expected.includes(id)),missing=expected.filter(id=>!p.selected.includes(id));
+   const correction=kind==='compare'?`${extra.length?`${extra.join('、')}は条件に合いません。 `:''}${missing.length?`${missing.join('、')}が選ばれていません。 `:''}`:'';
+   status.textContent=correction+currentReason;status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);groupLedgerLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#group-ledger-status').focus({preventScroll:true});
+  };
+  if(!value.done&&(action==='check'||action.startsWith('answer:'))){
+   status.textContent='';
+   app.querySelectorAll('[data-group-ledger-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:currentReason,anchor:status,label:'次の集計へ',advance});
+   button.id='group-ledger-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-group-ledger-action]').forEach(b=>b.onclick=()=>act(b.dataset.groupLedgerAction));app.querySelector('#group-ledger-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();groupLedgerLab(kind);app.querySelector('#group-ledger-status').focus({preventScroll:true});});app.querySelector('#group-ledger-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#group-ledger-back').onclick=()=>show('valley');
 }
 function gaussianLab(){
@@ -2502,7 +2614,38 @@ function leftJoinLab(kind){
  const body=`<p>今回は「${mode}」方法です。各候補が結果に入るか調べます。調査済み ${p.seen.length}／6。</p>${leftJoinRows.map((row,i)=>`<div><strong>${row.replace(':なし','：未記録（NULL）').replace(':赤','：赤').replace(':青','：青')}</strong>：${p.seen.includes(i)?leftJoinResults[kind].includes(row)?'結果に入る':'結果に入らない':`<button data-leftjoin-action="row:${i}:yes">入る</button> <button data-leftjoin-action="row:${i}:no">入らない</button>`}</div>`).join('')}${p.seen.length===6&&!p.done?'<button data-leftjoin-action="check">結果を確かめる</button>':''}`;
  app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('yuno','薬草の記録が残るか、一つずつ確かめましょう。')}`,goal:`${mode}結果を作る`,briefing:`<p>左表の薬草番号はA・B・C。右表の札は「A・赤」「A・青」「B・青」です。Cに対応する札はありません。Aは2枚の札に対応します。</p><p>左の薬草ごとに、ON に書いた決まりに合う右の札をすべて結びます。合う札がない薬草も、右を未記録の印 NULL にした一行を残します。そのあと WHERE の決まりに合う行だけを残します。未記録の札が赤かどうかは分かりません。</p><p>赤い札を結ぶ決まりを ON に書くと、Bは青い札しか持たないため、未記録の印を付けて残します。WHERE に書くと、結んだあとの行から赤い札があるものだけが残ります。表示は説明のために行を並べています。</p>`,body:`${body}${p.done?'<p>目標を達成しました！</p><button id="leftjoin-restart">もう一度試す</button>':'<button data-leftjoin-action="reset">最初から</button>'}<p id="leftjoin-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'一致条件と未記録の扱いを確かめましょう。'}</p>${warning()}<p><button id="leftjoin-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"leftjoin-success",title:`${titles[kind]}`,lesson:"左結合では ON に合う右の行がない左の行も、右側を NULL で補って残します。その後で WHERE を適用するため、同じ条件でも置く場所で結果が変わります。",body:`<p>${kind==='all'?'Aの2行、Bの青、Cの未記録が残ります。':kind==='on'?'Aの赤と、B・Cの未記録が残ります。':'Aの赤だけが残ります。'}</p>${dialogue('yuno','札の結び方を調べてくれてありがとう！')}<button id="leftjoin-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-leftjoin-action]:not(:disabled):not([data-leftjoin-action="reset"])')??app.querySelector('#leftjoin-status');
- const act=action=>{const next=advanceLeftJoin(kind,history,action),v=next&&replayLeftJoin(kind,next);if(!v){const status=app.querySelector('#leftjoin-status');status.textContent='番号と色の条件、一致しないときの行を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);leftJoinLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const status=app.querySelector('#leftjoin-status');
+ const rowReason=row=>{
+  const [id,color]=row.split(':');
+  if(kind==='where')return color==='赤'?'Aの赤い札は番号が一致して結ばれ、その後も「赤い札」の条件を満たすので残ります。':
+   color==='青'?`${id}の青い札は番号で結ばれますが、結んだ後に赤だけを選ぶので除かれます。`:
+    id==='C'?'Cには一致する札がなく、結んだ直後は未記録のまま残ります。その後で赤だけを選ぶと、未記録は赤と確認できないため除かれます。':`${id}には番号が一致する札があるので、結ぶ段階で${id}の未記録行は作られません。`;
+  if(kind==='on')return color==='青'?`${id}の札は番号が一致しても青なので、赤い札だけを結ぶ条件に合いません。`:
+   color==='赤'?'Aの赤い札は番号と色の両方が合うので、Aに結ばれます。':id==='A'?'Aには条件に合う赤い札があるため、Aの未記録行は作られません。':
+    `${id==='B'?'Bには青い札しかなく、色の条件を満たす札はありません。':'Cには番号が同じ札がありません。'} 左側の薬草を残す決まりなので、札を未記録にした一行が残ります。`;
+  return color==='なし'?id==='C'?'Cと同じ番号の札がないので、左のCを残し、札の欄を未記録にします。':`${id}の番号に合う札があるので、その札を結びます。${id}の未記録行は別に作りません。`:
+   `${id}と同じ番号の${color}い札があるため結ばれます。この条件では札の色で行を除きません。`;
+ };
+ if(p.done)addInlineCompletionReview(kind==='all'?
+  '番号が合う札はすべて結ぶので、Aには赤と青の2行、Bには青の1行ができます。Cは札がないため、薬草だけを残して札を未記録にします。':kind==='on'?
+  '赤い札を結ぶ条件にすると、番号と色が合うのはAの赤だけです。BもCも左表の薬草なので、結ぶ札がなくても未記録の行として残ります。':
+  '番号で結んだ後の行に条件をかけるので、Bの青は赤でなく、Cの未記録も赤と確認できません。赤い札が付いたAの行だけが残ります。',status);
+ const act=action=>{
+  const next=advanceLeftJoin(kind,history,action),value=next&&replayLeftJoin(kind,next);
+  const index=action.startsWith('row:')?Number(action.split(':')[1]):-1;
+  const reason=index>=0?rowReason(leftJoinRows[index]):'';
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);leftJoinLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(index>=0){
+   status.textContent='';
+   app.querySelectorAll('[data-leftjoin-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:value.seen.length===6?'結果の確認へ':'次の札へ',advance});
+   button.id='leftjoin-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-leftjoin-action]').forEach(b=>b.onclick=()=>act(b.dataset.leftjoinAction));app.querySelector('#leftjoin-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();leftJoinLab(kind);first().focus({preventScroll:true});});app.querySelector('#leftjoin-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#leftjoin-status').focus({preventScroll:true});});app.querySelector('#leftjoin-back').onclick=()=>show('valley');
 }
 
@@ -2511,7 +2654,35 @@ function sqlNullLab(kind){
  let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='compound'?'NOT 不明は不明、OR の片方が真なら全体は真です。':'真の行だけを残しました。'}</p><button id="sqlnull-restart">もう一度試す</button>`;
  else {const row=sqlNullRows[p.index];body=`<h3>条件：${labels[condition]}</h3><p>判定済み：${p.index} / 3。</p><ul>${sqlNullRows.map((r,i)=>`<li>${r.id}：数量 ${r.quantity===null?'NULL（未記入）':r.quantity}、判定 ${truth[p.answers[i]]??'まだなし'}</li>`).join('')}</ul>${row?`<p>行${row.id}の条件はどうなりますか？</p><div class="actions"><button data-sqlnull-action="truth:false">偽</button><button data-sqlnull-action="truth:unknown">不明</button><button data-sqlnull-action="truth:true">真</button></div>`:`<p>WHERE で残る行をすべて選びましょう。選択：${p.selected.join('・')||'なし'}。</p><div class="actions">${sqlNullRows.map(r=>`<button data-sqlnull-action="toggle:${r.id}" aria-pressed="${p.selected.includes(r.id)}">行${r.id}</button>`).join('')}</div><button data-sqlnull-action="check">残す行を確かめる</button>`}<button data-sqlnull-action="reset">この条件を最初から</button>`;}
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('yuno','未記入のある帳面を、一緒に調べよう。')}`,goal:`${kind==='compound'?'二つの条件で判定して行を選ぶ':'各行を判定し、条件に合う行を選ぶ'}`,briefing:`<p>数量を書いていない行にはNULLという印を付けます。数の0や、文字を一つも含まない値とは区別します。「数量 = 5」だけでは、未記入の行が5かどうか分かりません。未記入を探すには「数量 IS NULL」を使います。</p><p>NOT で条件を裏返しても、不明は不明のままです。OR では、どちらかが合えば残せます。両方合わなければ残せず、どちらも合うと分からないまま片方が不明なら、答えも不明です。WHERE では、条件に合うと分かった行だけを残します。</p>`,body:`${body}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="sqlnull-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'数量と条件を確かめましょう。'}</p><p>これは固定された表と条件の模型です。ほかの SQL の式や操作は扱いません。</p>${warning()}<p><button id="sqlnull-back">谷の記録所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"sqlnull-success",title:`${title}`,lesson:"SQL で NULL をふつうの比較演算子で比較すると、結果は不明になります。WHERE に残るのは条件が真の行で、未記入かどうかは IS NULL で調べます。",body:`<p>${summary}</p>${dialogue('yuno','帳面の条件を確かめてくれてありがとう！')}<button id="sqlnull-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replaySqlNull(kind,next);if(!value){const status=app.querySelector('#sqlnull-status');status.textContent='数量が未記入か、条件の真・偽・不明と残す行を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);sqlNullLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#sqlnull-status').focus({preventScroll:true});};
+ const status=app.querySelector('#sqlnull-status');
+ const why=(row,test)=>{
+  const name=`行${row.id}`, quantity=row.quantity;
+  if(test==='missing')return quantity===null?`${name}は数量が未記入なので、IS NULL は真です。`:`${name}には数量${quantity}が書かれているので、IS NULL は偽です。`;
+  if(test==='equal')return quantity===null?`${name}は数量が未記入です。5と比べる数がないため、等しいかどうかは不明です。`:`${name}の数量は${quantity}です。5と${quantity===5?'等しいため真':'異なるため偽'}です。`;
+  if(test==='not')return quantity===null?`${name}では「5と等しいか」が不明です。裏返しても5と異なることは確かめられず、不明のままです。`:`${name}は${quantity}なので「5に等しい」は${quantity===5?'真、裏返すと偽':'偽、裏返すと真'}になります。`;
+  if(quantity===null)return `${name}では「5と等しい」は不明ですが、「未記入」は真です。ORは片方が真なら全体が真です。`;
+  return quantity===5?`${name}は「5と等しい」が真なので、「未記入」が偽でも全体は真です。`:`${name}は${quantity}で、5にも等しくなく未記入でもないので、両方偽で全体も偽です。`;
+ };
+ const which=scene=>scene==='equal'?'5と等しいと分かったAだけが残ります。Cは数量が分からないので、5であるという条件を満たしたとは言えません。':
+  scene==='missing'?'未記入のCはIS NULLが真になるため残ります。AとBには数量が書かれているので、二つの行はこの条件から外れます。':
+  scene==='not'?'Bの7は5と異なると分かるため残ります。未記入のCは数量が5と異なるかどうかも不明なので残りません。':
+  'Aは数量が5、Cは未記入なので、それぞれORの片方を満たして残ります。Bの7はどちらの条件も満たさないので除かれます。';
+ if(p.done)addInlineCompletionReview(which(cases.at(-1)),status);
+ const act=action=>{
+  const next=[...history,action],value=replaySqlNull(kind,next);
+  const row=sqlNullRows[p.index],reason=row?why(row,condition):which(condition);
+  if(!value){status.textContent=reason;status.focus({preventScroll:true});return;}
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);sqlNullLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#sqlnull-status').focus({preventScroll:true});
+  };
+  if(!value.done&&(action==='check'||action.startsWith('truth:'))){
+   status.textContent='';
+   app.querySelectorAll('[data-sqlnull-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason,anchor:status,label:action==='check'?'次の条件へ':value.index===3?'残す行を選ぶ':'次の行へ',advance});
+   button.id='sqlnull-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-sqlnull-action]').forEach(b=>b.onclick=()=>act(b.dataset.sqlnullAction));app.querySelector('#sqlnull-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();sqlNullLab(kind);app.querySelector('#sqlnull-status').focus({preventScroll:true});});app.querySelector('#sqlnull-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#sqlnull-back').onclick=()=>show('valley');
 }
 function queryJoinLab(kind){
