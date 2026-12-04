@@ -26,6 +26,23 @@ async page=>{
     else await option.click();
    }};
    const check=()=>click('#new-check');
+   const result=p.locator('#new-status');
+   const next=async word=>{
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(word))throw Error('correct answer reason missing: '+word);
+    if(await p.locator('#new-check').isVisible())throw Error('answer can still be submitted');
+    const button=p.locator('#new-next');
+    if(!await button.evaluate(element=>element===document.activeElement))throw Error('continue button did not receive focus');
+    const rect=await button.boundingBox();
+    if(!rect||rect.y<0||rect.y+rect.height>(width===390?844:800))throw Error(`continue button is outside the viewport (${word}: ${JSON.stringify(rect)})`);
+    await p.keyboard.press('Enter');
+   };
+   const wrong=async(index,word)=>{
+    await choose([index]);await check();
+    if(!(await result.innerText()).includes(word))throw Error('wrong answer is missing its consequence: '+word);
+    await choose([index]);
+   };
    const trial=()=>click('#harbor-board-trial');
    const report=p.locator('#harbor-board-trial-results');
    const quest=p.locator('[data-board-quest="harbor-board-tools"]');
@@ -41,7 +58,9 @@ async page=>{
     if(!await quest.isVisible())await click('.quest-nav-practice > summary');
    };
    await resume();await open();await quest.click();
-   await choose([0]);await check();
+   if(!(await p.locator('.task-conditions').innerText()).includes('1.234,50 kg'))throw Error('locale example is missing before answering');
+   await wrong(1,'2470 kg');await wrong(2,'そのまま足せず');
+   await choose([0]);await check();await next('同じ数から地域ごとの掲示');
    const headings=await p.locator('.task-choice-groups legend').allTextContents();
    if(headings.join('、')!=='区切り方、小数部の桁数、表示の道具に渡す値')throw Error('formatter groups are missing');
    await check();
@@ -49,7 +68,13 @@ async page=>{
    await choose([1,2,4]);
    await p.locator('#harbor-board-trial').focus();await p.keyboard.press('Space');
    if(!(await report.innerText()).includes('今は「1,234.50 kg」と出ています'))throw Error('locale mismatch not reported');
+   if(!(await report.innerText()).includes('見本と区切りが逆'))throw Error('locale consequence not reported');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('report heading not focused');
+   await choose([3]);await trial();
+   if(!(await report.innerText()).includes('16.75 kgの小数部が失われ'))throw Error('rounding consequence not reported');
+   await choose([2,5]);await trial();
+   if(!(await report.innerText()).includes('どの数を掲示するか分かりません'))throw Error('missing input consequence not reported');
+   await choose([4]);
    await resume();
    if(!await radio(2).isChecked()||!await radio(4).isChecked())throw Error('formatter plan not restored');
    await radio(1).focus();await p.keyboard.press('ArrowUp');
@@ -58,13 +83,22 @@ async page=>{
    if(!(await p.locator('#new-status').innerText()).includes('重さの表示を試す'))throw Error('format plan accepted without trial');
    await trial();
    if(!(await report.innerText()).includes('「0,00 kg」と表示されました'))throw Error('zero formatting missing');
-   await check();await choose([1]);await check();
+   await check();await next('同じ決まりで表示');
+   await wrong(0,'まだ船が着いていない');await wrong(2,'最初に着いた船が掲示されません');
+   await choose([1]);await check();await next('最初の到着から');
    await choose([0]);await trial();
    if(!(await report.innerText()).includes('出発の通知が届きましたが、どの欄にも書き込まれませんでした'))throw Error('missing callback not reported');
+   await choose([1,3]);await trial();
+   const swapped=await report.innerText();
+   if(!swapped.includes('着いた船を、港を出た船として')||!swapped.includes('出ていった船を、港に着いた船として'))throw Error('swapped notice consequences not reported');
+   await choose([0]);
    await resume();await choose([2]);await trial();
    if(!(await report.innerText()).includes('出発の通知が先に届く場合。 出発の通知が届き、出発欄に書き込まれました。'))throw Error('reverse event order not tested');
-   await check();
-   for(const index of [2,0]){await choose([index]);await check();}
+   await check();await next('その通知に対応する欄だけ');
+   await wrong(0,'夜に最初に変わるのは出発欄');await wrong(1,'朝に最初に変わるのは到着欄');
+   await choose([2]);await check();await next('更新される欄の順番も逆');
+   await wrong(1,'欄は更新されません');await wrong(2,'書くところまで進みません');
+   await choose([0]);await check();await next('同じ名前で手順を見つけられます');
    if(!(await p.locator('#success-dialog').innerText()).includes('コールバック'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

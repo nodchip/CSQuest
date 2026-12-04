@@ -6863,7 +6863,10 @@ function newQuest(){
  const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':operationTrial?.button;
  const trialResults=trialButton+'-results';
  const choiceLabels=scenario?.choices.map((choice,index)=>q.choiceLabels?.[draft.length]?.[index]??choice)??[];
- const choiceFeedback=selected.length===1?q.choiceFeedback?.[draft.length]?.[selected[0]]:undefined;
+ const choiceFeedback=()=>selected.flatMap(index=>{
+  const message=scenario.choiceFeedback?.[index]??(selected.length===1?q.choiceFeedback?.[draft.length]?.[index]:undefined);
+  return message?[message]:[];
+ });
  const choiceOrder=choiceLabels.map((_,index)=>index);
  // Vary the presentation of independent answers while keeping their saved indices stable.
  if(scenario?.operationTrial?.startsWith('fpl-workshop-') &&
@@ -6891,6 +6894,7 @@ function newQuest(){
   ${visual?`<div class="task-visual">${visual}</div>`:''}
   <div class="task-controls"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
    ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':groups?'':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
+   ${scenario?.reason?'<div class="task-review" hidden><p id="new-reason"></p><button id="new-next" class="primary" aria-describedby="new-reason">'+(draft.length+1===q.scenarios.length?'達成の場面を見る':'次の場面へ')+'</button></div>':''}
    ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
   </div></div>`;
  app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:!done&&q.briefing?'<p id="new-briefing"></p>':'',body:task,panelClass:'additional-quest',after:`${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p>${questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
@@ -7101,6 +7105,13 @@ function newQuest(){
   }
   app.querySelector('#experiment-reset').onclick=()=>{saveHistory([]);app.querySelector('[data-experiment-action]')?.focus();};
  }
+ const advance=answer=>{
+  const next=[...draft,[...answer]];
+  recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);
+  newQuest();
+  if(next.length===q.scenarios.length)showAdventureModal(app.querySelector('#success-dialog'));
+  else app.querySelector('#new-step').focus();
+ };
  app.querySelector('#new-check')?.addEventListener('click',()=>{
   const answer=experiment?.done?scenario.answer:selected;
   const status=app.querySelector('#new-status');
@@ -7115,7 +7126,7 @@ function newQuest(){
    return;
   }
   if(!matchesEntranceAnswer(scenario,answer)){
-   status.textContent=choiceFeedback??`もう一度考えてみよう。${scenario.hint}`;
+   status.textContent=choiceFeedback().join(' ')||scenario.hint;
    status.focus({preventScroll:true});
    return;
   }
@@ -7124,11 +7135,15 @@ function newQuest(){
    status.focus({preventScroll:true});
    return;
   }
-  const next=[...draft,[...answer]];
-  recordQuestProgress(id,{newDrafts:{...state.newDrafts,[id]:next},newSelections:{...state.newSelections,[id]:[]}},next.length===q.scenarios.length);
-  newQuest();
-  if(state.newDrafts[id].length===q.scenarios.length)showAdventureModal(app.querySelector('#success-dialog'));
-  else app.querySelector('#new-step').focus();
+  if(!scenario.reason){advance(answer);return;}
+  const next=app.querySelector('#new-next');
+  app.querySelector('#new-reason').textContent=`正解。${scenario.reason}`;
+  status.textContent='';
+  app.querySelector('#new-check').parentElement.hidden=true;
+  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, [data-step-choice]'))control.disabled=true;
+  next.onclick=()=>advance(answer);
+  next.parentElement.hidden=false;
+  next.focus();
  });
  if(canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
   const choosingSender=draft.length===1;
@@ -7150,7 +7165,7 @@ function newQuest(){
  };
  if(operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
   const {ok,lines:trialLines,plot}=operationTrial.run(selected);
-  const lines=!ok&&choiceFeedback?[choiceFeedback,...trialLines]:trialLines;
+  const lines=ok?trialLines:[...choiceFeedback(),...trialLines];
   trialsPassed=ok;
   const report=app.querySelector(reference?'#new-trial-feedback':'#'+trialResults);
   report.classList.add('quest-trial-results');
