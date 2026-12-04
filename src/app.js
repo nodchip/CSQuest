@@ -7309,7 +7309,8 @@ function newQuest(){
  if(operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
   const {ok,lines:trialLines,plot}=operationTrial.run(selected);
   trialLinesForReview=trialLines;
-  const lines=ok?trialLines:[...choiceFeedback(),...trialLines];
+  const orderIssue=firstUnmetOrderRule(scenario,selected);
+  const lines=ok?trialLines:[...choiceFeedback(),...(orderIssue?[orderIssue]:[]),...trialLines];
   trialsPassed=ok;
   const report=app.querySelector(reference?'#new-trial-feedback':'#'+trialResults);
   report.classList.add('quest-trial-results');

@@ -91,7 +91,8 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
 });
 
 test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件を説明する',()=>{
- const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry'];
+ const reviewed=['forge-task-contexts','forge-memory-layout','forge-realtime-energy','forge-realtime-recovery','garden-viewing-geometry',
+  'forge-smp-scheduling','forge-scheduler-policies','forge-virtual-workbenches','forge-memory-processing'];
  let scenarios=0;
  for(const id of reviewed){
   const quest=newEntrances[id];
@@ -100,6 +101,7 @@ test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件�
    const place=`${id} 場面${stage+1}`;
    assert.ok(scene.operationTrial,place);
    assert.ok(scene.reason?.trim(),place);
+   if(scene.mode==='sequence')assert.equal(scene.orderFeedback?.length,scene.answer.length,place);
    const seen=new Set([scene.reason,scene.prompt,scene.hint,...scene.choices]);
    for(const index of scene.choices.keys()){
     if(scene.answer.includes(index))continue;
@@ -110,7 +112,7 @@ test('鍛冶場と庭の試行では、それぞれの案が成り立つ条件�
    }
   }
  }
- assert.equal(scenarios,42);
+ assert.equal(scenarios,70);
 });
 
 test('四つの土地の専用設問には根拠があり、誤った札と順序を説明する',()=>{
