@@ -16,7 +16,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};

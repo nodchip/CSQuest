@@ -16,7 +16,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const quest=p.getByRole('button',{name:/届いた知らせを帳面にそろえる/});
@@ -37,7 +44,7 @@ async page=>{
    await open();
    await quest.click();
    await answer([0,1,2]);
-   if(!(await p.locator('#new-status').innerText()).includes('8番が遅れて'))throw Error('datagram feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('送り手の控えでは7は1回'))throw Error('datagram feedback missing');
    await choice(2).click();
    await choice(4).focus();
    await p.keyboard.press('Space');
@@ -61,7 +68,7 @@ async page=>{
    await click('#datagram-trial');
    if(!(await records.innerText()).includes('帳面に写す前に確認を返しました'))throw Error('wrong receiver was not executed');
    await click('#new-check');
-   if(!(await p.locator('#new-status').innerText()).includes('帳面に写して'))throw Error('wrong order was accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('記録する前に確認を返す'))throw Error('wrong order was accepted');
    await pick([0,1]);
    await pick([1,0]);
    await click('#datagram-trial');
@@ -78,7 +85,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-datagram-rules.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalHeight>0))throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();

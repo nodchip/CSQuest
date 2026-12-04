@@ -17,7 +17,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const quest=p.getByRole('button',{name:/通信の異変を見張る灯りを整える/});
@@ -37,7 +44,7 @@ async page=>{
    await open();
    await quest.click();
    await answer([1]);
-   if(!(await p.locator('#new-status').innerText()).includes('入口の混み具合は変わりません'))throw Error('capacity feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('入口の手前で詰まったまま'))throw Error('capacity feedback missing');
    await choice(1).click();
    await choice(0).focus();
    await p.keyboard.press('Space');
@@ -45,7 +52,7 @@ async page=>{
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    for(const index of [1,2,0,1,2])await answer([index]);
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('どの塔が知らせてよいか'))throw Error('origin feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('64497番に使えません'))throw Error('origin feedback missing');
    await choice(2).click();
    await answer([0]);
    await answer([1]);

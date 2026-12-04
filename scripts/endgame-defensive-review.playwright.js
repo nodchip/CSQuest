@@ -17,7 +17,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const quest=p.getByRole('button',{name:/書庫の通信記録から異変を調べる/});
@@ -45,7 +52,7 @@ async page=>{
    await answer([1]);
    await answer([0]);
    await answer([0,3]);
-   if(!(await p.locator('#new-status').innerText()).includes('別の確認'))throw Error('unsupported attribution accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('同じ人だったことを示す照合結果はありません'))throw Error('unsupported attribution accepted');
    await choice(3).click();
    await answer([2]);
    await choice(1).click();
@@ -53,7 +60,7 @@ async page=>{
    await resume();
    if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('response order was lost');
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('残したい操作'))throw Error('wrong response order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('更新できる道だけを絞れます'))throw Error('wrong response order accepted');
    await choice(0).click();
    await answer([0]);
    await answer([2]);

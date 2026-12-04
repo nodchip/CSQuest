@@ -7,22 +7,30 @@ import {matchesEntranceAnswer} from '../src/entrance-answers.js';
 
 const read=path=>readFileSync(path,'utf8');
 const normalize=value=>value?.trim().replace(/\s+/gu,' ')??'';
-const imperative=/(?:[？?]|選びましょう|選んでください|確かめましょう|調べましょう|比べましょう|試しましょう|決めましょう|選ぼう|調べよう|比べよう|決めよう|確かめよう|してください)[。!！\s]*$/u;
+const instruction=/[？?]|(?:ください|ましょう|よう|そう|ぼう|ろう|ごう|もう|てね|でね|かな|でしょう)(?:[。!！]|$)|(?:順に|それぞれ|全部|すべて).{0,30}(?:選ぶ|並べる|試す|比べる)|(?:選びます|並べます|調べます|試します|確かめます)[。!！]*$/u;
 const noEvidence=/(?:もう一度|見直しましょう|確かめましょう|一つ選んでから試しましょう)/u;
 const manifest=JSON.parse(read('dist/lesson-modules.json'));
 const rows=[];
 const pending=[];
+const headingOnly=prompt=>[...normalize(prompt)].length<=55&&!instruction.test(normalize(prompt));
 
 function attemptsFor(scenario){
  const {answer,choices,mode}=scenario;
- if(mode==='sequence')return answer.slice(1).map((_,i)=>{
-  const trial=[...answer];
-  [trial[i],trial[i+1]]=[trial[i+1],trial[i]];
-  return {option:`順${i+1}/${i+2}`,selection:trial};
+ const wrongOptions=choices.flatMap((_,i)=>{
+  if(answer.includes(i))return [];
+  const group=scenario.choiceGroups?.find(({indices})=>indices.includes(i));
+  const replacement=group?answer.findIndex(n=>group.indices.includes(n)):answer.length-1;
+  if(replacement<0)return [];
+  const selection=[...answer];
+  selection[replacement]=i;
+  return [{option:String(i+1),selection,choice:i}];
  });
- return choices.flatMap((_,i)=>answer.includes(i)?[]:[{
-  option:String(i+1),selection:answer.length===1?[i]:[...answer.slice(0,-1),i],
- }]);
+ if(mode==='sequence')return [...wrongOptions,...answer.slice(1).map((_,i)=>{
+  const selection=[...answer];
+  [selection[i],selection[i+1]]=[selection[i+1],selection[i]];
+  return {option:`順${i+1}/${i+2}`,selection,position:i};
+ })];
+ return wrongOptions;
 }
 
 function result(trial,selection){
@@ -42,11 +50,12 @@ for(const [id,quest] of Object.entries(newEntrances)){
   const [shownPrompt,...experimentConditions]=[experiment??scenario.prompt].flat();
   const hint=normalize(scenario.hint);
   const echo=hint!==''&&normalize(scenario.prompt)===hint;
-  const heading=!imperative.test(normalize(shownPrompt));
+  const heading=headingOnly(shownPrompt);
+  const metadataHeading=headingOnly(scenario.prompt);
   const correct=result(trial,scenario.answer);
   const options=attemptsFor(scenario).filter(({selection})=>!matchesEntranceAnswer(scenario,selection));
-  const outcomes=options.map(({option,selection})=>{
-   const authored=scenario.choiceFeedback?.[selection.at(-1)]??(selection.length===1?quest.choiceFeedback?.[stage]?.[selection[0]]:undefined);
+  const outcomes=options.map(({option,selection,choice,position})=>{
+   const authored=scenario.choiceFeedback?.[choice]??(selection.length===1?quest.choiceFeedback?.[stage]?.[choice]:undefined)??scenario.orderFeedback?.[position];
    return [option,authored?[normalize(authored)]:result(trial,selection)];
   });
   const repeated=outcomes.length>1&&new Set(outcomes.map(([,lines])=>JSON.stringify(lines))).size===1;
@@ -56,7 +65,7 @@ for(const [id,quest] of Object.entries(newEntrances)){
   const explicitReason=normalize(scenario.reason);
   const explanation=explicitReason||correct.join(' ');
   const reasonReview=!explanation||[normalize(shownPrompt),...scenario.answer.map(i=>normalize(scenario.choices[i]))].includes(explanation);
-  rows.push({id,stage:stage+1,kind:experiment?'実験':trial?'試行':'選択',echo,heading,missing:missing.join(' '),premise,reasonReview,
+  rows.push({id,stage:stage+1,kind:experiment?'実験':trial?'試行':'選択',echo,heading,metadataHeading,missing:missing.join(' '),premise,reasonReview,
    prompt:shownPrompt,conditions:evidence.join(' / '),hint,reason:explanation});
  }
 }
@@ -65,7 +74,7 @@ for(const quest of [...questDefinitions.values(),gatheringQuest]){
  if(!Object.hasOwn(newEntrances,quest.id))pending.push({id:quest.id,region:quest.region,activity:quest.activity,view:quest.view,title:quest.title});
 }
 const summary={quests:Object.keys(newEntrances).length,stages:rows.length,otherActivities:pending.length,
- ...Object.fromEntries(['echo','heading','missing','premise','reasonReview'].map(key=>[key,rows.filter(row=>row[key]).length])),
+ ...Object.fromEntries(['echo','heading','metadataHeading','missing','premise','reasonReview'].map(key=>[key,rows.filter(row=>row[key]).length])),
  questsWithMissingFeedback:new Set(rows.filter(row=>row.missing).map(row=>row.id)).size,
  questsWithoutChoiceFeedback:Object.values(newEntrances).filter(quest=>!quest.choiceFeedback&&!quest.scenarios.some(scenario=>scenario.choiceFeedback)).length};
 console.log(JSON.stringify(summary,null,2));

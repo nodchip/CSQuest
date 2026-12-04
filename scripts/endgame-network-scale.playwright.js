@@ -17,7 +17,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const quest=p.getByRole('button',{name:/増えた村を中継網につなぐ/});
@@ -38,9 +45,10 @@ async page=>{
    await quest.click();
    const villageRanges=p.locator('.task-conditions li');
    await villageRanges.nth(3).waitFor();
-   if(await villageRanges.count()!==4)throw Error('village ranges are not listed separately');
+   if(await villageRanges.filter({hasText:/^村[1-4]：/}).count()!==4)throw Error('village ranges are not listed separately');
+   if(!(await villageRanges.last().innerText()).includes('/26は64番地分'))throw Error('the address range rule is missing');
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('最初の24ビット'))throw Error('aggregation feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('四つの村の256番地分より広く'))throw Error('aggregation feedback missing');
    await choice(2).click();
    await choice(1).focus();
    await p.keyboard.press('Space');

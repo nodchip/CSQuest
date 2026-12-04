@@ -16,7 +16,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const quest=p.getByRole('button',{name:/隣の塔へ光で知らせを送る/});
@@ -36,7 +43,7 @@ async page=>{
    await open();
    await quest.click();
    await answer([1]);
-   if(!(await p.locator('#new-status').innerText()).includes('光ファイバー'))throw Error('media feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('尾根が無線を遮る'))throw Error('media feedback missing');
    await choice(1).click();
    await choice(2).focus();
    await p.keyboard.press('Space');
@@ -44,7 +51,7 @@ async page=>{
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    for(const index of [0,1,2,1])await answer([index]);
    await answer([0]);
-   if(!(await p.locator('#new-status').innerText()).includes('7Eと7Dの両方'))throw Error('frame feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('41の直後で知らせが終わった'))throw Error('frame feedback missing');
    await choice(0).click();
    await answer([1]);
    await answer([0]);

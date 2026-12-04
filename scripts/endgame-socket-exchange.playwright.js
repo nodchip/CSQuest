@@ -16,7 +16,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const open=async()=>{
@@ -35,14 +42,14 @@ async page=>{
    const pick=async indices=>{for(const index of indices)await choice(index).click();};
    const answer=async indices=>{await pick(indices);await click('#new-check');};
    await answer([1,0,3,4]);
-   if(!(await p.locator('#new-status').innerText()).includes('待ち受け'))throw Error('bind/listen feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('5000番を割り当てます'))throw Error('bind/listen feedback missing');
    await pick([1,0,3,4]);
    await choice(1).focus();await p.keyboard.press('Space');
    await answer([3,0,4]);
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    await answer([2,0,3,1]);
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('接続済みのソケット'))throw Error('wrong TCP socket not explained');
+   if(!(await p.locator('#new-status').innerText()).includes('受け入れた別の口'))throw Error('wrong TCP socket not explained');
    await choice(2).click();await answer([1]);
    await answer([2]);await answer([1,2,3]);
    await pick([3,4]);await resume();
@@ -55,7 +62,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-socket-exchange.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalHeight>0))throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

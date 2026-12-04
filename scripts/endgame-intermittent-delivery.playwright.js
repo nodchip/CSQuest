@@ -16,7 +16,14 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const click=selector=>p.locator(selector).click({timeout:8000});
+   const click=async selector=>{
+    await p.locator(selector).click({timeout:8000});
+    if(selector!=='#new-check')return;
+    const next=p.locator('#new-next');
+    if(!await next.isVisible())return;
+    if(!(await p.locator('#new-reason').innerText()).trim())throw Error('missing correct answer explanation');
+    await next.click();
+   };
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const quest=p.getByRole('button',{name:/霧が晴れるまで知らせを預かる/});
@@ -36,7 +43,7 @@ async page=>{
    await open();
    await quest.click();
    await answer([0,2,1]);
-   if(!(await p.locator('#new-status').innerText()).includes('近くの機器を見つけ'))throw Error('device discovery feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('近くにいることを知らせる合図'))throw Error('device discovery feedback missing');
    for(const index of [0,2,1])await choice(index).click();
    await choice(2).focus();
    await p.keyboard.press('Space');
@@ -48,12 +55,12 @@ async page=>{
    await resume();
    if(!(await choice(1).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('delivery order was lost');
    await answer([2]);
-   if(!(await p.locator('#new-status').innerText()).includes('次に会えたとき'))throw Error('wrong delivery order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('Cと会うまで持ち運びます'))throw Error('wrong delivery order accepted');
    await choice(0).click();
    await answer([0]);
    await answer([1]);
    await answer([0]);
-   if(!(await p.locator('#new-status').innerText()).includes('期限までに届きません'))throw Error('expiration feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('すでに役に立つ期限を過ぎています'))throw Error('expiration feedback missing');
    await choice(0).click();
    await answer([2]);
    await answer([0,1,3]);
@@ -66,7 +73,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-intermittent-delivery.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalHeight>0))throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();
