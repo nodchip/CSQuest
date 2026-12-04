@@ -275,6 +275,7 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
   'forge-memory-maintenance','forge-memory-recovery','valley-lock-orders','mountain-route-evidence',
   'archive-common-work','archive-heap-work','garden-sampling-studio','harbor-scaling-tides',
   'archive-bounded-scroll','guide-study-findings','garden-media-choices','guide-bridge-briefing',
+  'workshop-pure-lists','forge-cooperative-queues','archive-regex-work','mountain-spanning-work',
   'garden-vision-access','garden-frame-works','garden-subspace-paths','garden-color-perception',
   'garden-path-graphs','garden-nullspace-lights','observatory-learned-features','observatory-soft-clusters',
   'valley-database-pipeline','valley-query-operators','valley-query-plans',
@@ -291,8 +292,9 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
    assert.ok(scene.reason?.trim(),place);
    if(scene.mode==='sequence')assert.equal(scene.orderFeedback?.length,scene.answer.length,place);
    const seen=new Set([scene.reason,scene.prompt,scene.hint,...scene.choices]);
+   const acceptableChoices=new Set([scene.answer,...(scene.alternateAnswers??[])].flat());
    for(const index of scene.choices.keys()){
-    if(scene.answer.includes(index))continue;
+    if(acceptableChoices.has(index))continue;
     const message=scene.choiceFeedback?.[index];
     assert.ok(message?.trim(),`${place} 選択肢${index+1}`);
     assert.ok(!seen.has(message),`${place} 説明が重複しています`);
@@ -300,7 +302,7 @@ test('精読した各地域の試行は、各案が成り立つ条件を説明�
    }
   }
  }
- assert.equal(scenarios,308);
+ assert.equal(scenarios,329);
 });
 
 test('花の分類方法を決める前に、同じ検証例での結果を読める',()=>{
