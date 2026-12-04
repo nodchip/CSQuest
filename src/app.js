@@ -5384,14 +5384,54 @@ function complexityLab(kind){
  const count=cases.length+(kind==='compare'?searchResourceCases.length:0);
  const review=resourcePhase&&p.done?`<ol>${searchResourceCases.map(item=>`<li>${item.review}</li>`).join('')}</ol>`:'';
  const practiceBody=practice&&resourcePhase?`<h3 id="complexity-step" tabindex="-1">${practice.title}</h3>
- <p>${searchResourceCases[p.scene-cases.length-1]?.review??'探している本や棚を置く領域は同じなので、ここでは探索のために追加で必要な記憶領域を数えます。'}</p>
+ <p>本や棚を置く領域は同じなので、探す間に追加で置く控えだけを数えます。</p>
  <p>${practice.prompt}</p><div class="actions">${practice.options.map(([key,label])=>`<button data-complexity-resource="${key}">${label}</button>`).join('')}</div>`:'';
  const summary=p.results.map(r=>`本${r.size}冊で番号${r.target}を${method(r.method)}：${r.found?'見つかった':'見つからなかった'}、比較${r.count}回。`).join(' ');
  const instructions=task.method==='linear'?'番号1から順に調べ、見つけたら止めます。最後まで調べてもなければ不在です。':'本は番号順です。残っている範囲の中央を調べ、探す番号が大きければ右側、小さければ左側に絞ります。範囲が空になれば不在です。中央が2冊あるときは小さい番号の方を選びます。';
  const books=Array.from({length:task.size},(_,i)=>{const n=i+1;return `<button data-complexity-probe="${n}" ${p.done||p.finished||n<p.low||n>p.high?'disabled':''}>番号${n}の本</button>`;}).join('');
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','本の探し方で、調べる回数がどう変わるか試してみたいの。')}`,goal:`${kind==='compare'?'探索の比較回数と記憶の使い方を比べる':`${cases.length}つの探索を試す`}`,body:`<p>進み具合：${p.scene} / ${count}</p><p>本の番号を1回調べるごとに、比較を1回と数えます。この回数は実際の時間ではありません。</p>${resourcePhase?'':`<p>${instructions}</p>`}${resourcePhase?practiceBody:p.done?'':`<h3>${p.scene+1}つ目：${method(task.method)}</h3><p>本は番号1から${task.size}までの${task.size}冊です。番号${task.target}を探しましょう。</p><p>残りの範囲：${p.low<=p.high?`${p.low}〜${p.high}`:'なし'}。比較：${p.count}回。</p><div class="actions">${books}</div>`}<p id="complexity-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'本を選んで調べましょう。'}</p>${p.finished&&!p.done&&!resourcePhase?`<p>この探索の比較は${p.count}回です。</p><button id="complexity-next" class="primary">${p.scene+1===cases.length?(kind==='compare'?'記憶の使い方を比べる':'結果をまとめる'):'次の探索へ'}</button>`:''}${summary?`<p>これまでの結果：${summary}</p>`:''}${p.done?`<h3 id="complexity-step" tabindex="-1">探索を比べた結果</h3><p>入力の数と探す位置で比較回数が変わります。比較回数と記憶の量は別々に確認します。</p>${review}<button id="complexity-restart">もう一度試す</button>`:''}${warning()}<p><button id="complexity-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"complexity-success",title:`${title}`,lesson:"線形探索は端から一件ずつ調べ、最悪で全件を比較します。二分探索は整列した列を半分ずつ絞るので、比較回数は対数に比例して増えます。反復版の二分探索は同じ範囲変数を使い回し、再帰版は呼び出しの控えを残します。時間計算量と空間計算量は別に見積もります。",body:`<p>${summary}</p>${dialogue('aoi','比べ方と探す場所で回数が変わるのね。ありがとう！')}<button id="complexity-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayComplexity(kind,next);if(!value){const status=app.querySelector('#complexity-status');status.textContent=resourcePhase?'本の並びと、比較回数・同時に残る控えのどちらを聞かれているか確かめましょう。':task.method==='linear'?'残っている本を番号の小さい順に調べましょう。':'残っている範囲の中央を調べましょう。中央が2冊なら小さい番号です。';status.focus();return;}recordQuestProgress(id,{[key]:next},value.done);complexityLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else if(value.scene>=cases.length)app.querySelector('#complexity-step').focus();else app.querySelector('#complexity-status').focus({preventScroll:true});};
- app.querySelectorAll('[data-complexity-probe]').forEach(button=>button.onclick=()=>act(`probe:${button.dataset.complexityProbe}`));app.querySelectorAll('[data-complexity-resource]').forEach(button=>button.onclick=()=>act(`resource:${button.dataset.complexityResource}`));app.querySelector('#complexity-next')?.addEventListener('click',()=>act('next'));app.querySelector('#complexity-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();complexityLab(kind);app.querySelector('#complexity-status').focus();});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',()=>app.querySelector('#complexity-step').focus());app.querySelector('#complexity-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#complexity-back').onclick=()=>show('mid-archive');
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','本の探し方で、調べる回数がどう変わるか試してみたいの。')}`,goal:`${kind==='compare'?'探索の比較回数と記憶の使い方を比べる':`${cases.length}つの探索を試す`}`,body:`<p>進み具合：${p.scene} / ${count}</p><p>本の番号を1回調べるごとに、比較を1回と数えます。この回数は実際の時間ではありません。</p>${resourcePhase?'':`<p>${instructions}</p>`}${resourcePhase?practiceBody:p.done?'':`<h3>${p.scene+1}つ目：${method(task.method)}</h3><p>本は番号1から${task.size}までの${task.size}冊です。番号${task.target}を探しましょう。</p><p>残りの範囲：${p.low<=p.high?`${p.low}〜${p.high}`:'なし'}。比較：${p.count}回。</p><div class="actions">${books}</div>`}<p id="complexity-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.last||'本を選んで調べましょう。'}</p>${summary?`<p>これまでの結果：${summary}</p>`:''}${p.done?`<h3 id="complexity-step" tabindex="-1">探索を比べた結果</h3><p>入力の数と探す位置で比較回数が変わります。比較回数と記憶の量は別々に確認します。</p>${review}<button id="complexity-restart">もう一度試す</button>`:''}${warning()}<p><button id="complexity-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"complexity-success",title:`${title}`,lesson:"線形探索は端から一件ずつ調べ、最悪で全件を比較します。二分探索は整列した列を半分ずつ絞るので、比較回数は対数に比例して増えます。反復版の二分探索は同じ範囲変数を使い回し、再帰版は呼び出しの控えを残します。時間計算量と空間計算量は別に見積もります。",body:`<p>${summary}</p>${dialogue('aoi','比べ方と探す場所で回数が変わるのね。ありがとう！')}<button id="complexity-finish" class="primary">結果を見る</button>`})}`:''}`});
+ const status=app.querySelector('#complexity-status');
+ if(p.done){
+  const reason=kind==='linear'
+   ?'端から探すと、探している本が最初にあれば1回で見つかります。棚にないときはどの本も候補なので、8冊の棚では8回すべてを調べました。'
+   :kind==='binary'
+    ?'番号順なので、真ん中の本より探す番号が大きければ、左半分を除けます。この例では7冊で3回、15冊で4回で、最後に範囲が空になって不在を確かめました。'
+    :searchResourceCases.at(-1).review;
+  addInlineCompletionReview(reason,status);
+ }else if(p.finished&&!resourcePhase){
+  const reason=p.found
+   ?`調べた本の番号が${task.target}と同じなので、ここで探索を終えます。この順番では${p.count}回の比較で見つかりました。`
+   :task.method==='linear'
+    ?`番号1から${task.size}までをすべて調べました。どの本も${task.target}と一致しないので、棚にはありません。`
+    :`比較のたび、番号順を使って目当てが入らない半分を除きました。${p.count}回で残りが空になったので、番号${task.target}はありません。`;
+  const last=p.scene+1===cases.length, label=last?(kind==='compare'?'記憶の使い方を比べる':'結果をまとめる'):'次の探索へ';
+  const button=addInlineQuestReview({reason,anchor:status,label,advance:()=>act('next')});
+  button.id='complexity-next';
+ }
+ function act(action){
+  const next=[...history,action],value=replayComplexity(kind,next);
+  if(!value){
+   const selected=action.split(':')[1];
+   const middle=Math.floor((p.low+p.high)/2);
+   status.textContent=resourcePhase?practice.feedback[selected]:
+    task.method==='linear'?`番号${selected}の前に、まだ番号${p.low}を調べていません。番号1から順に調べると、途中で候補を飛ばさずに済みます。`:
+     `${p.low}から${p.high}の中央は番号${middle}です。番号${selected}から調べると、残りを半分ずつに分ける手順をこの棚で比べられません。`;
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);complexityLab(kind);
+   if(value.done)focusCompletionReview();
+   else if(value.scene>=cases.length)app.querySelector('#complexity-step').focus({preventScroll:true});
+   else if(value.finished)focusCompletionReview(app.querySelector('#complexity-next'));
+   else app.querySelector('#complexity-status').focus({preventScroll:true});
+  };
+  if(resourcePhase&&!value.done){
+   app.querySelectorAll('[data-complexity-resource]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:practice.review,anchor:status,label:'次の場面へ',advance});
+   button.id='complexity-resource-next';focusCompletionReview(button);
+  }else advance();
+ }
+ app.querySelectorAll('[data-complexity-probe]').forEach(button=>button.onclick=()=>act(`probe:${button.dataset.complexityProbe}`));app.querySelectorAll('[data-complexity-resource]').forEach(button=>button.onclick=()=>act(`resource:${button.dataset.complexityResource}`));app.querySelector('#complexity-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();complexityLab(kind);app.querySelector('#complexity-status').focus();});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',()=>app.querySelector('#complexity-step').focus());app.querySelector('#complexity-finish')?.addEventListener('click',()=>finishInlineQuest(dialog));app.querySelector('#complexity-back').onclick=()=>show('mid-archive');
 }
 function stringsLab(kind){
  const key={split:'stringsSplitHistory',replace:'stringsReplaceHistory',pipeline:'stringsPipelineHistory'}[kind],id=`archive-strings-${kind}`,title={split:'札を区切って分ける',replace:'札の文字を書き直す',pipeline:'届け先を整える'}[kind],history=state[key]??[],p=replayStrings(kind,history),cases=stringCases[kind],task=cases[Math.min(p.scene,cases.length-1)],names={split:'「|」で分ける',first:'最初の「赤」を「青」に替える',all:'すべての「赤」を「青」に替える',trim:'各項目の前後の半角空白を除く',remove:'空欄を除く'},ops=kind==='split'?['split']:kind==='replace'?['first','all']:['split','trim','remove'];
@@ -5794,11 +5834,45 @@ function linkedLettersLab(kind){
   if(kind==='compare'&&p.phase===0)body+='<p>まず A の次を X に変えて、たどれる手紙を確かめます。</p><button data-linkedletters-action="link:A:X">A の次を X にする</button>';
   else if(kind==='compare'&&p.phase===1)body+='<p>A の次を変えたため、先頭から B や C へ行けなくなりました。B や C を示す別の手紙もありません。</p><button data-linkedletters-action="inspect">失われたつながりを確かめる</button>';
   else if(kind==='compare'&&p.phase===2)body+='<p>最初のつながりに戻しましょう。次は、B や C へ行けるようにしてから A の次を書き換えます。</p><button data-linkedletters-action="reset">元のつながりへ戻す</button>';
-  else if(kind==='compare'&&p.phase===4)body+='<p>A の次を変えても B と C へ行けるように、先に何をしましたか？</p><div class="actions"><button data-linkedletters-action="answer:delete">B を消しておく</button><button data-linkedletters-action="answer:keep">X の次を B にしておく</button></div>';
+  else if(kind==='compare'&&p.phase===4)body+='<p>X を A と B の間に入れます。手元にあるのは X だけです。A の次を X に替える前に何をすると、先頭の A から B と C を読み続けられますか？</p><div class="actions"><button data-linkedletters-action="answer:delete">B を消しておく</button><button data-linkedletters-action="answer:keep">X の次を B にしておく</button></div>';
   else {const options=kind==='remove'?[['A','C'],['B','end'],['A','B']]:[['A','X'],['X','B'],['A','B']];body+=`<p>目標：${kind==='remove'?'A → C にする':'A → X → B → C にする'}。</p><div class="actions">${options.map(([a,b])=>`<button data-linkedletters-action="link:${a}:${b}">${a} の次を ${b==='end'?'終わり':b} にする</button>`).join('')}</div><button data-linkedletters-action="check">つながりを確かめる</button><button data-linkedletters-action="reset">この例を最初から</button>`;}}
  else body+=`<p>${kind==='remove'?'A から次に読む手紙は C です。順番から外れた B も、棚には残っています。':kind==='compare'?'先に X から B を指すことで、A の次を変えても B 以降をたどれました。':'X の次を B にしてから A の次を X にし、つながりを保ちました。'}</p><button id="linkedletters-restart">もう一度試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('aoi','手紙の道しるべを一緒に直そう。')}`,goal:`${kind==='remove'?'先頭の A から C へ進むようにし、B を外す':kind==='compare'?'二つの付け替え順を試し、つながりを保つ方法を考える':'X を A と B の間に挟む'}`,body:`<p>同じ棚に手紙 A、B、C が置いてあります。それぞれの手紙には、次に読む手紙の名前が一つ書いてあります。最初は A → B → C の順です。${kind==='remove'?'':'手元には、新しく挟む手紙 X もあります。'}次に読む手紙の名前を書き換えて、たどる順番を変えてみましょう。</p>${body}<p id="linkedletters-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'手紙の印と、たどれる順を確かめましょう。'}</p>${warning()}<p><button id="linkedletters-back">森の文庫へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"linkedletters-success",title:`${title}`,lesson:"連結リストでは各要素が次への参照を持ちます。挿入や削除の途中で先の参照を失わないよう、つなぎ替える順番を選びます。要素をつながりから外すことと、そのために使っていたメモリを解放することは別の操作です。",body:`<p>先頭から ${reach.order.join(' → ')} とたどれます。</p>${dialogue('aoi','道しるべを直してくれてありがとう！')}<button id="linkedletters-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const v=replayLinkedLetters(kind,[...history,action]);if(!v){const status=app.querySelector('#linkedletters-status');status.textContent=kind==='remove'?'先頭からたどれる手紙と目標の順番を確かめましょう。':'先頭からたどれる手紙と手元の X、目標の順番を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:[...history,action]},v.done);linkedLettersLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#linkedletters-question').focus({preventScroll:true});};
+ const status=app.querySelector('#linkedletters-status');
+ const insertionReason='先にXにBの名前を書いておくと、Aの次をXに替える間もBへ続く道しるべが残ります。BはCを指しているので、先頭からA → X → B → Cとたどれます。';
+ if(p.done)addInlineCompletionReview(kind==='remove'?
+  'AにCの名前を書くと、先頭からはBを通らずにCへ進めます。書き換えたのはAの次の名前だけなので、読まなくなったBの手紙は棚に残ります。':
+  insertionReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayLinkedLetters(kind,next);
+  if(!value){
+   if(action==='answer:delete')status.textContent='Bを消すと、Bに書いてあったCの道しるべも読めなくなります。XにBの名前を先に書けば、XからB、さらにCへ行けます。';
+   else if(action==='check'){
+    const path=reach.order.join(' → ');
+    status.textContent=kind==='remove'
+     ?`今の道順は${path}です。Bを読む順番から外してもCを残すため、AがCを直接指すようにします。`
+     :s.links.A==='X'&&s.links.X===null
+      ?'今はXで行き止まりです。BとCを指す手紙を手元に残さなかったので、元に戻し、Bへたどれる間にXの次をBにします。'
+      :`今の道順は${path}です。Xの次をBにしてから、Aの次をXにすると、AからXを経由してBとCへ進めます。`;
+   }else{
+    const [,from,to]=action.split(':');
+    const missing=[from,to].find(letter=>letter!=='end'&&letter!=='X'&&!reach.order.includes(letter));
+    status.textContent=missing
+     ?`今の先頭からは${missing}に行けず、手元にもありません。元に戻してから、まだ${missing}へ行ける間に道順をつなぎ替えます。`
+     :'この例で記録できる操作数に達しました。最初から試せば、つながりの変化をもう一度確かめられます。';
+   }
+   status.focus({preventScroll:true});return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);linkedLettersLab(kind);
+   if(value.done)focusCompletionReview();else app.querySelector('#linkedletters-question').focus({preventScroll:true});
+  };
+  if(kind==='compare'&&action==='check'){
+   app.querySelectorAll('[data-linkedletters-action]').forEach(button=>{button.disabled=true;});
+   const button=addInlineQuestReview({reason:insertionReason,anchor:status,label:'次の場面へ',advance});
+   button.id='linkedletters-next';focusCompletionReview(button);
+  }else advance();
+ };
  app.querySelectorAll('[data-linkedletters-action]').forEach(b=>b.onclick=()=>act(b.dataset.linkedlettersAction));app.querySelector('#linkedletters-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();linkedLettersLab(kind);app.querySelector('#linkedletters-question').focus({preventScroll:true});});app.querySelector('#linkedletters-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#linkedletters-status').focus({preventScroll:true});});app.querySelector('#linkedletters-back').onclick=()=>show('mid-archive');
 }
 function scrollRetrievalLab(kind){
