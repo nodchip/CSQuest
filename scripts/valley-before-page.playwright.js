@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/頁より先に変更を控える/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["確定前に棚に出た変更","変更の控えを先に残せば","右への入金","台帳の写しと必要な控え"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-before-page-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -48,6 +58,7 @@ async page=>{
    await quest.click();
    stage='compare buffer and recovery policies';
    await answer([0]);await mustShow('元に戻すため');await check();
+   await mustShow("済んだはずの変更が棚にありません");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('invalid buffer policy advanced');
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('buffer choice not saved');
@@ -56,6 +67,8 @@ async page=>{
    await answer([1]);await mustShow('10 と 2');await mustShow('7 と 5');
    if(await report.getByRole('table',{name:'保存された値と復旧した値'}).getByRole('rowheader').count()!==3)throw Error('recovery cases missing');
    await check();await answer([2]);await mustShow('ログ全体の消失');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('先行ログ'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

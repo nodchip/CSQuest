@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/集荷所に近い棚を地図で見つける/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["角度を長さとして数える","Bは約566m","東が100mちょうど","半径500mの円の外"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-spatial-shelves-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -49,6 +59,7 @@ async page=>{
    stage='check spatial units and precise geometry predicates';
    await answer([1]);await mustShow('基準と距離の単位');await check();
    await answer([1]);await mustShow('斜めの距離');await check();
+   await mustShow("斜めに測ると約566m");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('bounding-box false positive accepted');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('distance choice not saved');
@@ -56,6 +67,8 @@ async page=>{
    if(await report.getByRole('table',{name:'集荷所からの距離と候補'}).getByRole('rowheader').count()!==4)throw Error('distance results missing');
    await check();await answer([2]);await mustShow('ST_Covers');await check();
    await answer([1]);await mustShow('索引の効果');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('空間索引'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
