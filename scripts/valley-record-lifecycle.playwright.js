@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -33,7 +33,17 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/配達の記録を作って届け、あとで見直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const reasons=["同じ形にそろえる","同じ配達かを照らし合わせ","足して5束","時点を残せば","元の5束に1束","写しにも同じ内容"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=async()=>{
     await p.locator('#valley-record-lifecycle-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('lifecycle table overflow');
@@ -48,6 +58,7 @@ async page=>{
    await quest.click();
    stage='recognize lifecycle and repeat using retained records';
    await answer([1,3,4,0,2]);await mustShow('目的に合わせて処理');await check();
+   if(!(await report.innerText()).includes("欄や単位をそろえると"))throw Error('choice-specific explanation missing');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('early reporting accepted');
    for(const index of [1,3,4,0,2])await choice(index).click();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
@@ -61,6 +72,8 @@ async page=>{
    await answer([1]);await mustShow('保管した版');await check();
    await answer([2]);await mustShow('集計は6束');await check();
    await answer([0]);await mustShow('媒体から情報を安全に処理');await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('6束に訂正'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

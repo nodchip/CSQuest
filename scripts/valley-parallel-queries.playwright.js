@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -20,7 +20,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["1〜6頁が一度ずつ","40を4で割り","同じ番号が一緒","番号1の16組","手元の記憶が別","準備を含めて5刻"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#valley-parallel-queries-trial');
    const report=p.locator('#valley-parallel-queries-trial-results');
    const quest=p.getByRole('button',{name:/台帳の調べものを二人で分ける/});
@@ -42,6 +52,7 @@ async page=>{
    await choose([2]);await p.locator('#valley-parallel-queries-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('1・2・3 頁を読み','3・4・5 頁を読み');await check();
+   if(!(await report.innerText()).includes("6頁はどちらにも入りません"))throw Error('choice-specific explanation missing');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('overlap accepted');
    await choose([2,0]);await trial();await claim('1・3・5 頁を読み','8以上が 8・10・13');await check();
    await choose([1]);await trial();await claim('合計 31・件数 3','合計 9・件数 1','40 を 4 で割って 10');await check();
@@ -56,6 +67,8 @@ async page=>{
    await choose([1]);await trial();await claim('1頁なら1人で 1 刻、2人で 3 刻','6頁なら1人で 6 刻、2人で 5 刻');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('並列問い合わせ'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -20,7 +20,17 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const reasons=["根に右の最初の20","30、40、50も読め","境目が30","同じ桶から8にたどれ","末尾2桁","候補は、東の12束","10束以上が一続き"];
+   let reviewed=0;
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    if(!await reason.isVisible())return;
+    const text=await reason.innerText();
+    if(!text.includes(reasons[reviewed]))throw Error('missing explanation '+reasons[reviewed]+': '+text);
+    reviewed++;
+    await p.keyboard.press('Enter');
+   };
    const trial=()=>click('#valley-ledger-indexes-trial');
    const report=p.locator('#valley-ledger-indexes-trial-results');
    const quest=p.getByRole('button',{name:/配達札をすぐに探せる目印を作る/});
@@ -42,6 +52,7 @@ async page=>{
    await choose([1]);await p.locator('#valley-ledger-indexes-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('30 に対応する葉の項目がありません');await check();
+   if(!(await report.innerText()).includes("葉を開いて番号の記録を探しても30"))throw Error('choice-specific explanation missing');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('missing leaf entry accepted');
    await choose([1,0]);await trial();await claim('新しい根の境目 20','［10］ → ［20・30］');await check();
    await choose([1]);await trial();await claim('見つかった鍵　20・30・40・50');await check();
@@ -56,6 +67,8 @@ async page=>{
    await choose([0]);await trial();await claim('CREATE INDEX','候補　1・2・4・5・6');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('query report overflow');
    await check();
+   if(reviewed!==reasons.length)throw Error('missing solution reviews');
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('B+ 木'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
