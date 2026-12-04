@@ -6321,7 +6321,46 @@ function crystalClusterLab(kind){
  else if(s.done)body=`<p>中心が変わらなくなりました。中心A ${fmt(s.centers[0])}、B ${fmt(s.centers[1])}。</p><button data-cluster-action="next">この結果を確かめる</button>`;
  else body=`<p>始め方：${p.mode==='far'?'離れた中心（1と9）':'近い中心（1と2）'}。現在の中心：A ${fmt(s.centers[0])}、B ${fmt(s.centers[1])}。更新済み：${s.history.length}回。</p><p>各水晶をより近い中心へ分けましょう。</p>${crystalClusterPoints.map((point,i)=>`<div><p>${point}：${s.assignments[i]?.toUpperCase()??'未選択'}</p><div class="actions">${(i%2?['a','b']:['b','a']).map(g=>`<button data-cluster-action="set:${i}:${g}" aria-pressed="${s.assignments[i]===g}">水晶${point}を${g.toUpperCase()}へ</button>`).join('')}</div></div>`).join('')}<button data-cluster-action="check">分け方を確かめて中心を更新</button><button data-cluster-action="reset">この始め方を最初から</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','名前のない水晶を、光の強さの近さで分けてみよう。')}`,goal:`${kind==='compare'?'二つの初期位置を試して比べる':'近い中心へ分け、中心が変わらなくなるまで進める'}`,briefing:`<p>水晶の光の強さは1・2・8・9。中心AとBのうち距離が小さい方へ水晶を分けます。同じ距離ならAにします。分けた後、それぞれの中心をその群の値の平均へ動かします。</p><p>新しい中心で分け直し、中心が変わらなければこの例は終了です。この二つの例では空の群は生じません。</p>`,body:`${body}${summary?`<p>確かめた結果：${summary}</p>`:''}<p id="cluster-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'水晶と二つの中心の距離を確かめましょう。'}</p><p>これは決まった4点の模型です。得られた群が本当の種類を表すとは限らず、別の初期位置や記録では結果が異なることがあります。</p>${warning()}<p><button id="cluster-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"cluster-success",title:`${title}`,lesson:"k 平均法では、点を近い中心に割り当て、それぞれの点の平均で中心を更新します。最初の中心が違うと、同じ点でも分かれ方が変わることがあります。",body:`<p>${summary}</p>${dialogue('sena','水晶の集まりを調べてくれてありがとう！')}<button id="cluster-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayCrystalCluster(kind,next);if(!value){const status=app.querySelector('#cluster-status');status.textContent='水晶と二つの中心の距離、分け方と進み具合を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);crystalClusterLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#cluster-status').focus({preventScroll:true});};
+ const status=app.querySelector('#cluster-status');
+ const labelReason='水晶の札には光の強さしか書かれていません。種類を教わらず、値が近い点をまとめます。どちらの組もここでは中心が同じになりましたが、付けた組が本当の種類かどうかは判断できません。';
+ const roundReason=(previous,result)=>{
+  const groups=['a','b'].map((group,i)=>{
+   const members=crystalClusterPoints.filter((_,j)=>previous.assignments[j]===group);
+   return `${group.toUpperCase()} は ${members.join('、')} の平均 ${fmt(result.centers[i])}`;
+  }).join('、');
+  return `${groups} です。${result.done?'今回も中心が動かなかったので、分け直しを終えます。':'中心が動いたので、次は、新しい中心までの距離で分け直します。'}`;
+ };
+ const finalReason=kind==='compare'?labelReason:
+  '水晶1と2の平均は1.5、水晶8と9の平均は8.5です。この中心で分け直しても同じ組になるので、平均も変わらず更新を終えられます。';
+ if(p.done)addInlineCompletionReview(finalReason,status);
+ const act=action=>{
+  const next=[...history,action],value=replayCrystalCluster(kind,next);
+  if(!value){
+   if(!p.mode)status.textContent=labelReason;
+   else{
+    const unassigned=s.assignments.indexOf(null);
+    if(unassigned>=0)status.textContent=`水晶 ${crystalClusterPoints[unassigned]} はまだ組が決まっていません。二つの中心までの距離を比べて選びます。`;
+    else{
+     const i=crystalClusterPoints.findIndex((point,i)=>s.assignments[i]!== (Math.abs(point-s.centers[0])<=Math.abs(point-s.centers[1])?'a':'b'));
+     const point=crystalClusterPoints[i],[a,b]=s.centers.map(center=>Math.abs(point-center));
+     status.textContent=`水晶 ${point} から中心Aまでは ${fmt(a)}、中心Bまでは ${fmt(b)} です。${a===b?'同じ距離の場合はAを選びます。':`近い方は ${a<b?'A':'B'} です。`}`;
+    }
+   }
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);crystalClusterLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#cluster-status').focus({preventScroll:true});
+  };
+  if(action==='check'){
+   status.textContent='';
+   app.querySelectorAll('[data-cluster-action]').forEach(button=>button.disabled=true);
+   const reason=roundReason(s,value.state);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:value.state.done?'この結果を見る':'新しい中心で分ける',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-cluster-action]').forEach(b=>b.onclick=()=>act(b.dataset.clusterAction));app.querySelector('#cluster-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();crystalClusterLab(kind);app.querySelector('#cluster-status').focus({preventScroll:true});});app.querySelector('#cluster-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#cluster-back').onclick=()=>show('observatory');
 }
 function pcaJourneyLab(kind){
@@ -6448,7 +6487,32 @@ function rewardRouteLab(kind){
  else if(p.ready)body=`<p>入口で記録された行動価値は、${summary}</p><p>この模型の割り引いた報酬の値が大きい入口の行動は？</p><div class="actions"><button data-reward-route-action="answer:safe">近い道</button><button data-reward-route-action="answer:door">部屋への道</button></div>`;
  else body=`<p>現在地：${s.place==='start'?'入口':'部屋'}。記録された行動価値：${summary}</p>${s.last?`<p>直前：報酬 ${s.last.reward}、次の場所の価値 ${s.last.future}。更新した値は ${s.last.reward}＋0.5×${s.last.future}＝${s.last.updated}。</p>`:''}<div class="actions">${s.place==='start'?'<button data-reward-route-action="act:safe">近い道を進む</button><button data-reward-route-action="act:door">部屋へ進む</button>':'<button data-reward-route-action="act:treasure">部屋の先へ進む</button>'}</div><button data-reward-route-action="check">結果を確かめる</button><button data-reward-route-action="reset">最初から試す</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','案内人形が道を試して、報酬から覚える様子を見よう。')}`,goal:`${kind==='safe'?'近い道を試し、入口で値を確かめる':kind==='room'?'部屋の先を試し、入口からの値を2にする':'両方を試し、入口の値を比べる'}`,briefing:`<p>入口から近い道は報酬1で終点。部屋へ進むと報酬0、部屋の先は報酬4で終点です。終点に着くと次の試行のため入口に戻ります。部屋で選べる行動は一つです。</p><p>入口から進む道を変え、どの道がどのくらい得になるか比べます。</p><ul><li>道を選ぶと得られる見込み（行動価値）は、どれも0から始まります。</li><li>道を試したら、その場でもらえる報酬に、次の場所で覚えた見込みの半分を足します。終点では、足す分は0です。</li></ul><p>部屋から先に進んでから入口へ戻り、もう一度その部屋へ向かうと、部屋で覚えた数字が入口にも反映されます。</p>`,body:`${body}<p id="reward-route-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'場所、報酬と記録された値を確かめましょう。'}</p><p>この決められた報酬・道・更新率1の模型では、実際の環境や一般の学習の成功は保証しません。</p>${warning()}<p><button id="reward-route-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"reward-route-success",title:`${title}`,lesson:"強化学習で行動を選ぶときは、すぐに得られる報酬と、その先で得られる報酬を合わせて考えます。先の価値を考慮すると、最初に選ぶ道が変わることがあります。",body:`<p>${summary}</p>${dialogue('sena','道と報酬を調べてくれてありがとう！')}<button id="reward-route-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayRewardRoute(kind,next);if(!value){const status=app.querySelector('#reward-route-status');status.textContent='今いる場所、試した行動と記録された値を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);rewardRouteLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#reward-route-status').focus({preventScroll:true});};
+ const status=app.querySelector('#reward-route-status');
+ const safe='近い道は報酬1です。すぐに終点で、その先の見込みが0なので、道の値は 1 + 0.5 × 0 = 1 です。';
+ const room='部屋の先を試したので、部屋に報酬4の見込みが記録されました。入口から部屋へ行く報酬は0ですが、次の見込みの半分を足すと 0 + 0.5 × 4 = 2 になります。';
+ if(p.done)addInlineCompletionReview(kind==='safe'?safe:kind==='room'?room:`${safe} ${room} 入口では2が1より大きいので、部屋への道を選びます。`,status);
+ const act=action=>{
+  const next=[...history,action],value=replayRewardRoute(kind,next);
+  if(!value){
+   status.textContent=p.ready?`近い道だけなら報酬は ${q.safe} です。部屋へ行くと、その先で覚えた報酬 ${q.treasure} が半分の ${q.door} として加わるので、入口では部屋への道の値が大きくなります。`:
+    s.place==='room'?'今は部屋にいます。部屋の先を試して報酬を記録すると、入口に戻れます。':
+    kind!=='room'&&q.safe===0?'近い道はまだ試していないので値は0です。近い道を進むと報酬1で終点に着きます。':
+    q.treasure===0?'部屋の先の報酬はまだ記録されていません。部屋に入って先を試すと、報酬4を記録できます。':
+    '部屋の先の報酬4は記録できました。入口からもう一度部屋に入ると、その半分の2が入口に記録されます。';
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);rewardRouteLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#reward-route-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-reward-route-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:safe+' '+room,anchor:status,label:'入口の道を比べる',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-reward-route-action]').forEach(b=>b.onclick=()=>act(b.dataset.rewardRouteAction));app.querySelector('#reward-route-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();rewardRouteLab(kind);app.querySelector('#reward-route-status').focus({preventScroll:true});});app.querySelector('#reward-route-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#reward-route-back').onclick=()=>show('observatory');
 }
 function descentStepLab(kind){
@@ -6457,7 +6521,33 @@ function descentStepLab(kind){
  else if(!p.mode)body=`<p>${summary}</p><p>この例で2回後の誤差が小さいのは？</p><div class="actions"><button data-descent-action="answer:large">大きい歩幅</button><button data-descent-action="answer:small">小さい歩幅</button></div>`;
  else body=`<p>${name(p.mode)}（学習率 ${descentModes[p.mode].rate}）。進んだ回数：${s.steps} / 2。位置：${s.w}、誤差 ${descentLoss(s.w)}、傾き ${descentSlope(s.w)}。</p><p>これまでの位置：${[0,...s.history.map(h=>h.to)].join(' → ')}。</p>${s.steps===2?'<button data-descent-action="check">この結果を確かめる</button>':'<p>現在の傾きと反対の方向を選びましょう。</p><div class="actions"><button data-descent-action="move:left">左へ進む</button><button data-descent-action="move:right">右へ進む</button></div>'}<button data-descent-action="reset">この歩幅を最初から</button>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','誤差が小さくなる設定を、一緒に探そう。')}`,goal:`${kind==='compare'?'二つの歩幅で2回ずつ進み、誤差を比べる':'傾きを見て2回進む'}`,body:`<p>位置 w の誤差を (w−2)² とする模型です。谷底は w＝2。この関数の傾きは 2(w−2) です。傾きが負なら右、正なら左が局所的に下る方向です。</p><p>次の位置は「現在の位置 − 学習率 × 傾き」。学習率は歩幅を調整します。傾きと逆の方向でも、歩幅が大きすぎると谷底を越えることがあります。</p>${body}${summary?`<p>確かめた結果：${summary}</p>`:''}<p id="descent-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'現在の傾きを確かめましょう。'}</p><p>この例は決まった1変数と2回の更新です。すべての学習で小さい歩幅が最良とは限りません。</p>${warning()}<p><button id="descent-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"descent-success",title:`${title}`,lesson:"勾配降下法は、値が減る向きを現在の傾きから求めて少しずつ進みます。歩幅が大きすぎると、最小になる位置を飛び越えてしまうことがあります。",body:`<p>${summary}</p>${dialogue('sena','谷の歩幅を調べてくれてありがとう！')}<button id="descent-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replayDescentStep(kind,next);if(!value){const status=app.querySelector('#descent-status');status.textContent='今の傾きと、二つの歩幅での誤差を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);descentStepLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else app.querySelector('#descent-status').focus({preventScroll:true});};
+ const status=app.querySelector('#descent-status');
+ const explain=result=>{
+  const steps=result.history.map(step=>step.to).join(' → ');
+  return `位置は 0 → ${steps} と変わりました。${result.mode==='small'?'各回で傾きに掛ける倍率が0.25なので、谷底を飛び越えずに近づきます。':'各回で傾きをそのまま引くため、最初は谷底2を越えて4に着き、次は反対向きに0まで戻ります。'} 2回後の誤差は (${result.w} − 2)² = ${result.loss} です。`;
+ };
+ const compareReason=results=>`${results.map(explain).join(' ')} この二回では、谷底に近づいた小さい歩幅の方が誤差を小さくできました。`;
+ if(p.done)addInlineCompletionReview(kind==='compare'?compareReason(p.results):explain(p.results[0]),status);
+ const act=action=>{
+  const next=[...history,action],value=replayDescentStep(kind,next),slope=descentSlope(s.w);
+  if(!value){
+   status.textContent=action.startsWith('answer:')?compareReason(p.results):action==='check'?
+    `まだ ${s.steps} 回しか移動していません。二回試してから、位置と誤差を比べます。`:
+    `いまの位置は ${s.w}、傾きは ${slope} です。傾きが${slope<0?'負なら右へ':'正なら左へ'}進む向きが、いまの場所から誤差が小さくなる向きです。`;
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);descentStepLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#descent-status').focus({preventScroll:true});
+  };
+  if(action==='check'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-descent-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:explain(value.results.at(-1)),anchor:status,label:value.mode?'次の歩幅を試す':'二つの歩幅を比べる',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-descent-action]').forEach(b=>b.onclick=()=>act(b.dataset.descentAction));app.querySelector('#descent-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();descentStepLab(kind);app.querySelector('#descent-status').focus({preventScroll:true});});app.querySelector('#descent-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#descent-back').onclick=()=>show('observatory');
 }
 function interquartileLab(kind){
@@ -6562,7 +6652,52 @@ function supervisedLab(kind){
   const c=kind==='evaluate'?evaluationCases[index]:supervisedSelectionCases[index],data=kind==='evaluate'?c.data:c.test,t=kind==='evaluate'?c.threshold:p.chosen;body=`${intro}<p>${kind==='evaluate'?'ここでは別に用意された規則を使い、評価札を確かめます。':'選んだ規則を、訓練にも候補選択にも使わなかった最終評価札で試します。'}しきい値は${t}です。すべての札に予測を出してから正解を開き、誤りの数を選びましょう。</p><ul>${data.map(([x,y],i)=>`<li>数${x}：予測${i<p.predicted?color(supervisedClassify(x,t)):'まだ'}${p.revealed?`、正解${color(y)}`:''}</li>`).join('')}</ul>${p.predicted<data.length?'<button data-supervised-action="predict">次の札に予測を出す</button>':!p.revealed?'<button data-supervised-action="reveal">正解を開く</button>':`<p>予測と正解を比べ、誤りの数を選びます。</p><div class="actions">${[1,0,2,3].filter(n=>n<=data.length).map(n=>`<button data-supervised-action="answer:${n}">${n}個</button>`).join('')}</div>`}${warningText}`;
  }
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','花札の規則と、まだ見ていない札での結果を一緒に調べよう。')}`,goal:`${kind==='train'?'二組の訓練札から規則を選ぶ':kind==='evaluate'?'二組の評価札を予測して比べる':'二つの場面で選択と評価を分ける'}`,body:`<p>進み具合：${p.scene} / 2</p>${body}<p id="supervised-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="supervised-restart">もう一度試す</button>':'<button data-supervised-action="reset">この場面を最初から</button>'}${warning()}<p><button id="supervised-back">${fourRegions.observatory.name}へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"supervised-success",title:`${title}`,lesson:"教師あり学習では、正解が付いた例から予測の規則を作ります。その規則を選ぶために使った例とは別の例で評価すると、新しい例での性能を調べられます。",body:`${dialogue('sena','規則と札を確かめてくれてありがとう！')}<button id="supervised-finish" class="primary">結果を見る</button>`})}`:''}`});
- const act=action=>{const next=[...history,action],value=replaySupervised(kind,next);if(!value){const status=app.querySelector('#supervised-status');status.textContent=kind==='train'?'すべての候補を試し、訓練札での誤りが最小の規則を選びましょう。':kind==='separate'&&p.chosen===null?'すべての候補を試し、訓練で最小の候補の中から検証での誤りが最小のものを選びましょう。':p.revealed?'予測と正解を一つずつ比べ、誤りの数を選びましょう。':'すべての札に予測を出してから正解を開きましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},value.done);supervisedLab(kind);if(value.done)showAdventureModal(app.querySelector('#success-dialog'));else{const status=app.querySelector('#supervised-status');status.textContent=action.startsWith('try:')?'候補の結果を表示しました。':action.startsWith('answer:')?'次の場面を試しましょう。':action==='reveal'?'正解を表示しました。':action==='reset'?'この場面を最初に戻しました。':'現在の状態を表示しました。';status.focus({preventScroll:true});}};
+ const status=app.querySelector('#supervised-status');
+ const selectionReason=threshold=>{
+  const example=supervisedSelectionCases[index],training=kind==='train'?trainingCases[index]:example.train;
+  const errorCount=supervisedErrors(training,threshold);
+  const best=Math.min(...[2,3,4].map(option=>supervisedErrors(training,option)));
+  const mistakes=training.flatMap(([value,label])=>supervisedClassify(value,threshold)!==label?[`数${value}は実際は${color(label)}ですが、${color(supervisedClassify(value,threshold))}と予測します。`]:[]).join(' ');
+  const train=`しきい値${threshold}の訓練での誤りは${errorCount}件で、候補の最小は${best}件です。`;
+  if(kind==='train'||errorCount!==best)return mistakes?train+' '+mistakes:train+' 数の境目で、訓練札をすべて正しい色に分けられます。';
+  const alternatives=[2,3,4].filter(option=>supervisedErrors(training,option)===best);
+  const validation=alternatives.map(option=>`${option}なら${supervisedErrors(example.validation,option)}件`).join('、');
+  return `${train} 訓練で並んだ候補を検証札に使うと、誤りは${validation}です。ここで候補を選んでから、別の札で評価します。`;
+ };
+ const evaluationReason=threshold=>{
+  const example=kind==='evaluate'?evaluationCases[index]:supervisedSelectionCases[index];
+  const data=kind==='evaluate'?example.data:example.test;
+  const different=data.flatMap(([num,label],i)=>supervisedClassify(num,threshold)!==label?[`${i+1}番の札（数${num}）は、予測が${color(supervisedClassify(num,threshold))}、正解が${color(label)}でした。`]:[]);
+  return different.length?`${different.join(' ')} 予測と正解が違ったのは${different.length}件です。`:
+   `しきい値${threshold}で、${data.length}枚の予測がすべて正解の色と合ったので、誤りは0件です。`;
+ };
+ if(p.done){
+  const threshold=kind==='train'?Number(history.at(-1).split(':')[1]):kind==='evaluate'?evaluationCases[index].threshold:
+   Number(history.findLast(action=>action.startsWith('choose:')).split(':')[1]);
+  addInlineCompletionReview(kind==='train'?selectionReason(threshold):evaluationReason(threshold),status);
+ }
+ const act=action=>{
+  const next=[...history,action],value=replaySupervised(kind,next),[type,picked]=action.split(':');
+  const reason=type==='choose'?selectionReason(Number(picked)):type==='answer'?evaluationReason(kind==='evaluate'?evaluationCases[index].threshold:p.chosen):'';
+  if(!value){
+   if(type==='choose'&&p.tried.length<3){
+    const missing=[2,3,4].filter(t=>!p.tried.includes(t));
+    status.textContent=`しきい値${missing.join('と')}の結果がまだありません。試して各候補の誤りをそろえてから選びます。`;
+   }else status.textContent=reason||'まだ予測を出していない札があるので、評価を始める前に残りの予測を出します。';
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);supervisedLab(kind);
+   if(value.done)focusCompletionReview();
+   else app.querySelector('#supervised-status').focus({preventScroll:true});
+  };
+  if(reason&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-supervised-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason,anchor:status,label:kind==='separate'&&type==='choose'?'別の札で評価する':'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-supervised-action]').forEach(button=>button.onclick=()=>act(button.dataset.supervisedAction));app.querySelector('#supervised-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();supervisedLab(kind);app.querySelector('#supervised-status').focus({preventScroll:true});});app.querySelector('#supervised-finish')?.addEventListener('click',()=>finishInlineQuest(app.querySelector('#success-dialog')));app.querySelector('#supervised-back').onclick=()=>show('observatory');
 }
 function ethicsLab(kind){
@@ -6705,14 +6840,76 @@ function confusionCardsLab(kind){
    ?`<h3 id="confusioncards-step" tabindex="-1">指標を比べた結果</h3><ul>${results}</ul><p>予測Cは、修理が必要な2件をどちらも見逃しました。必要と予測した件が0件なので、適合率は定義できません。見逃しを減らす目的では予測Dを選びますが、空振りも増えます。目的に合う指標を選びます。</p>`
    :`<h3 id="confusioncards-step" tabindex="-1">${question.title}</h3><p>20件のうち、実際に修理が必要なのは2件です。予測Cは全件を不要とします。予測Dは必要な2件を見つけますが、不要な3件も必要と予測します。</p>${matrices}<p>${question.prompt}</p><div class="actions">${question.options.map(([action,label])=>`<button data-confusioncards-action="${action}">${label}</button>`).join('')}</div>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','予測と実際を並べて、結果の意味を調べよう。')}`,goal:`${kind==='compare'?'修理の予測を指標で比べる':'8件を実際と予測の4区分に仕分ける'}`,body:`${extended?'':`<p>同じ8件で、実際に修理が必要なのは1〜4、不要なのは5〜8です。予測Aが必要としたのは1・2・3・5、予測Bは1・2・3・4・5・6です。予測と実際は別に確かめます。</p><p>必要・予測ありを真陽性、不要・予測ありを偽陽性、必要・予測なしを偽陰性、不要・予測なしを真陰性と呼びます。適合率は「必要と予測した件のうち実際に必要」＝真陽性／（真陽性＋偽陽性）、再現率は「実際に必要な件のうち予測できた」＝真陽性／（真陽性＋偽陰性）です。</p><p>それぞれの分母が0の場合、この教材では割合は未定義です。今回はどちらの分母も0ではありません。固定8件の比較であり、一般の精度や公平性の保証ではありません。</p>`}${extended?'':kind==='compare'?'<p>予測A：真陽性3、偽陽性1、偽陰性1、真陰性3。適合率3／4、再現率3／4。予測B：真陽性4、偽陽性2、偽陰性0、真陰性2。適合率4／6、再現率4／4。一般に2つの割合が必ず逆方向に変わるわけではありません。</p>':`<p>仕分け済み ${p.cards.length}／8。${Object.entries(cellNames).map(([k,v])=>`${v} ${counts[k]}件`).join('、')}。</p>${matrix('仕分けの混同行列',counts)}`}${p.done?`${extended?body:''}<p>${kind==='narrow'?'Aは真陽性3、偽陽性1、偽陰性1、真陰性3。適合率3／4、再現率3／4です。':kind==='wide'?'Bは真陽性4、偽陽性2、偽陰性0、真陰性2。適合率4／6、再現率4／4です。':'この8件ではBの再現率、Aの適合率が高くなりました。'}</p><button id="confusioncards-restart">もう一度試す</button>`:body}${p.done?'':'<button data-confusioncards-action="reset">最初から</button>'}<p id="confusioncards-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'実際と予測を確かめましょう。'}</p>${warning()}<p><button id="confusioncards-back">天文台へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"confusioncards-success",title:`${title}`,lesson:"二値分類の混同行列では、予測と実際の結果を組み合わせて四つに数えます。偽陽性と偽陰性に異なる影響があるときは、正解率以外の指標も比較します。",body:`<p>実際と予測の関係を確かめました。</p>${dialogue('sena','予測の結果を調べてくれてありがとう！')}<button id="confusioncards-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-confusioncards-action]:not([data-confusioncards-action="reset"])')??app.querySelector('#confusioncards-status');const act=action=>{const next=advanceConfusionCards(kind,history,action),v=next&&replayConfusionCards(kind,next);if(!v){const status=app.querySelector('#confusioncards-status');status.textContent=extended?'知りたい割合の分子と分母に当たる欄を確かめましょう。':'実際に必要か、予測が必要か、それぞれの割合の分母を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);confusionCardsLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else {const step=app.querySelector('#confusioncards-step');if(step){step.focus();return;}const target=action==='reset'?null:app.querySelector(`[data-confusioncards-action="${action}"]`);(target??first()).focus({preventScroll:true});}};
+ const first=()=>app.querySelector('[data-confusioncards-action]:not([data-confusioncards-action="reset"])')??app.querySelector('#confusioncards-status');
+ const status=app.querySelector('#confusioncards-status');
+ const reasons=[
+  '実際に必要な札はどちらも4枚です。予測Aが見つけたのは3枚、予測Bは4枚なので、見逃しの少ない予測Bの再現率が高くなります。',
+  '必要と予測した札のうち、本当に必要なのは、予測Aで3/4、予測Bで4/6です。予測Bには余分な2件も含まれるので、適合率は予測Aのほうが高くなります。',
+  '予測Cは不要の18件を当てて18/20、予測Dは必要の2件と不要の15件を当てて17/20です。全件で比べる正解率は予測Cのほうが高くなります。',
+  '実際に修理が必要なのは2件です。予測Cは2件とも見逃し、予測Dは2件とも見つけます。不要な3件の空振りは増えますが、見逃しを減らす目的には予測Dが合います。',
+  '予測Cは「修理が必要」と一度も予測しなかったので、適合率の分母は0です。0で割れないため適合率は定義できません。90％は全件を分母にした正解率です。',
+ ];
+ const arrangement=`必要と予測が一致した札は ${counts.tp} 枚、必要なのに見逃した札は ${counts.fn} 枚です。不要の札も、予測が必要なら ${counts.fp} 枚、不要なら ${counts.tn} 枚に分かれます。`;
+ if(p.done)addInlineCompletionReview(kind==='compare'?reasons.at(-1):arrangement,status);
+ const act=action=>{
+  const next=advanceConfusionCards(kind,history,action),value=next&&replayConfusionCards(kind,next);
+  if(!value){
+   if(kind==='compare')status.textContent=reasons[p.step];
+   else if(action==='check')status.textContent=`まだ ${p.cards.length} 枚だけ仕分けています。残りの札も、実際の必要性と予測を照らして置きます。`;
+   else{
+    const actual=data.actual.includes(n),predicted=data.predicted.includes(n);
+    status.textContent=`札 ${n} は実際には「${actual?'必要':'不要'}」、予測は「${predicted?'必要':'不要'}」です。`+
+     `「${cellNames[action.split(':')[1]]}」の欄では、この組を表せません。`;
+   }
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);confusionCardsLab(kind);
+   if(value.done)focusCompletionReview();
+   else{
+    const active=action==='reset'?null:app.querySelector(`[data-confusioncards-action="${action}"]`);
+    (app.querySelector('#confusioncards-step')??active??first()).focus({preventScroll:true});
+   }
+  };
+  if(kind==='compare'&&action!=='reset'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-confusioncards-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:reasons[p.step],anchor:status,label:'次の場面へ',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-confusioncards-action]').forEach(b=>b.onclick=()=>act(b.dataset.confusioncardsAction));app.querySelector('#confusioncards-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();confusionCardsLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');if(extended)dialog?.addEventListener('close',()=>app.querySelector('#confusioncards-step').focus());app.querySelector('#confusioncards-finish')?.addEventListener('click',()=>{finishInlineQuest(dialog);if(!extended)app.querySelector('#confusioncards-status').focus({preventScroll:true});});app.querySelector('#confusioncards-back').onclick=()=>show('observatory');
 }
 function foldChoiceLab(kind){
  const key={fold:'foldChoiceFoldHistory',compare:'foldChoiceCompareHistory',test:'foldChoiceTestHistory'}[kind],id=`observatory-foldchoice-${kind}`,title={fold:'三組を順に確かめる',compare:'二つの方法を比べる',test:'選んだ方法を別の組で試す'}[kind],goal={fold:'方法Aを3組すべてで検証する',compare:'方法Bを3組で検証し、Aと比べて選ぶ',test:'両方法を検証して選び、別のテスト組を確かめる'}[kind],history=state[key]??[],p=replayFoldChoice(kind,history),methods=kind==='fold'?['A']:kind==='compare'?['B']:['A','B'],complete=methods.every(m=>p.recorded[m].length===3);
  const rows=m=>`<section><h3>方法 ${m}</h3><div class="actions">${[1,2,3].map(n=>`<button data-foldchoice-action="fold:${m}:${n}" ${p.recorded[m].includes(n)||p.locked||p.done?'disabled':''}>${n}組を検証</button>`).join('')}</div><p>${[1,2,3].map(n=>`${n}組：${p.recorded[m].includes(n)?`${foldScores[m][n-1]}／3正解`:'未検証'}`).join('、')}。</p>${p.recorded[m].length===3?`<p>合計 ${foldScores[m].reduce((a,b)=>a+b,0)}／9。3回の正解率の単純平均は ${m==='A'?'2／3':'8／9'}。</p>`:''}</section>`;
  app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('sena','使う記録を入れ替えて、予測の方法を調べよう。')}`,goal:`${goal}`,briefing:`<p>予測の作り方を決めるため、同じ組だけを使い続けず、3組を順番に使って確かめます。</p><ul><li>作り方を決める記録は1組、2組、3組に分かれ、各3件あります。</li><li>毎回1組を確かめるために残し、ほかの2組で予測を学習すると仮定します。回を変えると、学習に使う組の一部は前の回と重なります。</li><li>最後の確認用の記録3件は別に取っておきます。</li></ul><p>この練習で学習を実行する代わりに、各組で得られた例の結果を比べます。</p><p>各回で平均などを求めて用意する場合は、その回に学習する2組だけを使います。別に取っておいた確認用の組は、作り方を決めてから使います。</p><p>3組に同じ件数があるので、各組の正解率を足して3で割っても、正解した件数をすべて足して9で割っても、結果は同じです。</p>`,body:`${kind==='compare'?'<p>方法Aの3回の成績は2・3・1件正解で、合計6／9、平均2／3です。</p>':''}${methods.map(rows).join('')}${p.done?`<p>${kind==='fold'?'3組を1回ずつ検証しました。':kind==='compare'?'平均8／9のBを選びました。':'Bを選び、開発用9件で学習した模型を別のテスト3件で試すと2件正解でした。'}</p><button id="foldchoice-restart">もう一度試す</button>`:kind==='fold'&&complete?'<button data-foldchoice-action="check">結果を確かめる</button>':kind==='compare'&&complete?'<p>平均の高い方法はどちらですか？</p><div class="actions"><button data-foldchoice-action="choose:A">方法A</button><button data-foldchoice-action="choose:B">方法B</button></div>':kind==='test'&&complete&&!p.locked?'<p>検証平均の高い方法を選んで固定します。</p><div class="actions"><button data-foldchoice-action="choose:A">方法Aを選ぶ</button><button data-foldchoice-action="choose:B">方法Bを選ぶ</button></div>':kind==='test'&&p.locked&&!p.tested?'<p>方法Bを選びました。開発用9件で学習した模型を、別のテスト3件で一度確かめます。</p><button data-foldchoice-action="test">テスト組を試す</button>':kind==='test'&&p.tested?'<p>別のテスト組では3件中2件正解でした。この結果は方法の選び直しに使いません。</p><button data-foldchoice-action="check">結果を確かめる</button>':''}${p.done?'':'<button data-foldchoice-action="reset">最初から</button>'}<p id="foldchoice-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'検証組と学習組を確かめましょう。'}</p>${warning()}<p><button id="foldchoice-back">天文台へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"foldchoice-success",title:`${title}`,lesson:"交差検証ではデータを分け、訓練に使う組と評価する組を入れ替えます。設定の比較に使った評価と、選んだ設定の最終評価を分けると、結果を過大評価しにくくなります。",body:`<p>${goal}ことができました。</p>${dialogue('sena','記録の使い方を確かめてくれてありがとう！')}<button id="foldchoice-finish" class="primary">結果を見る</button>`})}`:''}`});
- const first=()=>app.querySelector('[data-foldchoice-action]:not(:disabled):not([data-foldchoice-action="reset"])')??app.querySelector('#foldchoice-status');const act=action=>{const next=advanceFoldChoice(kind,history,action),v=next&&replayFoldChoice(kind,next);if(!v){const status=app.querySelector('#foldchoice-status');status.textContent='3組の検証結果と、方法を選んでからテストする順番を確かめましょう。';status.focus({preventScroll:true});return;}recordQuestProgress(id,{[key]:next},v.done);foldChoiceLab(kind);if(v.done)showAdventureModal(app.querySelector('#success-dialog'));else first().focus({preventScroll:true});};
+ const first=()=>app.querySelector('[data-foldchoice-action]:not(:disabled):not([data-foldchoice-action="reset"])')??app.querySelector('#foldchoice-status');
+ const status=app.querySelector('#foldchoice-status');
+ const compare='各組に3件あるので、A は合計 2 + 3 + 1 = 6 件、B は 3 + 2 + 3 = 8 件を当てました。どちらも9件のうちの正解数なので、8/9 の B の方が高くなります。';
+ const test='B を選んだ後、候補の比較に使っていない別の札で試しました。選んでから答えを見るので、比べるために使った3組の正解率をそのまま本番の成績にすることを避けられます。';
+ const fold='3回で検証に使う組を一つずつ替えたので、どの札も一度は検証に回りました。方法Aでは 2 + 3 + 1 = 6 件が正解で、9件中6件です。';
+ if(p.done)addInlineCompletionReview(kind==='fold'?fold:kind==='compare'?compare:test,status);
+ const act=action=>{
+  const next=advanceFoldChoice(kind,history,action),value=next&&replayFoldChoice(kind,next);
+  if(!value){
+   const missing=methods.flatMap(method=>[1,2,3].filter(n=>!p.recorded[method].includes(n)).map(n=>`${method} の ${n} 組`));
+   status.textContent=missing.length?`${missing.join('、')}の結果がありません。各組で検証してから、全体の割合を比べます。`:
+    action==='choose:A'?compare:!p.locked?'まだ採用する方法を決めていません。B を選んでから、最後の札を調べます。':
+    '別のテスト組をまだ開いていません。採用した方法をその組で試すと、最終評価を確認できます。';
+   status.focus({preventScroll:true});
+   return;
+  }
+  const advance=()=>{
+   recordQuestProgress(id,{[key]:next},value.done);foldChoiceLab(kind);
+   if(value.done)focusCompletionReview();else first().focus({preventScroll:true});
+  };
+  if(action==='choose:B'&&!value.done){
+   status.textContent='';
+   app.querySelectorAll('[data-foldchoice-action]').forEach(button=>button.disabled=true);
+   focusCompletionReview(addInlineQuestReview({reason:compare,anchor:status,label:'別の組で試す',advance}));
+  }else advance();
+ };
  app.querySelectorAll('[data-foldchoice-action]').forEach(b=>b.onclick=()=>act(b.dataset.foldchoiceAction));app.querySelector('#foldchoice-restart')?.addEventListener('click',()=>{state[key]=[];recordQuestProgress();foldChoiceLab(kind);first().focus({preventScroll:true});});app.querySelector('#foldchoice-finish')?.addEventListener('click',()=>{finishInlineQuest(app.querySelector('#success-dialog'));app.querySelector('#foldchoice-status').focus({preventScroll:true});});app.querySelector('#foldchoice-back').onclick=()=>show('observatory');
 }
 function guardianLab(kind){
