@@ -59,6 +59,7 @@ async page=>{
     return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
    let firstPicture;
+   const explanations=["点きやすさを上げると点いた6回は起こりやすくなりますが、消えた4回は起こりにくくなります","中心3なら観測との差は−2・0・2とつり合います","点いた割合が同じなので最も合う見込みはどちらも60％です"];
    for(const [i,comparisons] of trials.entries()){
     if(i===0&&await p.locator('#experiment-conditions li').count()<2)throw Error('fixed conditions are not listed');
     for(const [j,[actions,expected]] of comparisons.entries()){
@@ -89,7 +90,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("最尤推定では"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

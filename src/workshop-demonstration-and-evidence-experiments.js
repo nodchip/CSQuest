@@ -31,7 +31,7 @@ const demos = changingConditions([
         ['手間が小さい方', road[result.choice]], ['見本の道と', result.choice === example.rain ? '合う' : '違う']];
     }, [{priority: 'wet'}, {priority: 'sun'}]),
   measurement('床が乾いた日に、二つの困りごとで選ぶ道をもう一度調べます。日が当たる場合と日陰の場合を試そう。あとで壺を運んだ人にも理由を聞けます。',
-    [conditions, ['ask', '運んだ人に', {no: 'まだ聞いていない', yes: '理由を聞く'}]], ({weather, ask}) => {
+    [conditions, ['ask', '運んだ人への聞き取り', {no: 'まだ聞いていない', yes: '理由を聞く'}]], ({weather, ask}) => {
       const floor = plan(weather, 'wet').choice;
       const shade = plan(weather, 'sun').choice;
       return [['濡れた床が困るなら', road[floor]], ['日なたが困るなら', road[shade]],

@@ -29,7 +29,7 @@ const readPower=measurement('七月の灯りの帳面を使って、前日と前
   },[{previous:'day',scope:'all'},{previous:'week',scope:'all'},{previous:'week',scope:'peak'}]);
 
 const prior=measurement('見習いが同じ型の作業をまた試します。前の練習からどれくらい身についたと見ていたかと、今度の結果を手がかりに、次に頼む練習を考えよう。',
-  [['seen','練習前の見込み',{early:'ようやく練習し始めた',ready:'もう何度か練習した'}],['outcome','今回は',{right:'できた',wrong:'間違えた'}]],({seen,outcome})=>{
+  [['seen','練習前の見込み',{early:'ようやく練習し始めた',ready:'もう何度か練習した'}],['outcome','今回の結果',{right:'できた',wrong:'間違えた'}]],({seen,outcome})=>{
     const p=seen==='early'?.25:.75;
     const observedKnown=outcome==='right'?.9:.1,observedNew=outcome==='right'?.2:.8;
     const posterior=p*observedKnown/(p*observedKnown+(1-p)*observedNew);
