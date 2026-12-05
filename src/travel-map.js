@@ -6,23 +6,24 @@ import {towerGateOpen,towerGateConverged} from './tower-gate.js';
 import {forgeStationConverged} from './forge-station.js';
 import {festivalReady} from './four-regions.js?v=world-finale1';
 import {storyRegions,worldRegionProgress} from './world-progress.js?v=story-climax1';
+// Percentages are local to the mainland or island artwork at each breakpoint.
 export const travelPlaces=[
- {id:'sky',name:'空の中継塔',target:'sky',image:'sky-tower.webp',description:'雲の上で、各地からの知らせをつなぐ塔。',x:50,y:9,mx:50,my:11},
- {id:'mountain',name:'山の中継所',target:'mountain',image:'mountain-relay.webp',description:'山道の情報が集まり、知らせをつなぐ中継所。',x:28,y:23,mx:17,my:24},
- {id:'valley',name:'谷の記録所',target:'valley',image:'valley-hub.webp',description:'山を越えた谷で、荷物と届け先の記録を預かる場所。',x:65,y:25,mx:83,my:24},
- {id:'mist',name:'霧の関所',target:'mist',image:'mist-gate.webp',description:'霧の向こうから訪れる旅人と知らせを迎える関所。',x:88,y:22,mx:83,my:43},
- {id:'archive',name:'森の文庫',target:'mid-archive',image:'forest-library.webp',description:'木々に囲まれた、本と記録を大切に守る文庫。',x:13,y:43,mx:23,my:43},
- {id:'windmill',name:'風車の里',target:'mid-windmill',image:'windmill-village.webp',description:'風車が回り、道具や橋を手入れする人たちの里。',x:35,y:48,mx:50,my:33},
- {id:'forge',name:'星鉄の鍛冶街',target:'forge',image:'forge-town.webp',description:'山のふもとで星鉄を扱い、古い道具を直す街。',x:63,y:48,mx:50,my:54},
- {id:'station',name:'風待ちの駅',target:'station',image:'wind-station.webp',description:'人と荷物が集まり、風を待ちながら旅立つ駅。',x:87,y:56,mx:83,my:66},
- {id:'harbor',name:'風の港町',target:'harbor',image:'wind-harbor.webp',description:'海辺に船や飛行船が集まる、風の気持ちいい港町。',x:12,y:82,mx:16,my:88},
- {id:'workshop',name:'精霊の工房',target:'choices',image:'spirit-workshop.webp',description:'リラとノノが暮らす、森のそばの小さな工房。',x:32,y:72,mx:16,my:65},
- {id:'city',name:'灯花の街',target:'city',image:'festival-city.webp',description:'市場とギルドがにぎわい、祭りの準備が進む街。',x:54,y:85,mx:50,my:88},
- {id:'river',name:'水辺の村',target:'river',image:'river-village.webp',description:'川の向こうで、人と精霊が一緒に暮らす村。',x:80,y:84,mx:83,my:88},
- {id:'garden',name:'星読みの庭園',target:'garden',image:'four-garden.webp',description:'星と花が彩る、ナギの庭園。',x:25,y:77,mx:26,my:77},
- {id:'observatory',name:'夢見の観測所',target:'observatory',image:'four-observatory.webp',description:'雲を眺め、空の知らせを集める観測所。',x:73,y:80,mx:74,my:80},
- {id:'tailor',name:'願いをかなえる仕立て屋',target:'tailor',image:'four-tailor.webp',description:'ダリオが旅人の願いを聞く仕立て屋。',x:28,y:91,mx:28,my:91},
- {id:'guide',name:'旅人の案内所',target:'guide',image:'four-guide.webp',description:'マルタが旅人の声を聞き、道を案内する場所。',x:73,y:92,mx:74,my:93},
+ {id:'sky',name:'空の中継塔',target:'sky',image:'sky-tower.webp',description:'雲の上で、各地からの知らせをつなぐ塔。',x:50,y:12,mx:50,my:11},
+ {id:'mountain',name:'山の中継所',target:'mountain',image:'mountain-relay.webp',description:'山道の情報が集まり、知らせをつなぐ中継所。',x:36,y:26,mx:28,my:20},
+ {id:'valley',name:'谷の記録所',target:'valley',image:'valley-hub.webp',description:'山を越えた谷で、荷物と届け先の記録を預かる場所。',x:68,y:27,mx:72,my:32},
+ {id:'mist',name:'霧の関所',target:'mist',image:'mist-gate.webp',description:'霧の向こうから訪れる旅人と知らせを迎える関所。',x:88,y:23,mx:83,my:19},
+ {id:'archive',name:'森の文庫',target:'mid-archive',image:'forest-library.webp',description:'木々に囲まれた、本と記録を大切に守る文庫。',x:14,y:36,mx:19,my:31},
+ {id:'windmill',name:'風車の里',target:'mid-windmill',image:'windmill-village.webp',description:'風車が回り、道具や橋を手入れする人たちの里。',x:35,y:52,mx:48,my:42},
+ {id:'forge',name:'星鉄の鍛冶街',target:'forge',image:'forge-town.webp',description:'山のふもとで星鉄を扱い、古い道具を直す街。',x:60,y:45,mx:43,my:58},
+ {id:'station',name:'風待ちの駅',target:'station',image:'wind-station.webp',description:'人と荷物が集まり、風を待ちながら旅立つ駅。',x:87,y:56,mx:79,my:56},
+ {id:'harbor',name:'風の港町',target:'harbor',image:'wind-harbor.webp',description:'海辺に船や飛行船が集まる、風の気持ちいい港町。',x:13,y:75,mx:17,my:81},
+ {id:'workshop',name:'精霊の工房',target:'choices',image:'spirit-workshop.webp',description:'リラとノノが暮らす、森のそばの小さな工房。',x:21,y:58,mx:17,my:61},
+ {id:'city',name:'灯花の街',target:'city',image:'festival-city.webp',description:'市場とギルドがにぎわい、祭りの準備が進む街。',x:49,y:79,mx:49,my:85},
+ {id:'river',name:'水辺の村',target:'river',image:'river-village.webp',description:'川の向こうで、人と精霊が一緒に暮らす村。',x:75,y:79,mx:80,my:80},
+ {id:'garden',name:'星読みの庭園',target:'garden',image:'four-garden.webp',description:'星と花が彩る、ナギの庭園。',x:27,y:34,mx:29,my:30},
+ {id:'observatory',name:'夢見の観測所',target:'observatory',image:'four-observatory.webp',description:'雲を眺め、空の知らせを集める観測所。',x:72,y:38,mx:71,my:39},
+ {id:'tailor',name:'願いをかなえる仕立て屋',target:'tailor',image:'four-tailor.webp',description:'ダリオが旅人の願いを聞く仕立て屋。',x:31,y:65,mx:32,my:59},
+ {id:'guide',name:'旅人の案内所',target:'guide',image:'four-guide.webp',description:'マルタが旅人の声を聞き、道を案内する場所。',x:71,y:67,mx:62,my:75},
 ];
 export const travelIds=travelPlaces.map(p=>p.id);
 // Old saves may have unlocked a place without having visited it. Preserve the

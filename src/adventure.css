@@ -116,7 +116,6 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 #fs-status{position:sticky;bottom:.5rem;z-index:2;background:#fffdf4;border:1px solid #78978c;border-radius:.45rem;padding:.55rem .7rem}#fs-status:focus{outline:3px solid #a75f0b;outline-offset:2px}
 main:has(.travel-scene) { max-inline-size: 72rem; }
 .travel-scene {
-  --travel-height: clamp(22rem, 61svh, 32rem);
   padding: clamp(.6rem, 2vw, 1.1rem);
   margin-block: .5rem;
 }
@@ -127,28 +126,43 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 .travel-toolbar { justify-content: space-between; margin-block-end: .3rem; }
 .travel-toolbar button { width: auto; padding: .28rem .5rem; }
 .travel-toolbar span { font-weight: 700; }
+.travel-frame {
+  --terrain-depth: .5625;
+  --island-width: .5;
+  --map-depth: var(--terrain-depth);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1 / var(--map-depth);
+  margin-inline: auto;
+  border: 2px solid #729377;
+  border-radius: .65rem;
+  box-sizing: content-box;
+  inline-size: calc(100% - 4px);
+}
+.travel-frame.is-expanded { --map-depth: calc(var(--terrain-depth) * (1 + var(--island-width))); }
 .travel-window {
-  block-size: var(--travel-height); overflow: auto; border: 2px solid #729377;
-  border-radius: .65rem; overscroll-behavior: contain; box-sizing: border-box;
+  position: absolute; inset: 0; overflow: auto;
+  border-radius: .5rem; overscroll-behavior-inline: contain;
 }
 .travel-window:focus-visible { outline: 3px solid #a75f0b; outline-offset: 2px; }
-.travel-map {
-  position: relative; inline-size: 100%; block-size: 100%;
-  background: #cfe3c5 url('../data/art/travel-terrain.webp') center/100% 100% no-repeat;
+.travel-map { inline-size: calc(var(--travel-zoom, 1) * 100cqi); background: #187bae; }
+.travel-terrain { position: relative; aspect-ratio: 1 / var(--terrain-depth); }
+.travel-terrain.is-island { inline-size: calc(100% * var(--island-width)); margin-inline: auto; }
+.travel-terrain picture { position: absolute; inset: 0; pointer-events: none; }
+.travel-scene .travel-terrain picture img {
+  inline-size: 100%; block-size: 100%; max-block-size: none; object-fit: contain; border-radius: 0;
 }
-.travel-map.is-expanded {
-  background-color: #1671a9; background-size: 100% 70%; background-position: center top;
-}
-.travel-map.is-expanded::before {
-  content: ''; position: absolute; inset: 65% 0 0;
-  background: url('../data/art/travel-island-desktop.webp') center/100% 100% no-repeat;
-  mask-image: linear-gradient(transparent,#000 22%); pointer-events: none;
+.travel-terrain.is-island picture {
+  mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent),
+              linear-gradient(transparent, #000 14% 94%, transparent);
+  mask-composite: intersect;
 }
 .travel-place {
   position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%);
   display: grid; justify-items: center; gap: .08rem; max-inline-size: 23%; width: max-content; min-block-size: 44px;
   z-index: 1; padding: .08rem .15rem; border: 0; background: transparent; text-align: center; line-height: 1.18;
 }
+.travel-terrain.is-island .travel-place { max-inline-size: 39%; }
 .travel-place:is(:hover,:focus-visible,[aria-pressed="true"]) { z-index: 2; background: transparent; }
 .travel-scene .travel-place img { width: 3.1rem; height: 2.15rem; object-fit: contain; border-radius: 0; }
 .travel-place-name {
@@ -180,12 +194,11 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 .travel-news { border-inline-start: .22rem solid #c58a2e; background: #fff6df; padding: .28rem .5rem; }
 @media (min-width: 760px) {
   .travel-layout { grid-template-columns: minmax(0, 2.5fr) minmax(14rem, 1fr); }
+  .travel-frame { max-inline-size: calc(max(22rem, 100svh - 14rem) / var(--map-depth)); }
 }
 @media (max-width: 759px) {
   main:has(.travel-scene) { padding-inline: .5rem; }
-  .travel-scene { --travel-height: clamp(19rem, 43svh, 25rem); }
-  .travel-map { background-image: url('../data/art/travel-terrain-mobile.webp'); }
-  .travel-map.is-expanded::before { background-image: url('../data/art/travel-island.webp'); }
+  .travel-frame { --terrain-depth: 1.5; --island-width: .76; }
   .travel-place { left: var(--mx); top: var(--my); max-inline-size: 30%; }
   .travel-scene .travel-place img { width: 1.55rem; height: 1.1rem; }
   .travel-place-name { font-size: .69rem; }

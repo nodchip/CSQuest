@@ -1628,19 +1628,26 @@ function travel(){
  const expanded=state.storyClimaxComplete;
  const initial=plannedDestination??current.id;
  plannedDestination=null;
+ const placePin=place=>{
+  const here=place.id===current.id,news=travelNotice(place.id,state),phase=phaseFor(place.id);
+  const fresh=newPlaces.has(place.id);
+  return `<button class="travel-place${here?' is-current':''}" style="--x:${place.x}%;--y:${place.y}%;--mx:${place.mx}%;--my:${place.my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${phase==='完了'?'✓':phase==='進行中'?'◐':'○'}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
+ };
+ const terrain=(desktop,mobile,places,island=false)=>`<div class="travel-terrain${island?' is-island':''}">
+   <picture><source media="(max-width: 759px)" srcset="./data/art/${mobile}"${artworkSize(mobile)}>
+   <img src="./data/art/${desktop}"${artworkSize(desktop)} decoding="async" alt=""></picture>${places.map(placePin).join('')}</div>`;
  app.innerHTML=`<section class="scene travel-scene">
   <h1>地図</h1>
   <div class="travel-layout">
    <div class="travel-overview">
     <div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div><button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div>
-    <div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます">
-     <div class="travel-map${expanded?' is-expanded':''}" role="group" aria-label="行ける場所">${options.map(place=>{
-      const here=place.id===current.id,news=travelNotice(place.id,state),phase=phaseFor(place.id);
-      const y=expanded&&!fourRegionIds.includes(place.id)?(place.y*.62+4):place.y;
-      const my=expanded&&!fourRegionIds.includes(place.id)?(place.my*.64+4):place.my;
-      const fresh=newPlaces.has(place.id);
-      return `<button class="travel-place${here?' is-current':''}" style="--x:${place.x}%;--y:${y}%;--mx:${place.mx}%;--my:${my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${phase==='完了'?'✓':phase==='進行中'?'◐':'○'}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
-     }).join('')}</div>
+    <div class="travel-frame${expanded?' is-expanded':''}">
+     <div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます">
+      <div class="travel-map" role="group" aria-label="行ける場所">
+       ${terrain('travel-terrain.webp','travel-terrain-mobile.webp',options.filter(place=>!fourRegionIds.includes(place.id)))}
+       ${expanded?terrain('travel-island-desktop.webp','travel-island.webp',options.filter(place=>fourRegionIds.includes(place.id)),true):''}
+      </div>
+     </div>
     </div>
     <p class="travel-legend">○ 未到達　◐ 進行中　✓ 完了　<span>✉ 新しい知らせ</span></p>
    </div>
@@ -1657,8 +1664,7 @@ function travel(){
  let zoom=1;
  function setZoom(value){
   zoom=Math.max(1,Math.min(2,value));
-  map.style.width=`${zoom*100}%`;
-  map.style.height=zoom===1?'':`${viewport.clientHeight*zoom}px`;
+  map.style.setProperty('--travel-zoom',zoom);
   app.querySelector('#travel-zoom-label').textContent=zoom===1?'地図全体':`拡大 ${Math.round(zoom*100)}%`;
   app.querySelector('#travel-zoom-out').disabled=zoom===1;
   app.querySelector('#travel-zoom-in').disabled=zoom===2;
