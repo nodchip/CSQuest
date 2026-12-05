@@ -20,7 +20,14 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const reason=p.locator('#new-reason');
+    if(await reason.isVisible()){
+     if((await reason.innerText()).length<15)throw Error('explanation missing');
+     await p.keyboard.press('Enter');
+    }
+   };
    const trial=p.locator('#archive-text-trial');
    const report=p.locator('#archive-text-trial-results');
    const quest=p.getByRole('button',{name:/題名の表記を整えて本を探す/});

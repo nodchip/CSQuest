@@ -826,6 +826,9 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 }
 .task-choice-groups legend { font-weight: 675; padding-inline: .25rem; }
 .experiment-fields .actions { margin-block: .2rem; }
+.experiment-controls { line-height: 1.5; }
+.experiment-controls :is(.experiment-actions, .experiment-fields .actions) { gap: .35rem; }
+.experiment-controls button[data-experiment-action] { padding: .35rem .55rem; overflow-wrap: anywhere; }
 .experiment-fields button[aria-pressed="true"] { border-color: #315f46; box-shadow: inset 0 0 0 1px #315f46; text-decoration: underline; }
 .task-choice-option { display: flex; align-items: center; gap: .55rem; }
 .task-choice-option input { flex: none; margin: 0; }
@@ -869,6 +872,10 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 }
 
 @media (max-width: 759px) {
+ .experiment-controls :is(.experiment-actions, .experiment-fields .actions) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr));
+ }
  .additional-quest:has(.step-activity-preview) .task-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .additional-quest:has(.step-activity-preview) .task-choices button { min-block-size: 44px; }
  .additional-quest:has(.step-activity-preview) .task-columns { gap: .25rem; }

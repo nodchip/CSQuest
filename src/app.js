@@ -12562,11 +12562,11 @@ function workshopExperimentMarkup(experiment,conditions,practiceDialog,timetable
   <fieldset><legend></legend><div class="actions">${options.map(({action,selected})=>`
    <button type="button" data-experiment-action="${action}" aria-pressed="${selected}" ${disabled?'disabled':''}></button>`).join('')}
   </div></fieldset>`).join('')}</div>`:'';
- const controlsMarkup=`<p>${prompt}</p>
+ const controlsMarkup=`<p id="new-prompt">${prompt}</p>
  ${conditions.length?`<ul id="experiment-conditions" class="task-conditions">${conditions.map(()=>'<li></li>').join('')}</ul>`:''}
  ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
- `${groupMarkup}<div class="actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!groupedActions.has(action)&&(!(practiceDialog||timetableReaders)||action==="run")).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
+ `${groupMarkup}<div class="actions experiment-actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!groupedActions.has(action)&&(!(practiceDialog||timetableReaders)||action==="run")).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
  ${practiceDialog&&!history.includes('confirm')?`<div class="actions"><button type="button" id="experiment-confirm-open" ${disabled?'disabled':''}>保存の確認を開く</button></div>
  <dialog id="experiment-confirm" aria-labelledby="experiment-confirm-title"><h1 id="experiment-confirm-title">今の内容を保存しますか？</h1>
  <p>確認を閉じても、書きかけは作業帳に残ります。</p>
@@ -12687,7 +12687,7 @@ function newQuest(){
   ${scenario.hint?'<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>':''}`;
  const task=`<div class="task-columns${visual?' has-task-visual':''}">
   ${visual?`<div class="task-visual">${visual}</div>`:''}
-  <div class="task-controls"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
+  <div class="task-controls${experiment?' experiment-controls':''}"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>
    ${choices}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':groups?'':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
    ${scenario?taskReviewMarkup(draft.length+1===q.scenarios.length):''}
    ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
@@ -12935,6 +12935,7 @@ function newQuest(){
   reviewing=true;
   status.textContent='';
   app.querySelector('#new-check').parentElement.hidden=true;
+  if(experiment&&app.querySelector('#experiment-observations'))app.querySelector('#experiment-status').hidden=true;
   for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, [data-step-choice], button[data-experiment-action], #experiment-confirm-open'))control.disabled=true;
   showTaskReview(reason?`${experiment?'観察結果。':'正解。'}${reason}`:(experiment?'観察結果を記録します。':'正解。'),()=>advance(answer));
  });
