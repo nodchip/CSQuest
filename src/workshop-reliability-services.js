@@ -2,11 +2,11 @@ import {changingConditions,measurement} from './workshop-measurements.js';
 
 const showPct = n => (100*n).toFixed(2)+'%';
 const logs={morning:[[30,2,'wick']],market:[[30,2,'wick'],[50,3,'hinge'],[20,5,'wick']]};
-const readLog=measurement('川辺で道を知らせる灯りが止まりました。朝の控えを開く場合と、夜までの控えを開く場合で、止まった回数と灯りを使えた長さを数えよう。',
- [['period','読む控え',{morning:'朝の控えだけ',market:'一日分、三つの控えを合わせる'}]],({period})=>{
+const readLog=measurement('川辺で道を知らせる灯りの点検記録が、三つの期間に分かれています。最初の記録だけ読む場合と、三つを合わせる場合で、停止回数と灯りを使えた時間を比べましょう。',
+ [['period','読む控え',{morning:'最初の期間だけ',market:'三つの期間を合わせる'}]],({period})=>{
   const entries=logs[period],on=entries.reduce((hours,[lit])=>hours+lit,0),off=entries.reduce((hours,[,dark])=>hours+dark,0);
   return [['止まった回数',entries.length],['灯っていた時間',on],['消えていた時間',off],
-   ['灯っていた時間だけで割った、停止一回あたりの時間',(on/entries.length).toFixed(1)],
+   ['停止一回あたりに灯っていた時間',(on/entries.length).toFixed(1)],
    ['記録した全時間のうち灯っていた割合',showPct(on/(on+off))]];
  },[{period:'morning'},{period:'market'}]);
 
