@@ -80,12 +80,23 @@ async page=>{
       await p.locator('#travel-list').selectOption('harbor');
       const depart=await p.locator('#travel-depart').boundingBox();
       check(firstFrame.y+firstFrame.height<=viewport.height&&depart.y+depart.height<=viewport.height,'Map or travel button is below the first screen');
+      if(viewport.width===1280){
+       const legend=await p.locator('.travel-legend').boundingBox();
+       check(legend.y+legend.height<=viewport.height,'The map legend is below the first screen');
+      }
      }
     }
     await outButton.click();
     await outButton.click();
     const offset=await window.evaluate(node=>[node.scrollLeft,node.scrollTop]);
     check(offset.every(value=>value===0)&&await outButton.isDisabled(),'Map did not reset to the overview');
+    if(mobile&&expanded){
+     await p.locator('#travel-island-shortcut').tap();
+     check(await map.locator('[data-travel-place="garden"]').evaluate(pin=>pin===document.activeElement),'The island shortcut did not focus a destination');
+     await map.locator('[data-travel-place="guide"]').tap();
+     const depart=await p.locator('#travel-depart').boundingBox();
+     check(depart.y>=0&&depart.y+depart.height<=viewport.height,'The island travel action is out of reach');
+    }
     const destination=expanded?'garden':'harbor';
     await p.locator('#travel-list').selectOption(destination);
     await p.locator('#travel-depart').click();

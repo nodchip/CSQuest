@@ -75,6 +75,7 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor,r
   async function render({append=false}={}){
     const request=++revision,words=questSearchWords(query.value);
     let notes={},searchUnavailable=false;
+    if(!append)list.replaceChildren();
     if(words.length){
       status.textContent='解説を検索しています……';
       more.hidden=true;
@@ -85,7 +86,6 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor,r
     const matches=sorted.filter(id=>(!area.value||byQuest.get(id)?.has(area.value))&&
       (!region.value||regionFor(id)===region.value)&&matchesQuestWords(`${titleFor(id)} ${notes[id]??''}`,words));
     const first=append?list.children.length:0;
-    if(!append)list.replaceChildren();
     list.append(...matches.slice(first,visible).map(buildEntry));
     const count=matches.length?`${Math.min(visible,matches.length)} / ${matches.length}件`:
       words.length||region.value?'条件に合う記録はありません。':'この分野で達成した依頼はありません。';

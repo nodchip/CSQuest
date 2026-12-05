@@ -10,7 +10,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     <h2 id="adventure-record-heading">冒険と学びの記録</h2>
     <dl class="record-totals">
       <div><dt>訪ねた土地</dt><dd>${visited.length}か所</dd></div>
-      <div><dt>本編で力を貸してくれる仲間</dt><dd>${allies} / ${storyTotal}人</dd></div>
+      <div><dt>本編の仲間</dt><dd>${allies} / ${storyTotal}人</dd></div>
       <div><dt>達成した依頼</dt><dd>${collection.done} / ${collection.total}件（${collection.percent}%）</dd></div>
     </dl>
     <p class="record-milestone"></p>

@@ -1279,6 +1279,15 @@ function travelJournal(region,entry,readyQuests){
  const companions=adventureCompanions(state);
  const [goal,count]=journal.querySelector('.travel-journal-goal').children;
  const local=journal.querySelector('.travel-journal-local'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
+ const mapShortcut=region==='workshop'?app.querySelector('#travel'):null;
+ if(mapShortcut){
+  const original=mapShortcut.parentElement,heading=original.previousElementSibling;
+  action.after(mapShortcut);
+  if(!original.children.length){
+   if(heading?.textContent==='移動')heading.remove();
+   original.remove();
+  }
+ }
  const options=journal.querySelector('[role="group"]');
  const localSuggestion=adventurePlan(state,region,reachable,readyQuests,'nono');
  let companion=state.travelCompanion??(localSuggestion.quest&&localSuggestion.advice?'nono':unlocked(state.completed)?companions.at(-1):'nono');
@@ -1324,13 +1333,22 @@ function travelJournal(region,entry,readyQuests){
   const questTitle=plan.quest?questCatalogTitle(plan.quest):null;
   advice.innerHTML=dialogue(companion,plan.advice??`『${questTitle}』を、ここで手伝えるよ。`);
   action.hidden=plan.action==='record'||(!plan.quest&&!plan.action);
+  if(mapShortcut){
+   const followsMapAdvice=plan.action==='map';
+   mapShortcut.classList.toggle('travel-journal-next',followsMapAdvice);
+   mapShortcut.classList.toggle('primary',followsMapAdvice);
+   action.classList.toggle('travel-journal-next',!followsMapAdvice);
+   if(followsMapAdvice)action.hidden=true;
+   mapShortcut.textContent=followsMapAdvice&&plan.destination?`地図で${plan.destination.name}を見る`:'地図を開く';
+   mapShortcut.onclick=()=>{plannedDestination=followsMapAdvice?plan.destination?.id??null:null;show('travel');};
+  }
   if(plan.quest){
    action.textContent=`「${questTitle}」を開く`;
    action.onclick=()=>openRegionalQuest(place,plan.quest);
   }else if(plan.action==='board'){
    action.textContent='学びの掲示板で依頼を探す';
    action.onclick=()=>{const board=entry.querySelector('.open-quest-board');board.focus();board.click();};
-  }else if(plan.action==='map'){
+  }else if(plan.action==='map'&&!mapShortcut){
    action.textContent=plan.destination?`地図で${plan.destination.name}を見る`:'地図を開く';
    action.onclick=()=>{plannedDestination=plan.destination?.id??null;show('travel');};
   }
@@ -1687,7 +1705,7 @@ function travel(){
   <h1>地図</h1>
   <div class="travel-layout">
    <div class="travel-overview">
-    <div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div><button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div>
+    <div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div>${expanded?'<button id="travel-island-shortcut" aria-controls="travel-window">島を見る</button>':''}<button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div>
     <div class="travel-frame${expanded?' is-expanded':''}">
      <div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます">
       <div class="travel-map" role="group" aria-label="行ける場所">
@@ -1699,7 +1717,7 @@ function travel(){
       </div>
      </div>
     </div>
-    <p class="travel-legend">○ 未到達　◐ 進行中　✓ 地域のお手伝い済み　★ 全依頼達成　<span>✉ 新しい知らせ</span></p>
+    <p class="travel-legend"><span>○ 未到達</span><span>◐ 進行中</span><span>✓ 地域のお手伝い済み</span><span>★ 全依頼達成</span><span class="travel-legend-news">✉ 新しい知らせ</span></p>
    </div>
    <aside class="travel-sidebar" aria-label="土地を選ぶ">
     <label for="travel-list">土地一覧</label>
@@ -1737,6 +1755,11 @@ function travel(){
  }
  app.querySelector('#travel-zoom-out').onclick=()=>setZoom(zoom-.5);
  app.querySelector('#travel-zoom-in').onclick=()=>setZoom(zoom+.5);
+ app.querySelector('#travel-island-shortcut')?.addEventListener('click',()=>{
+  const island=map.querySelector('[data-travel-place="garden"]');
+  island.focus({preventScroll:true});
+  island.scrollIntoView({block:'center',inline:'nearest'});
+ });
  app.querySelector('#back').onclick=()=>show(from);
  list.onchange=()=>selectPlace(list.value);
  map.querySelectorAll('[data-travel-place]').forEach(button=>button.onclick=()=>selectPlace(button.dataset.travelPlace,true));
@@ -11435,7 +11458,18 @@ function fourResult(){
  app.innerHTML=questResultLayout({title:`${q.title}：達成`,art:`${endingImage}`,body:`${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<button id="four-back" class="primary">${fourRegions[q.region].name}へ戻る</button>`});
  app.querySelector('#four-back').onclick=()=>show(q.region);
 }
-function fourFestival(){app.innerHTML=`<section class="scene"><img src="./data/art/festival-city.webp" width="1440" height="810" decoding="async" alt="灯りの飾られた広場"><h1>四つの土地の小さな祭り</h1>${dialogue('nagi','庭から花と灯りを届けたよ。')}${dialogue('sena','空の知らせも集まったわ。')}${dialogue('dario','贈り物も、みんなの願いを聞きながら仕立てたんだ。')}${dialogue('marta','道しるべがあるから、旅人も迷わず来られたわね。')}${dialogue('nono','いろんな場所のみんなと一緒に、お祝いできてうれしいね！')}<p>灯りの下で笑い声が広がります。新しい知らせを胸に、冒険はこれからも続きます。</p>${warning()}<button id="four-back" class="primary">旅に戻る</button></section>`;app.querySelector('#four-back').onclick=()=>show(state.fourFestivalFrom??'garden');}
+function fourFestival(){
+ app.innerHTML=questResultLayout({title:'四つの土地の小さな祭り',className:'four-festival-story',
+  art:'<img src="./data/art/festival-city.webp" width="1440" height="810" decoding="async" alt="灯りの飾られた広場">',
+  body:`${dialogue('nagi','庭から花と灯りを届けたよ。')}
+   ${dialogue('sena','空の知らせも集まったわ。')}
+   ${dialogue('dario','贈り物も、みんなの願いを聞きながら仕立てたんだ。')}
+   ${dialogue('marta','道しるべがあるから、旅人も迷わず来られたわね。')}
+   ${dialogue('nono','いろんな場所のみんなと一緒に、お祝いできてうれしいね！')}
+   <p>灯りの下で笑い声が広がります。新しい知らせを胸に、冒険はこれからも続きます。</p>${warning()}
+   <button id="four-back" class="primary">旅に戻る</button>`});
+ app.querySelector('#four-back').onclick=()=>show(state.fourFestivalFrom??'garden');
+}
 
 const newRegionNames={sky:'空の中継塔',mist:'霧の関所',workshop:'精霊の工房',archive:'森の文庫',mountain:'山の中継所',windmill:'風車の里',valley:'谷の記録所',forge:'星鉄の鍛冶街',station:'風待ちの駅',river:'水辺の村',city:'灯花の街',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所',tailor:'願いをかなえる仕立て屋'};
 const newRegionTargets={workshop:'choices',archive:'mid-archive',windmill:'mid-windmill'};

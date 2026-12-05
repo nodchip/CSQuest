@@ -45,8 +45,10 @@ async page=>{
   await p.locator('.travel-journal-record').click();
   const record=p.locator('.adventure-record');
   await record.locator('.learning-notes > summary').click();
+  await record.locator('#learning-notes-area:not([disabled])').waitFor();
   await record.locator('#learning-notes-region').selectOption('harbor');
   await record.locator('#learning-notes-query').fill('コールバック');
+  await record.locator('.learning-notes-status',{hasText:'1 / 1件'}).waitFor();
   const note=record.locator('.learning-notes-list summary').filter({hasText:'港の掲示板に荷物の重さと船の動きを載せる'});
   await note.click();
   await record.locator('.learning-note-content').filter({hasText:'コールバック'}).waitFor();

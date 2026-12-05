@@ -167,8 +167,9 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
   position: absolute; inset-block-start: 0; inset-inline-end: 0;
   padding-inline: .17rem; border-radius: .2rem; background: #315f46; color: white; font-size: .6rem; font-weight: 700;
 }
-.travel-place-news, .travel-legend span { color: #65420e; background: #fff0bf; border-radius: .18rem; }
-.travel-legend { margin: .25rem 0 0; font-size: .82rem; }
+.travel-place-news, .travel-legend-news { color: #65420e; background: #fff0bf; border-radius: .18rem; }
+.travel-legend { display:flex; gap:.1rem .65rem; flex-wrap:wrap; max-inline-size:none; margin:.25rem 0 0; font-size:.82rem; }
+#travel-island-shortcut { display:none; }
 .travel-sidebar { display: grid; gap: .35rem; }
 .travel-sidebar label { margin: 0; font-weight: 700; }
 .travel-sidebar select { min-inline-size: 0; max-inline-size: 100%; }
@@ -187,6 +188,9 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
   .travel-layout { grid-template-columns: minmax(0, 2.5fr) minmax(14rem, 1fr); }
   .travel-frame { max-inline-size: calc(max(22rem, 100svh - 14rem) / var(--map-depth)); }
 }
+@media (min-width: 1000px) {
+  .travel-frame { max-inline-size:calc(max(22rem,100svh - 15.75rem) / var(--map-depth)); }
+}
 @media (max-width: 759px) {
   main:has(.travel-scene) { padding-inline: .5rem; }
   .travel-frame { --map-depth: calc(1080 / 720); }
@@ -195,6 +199,8 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
   .travel-scene .travel-place img { width: 1.55rem; height: 1.1rem; }
   .travel-place-name { font-size: .69rem; }
   .travel-scene .travel-detail-image { block-size: 3rem; }
+  #travel-island-shortcut { display:inline-block; }
+  .travel-toolbar { flex-wrap:wrap; }
 }
 
 .stone-work{display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:.8rem;border:2px solid #8b9d6b;border-radius:.7rem;background:#f6f3de}.stone-preview{display:grid;place-items:center;flex:none;width:4rem;height:4rem;border-radius:50%;font-size:2.7rem;line-height:1;color:#233d2b;background:#e0e4d1;border:2px solid #69816e}.stone-red{background:#a6272e;color:#fff}.stone-blue{background:#24619b;color:#fff}
@@ -1062,6 +1068,10 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 .completion-memento .speech { gap:.5rem; margin-block:.45rem; }
 .completion-memento .portrait { flex:0 0 2.35rem; inline-size:2.35rem; block-size:2.35rem; }
 .completion-memento .dialogue { padding:.35rem .55rem; font-size:1rem; }
+.four-festival-story .speech { gap:.5rem; margin-block:.45rem; }
+.four-festival-story .portrait { flex:0 0 2.35rem; inline-size:2.35rem; block-size:2.35rem; }
+.four-festival-story .dialogue { padding:.35rem .55rem; font-size:1rem; line-height:1.45; }
+@media (max-width:759px) { .four-festival-story .hero-visual img { max-block-size:8rem; } }
 .adventure-board nav[hidden] { display:none; }
 .record-milestone { margin-block: .4rem .75rem; }
 .record-area-quests { margin: .25rem 0; }
