@@ -453,7 +453,7 @@ import {heapCases,replayHeap} from './endgame-heap.js';
 import {localSearchCases,replayLocalSearch} from './endgame-local-search.js';
 import {rleCases,replayRle} from './endgame-rle.js';
 import {transactionCases,replayTransaction} from './endgame-transaction.js';
-import {travelPlaces,travelIds,legacyTravelIds,availableTravelPlaces,travelNotice,validTravelVisits,updateTravelUnlocks} from './travel-map.js?v=travel-unlock1';
+import {travelPlaces,travelIds,expandedTravelCoordinates,legacyTravelIds,availableTravelPlaces,travelNotice,validTravelVisits,updateTravelUnlocks} from './travel-map.js?v=travel-unlock1';
 import {forgeStationQuests,forgeStationIds,forgeStationConverged,forgeStationReplay,validForgeStationDrafts} from './forge-station.js?v=wording-world1';
 import {commands,levels,runScenarios} from './engine.js';
 import {nonoBoard,animateNono} from './nono-board.js';
@@ -1626,16 +1626,16 @@ function travel(){
  const phaseFor=id=>countFor(id)===2?'完了':visited.has(id)||countFor(id)>0?'進行中':'未到達';
  const names={workshop:'精霊の工房',observatory:'観測所',tailor:'仕立て屋',guide:'案内所',mountain:'山の中継所',sky:'空の中継塔'};
  const expanded=state.storyClimaxComplete;
+ const desktopMap=expanded?'travel-expanded.webp':'travel-terrain.webp';
+ const mobileMap=expanded?'travel-expanded-mobile.webp':'travel-terrain-mobile.webp';
  const initial=plannedDestination??current.id;
  plannedDestination=null;
  const placePin=place=>{
   const here=place.id===current.id,news=travelNotice(place.id,state),phase=phaseFor(place.id);
   const fresh=newPlaces.has(place.id);
-  return `<button class="travel-place${here?' is-current':''}" style="--x:${place.x}%;--y:${place.y}%;--mx:${place.mx}%;--my:${place.my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${phase==='完了'?'✓':phase==='進行中'?'◐':'○'}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
+  const [x,y,mx,my]=expanded?expandedTravelCoordinates[place.id]:[place.x,place.y,place.mx,place.my];
+  return `<button class="travel-place${here?' is-current':''}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${phase==='完了'?'✓':phase==='進行中'?'◐':'○'}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
  };
- const terrain=(desktop,mobile,places,island=false)=>`<div class="travel-terrain${island?' is-island':''}">
-   <picture><source media="(max-width: 759px)" srcset="./data/art/${mobile}"${artworkSize(mobile)}>
-   <img src="./data/art/${desktop}"${artworkSize(desktop)} decoding="async" alt=""></picture>${places.map(placePin).join('')}</div>`;
  app.innerHTML=`<section class="scene travel-scene">
   <h1>地図</h1>
   <div class="travel-layout">
@@ -1644,8 +1644,11 @@ function travel(){
     <div class="travel-frame${expanded?' is-expanded':''}">
      <div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます">
       <div class="travel-map" role="group" aria-label="行ける場所">
-       ${terrain('travel-terrain.webp','travel-terrain-mobile.webp',options.filter(place=>!fourRegionIds.includes(place.id)))}
-       ${expanded?terrain('travel-island-desktop.webp','travel-island.webp',options.filter(place=>fourRegionIds.includes(place.id)),true):''}
+       <div class="travel-terrain">
+        <picture><source media="(max-width: 759px)" srcset="./data/art/${mobileMap}"${artworkSize(mobileMap)}>
+         <img src="./data/art/${desktopMap}"${artworkSize(desktopMap)} decoding="async" alt="">
+        </picture>${options.map(placePin).join('')}
+       </div>
       </div>
      </div>
     </div>

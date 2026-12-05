@@ -6,7 +6,7 @@ import {towerGateOpen,towerGateConverged} from './tower-gate.js';
 import {forgeStationConverged} from './forge-station.js';
 import {festivalReady} from './four-regions.js?v=world-finale1';
 import {storyRegions,worldRegionProgress} from './world-progress.js?v=story-climax1';
-// Percentages are local to the mainland or island artwork at each breakpoint.
+// Percentage coordinates for the original mainland artwork.
 export const travelPlaces=[
  {id:'sky',name:'空の中継塔',target:'sky',image:'sky-tower.webp',description:'雲の上で、各地からの知らせをつなぐ塔。',x:50,y:12,mx:50,my:11},
  {id:'mountain',name:'山の中継所',target:'mountain',image:'mountain-relay.webp',description:'山道の情報が集まり、知らせをつなぐ中継所。',x:36,y:26,mx:28,my:20},
@@ -20,11 +20,30 @@ export const travelPlaces=[
  {id:'workshop',name:'精霊の工房',target:'choices',image:'spirit-workshop.webp',description:'リラとノノが暮らす、森のそばの小さな工房。',x:21,y:58,mx:17,my:61},
  {id:'city',name:'灯花の街',target:'city',image:'festival-city.webp',description:'市場とギルドがにぎわい、祭りの準備が進む街。',x:49,y:79,mx:49,my:85},
  {id:'river',name:'水辺の村',target:'river',image:'river-village.webp',description:'川の向こうで、人と精霊が一緒に暮らす村。',x:75,y:79,mx:80,my:80},
- {id:'garden',name:'星読みの庭園',target:'garden',image:'four-garden.webp',description:'星と花が彩る、ナギの庭園。',x:27,y:34,mx:29,my:30},
- {id:'observatory',name:'夢見の観測所',target:'observatory',image:'four-observatory.webp',description:'雲を眺め、空の知らせを集める観測所。',x:72,y:38,mx:71,my:39},
- {id:'tailor',name:'願いをかなえる仕立て屋',target:'tailor',image:'four-tailor.webp',description:'ダリオが旅人の願いを聞く仕立て屋。',x:31,y:65,mx:32,my:59},
- {id:'guide',name:'旅人の案内所',target:'guide',image:'four-guide.webp',description:'マルタが旅人の声を聞き、道を案内する場所。',x:71,y:67,mx:62,my:75},
+ {id:'garden',name:'星読みの庭園',target:'garden',image:'four-garden.webp',description:'星と花が彩る、ナギの庭園。'},
+ {id:'observatory',name:'夢見の観測所',target:'observatory',image:'four-observatory.webp',description:'雲を眺め、空の知らせを集める観測所。'},
+ {id:'tailor',name:'願いをかなえる仕立て屋',target:'tailor',image:'four-tailor.webp',description:'ダリオが旅人の願いを聞く仕立て屋。'},
+ {id:'guide',name:'旅人の案内所',target:'guide',image:'four-guide.webp',description:'マルタが旅人の声を聞き、道を案内する場所。'},
 ];
+// [desktop x, desktop y, mobile x, mobile y] as percentages of the expanded art.
+export const expandedTravelCoordinates={
+ sky:[55,9,56,5],
+ mountain:[43,17,32,10],
+ valley:[72,22,70,18],
+ mist:[88,16,83,10],
+ archive:[15,22,17,16],
+ windmill:[37,32,51,24],
+ forge:[62,31,40,31],
+ station:[86,32,77,30],
+ harbor:[15,42,23,41],
+ workshop:[21,32,16,29],
+ city:[48,47,47,44],
+ river:[81,45,82,45],
+ garden:[31,70,31,65],
+ observatory:[69,70,69,68],
+ tailor:[34,82,33,78],
+ guide:[65,84,60,85],
+};
 export const travelIds=travelPlaces.map(p=>p.id);
 // Old saves may have unlocked a place without having visited it. Preserve the
 // former rules once during migration, without marking those places visited.

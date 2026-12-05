@@ -29,6 +29,23 @@
 
 タイトルの背景を優先して読み込み、人物や地図のサムネイルには遅延読み込みを指定した。画像の寸法をあらかじめ渡し、画像が表示される前から領域を確保する。
 
+## 拡張地図の画像
+
+2026-12-05 に CS Quest の既存の大陸・島の画像を参照し、組み込みの画像生成ツールで端末ごとに1枚の地図を制作した。出力の寸法を変えずに WebP へ変換した。
+
+| 表示 | 配信画像 | 参照画像 |
+| --- | --- | --- |
+| PC | [travel-expanded.webp](../data/art/travel-expanded.webp)（1374 × 1145） | `travel-terrain.webp`、`travel-island.webp` |
+| モバイル | [travel-expanded-mobile.webp](../data/art/travel-expanded-mobile.webp)（793 × 1983） | `travel-terrain-mobile.webp`、`travel-island.webp` |
+
+- PC 用の入力
+
+  > Create the production artwork for a single continuous expanded adventure world map, desktop landscape canvas close to 6:5. First reference is the upper mainland to preserve in style and geographical arrangement. Second reference is the offshore island shape/style to integrate. Use the first reference composition across the top roughly 64%: distant snow-tipped mountain range near upper center, low forest covering left hills, open grassy plains centrally, fog on the northeastern far right slope, a winding blue river right-of-center going through a waterfall and emptying into the southern sea. Transform its lower edge into a fully painted irregular southern rocky shoreline across the entire canvas, including the right corner, with cove at far left. Image area below that is the SAME continuously textured ocean, turquoise at the coast shading gently to a deep varied blue. Center a complete wide green offshore island in bottom area, roughly 47% of canvas width, its land around y=73–93%; its entire irregular outline surrounded by blue water, all four sides, space for 4 UI pins in a 2x2 arrangement on grassy land. Island shape can be broader than second reference, but beach/cliff rim should be closed, with soft winding dirt paths, low trees and unbroken water. Smooth river mouth and ocean, natural foamy ripples and variation across whole width. Bright richly detailed hand-painted Japanese fantasy game map, same detail/distance as reference and seamless scale, aerial oblique with subtle perspective. No lines across canvas, no paint fading away on land, no inset map, frame, grid, letters, numbers, buildings, markers, watermark, UI. Fill every pixel art-to-edge.
+
+- モバイル用の入力
+
+  > Create the production artwork for one continuous expanded fantasy adventure world map for portrait mobile, around 2:5 aspect ratio, prefer the tallest supported aspect ratio. First reference is mainland art, second is island art. Paint the same bright detailed JRPG geographical world in a single integrated tall composition: upper ~60% is broad mainland with distant mountains and sky near top center, thick green forest upper-left, misty slopes upper-right, grassy meadows and plains across left/center and a blue winding river flowing down the right, widening into a river mouth in a sea at the south. A rocky irregular shoreline with illuminated foam connects cleanly across the whole island-facing side of the continent, even at the far right. Far left coast harbor cove, right coastal inland grass beside river. Lower ~40% is the SAME continuously painted textured ocean from the shore to all edges and a complete elongated sub-tropical green grassy island centered, about 72% of canvas width with visible sea on all sides. Island land y~68% to y~94% with sufficient grassy areas for four future pins, curving light footpaths over green terrain, cliffs and tree groves. Blue water gently blends from turquoise near coast to deep blue, varied tiny ripples, no abrupt horizontal lines or color steps, no flat fill. Bright storybook Japanese fantasy game illustration exact perspective and stylistic family as reference, top-down-oblique terrain framed edge to edge. No text, markers, buildings, UI, borders, insets, watermark, finished natural ocean and shore all the way across.
+
 ## 共有カードの画像
 
 2026-11-29 に組み込みの画像生成ツールで制作し、共有カードは1200×630のJPEG、ファビコンは64×64のPNGとして出力した。[共有カード](../data/art/csquest-social.jpg)・[ファビコン](../favicon.png)

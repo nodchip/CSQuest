@@ -31,20 +31,20 @@ async page=>{
    };
    const readLayout=()=>map.evaluate(async node=>{
     const viewport=node.closest('.travel-window');
-    const terrains=await Promise.all([...node.querySelectorAll('.travel-terrain')].map(async terrain=>{
-     const img=terrain.querySelector('picture img');
-     await img.decode();
-     const {width,height}=img.getBoundingClientRect();
-     const box=terrain.getBoundingClientRect();
-     const inside=[...terrain.querySelectorAll('[data-travel-place]')].every(pin=>{
-      const rect=pin.getBoundingClientRect();
-      return rect.x>=box.x-.5&&rect.y>=box.y-.5&&rect.right<=box.right+.5&&rect.bottom<=box.bottom+.5;
-     });
-     return {file:new URL(img.currentSrc).pathname.split('/').at(-1),width,height,inside,
-      naturalRatio:img.naturalWidth/img.naturalHeight,rendersAt:img.ownerDocument.defaultView.getComputedStyle(img).objectFit};
-    }));
-    const {width,height}=node.getBoundingClientRect();
-    return {width,height,terrains,scrollX:viewport.scrollWidth-viewport.clientWidth,scrollY:viewport.scrollHeight-viewport.clientHeight};
+    const pictures=node.querySelectorAll('picture');
+    const img=pictures[0].querySelector('img');
+    await img.decode();
+    const box=node.getBoundingClientRect();
+    const imageBox=img.getBoundingClientRect();
+    const outside=[...node.querySelectorAll('[data-travel-place]')].filter(pin=>{
+     const rect=pin.getBoundingClientRect();
+     return rect.x<box.x-.5||rect.y<box.y-.5||rect.right>box.right+.5||rect.bottom>box.bottom+.5;
+    }).map(pin=>pin.dataset.travelPlace);
+    return {width:box.width,height:box.height,count:pictures.length,
+     file:new URL(img.currentSrc).pathname.split('/').at(-1),outside,
+     naturalRatio:img.naturalWidth/img.naturalHeight,rendersAt:getComputedStyle(img).objectFit,
+     fillsMap:['x','y','width','height'].every(key=>Math.abs(imageBox[key]-box[key])<.5),
+     scrollX:viewport.scrollWidth-viewport.clientWidth,scrollY:viewport.scrollHeight-viewport.clientHeight};
    });
    for(const expanded of [false,true]){
     stage=expanded?'expanded':'mainland';
@@ -57,8 +57,7 @@ async page=>{
     await map.waitFor();
     const ids=await map.locator('[data-travel-place]').evaluateAll(pins=>pins.map(pin=>pin.dataset.travelPlace));
     check(ids.length===(expanded?16:12),`Unexpected destinations: ${ids.join(', ')}`);
-    const files=[mobile?'travel-terrain-mobile.webp':'travel-terrain.webp'];
-    if(expanded)files.push(mobile?'travel-island.webp':'travel-island-desktop.webp');
+    const file=`travel-${expanded?'expanded':'terrain'}${mobile?'-mobile':''}.webp`;
     const firstFrame=await frame.boundingBox();
     let base;
     for(const zoom of [1,1.5,2]){
@@ -66,14 +65,11 @@ async page=>{
      if(zoom>1)await inButton.click();
      const layout=await readLayout();
      base??=layout;
-     check(layout.terrains.length===files.length,'Unexpected number of terrain panels');
+     check(layout.count===1&&layout.fillsMap,'The complete map must be one full-width image');
+     check(layout.file===file,`Wrong responsive artwork: ${layout.file}`);
      check(Math.abs(layout.width-base.width*zoom)<1&&Math.abs(layout.height-base.height*zoom)<1,'Zoom scales the two axes differently');
-     for(const [index,tile] of layout.terrains.entries()){
-      check(tile.file===files[index],`Wrong responsive artwork: ${tile.file}`);
-      check(Math.abs(tile.width/tile.height-tile.naturalRatio)<.004&&tile.rendersAt==='contain',`Artwork stretches: ${tile.file}`);
-      check(Math.abs(tile.width-base.terrains[index].width*zoom)<1&&Math.abs(tile.height-base.terrains[index].height*zoom)<1,'Terrain zoom differs from map zoom');
-      check(tile.inside,`A pin extends beyond ${tile.file}`);
-     }
+     check(Math.abs(layout.width/layout.height-layout.naturalRatio)<.004&&layout.rendersAt==='contain',`Artwork stretches: ${layout.file}`);
+     check(!layout.outside.length,`Pins extend beyond the art: ${layout.outside.join(', ')}`);
      check(zoom===1?(layout.scrollX===0&&layout.scrollY<=1):(layout.scrollX>0&&layout.scrollY>0),'Unexpected map scrolling');
      for(const id of ids){
       const pin=map.locator(`[data-travel-place="${id}"]`);

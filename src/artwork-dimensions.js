@@ -1528,6 +1528,8 @@ const dimensions = {
   "toma-pose-v2.webp": "633 950",
   "travel-archive.webp": "480 320",
   "travel-city.webp": "480 320",
+  "travel-expanded-mobile.webp": "793 1983",
+  "travel-expanded.webp": "1374 1145",
   "travel-forge.webp": "480 320",
   "travel-garden.webp": "480 320",
   "travel-guide.webp": "480 320",

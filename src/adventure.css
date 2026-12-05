@@ -127,9 +127,7 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 .travel-toolbar button { width: auto; padding: .28rem .5rem; }
 .travel-toolbar span { font-weight: 700; }
 .travel-frame {
-  --terrain-depth: .5625;
-  --island-width: .5;
-  --map-depth: var(--terrain-depth);
+  --map-depth: calc(810 / 1440);
   position: relative;
   container-type: inline-size;
   aspect-ratio: 1 / var(--map-depth);
@@ -139,30 +137,23 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
   box-sizing: content-box;
   inline-size: calc(100% - 4px);
 }
-.travel-frame.is-expanded { --map-depth: calc(var(--terrain-depth) * (1 + var(--island-width))); }
+.travel-frame.is-expanded { --map-depth: calc(1145 / 1374); }
 .travel-window {
   position: absolute; inset: 0; overflow: auto;
   border-radius: .5rem; overscroll-behavior-inline: contain;
 }
 .travel-window:focus-visible { outline: 3px solid #a75f0b; outline-offset: 2px; }
-.travel-map { inline-size: calc(var(--travel-zoom, 1) * 100cqi); background: #187bae; }
-.travel-terrain { position: relative; aspect-ratio: 1 / var(--terrain-depth); }
-.travel-terrain.is-island { inline-size: calc(100% * var(--island-width)); margin-inline: auto; }
+.travel-map { inline-size: calc(var(--travel-zoom, 1) * 100cqi); }
+.travel-terrain { position: relative; aspect-ratio: 1 / var(--map-depth); }
 .travel-terrain picture { position: absolute; inset: 0; pointer-events: none; }
 .travel-scene .travel-terrain picture img {
   inline-size: 100%; block-size: 100%; max-block-size: none; object-fit: contain; border-radius: 0;
-}
-.travel-terrain.is-island picture {
-  mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent),
-              linear-gradient(transparent, #000 14% 94%, transparent);
-  mask-composite: intersect;
 }
 .travel-place {
   position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%);
   display: grid; justify-items: center; gap: .08rem; max-inline-size: 23%; width: max-content; min-block-size: 44px;
   z-index: 1; padding: .08rem .15rem; border: 0; background: transparent; text-align: center; line-height: 1.18;
 }
-.travel-terrain.is-island .travel-place { max-inline-size: 39%; }
 .travel-place:is(:hover,:focus-visible,[aria-pressed="true"]) { z-index: 2; background: transparent; }
 .travel-scene .travel-place img { width: 3.1rem; height: 2.15rem; object-fit: contain; border-radius: 0; }
 .travel-place-name {
@@ -198,7 +189,8 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 }
 @media (max-width: 759px) {
   main:has(.travel-scene) { padding-inline: .5rem; }
-  .travel-frame { --terrain-depth: 1.5; --island-width: .76; }
+  .travel-frame { --map-depth: calc(1080 / 720); }
+  .travel-frame.is-expanded { --map-depth: calc(1983 / 793); }
   .travel-place { left: var(--mx); top: var(--my); max-inline-size: 30%; }
   .travel-scene .travel-place img { width: 1.55rem; height: 1.1rem; }
   .travel-place-name { font-size: .69rem; }
