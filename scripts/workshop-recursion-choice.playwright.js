@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [213,390,1200,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:width===390?844:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   try{
@@ -23,7 +23,7 @@ async page=>{
     if(!await quest.count())await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
     if(!await quest.isVisible())await click('.quest-nav-practice > summary');
    };
-   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
+   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#open-result','#return','#back'])await click(selector);
    await open();await quest.click();
    await answer([2]);
    if(!(await p.locator('#new-status').innerText()).includes('内側'))throw Error('same-input explanation missing');
