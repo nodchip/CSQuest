@@ -1125,6 +1125,18 @@ function openRegionalQuest(region,id){
 function regionalRecommendations(region){
  return region==='workshop'?['forest','branch','loop']:(worldRegionQuests[region]??[]).slice(0,2);
 }
+function nextRegionalQuest(definition){
+ if(definition.id==='world-finale')return;
+ const {id,region}=definition,groups=availableQuestGroups(region,allQuestGroups(state)[region]??[]);
+ const available=groups.flatMap(group=>group.available);
+ const isNext=quest=>quest!==id&&!state.completed.includes(quest)&&(quest!=='workshop-opening'||!state.executed);
+ const recommended=regionalRecommendations(region).find(quest=>available.includes(quest)&&isNext(quest));
+ const localGroup=groups.find(group=>group.quests.includes(id));
+ const sameGroup=localGroup?.available.find(isNext);
+ return regionalRecommendations(region).includes(id)||id==='workshop-opening'
+  ?recommended??sameGroup??available.find(isNext)
+  :sameGroup??recommended??available.find(isNext);
+}
 function displayQuestReturn(definition){
  questReturn.hidden=!definition;
  if(!definition)return;
@@ -1140,19 +1152,20 @@ function displayQuestReturn(definition){
 }
 app.addEventListener('adventure-modal-open',event=>{
  const dialog=event.target;
- if(dialog.id!=='success-dialog'||dialog.querySelector('.next-quest'))return;
+ if(dialog.id!=='success-dialog')return;
  const definition=questAtView(state.place,state);
  if(!definition)return;
  const finish=dialog.querySelector('.actions .primary');
  if(!finish)return;
+ if(['scenarios','four-regions'].includes(definition.activity))finish.focus();
+ if(dialog.querySelector('.next-quest'))return;
  const region=travelPlaces.find(place=>place.id===definition.region);
- const available=availableQuestGroups(region.id,allQuestGroups(state)[region.id]).flatMap(group=>group.available);
- const next=regionalRecommendations(region.id).find(id=>id!==definition.id&&!state.completed.includes(id)&&available.includes(id));
+ const next=nextRegionalQuest(definition);
  if(!next)return;
  const button=document.createElement('button');
  button.type='button';
  button.className='next-quest';
- button.textContent='次のおすすめ依頼へ進む';
+ button.textContent='次の未達成依頼へ進む';
  const title=document.createElement('span');
  title.textContent=questCatalogTitle(next);
  button.append(title);
@@ -1403,17 +1416,18 @@ function questResultLayout({title,body,art='',className=''}) {
  let shortcuts='';
  if(definition&&definition.id!=='world-finale'){
   const region=definition.region;
-  const groups=allQuestGroups(state)[region]??[];
-  const available=availableQuestGroups(region,groups).flatMap(group=>group.available);
-  const next=regionalRecommendations(region).find(id=>id!==definition.id&&!state.completed.includes(id)&&available.includes(id));
+  const next=nextRegionalQuest(definition);
   const ready=worldRegionProgress(state.completed)[region]===2;
-  if(next)shortcuts+=`<button class="primary" data-result-next="${next}">次の依頼へ進む<span>${questCatalogTitle(next)}</span></button>`;
+  if(next){
+   body=body.replaceAll(' class="primary"','');
+   shortcuts+=`<button class="primary" data-result-next="${next}">次の依頼へ進む<span>${questCatalogTitle(next)}</span></button>`;
+  }
   if(ready){
    if(body.includes('id="travel"'))body=body.replace('旅先を選ぶ</button>','地図を開く</button>');
    else shortcuts+='<button data-result-map>地図を開く</button>';
   }
  }
- return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}${body}</div></section>`;
+ return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}</div></section>`;
 }
 app.addEventListener('click',event=>{
  const button=event.target.closest('[data-result-next],[data-result-map]');
@@ -11321,6 +11335,7 @@ function fourQuest(){
   });
  });
  app.querySelector('#four-undo').onclick=()=>{state.fourDrafts[id]=draft.slice(0,-1);state.fourSelections[id]=[];if(gate&&state.gardenGateTrials)state.gardenGateTrials=state.gardenGateTrials.map((trials,scene)=>scene<draft.length-1?trials:[]);recordQuestProgress();fourQuest();app.querySelector('#four-status').focus({preventScroll:true});};app.querySelector('#four-back').onclick=()=>show(q.region);
+ bindQuestKeys(app.querySelector('.additional-quest'));
  if(done)bindTaskCompletion('four-result',scenario.reason);
 }
 function fourResult(){
@@ -12750,6 +12765,39 @@ function taskColumnsMarkup(visual,controls,controlsClass=''){
  </div>`;
 }
 
+function bindQuestKeys(panel){
+ const choiceSelector='[data-new-choice], [data-four-choice], [data-group-choice]';
+ const choices=[...panel.querySelectorAll(choiceSelector)].slice(0,9);
+ const advance='#new-next, #new-check, #four-check, #open-result';
+ choices.forEach((choice,index)=>choice.setAttribute('aria-keyshortcuts',String(index+1)));
+ panel.querySelectorAll(advance).forEach(button=>button.setAttribute('aria-keyshortcuts','Enter'));
+ if(choices.length>1){
+  const guide=document.createElement('p');
+  guide.className='quest-keys-note';
+  guide.textContent=`キー操作：1〜${choices.length}で選択、Enterで進む`;
+  panel.querySelector('.task-secondary').before(guide);
+ }
+ panel.onkeydown=event=>{
+  const target=event.target;
+  if(event.defaultPrevented||event.repeat||event.isComposing||event.keyCode===229||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey
+   ||document.querySelector('dialog[open]')||target.isContentEditable
+   ||target.closest('textarea, select, input:not([data-group-choice]), [role="textbox"]'))return;
+  const isChoice=target.matches(choiceSelector);
+  let button;
+  if(/^[1-9]$/.test(event.key)){
+   if(target.closest('button, a, summary')&&!isChoice)return;
+   button=choices[Number(event.key)-1];
+  }else if(event.key==='Enter'){
+   if(target.closest('button, a, summary')&&!isChoice)return;
+   button=[...panel.querySelectorAll(advance)].find(control=>!control.closest('[hidden]')&&!control.disabled);
+  }
+  if(!button||button.disabled||button.closest('[hidden]'))return;
+  event.preventDefault();
+  button.click();
+  if(event.key!=='Enter'&&button.isConnected)button.focus({preventScroll:true});
+ };
+}
+
 function taskCompletionMarkup(){
  return '<section class="task-review"><h4>目標を達成しました！</h4><p id="task-completion-reason"></p><button id="open-result" class="primary" aria-describedby="task-completion-reason">達成の場面を見る</button></section>';
 }
@@ -13158,6 +13206,7 @@ function newQuest(completedVisual){
  };
  app.querySelector('#new-undo').onclick=()=>{state.newDrafts[id]=draft.slice(0,-1);state.newSelections[id]=[];if(state.workshopExperiments?.[id])state.workshopExperiments[id]=state.workshopExperiments[id].slice(0,Math.max(0,draft.length-1));recordQuestProgress();newQuest();app.querySelector('#new-step').focus();};
  app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);
+ bindQuestKeys(app.querySelector('.additional-quest'));
  if(done)bindTaskCompletion('new-result',scenario.reason);
 }
 function newResult(){

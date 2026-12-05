@@ -961,6 +961,8 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 }
 .task-secondary { margin-block-start: .5rem; font-size: .88rem; }
 .task-secondary button { padding: .3rem .6rem; min-block-size: 44px; }
+.quest-keys-note { display: none; font-size: .8rem; color: #456651; }
+@media (hover: hover) and (pointer: fine) { .quest-keys-note { display: block; } }
 .step-board .step-cell-answer {
  inline-size: 100%; block-size: 100%; padding: 0; border: 1px solid #547a5e;
  border-radius: .38rem; background: #eef7e9; font-size: .94rem; font-weight: 700;
