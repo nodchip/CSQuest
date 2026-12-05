@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -43,6 +43,7 @@ async page=>{
     [[["orders:front","run"],"一件あたりの平均 1"],[["orders:every","run"],"一件あたりの平均 4.5"]],
     [[["missing:0","run"],"一件あたりの平均 4.5"],[["missing:8","run"],"一件あたりの平均 5.375"],[["missing:16","run"],"一件あたりの平均 6.25"]]
    ];
+   const explanations=["12番は先頭なので一冊で済みます","全件が先頭なら毎回一冊なので平均も一冊です","棚にある本だけなら一件平均4.5冊です"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions)await act(action);
@@ -56,7 +57,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("平均は探す対象の確率分布が決め"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

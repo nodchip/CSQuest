@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -43,6 +43,7 @@ async page=>{
     [[["left"],"小さい「1」"],[["right","left","left","right","left","right","left","right"],"「8」の札を中央の列に置きました"]],
     [[["task:find","size:4","run"],"調べた札の枚数 3"],[["size:8","run"],"調べた札の枚数 4"],[["task:sort","run"],"調べた組の数 15"],[["size:4","run"],"調べた組の数 7"]]
    ];
+   const explanations=["片方が混ざったままだと、その組の最小の札が先頭に来ているとは限りません","両方の組が小さい順なら、まだ取っていない札のうち最小のものは、どちらかの組の手前にあります","整列済みの棚なら、真ん中との大小から目的の札がない側を除けます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions)await act(action);
@@ -56,7 +57,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("合わせる操作も含めて費用を考えます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
