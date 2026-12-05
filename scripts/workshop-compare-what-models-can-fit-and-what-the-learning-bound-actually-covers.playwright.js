@@ -59,6 +59,7 @@ async page=>{
     return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
    let firstPicture;
+   const explanations=["目印より右を赤にすると左だけを赤にする並びは作れず、2か所では4通りのうち3通りです","1割以上を間違う規則が20枚すべてに当たる上限は、0.9を20回掛けて約12％です","以前の地区の札なら印の位置から8枚とも合いますが、右寄りに書く地区では仕切りの右へ移る札があり、2枚間違います"];
    for(const [i,comparisons] of trials.entries()){
     if(i===1&&await p.locator('#experiment-conditions li').count()<2)throw Error('fixed conditions are not listed');
     for(const [j,[actions,expected]] of comparisons.entries()){
@@ -89,7 +90,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("VC次元は"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
