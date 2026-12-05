@@ -907,10 +907,21 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
 .regional-visual h2 { margin-block: .55rem .25rem; }
 
 main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1.35rem,4vw,2rem); }
-main:has(.additional-quest) > .speech { display: flex; gap: .55rem; margin-block: .3rem; }
-main:has(.additional-quest) > .speech .portrait { flex: 0 0 2.6rem; inline-size: 2.6rem; block-size: 2.6rem; }
-main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 0; font-size: 1rem; line-height: 1.45; }
 .additional-quest { padding: clamp(.65rem,2vw,1.1rem); margin-block: .45rem; }
+.new-quest-context { line-height: 1.5; overflow-wrap: anywhere; }
+.new-quest-context :is(h2,h3,h4,p,ol,details) { margin-block: .25rem .4rem; }
+.new-quest-context h2 { font-size: 1.1rem; }
+.new-quest-context .speech { gap: .45rem; margin-block: .45rem; }
+.new-quest-context .portrait { flex: 0 0 2.35rem; inline-size: 2.35rem; block-size: 2.35rem; }
+.new-quest-context .dialogue { padding: .35rem .55rem; font-size: .95rem; }
+.new-quest-progress { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.new-quest-progress h3 { font-size: .95rem; }
+.new-quest-progress progress { flex: 1; min-inline-size: 5rem; max-inline-size: 13rem; accent-color: #315f46; }
+.new-quest-conditions { background: #f0f5e9; border: 1px solid #becbb2; border-radius: .55rem; padding: .35rem .6rem; margin-block: .55rem; }
+.new-quest-conditions ul { margin-block: 0 .2rem; }
+.task-order-guide { font-size: .875rem; }
+.additional-quest .task-controls { line-height: 1.5; }
+.additional-quest #new-check { min-block-size: 44px; padding-block: .35rem; }
 .additional-quest > h2, .task-controls > :is(h3,p,details) { margin-block: .3rem .55rem; }
 .task-columns { display: grid; gap: .7rem; align-items: start; }
 .task-visual,.task-controls { min-inline-size: 0; }
@@ -974,6 +985,12 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 .quest-board-results li:has(.quest-board-row) { padding: 0; }
 
 @media (min-width: 760px) {
+ main:has(.additional-quest) { max-inline-size: 70rem; }
+ .additional-quest .task-columns.has-task-visual { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+ .additional-quest .task-visual { max-block-size: min(64dvh, 34rem); }
+ .additional-quest .task-choice-groups fieldset:has(.task-choice-option:nth-of-type(4)) {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: .55rem;
+ }
  .regional-hub > .regional-visual { grid-column: 1; grid-row: 2; }
  .regional-visual > img { max-block-size: min(39svh,19rem); }
  .task-columns.has-task-visual { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }

@@ -119,7 +119,7 @@ async page=>{
    if(!(await p.locator('#success-dialog').innerText()).includes('コールバック'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
-   if(await p.locator('.task-controls #open-result').count()!==1||await p.locator('.task-visual').count())throw Error('completed non-visual scene has the wrong layout');
+   if(await p.locator('.task-controls #open-result').count()!==1||await p.locator('.task-visual progress').getAttribute('value')!=='6')throw Error('completion did not preserve the scene context');
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-harbor-board-tools.webp"]');
    await art.evaluate(img=>img.decode());

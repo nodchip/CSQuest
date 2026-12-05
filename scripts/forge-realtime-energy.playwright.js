@@ -21,7 +21,10 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    if(await p.locator('#new-next').isVisible())await click('#new-next');
+   };
    const trial=()=>click('#forge-realtime-energy-trial');
    const report=p.locator('#forge-realtime-energy-trial-results');
    const quest=p.getByRole('button',{name:/刻限を守って灯り炉を動かす/});

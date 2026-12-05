@@ -1361,9 +1361,10 @@ function introduction(){
 function questLearning(text){
   return `<section><h3>情報科学とのつながり</h3><p>${text}</p></section>`;
 }
-function questActivityLayout({id=questAtView(state?.place,state)?.id,title,speech,goal,briefing='',body,after='',scene=false,before='',panelClass=''}){
+function questActivityLayout({id=questAtView(state?.place,state)?.id,title,speech='',goal,briefing='',body,after='',scene=false,before='',panelClass='',showGoal=true}){
  const definition=getQuestDefinition(id);
- return `${scene?'<section class="scene">':''}${before}<h1>${definition?.title??title}</h1>${speech}<section class="panel${panelClass?" "+panelClass:""}"${id?` data-quest-id="${id}"`:''}><${scene?'h3':'h2'}>目標：${goal??definition.goal}</${scene?'h3':'h2'}>${briefing?`<section><${scene?'h4':'h3'}>作業の前提</${scene?'h4':'h3'}>${briefing}</section>`:''}${body}${after}</section>${scene?'</section>':''}`;
+ const goalHeading=showGoal?`<${scene?'h3':'h2'}>目標：${goal??definition.goal}</${scene?'h3':'h2'}>`:'';
+ return `${scene?'<section class="scene">':''}${before}<h1>${definition?.title??title}</h1>${speech}<section class="panel${panelClass?" "+panelClass:""}"${id?` data-quest-id="${id}"`:''}>${goalHeading}${briefing?`<section><${scene?'h4':'h3'}>作業の前提</${scene?'h4':'h3'}>${briefing}</section>`:''}${body}${after}</section>${scene?'</section>':''}`;
 }
 function questSuccessDialog({id=questAtView(state?.place,state)?.id,headingId,descriptionId,title,lesson,body}){
  return `<dialog id="success-dialog" class="story-success" aria-labelledby="${headingId}"${descriptionId?` aria-describedby="${descriptionId}"`:''}><h2 id="${headingId}">依頼達成<span class="success-detail">${title??getQuestDefinition(id).title}</span></h2>${lesson?questLearning(lesson):''}${body}</dialog>`;
@@ -12679,19 +12680,19 @@ function workshopExperimentMarkup(experiment,conditions,practiceDialog,timetable
  const {prompt,controls,history,pending,picture,disclosure,swipe,done}=experiment;
  const groups=practiceDialog||timetableReaders?undefined:experiment.groups;
  const disabled=history.length>=workshopExperimentLimit;
- const visual=`${!timetableReaders&&experiment.readings.length?'<dl id="experiment-readings"></dl>':''}${picture?'<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas></figure>':''}`;
+ const visual=`${conditions.length?`<section class="new-quest-conditions"><h4>この場面の条件</h4><ul id="experiment-conditions" class="task-conditions">${conditions.map(()=>'<li></li>').join('')}</ul></section>`:''}
+ ${!timetableReaders&&experiment.readings.length?'<dl id="experiment-readings"></dl>':''}${picture?'<figure id="experiment-picture"><figcaption></figcaption><canvas class="garden-projection-example" aria-hidden="true"></canvas></figure>':''}`;
  const groupedActions=new Set(groups?.flatMap(({options})=>options.map(({action})=>action)));
  const groupMarkup=groups?`<div class="task-choice-groups experiment-fields">${groups.map(({options})=>`
   <fieldset><legend></legend><div class="actions">${options.map(({action,selected})=>`
    <button type="button" data-experiment-action="${action}" aria-pressed="${selected}" ${disabled?'disabled':''}></button>`).join('')}
   </div></fieldset>`).join('')}</div>`:'';
  const controlsMarkup=`<p id="new-prompt">${prompt}</p>
- ${conditions.length?`<ul id="experiment-conditions" class="task-conditions">${conditions.map(()=>'<li></li>').join('')}</ul>`:''}
  ${timetableReaders?'<div id="experiment-timetable"></div>':''}
  ${picture?.listen?'<button type="button" id="experiment-listen">音量を抑えて試聴する</button><p role="status" id="experiment-listen-status"></p>':''}
  ${swipe?'<div class="garden-output-example workshop-swipe-card" id="experiment-swipe"><strong></strong><p></p></div>':''}
  ${disclosure?`<details ${disclosure.open?'open':''}><summary data-experiment-action="${disclosure.action}" ${disabled?'aria-disabled="true"':''}>${controls[disclosure.action]}</summary><p>${disclosure.text}</p></details>`:
- `${groupMarkup}<div class="actions experiment-actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!groupedActions.has(action)&&(!(practiceDialog||timetableReaders)||action==="run")).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
+ `${groupMarkup}<div class="actions experiment-actions" role="group" aria-label="作業">${Object.entries(controls).filter(([action])=>!groupedActions.has(action)&&(!(practiceDialog||timetableReaders)||action==="run")).map(([action,label])=>`<button type="button" data-experiment-action="${action}"${action==='run'&&!done?' class="primary"':''} ${disabled?'disabled':''}>${label}</button>`).join('')}</div>`}
  ${practiceDialog&&!history.includes('confirm')?`<div class="actions"><button type="button" id="experiment-confirm-open" ${disabled?'disabled':''}>保存の確認を開く</button></div>
  <dialog id="experiment-confirm" aria-labelledby="experiment-confirm-title"><h1 id="experiment-confirm-title">今の内容を保存しますか？</h1>
  <p>確認を閉じても、書きかけは作業帳に残ります。</p>
@@ -12825,12 +12826,20 @@ function newQuest(completedVisual){
  const bench=experiment?workshopExperimentMarkup(experiment,experimentConditions,practiceDialog,timetableReaders):null;
  const picture=experiment?'':newActivity(id,scenario,selected,index,done)+fourActivity(id,{...scenario,choices:choiceLabels},selected);
  const plotInVisual=picture&&!reference&&operationTrial?.draw;
- const visual=bench?bench.visual+(hasBenchmark?'<div id="experiment-benchmark-plot"></div>':''):
-  (reference?'<div id="new-reference"></div>':'')+picture+(plotInVisual?'<div id="new-trial-plot"></div>':'');
+ const context=`<div class="new-quest-context">
+  <h2>目標：${q.goal}</h2>
+  <div class="new-quest-progress"><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${index+1} / ${q.scenarios.length}`}</h3>
+   <progress max="${q.scenarios.length}" value="${draft.length}" aria-label="終えた場面"></progress></div>
+  ${index===0&&!done?dialogue(q.person,q.intro):`<details><summary>依頼の話を読み返す</summary>${dialogue(q.person,q.intro)}</details>`}
+  ${q.briefing&&!experiment?`<details${index===0&&!done?' open':''}><summary>作業の前提</summary><p id="new-briefing"></p></details>`:''}
+  ${!done&&!experiment&&scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}
+  ${!done&&!experiment&&scenario.conditions?.length?`<section class="new-quest-conditions"><h4>この場面の条件</h4><ul class="task-conditions">${scenario.conditions.map(()=>'<li></li>').join('')}</ul></section>`:''}
+ </div>`;
+ const visual=context+(bench?bench.visual+(hasBenchmark?'<div id="experiment-benchmark-plot"></div>':''):
+  (reference?'<div id="new-reference"></div>':'')+picture+(plotInVisual?'<div id="new-trial-plot"></div>':''));
  const choices=done?'':bench?bench.controls:`
-  ${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}
   <p id="new-prompt"></p>
-  ${scenario.conditions?.length?`<ul class="task-conditions">${scenario.conditions.map(()=>'<li></li>').join('')}</ul>`:''}
+  ${scenario.mode==='sequence'?'<p class="task-order-guide">作業を行う順に選びます。</p>':''}
   ${id==='workshop-steps'?'<div class="actions"><button id="step-preview">お願いの動きを見る</button></div><p id="step-preview-status" role="status"></p>':''}
   ${groups?groupedChoicesMarkup(groups,selected):
    `<div class="actions task-choices">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>`}
@@ -12839,12 +12848,12 @@ function newQuest(completedVisual){
   </div>
   ${scenario.hint?'<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>':''}`;
  const trialFeedback=!done&&trialName?`<div id="${trialResults}">${reference?'<div id="new-trial-feedback"></div>':''}</div>`:'';
- const task=taskColumnsMarkup(visual,`<h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${index+1} / ${q.scenarios.length}`}</h3>
-   ${done?taskCompletionMarkup()+experimentObservationsMarkup(experiment):`${choices}<p id="new-status" role="status" tabindex="-1">${groups||experiment?'':id==='workshop-steps'?'盤面のマスからも選べます。':scenario.mode==='sequence'?'作業を行う順番に選びます。':'当てはまるものを選びます。'}</p>
+ const task=taskColumnsMarkup(visual,`
+   ${done?taskCompletionMarkup()+experimentObservationsMarkup(experiment):`${choices}<p id="new-status" role="status" tabindex="-1">${id==='workshop-steps'?'盤面のマスからも選べます。':''}</p>
    ${taskReviewMarkup(index+1===q.scenarios.length)}${trialFeedback}`}
    ${warning()}<div class="actions task-secondary"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div>
   `,experiment?'experiment-controls':'');
- app.innerHTML=questActivityLayout({id,speech:dialogue(q.person,q.intro),goal:q.goal,briefing:q.briefing&&!experiment?'<p id="new-briefing"></p>':'',body:task,panelClass:'additional-quest',after:done?questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`}):''});
+ app.innerHTML=questActivityLayout({id,showGoal:false,body:task,panelClass:'additional-quest',after:done?questSuccessDialog({id,headingId:'new-success',lesson:q.lesson,body:`${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`}):''});
  const briefing=app.querySelector('#new-briefing');
  if(briefing)briefing.textContent=q.briefing;
  if(reference&&!experiment)operationTrial.draw(app.querySelector('#new-reference'),reference);
@@ -12915,6 +12924,7 @@ function newQuest(completedVisual){
   });
  }
  if(experiment){
+  app.querySelectorAll('#experiment-conditions li').forEach((item,index)=>{item.textContent=experimentConditions[index];});
   if(experiment.picture){
    const {width,height,pixels,caption,readPixels,listen,render}=experiment.picture;
    const figure=app.querySelector('#experiment-picture');
@@ -12991,7 +13001,6 @@ function newQuest(completedVisual){
    const next=app.querySelector(`[data-experiment-action="${focusAction}"]`);
    (next?.disabled||next?.getAttribute('aria-disabled')==='true'?app.querySelector('#experiment-reset'):next)?.focus({preventScroll:true});
   };
-  app.querySelectorAll('#experiment-conditions li').forEach((item,index)=>{item.textContent=experimentConditions[index];});
   app.querySelectorAll('.experiment-fields fieldset').forEach((field,index)=>{
    const {label,options}=experiment.groups[index];
    field.querySelector('legend').textContent=label;
