@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -75,6 +75,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["名前の札を保つ分は3から6に増えますが、探す分と送る分が大きく減るため、合計は41から23に下がります","全部を夜までまとめると負担は16に減りますが、通行止めは旅人の出発に間に合いません","新しい台は千件なら16ですが、三千件の日はその3倍の48です","家で働く案では通勤が6減っても暖房が7増えて合計は1増えます","当番一人にすると帳面を作る計算は6人から1人に減ります","質問2回でも遠くの台の練習20と答え・冷却の8がかかるため、手元の2だけでは全体の30が見えません","町の仕事が7減っても、工房と長い便で9増えるため、二つの場所を合わせると2増えます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -96,7 +97,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

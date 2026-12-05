@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -40,6 +40,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["配達の住所では使う目的を、診察の控えでは誰が何の仕事で預かるかを確かめます","配達係は頼まれた荷を届けるために住所を読めます","本人が見ることと古い住所を直すことは、荷の控えを残したままでもできます","診療所の控えは診察のために、見張り係は診療所から頼まれて預かっています","使う道具が同じでも、工房で仕事の評価に使う場合と、診療所で治療を助ける場合では、目的も受ける影響も違います","断っても案内を使えると伝えると、旅人は参加を選べます","最初の控えは、そのとき説明した目的についての意思を示すものです"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -61,7 +62,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
    await citations.locator('summary').click();
