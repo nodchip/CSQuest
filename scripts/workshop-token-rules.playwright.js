@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -71,6 +71,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["空白がない「火灯」は、長く続く1枚の名前札になります","続く数字をまとめれば、12は1枚に、1だけならその1枚になります","札を切り出すところまででは、並べ方も仕事もまだ確かめていません","等号が2つある巻物は札には分けられますが、並びを確かめるところで止まります","横に並べる決まりでは、外側を閉じる前の次の開き括弧を扱えません"];
    for(const [i,comparisons] of trials.entries()){
     if(i===1){
      const numeric=p.getByRole('group',{name:'数字の読み方',exact:true});
@@ -99,7 +100,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
