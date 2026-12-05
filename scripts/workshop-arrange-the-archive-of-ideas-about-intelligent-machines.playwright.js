@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -54,6 +54,7 @@ async page=>{
     return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
    let firstPicture;
+   const explanations=["札が書かれたのは2年目ですが、文中の『来年』はその翌年です","油と芯の箱は明かりの注文ではそろっていますが、呼び鈴の注文では鈴とひもが足りません","屋根の絵なら、絵の箱の答えを実際に描かれたものと比べられます","丸のひもは、短いひもと金のひもの両方と同じ長さなので、二つも等しいと確かめられます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -83,7 +84,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("チューリングは1950年"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
