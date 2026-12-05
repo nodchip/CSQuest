@@ -46,6 +46,7 @@ async page=>{
     [[["method:count","line:second"],"作業した回数 2"],[["method:ready"],"作業した回数 1"],[["line:first"],"作業した回数 0"]],
     [[["draw:2"],"2回目 「0」の札"],[["draw:4"],"4回目 札がない"]]
    ];
+   const explanations=["作業室の黒板に1を足すと2が3になります","東は2つに2さじずつで4さじ、西はまだ点けないので0さじです","2つと決めれば並びに関わらず2回作業をします","2回目に引いた0は、札が出たということです"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions)await act(action);
@@ -62,7 +63,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes('反復子'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

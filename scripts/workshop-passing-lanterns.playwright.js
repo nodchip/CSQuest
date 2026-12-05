@@ -47,6 +47,7 @@ async page=>{
     [[["mode:direct","stop:early"],"机の黒板に書いてある数字 11"],[["mode:forward"],"机の黒板に書いてある数字 10"],[["stop:finish"],"机の黒板に書いてある数字 12、書き戻し 行った"]],
     [[["place:guest","task:double"],"受け取った数字 6"],[["task:note"],"この手順は借りられない"],[["place:local"],"工房の帳面 3"]]
    ];
+   const explanations=["直接書くと、2回目は最初の答えの11に2を足すので、机の黒板は13になります","机の黒板を11に変えると、机を見る人には11が見えます","使うたびに動かすと1と2を使うので合計は3です","直接書くと、止めた時点で机の黒板は11です","隣の職人も3個を2倍にして6を得られますが、リラの帳面には書き込めません"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions)await act(action);
@@ -63,6 +64,10 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
    const lesson=await p.locator('#success-dialog').innerText();
    for(const term of ['値渡し','参照渡し','値結果渡し','名前呼び','必要呼び'])if(!lesson.includes(term))throw Error(term+' missing from lesson');

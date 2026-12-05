@@ -17,7 +17,7 @@ const search=measurement('青い灯りを持つ係を探します。一人でも
   },[{scope:'any'},{scope:'all'}]);
 
 const badge=measurement('アオだけが入れる仕事場に、目印の札を作ります。二人に札を渡すか一人ずつ決めて、門が誰を通すか確かめてね。',
-  [['a','アオに札を',{no:'渡さない',yes:'渡す'}],['b','ビオに札を',{no:'渡さない',yes:'渡す'}]],
+  [['a','アオへの札',{no:'渡さない',yes:'渡す'}],['b','ビオへの札',{no:'渡さない',yes:'渡す'}]],
   ({a,b})=>{
     const result=predicateMask(Number(a==='yes')+2*Number(b==='yes'));
     return [['門を通れる精霊',names(spirits.filter((spirit,i)=>[result.a,result.b][i]))],
