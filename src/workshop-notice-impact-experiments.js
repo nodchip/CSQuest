@@ -88,7 +88,7 @@ const tokens=changingConditions([
         noticeFields[notice].includes(field)?noticeFields.token.includes(field)?blue:gold:dark),6,'青は受け取りに使う情報、金色は広場で別に読める情報。',22)),
   measurement('受け取り札をなくした人、掲示で番号を見た別の人、声でも呼んでほしい人が来ます。番号だけで渡す場合と、窓口の係が控えと照らす場合で、誰が受け取れるか試します。',
     [['arrival','窓口へ来た人',{lost:'札をなくした本人',other:'番号を見た別の人',spoken:'声でも呼んでほしい本人'}],
-      ['check','書物を渡す前に',{number:'掲示の番号だけ見る',staff:'担当が本人の控えを確認する'}],
+      ['check','引き渡し前の確認',{number:'掲示の番号だけ見る',staff:'担当が本人の控えを確認する'}],
       ['cue','窓口の案内',{written:'文字の札だけ',both:'文字に加えて番号を声で呼ぶ'}]],settings=>{
       const {canFind,reissued,handed,correct}=canTransfer(settings);
       return [['窓口の案内',canFind?'受け取れた':'受け取れなかった'],

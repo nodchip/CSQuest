@@ -36,7 +36,7 @@ const invite={none:'その場で試してもらう',agreed:'試すことと記�
 const grip=changingConditions([
   measurement('門を使う人に、どんなときに困るか教えてもらい、取っ手の試作も手伝ってもらいたいそうです。いつ声をかけ、何を一緒に決めるかで、工房に届く話がどう変わるか確かめましょう。',[
     ['visit','使う人に声をかける時期',preview],
-    ['invite','試す前に',invite],
+    ['invite','試作前の相談',invite],
   ],({visit,invite})=>{
     const agreed=invite==='agreed'&&visit!=='builder';
     return [['話を聞けた場面',visit==='builder'?'工房での下見だけ':visit==='final'?'出来上がった戸を使うところ':'実際に通る場所、試作、手直し後の三つ'],
