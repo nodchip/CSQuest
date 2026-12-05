@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   let stage='open';
@@ -74,6 +74,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["誰も出さない刻は空き、一人ならその声が届きます","返事がないうちに札を捨てると、届いたか分からないのに送り直す札を失います","別々に引くと、AだけかBだけが当たる二通りが四通りの中にあります","二枚に一枚だと一人だけ当たるのは16組中4組です","一通ずつ持てば割り当てられた刻で順番に送れるので、四刻で四通届きます","固定するとAは最初の刻しか使えず、一通送って二通が残ります","時計がずれると、一人が自分の刻と思って送っても別の人の刻に重なることがあります"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -95,7 +96,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');

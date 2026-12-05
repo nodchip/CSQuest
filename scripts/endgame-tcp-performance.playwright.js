@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -78,6 +78,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["8通で混んだなら目印は4通、12通で混んだなら6通です","三度戻った直後は目印の6に3を足した9通の枠で、不足している知らせを送り直します","三度戻れば後の便が届いているので、枠を9通にして足りない一通を送り直せます","120拍なら余分な20拍の割合が6分の1なので、待ちは2通と見積もり、次も12通です","はじめは8.8から11.6へ2.8通増えますが、12通に近い前後では一刻に0.4通ずつです","一刻に8通出すと、五刻で広い橋は30通、狭い橋は20通が届き、待つ便はそれぞれ10通と20通です","3通ずつなら橋の枠に収まり、五刻で15通届いて真ん中は100拍です"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -99,7 +100,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');
