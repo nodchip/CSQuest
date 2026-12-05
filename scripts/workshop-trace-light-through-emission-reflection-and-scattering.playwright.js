@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -61,6 +61,7 @@ async page=>{
     return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
    let firstPicture;
+   const explanations=["何もなければ8が真っすぐ届き、壁を置くと壁で向きを変えた4、霧なら粒で向きを変えた2が届きます","灯を強くしたり弱くしたりしなくても、板を斜めにすると一目盛りに入る光は2から1になります","狭い範囲から光を当てる間は、一目盛りあたり1のまま、板を三目盛りにすると合計は3になります"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -88,7 +89,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("光は出た場所から"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
