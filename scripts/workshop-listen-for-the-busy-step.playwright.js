@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["仕上げと数合わせは同じ7拍ですが、返事を待つ時間が2拍から6拍に増えます",null,"3拍おきでは7拍目の次が10拍目なので、8拍目の数合わせを見落とします","仕上げを半分にすると3拍減って10拍で終わり、返事を2拍で受けると4拍減って9拍で終わります"];
    for(const [i,comparisons] of trials.entries()){
     if(comparisons===null){
      stage='measure two stages on the device';
@@ -84,7 +85,9 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
-    await p.locator('#new-reason').waitFor();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
     await p.keyboard.press('Enter');
    }
    await p.locator('#success-dialog[open]').waitFor();

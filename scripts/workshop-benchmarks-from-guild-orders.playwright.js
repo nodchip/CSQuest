@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["小さな品が9件の日は甲が15拍、乙が38拍で甲が早く、大きな品が9件の日は甲が55拍、乙が22拍で乙が早くなります","同じ品を探せば、品の違いで時間が変わるのを避けられます",null,"探し方だけを比べる時計は4拍を示し、支度から引き渡しまでを比べる時計は20拍を示します"];
    for(const [i,comparisons] of trials.entries()){
     if(comparisons===null){
      stage='measure on the current device';
@@ -84,7 +85,9 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
-    await p.locator('#new-reason').waitFor();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
     await p.keyboard.press('Enter');
    }
    await p.locator('#success-dialog[open]').waitFor();
