@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -45,6 +45,7 @@ async page=>{
     [[["order:fixed","run"],"後回しの修理 まだ待っている"],[["order:aging","run"],"後回しの修理 完了、待っている急ぎ 1件"]],
     [[["choice:finish","cost:1","run"],"急ぎが終わる時刻 4、全体が終わる時刻 4"],[["choice:interrupt","run"],"急ぎが終わる時刻 3、全体が終わる時刻 6"],[["cost:2","run"],"急ぎが終わる時刻 4、全体が終わる時刻 8"],[["cost:3","run"],"急ぎが終わる時刻 5、全体が終わる時刻 10"]]
    ];
+   const explanations=["一件ずつなら1拍の鈴もランプと鍵が終わるまで待ち、6拍目で終わります","一拍ずつ渡すと、まだ長い仕事が残っていても、先に待っていた別の仕事に炉が回ります","急ぎを毎回選ぶと、修理の前に新しい札が入り続けて修理は終わりません","長い仕事を続けると急ぎは4拍目で終わります"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -63,7 +64,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("スケジューラー"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

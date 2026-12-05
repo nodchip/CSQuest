@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["1つだけなら、この桁が1で次へは送りません","011、101、110は2つが点き、111は3つが点くので送ります","前の桁だけ点く001では1個分しかありません","同じ桁と次の桁では必要な答えが違い、片方だけ合っても足し算は直りません"];
    for(const [i,comparisons] of trials.entries()){
     if(i===3){
      if(await p.locator('.experiment-fields fieldset').count()!==5)throw Error('missing experiment groups');
@@ -69,7 +70,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

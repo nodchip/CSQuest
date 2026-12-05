@@ -110,7 +110,7 @@ function interruptReadings({choice,cost}) {
 
 const orderField = ['order','炉を渡す順',policy];
 const priorityField = ['order','順の決め方',priority];
-const switchField = ['choice','急ぎが届いたら',switching];
+const switchField = ['choice','急ぎが届いたときの進め方',switching];
 const costField = ['cost','道具を交換する時間',{'1':'一拍','2':'二拍','3':'三拍'}];
 const compareSchedule = [{order:'fcfs'},{order:'rr'}];
 const comparePriority = [{order:'fixed'},{order:'aging'}];

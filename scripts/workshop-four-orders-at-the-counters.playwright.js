@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -45,6 +45,7 @@ async page=>{
     [[["accept:wait","run"],"二件を預かっている時間 0"],[["accept:soon","run"],"二件を預かっている時間 3"]],
     [[["layout:single","work:3","run"],"白 24拍"],[["layout:stages","run"],"白 15拍"],[["work:5","run"],"白 23拍"]]
    ];
+   const explanations=["一人だと次の注文は前の注文が終わるまで待つので、白は16拍です","全部を一人に渡すと、ほかの係が空いていても最後まで16拍です","青を1で受け付ければ注文札は先に預かれますが、加工するのは赤が済んだ4からです","一人が全部を行うと、1件が済むまで次を読めず、短い日でも4件で24拍です"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -63,7 +64,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("パイプライン"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
