@@ -18,7 +18,7 @@ const reportGrade = rows => accuracy(rows) + ' / ' + rows.length + '枚';
 const strokes = ['strokes', '試験札の線', {normal: '元のまま', thin: '薄い線が消えるようにする'}];
 const handwriting = changingConditions([
   measurement('工房の道具は3・5・8の札で練習しました。別の書き手の試験札を読ませる場合と、先にその試験札と答えを控えておく場合を比べよう。',
-    [['test', '試験前に答えを', {unseen: '控えない', copied: '試験札と一緒に控える'}]], ({test}) => {
+    [['test', '試験前の答えの扱い', {unseen: '控えない', copied: '試験札と一緒に控える'}]], ({test}) => {
       const rows = gradeCards(false);
       const assessed = test === 'copied' ? rows.map(row => ({...row, guess: row.label})) : rows;
       return [['試験で読めた札', reportGrade(assessed)], ['この成績で確かめられること',
@@ -32,7 +32,7 @@ const handwriting = changingConditions([
     }, [{strokes: 'normal', digit: 3}, {strokes: 'thin', digit: 3},
       {strokes: 'thin', digit: 5}, {strokes: 'thin', digit: 8}]),
   measurement('札の数字で荷の行き先を決めます。道具の読みどおり送る場合と、係が元の控えと照らして行き先を直す場合を比べよう。',
-    [['review', '荷を出す前に', {auto: '道具が読んだ数字で送る', hand: '係が札を一枚ずつ控えと照らす'}]], ({review}) => {
+    [['review', '荷を出す前の確認', {auto: '道具が読んだ数字で送る', hand: '係が札を一枚ずつ控えと照らす'}]], ({review}) => {
       const rows = gradeCards(true);
       const checked = review === 'hand';
       const errors = rows.length - accuracy(rows);
