@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -45,6 +45,7 @@ async page=>{
     [[["order:ahead","run"],"古い返事が届いた先 次の仕事"],[["order:after","run"],"古い返事が届いた先 前の仕事"]],
     [[["inspect","quiesce","reset","retry"],"返事が来ません"],[["inspect","report"],"状態を受付に知らせました"],[["case:removed","inspect","report"],"状態を受付に知らせました"]]
    ];
+   const explanations=["西の運搬台は読取りを終えていたので、用意された答えを受け取れます","札のたびに品を出すと、最初の7番が済んでいた場合に同じ品を二度出します","古い返事が届く前に箱を次へ渡すと、次の仕事がその返事を受け取ります","東の台は準備し直しても応答がなく、南の台は作業台から外れています"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -63,7 +64,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("再試行する回数を決めます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

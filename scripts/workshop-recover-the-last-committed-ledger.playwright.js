@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -45,6 +45,7 @@ async page=>{
     [[["mode:journal","clear:keep","run"],"残った記録 元の棚にある新版、済んだ変更の控え"],[["clear:remove","run"],"空けた棚の数 1"],[["mode:append","clear:keep","run"],"残った記録 新しく書き足した正本、前の版"],[["clear:remove","run"],"残った記録 新しく書き足した正本、空けた棚の数 1"]],
     [[["source:halt","backup:none","run"],"戻せた台帳 変更後"],[["source:lost","run"],"戻せた台帳 戻せない"],[["backup:copy","run"],"戻せた台帳 変更前の控え"]]
    ];
+   const explanations=["空き表だけを書いて止まると、使用中の棚を巻物が指していません","本文だけ書いて止まったときは、まだ場所がそろわずしおりは前の版です","元の場所では変更後の本文を使い、済んだ変更の控えを別に残せます","作業が止まっただけなら、確定の記録から新しい台帳を戻せます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -63,7 +64,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("チェックポイントなどから確かな版"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
