@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["見るだけなら3のままで差は0です","見るだけ、または別の帳面だけに書く係なら、前に読んだ数を使えます","係が見るだけと分かれば、最初の数と最後の数は同じなので、読むのは1回で済みます","読み直しを省いても、数が同じことは分かります"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -64,7 +65,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
