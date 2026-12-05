@@ -1,13 +1,19 @@
 import {showAdventureModal} from './adventure-modal.js';
-import {curriculumAreas, curriculumProgress, loadQuestCurriculum} from './quest-board.js';
+import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestCurriculum} from './quest-board.js';
+import {storyQuestAreas} from './story-quest-areas.js';
 
-export function openAdventureRecord(container, {opener, visited, milestones, completed, recent = [], titleFor, lessonFor}) {
+export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board adventure-record';
   dialog.setAttribute('aria-labelledby', 'adventure-record-heading');
   dialog.innerHTML = `
     <h2 id="adventure-record-heading">冒険と学びの記録</h2>
-    <p class="record-totals">訪ねた土地 ${visited.length}か所・達成した依頼 ${completed.size}件</p>
+    <dl class="record-totals">
+      <div><dt>訪ねた土地</dt><dd>${visited.length}か所</dd></div>
+      <div><dt>本編で力を貸してくれる仲間</dt><dd>${allies} / ${storyTotal}人</dd></div>
+      <div><dt>達成した依頼</dt><dd>${completed.size}件</dd></div>
+    </dl>
+    <p class="record-milestone"></p>
     <section aria-labelledby="record-recent-heading">
       <h3 id="record-recent-heading">最近達成した依頼</h3>
       ${recent.length ? '<ul class="record-recent"></ul>' : '<p>達成した依頼がここに並びます。</p>'}
@@ -18,7 +24,7 @@ export function openAdventureRecord(container, {opener, visited, milestones, com
     </details>
     <section aria-labelledby="curriculum-progress-heading">
       <h3 id="curriculum-progress-heading">CS2023 全17分野の進み具合</h3>
-      <p>関連する依頼をすべて達成した項目を数えます。</p>
+      <p>達成した依頼は、関連する分野すべてに反映します。</p>
       <p class="record-status" role="status">分野ごとの記録を読み込んでいます……</p>
       <button type="button" class="record-retry" hidden>もう一度読み込む</button>
       <ul class="curriculum-progress"></ul>
@@ -38,6 +44,7 @@ export function openAdventureRecord(container, {opener, visited, milestones, com
     dialog.querySelector('.record-recent').append(item);
   }
   const footprints = dialog.querySelector('.footprints');
+  dialog.querySelector('.record-milestone').textContent=milestones.at(-1)??'物語の節目は、冒険を進めるとここに記録されます。';
   for (const text of [...milestones, ...visited]) {
     const item = document.createElement('li');
     item.textContent = text;
@@ -64,20 +71,26 @@ export function openAdventureRecord(container, {opener, visited, milestones, com
   function loadProgress() {
     retry.hidden = true;
     status.textContent = '分野ごとの記録を読み込んでいます……';
-    loadQuestCurriculum().then(({items}) => {
+    loadQuestCurriculum().then(({items,byQuest}) => {
       if (!dialog.isConnected) return;
       const progress = curriculumProgress(items, completed);
+      const playable = new Map(byQuest);
+      for (const [id, areas] of Object.entries(storyQuestAreas)) {
+        playable.set(id, new Set([...(playable.get(id) ?? []), ...areas]));
+      }
+      const quests = curriculumQuestProgress(playable, completed);
       const started = [], waiting = [];
       for (const [area, name] of Object.entries(curriculumAreas)) {
         const {topic, outcome} = progress[area];
+        const {done,total}=quests[area];
         const row = `<li><h4>${name}</h4>
-          <label>トピック ${topic.done} / ${topic.total}
-            <progress max="${topic.total}" value="${topic.done}" aria-label="${name}のトピック"></progress>
-          </label>
-          <label>例示学習成果 ${outcome.done} / ${outcome.total}
-            <progress max="${outcome.total}" value="${outcome.done}" aria-label="${name}の例示学習成果"></progress>
-          </label></li>`;
-        (topic.done || outcome.done ? started : waiting).push(row);
+          <p class="record-area-quests">達成した依頼 <strong>${done} / ${total}</strong></p>
+          <progress max="${total}" value="${done}" aria-label="${name}の達成した依頼"></progress>
+          <details><summary>CS2023の項目別の達成数</summary>
+            <p>関連する依頼をすべて達成した項目</p>
+            <p>トピック ${topic.done} / ${topic.total}<br>例示学習成果 ${outcome.done} / ${outcome.total}</p>
+          </details></li>`;
+        (done ? started : waiting).push(row);
       }
       list.innerHTML = started.join('');
       unstarted.querySelector('ul').innerHTML = waiting.join('');

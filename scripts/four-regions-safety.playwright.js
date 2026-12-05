@@ -8,14 +8,24 @@ async page => {
    await p.goto(url);
    if(mode==='invalid'){
     await p.evaluate(key=>localStorage.setItem(key,'{broken'),key);await p.reload();await p.locator('#new').click();
+    await p.getByRole('heading',{name:'灯りが消えた工房'}).waitFor();
     report.invalid={warning:await p.locator('.notice').innerText(),saved:await p.evaluate(key=>localStorage.getItem(key),key)};
    }else if(mode==='quota'){
-    await p.locator('#new').click();report.quota={warning:await p.locator('.notice').innerText(),saved:await p.evaluate(key=>localStorage.getItem(key),key)};
+    await p.locator('#new').click();
+    await p.getByRole('heading',{name:'灯りが消えた工房'}).waitFor();
+    report.quota={warning:await p.locator('.notice').innerText(),saved:await p.evaluate(key=>localStorage.getItem(key),key)};
    }else{
-    const s=await p.evaluate(async()=>{const t=await import('./src/tower-gate.js'),f=await import('./src/forge-station.js');return {place:'garden',program:['forward','forward'],executed:true,completed:['forest','branch','river','harbor-message','archive-search','windmill-lamp','search-bfs','search-weighted','search-compare','data-record','data-filter','data-join',...t.towerGateIds,...f.forgeStationIds],bridgeOpen:true,towerGateSeen:true,forgeStationSeen:true,mapVisited:['workshop','station','garden']};});
+    const s=await p.evaluate(async()=>{
+     const {storyRegions,worldRegionQuests}=await import('./src/world-progress.js');
+     const {climaxSteps}=await import('./src/story-climax.js');
+     return {place:'garden',program:['forward','forward'],executed:true,
+      completed:[...new Set(storyRegions.flatMap(id=>worldRegionQuests[id].slice(0,2)))],
+      storyClimaxHistory:climaxSteps.map(step=>step.answer),storyClimaxComplete:true,mapVisited:['workshop','station','garden']};
+    });
     await p.evaluate(({key,s})=>localStorage.setItem(key,JSON.stringify(s)),{key,s});await p.reload();await p.locator('#continue').click();await p.locator('#travel').click();
-    await p.locator('[data-travel-place="garden"]').click();const self=await p.locator('#travel-depart').count();await p.locator('#travel-close').click();
-    await p.locator('[data-travel-place="guide"]').click();await p.locator('#travel-close').click();await p.reload();await p.locator('#continue').click();await p.locator('#back').click();
+    await p.locator('[data-travel-place="garden"]').click();const self=await p.locator('#travel-depart').count();
+    await p.locator('[data-travel-place="guide"]').click();await p.reload();await p.locator('#continue').click();await p.locator('.travel-scene #back').click();
+    await p.getByRole('heading',{name:'星読みの庭園'}).waitFor();
     report.travel={selfDepart:self,back:await p.locator('h1').innerText(),place:await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).place,key)};
    }
   }catch(e){report[mode]={error:String(e),heading:await p.locator('h1').allTextContents()};}finally{await c.close();}

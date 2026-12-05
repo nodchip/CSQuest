@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { createQuestCatalog, curriculumAreas, curriculumProgress, questBoardDetails, readQuestAreas, searchQuestCatalog } from '../src/quest-board.js';
+import { createQuestCatalog, curriculumAreas, curriculumProgress, curriculumQuestProgress, questBoardDetails, readQuestAreas, searchQuestCatalog } from '../src/quest-board.js';
 
 test('board finds the original areas in the audited curriculum', () => {
   const evidence = readFileSync(new URL('../docs/curriculum-verification.csv', import.meta.url), 'utf8');
@@ -23,6 +23,10 @@ test('curriculum progress counts every audited item and requires all its quests'
   assert.equal(Object.values(progress).reduce((sum, item)=>sum+item.outcome.done,0),1305);
   const shared = [{area:'AL', sourceId:'AL-Test:topic:cs-core:1', questIds:['branch','forest']}];
   assert.deepEqual(curriculumProgress(shared, new Set(['forest'])).AL.topic,{total:1,done:0});
+  const related = readQuestAreas('source_id,quest_ids,evidence\nAL-Test:topic:cs-core:1,branch;forest,ignored\nAL-Test:outcome:cs-core:1,forest,ignored\nHCI-Test:topic:cs-core:1,forest,ignored');
+  const quests = curriculumQuestProgress(related, new Set(['forest']));
+  assert.deepEqual(quests.AL,{total:2,done:1});
+  assert.deepEqual(quests.HCI,{total:1,done:1});
   assert.deepEqual(curriculumProgress(shared, new Set(['branch','forest'])).AL.topic,{total:1,done:1});
 });
 

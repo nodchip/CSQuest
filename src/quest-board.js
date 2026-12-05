@@ -49,6 +49,17 @@ export function curriculumProgress(items, completed) {
   return progress;
 }
 
+export function curriculumQuestProgress(byQuest, completed) {
+  const progress = Object.fromEntries(Object.keys(curriculumAreas).map(area => [area, {total: 0, done: 0}]));
+  for (const [id, areas] of byQuest) {
+    for (const area of areas) {
+      progress[area].total++;
+      if (completed.has(id)) progress[area].done++;
+    }
+  }
+  return progress;
+}
+
 export function createQuestCatalog(regions, groups, titleFor, available) {
   const entries = [];
   const ids = new Set();

@@ -499,7 +499,7 @@ if(debugGathering){
  new MutationObserver(()=>{for(const dialog of document.querySelectorAll('dialog[open]'))if(!dialog.querySelector('[data-debug-reset]')){const button=document.createElement('button');button.type='button';button.dataset.debugReset='';button.textContent=reset.textContent;button.onclick=reset.onclick;dialog.append(button);}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
 }
 let state=null,saveProtected=false,lastSaved=null,saveConflict=false;
-const travelOrigins=[...fourRegionIds,'four-result','four-festival','choices','talk','river','city','harbor','harbor-result','mid-archive','mid-windmill','mid-result','mid-bridge','mountain','mountain-result','mountain-ending','mountain-crossing','valley','valley-ending','expansion-result','sky','mist','tower-gate-result','tower-gate-ending','forge','station','forge-station-result','forge-station-ending'];
+const travelOrigins=[...fourRegionIds,'four-result','four-festival','choices','talk','opening-done','forest-done','journey-done','new-result','river','city','city-result','harbor','harbor-result','mid-archive','mid-windmill','mid-result','mid-bridge','mountain','mountain-result','mountain-ending','mountain-crossing','valley','valley-ending','expansion-result','sky','mist','tower-gate-result','tower-gate-ending','forge','station','forge-station-result','forge-station-ending'];
 const labSelection={statistics:null,requirements:null};
 let animatedPlace=null;
 let error='';
@@ -1169,13 +1169,16 @@ function showAdventureRecord(opener){
  const visited=travelPlaces.filter(place=>discovered.has(place.id)&&(state.mapVisited??[]).includes(place.id)).map(place=>place.name);
  const milestones=[];
  if(state.executed)milestones.push('工房に灯りを届けた');
+ if(worldFinaleReady(state.completed))milestones.push('12の土地から集いに仲間がそろった');
  if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
  if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
  const completed=new Set([...(state.executed?['workshop-opening']:[]),...state.completed]);
  if(state.storyClimaxComplete)completed.add('world-finale');
  const recent=[...(state.executed?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
   .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
- openAdventureRecord(app,{opener,visited,milestones,completed,recent,titleFor:questCatalogTitle,
+ const progress=worldRegionProgress(state.completed);
+ const allies=storyRegions.filter(id=>progress[id]===2).length;
+ openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,
   lessonFor:async id=>Object.hasOwn(newEntrances,id)?(await loadNewEntrance(id)).quest:undefined});
 }
 function questBoardButton(){
@@ -1320,7 +1323,7 @@ function navigateAdventure(place){
  if(place==='outside')state.storyKaedeMet=true;
  if(place==='travel'){
   const origin=state.place==='world-finale'?(state.worldFinaleFrom==='travel'?state.travelFrom:state.worldFinaleFrom):state.place;
-  state.travelFrom=travelOrigins.includes(origin)?origin:'choices';
+  state.travelFrom=travelOrigins.includes(origin)?origin:travelPlaces.find(place=>place.id===questAtView(origin,state)?.region)?.target??'choices';
  }
  const destination=travelPlaces.find(p=>p.target===place);
  if(destination){
@@ -1348,7 +1351,7 @@ function title(){
 async function startNewAdventure(){if(state&&!await confirmAdventure('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();}
 function resumeAdventure(){render();focusNewView();}
 function world(){
-  app.innerHTML=`<section class="scene story-split has-visual"><h1>灯りが消えた工房</h1><div class="hero-visual"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" alt="森のそばにたたずむ精霊の工房"></div><div class="story-copy"><p>日が暮れると、森の工房は灯りをともします。旅人が暗い森で道に迷わないようにするためです。</p><p>今夜は窓が真っ暗です。扉のそばで、光の精霊があなたを呼んでいます。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></div></section>`;
+  app.innerHTML=`<section class="scene story-split has-visual workshop-at-night"><h1>灯りが消えた工房</h1><div class="hero-visual"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" alt="日が暮れ、窓に灯りのない精霊の工房"></div><div class="story-copy"><p>日が暮れると、森の工房は灯りをともします。旅人が暗い森で道に迷わないようにするためです。</p><p>今夜は窓が真っ暗です。扉のそばで、光の精霊があなたを呼んでいます。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></div></section>`;
   app.querySelector('#next').onclick=()=>show('introduction');
 }
 function introduction(){
@@ -1394,10 +1397,33 @@ function focusCompletionReview(open=app.querySelector('#open-result')){
  open.focus({preventScroll:true});
  open.parentElement.scrollIntoView({block:'nearest'});
 }
-function questResultLayout({title,body,art=''}) {
+function questResultLayout({title,body,art='',className=''}) {
  const definition=questAtView(state?.place,state);
- return `<section class="scene story-split${art?' has-visual':''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}</div></section>`;
+ let shortcuts='';
+ if(definition&&definition.id!=='world-finale'){
+  const region=definition.region;
+  const groups=allQuestGroups(state)[region]??[];
+  const available=availableQuestGroups(region,groups).flatMap(group=>group.available);
+  const next=regionalRecommendations(region).find(id=>id!==definition.id&&!state.completed.includes(id)&&available.includes(id));
+  const ready=worldRegionProgress(state.completed)[region]===2;
+  if(next)shortcuts+=`<button class="primary" data-result-next="${next}">次の依頼へ進む<span>${questCatalogTitle(next)}</span></button>`;
+  if(ready){
+   if(body.includes('id="travel"'))body=body.replace('旅先を選ぶ</button>','地図を開く</button>');
+   else shortcuts+='<button data-result-map>地図を開く</button>';
+  }
+ }
+ return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}${body}</div></section>`;
 }
+app.addEventListener('click',event=>{
+ const button=event.target.closest('[data-result-next],[data-result-map]');
+ if(!button)return;
+ if(button.hasAttribute('data-result-map'))show('travel');
+ else{
+  const id=button.dataset.resultNext;
+  const region=travelPlaces.find(place=>place.id===getQuestDefinition(id)?.region);
+  if(region)openRegionalQuest(region,id);
+ }
+});
 function questEndingImage(id,alt){
   return alt?`<img src="./data/art/result-${id}.webp"${artworkSize(`result-${id}.webp`)} decoding="async" alt="${alt}">`:'';
 }
@@ -1592,20 +1618,71 @@ function journeyDone(){
 }
 function travel(){
  const from=state.travelFrom??'choices';
- const fromName=({garden:fourRegions.garden.name,observatory:fourRegions.observatory.name,tailor:fourRegions.tailor.name,guide:fourRegions.guide.name,'four-result':fourRegions[fourQuests[state.fourActive]?.region]?.name,'four-festival':fourRegions[state.fourFestivalFrom??'garden'].name,choices:'工房',talk:'工房',river:'水辺の村',city:'灯花の街',harbor:'風の港町','harbor-result':'風の港町','mid-archive':'森の文庫','mid-windmill':'風車の里','mid-result':state.midActive&&midQuests[state.midActive]?.region==='windmill'?'風車の里':'森の文庫','mid-bridge':'橋',mountain:'山の中継所','mountain-result':'山の中継所','mountain-ending':'山の中継所','mountain-crossing':'山の中継所',valley:'谷の記録所','valley-ending':'谷の記録所','expansion-result':state.expansionActive&&expansionQuests[state.expansionActive]?.region==='valley'?'谷の記録所':'山の中継所',sky:'空の中継塔',mist:'霧の関所','tower-gate-result':state.towerGateActive&&towerGateQuests[state.towerGateActive]?.region==='tower'?'空の中継塔':'霧の関所','tower-gate-ending':'谷の記録所',forge:'星鉄の鍛冶街',station:'風待ちの駅','forge-station-result':state.forgeStationActive&&forgeStationQuests[state.forgeStationActive]?.region==='forge'?'星鉄の鍛冶街':'風待ちの駅','forge-station-ending':'風待ちの駅'})[from]??'工房';
- const options=availableTravelPlaces(state),expanded=!!state.storyClimaxComplete,current=options.find(p=>p.name===fromName||p.id==='workshop'&&fromName==='工房'),visited=state.mapVisited??[];
- const mapCompletion=Object.fromEntries(Object.entries(allQuestGroups(state)).map(([region,groups])=>[region,groups.every(group=>group.complete)]));
- app.innerHTML=`<section class="scene travel-scene"><h1>地図</h1><p>今いる場所：${fromName}</p><p>地図で場所を選ぶと、その場所の様子が見られます。移動するときは「ここへ移動」を押しましょう。</p>${warning()}<div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div><button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div><div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます"><div class="travel-map ${expanded?'is-expanded':''}" role="group" aria-label="行ける場所">${options.map(p=>{const here=p.id===current?.id,news=travelNotice(p.id,state),fresh=!visited.includes(p.id),isNew=(state.travelNew??[]).includes(p.id),complete=!!mapCompletion[p.id],tags=[here?'現在地':'',isNew?'新しい旅先':fresh?'はじめて':'',news?'新しい知らせ':''].filter(Boolean);return `<button class="travel-place ${here?'is-current':''}" style="--x:${p.x}%;--y:${expanded&&!fourRegionIds.includes(p.id)?p.y*.7:p.y}%;--mx:${p.mx}%;--my:${expanded&&!fourRegionIds.includes(p.id)?p.my*.7:p.my}%" data-travel-place="${p.id}" aria-label="${p.name}${complete?'、依頼をすべて達成':''}${tags.length?'、'+tags.join('、'):''}"><img src="./data/art/travel-${p.id}.webp"${artworkSize(`travel-${p.id}.webp`)} decoding="async" loading="lazy" alt=""><span class="travel-place-name">${complete?'<span aria-hidden="true">✓ </span>':''}${p.name}</span>${tags.length?`<span class="travel-tags">${tags.map(t=>`<span class="travel-tag">${t==='新しい旅先'?'NEW':t}</span>`).join('')}</span>`:''}</button>`}).join('')}</div></div>${Object.values(mapCompletion).some(Boolean)?'<p>✓ は、その場所の依頼をすべて達成した印です。</p>':''}<p>拡大した地図は指やスクロールバーで動かせます。</p><div class="actions"><button id="back">← ${fromName}へ戻る</button></div><dialog id="travel-dialog" aria-labelledby="travel-dialog-title"><div id="travel-detail"></div></dialog></section>`;
+ const options=availableTravelPlaces(state),visited=new Set(state.mapVisited??[]),newPlaces=new Set(state.travelNew??[]);
+ const current=options.find(place=>place.target===from||place.id===(questAtView(from,state)?.region??storyRegionAt(from)))??options.find(place=>place.id==='workshop');
+ const progress=worldRegionProgress(state.completed);
+ const festival=festivalProgress(state.completed);
+ const countFor=id=>festival[id]??progress[id]??0;
+ const phaseFor=id=>countFor(id)===2?'完了':visited.has(id)||countFor(id)>0?'進行中':'未到達';
+ const names={workshop:'精霊の工房',observatory:'観測所',tailor:'仕立て屋',guide:'案内所',mountain:'山の中継所',sky:'空の中継塔'};
+ const expanded=state.storyClimaxComplete;
+ const initial=plannedDestination??current.id;
+ plannedDestination=null;
+ app.innerHTML=`<section class="scene travel-scene">
+  <h1>地図</h1>
+  <div class="travel-layout">
+   <div class="travel-overview">
+    <div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div><button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div>
+    <div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます">
+     <div class="travel-map${expanded?' is-expanded':''}" role="group" aria-label="行ける場所">${options.map(place=>{
+      const here=place.id===current.id,news=travelNotice(place.id,state),phase=phaseFor(place.id);
+      const y=expanded&&!fourRegionIds.includes(place.id)?(place.y*.62+4):place.y;
+      const my=expanded&&!fourRegionIds.includes(place.id)?(place.my*.64+4):place.my;
+      const fresh=newPlaces.has(place.id);
+      return `<button class="travel-place${here?' is-current':''}" style="--x:${place.x}%;--y:${y}%;--mx:${place.mx}%;--my:${my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${phase==='完了'?'✓':phase==='進行中'?'◐':'○'}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
+     }).join('')}</div>
+    </div>
+    <p class="travel-legend">○ 未到達　◐ 進行中　✓ 完了　<span>✉ 新しい知らせ</span></p>
+   </div>
+   <aside class="travel-sidebar" aria-label="土地を選ぶ">
+    <label for="travel-list">土地一覧</label>
+    <select id="travel-list">${options.map(place=>`<option value="${place.id}">${place.name}</option>`).join('')}</select>
+    <section id="travel-detail" aria-labelledby="travel-detail-title"></section>
+    <div class="actions travel-secondary"><button id="back">← 戻る</button></div>${warning()}
+   </aside>
+  </div></section>`;
  app.querySelector('#back').before(questBoardButton());
- const map=app.querySelector('.travel-map'),windowEl=app.querySelector('#travel-window'),dialog=app.querySelector('#travel-dialog'),detail=app.querySelector('#travel-detail');let zoom=1;
- const setZoom=value=>{zoom=Math.max(1,Math.min(2,value));map.style.width=`${zoom*100}%`;map.style.zoom=zoom;windowEl.classList.toggle('is-zoomed',zoom>1);app.querySelector('#travel-zoom-label').textContent=zoom===1?'地図全体':`拡大 ${Math.round(zoom*100)}%`;app.querySelector('#travel-zoom-out').disabled=zoom===1;app.querySelector('#travel-zoom-in').disabled=zoom===2;if(zoom===1){windowEl.scrollLeft=0;windowEl.scrollTop=0;}};
- app.querySelector('#travel-zoom-out').onclick=()=>setZoom(zoom-.5);app.querySelector('#travel-zoom-in').onclick=()=>setZoom(zoom+.5);app.querySelector('#back').onclick=()=>show(from);
- app.querySelectorAll('[data-travel-place]').forEach(button=>button.onclick=()=>{const p=options.find(place=>place.id===button.dataset.travelPlace),here=p.id===current?.id,news=travelNotice(p.id,state);detail.innerHTML=`<img class="travel-detail-image" src="./data/art/${p.image}"${artworkSize(`${p.image}`)} decoding="async" alt="${p.name}の風景"><h2 id="travel-dialog-title">${p.name}</h2><p>${p.description}</p>${!visited.includes(p.id)?'<p>初めて訪れる場所です。</p>':''}${news?`<p class="travel-news"><strong>新しい知らせ</strong><br>${news}</p>`:''}<div class="actions">${here?'<p>今いる場所です。</p>':'<button id="travel-depart" class="primary">ここへ移動</button>'}<button id="travel-close">← 地図に戻る</button></div>`;showAdventureModal(dialog);detail.querySelector('#travel-depart')?.addEventListener('click',()=>{dialog.close();show(p.target)});detail.querySelector('#travel-close').onclick=()=>dialog.close();});
- if(plannedDestination){
-  const destination=plannedDestination;
-  plannedDestination=null;
-  app.querySelector(`[data-travel-place="${destination}"]`)?.click();
+ const map=app.querySelector('.travel-map'),viewport=app.querySelector('#travel-window');
+ const detail=app.querySelector('#travel-detail'),list=app.querySelector('#travel-list');
+ let zoom=1;
+ function setZoom(value){
+  zoom=Math.max(1,Math.min(2,value));
+  map.style.width=`${zoom*100}%`;
+  map.style.height=zoom===1?'':`${viewport.clientHeight*zoom}px`;
+  app.querySelector('#travel-zoom-label').textContent=zoom===1?'地図全体':`拡大 ${Math.round(zoom*100)}%`;
+  app.querySelector('#travel-zoom-out').disabled=zoom===1;
+  app.querySelector('#travel-zoom-in').disabled=zoom===2;
+  if(zoom===1)viewport.scrollTo(0,0);
  }
+ function selectPlace(id,fromPin=false){
+  const place=options.find(p=>p.id===id)??current;
+  const here=place.id===current.id,news=travelNotice(place.id,state),count=countFor(place.id);
+  list.value=place.id;
+  for(const button of map.querySelectorAll('[data-travel-place]'))button.setAttribute('aria-pressed',String(button.dataset.travelPlace===place.id));
+  detail.innerHTML=`<img class="travel-detail-image" src="./data/art/${place.image}"${artworkSize(place.image)} decoding="async" alt="">
+   <h2 id="travel-detail-title">${place.name}</h2><p>${here?'現在地 ・ ':newPlaces.has(place.id)?'新しい旅先 ・ ':''}${phaseFor(place.id)} ・ ${count===2?'地域のお手伝い済み':`地域のお手伝い ${count} / 2`}</p>
+   ${here?'':'<button id="travel-depart" class="primary">ここへ移動</button>'}
+   <p>${place.description}</p>${news?`<p class="travel-news"><strong>✉ 新しい知らせ</strong><br>${news}</p>`:''}`;
+  const depart=detail.querySelector('#travel-depart');
+  if(depart)depart.onclick=()=>show(place.target);
+  if(fromPin&&matchMedia('(max-width: 759px)').matches)(depart??detail.querySelector('h2')).scrollIntoView({block:'nearest'});
+ }
+ app.querySelector('#travel-zoom-out').onclick=()=>setZoom(zoom-.5);
+ app.querySelector('#travel-zoom-in').onclick=()=>setZoom(zoom+.5);
+ app.querySelector('#back').onclick=()=>show(from);
+ list.onchange=()=>selectPlace(list.value);
+ map.querySelectorAll('[data-travel-place]').forEach(button=>button.onclick=()=>selectPlace(button.dataset.travelPlace,true));
+ selectPlace(initial);
 }
 
 function river(){
@@ -1675,7 +1752,10 @@ function cityQuest(){
   }else{
     const next=containerEvents[queue.history.length];
     const actions=next?.put?`<button id="queue-put">荷物 ${next.put} を受け付ける</button>`:next?.take?queue.items.map(item=>`<button data-take="${item}">荷物 ${item} を届ける</button>`).join(''):'';
-    activity=`<p>届いた順に荷物を受け付け、残っている中で一番先に受け付けた荷物から届けます。</p><p>待っている荷物：${queue.items.length?queue.items.join(' → '):'なし'}<br>届けた荷物：${queue.output.length?queue.output.join(' → '):'なし'}</p><div class="actions">${actions}</div><p id="queue-message" role="status">${queue.message}</p>`;
+    const lane=(label,items)=>`<section class="parcel-lane"><h3>${label}</h3>${items.length?`<ol>${items.map(item=>`<li>荷物 <strong>${item}</strong></li>`).join('')}</ol>`:'<p>なし</p>'}</section>`;
+    activity=`<p>待ち列の先頭から届けます。荷物が届いたら、待ち列の末尾に並べます。</p>
+     <div class="parcel-lanes">${lane('待ち列（左が先頭、右が末尾）',queue.items)}${lane('届けた順',queue.output)}</div>
+     <div class="actions">${actions}</div><p id="queue-message" role="status">${queue.message}</p>`;
   }
   app.innerHTML=questActivityLayout({title:`${questTitle}`,speech:`${dialogue(speaker,sorting?'品札を小さい順に並べてほしいの。お客さんが欲しい品を見つけやすくなるわ。':'祭りの飾りや品物が入った荷物を、受け付けた順に届けたいんだ。順番を一緒に見てくれる？')}`,goal:`${sorting?'品札を小さい順に並べる':'すべての荷物を受け付けた順に届ける'}`,body:`${activity}<details><summary>手がかりを聞く</summary><p>${sorting?'隣同士を比べて、左の数字が大きければ入れ替えてみましょう。':'待っている荷物を左から見て、残っている中で最初に受け付けたものを選びましょう。'}</p></details><details><summary>操作の記録を見る</summary><p>${log.length?log.join(' → '):'まだ操作はありません。'}</p></details>${warning()}<div class="actions"><button id="reset">この依頼を最初からやり直す</button><button id="back">依頼の受付へ戻る</button></div>`,after:`${done?`<section class="result"><h2>${sorting?'品札が並びました！':'荷物を届けました！'}</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"city-success-title",title:`${sorting?'品札が並びました！':'荷物を届けました！'}`,lesson:sorting?'隣り合う品札を比べて入れ替え、小さい順に並べました。データを決まった順に並べる操作を整列（ソート）と呼びます。':'先に受け付けた荷物から届けました。先に入れたものから取り出す順番を先入れ先出し（FIFO）と呼び、キュー（待ち行列）で扱えます。',body:`${dialogue(speaker,sorting?'ありがとう！ これでお客さんが探しやすくなるわ。':'ありがとう！ 届いた順に、みんなに渡せたよ。')}<div class="actions"><button id="finish" class="primary">結果を伝える</button><button id="review">操作の記録を見る</button></div>`})}`:''}`});
   if(state.cityFrom==='city')app.querySelector('#back').textContent='街へ戻る';
@@ -1724,8 +1804,8 @@ function harbor(){
 }
 function harborQuest(){
   const route=state.harborRoute,current=route.at(-1)??'port',next=harborNext(route),done=harborDelivered(route);
-  const nodes=['port','light','fog','village','hill','home'].map(id=>`<button class="route-node route-${id}${id===current?' current':''}${route.includes(id)?' visited':''}" data-point="${id}" aria-label="${harborNodes[id]}${id===current?'、知らせの現在地':''}">${id===current?'✉ ':''}${harborNodes[id]}</button>`).join('');
-  app.innerHTML=questActivityLayout({title:`家族へ知らせを届けよう`,speech:`${dialogue('ren','港に着いた旅人が、家族に無事を伝えたいんだ。中継所をたどって、知らせを届けよう！')}`,goal:`知らせを家まで届ける`,briefing:`<p>線でつながった次の場所を選ぶと、✉ がそこへ進みます。霧の岬からは先へ進めません。</p>`,body:`<div class="route-map" role="group" aria-label="知らせを届ける地図"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 50 L38 17 L63 50 M12 50 L38 50 M12 50 L38 83 L63 50 M63 50 L88 50"/></svg>${nodes}</div><p id="route-status" role="status">知らせの現在地：${harborNodes[current]}。${done?'家に届きました！':next.length?'線でつながった次の場所を選んでください。':'ここからは先へ進めません。一つ前に戻って別の道を選びましょう。'}</p><details><summary>通った道を見る</summary><p>${['port',...route].map(id=>harborNodes[id]).join(' → ')}</p></details><details><summary>手がかりを聞く</summary><p>灯台か浜辺の中継所から丘の中継所へ進むと、家へ届けられます。</p></details>${warning()}<div class="actions"><button id="undo" ${route.length?'':'disabled'}>直前の操作を取り消す</button><button id="back">港へ戻る</button></div>`,after:`${done?`<section class="result"><h2>知らせが届きました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"harbor-success",title:`知らせが届きました！`,lesson:'知らせを中継所から次の場所へ渡しました。コンピュータの通信でも、途中の機器が次の送り先へデータを転送します。',body:`${dialogue('ren','届いたよ！ 家族も安心してくれるね。')}<div class="actions"><button id="finish" class="primary">結果を伝える</button><button id="review">通った道を見る</button></div>`})}`:''}`});
+  const nodes=['port','light','fog','village','hill','home'].map(id=>`<button class="route-node route-${id}${id===current?' current':''}${route.includes(id)?' visited':''}" data-point="${id}" aria-label="${harborNodes[id]}${id===current?'、知らせの現在地':''}">${id===current?'✉ ':''}${harborNodes[id]}${id==='fog'?'<small>行き止まり</small>':''}</button>`).join('');
+  app.innerHTML=questActivityLayout({panelClass:'compact-quest',title:`家族へ知らせを届けよう`,speech:`${dialogue('ren','港に着いた旅人が、家族に無事を伝えたいんだ。中継所をたどって、知らせを届けよう！')}`,goal:`知らせを家まで届ける`,briefing:`<p>線でつながった次の場所を選ぶと、✉ がそこへ進みます。霧の岬からは先へ進めません。</p>`,body:`<div class="route-map harbor-route-map" role="group" aria-label="知らせを届ける地図"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 50 L37.5 17 L62.5 50 M12.5 50 L24 50 L37.5 60 M12.5 50 L12.5 83 L37.5 83 L62.5 83 L62.5 50 M62.5 50 L87.5 50"/></svg>${nodes}</div><p id="route-status" role="status">知らせの現在地：${harborNodes[current]}。${done?'家に届きました！':next.length?'線でつながった次の場所を選んでください。':'ここからは先へ進めません。一つ前に戻って別の道を選びましょう。'}</p><details><summary>通った道を見る</summary><p>${['port',...route].map(id=>harborNodes[id]).join(' → ')}</p></details><details><summary>手がかりを聞く</summary><p>灯台か浜辺の中継所から丘の中継所へ進むと、家へ届けられます。</p></details>${warning()}<div class="actions"><button id="undo" ${route.length?'':'disabled'}>直前の操作を取り消す</button><button id="back">港へ戻る</button></div>`,after:`${done?`<section class="result"><h2>知らせが届きました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"harbor-success",title:`知らせが届きました！`,lesson:'知らせを中継所から次の場所へ渡しました。コンピュータの通信でも、途中の機器が次の送り先へデータを転送します。',body:`${dialogue('ren','届いたよ！ 家族も安心してくれるね。')}<div class="actions"><button id="finish" class="primary">結果を伝える</button><button id="review">通った道を見る</button></div>`})}`:''}`});
   if(done)addInlineCompletionReview(`港から${route.slice(0,-1).map(id=>harborNodes[id]).join('と')}を通り、家へ届けました。どの中継所にも次の場所へつながる道があるので、一通の知らせを最後まで渡せます。`);
   app.querySelectorAll('[data-point]').forEach(button=>button.onclick=()=>{
    const id=button.dataset.point;
@@ -2091,8 +2171,16 @@ function midQuest(){
     hint='「本」で地図を、「山向け」で森の本を候補から外せます。';
   }else if(id==='windmill-lamp'){
     introduction='橋の安全灯を直したいんだ。橋が丈夫で、向こうから合図が来たときだけ灯るようにしたい。どんな部品を使おうか？';
+    const sample=draft.tested?(draft.rows.find(row=>row.actual!==row.expected)??draft.rows.at(-1)):null;
+    const diagram=`<figure class="lamp-diagram"><figcaption>${sample?'試した組み合わせの一例':'安全灯につながる二つの確認'}</figcaption>
+      <div class="lamp-circuit"><div><span data-on="${Boolean(sample?.a)}">橋 ${sample?(sample.a?'丈夫':'未確認'):''}</span>
+      <span data-on="${Boolean(sample?.b)}">合図 ${sample?(sample.b?'あり':'なし'):''}</span></div>
+      <span class="lamp-connector" aria-hidden="true">→</span>
+      <span class="lamp-part">選んだ部品</span><span class="lamp-connector" aria-hidden="true">→</span>
+      <span class="lamp-output" data-on="${Boolean(sample?.actual)}">安全灯 ${sample?(sample.actual?'点灯':'消灯'):'試す前'}</span></div></figure>`;
     activity=`<p>部品を選び、すべての組み合わせで試します。</p><div class="actions">${[['AND','両方なら灯る'],['OR','どちらかなら灯る'],['NAND','両方なら消える']].map(([part,label])=>`<button data-mid-action="${part}" aria-pressed="${draft.part===part}" ${draft.done?'disabled':''}>${label}${draft.part===part?'（選択中）':''}</button>`).join('')}<button data-mid-action="test" class="primary" ${draft.done?'disabled':''}>試す</button></div>${draft.tested?`<table><caption id="lamp-test-results" tabindex="-1">試した結果（点灯＝●、消灯＝○）</caption><thead><tr><th>橋</th><th>合図</th><th>灯り</th><th>目標</th></tr></thead><tbody>${draft.rows.map(row=>`<tr><td>${row.a?'丈夫':'未確認'}</td><td>${row.b?'あり':'なし'}</td><td>${row.actual?'●':'○'}</td><td>${row.expected?'●':'○'}</td></tr>`).join('')}</tbody></table><p role="status">${draft.done?'すべての組み合わせで、目標どおりです！':'目標と違うところがあります。別の部品も試せます。'}</p>`:''}`;
     hint='橋が丈夫でも合図がなければ消灯、合図があっても橋が未確認なら消灯です。';
+    activity=diagram+activity;
   }else{
     introduction='森と里を結ぶ橋の道具を準備しよう。まず橋を調べ、それから板と灯りを用意して、最後に取り付けるんだ。板と灯りはどちらを先に用意してもいいよ。';
     activity=`<p>順番に仕事を選びます。</p><div class="actions">${windTasks.map(task=>`<button data-mid-action="${task.id}" ${draft.chosen.includes(task.id)?'disabled':''}>${task.name}${draft.chosen.includes(task.id)?'（準備済み）':''}</button>`).join('')}</div><p role="status">${draft.done?'橋の準備が整いました！':`済んだ仕事：${draft.chosen.length?draft.chosen.map(key=>windTasks.find(task=>task.id===key).name).join(' → '):'まだありません。'}`}</p>`;
@@ -2113,7 +2201,7 @@ function midQuest(){
   }
   const actionLabel=action=>action.startsWith('pick:')?`番号${recordNumbers[Number(action.slice(5))]}を調べた`:action==='book'?'本の条件を切り替えた':action==='mountain'?'山向けの条件を切り替えた':action==='test'?'確かめた':windTasks.find(task=>task.id===action)?.name??({AND:'両方なら灯る部品を選んだ',OR:'どちらかなら灯る部品を選んだ',NAND:'両方なら消える部品を選んだ'}[action]);
   const steps=history.length?history.map((action,index)=>`${index+1}. ${actionLabel(action)}`).join(' → '):'まだ操作はありません。';
-  app.innerHTML=questActivityLayout({id,speech:dialogue(speaker,introduction),body:`${activity}<p id="mid-message" role="status"></p><details><summary>手がかりを聞く</summary><p>${hint}</p></details><details id="mid-record"><summary>操作の記録を見る</summary><p>${steps}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">依頼を最初からやり直す</button><button id="back">${quest.region==='archive'?'文庫':'里'}へ戻る</button></div>`,after:`${draft.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({id,headingId:'mid-success',descriptionId:id==='windmill-lamp'?'lamp-review-hint':undefined,title:id==='windmill-lamp'?'4つの組み合わせすべてで、ねらいどおりに動きました。':'目標を達成しました！',lesson:midQuestLessons[id],body:`${dialogue(speaker,'ありがとう！ これで橋の準備が進むよ。')}${id==='windmill-lamp'?'<p id="lamp-review-hint">橋の状態と合図ごとの点灯・消灯は、結果表で確認できます。</p>':''}<div class="actions"><button id="finish" class="primary">${id==='windmill-lamp'?'依頼を完了して結末を見る':'結果を伝える'}</button><button id="review">${id==='windmill-lamp'?'試した結果を見直す':'操作を見直す'}</button></div>`})}`:''}`});
+  app.innerHTML=questActivityLayout({id,panelClass:id==='windmill-lamp'?'compact-quest':'',speech:dialogue(speaker,introduction),body:`${activity}<p id="mid-message" role="status"></p><details><summary>手がかりを聞く</summary><p>${hint}</p></details><details id="mid-record"><summary>操作の記録を見る</summary><p>${steps}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">依頼を最初からやり直す</button><button id="back">${quest.region==='archive'?'文庫':'里'}へ戻る</button></div>`,after:`${draft.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({id,headingId:'mid-success',descriptionId:id==='windmill-lamp'?'lamp-review-hint':undefined,title:id==='windmill-lamp'?'4つの組み合わせすべてで、ねらいどおりに動きました。':'目標を達成しました！',lesson:midQuestLessons[id],body:`${dialogue(speaker,'ありがとう！ これで橋の準備が進むよ。')}${id==='windmill-lamp'?'<p id="lamp-review-hint">橋の状態と合図ごとの点灯・消灯は、結果表で確認できます。</p>':''}<div class="actions"><button id="finish" class="primary">${id==='windmill-lamp'?'依頼を完了して結末を見る':'結果を伝える'}</button><button id="review">${id==='windmill-lamp'?'試した結果を見直す':'操作を見直す'}</button></div>`})}`:''}`});
   app.querySelectorAll('[data-mid-action]').forEach(button=>button.onclick=()=>{
     const action=button.dataset.midAction,candidate=[...history,action];
     let next;
@@ -2177,7 +2265,9 @@ function mountainQuest(){
    !result.next.length?`${mountainNames[result.here]}から先へ向かう矢印がありません。一つ前に戻って別の道を選びましょう。`:'次に進む場所を選びましょう。';
   const intro={'mountain-connect':'まずは山の集落に知らせを届けよう。矢印の向きに進めるよ。','mountain-hops':'今度は、通る道の数が一番少ない経路で届けたいんだ。道の時間は数えなくていいよ。','mountain-time':'急ぎの知らせなんだ。道ごとの時間を足して、一番早く届く経路を探してくれる？'}[id];
   const hint={'mountain-connect':'見晴らし台からは先へ進めません。尾根か森の道から試してみましょう。','mountain-hops':'矢印一つが道一本です。尾根経由と森の道経由で、通る矢印の本数を比べてみましょう。','mountain-time':'尾根を通ると5分と5分、森の道を通ると2分ずつ3回です。'}[id];
-  app.innerHTML=questActivityLayout({title:`${quest.title}`,speech:`${dialogue('sora',intro)}`,goal:`${quest.goal}`,briefing:`<p>地図の行きたい場所を選びましょう。今いる場所から進めない場所は選べません。矢印は進める向きを表し、場所をつなぐ矢印が一つの道です。道のそばに書かれた数字は所要時間です。</p>`,body:`<div class="mountain-map interactive-map route-map" role="group" aria-label="山道の地図。中継所から尾根、森の道、見晴らし台へ進めます。尾根から山の集落へ、森の道から小川を通って山の集落へ進めます。見晴らし台から先へは進めません。"><div class="map-canvas"><svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#547a5e"/></marker></defs><g fill="none" stroke="#547a5e" stroke-width="3" marker-mid="url(#arrow)"><path d="M78 130 L168 87.5 L258 45 M78 130 L168 130 L258 130 M78 130 L168 172.5 L258 215 M258 130 L390 130 L522 130 M258 215 Q258 247 336 247 Q414 247 414 215 M414 215 L468 172.5 L522 130"/></g></svg><span class="map-time rt-1">1分</span><span class="map-time rt-2">5分</span><span class="map-time rt-3">2分</span><span class="map-time rt-4">5分</span><span class="map-time rt-5">2分</span><span class="map-time rt-6">2分</span>${mountainButtonOrder.map(node=>`<button class="map-place place-${node}" data-mountain-next="${node}" aria-label="${mountainNames[node]}へ進む" ${result.done||!result.next.includes(node)?'disabled':''}>${mountainNames[node]}</button>`).join('')}</div></div><ul class="map-description" aria-label="道と所要時間">${edges}</ul><p>今までの道：${path}</p><p>通った道：${result.hops}本、所要時間の合計：${result.time}分</p><p id="mountain-status" tabindex="-1" role="status">${message}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${route.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">中継所へ戻る</button></div>`,after:`${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"mountain-success",title:`${quest.title}`,lesson:mountainQuestLessons[id],body:`${dialogue('sora','知らせが届いたよ！ 一緒に道を考えてくれてありがとう。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">選んだ道を見る</button></div>`})}`:''}`});
+  const map=`<div class="mountain-map interactive-map route-map" role="group" aria-label="山道の地図。中継所から尾根、森の道、見晴らし台へ進めます。尾根から山の集落へ、森の道から小川を通って山の集落へ進めます。見晴らし台から先へは進めません。"><div class="map-canvas"><svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#547a5e"/></marker></defs><g fill="none" stroke="#547a5e" stroke-width="3" marker-mid="url(#arrow)"><path d="M78 130 L168 87.5 L258 45 M78 130 L168 130 L258 130 M78 130 L168 172.5 L258 215 M258 130 L390 130 L522 130 M258 215 Q258 247 336 247 Q414 247 414 215 M414 215 L468 172.5 L522 130"/></g></svg><span class="map-time rt-1">1分</span><span class="map-time rt-2">5分</span><span class="map-time rt-3">2分</span><span class="map-time rt-4">5分</span><span class="map-time rt-5">2分</span><span class="map-time rt-6">2分</span>${mountainButtonOrder.map(node=>`<button class="map-place place-${node}" data-mountain-next="${node}" aria-label="${mountainNames[node]}へ進む" ${result.done||!result.next.includes(node)?'disabled':''}>${mountainNames[node]}</button>`).join('')}</div></div><ul class="map-description" aria-label="道と所要時間">${edges}</ul>`;
+  const controls=`<p>地図の矢印に沿って次の場所を選びましょう。数字は所要時間です。</p><p>今までの道：${path}</p><p>通った道：${result.hops}本、所要時間の合計：${result.time}分</p><p id="mountain-status" tabindex="-1" role="status">${message}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${route.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">中継所へ戻る</button></div>${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>`:''}`;
+  app.innerHTML=questActivityLayout({panelClass:'compact-quest mountain-quest',title:`${quest.title}`,speech:`${dialogue('sora',intro)}`,goal:`${quest.goal}`,body:taskColumnsMarkup(map,controls),after:`${result.done?`${questSuccessDialog({headingId:"mountain-success",title:`${quest.title}`,lesson:mountainQuestLessons[id],body:`${dialogue('sora','知らせが届いたよ！ 一緒に道を考えてくれてありがとう。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">選んだ道を見る</button></div>`})}`:''}`});
   app.querySelectorAll('[data-mountain-next]').forEach(b=>b.onclick=()=>{
    state.mountainRoutes[id]=[...route,b.dataset.mountainNext];
    recordQuestProgress();mountainQuest();
@@ -2953,7 +3043,7 @@ function recordLab(){
 const expansionQuestLessons={'search-bfs':'幅優先探索は、初めて見つけた場所を待ち列に入れ、先頭から調べます。道を同じ長さとみなすと、道の数が最少の経路を求められます。','search-weighted':'ダイクストラ法は、負でない重みの道で、仮の距離が最小の候補を順に確定し、短い経路を見つけたら更新します。','search-compare':'幅優先探索は道の数、ダイクストラ法は重みの合計を比べます。すべての道の重みが同じなら、道の数を最小にする方法で重みの合計も最小にできます。','data-record':'一つの行をレコード、番号や名前を列として表せます。ここでは番号が届け先を一意に区別します。','data-filter':'二つの条件を両方満たす行を選ぶ操作は、条件による選択の例です。','data-join':'共通する番号を使って荷物と届け先を結びつける操作は、等しい値による結合の例です。'};
 function expansionQuest(){
   const id=state.expansionActive,q=expansionQuests[id],history=state.expansionDrafts[id]??(state.expansionDrafts[id]=[]),result=expansionReplay(id,history),mountain=q.region==='mountain',speaker=mountain?'sora':'yuno';
-  let intro='',activity='',hint='';
+  let intro='',activity='',hint='',visual='';
   const interactive=id==='search-bfs'||id==='search-weighted';
   const graph=`<p>道は矢印の向きにのみ進めます。${interactive?'地図から調べる場所を選びましょう。候補に入っていない場所は選べません。':''}道のそばに書かれた数字は所要時間です。</p><div class="mountain-map interactive-map search-map" role="${interactive?'group':'img'}" aria-label="中継所から尾根または森の道へ、尾根から山の集落へ、森の道から小川を通って山の集落へ進めます。"><div class="map-canvas"><svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="expand-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#547a5e"/></marker></defs><g fill="none" stroke="#547a5e" stroke-width="3" marker-mid="url(#expand-arrow)"><path d="M78 95 L168 65 L258 35 M78 95 L168 120 L258 145 M258 145 L350 106.67 L522 35 M258 35 L430 106.67 L522 145 M522 145 L522 90 L522 35"/></g></svg><span class="map-time st-1">3分</span><span class="map-time st-2">2分</span><span class="map-time st-3">9分</span><span class="map-time st-4">1分</span><span class="map-time st-5">2分</span>${interactive?searchButtonOrder.map(node=>`<button class="map-place place-${node}" data-expansion-action="${node}" aria-label="${recordNames[node]}を調べる" ${result.done||!result.queue.includes(node)?'disabled':''}>${recordNames[node]}</button>`).join(''):searchButtonOrder.map(node=>`<span class="map-place place-${node}">${recordNames[node]}</span>`).join('')}</div></div><ul class="map-description" aria-label="道と所要時間"><li>中継所 → 尾根（2分）、森の道（3分）</li><li>尾根 → 山の集落（9分）</li><li>森の道 → 小川（1分）</li><li>小川 → 山の集落（2分）</li></ul>`;
   if(id==='search-bfs'||id==='search-weighted'){
@@ -2962,15 +3052,17 @@ function expansionQuest(){
     const queue=result.queue.map(x=>`${recordNames[x]}${bfs?'':`（${result.distance[x]}分）`}`).join(' → ')||'なし';
     const last=result.steps.at(-1);
     const reached=Object.entries(result.distance).map(([x,d])=>`${recordNames[x]}：${d}${bfs?'本':'分'}`).join('、');
-    activity=`${graph}<p>${bfs?'待ち列（左が先頭）':'調べる候補（仮の時間）'}：${queue}</p><p>見つかった場所と${bfs?'道の数':'仮の時間'}：${reached}</p><p>調べ終えた順：${result.settled.map(x=>recordNames[x]).join(' → ')||'まだありません'}</p>${last?`<p>直前に調べた場所：${recordNames[last.selected]}。${last.changes.length?`新たに見つけた、または値を更新した場所：${last.changes.map(x=>recordNames[x]).join('、')}。`:'追加・更新された場所はありません。'}</p>`:''}<p>${bfs?'待ち列の先頭':'仮の時間が最も短い候補'}を選ぶと、そこから進める場所を調べます。${bfs?'同じ場所は初めて見つけたときだけ待ち列に加えます。':'短い経路が見つかれば仮の時間を更新します。すべての道の時間は正です。'}</p>${result.done?`<p>見つかった道：${result.path.map(x=>recordNames[x]).join(' → ')}。${bfs?'道の数':'時間'}：${result.distance.t}${bfs?'本':'分'}。</p>`:''}`;
+    visual=graph;
+    activity=`<p>${bfs?'待ち列（左が先頭）':'調べる候補（仮の時間）'}：${queue}</p><p>見つかった場所と${bfs?'道の数':'仮の時間'}：${reached}</p><p>調べ終えた順：${result.settled.map(x=>recordNames[x]).join(' → ')||'まだありません'}</p>${last?`<p>直前に調べた場所：${recordNames[last.selected]}。${last.changes.length?`新たに見つけた、または値を更新した場所：${last.changes.map(x=>recordNames[x]).join('、')}。`:'追加・更新された場所はありません。'}</p>`:''}<p>${bfs?'待ち列の先頭':'仮の時間が最も短い候補'}を選ぶと、そこから進める場所を調べます。${bfs?'同じ場所は初めて見つけたときだけ待ち列に加えます。':'短い経路が見つかれば仮の時間を更新します。すべての道の時間は正です。'}</p>${result.done?`<p>見つかった道：${result.path.map(x=>recordNames[x]).join(' → ')}。${bfs?'道の数':'時間'}：${result.distance.t}${bfs?'本':'分'}。</p>`:''}`;
     hint=bfs?'左から順に調べ、見つけた場所は右へ並べます。':'候補の数字を比べ、最小のものを選びます。小川から集落への時間は仮の値を短くできます。';
   }else if(id==='search-compare'){
     intro='同じ山道で、道の数が少ない経路と、時間が短い経路を比べよう。';
-    activity=`${graph}<p>A：中継所 → 尾根 → 山の集落。2本、合計11分。<br>B：中継所 → 森の道 → 小川 → 山の集落。3本、合計6分。</p><p>${result.done?'道の数と所要時間を比べられました。':result.step===0?'まず、通る道の数が最も少ない経路を選びましょう。':'次に、所要時間の合計が最も短い経路を選びましょう。'}</p>${result.done?'':`<div class="actions"><button data-expansion-action="hops">A：尾根を通る道</button><button data-expansion-action="time">B：森と小川を通る道</button></div>`}`;
+    visual=graph;
+    activity=`<p>A：中継所 → 尾根 → 山の集落。2本、合計11分。<br>B：中継所 → 森の道 → 小川 → 山の集落。3本、合計6分。</p><p>${result.done?'道の数と所要時間を比べられました。':result.step===0?'まず、通る道の数が最も少ない経路を選びましょう。':'次に、所要時間の合計が最も短い経路を選びましょう。'}</p>${result.done?'':`<div class="actions"><button data-expansion-action="hops">A：尾根を通る道</button><button data-expansion-action="time">B：森と小川を通る道</button></div>`}`;
     hint='道の本数と時間の合計は、別々に比べましょう。';
   }else if(id==='data-record'){
     intro='届け先の札がばらばらなの。番号の小さい順に整理してから、番号10の記録を見つけてくれる？ 同じ名前の届け先もあるよ。';
-    activity=`<p>目標：隣の札を入れ替え、小さい番号から順に並べてから、番号10の記録を選ぶ。番号と名前は一緒に移動します。</p><ol>${result.order.map(key=>{const d=destinations.find(x=>x.id===key);return `<li>番号${d.id}：${d.name}</li>`;}).join('')}</ol><div class="actions">${[0,1].map(i=>`<button data-expansion-action="swap:${i}">${i+1}番目と${i+2}番目を入れ替える</button>`).join('')}${result.sorted&&!result.done?'<button data-expansion-action="find:10">番号10の記録を選ぶ</button>':''}</div><p>${result.sorted?'番号順に並びました。番号10を選びましょう。':'番号の小さい順に並べてみましょう。'}</p>`;
+    activity=`<p>隣の札を入れ替えると、番号と名前が一緒に移動します。</p><ol>${result.order.map(key=>{const d=destinations.find(x=>x.id===key);return `<li>番号${d.id}：${d.name}</li>`;}).join('')}</ol><div class="actions">${[0,1].map(i=>`<button data-expansion-action="swap:${i}">${i+1}番目と${i+2}番目を入れ替える</button>`).join('')}${result.sorted&&!result.done?'<button data-expansion-action="find:10">番号10の記録を選ぶ</button>':''}</div><p>${result.sorted?'番号順に並びました。番号10を選びましょう。':'番号の小さい順に並べてみましょう。'}</p>`;
     hint='番号30を右へ動かすと、小さい番号から並びます。名前が同じ札も番号で区別できます。';
   }else if(id==='data-filter'){
     intro='山の集落行きで、準備が済んだ荷物をすべて選びたいの。二つの条件を両方確かめてね。';
@@ -2985,7 +3077,15 @@ function expansionQuest(){
     hint='山の集落行きでも、準備中の荷物は今回は選びません。';
   }else{
     intro='荷物の届け先番号と、届け先の記録を照らし合わせて、すべての荷物の行き先を決めよう。';
-    activity=`<p>目標：荷物ごとに、同じ番号の届け先を選ぶ。同じ届け先に複数の荷物があっても大丈夫です。</p><p>届け先の記録：</p><ul>${['20','30','10'].map(key=>destinations.find(d=>d.id===key)).map(d=>`<li>番号${d.id}：${d.name}</li>`).join('')}</ul>${shipments.map(x=>`<section class="panel"><h3>荷物${x.id}（届け先番号${x.dest}）</h3>${result.chosen[x.id]?`<p>番号${result.chosen[x.id]}と組み合わせました。</p>`:`<div class="actions">${['20','30','10'].map(key=>destinations.find(d=>d.id===key)).map(d=>`<button data-expansion-action="${x.id}:${d.id}">番号${d.id} ${d.name}</button>`).join('')}</div>`}</section>`).join('')}`;
+    const entries=['20','30','10'].map(key=>destinations.find(d=>d.id===key));
+    const reference=`<table><caption>届け先の記録</caption><thead><tr><th scope="col">番号</th><th scope="col">届け先</th></tr></thead>
+     <tbody>${entries.map(({id,name})=>`<tr><th scope="row">${id}</th><td>${name}</td></tr>`).join('')}</tbody></table>`;
+    const parcels=`<p>荷札と同じ番号を選びましょう。同じ届け先に複数の荷物を送れます。</p><div class="shipment-grid">${shipments.map(x=>`
+     <section class="shipment-card"><h3>荷物${x.id} <span>番号 ${x.dest}</span></h3>
+     ${result.chosen[x.id]?`<p class="shipment-linked">✓ 番号${result.chosen[x.id]}と確認済み</p>`:
+      `<div class="shipment-options">${entries.map(d=>`<button aria-label="荷物${x.id}の届け先に番号${d.id} ${d.name}を選ぶ" data-expansion-action="${x.id}:${d.id}">${d.id}</button>`).join('')}</div>`}</section>`).join('')}</div>`;
+    visual=reference;
+    activity=parcels;
     hint='名前が同じ届け先もあります。荷物に書かれた番号と記録の番号を比べましょう。';
   }
   if(result.done){
@@ -2999,7 +3099,7 @@ function expansionQuest(){
    };
    activity+=`<p class="task-review" id="expansion-reason">${reasons[id]}</p>`;
   }else if(id==='search-compare'&&result.step===0)activity+=taskReviewMarkup(false);
-  app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="expansion-status" tabindex="-1" role="status">${result.done?'目標を達成しました！':'操作を選んで進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${mountain?'山の中継所':'谷の記録所'}へ戻る</button></div>`,after:`${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"expansion-success",title:`${q.title}`,lesson:expansionQuestLessons[id],body:`${dialogue(speaker,'一緒に考えてくれてありがとう！ 結果を見に行こう。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+  app.innerHTML=questActivityLayout({panelClass:id==='data-join'?'compact-quest valley-join':mountain?'compact-quest mountain-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:taskColumnsMarkup(visual,`${activity}<p id="expansion-status" tabindex="-1" role="status">${result.done?'目標を達成しました！':'操作を選んで進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${mountain?'山の中継所':'谷の記録所'}へ戻る</button></div>${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>`:''}`),after:`${result.done?`${questSuccessDialog({headingId:"expansion-success",title:`${q.title}`,lesson:expansionQuestLessons[id],body:`${dialogue(speaker,'一緒に考えてくれてありがとう！ 結果を見に行こう。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
   const buttons=app.querySelectorAll('[data-expansion-action]');
   buttons.forEach(button=>{
    button.disabled||=result.done;
@@ -3533,14 +3633,14 @@ function towerGateQuest(){
     hint='知らせの中の連絡先とは別に、以前から信頼している名簿を使います。';
   }else if(id==='gate-access'){
     intro='谷の帳面を使う人に、それぞれの仕事に必要な権限を渡したいの。必要以上に広げないように選びましょう。';
-    activity=`<p>ボタンを押すと「開けない → 読む → 読む・書く → 開けない」と切り替わります。全員の仕事を見比べてから確かめましょう。</p><div class="access-list">${accessPeople.map(person=>`<section class="access-row"><h3>${person.name}</h3><p>仕事：${person.need}</p><button data-tg-action="cycle:${person.id}" ${result.done?'disabled':''}>権限：${permissions[result.rights[person.id]]}</button></section>`).join('')}</div><button data-tg-action="check" ${result.done?'disabled':''}>権限を確かめる</button>`;
+    activity=`<p>ボタンを押すと「開けない → 読む → 読む・書く → 開けない」と切り替わります。全員の仕事を見比べてから確かめましょう。</p><div class="access-list">${accessPeople.map(person=>`<section class="access-row"><h3>${person.name}</h3><p>仕事：${person.need}</p><button data-tg-action="cycle:${person.id}" ${result.done?'disabled':''}>権限：${permissions[result.rights[person.id]]}</button></section>`).join('')}</div><button data-tg-action="check" ${result.done?'disabled':''} class="primary gate-access-check">権限を確かめる</button>`;
     hint='読むだけの人に書く権限は不要です。仕事のない旅人には権限を渡しません。';
   }else{
     intro='届いた道しるべの記録が、谷に保管していた控えと違うみたい。違う箇所を見つけて直しましょう。';
     activity=`<p>谷で保管した控えを信頼できるものとして比べます。届いた記録の違う部分を選び、「控えどおりに直す」を押しましょう。</p><p>控え：${originalWords.join(' ／ ')}</p><p>届いた記録：</p><div class="actions">${receivedWords.map((word,i)=>`<button data-tg-action="spot:${i}" aria-pressed="${result.selected===i}" ${result.done?'disabled':''}>${word}${result.selected===i?'（選択中）':''}</button>`).join('')}</div><p><button data-tg-action="restore" ${result.done?'disabled':''}>控えどおりに直す</button></p>${result.done?`<p>直した記録：${originalWords.join(' ／ ')}</p>`:''}`;
     hint='「場所」「灯りの色」「時刻」を左から一つずつ比べます。';
   }
-  app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="tg-status" role="status" tabindex="-1">${result.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='tower'?'中継塔':'関所'}へ戻る</button></div>`,after:`${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"tg-success",title:`${q.title}`,lesson:towerGateQuestLessons[id],body:`<p>${speaker==='alto'?'アルト':'シノ'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+  app.innerHTML=questActivityLayout({panelClass:id==='gate-access'?'compact-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="tg-status" role="status" tabindex="-1">${result.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='tower'?'中継塔':'関所'}へ戻る</button></div>`,after:`${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"tg-success",title:`${q.title}`,lesson:towerGateQuestLessons[id],body:`<p>${speaker==='alto'?'アルト':'シノ'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
   const status=app.querySelector('#tg-status');
   const sendingAnother=id==='tower-forward'&&result.index<forwarding.length-1;
   if(sendingAnother)status.insertAdjacentHTML('afterend',taskReviewMarkup(false));
@@ -3743,7 +3843,14 @@ function forgeStationQuest(){
  }else if(id==='forge-cpu'){
   intro='道具が命令を一つずつ動かす様子を見よう。命令を取り出し、意味を読み解いてから実行するよ。';
   const labels=['最初の命令はまだ取り出していません。','最初の命令「1を加える」を取り出しました。','1を加える命令だと読み解きました。','実行して値が1になりました。次の命令を取り出せます。','次の命令「もう1を加える」を取り出しました。','もう1を加える命令だと読み解きました。','実行して値が2になりました。'];
-  activity=`<p>これは処理装置の動きを単純化した例です。今の状態：<strong>${labels[s.step]}</strong></p><div class="actions">${button('execute','命令を実行する',s.done)}${button('fetch','命令を取り出す',s.done)}${button('decode','命令を読み解く',s.done)}</div>`;hint='一つの命令について、取り出す → 読み解く → 実行する、を繰り返します。';
+  const phases=['取り出す','読み解く','実行する'];
+  const phase=s.step%3;
+  const card=s.step<3?'1を加える':s.step<6?'もう1を加える':'2枚とも実行済み';
+  activity=`<div class="cpu-workbench">
+   <p class="cpu-card"><span>${s.done?'処理済み':'命令札 '+(Math.floor(s.step/3)+1)+' / 2'}</span> <strong>${card}</strong></p>
+   <ol class="cpu-phases" aria-label="命令の処理順">${phases.map((label,i)=>`<li${!s.done&&i===phase?' aria-current="step"':''} data-finished="${s.done||i<phase}">${i+1}. ${label}</li>`).join('')}</ol>
+   <p>${labels[s.step]} 道具が覚えている数は <strong>${Math.floor(s.step/3)}</strong> です。</p></div>
+   <div class="actions">${button('fetch','命令を取り出す',s.done)}${button('decode','命令を読み解く',s.done)}${button('execute','命令を実行する',s.done)}</div>`;hint='一つの命令について、取り出す → 読み解く → 実行する、を繰り返します。';
  }else if(id==='forge-memory'){
   intro='記憶の箱にはそれぞれ番地があり、中の値と区別できるよ。箱Bの値を確かめて7に直そう。';
   const text=['箱Aには2、箱Bには4が入っています。まず箱Bを読みます。','箱Bから4を読みました。次に書き込む値を選びます。','7を選びました。箱Bへ書き込みます。','箱Bへ7を書き込みました。もう一度読んで確かめます。','箱Bから7を読み、確かめました。'];
@@ -3764,7 +3871,7 @@ function forgeStationQuest(){
   intro='棚は三ます。大きな荷物は続いた二ます、小さな荷物は一ますを使うよ。重ならないように置こう。';
   activity=`<p>今置く荷物：<strong>${s.round===0?'大きな荷物（続いた2ます）':s.round===1?'小さな荷物（1ます）':'すべて置きました'}</strong></p><div class="actions">${[1,0,2].map(i=>button('slot:'+i,`${i+1}番：${s.occupied.includes(i)?'使用中':s.selected.includes(i)?'選択中':'空き'}`,s.done||s.occupied.includes(i))).join('')}${button('place','選んだ場所に置く',s.done)}</div>`;hint='選んだますをもう一度押すと選択を外せます。大きな荷物は隣り合う2ますです。';
  }
- app.innerHTML=questActivityLayout({title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="fs-status" role="status" tabindex="-1">${s.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='forge'?'鍛冶街':'駅'}へ戻る</button></div>`,after:`${s.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"fs-success",title:`${q.title}`,lesson:forgeStationQuestLessons[id],body:`<p>${speaker==='akari'?'アカリ':'ハル'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ app.innerHTML=questActivityLayout({panelClass:id==='forge-cpu'?'compact-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="fs-status" role="status" tabindex="-1">${s.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='forge'?'鍛冶街':'駅'}へ戻る</button></div>`,after:`${s.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"fs-success",title:`${q.title}`,lesson:forgeStationQuestLessons[id],body:`<p>${speaker==='akari'?'アカリ':'ハル'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  const status=app.querySelector('#fs-status');
  const checkingFirstNumber=id==='forge-bits'&&s.round===0;
  if(checkingFirstNumber)status.insertAdjacentHTML('afterend',taskReviewMarkup(false));
@@ -12592,7 +12699,7 @@ function normalizeGroupedChoices(groups,selected){
 }
 
 function groupedChoicesMarkup(groups,selected){
- return `<div class="task-choice-groups">${groups.map(({indices,count=1},index)=>`
+ return `<div class="task-choice-groups${groups.length>=3?' task-choice-groups-compact':''}">${groups.map(({indices,count=1},index)=>`
   <fieldset><legend></legend>${indices.map(i=>`
    <div class="task-choice-option"><input type="${count===1?'radio':'checkbox'}" name="task-group-${index}" id="task-option-${i}" data-group-choice="${i}" ${selected.includes(i)?'checked':''}>
    <label for="task-option-${i}"></label></div>`).join('')}</fieldset>`).join('')}</div>`;
@@ -13112,14 +13219,28 @@ function worldFinale(){
  const lesson=['','時刻つきの記録を使うと、出来事の順序をたどれます。通信でも、途中の場所が次の送り先を決めて情報を届けます。','二人が同じ道具を使うときは、使う順番を調整し、使い終えてから次の人に渡します。コンピュータでも仕事の順番と共有する資源の管理が必要です。','本人が希望する伝え方を尋ねることと、本人かどうか確かめることは別の役目です。事前に共有した秘密を人目に触れずに確かめ、両方を大切にします。'][quest];
  const mapChoice=history.length===3||history.length===4;
  const mapAction=(id,label)=>mapChoice&&step.choices.some(([choice])=>choice===id)?`role="button" tabindex="0" class="climax-map-choice" data-climax-action="${id}" aria-label="${label}を選ぶ"`:'';
- const situation=quest===1?`<p>レンは遠くの配達先に無事着き、水辺の村に住む家族へ手紙を出しました。ユノが集めた記録には、各地が手紙を送った時刻と次の場所が残っています。新しい札は「丘から水辺の村へ」と示しています。森からは丘へ戻れます。</p><svg class="climax-route" viewBox="0 0 520 220" role="group" aria-label="地図：港から丘、丘から森へ道があり、丘から水辺の村にも道がある。記録を選ぶと通った地点に色がつく"><path d="M55 110 L210 110 L380 48 M210 110 L380 170"/><g transform="translate(55 110)" ${mapAction('port','港')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle class="${history.length>=1?'visited':''}" r="19"/><text y="46">港</text></g><g transform="translate(210 110)" ${mapAction('hill','丘の中継所')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle class="${history.length>=1?'visited':''}" r="19"/><text y="46">丘の中継所</text></g><g transform="translate(380 48)" ${mapAction('forest','森')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle class="${history.length>=3?'visited':''}" r="19"/><text x="-4" y="-27">森</text></g><g transform="translate(380 170)" ${mapAction('village','水辺の村')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle r="19"/><text x="58" y="8">水辺の村</text></g></svg><p>記録：朝 港 → 丘 ／ 昼 丘 → 森（札に従う） ／ 夕 森に到着</p>`:quest===2?`<p>丘の中継所には荷車が一台。ハルはレンの手紙を含む急ぎの手紙を運ぶ準備ができ、メイはまだ荷物を準備しています。荷車は二人で同時には使えません。</p><div class="climax-map"><span>ハル：${history.length<6?'準備済み':history.length<7?'荷車で運搬中':'配達から戻った'}</span><span>荷車：${history.length<6?'空き':history.length<7?'ハルが使用中':history.length<8?'空き':'メイに渡した'}</span><span>メイ：${history.length<6?'準備中':'準備済み'}</span></div>`:`<p>レンの家族のもとに着きました。本人と配達側は、配達を頼んだときに秘密の合言葉を決めています。声や文字など本人が希望する伝え方と、合言葉を人に知られない場所を一緒に考えます。</p>`;
+ const situation=quest===1?`<p>レンは遠くの配達先に無事着き、水辺の村に住む家族へ手紙を出しました。ユノが集めた記録には、各地が手紙を送った時刻と次の場所が残っています。新しい札は「丘から水辺の村へ」と示しています。森からは丘へ戻れます。</p><svg class="climax-route" viewBox="0 0 520 220" role="group" aria-label="地図：港から丘、丘から森へ道があり、丘から水辺の村にも道がある。記録を選ぶと通った地点に色がつく"><path d="M55 110 L210 110 L380 48 M210 110 L380 170"/><g transform="translate(55 110)" ${mapAction('port','港')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle class="${history.length>=1?'visited':''}" r="19"/><text y="46">港</text></g><g transform="translate(210 110)" ${mapAction('hill','丘の中継所')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle class="${history.length>=1?'visited':''}" r="19"/><text y="46">丘の中継所</text></g><g transform="translate(380 48)" ${mapAction('forest','森')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle class="${history.length>=3?'visited':''}" r="19"/><text x="-4" y="-27">森</text></g><g transform="translate(380 170)" ${mapAction('village','水辺の村')}>${mapChoice?'<circle class="climax-hit" r="39"/>':''}<circle r="19"/><text x="78" y="8">水辺の村</text></g></svg><p>記録：朝 港 → 丘 ／ 昼 丘 → 森（札に従う） ／ 夕 森に到着</p>`:quest===2?`<p>丘の中継所には荷車が一台。ハルはレンの手紙を含む急ぎの手紙を運ぶ準備ができ、メイはまだ荷物を準備しています。荷車は二人で同時には使えません。</p><div class="climax-map"><span>ハル：${history.length<6?'準備済み':history.length<7?'荷車で運搬中':'配達から戻った'}</span><span>荷車：${history.length<6?'空き':history.length<7?'ハルが使用中':history.length<8?'空き':'メイに渡した'}</span><span>メイ：${history.length<6?'準備中':'準備済み'}</span></div>`:`<p>レンの家族のもとに着きました。本人と配達側は、配達を頼んだときに秘密の合言葉を決めています。声や文字など本人が希望する伝え方と、合言葉を人に知られない場所を一緒に考えます。</p>`;
  const {title}=getQuestDefinition('world-finale');
- const footer=`${warning()}<p><button id="finale-back">冒険へ戻る</button></p>`;
- app.innerHTML=done?questResultLayout({title,body:`<h2>手紙が届きました</h2><p>レンの家族は手紙を開き、何度も読み返しました。</p><blockquote>「無事に着いたのね。本当によかった。知らせてくれてありがとう」</blockquote>${dialogue('nono','届いたね！ みんなに知らせよう！')}<p>遠くにいるレンの知らせを、集まった各地の仲間が喜んでいます。</p>${storyRegions.filter(id=>id!=='harbor').map(id=>dialogue(...finalePeople[id])).join('')}${dialogue('lira','みんなの力で、大切な知らせが届いたわ。ありがとう。')}${dialogue('nono','あっ、四つの土地から知らせが来たよ。道がつながったお祝いに、みんなで祭りを開くんだって！')}<p>四つの土地で、祭りに届ける品や知らせを集めましょう。各地のお手伝いを二つずつ終えると、祭りの知らせが届きます。</p><button id="climax-finish" class="primary">新しい旅先を見る</button>${footer}`}):
-  questActivityLayout({title,scene:true,before:`${history.length===0?'<img src="./data/art/festival-city.webp" width="1440" height="810" decoding="async" alt="人々が集まる灯りの広場">':''}`,speech:`${history.length===0?dialogue('lira','各地で起きた小さな行き違いが重なり、大切な手紙が届かなくなっているの。みんなと一緒に道をつなぎ直しましょう。'):''}<h2>${heading}</h2><p>依頼 ${quest} / 3</p>${dialogue(quest===1?'yuno':quest===2?'haru':'mizuho',quest===1?'記録と地図を並べたわ。一緒に手紙の通った道をたどりましょう。':quest===2?'荷車は一台だけ。二人の準備を見て、順番に運ぼう。':'本人に無理のない方法を聞いて、大切な手紙を渡そうね。')}`,goal:step.goal,
-   briefing:`<p>${step.prompt}</p>${situation}`,
-   body:`${mapChoice?'<p>地図から地点を選びましょう。</p>':`<div class="actions">${step.choices.map(([id,label])=>`<button data-climax-action="${id}">${label}</button>`).join('')}</div>`}<details><summary>手がかりを聞く</summary><p>${step.hint}</p></details><p id="climax-status" role="status" tabindex="-1"></p>${taskReviewMarkup(lastInQuest)}`,
-   after:`${questSuccessDialog({headingId:"climax-success-title",title:heading,lesson,body:`${dialogue('nono','やったね！ みんなと一緒に、次へつなごう！')}<button id="climax-continue" class="primary">続きを見る</button>`})}${footer}`});
+ const plaza='<img src="./data/art/festival-city.webp" width="1440" height="810" decoding="async" alt="人々が集まる灯りの広場">';
+ const footer=`${warning()}<button id="finale-back">冒険へ戻る</button>`;
+ if(done){
+  app.innerHTML=questResultLayout({title,art:plaza,className:'climax-ending',body:`
+   <h2>手紙が届きました</h2>
+   <p>レンの家族は手紙を何度も読み返しました。「無事に着いたのね。本当によかった。知らせてくれてありがとう」</p>
+   ${dialogue('lira','みんなの力で、大切な知らせが届いたわ。ありがとう。')}
+   <p>今度は四つの土地で、道がつながったお祝いの祭りを開きます。各地のお手伝いを二つずつ終えると、祭りの知らせが届きます。</p>
+   <div class="actions"><button id="climax-finish" class="primary">新しい旅先を見る</button>${footer}</div>
+   <details><summary>仲間たちの言葉を読む</summary>${storyRegions.filter(id=>id!=='harbor').map(id=>dialogue(...finalePeople[id])).join('')}</details>`});
+ }else{
+  const options=mapChoice?'<p>地図から地点を選びましょう。</p>':`<div class="actions climax-options">${step.choices.map(([id,label])=>`<button data-climax-action="${id}">${label}</button>`).join('')}</div>`;
+  app.innerHTML=questActivityLayout({title,scene:true,panelClass:'climax-quest',
+   speech:`<div class="climax-heading"><h2>${heading}</h2><p>依頼 ${quest} / 3</p></div>`,
+   goal:step.goal,
+   body:taskColumnsMarkup(`${history.length===0?`<div class="climax-plaza">${plaza}</div>`:''}${situation}`,
+    `<p id="new-prompt">${step.prompt}</p>${options}<p id="climax-status" role="status" tabindex="-1"></p>${taskReviewMarkup(lastInQuest)}
+    <details><summary>手がかりを聞く</summary><p>${step.hint}</p></details><div class="actions task-secondary">${footer}</div>`),
+   after:questSuccessDialog({headingId:'climax-success-title',title:heading,lesson,body:`${dialogue('nono','やったね！ みんなと一緒に、次へつなごう！')}<button id="climax-continue" class="primary">続きを見る</button>`})});
+ }
  app.querySelectorAll('[data-climax-action]').forEach(button=>button.onclick=()=>{
   if(reviewing)return;
   const action=button.dataset.climaxAction,result=tryClimaxAction(history,action);

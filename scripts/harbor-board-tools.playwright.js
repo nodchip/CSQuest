@@ -67,6 +67,13 @@ async page=>{
    await choose([0]);await check();await next('同じ数から地域ごとの掲示');
    const headings=await p.locator('.task-choice-groups legend').allTextContents();
    if(headings.join('、')!=='区切り方、小数部の桁数、表示の道具に渡す値')throw Error('formatter groups are missing');
+   if(width===1280){
+    await p.evaluate(()=>scrollTo(0,0));
+    for(const selector of ['#harbor-board-trial','#new-check']){
+     const box=await p.locator(selector).boundingBox();
+     if(box.y<0||box.y+box.height>800)throw Error('formatter control is below the first view: '+selector);
+    }
+   }
    await check();
    if(!(await p.locator('#new-status').innerText()).includes('各項目から1つずつ'))throw Error('incomplete choices were not explained');
    await choose([1,2,4]);
