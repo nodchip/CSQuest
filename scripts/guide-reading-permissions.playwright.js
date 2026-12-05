@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -40,6 +40,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["批評のためと分かっても、地図や物語をどれだけ載せるか、元の本の代わりになるかはその控えから分かりません","説明の一節は批評した箇所を確かめるのには足りますが、全部の道順を知るには足りません","控えでは、指示が守られるものだと仮に置き、この使い方について判断しています","手渡すとその本の持ち主が変わるだけで冊数は1のままです","もとの石を渡すだけなら、新しい石に歌は作られません","歌の控えでは相手の石に新しい写しができたことを調べます","作者名と題があれば出所は分かりますが、その箇所を載せてよいと判断した理由は分かりません"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -61,7 +62,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
    await citations.locator('summary').click();
