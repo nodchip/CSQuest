@@ -1,4 +1,4 @@
-import {curriculumAreas,loadQuestAreas} from './quest-board.js';
+import {curriculumAreas,loadQuestAreas,questSearchWords,matchesQuestWords} from './quest-board.js';
 
 let legacyNotes;
 async function loadLegacyNotes() {
@@ -9,13 +9,25 @@ async function loadLegacyNotes() {
   return legacyNotes;
 }
 
-export async function mountLearningNotes(section,{completed,titleFor,lessonFor}){
+let searchIndex;
+function loadSearchIndex(){
+  searchIndex??=fetch('./learning-note-search.json').then(response=>{
+    if(!response.ok)throw Error('Learning note search unavailable');
+    return response.json();
+  }).catch(error=>{searchIndex=undefined;throw error;});
+  return searchIndex;
+}
+
+export async function mountLearningNotes(section,{completed,titleFor,lessonFor,regions,regionFor}){
   const area=section.querySelector('#learning-notes-area');
+  const region=section.querySelector('#learning-notes-region');
+  const query=section.querySelector('#learning-notes-query');
   const list=section.querySelector('.learning-notes-list');
   const status=section.querySelector('.learning-notes-status');
   const more=section.querySelector('.learning-notes-more');
   const sorted=[...completed].reverse();
-  let byQuest=new Map(),visible=12,areaUnavailable=false;
+  let byQuest=new Map(),visible=12,areaUnavailable=false,revision=0;
+  for(const {id,name} of regions)region.add(new Option(name,id));
   try{
     byQuest=await loadQuestAreas();
     if(!section.isConnected)return;
@@ -60,17 +72,30 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor})
     };
     return item;
   }
-  function render({append=false}={}){
-    const matches=area.value?sorted.filter(id=>byQuest.get(id)?.has(area.value)):sorted;
+  async function render({append=false}={}){
+    const request=++revision,words=questSearchWords(query.value);
+    let notes={},searchUnavailable=false;
+    if(words.length){
+      status.textContent='解説を検索しています……';
+      more.hidden=true;
+      try{notes=await loadSearchIndex();}
+      catch{searchUnavailable=true;}
+    }
+    if(request!==revision||!section.isConnected)return;
+    const matches=sorted.filter(id=>(!area.value||byQuest.get(id)?.has(area.value))&&
+      (!region.value||regionFor(id)===region.value)&&matchesQuestWords(`${titleFor(id)} ${notes[id]??''}`,words));
     const first=append?list.children.length:0;
     if(!append)list.replaceChildren();
     list.append(...matches.slice(first,visible).map(buildEntry));
-    const count=matches.length?`${Math.min(visible,matches.length)} / ${matches.length}件`:'この分野で達成した依頼はありません。';
-    status.textContent=areaUnavailable?'分野を読み込めません。'+count:count;
+    const count=matches.length?`${Math.min(visible,matches.length)} / ${matches.length}件`:
+      words.length||region.value?'条件に合う記録はありません。':'この分野で達成した依頼はありません。';
+    status.textContent=(areaUnavailable?'分野を読み込めません。':'')+(searchUnavailable?'解説本文を読み込めないため、依頼名で検索しました。':'')+count;
     more.hidden=visible>=matches.length;
     if(append&&list.children[first])list.children[first].querySelector('summary').focus();
   }
-  area.onchange=()=>{visible=12;render();};
+  const filter=()=>{visible=12;render();};
+  area.onchange=region.onchange=query.oncompositionend=filter;
+  query.oninput=event=>{if(!event.isComposing)filter();};
   more.onclick=()=>{visible+=12;render({append:true});};
   render();
 }

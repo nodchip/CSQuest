@@ -90,14 +90,20 @@ export function questBoardDetails(entry, { byQuest, completed, discovered }) {
   };
 }
 
+const normalizeSearchText = text => text.normalize('NFKC').toLowerCase();
+export const questSearchWords = query => normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
+export function matchesQuestWords(text, words) {
+  if (!words.length) return true;
+  const normalized = normalizeSearchText(text);
+  return words.every(word => normalized.includes(word));
+}
+
 export function searchQuestCatalog(entries, { query = '', area = '', statuses = ['ready'] } = {}, context) {
-  const words = query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = questSearchWords(query);
   return entries.filter(entry => {
     const details = questBoardDetails(entry, context);
     if (!statuses.includes(details.status) || (area && !context.byQuest.get(entry.id)?.has(area))) return false;
-    if (!words.length) return true;
-    const text = [details.title, details.region, details.group, ...details.areas].join(' ').normalize('NFKC').toLowerCase();
-    return words.every(word => text.includes(word));
+    return matchesQuestWords([details.title, details.region, details.group, ...details.areas].join(' '), words);
   });
 }
 

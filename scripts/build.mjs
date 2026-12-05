@@ -72,7 +72,11 @@ await writeFile(`${out}/lesson-modules.json`,JSON.stringify(lessonFiles));
 const questAreas=readQuestAreas(await readFile('docs/curriculum-verification.csv','utf8'));
 await writeFile(`${out}/quest-area-index.json`,JSON.stringify(Object.fromEntries(
   [...questAreas].map(([id,areas])=>[id,[...areas]]))));
-await writeFile(`${out}/learning-legacy-index.json`,JSON.stringify(legacyLearningNotes(appSource)));
+const legacyNotes=legacyLearningNotes(appSource);
+await writeFile(`${out}/learning-legacy-index.json`,JSON.stringify(legacyNotes));
+await writeFile(`${out}/learning-note-search.json`,JSON.stringify({
+  ...legacyNotes,...Object.fromEntries(Object.entries(newEntrances).map(([id,quest])=>[id,quest.lesson])),
+}));
 
 const currentOutputs=new Set(outputs.map(([file])=>outputName(file)));
 for(const dir of ['','chunks/','lessons/','views/']){

@@ -271,7 +271,8 @@ export function updateQuestGroupNotices(state, groupsByRegion, legacy=false){
   const plan=questGroupPlans[region];
   const visible=unlockedQuestGroups(groups,plan,completion(region)).filter(group=>group.available.length||group.complete);
   for(const group of visible){
-   if(!known.has(group.id)&&!plan.start.includes(group.id))pending.add(group.id);
+   if(group.complete)pending.delete(group.id);
+   else if(!known.has(group.id)&&!plan.start.includes(group.id))pending.add(group.id);
    known.add(group.id);
   }
   state.questGroups.known[region]=[...known];

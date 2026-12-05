@@ -684,6 +684,16 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
   padding: .6rem .7rem;
 }
 .region-quests-heading, .travel-journal h2 { margin-block: 0 .35rem; }
+.region-quest-filters,.region-quest-pages { display:flex; flex-wrap:wrap; align-items:end; gap:.45rem .8rem; }
+.region-quest-filters label,.region-quest-pages label { margin:0; }
+.region-quest-filters label:has(input[type=search]) { flex:1 1 16rem; }
+.region-quest-filters input[type=search] { display:block; inline-size:100%; min-block-size:44px; font:inherit; padding:.3rem .5rem; }
+.region-quest-filters label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.45rem; min-block-size:44px; }
+.region-quest-count { margin-block:.4rem; }
+.region-quest-pages { margin-block:.5rem; }
+.travel-place-progress[data-progress="全依頼達成"] { color:#8d5200; font-weight:900; }
+.travel-place[aria-pressed="true"] .travel-place-progress[data-progress="全依頼達成"] { color:#fff0a9; }
+.travel-quest-progress { font-weight:650; }
 .travel-journal > p { margin-block: .3rem .4rem; }
 .travel-journal .actions { gap: .4rem; }
 .travel-journal .actions button { min-block-size: 44px; padding: .3rem .55rem; }
@@ -1022,6 +1032,9 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 }
 
 .learning-notes { margin-block: .6rem 1rem; }
+.learning-note-filters { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); }
+.learning-note-filters label { margin:.35rem 0 0; }
+.learning-note-filters :is(input,select) { display:block; inline-size:100%; min-block-size:44px; font:inherit; }
 .learning-notes > summary { font-weight: 675; }
 .learning-notes-list { list-style: none; padding: 0; margin: .35rem 0; }
 .learning-notes-list details { margin: 0; border-block-start: 1px solid #bdcab8; }

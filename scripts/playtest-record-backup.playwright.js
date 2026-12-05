@@ -8,12 +8,12 @@ async page=>{
   try{
    await p.goto(new URL('./',page.url()).href);
    const click=selector=>p.locator(selector).click();
-   for(const selector of ['#new','#next','#accept','[data-command=forward]','[data-command=forward]','#execute','#return','#back'])await click(selector);
+   for(const selector of ['#new','#next','#accept','[data-command=forward]','[data-command=forward]','#execute','#open-result','#return','#back'])await click(selector);
    await click('#workshop-open-quests');
    const steps=p.locator('[data-board-quest="workshop-steps"]');
    if(!await steps.isVisible())await click('.quest-nav-practice > summary');
    await steps.click();
-   for(const i of [1,0]){await click('[data-step-choice="'+i+'"]');await click('#new-check');}
+   for(const i of [1,0]){await click('[data-step-choice="'+i+'"]');await click('#new-check');await click('#new-next');}
    await click('#finish');await click('#new-back');
    await click('.travel-journal-record');
    await click('.learning-notes > summary');

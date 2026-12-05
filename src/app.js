@@ -208,13 +208,13 @@ import {lampStates,truthForLampNegation,replayLampNegation,advanceLampNegation} 
 import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
 import {combinationPairs,replayHerbCombinations,advanceHerbCombinations,herbCombinationReason} from './endgame-herb-combinations.js';
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias,samplingBiasReason} from './endgame-sampling-bias.js';
-import {createQuestCatalog, openQuestBoard} from './quest-board.js';
+import {createQuestCatalog, openQuestBoard, questSearchWords, matchesQuestWords} from './quest-board.js';
 import {playSound, prepareSound} from './adventure-sound.js';
 import {adventureSaveKey,renderTitle} from './adventure-title.js';
 import {applySettings,mountSettings,settings} from './adventure-settings.js';
 import {openAdventureRecord} from './adventure-record.js';
 import {adventureCompanions, adventurePlan} from './adventure-plan.js';
-import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView} from './quest-registry.js';
+import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView,completedQuestIds,regionalQuestProgress} from './quest-registry.js';
 import {GATHERING_DEBUG_ENABLED,gatheringDebugState} from './debug-gathering-state.js?v=disabled1';
 import {questGroupPlans,unlockedQuestGroups,updateQuestGroupNotices,validQuestGroupNotices} from './quest-group-unlocks.js?v=quest-groups1';
 import {mountainQuestSelector} from './mountain-quest-groups.js?v=region-navigation84';
@@ -1185,13 +1185,13 @@ function showAdventureRecord(opener){
  if(worldFinaleReady(state.completed))milestones.push('12の土地から集いに仲間がそろった');
  if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
  if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
- const completed=new Set([...(state.executed?['workshop-opening']:[]),...state.completed]);
- if(state.storyClimaxComplete)completed.add('world-finale');
+ const completed=completedQuestIds(state);
  const recent=[...(state.executed?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
   .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
  const progress=worldRegionProgress(state.completed);
  const allies=storyRegions.filter(id=>progress[id]===2).length;
  openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,
+  regions:travelPlaces,regionFor:id=>getQuestDefinition(id)?.region,
   lessonFor:async id=>Object.hasOwn(newEntrances,id)?(await loadNewEntrance(id)).quest:undefined});
 }
 function questBoardButton(){
@@ -1637,8 +1637,9 @@ function travel(){
  const current=options.find(place=>place.target===from||place.id===(questAtView(from,state)?.region??storyRegionAt(from)))??options.find(place=>place.id==='workshop');
  const progress=worldRegionProgress(state.completed);
  const festival=festivalProgress(state.completed);
+ const localQuests=regionalQuestProgress(completedQuestIds(state));
  const countFor=id=>festival[id]??progress[id]??0;
- const phaseFor=id=>countFor(id)===2?'完了':visited.has(id)||countFor(id)>0?'進行中':'未到達';
+ const phaseFor=id=>localQuests[id].done===localQuests[id].total?'全依頼達成':countFor(id)===2?'完了':visited.has(id)||countFor(id)>0?'進行中':'未到達';
  const names={workshop:'精霊の工房',observatory:'観測所',tailor:'仕立て屋',guide:'案内所',mountain:'山の中継所',sky:'空の中継塔'};
  const expanded=state.storyClimaxComplete;
  const desktopMap=expanded?'travel-expanded.webp':'travel-terrain.webp';
@@ -1649,7 +1650,8 @@ function travel(){
   const here=place.id===current.id,news=travelNotice(place.id,state),phase=phaseFor(place.id);
   const fresh=newPlaces.has(place.id);
   const [x,y,mx,my]=expanded?expandedTravelCoordinates[place.id]:[place.x,place.y,place.mx,place.my];
-  return `<button class="travel-place${here?' is-current':''}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${phase==='完了'?'✓':phase==='進行中'?'◐':'○'}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
+  const progressMark={'全依頼達成':'★','完了':'✓','進行中':'◐','未到達':'○'}[phase];
+  return `<button class="travel-place${here?' is-current':''}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%" data-travel-place="${place.id}" aria-pressed="false" aria-label="${place.name}、${phase}${here?'、現在地':''}${fresh?'、新しい旅先':''}${news?'、新しい知らせ':''}"><img src="./data/art/travel-${place.id}.webp"${artworkSize(`travel-${place.id}.webp`)} decoding="async" alt=""><span class="travel-place-name"><span class="travel-place-progress" data-progress="${phase}" aria-hidden="true">${progressMark}</span> ${names[place.id]??place.name}${news?'<span class="travel-place-news" aria-hidden="true"> ✉</span>':''}</span>${fresh?'<span class="travel-pin-new" aria-hidden="true">NEW</span>':''}</button>`;
  };
  app.innerHTML=`<section class="scene travel-scene">
   <h1>地図</h1>
@@ -1667,7 +1669,7 @@ function travel(){
       </div>
      </div>
     </div>
-    <p class="travel-legend">○ 未到達　◐ 進行中　✓ 完了　<span>✉ 新しい知らせ</span></p>
+    <p class="travel-legend">○ 未到達　◐ 進行中　✓ 地域のお手伝い済み　★ 全依頼達成　<span>✉ 新しい知らせ</span></p>
    </div>
    <aside class="travel-sidebar" aria-label="土地を選ぶ">
     <label for="travel-list">土地一覧</label>
@@ -1691,10 +1693,12 @@ function travel(){
  function selectPlace(id,fromPin=false){
   const place=options.find(p=>p.id===id)??current;
   const here=place.id===current.id,news=travelNotice(place.id,state),count=countFor(place.id);
+  const {done,total}=localQuests[place.id];
   list.value=place.id;
   for(const button of map.querySelectorAll('[data-travel-place]'))button.setAttribute('aria-pressed',String(button.dataset.travelPlace===place.id));
   detail.innerHTML=`<img class="travel-detail-image" src="./data/art/${place.image}"${artworkSize(place.image)} decoding="async" alt="">
    <h2 id="travel-detail-title">${place.name}</h2><p>${here?'現在地 ・ ':newPlaces.has(place.id)?'新しい旅先 ・ ':''}${phaseFor(place.id)} ・ ${count===2?'地域のお手伝い済み':`地域のお手伝い ${count} / 2`}</p>
+   <p class="travel-quest-progress">依頼 ${done} / ${total}件${done===total?'・すべて達成':`・残り${total-done}件`}</p>
    ${here?'':'<button id="travel-depart" class="primary">ここへ移動</button>'}
    <p>${place.description}</p>${news?`<p class="travel-news"><strong>✉ 新しい知らせ</strong><br>${news}</p>`:''}`;
   const depart=detail.querySelector('#travel-depart');
@@ -1974,8 +1978,9 @@ function setupMidQuestNavigation(region){
  const oldInstruction=[...scene.querySelectorAll('p')].find(p=>p.textContent===(mountain||valley?'手伝いたいことを選びましょう。どれからでも取り組めます。':'手伝いたいことを選びましょう。もう一方も後から選べます。'));
  oldInstruction?.remove();
  const entry=document.createElement('section');
- const allComplete=groups.every(g=>g.complete),remaining=availableGroups.reduce((n,g)=>n+g.remaining,0);
- const pending=state.questGroups?.pending[region]?.length>0;
+ const localProgress=regionalQuestProgress(completedQuestIds(state))[region];
+ const allComplete=localProgress.done===localProgress.total,remaining=availableGroups.reduce((n,g)=>n+g.remaining,0);
+ const pending=!allComplete&&availableGroups.some(group=>group.remaining>0&&state.questGroups?.pending[region]?.includes(group.id));
  entry.innerHTML=`<h2>依頼</h2>${pending?'<p class="quest-unlock-message">新しい相談が届いています。</p>':''}<button class="quest-nav-card" id="${region}-open-quests">${allComplete?'✓ ':''}依頼を見る${allComplete?'<span>すべて達成済み</span>':remaining?`<span>今受けられる依頼：${remaining}件</span>`:'<span>今受けられる依頼はありません</span>'}</button>`;
  if(allComplete){entry.querySelector('button').setAttribute('aria-label','依頼を見る、すべて達成済み');entry.querySelector('button').classList.add('is-complete');}
  entry.append(questBoardButton());
@@ -2024,9 +2029,28 @@ function setupMidQuestNavigation(region){
   .sort((a,b)=>Number(b.remaining>0)-Number(a.remaining>0));
  const directGroup=visibleGroups.length===1?visibleGroups[0].id:null;
  const storyQuests=regionalRecommendations(region);
- const recommended=new Set(storyQuests.filter(id=>!state.completed.includes(id)));
+ const completed=completedQuestIds(state);
+ const recommended=new Set(storyQuests.filter(id=>!completed.has(id)));
  let groupPage=0;
+ let query='',onlyRemaining=false;
  let hiddenSiblings=[];
+ const filterMarkup=`<div class="region-quest-filters"><label>分類・依頼名を検索<input type="search" id="region-quest-search" autocomplete="off"></label><label><input type="checkbox" id="region-quest-remaining"> 未達成のみ表示</label></div><p class="region-quest-count" role="status"></p>`;
+ const matchingQuest=(group,id,words)=>matchesQuestWords(`${group.title} ${questCatalogTitle(id)}`,words);
+ function bindMenuFilters(update){
+  const search=panel.querySelector('#region-quest-search'),remainingInput=panel.querySelector('#region-quest-remaining');
+  search.value=query;
+  remainingInput.checked=onlyRemaining;
+  const refresh=()=>{
+   query=search.value;
+   onlyRemaining=remainingInput.checked;
+   groupPage=0;
+   update();
+  };
+  search.oninput=event=>{if(!event.isComposing)refresh();};
+  search.oncompositionend=refresh;
+  remainingInput.onchange=refresh;
+  update();
+ }
  function closeMenu(){
   panel.hidden=true;
   scene.hidden=false;
@@ -2044,31 +2068,48 @@ function setupMidQuestNavigation(region){
   }
   panel.hidden=false;
   if(!group){
-   panel.innerHTML=`<h1>${placeName}の依頼</h1><p>手伝いたいことを選びましょう。</p><p>✓ は、その種類の依頼をすべて達成した印です。</p><div class="quest-nav-list"></div><button id="windmill-menu-back">← ${placeName}へ戻る</button>`;
+   panel.innerHTML=`<h1>${placeName}の依頼</h1>${filterMarkup}<div class="quest-nav-list"></div><nav class="actions region-quest-pages" aria-label="依頼の種類のページ"></nav><button id="windmill-menu-back">← ${placeName}へ戻る</button>`;
    const list=panel.querySelector('.quest-nav-list');
+   const navigation=panel.querySelector('.region-quest-pages'),count=panel.querySelector('.region-quest-count');
    const pageSize=5;
    if(availableGroups.length<groups.length){const hint=document.createElement('p');hint.textContent='お手伝いを進めると、ほかの相談も届きます。';list.before(hint);}
-   visibleGroups.slice(groupPage*pageSize,(groupPage+1)*pageSize).forEach(g=>{
-    const button=document.createElement('button');button.className='quest-nav-card'+(g.complete?' is-complete':'');
-    button.textContent=`${g.complete?'✓ ':''}${g.title}`;
-    if(g.complete)button.setAttribute('aria-label',`${g.title}、すべて達成済み`);
-    if(!g.complete){const info=document.createElement('span');info.textContent=g.remaining?`今受けられる依頼：${g.remaining}件`:'今受けられる依頼はありません';button.append(info);}
-    button.onclick=()=>openMenu(g.id);list.append(button);
-   });
-   if(!list.children.length)list.textContent='今受けられる依頼はありません。';
-   if(visibleGroups.length>pageSize){
-    const navigation=document.createElement('nav');navigation.className='actions';navigation.setAttribute('aria-label','依頼の種類のページ');
+   const renderGroups=()=>{
+    const words=questSearchWords(query);
+    const matches=visibleGroups.filter(g=>g.available.some(id=>(!onlyRemaining||!completed.has(id))&&matchingQuest(g,id,words))
+     ||!onlyRemaining&&g.complete&&matchesQuestWords(g.title,words));
+    if(matches.length&&groupPage*pageSize>=matches.length)groupPage=0;
+    list.replaceChildren();
+    count.textContent=matches.length?`${matches.length}分類`:'条件に合う依頼はありません。';
+    for(const g of matches.slice(groupPage*pageSize,(groupPage+1)*pageSize)){
+     const done=g.quests.filter(id=>completed.has(id)).length;
+     const button=document.createElement('button');button.className='quest-nav-card'+(g.complete?' is-complete':'');
+     button.textContent=g.title;
+     const info=document.createElement('span');
+     info.textContent=`${g.complete?'✓':'達成'} ${done} / ${g.quests.length}件`;
+     button.append(info);
+     if(g.complete)button.setAttribute('aria-label',`${g.title}、すべて達成済み、${info.textContent}`);
+     button.onclick=()=>openMenu(g.id);list.append(button);
+    }
+    const pages=Math.ceil(matches.length/pageSize);
+    navigation.hidden=pages<2;
+    navigation.replaceChildren();
+    if(pages<2)return;
     if(groupPage>0){const previous=document.createElement('button');previous.textContent='← 前の種類';previous.onclick=()=>openMenu(null,groupPage-1);navigation.append(previous);}
-    const label=document.createElement('span');label.textContent=`${groupPage+1} / ${Math.ceil(visibleGroups.length/pageSize)}`;navigation.append(label);
-    if((groupPage+1)*pageSize<visibleGroups.length){const next=document.createElement('button');next.textContent='次の種類 →';next.onclick=()=>openMenu(null,groupPage+1);navigation.append(next);}
-    list.after(navigation);
-   }
+    const label=document.createElement('label');label.textContent='ページ ';
+    const pageSelect=document.createElement('select');pageSelect.id='region-quest-page';
+    for(let i=0;i<pages;i++)pageSelect.add(new Option(`${i+1} / ${pages}`,String(i)));
+    pageSelect.value=String(groupPage);
+    pageSelect.onchange=()=>{openMenu(null,Number(pageSelect.value));panel.querySelector('#region-quest-page')?.focus();};
+    label.append(pageSelect);navigation.append(label);
+    if(groupPage+1<pages){const next=document.createElement('button');next.textContent='次の種類 →';next.onclick=()=>openMenu(null,groupPage+1);navigation.append(next);}
+   };
+   bindMenuFilters(renderGroups);
    panel.querySelector('#windmill-menu-back').onclick=closeMenu;
   }else{
-   panel.innerHTML=`<h1>${group.title}</h1><p>✓ は達成済みの依頼です。</p><div class="quest-nav-list"></div><button id="windmill-menu-back">← ${directGroup?placeName:'依頼の種類'}へ戻る</button>`;
+   panel.innerHTML=`<h1>${group.title}</h1>${filterMarkup}<div class="quest-nav-list"></div><button id="windmill-menu-back">← ${directGroup?placeName:'依頼の種類'}へ戻る</button>`;
    const list=panel.querySelector('.quest-nav-list');
    group.available.forEach(id=>{
-    const original=buttons[id],done=id==='workshop-opening'?state.executed:state.completed.includes(id);
+    const original=buttons[id],done=completed.has(id);
     if(!regionHasQuest(id)&&!done)return;
     const button=document.createElement('button');button.className='quest-nav-card'+(done?' is-complete':'');button.dataset.boardQuest=id;
     const fallback=questCatalogTitle(id);
@@ -2119,6 +2160,25 @@ function setupMidQuestNavigation(region){
     hint.textContent=messages.find(message=>/(二つ|２つ|2つ).*(相談|届|頼)/.test(message))??'この種類の依頼を進めると、ここに新しい依頼が追加されます。';
     list.after(hint);
    }
+   const rows=[...panel.querySelectorAll('[data-board-quest]')];
+   const practice=panel.querySelector('.quest-nav-practice');
+   const featuredHeading=panel.querySelector('.quest-nav-recommended');
+   bindMenuFilters(()=>{
+    const words=questSearchWords(query);
+    let matches=0,extras=0,featuredCount=0;
+    for(const row of rows){
+     const id=row.dataset.boardQuest;
+     row.hidden=onlyRemaining&&completed.has(id)||!matchingQuest(group,id,words);
+     if(!row.hidden){matches++;if(recommended.has(id))featuredCount++;else extras++;}
+    }
+    if(featuredHeading)featuredHeading.hidden=!featuredCount;
+    if(practice){
+     practice.hidden=!extras;
+     practice.querySelector('summary').textContent=`ほかの依頼（${extras}件）`;
+     if(words.length||!featuredCount)practice.open=true;
+    }
+    panel.querySelector('.region-quest-count').textContent=matches?`${matches}件`:'条件に合う依頼はありません。';
+   });
    panel.querySelector('#windmill-menu-back').onclick=directGroup?closeMenu:()=>openMenu();
   }
   panel.querySelector('h1').tabIndex=-1;panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);

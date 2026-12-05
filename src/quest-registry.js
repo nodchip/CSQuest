@@ -139,6 +139,24 @@ export function getQuestDefinition(id) {
   return id === gatheringQuest.id ? gatheringQuest : questDefinitions.get(id);
 }
 
+export function completedQuestIds(adventure) {
+  const completed = new Set();
+  if (adventure.executed) completed.add('workshop-opening');
+  for (const id of adventure.completed ?? []) if (questDefinitions.has(id)) completed.add(id);
+  if (adventure.storyClimaxComplete) completed.add(gatheringQuest.id);
+  return completed;
+}
+
+export function regionalQuestProgress(completed) {
+  const progress = {};
+  for (const {id,region} of questDefinitions.values()) {
+    const count = progress[region] ??= {done:0,total:0};
+    count.total++;
+    if (completed.has(id)) count.done++;
+  }
+  return progress;
+}
+
 export function questAtView(place, adventure) {
   const field = sharedViewFields.get(place);
   return getQuestDefinition(field ? adventure?.[field] : questIdsByView.get(place));

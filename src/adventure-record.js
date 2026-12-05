@@ -2,7 +2,7 @@ import {showAdventureModal} from './adventure-modal.js';
 import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestCurriculum} from './quest-board.js';
 import {storyQuestAreas} from './story-quest-areas.js';
 
-export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor}) {
+export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board adventure-record';
   dialog.setAttribute('aria-labelledby', 'adventure-record-heading');
@@ -20,7 +20,11 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     </section>
     <details class="learning-notes">
       <summary>学びのまとめ</summary>
-      ${completed.size?'<p>達成した依頼の「情報科学とのつながり」を、最近達成した順に読み返せます。</p><label>分野 <select id="learning-notes-area" disabled><option value="">すべての分野</option></select></label><p class="learning-notes-status" role="status"></p><ul class="learning-notes-list"></ul><button type="button" class="learning-notes-more" hidden>もっと見る</button>':'<p>依頼を達成すると、ここで解説を読み返せます。</p>'}
+      ${completed.size?`<div class="learning-note-filters">
+       <label>依頼名・解説を検索 <input type="search" id="learning-notes-query"></label>
+       <label>地域 <select id="learning-notes-region"><option value="">すべての地域</option></select></label>
+       <label>分野 <select id="learning-notes-area" disabled><option value="">すべての分野</option></select></label>
+      </div><p class="learning-notes-status" role="status"></p><ul class="learning-notes-list"></ul><button type="button" class="learning-notes-more" hidden>もっと見る</button>`:'<p>依頼を達成すると、ここで解説を読み返せます。</p>'}
     </details>
     <section aria-labelledby="curriculum-progress-heading">
       <h3 id="curriculum-progress-heading">CS2023 全17分野の進み具合</h3>
@@ -58,7 +62,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
       const status=notes.querySelector('.learning-notes-status');
       status.textContent='まとめを読み込んでいます……';
       loading=import('./learning-notes.js').then(({mountLearningNotes})=>
-        notes.isConnected&&mountLearningNotes(notes,{completed,titleFor,lessonFor})).catch(()=>{
+        notes.isConnected&&mountLearningNotes(notes,{completed,titleFor,lessonFor,regions,regionFor})).catch(()=>{
         loading=undefined;
         status.textContent='まとめを読み込めませんでした。いったん閉じてから開き直してください。';
       });
