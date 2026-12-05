@@ -107,7 +107,7 @@ const cargo=stages([
   condition(measurement('三つの荷を運びます。まだ荷を運んでいないときと、一つ運んだあとの帳面を比べよう。',
     [['moment','見る時点',{start:'運ぶ前',middle:'一つ運んだあと'}]],
     ({moment})=>cargoLog(moment==='start'?cargoStart(3):move(cargoStart(3))),[{moment:'start'},{moment:'middle'}])),
-  condition(measurement('一つ運んだところで、到着の控えに誤って二つ足す場合を試します。一つだけ足すように替え、最初の数と合うか調べてね。',
+  condition(measurement('一つ運んだあと、もう一つ運びます。2回目に控えへ1つ足す場合と、誤って2つ足す場合を比べましょう。残りと控えを足すと、最初の3つに合いますか？',
     [['update','一つ運んだときの記録',{wrong:'二つ運んだと書く',good:'一つ運んだと書く'}]],({update})=>{
       const next=move(move(cargoStart(3)),update==='wrong'?2:1);
       return [...cargoLog(next),['最初の数と合う',yes(agreed(next))]];
