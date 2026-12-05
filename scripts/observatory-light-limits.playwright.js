@@ -72,6 +72,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["最初の2枚が同じでも、3枚目は1列目で3、2列目で1です","幅が4分の1なら、4番目のずれはちょうど境目で内側に入りません","鏡を0.2動かすと光の位置は3.24から4.84まで変わり、ずれ1未満の幅には入っても0.1未満には入りません","半分ずつ足すと、それまでの合計と1との差も毎日半分になるため、8日目でも合計は1未満です","後の区切りは一日分が小さくなっても、倍の日数があるため、どの区切りでも合計で少なくとも0.5増えます","鏡2の近くでは、分子と分母の共通の掛け算を外すと、比が4へ近づくと分かります"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -93,7 +94,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
