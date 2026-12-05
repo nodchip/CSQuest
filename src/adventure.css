@@ -780,12 +780,14 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
 .step-workspace .step-feedback p { overflow-wrap: anywhere; }
 .step-activity-preview { margin-block: .45rem; }
 @media (min-width: 760px) {
+  main:has(.step-quest) > h1 { margin-block: .65rem .35rem; }
+  main:has(.step-quest) > .speech { margin-block: .55rem; }
+  main:has(.step-quest) > .speech .dialogue { padding: .55rem .75rem; font-size: 1rem; line-height: 1.5; }
+  main:has(.step-quest) > .speech .portrait { flex-basis: 3rem; inline-size: 3rem; block-size: 3rem; }
+  .step-quest { margin-block: .55rem; padding: .9rem 1.15rem; }
   .step-workspace {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
   }
-  .step-controls { grid-column: 2; grid-row: 1 / 3; }
-  .step-feedback-slot { grid-column: 1; }
   .step-board { --step-cell: clamp(2.5rem, 4.9vw, 3.6rem); }
 }
 
@@ -815,6 +817,7 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 #new-status:empty { display: none; }
 .task-review { margin-block-start: .45rem; padding: .5rem .65rem; border-inline-start: .2rem solid #547a5e; background: #eef7e9; scroll-margin-block: .6rem; }
 .task-review p { margin: 0 0 .4rem; }
+.task-review h4, .quest-trial-results h4 { margin-block: .35rem; }
 .task-review button { min-block-size: 44px; padding-block: .35rem; }
 .task-conditions { margin-block: .35rem .65rem; padding-inline-start: 1.5rem; }
 .task-choice-groups { display: grid; gap: .45rem; }
@@ -844,9 +847,10 @@ main:has(.additional-quest) > .speech .dialogue { padding: .4rem .6rem; margin: 
 .step-board .step-cell-answer {
  inline-size: 100%; block-size: 100%; padding: 0; border: 1px solid #547a5e;
  border-radius: .38rem; background: #eef7e9; font-size: .94rem; font-weight: 700;
+ display: grid; place-items: center; cursor: pointer;
 }
-.step-board .step-cell-answer[aria-pressed=true] { background: #315f46; color: #fff; }
-.step-board .step-cell-answer:focus-visible { position: relative; z-index: 2; }
+.step-board .step-cell-answer[data-selected=true] { background: #315f46; color: #fff; }
+.task-columns:has(.task-review:not([hidden])) .step-cell-answer { cursor: default; pointer-events: none; }
 
 .quest-board-filters label { display: grid; row-gap: .15rem; }
 .quest-board-filters :is(input,select) { inline-size: 100%; margin: 0; }

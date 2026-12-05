@@ -16,6 +16,21 @@ async page=>{
     const add=async(...commands)=>{for(const cmd of commands)await click('[data-command='+cmd+']');};
     const bottom=selector=>p.locator(selector).first().evaluate(node=>Math.ceil(node.getBoundingClientRect().bottom));
     const verify=async(value,message)=>{if(!await value)throw Error(message);};
+    const verifyPathReview=async()=>{
+     const open=p.locator('.step-controls .step-feedback-slot #open-result');
+     await open.waitFor();
+     await verify(open.evaluate(node=>node===document.activeElement),'result button did not receive focus');
+     await verify(await p.locator('.step-view :is(#open-result,#new-next,.task-review,button)').count()===0,'the board contains progression controls');
+     if(viewport.width>=760){
+      await p.evaluate(()=>scrollTo(0,0));
+      const bounds=await p.evaluate(()=>['.step-view','#execute','#open-result'].map(selector=>{
+       const {top,right,bottom,left}=document.querySelector(selector).getBoundingClientRect();
+       return {top,right,bottom,left};
+      }));
+      await verify(bounds[1].left>=bounds[0].right&&bounds[2].left>=bounds[0].right,'the controls and result are not to the right');
+      await verify(bounds.every(({top,bottom})=>top>=0&&bottom<=viewport.height),'the board, execute and result buttons do not fit: '+JSON.stringify(bounds));
+     }
+    };
     await click('#new');await click('#next');await click('#accept');
 
     await add('right','forward');
@@ -30,6 +45,7 @@ async page=>{
     await click('#execute');
     if(reducedMotion==='no-preference')await p.locator('.step-board.step-playing .step-actor[data-direction="2"]').waitFor();
     await p.locator('.step-feedback h3').waitFor();
+    await verify(await p.locator('.step-controls .step-feedback-slot h3').count()===1,'the failure is outside the controls');
     await verify(await p.evaluate(()=>window.sawStepAnimation)===(reducedMotion==='no-preference'),'motion does not match the device preference');
     await verify(p.locator('.step-blocked').count(),'wall contact is missing from the result');
     await verify(!(await p.locator('.step-playing').count()),'motion did not finish');
@@ -43,7 +59,7 @@ async page=>{
      await p.locator('.step-board.step-playing .step-actor[style*="--step-x: 1"]').waitFor();
      await p.locator('.step-board.step-playing .step-goal.step-reached').waitFor();
     }
-    await p.locator('#success-dialog[open]').waitFor();
+    await verifyPathReview();await click('#open-result');
     await click('#review');
     await verify(p.locator('.step-visited').count(),'the route is missing after achievement');
     await click('#open-result');await click('#return');await click('#back');
@@ -54,7 +70,7 @@ async page=>{
     await add('forward','right','forward');
     const forestBottom=await bottom('#execute');
     await click('#execute');
-    await p.locator('#success-dialog[open]').waitFor();
+    await verifyPathReview();await click('#open-result');
     await click('#return');await click('#back');
     const workshopQuest=async id=>{
      await click('#workshop-open-quests');
@@ -65,14 +81,14 @@ async page=>{
     };
     for(const [id,commands] of [['branch',['forward','ifWall','forward']],['loop',['twice','right','twice']]]){
      await workshopQuest(id);await click('#accept');await add(...commands);
-     await click('#execute');await click('#return');await click('#back');
+     await click('#execute');await verifyPathReview();await click('#open-result');await click('#return');await click('#back');
     }
     await workshopQuest('workshop-steps');
     await click('#step-preview');
     await p.locator('.step-activity-preview .step-visited').first().waitFor();
     await p.locator('#step-preview:not(:disabled)').waitFor();
     await verify(p.locator('.step-activity-preview .step-actor[data-direction="2"]').count(),'preview did not finish facing south');
-    await click('[data-new-choice="1"]');await click('#new-check');await click('#step-preview');
+    await click('[data-new-choice="1"]');await click('#new-check');await click('#new-next');await click('#step-preview');
     await p.locator('#step-preview:not(:disabled)').waitFor();
     await verify(p.locator('.step-activity-preview .step-actor[data-direction="3"]').count(),'second preview did not turn west');
     await click('#new-back');
@@ -90,7 +106,7 @@ async page=>{
     await click('[data-board-quest="river"]');await click('#accept');
     await add('forward','ifWall','forward');
     const riverBottom=await bottom('#execute');
-    await click('#execute');await p.locator('#success-dialog[open]').waitFor();await click('#review');
+    await click('#execute');await verifyPathReview();await click('#open-result');await click('#review');
     await verify(await p.locator('.step-goal.step-reached').count()===2,'both water levels must show their separate routes');
     await verify(errors.length===0,errors.join(' / '));
     runs.push({viewport,reducedMotion,failureBottom,forestBottom,riverBottom});

@@ -43,7 +43,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
-   let firstChart;
+   let firstChart,finalReadings;
    const initialChecks=await next.locator('li').count();
    const explanations=["東は4便遅れましたが、全20便なので20%です","棒が東の20%でも、目盛りが「便」なら20便と読めてしまいます"];
    for(const [i,comparisons] of trials.entries()){
@@ -75,12 +75,18 @@ async page=>{
     const reason=p.locator('#new-reason');
     await reason.waitFor();
     if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    if(await p.locator('.task-controls .task-review #new-next').count()!==1||
+       await p.locator('.task-visual :is(button,.task-review)').count())throw Error('the visual area contains controls');
+    finalReadings=await p.locator('.task-visual #experiment-readings').innerText();
     await p.keyboard.press('Enter');
    }
    await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
+   if(await p.locator('.task-controls #open-result').count()!==1||
+      await p.locator('.task-visual #experiment-readings').innerText()!==finalReadings||
+      !await p.locator('.task-controls #experiment-observations li').count())throw Error('the final readings, log, or right-column completion is missing');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset.webp"]');
    await art.evaluate(img=>img.decode());

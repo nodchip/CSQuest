@@ -24,11 +24,13 @@ async page=>{
     return Math.ceil(box.y+box.height);
    };
    for(const selector of ['#new','#next','#accept','[data-command=forward]','[data-command=forward]','#execute'])await click(selector);
+   await click('#open-result');
    await click('#success-dialog .next-quest');
    await p.locator('#forest-accept').waitFor();
    await click('#forest-accept');
    for(const id of ['forward','right','forward'])await click('[data-command='+id+']');
    await click('#execute');
+   await click('#open-result');
    await p.locator('#success-dialog .next-quest').waitFor();
    await click('#return');await click('#back');
    await dismiss();
@@ -53,9 +55,9 @@ async page=>{
    await click('#new-check');
    if(!(await p.locator('#new-reason').innerText()).includes('その場で右に回る'))throw Error('movement explanation missing');
    await click('#new-next');
-   const west=p.locator('[data-step-choice="0"]');
+   const west=p.locator('.task-controls [data-new-choice="0"]');
    await west.focus();await p.keyboard.press('Space');
-   if(await p.locator('[data-new-choice="0"]').getAttribute('aria-pressed')!=='true')throw Error('keyboard did not select a cell');
+   if(await p.locator('[data-step-choice="0"]').getAttribute('data-selected')!=='true')throw Error('the keyboard selection did not update its board cell');
    await click('#new-check');
    await click('#new-next');
    await p.locator('#success-dialog[open]').waitFor();

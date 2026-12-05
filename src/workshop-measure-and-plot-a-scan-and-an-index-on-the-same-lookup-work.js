@@ -11,8 +11,7 @@ export const benchmarkScanAndIndexedLookup={
 };
 import {drawNoticeLogicTable} from './garden-notice-logic.js';
 
-export function drawLookupBenchmark(container,plot){
- if(plot)drawNoticeLogicTable(container,plot);
+export function drawLookupBenchmark(visual,controls){
  const figure=document.createElement('figure');
  figure.className='garden-output-example';
  const caption=document.createElement('figcaption');
@@ -56,7 +55,7 @@ export function drawLookupBenchmark(container,plot){
   if(running)return;
   running=true;
   action.setAttribute('aria-disabled','true');
- status.textContent='札を探す時間を測っています。';
+  status.textContent='札を探す時間を測っています。';
   results.replaceChildren();
   canvas.hidden=true;
   try{
@@ -93,8 +92,9 @@ export function drawLookupBenchmark(container,plot){
    action.removeAttribute('aria-disabled');
   }
  });
- figure.append(caption,action,status);
+ figure.append(caption);
  if(context)figure.append(canvas);
  figure.append(results);
- container.append(figure);
+ visual.append(figure);
+ controls.append(action,status);
 }

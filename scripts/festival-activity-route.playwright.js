@@ -7,7 +7,7 @@ async page => {
     {region: 'guide', quest: 'guide-signs', advice: '道しるべを作ろう', preview: '.sign-board'},
   ];
   for (const width of [390, 1280]) {
-    const context = await page.context().browser().newContext({viewport: {width, height: 900}});
+    const context = await page.context().browser().newContext({viewport: {width, height: width === 390 ? 844 : 800}});
     const p = await context.newPage();
     const errors = [];
     p.on('pageerror', error => errors.push(String(error)));
@@ -44,11 +44,22 @@ async page => {
           if (!(await p.locator('#four-status').innerText()).includes('門は閉じたまま')) throw Error('Missing gate result');
         } else {
           for (const scene of quest.scenarios) {
-            for (const index of scene.answer) await p.locator(`[data-four-choice="${index}"]`).click();
+            for (const index of scene.answer) {
+              const option = p.locator(`[data-four-choice="${index}"], [data-group-choice="${index}"]`);
+              if (await option.getAttribute('type') === 'radio') await option.check();
+              else await option.click();
+            }
             if (!(await p.locator(route.preview).innerText()).includes(scene.choices[scene.answer[0]])) throw Error('The result did not reflect the choices');
             await p.locator('#four-check').click();
+            await p.locator('.task-controls #new-next').press('Enter');
           }
           await p.locator('#success-dialog[open]').waitFor();
+          await p.locator('#review').click();
+          await p.waitForFunction(()=>document.activeElement.id==='open-result');
+          if (!await p.locator(`.task-visual ${route.preview}`).isVisible() ||
+              !await p.locator('.task-controls #open-result').isVisible()) throw Error('The final observation or completion control moved');
+          await p.locator('#open-result').click();
+          await p.locator('#finish').click();
         }
         if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error('Horizontal overflow');
       }

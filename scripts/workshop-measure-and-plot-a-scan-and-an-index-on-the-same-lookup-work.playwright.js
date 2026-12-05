@@ -65,10 +65,11 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     if(i===1){
-     const measure=p.locator('figure').filter({has:p.getByRole('button',{name:'同じ伝票で二つの台を測る'})});
-     await measure.getByRole('button').focus();
+     const measure=p.locator('.task-visual #experiment-benchmark-plot figure');
+     const button=p.locator('.task-controls').getByRole('button',{name:'同じ伝票で二つの台を測る'});
+     await button.focus();
      await p.keyboard.press('Space');
-     await measure.getByRole('status').filter({hasText:'どちらも各回1,024枚を見つけました'}).waitFor();
+     await p.locator('.task-controls').getByRole('status').filter({hasText:'どちらも各回1,024枚を見つけました'}).waitFor();
      if(await measure.locator('table tbody tr').count()!==9)throw Error('benchmark is missing runs or median');
      if(!await measure.locator('canvas').isVisible())throw Error('the measured comparison is not charted');
      const median=await measure.locator('table tbody tr').last().innerText();
@@ -81,6 +82,7 @@ async page=>{
     await p.keyboard.press('Enter');
    }
    await p.locator('#success-dialog[open]').waitFor();
+   if(await p.locator('.task-visual #experiment-benchmark-plot table tbody tr').count()!==9)throw Error('completion removed the measurements');
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
    await citations.locator('summary').click();

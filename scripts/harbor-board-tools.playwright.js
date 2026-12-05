@@ -33,6 +33,7 @@ async page=>{
     if(!(await reason.innerText()).includes(word))throw Error('correct answer reason missing: '+word);
     if(await p.locator('#new-check').isVisible())throw Error('answer can still be submitted');
     const button=p.locator('#new-next');
+    if(await p.locator('.task-controls #new-next').count()!==1||await p.locator('.task-visual .task-review').count())throw Error('review is outside the controls');
     if(!await button.evaluate(element=>element===document.activeElement))throw Error('continue button did not receive focus');
     const bounds=await p.evaluate(()=>{
      const parts=[document.querySelector('#new-prompt'),document.querySelector('.task-choices,.task-choice-groups'),document.querySelector('.task-review:not([hidden])')];
@@ -69,7 +70,13 @@ async page=>{
    await check();
    if(!(await p.locator('#new-status').innerText()).includes('各項目から1つずつ'))throw Error('incomplete choices were not explained');
    await choose([1,2,4]);
+   const reference=p.locator('.task-visual #new-reference');
+   const referenceBefore=await reference.innerText();
+   if(!referenceBefore.includes('北の船向けの重さの見本'))throw Error('missing observation before trial');
    await p.locator('#harbor-board-trial').focus();await p.keyboard.press('Space');
+   if(await p.locator('.task-controls #harbor-board-trial-results').count()!==1||
+      await p.locator('.task-visual :is(#harbor-board-trial-results,#new-trial-feedback)').count())throw Error('trial feedback entered the visual column');
+   if(await reference.innerText()!==referenceBefore)throw Error('the reference changed during a trial');
    if(!(await report.innerText()).includes('今は「1,234.50 kg」と出ています'))throw Error('locale mismatch not reported');
    if(!(await report.innerText()).includes('見本と区切りが逆'))throw Error('locale consequence not reported');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('report heading not focused');
@@ -105,6 +112,7 @@ async page=>{
    if(!(await p.locator('#success-dialog').innerText()).includes('コールバック'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');
+   if(await p.locator('.task-controls #open-result').count()!==1||await p.locator('.task-visual').count())throw Error('completed non-visual scene has the wrong layout');
    await click('#open-result');await click('#finish');await resume();
    const art=p.locator('img[src$="result-harbor-board-tools.webp"]');
    await art.evaluate(img=>img.decode());

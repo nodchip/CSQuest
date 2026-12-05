@@ -24,7 +24,7 @@ export function nonoBoard(level, {name, target = '灯りのかけら', marker = 
       finish && here && trace.length > 0 && 'step-reached',
       lastBlocked && (blocksAtEdge ? here : wallAhead(position, x, y)) && 'step-blocked'].filter(Boolean).join(' ');
     const answer = answers?.findIndex(([column, row]) => column === x && row === y) ?? -1;
-    const choose = answer < 0 ? '' : `<button type="button" class="step-cell-answer" data-step-choice="${answer}" aria-label="${label}を選ぶ" aria-pressed="${selected.includes(answer)}">${answer + 1}</button>`;
+    const choose = answer < 0 ? '' : `<span class="step-cell-answer" data-step-choice="${answer}" data-selected="${selected.includes(answer)}" aria-hidden="true">${answer + 1}</span>`;
     return `<div class="${classes}" role="gridcell" data-grid-column="${x}" data-grid-row="${y}" data-tile-name="${label}" aria-label="${label}${here ? '、ノノ、' + directions[position.direction] + '向き' : ''}">${wall ? '<span aria-hidden="true">♣</span>' : finish ? `<span aria-hidden="true">${marker}</span>` : ''}${choose}</div>`;
   }).join('');
   return `<div class="map step-board" role="grid" aria-label="${name}" style="--step-columns:${cols}">

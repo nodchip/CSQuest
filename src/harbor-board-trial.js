@@ -16,6 +16,12 @@ export const harborFormatGroups=[
 const amounts=[1234.5,0,16.75];
 const expectedAmounts=['1.234,50','0,00','16,75'];
 
+export const harborFormatReference={
+ caption:'北の船向けの重さの見本',
+ columns:['量った重さ','掲示板の表示'],
+ rows:amounts.map((amount,index)=>[amount+' kg',expectedAmounts[index]+' kg']),
+};
+
 export function runHarborFormatTrial(cards){
  if([0,2,4].some(i=>cards.includes(i)===cards.includes(i+1))){
   return {ok:false,lines:['区切り方、小数部の桁数、表示の道具に渡す値を、それぞれ1つ選んでください。']};
@@ -48,6 +54,12 @@ export const harborBoardGroups=[
 
 const events=['arrival','departure'];
 const eventNames={arrival:'到着',departure:'出発'};
+
+export const harborBoardReference={
+ caption:'受付に届く通知の順番',
+ columns:['試す順番','最初の通知','次の通知'],
+ rows:[['朝','到着','出発'],['夜','出発','到着']],
+};
 
 export function runHarborBoardTrial(cards){
  if([0,2].some(i=>cards.includes(i)&&cards.includes(i+1))){
