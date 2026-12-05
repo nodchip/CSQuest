@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -45,6 +45,7 @@ async page=>{
     [[["mode:together","stop:first","run"],"在庫 4、取り置き 0、二つの合計 4"],[["mode:separate","run"],"在庫 1、取り置き 0、二つの合計 1"],[["mode:together","stop:both","run"],"在庫 1、取り置き 3、二つの合計 4"]],
     [[["source:halt","backup:none","run"],"戻せた台帳 変更後"],[["source:lost","run"],"戻せた台帳 戻せない"],[["backup:copy","run"],"戻せた台帳 変更前の控え"]]
    ];
+   const explanations=["空き表だけ書いたところで止まると、その棚は使用中になりますが、巻物は古い棚を指します","確定する前に灯りが消えると、変更を途中で止めて元に戻せます","在庫だけを先に確定すると、途中で止めたあとに在庫1、取り置き0のままで、残りの3つが記録から消えます","棚が読めるなら、記録から確定した変更を戻せます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -63,7 +64,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("ジャーナリング"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

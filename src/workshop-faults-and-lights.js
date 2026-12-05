@@ -65,10 +65,10 @@ function journeyResult({light,start,ticks}){
   const {window,outcome}=missionOutcome(light,start);
   return ticks===missionLength||window.slice(0,ticks).includes(0)?outcome:null;
 }
-const records=condition(measurement('二つの灯台を十二刻ずつ見ます。灯っていた刻と、四刻続けて灯っているうちに船を出せる回数を、それぞれ数えよう。',
+const records=condition(measurement('2つの灯台を12刻ずつ見ます。船を出せるのは、灯りがついている刻です。船を出せる刻と、出発してから4刻続けて灯りがつき、渡り切れる刻を比べましょう。',
   [['light','灯台',lampNames]],({light})=>{
     const {uptime,total,eligible,success}=availabilitySummary(light);
-    return [['灯っていた刻',uptime+' / '+total],['出発できた回数',eligible+'回'],['四刻続けて渡れた出発',success+'回']];
+    return [['灯っていた刻',uptime+' / '+total],['船を出せる刻',eligible+'回'],['四刻続けて渡れた出発',success+'回']];
   },[{light:'frequent'},{light:'long'}]));
 const repairs=condition(measurement('点灯から九十刻で止まる模型です。修理に十刻かかる場合と一刻で直る場合で、消灯も含めた全体のうち、灯台を使えた割合を比べよう。',
   [['repair','修理にかかる刻',{slow:'十刻',quick:'一刻'}]],
