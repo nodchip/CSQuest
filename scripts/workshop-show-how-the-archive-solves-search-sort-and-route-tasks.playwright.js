@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [390,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -43,6 +43,7 @@ async page=>{
     [[["method:insert","tie:left","run"],"「2」の札の順番 赤 → 青"],[["method:merge","run"],"「2」の札の順番 赤 → 青"],[["tie:right","run"],"「2」の札の順番 青 → 赤"]],
     [[["well:skip","square:skip","direct:use","run"],"市場までの最短時間 2刻、三か所を結べたか 結べていない"],[["well:use","square:use","direct:skip","run"],"市場までの最短時間 3刻、三か所を結べたか 結べた、整備費 3"],[["well:skip","direct:use","run"],"市場までの最短時間 2刻、三か所を結べたか 結べた、整備費 4"]]
    ];
+   const explanations=["3、4、1では真ん中の4より小さい1が右にもあるので、左だけ見て探すと見落とします","右の2を先に取ると番号順にはなっても青が赤より前になります","知らせを市場へ運ぶなら直接の2刻が、泉経由の3刻より早いです"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions)await act(action);
@@ -56,7 +57,12 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("途中で保つ性質、求める結果を確かめます"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
