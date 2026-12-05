@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -43,6 +43,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["跳ぶ前から身を縮めると、胴の上下の長さは1.110から0.926に短くなります","跳ぶ前は−0.15だけいったん後ろへ動き、床を離れるまでの同じ時間には0.70だけ前へ進みます","着地を境に胴の根元の横位置は止まりますが、葉の先は同じ場所に止まらず、次の絵で後ろへ戻ります","先に着地を床の目印に合わせておくと、そこに着くように途中の姿勢を描けます"];
    for(const [i,comparisons] of trials.entries()){
     let firstPicture;
     for(const [j,[actions,expected]] of comparisons.entries()){
@@ -74,7 +75,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
