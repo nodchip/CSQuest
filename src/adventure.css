@@ -1,5 +1,6 @@
 :root{font-family:system-ui,sans-serif;color:#233e30;background:#f4f3e8;line-height:1.8}
 :root[data-size=large]{font-size:125%}:root[data-contrast=high]{color:#102719;background:#fff}
+:root[data-size=extra-large]{font-size:150%}
 *{box-sizing:border-box}body{margin:0}header{max-width:58rem;margin:auto;padding:1.2rem;display:flex;justify-content:space-between;gap:1rem;color:#315a43;font-weight:700}header small{font-weight:400}
 header{flex-wrap:wrap;align-items:center;gap:.3rem .75rem}
 .adventure-identity {
@@ -471,11 +472,6 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
   padding-inline-start: .65rem;
   font-weight: 600;
 }
-.travel-journal-reaction {
-  border-inline-start: .2rem solid #568565;
-  padding-inline-start: .65rem;
-}
-.travel-journal-record { margin-block-start: .6rem; }
 .adventure-record > section + section { margin-block: 1.4rem; }
 .footprints { padding-inline-start: 1.35rem; }
 .curriculum-progress {
@@ -585,7 +581,10 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
   margin: .25rem 0;
   padding: 0;
 }
-#success-dialog.adventure-modal .speech:first-of-type { margin-block-start: .5rem; }
+#success-dialog.adventure-modal {
+  box-sizing: border-box;
+  max-inline-size: min(34rem, calc(100% - 1rem));
+}
 .quest-success-actions {
   position: sticky;
   inset-block-end: 0;
@@ -680,13 +679,42 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
   padding: .6rem .7rem;
 }
 .region-quests-heading, .travel-journal h2 { margin-block: 0 .35rem; }
+.travel-journal > p { margin-block: .3rem .4rem; }
+.travel-journal .actions { gap: .4rem; }
+.travel-journal .actions button { min-block-size: 44px; padding: .3rem .55rem; }
+.travel-journal-navigation { margin-block-start: .35rem; }
 .regional-dashboard .quest-nav-card { padding: .5rem .65rem; }
 .regional-dashboard .open-quest-board { margin-block-start: .4rem; }
 .travel-journal :is(.travel-journal-advice, .travel-journal-goal, .travel-journal-local) {
   margin-block: .25rem;
 }
-.travel-journal-reaction { margin-block: .35rem; }
-.travel-journal-next { margin-block-start: .2rem; }
+.travel-journal-reaction, .travel-journal-advice { margin-block: .25rem; }
+:is(#success-dialog, .travel-journal, .requirements-voices) .speech {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  align-items: start;
+  gap: .45rem;
+  margin-block: .4rem;
+}
+:is(#success-dialog, .travel-journal, .requirements-voices) .portrait {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  margin: 0;
+}
+:is(#success-dialog, .travel-journal, .requirements-voices) .dialogue {
+  inline-size: auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding: .4rem .55rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.travel-journal .portrait { inline-size: 1.9rem; block-size: 1.9rem; }
+.travel-journal .speech { margin-block: 0; }
+.travel-journal .dialogue { padding-block: .3rem; }
+.travel-journal .dialogue br { display: none; }
+.travel-journal .dialogue strong { margin-inline-end: .3em; }
 .quest-nav-card.is-recommended {
   background: #f3f8e8;
   border-inline-start: .42rem solid #507a46;

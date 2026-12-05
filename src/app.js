@@ -1216,30 +1216,30 @@ function questBoardButton(){
  return button;
 }
 const regionReactions={
- workshop:['リラ','工房の灯りを見て、森から帰ってきた旅人がほっとしていたよ。'],
- river:['ミズホ','水かさが違う日にも、川沿いを通る人が安心できるね。'],
- city:['ミナ','市場とギルドの仕事に、少し余裕ができたよ。'],
- harbor:['レン','知らせを待つ家族のことを、船のみんなも気にかけてくれているよ。'],
- archive:['アオイ','棚の間で本を探す旅人から、見つけやすくなったと言われたよ。'],
- windmill:['ゲン','風車のそばで、村の人たちが次の仕事を相談しているよ。'],
- mountain:['ソラ','荷物を運ぶ仲間が、次に通る道をみんなで確かめているよ。'],
- valley:['ユノ','記録がそろって、前の出来事も探し直せるようになったよ。'],
- sky:['アルト','塔へ届く知らせを、次の当番にも引き継げるようになったよ。'],
- mist:['シノ','霧の中で立ち止まっていた人に、落ち着いて案内できたよ。'],
- forge:['アカリ','道具のことを、次の作業をする人にも伝えておいたよ。'],
- station:['ハル','次の便を待つ人に、今の様子を伝えられたよ。'],
- garden:['ナギ','庭に来た子どもたちが、一緒に整えた飾りを眺めていたよ。'],
- observatory:['セナ','雲の話を聞きに来た人が、帰る前に空を見上げていたよ。'],
- tailor:['ダリオ','旅人の願いを思い出しながら、祭りの贈り物を用意しているよ。'],
- guide:['マルタ','はじめて来た旅人も、案内を確かめて歩き出せたわ。'],
+ workshop:['lira','工房の灯りを見て、森から帰ってきた旅人がほっとしていたよ。'],
+ river:['mizuho','水かさが違う日にも、川沿いを通る人が安心できるね。'],
+ city:['mina','市場とギルドの仕事に、少し余裕ができたよ。'],
+ harbor:['ren','知らせを待つ家族のことを、船のみんなも気にかけてくれているよ。'],
+ archive:['aoi','棚の間で本を探す旅人から、見つけやすくなったと言われたよ。'],
+ windmill:['toma','風車のそばで、村の人たちが次の仕事を相談しているよ。'],
+ mountain:['sora','荷物を運ぶ仲間が、次に通る道をみんなで確かめているよ。'],
+ valley:['yuno','記録がそろって、前の出来事も探し直せるようになったよ。'],
+ sky:['alto','塔へ届く知らせを、次の当番にも引き継げるようになったよ。'],
+ mist:['shino','霧の中で立ち止まっていた人に、落ち着いて案内できたよ。'],
+ forge:['akari','道具のことを、次の作業をする人にも伝えておいたよ。'],
+ station:['haru','次の便を待つ人に、今の様子を伝えられたよ。'],
+ garden:['nagi','庭に来た子どもたちが、一緒に整えた飾りを眺めていたよ。'],
+ observatory:['sena','雲の話を聞きに来た人が、帰る前に空を見上げていたよ。'],
+ tailor:['dario','旅人の願いを思い出しながら、祭りの贈り物を用意しているよ。'],
+ guide:['marta','はじめて来た旅人も、案内を確かめて歩き出せたわ。'],
 };
 function travelJournal(region,entry,readyQuests){
  const journal=document.createElement('section');
  journal.className='panel travel-journal';
  journal.setAttribute('aria-labelledby','travel-journal-title');
- journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p>旅の目標と、次にできることを確認できます。</p><div role="status"><p class="travel-journal-goal"><span></span><span class="travel-journal-count" hidden></span></p><p class="travel-journal-local" hidden></p></div><button type="button" class="travel-journal-milestone primary" hidden></button><div class="actions" role="group" aria-label="相談相手"></div><p class="travel-journal-advice" aria-live="polite" aria-atomic="true"></p><button type="button" class="primary travel-journal-next"></button>';
+ journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p>旅の目標と、次にできることを確認できます。</p><div role="status"><p class="travel-journal-goal"><span></span><span class="travel-journal-count" hidden></span></p><p class="travel-journal-local" hidden></p></div><button type="button" class="travel-journal-milestone primary" hidden></button><div class="actions" role="group" aria-label="相談相手"></div><div class="travel-journal-advice" aria-live="polite" aria-atomic="true"></div><div class="actions travel-journal-navigation"><button type="button" class="primary travel-journal-next"></button></div>';
  const reachable=availableTravelPlaces(state),place=travelPlaces.find(item=>item.id===region);
- const companions=adventureCompanions(state),names={nono:'ノノ',kaede:'カエデ'};
+ const companions=adventureCompanions(state);
  const [goal,count]=journal.querySelector('.travel-journal-goal').children;
  const local=journal.querySelector('.travel-journal-local'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
  const options=journal.querySelector('[role="group"]');
@@ -1267,10 +1267,10 @@ function travelJournal(region,entry,readyQuests){
   local.replaceChildren('この土地の手伝い ',localCount);
  }
  if(plan.localProgress===2&&regionReactions[region]){
-  const [speaker,line]=regionReactions[region],reaction=document.createElement('p');
+  const reaction=document.createElement('div');
   reaction.className='travel-journal-reaction';
-  reaction.textContent=`${speaker}「${line}」`;
-  local.after(reaction);
+  reaction.innerHTML=dialogue(...regionReactions[region]);
+  local.parentElement.after(reaction);
  }
  const milestone=journal.querySelector('.travel-journal-milestone');
  if(plan.milestone==='gathering'){
@@ -1285,7 +1285,7 @@ function travelJournal(region,entry,readyQuests){
  function showAdvice(plan){
   for(const option of options.children)option.setAttribute('aria-pressed',String(option.dataset.companion===companion));
   const questTitle=plan.quest?questCatalogTitle(plan.quest):null;
-  advice.textContent=`${names[companion]}「${plan.advice??`『${questTitle}』を、ここで手伝えるよ。`}」`;
+  advice.innerHTML=dialogue(companion,plan.advice??`『${questTitle}』を、ここで手伝えるよ。`);
   action.hidden=!plan.quest&&!plan.action;
   if(plan.quest){
    action.textContent=`「${questTitle}」を開く`;
@@ -1302,7 +1302,7 @@ function travelJournal(region,entry,readyQuests){
  const record=document.createElement('button');
  record.type='button';record.className='travel-journal-record';record.textContent='冒険と学びの記録';
  record.onclick=()=>showAdventureRecord(record);
- journal.append(record);
+ action.parentElement.append(record);
  entry.after(journal);
 }
 function persist(){
@@ -3640,7 +3640,7 @@ function towerGateQuest(){
     activity=`<p>谷で保管した控えを信頼できるものとして比べます。届いた記録の違う部分を選び、「控えどおりに直す」を押しましょう。</p><p>控え：${originalWords.join(' ／ ')}</p><p>届いた記録：</p><div class="actions">${receivedWords.map((word,i)=>`<button data-tg-action="spot:${i}" aria-pressed="${result.selected===i}" ${result.done?'disabled':''}>${word}${result.selected===i?'（選択中）':''}</button>`).join('')}</div><p><button data-tg-action="restore" ${result.done?'disabled':''}>控えどおりに直す</button></p>${result.done?`<p>直した記録：${originalWords.join(' ／ ')}</p>`:''}`;
     hint='「場所」「灯りの色」「時刻」を左から一つずつ比べます。';
   }
-  app.innerHTML=questActivityLayout({panelClass:id==='gate-access'?'compact-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="tg-status" role="status" tabindex="-1">${result.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='tower'?'中継塔':'関所'}へ戻る</button></div>`,after:`${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"tg-success",title:`${q.title}`,lesson:towerGateQuestLessons[id],body:`<p>${speaker==='alto'?'アルト':'シノ'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+  app.innerHTML=questActivityLayout({panelClass:id==='gate-access'?'compact-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="tg-status" role="status" tabindex="-1">${result.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='tower'?'中継塔':'関所'}へ戻る</button></div>`,after:`${result.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"tg-success",title:`${q.title}`,lesson:towerGateQuestLessons[id],body:`${dialogue(speaker,'一緒に考えてくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
   const status=app.querySelector('#tg-status');
   const sendingAnother=id==='tower-forward'&&result.index<forwarding.length-1;
   if(sendingAnother)status.insertAdjacentHTML('afterend',taskReviewMarkup(false));
@@ -3871,7 +3871,7 @@ function forgeStationQuest(){
   intro='棚は三ます。大きな荷物は続いた二ます、小さな荷物は一ますを使うよ。重ならないように置こう。';
   activity=`<p>今置く荷物：<strong>${s.round===0?'大きな荷物（続いた2ます）':s.round===1?'小さな荷物（1ます）':'すべて置きました'}</strong></p><div class="actions">${[1,0,2].map(i=>button('slot:'+i,`${i+1}番：${s.occupied.includes(i)?'使用中':s.selected.includes(i)?'選択中':'空き'}`,s.done||s.occupied.includes(i))).join('')}${button('place','選んだ場所に置く',s.done)}</div>`;hint='選んだますをもう一度押すと選択を外せます。大きな荷物は隣り合う2ますです。';
  }
- app.innerHTML=questActivityLayout({panelClass:id==='forge-cpu'?'compact-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="fs-status" role="status" tabindex="-1">${s.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='forge'?'鍛冶街':'駅'}へ戻る</button></div>`,after:`${s.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"fs-success",title:`${q.title}`,lesson:forgeStationQuestLessons[id],body:`<p>${speaker==='akari'?'アカリ':'ハル'}「一緒に考えてくれてありがとう！」<br>ノノ「やったね！」</p><div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
+ app.innerHTML=questActivityLayout({panelClass:id==='forge-cpu'?'compact-quest':'',title:`${q.title}`,speech:`${dialogue(speaker,intro)}`,goal:`${q.goal}`,body:`${activity}<p id="fs-status" role="status" tabindex="-1">${s.done?'目標を達成しました！':'状態を確かめながら進めましょう。'}</p><details><summary>手がかりを聞く</summary><p>${hint}</p></details>${warning()}<div class="actions"><button id="undo" ${history.length?'':'disabled'}>直前の操作を取り消す</button><button id="reset">この依頼を最初からやり直す</button><button id="back">${q.region==='forge'?'鍛冶街':'駅'}へ戻る</button></div>`,after:`${s.done?`<section class="result"><h2>目標を達成しました！</h2><button id="open-result" class="primary">達成の場面を見る</button></section>${questSuccessDialog({headingId:"fs-success",title:`${q.title}`,lesson:forgeStationQuestLessons[id],body:`${dialogue(speaker,'一緒に考えてくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div>`})}`:''}`});
  const status=app.querySelector('#fs-status');
  const checkingFirstNumber=id==='forge-bits'&&s.round===0;
  if(checkingFirstNumber)status.insertAdjacentHTML('afterend',taskReviewMarkup(false));
@@ -9435,7 +9435,15 @@ function requirementsLab(kind){
   body=task?`<h3>${p.scene+1}人目の話</h3><p>「私は${task.speaker}です。${task.reason}ために、${task.need}ことがしたいです」</p>${field('speaker','だれとして',p.speaker)}${field('need','何をしたい',p.need)}${field('reason','何のために',p.reason)}<p>組み立て中：${p.speaker??'だれ？'}として、${p.need??'何を？'}したい。${p.reason??'何のため？'}ため。</p>`:`<p>話した人が挙げた立場・したいこと・理由を組み合わせました。実際には本人への確認や例外の検討が必要です。</p>`;
  }else{
   intro='旅人の発言が食い違って見えます。どの情報と、だれが見るかをたずね、答えを聞いてから約束を試しましょう。この模型では本人を正しく確認できると仮定します。名前の表示だけで本人確認できるわけではありません。';progress=p.scene===0?'質問を確認中':`${Math.min(p.scene-1,requirementsAccessCases.length)} / ${requirementsAccessCases.length}`;
-  if(p.scene===0)body=`<h3>二人の声</h3><p>ミナ「時刻表は、だれでも見られるとうれしい」</p><p>レン「自分の予約は、ほかの人に見られたくない」</p><p>どんな情報か、だれが見られるかを質問しましょう。</p><div class="actions"><button data-requirements-action="question:records" ${p.questions.includes('records')?'disabled':''}>何の情報を掲示する？</button><button data-requirements-action="question:viewers" ${p.questions.includes('viewers')?'disabled':''}>それぞれ誰が見られる？</button></div>${p.questions.includes('records')?'<p>マルタ「時刻表と、一人ずつの予約があるよ」</p>':''}${p.questions.includes('viewers')?'<p>ミナとレン「時刻表は誰でも、予約は本人だけが見られるようにしよう」</p>':''}`;
+  if(p.scene===0)body=`<section class="requirements-voices">
+   <h3>二人の声</h3>
+   ${dialogue('mina','時刻表は、だれでも見られるとうれしい。')}
+   ${dialogue('ren','自分の予約は、ほかの人に見られたくない。')}
+   <p>どんな情報か、だれが見られるかを質問しましょう。</p>
+   <div class="actions"><button data-requirements-action="question:records" ${p.questions.includes('records')?'disabled':''}>何の情報を掲示する？</button><button data-requirements-action="question:viewers" ${p.questions.includes('viewers')?'disabled':''}>それぞれ誰が見られる？</button></div>
+   ${p.questions.includes('records')?dialogue('marta','時刻表と、一人ずつの予約があるよ。'):''}
+   ${p.questions.includes('viewers')?dialogue('mina','時刻表はだれでも見られるようにしよう。')+dialogue('ren','そうだね。予約は本人だけが見られるようにしよう。'):''}
+  </section>`;
   else if(p.done)body='<p>時刻表は誰でも見られ、予約は本人だけが見られるという、この場面の合意を二人で試しました。別の利用者や例外も確認する必要があります。</p>';
   else{const task=requirementsAccessCases[p.scene-1];body=`<h3>合意した約束を試す：${p.scene} / ${requirementsAccessCases.length}</h3><p>時刻表は誰でも見られ、予約は本人だけが見られます。</p><p>${task.viewer}は「${task.record}」を見られますか？</p><div class="actions"><button data-requirements-action="choose:deny" aria-pressed="${p.choice===false}">見られない</button><button data-requirements-action="choose:allow" aria-pressed="${p.choice===true}">見られる</button></div>`;}
  }

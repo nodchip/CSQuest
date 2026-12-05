@@ -6,7 +6,7 @@ let settingsProtected=false;
 export let settings={size:'normal',contrast:'normal',motion:'system',sound:true};
 try{
   const raw=localStorage.getItem(settingsKey);
-  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on',sound:value.sound!==false};}
+  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large','extra-large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on',sound:value.sound!==false};}
 }catch{settingsProtected=true;}
 export function applySettings(){
  const root=document.documentElement;
@@ -25,7 +25,7 @@ function openSettings(){
   <h1 id="settings-heading">設定</h1>
   <div class="settings-fields">
    <label class="settings-sound"><input type="checkbox" id="settings-sound" autofocus> 効果音を鳴らす</label>
-   <label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
+   <label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option><option value="extra-large">さらに大きく</option></select></label>
    <label>コントラスト <select id="contrast"><option value="normal">標準</option><option value="high">強め</option></select></label>
    <label>画面の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label>
   </div>
