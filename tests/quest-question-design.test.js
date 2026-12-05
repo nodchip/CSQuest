@@ -292,16 +292,17 @@ test('港の掲示板は全6場面で前提と正誤の理由を示す',()=>{
  assert.match(scenarios[0].choiceFeedback[1],/2469 kg.*2470 kg/u);
 });
 
-test('全地域の選択式の設問には、答えを確かめた後に読む個別の理由がある',()=>{
+test('全地域の選択・試行・実験には、設問や選択肢と異なる正答理由がある',()=>{
+ const normalize=text=>text?.trim().replace(/[。．]$/u,'').replace(/\s+/gu,' ');
  for(const [id,quest] of Object.entries(newEntrances)){
+  const experiment=getWorkshopExperiment(id);
   for(const [stage,scene] of quest.scenarios.entries()){
-   if(getWorkshopExperiment(id)?.prompts[stage])continue;
    const place=`${id} 場面${stage+1}`;
    assert.ok(scene.reason?.trim(),`${place} に正答理由がない`);
-   assert.notEqual(scene.reason,scene.prompt,place);
-   for(const index of new Set([scene.answer,...(scene.alternateAnswers??[])].flat())){
-    assert.notEqual(scene.reason,quest.choiceLabels?.[stage]?.[index]??scene.choices[index],place);
-   }
+   const shownPrompt=[experiment?.prompts[stage]??scene.prompt].flat();
+   const choices=scene.choices.map((choice,i)=>quest.choiceLabels?.[stage]?.[i]??choice);
+   const repeated=[scene.prompt,scene.hint,...shownPrompt,...choices].some(text=>normalize(text)===normalize(scene.reason));
+   assert.ok(!repeated,`${place} の正答理由が設問・ヒント・選択肢と同じ`);
   }
  }
 });
