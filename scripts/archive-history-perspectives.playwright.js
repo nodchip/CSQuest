@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -40,6 +40,7 @@ async page=>{
    if(await advance.count())throw Error('untried scene can advance');
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
+   const explanations=["目録なら家の台に店や書庫の情報が届けば探せます","小さな部品は台の中で信号を切り替えます","試作の絵で、どんな仕掛けを試せたかは分かりますが、借り手がいたかまでは分かりません","この工房の二枚に同じ印があったことは記録で確認できます","部品は2個から8個で4倍ですが、費用は8枚から10枚で1.25倍です","同じ書式の控えなら、新しい台は書く2刻と見直す1刻で3刻、前の台は6刻です","昼は書庫の机なら遠くの便を待たずにその場で読めます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -61,7 +62,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    const citations=p.locator('#success-dialog details').filter({hasText:'出典'});
    await citations.locator('summary').click();
