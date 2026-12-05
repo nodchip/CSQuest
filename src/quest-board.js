@@ -132,7 +132,7 @@ export function loadQuestCurriculum() {
   return areaRequest;
 }
 
-export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose, onProgress }) {
+export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose, onProgress, allComplete = false }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board';
   dialog.setAttribute('aria-labelledby', 'quest-board-heading');
@@ -175,6 +175,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   const list = find('#quest-board-results');
   const previous = find('#quest-board-previous');
   const next = find('#quest-board-next');
+  const navigation = previous.parentElement;
   const statusGroup = find('.quest-board-status');
   const statusOptions = [...statusGroup.querySelectorAll('input')];
   const showAll = find('#quest-board-show-all');
@@ -188,12 +189,15 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   function update() {
     const matches = searchQuestCatalog(entries, filters, context);
     const first = page * pageSize;
+    const celebrate = allComplete && filters.statuses.includes('ready') && !filters.statuses.includes('completed');
     count.textContent = matches.length
       ? `${matches.length}件中 ${first + 1}〜${Math.min(first + pageSize, matches.length)}件`
-      : filters.statuses.length === 0 ? '表示する依頼を選んでください。'
+      : celebrate ? 'すべての依頼を達成しました！達成済みの依頼からいつでも振り返れます。'
+        : filters.statuses.length === 0 ? '表示する依頼を選んでください。'
         : filters.statuses.length === 1 && filters.statuses[0] === 'ready' ? '今受けられる依頼は見つかりません。'
           : '条件に合う依頼はありません。';
     showAll.hidden = matches.length > 0 || filters.statuses.length === statusOptions.length;
+    showAll.textContent = celebrate ? '達成済みの依頼を見る' : 'すべての依頼を見る';
     const focusedQuest = list.contains(document.activeElement) ? document.activeElement.dataset.questId : null;
     list.replaceChildren();
     for (const entry of matches.slice(first, first + pageSize)) {
@@ -229,6 +233,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
     if (focusedQuest) list.querySelector(`[data-quest-id="${CSS.escape(focusedQuest)}"]`)?.focus();
     previous.disabled = page === 0;
     next.disabled = first + pageSize >= matches.length;
+    navigation.hidden = matches.length <= pageSize;
   }
 
   function applyFilters() {
@@ -241,7 +246,9 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   query.oninput = event => { if (!event.isComposing) applyFilters(); };
   query.oncompositionend = applyFilters;
   showAll.onclick = () => {
-    for (const option of statusOptions) option.checked = true;
+    const celebrate=allComplete&&filters.statuses.includes('ready')&&!filters.statuses.includes('completed');
+    if(celebrate){query.value='';area.value='';}
+    for (const option of statusOptions) option.checked = !celebrate || option.value==='completed';
     applyFilters();
     count.focus();
   };

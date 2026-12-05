@@ -214,7 +214,7 @@ import {adventureSaveKey,renderTitle} from './adventure-title.js';
 import {applySettings,mountSettings,settings} from './adventure-settings.js';
 import {openAdventureRecord} from './adventure-record.js';
 import {adventureCompanions, adventurePlan} from './adventure-plan.js';
-import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView,completedQuestIds,regionalQuestProgress} from './quest-registry.js';
+import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView,completedQuestIds,regionalQuestProgress,questCollectionProgress} from './quest-registry.js';
 import {GATHERING_DEBUG_ENABLED,gatheringDebugState} from './debug-gathering-state.js?v=disabled1';
 import {questGroupPlans,unlockedQuestGroups,updateQuestGroupNotices,validQuestGroupNotices} from './quest-group-unlocks.js?v=quest-groups1';
 import {mountainQuestSelector} from './mountain-quest-groups.js?v=region-navigation84';
@@ -1186,13 +1186,37 @@ function showAdventureRecord(opener){
  if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
  if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
  const completed=completedQuestIds(state);
+ const collection=questCollectionProgress(state,completed);
  const recent=[...(state.executed?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
   .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
  const progress=worldRegionProgress(state.completed);
  const allies=storyRegions.filter(id=>progress[id]===2).length;
- openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,
+ openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,collection,
+  congratulations:collection.complete?completionCongratulations():'',
   regions:travelPlaces,regionFor:id=>getQuestDefinition(id)?.region,
   lessonFor:async id=>Object.hasOwn(newEntrances,id)?(await loadNewEntrance(id)).quest:undefined});
+}
+function completionCongratulations(){
+ return [
+  ['lira','工房で初めて灯りをともした日を覚えているわ。各地の頼みを最後まで聞いてくれてありがとう。'],
+  ['nono','全部の依頼をやりとげたね！ 一緒に試して、考えて、できたことを手帳で振り返ろう。'],
+  ['kaede','遠い土地にも何度も足を運んだね。もう一度遊びたい依頼があったら、また訪ねてみよう。'],
+  ['mizuho','水かさが変わっても、村のみんなは明るい道を歩けるよ。ありがとう。'],
+  ['mina','街に来る荷物も人も、迎える準備ができたよ。最後まで手伝ってくれてありがとう！'],
+  ['ren','家族に知らせを届けた日から、ずいぶん遠くまで来たね。お祝いができてうれしいよ。'],
+  ['aoi','探していた記録を見つけるたびに、文庫に人が戻ってきたわ。ありがとう。'],
+  ['toma','橋も風車も、安心して使えるようになったよ。里のみんなで君の旅を祝うよ。'],
+  ['sora','たくさんの山道を歩いたね。目印をたどって、いつでも中継所に寄っておくれ。'],
+  ['yuno','荷物を届ける人も、受け取る人も、帳面を見るたび助かっているわ。'],
+  ['alto','塔から各地へ知らせを送るよ。すべての依頼をやり遂げた旅人がいるってね！'],
+  ['shino','霧が深い日も戸を開けて待っているわ。ここまでよく歩いてきたわね。'],
+  ['akari','一緒に直した道具が、今日も鍛冶街で働いているよ。手伝ってくれてありがとう。'],
+  ['haru','今日の風は穏やかだ。ひと休みしたら、好きな土地にまた寄っておくれ。'],
+  ['nagi','庭の花を集めて花束を作ったよ。長い旅を祝いましょう。'],
+  ['sena','きれいに晴れたら、観測所でまた空を見ようね。旅の話も聞かせて。'],
+  ['dario','どんな旅支度が必要か、いろんな人の話を聞いてくれたね。お疲れさま。'],
+  ['marta','案内所で出会った旅人にも、あなたの旅を話しておくわ。全部のお手伝い、本当にありがとう。'],
+ ].map(([speaker,line])=>dialogue(speaker,line)).join('');
 }
 function questBoardButton(){
  const button=document.createElement('button');
@@ -1211,7 +1235,7 @@ function questBoardButton(){
   const entries=createQuestCatalog([travelPlaces.find(place=>place.id==='workshop'),...travelPlaces.filter(place=>place.id!=='workshop')],allQuestGroups(state,true),questCatalogTitle,ready);
   openQuestBoard(app,{
    opener:button,entries,
-   completed:new Set(state.executed?[...state.completed,'workshop-opening']:state.completed),
+   completed:completedQuestIds(state),allComplete:questCollectionProgress(state).complete,
    discovered,
    onProgress:showAdventureRecord,
    lockHint(entry){
@@ -1299,7 +1323,7 @@ function travelJournal(region,entry,readyQuests){
   for(const option of options.children)option.setAttribute('aria-pressed',String(option.dataset.companion===companion));
   const questTitle=plan.quest?questCatalogTitle(plan.quest):null;
   advice.innerHTML=dialogue(companion,plan.advice??`『${questTitle}』を、ここで手伝えるよ。`);
-  action.hidden=!plan.quest&&!plan.action;
+  action.hidden=plan.action==='record'||(!plan.quest&&!plan.action);
   if(plan.quest){
    action.textContent=`「${questTitle}」を開く`;
    action.onclick=()=>openRegionalQuest(place,plan.quest);
@@ -1359,7 +1383,7 @@ function title(){
  questReturn.hidden=true;
  document.documentElement.dataset.region='workshop';
  adventureHeader.querySelector('small').textContent='はじまりの工房';
- renderTitle(app,{hasSave:!!state,warning:error,start:startNewAdventure,resume:resumeAdventure});
+ renderTitle(app,{hasSave:!!state,warning:error,start:startNewAdventure,resume:resumeAdventure,progress:state?questCollectionProgress(state):undefined});
 }
 async function startNewAdventure(){if(state&&!await confirmAdventure('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();}
 function resumeAdventure(){render();focusNewView();}
@@ -1532,7 +1556,13 @@ function choices(){
   const selection=state.place==='talk'?`<section class="panel" id="next-scene" tabindex="-1"><h2>ノノの話</h2>${dialogue('nono','近くにはどんな道があるのかな？ 出かけるときは、一緒に行こうね！')}</section>`:'';
   const count=workshopHelpingIds.filter(id=>state.completed.includes(id)).length;
   const ready=unlocked(state.completed);
-  const journeyAdvice=ready?'ノノとなら、少し遠くまで行けそうね。川向こうの村にも、灯りに困っている人がいるそうよ。':count?'ありがとう。ほかにも困っている人がいるみたい。一緒に様子を見に行きましょう。':'ノノ、ほかの道も歩いてみたいのね。まずは近くで困っている人たちを手伝いながら、一緒に道に慣れていきましょう。';
+  const journeyAdvice=state.storyClimaxComplete&&questCollectionProgress(state).complete
+   ?'全部の土地のお手伝いをやり遂げたのね。工房でひと息ついて、ノノと旅の手帳を開いてみましょう。'
+   :state.fourFestivalSeen?'四つの土地の祭り、にぎやかだったわね。まだ手を貸してほしい人がいたら、会いに行ってみましょう。'
+   :state.storyClimaxComplete?'レンの手紙が届いて、みんなほっとしていたわ。海の向こうの四つの土地からも、祭りの話が届いているのよ。'
+   :ready?'ノノとなら、少し遠くまで行けそうね。川向こうの村にも、灯りに困っている人がいるそうよ。'
+   :count?'ありがとう。ほかにも困っている人がいるみたい。一緒に様子を見に行きましょう。'
+   :'ノノ、ほかの道も歩いてみたいのね。まずは近くで困っている人たちを手伝いながら、一緒に道に慣れていきましょう。';
   app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" alt="森のそばの精霊の工房"><h1>精霊の工房</h1>${dialogue('lira',journeyAdvice)}<h2>工房で過ごす</h2><div class="actions"><button id="talk">ノノと話す</button></div><h2>近くのお手伝い</h2><div class="actions"><button id="outside">森の入口へ：薬草の届けもの${state.completed.includes('forest')?'（達成済み）':''}</button><button data-encounter="branch">木立の道へ：届けもの${state.completed.includes('branch')?'（達成済み）':''}</button><button data-encounter="loop">工房の水路へ：消えた灯り${state.completed.includes('loop')?'（達成済み）':''}</button>${newButtons('workshop')}</div>${ready?'<h2>旅立ち</h2><div class="actions"><button id="travel">旅先を選ぶ</button></div>':''}${selection}${warning()}</section>`;
   bindNewButtons();
   if(state.storyClimaxComplete&&festivalReady(state.completed)){

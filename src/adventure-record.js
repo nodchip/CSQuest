@@ -2,7 +2,7 @@ import {showAdventureModal} from './adventure-modal.js';
 import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestCurriculum} from './quest-board.js';
 import {storyQuestAreas} from './story-quest-areas.js';
 
-export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor}) {
+export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor, collection, congratulations}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board adventure-record';
   dialog.setAttribute('aria-labelledby', 'adventure-record-heading');
@@ -11,9 +11,19 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     <dl class="record-totals">
       <div><dt>訪ねた土地</dt><dd>${visited.length}か所</dd></div>
       <div><dt>本編で力を貸してくれる仲間</dt><dd>${allies} / ${storyTotal}人</dd></div>
-      <div><dt>達成した依頼</dt><dd>${completed.size}件</dd></div>
+      <div><dt>達成した依頼</dt><dd>${collection.done} / ${collection.total}件（${collection.percent}%）</dd></div>
     </dl>
     <p class="record-milestone"></p>
+    ${congratulations?`<details class="completion-memento">
+      <summary>全依頼達成の記念</summary>
+      <section class="completion-certificate" aria-labelledby="completion-certificate-heading">
+       <h3 id="completion-certificate-heading">全依頼達成の証</h3>
+       <p>あなたは仲間とともに16の土地を巡り、すべての依頼を達成しました。</p>
+       <p>達成した依頼 ${collection.done} / ${collection.total}件（100%）</p>
+      </section>
+      <h3>仲間からのお祝い</h3>
+      ${congratulations}
+    </details>`:''}
     <section aria-labelledby="record-recent-heading">
       <h3 id="record-recent-heading">最近達成した依頼</h3>
       ${recent.length ? '<ul class="record-recent"></ul>' : '<p>達成した依頼がここに並びます。</p>'}

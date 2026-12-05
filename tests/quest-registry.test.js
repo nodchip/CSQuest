@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {allQuestGroups, applyQuestProgress, getQuestDefinition, questAtView, questDefinitions} from '../src/quest-registry.js';
+import {allQuestGroups, applyQuestProgress, getQuestDefinition, questAtView, questDefinitions, completedQuestIds, regionalQuestProgress, questCollectionProgress} from '../src/quest-registry.js';
 import {newEntrances} from '../src/new-entrances.js';
 import {questGroupPlans, unlockedQuestGroups, updateQuestGroupNotices} from '../src/quest-group-unlocks.js';
 import {workshopGroupPlacements, workshopQuestPlacements} from '../src/workshop-regional-assignments.js';
@@ -34,6 +34,20 @@ test('quest lookup recognises an activity, its ending, and its saved route', () 
   ]) assert.equal(questAtView(place, adventure)?.id, id, place);
   assert.equal(questAtView('travel', adventure), undefined);
   assert.equal(questAtView('city-quest', {}), undefined);
+});
+
+test('completion includes the opening lamp and gathering exactly once', () => {
+  const complete = {executed:true, completed:[...questDefinitions.keys()], storyClimaxComplete:true};
+  assert.equal(questDefinitions.size,2023);
+  assert.deepEqual(questCollectionProgress(complete), {done:2024,total:2024,percent:100,complete:true});
+  const incomplete={...complete,storyClimaxComplete:false};
+  assert.deepEqual(questCollectionProgress(incomplete), {done:2023,total:2024,percent:99.9,complete:false});
+  const partial = completedQuestIds({executed:true,completed:['city-sort','city-sort','unknown']});
+  assert.deepEqual([...partial],['workshop-opening','city-sort']);
+  const regions=Object.values(regionalQuestProgress(completedQuestIds(complete)));
+  assert.equal(regions.length,16);
+  assert.ok(regions.every(count=>count.done===count.total));
+  assert.equal(regions.reduce((sum,count)=>sum+count.total,0),2023);
 });
 
 test('progress updates retain the old histories and record each achievement once', () => {

@@ -1,14 +1,16 @@
-import {adventureSaveKey, renderTitle} from './adventure-title.js';
+import {adventureSaveKey, renderTitle, showTitleProgress} from './adventure-title.js';
 import {applySettings, mountSettings} from './adventure-settings.js';
+import {collectCompletedQuests,summarizeQuestCollection} from './quest-collection.js';
 
 const app = document.querySelector('#app');
 let loading = false;
 let hasSave = false;
 let warning = '';
+let saved;
 try {
   const raw = localStorage.getItem(adventureSaveKey);
   if (raw !== null) {
-    const saved = JSON.parse(raw);
+    saved = JSON.parse(raw);
     if (typeof saved?.place !== 'string' || !Array.isArray(saved.program)) throw new TypeError('invalid save');
     hasSave = true;
   }
@@ -44,6 +46,14 @@ async function enter(action, event) {
 applySettings();
 mountSettings();
 renderTitle(app, {hasSave, warning, start: event => enter('start', event), resume: event => enter('resume', event)});
+if (hasSave) {
+  const label = app.querySelector('.title-progress');
+  fetch('./quest-ids.json').then(response=>response.ok?response.json():[]).then(ids=>{
+    if (!ids.length) return;
+    const known = new Set(ids);
+    showTitleProgress(label,summarizeQuestCollection(collectCompletedQuests(saved,known),known.size));
+  }).catch(()=>{});
+}
 if (location.hash === '#debug-resume' && new URLSearchParams(location.search).get('debug') === 'gathering') {
   enter('debug');
 }

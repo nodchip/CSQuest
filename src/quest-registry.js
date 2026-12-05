@@ -19,6 +19,7 @@ import {midQuests} from './midgame.js';
 import {mountainQuests} from './mountain.js?v=wording-world1';
 import {newEntrances} from './new-entrances.js?v=quest-endings1';
 import {towerGateQuests} from './tower-gate.js';
+import {collectCompletedQuests,summarizeQuestCollection} from './quest-collection.js';
 
 export function allQuestGroups(adventure, includeEndgame = false) {
   const done = adventure.completed;
@@ -140,12 +141,11 @@ export function getQuestDefinition(id) {
 }
 
 export function completedQuestIds(adventure) {
-  const completed = new Set();
-  if (adventure.executed) completed.add('workshop-opening');
-  for (const id of adventure.completed ?? []) if (questDefinitions.has(id)) completed.add(id);
-  if (adventure.storyClimaxComplete) completed.add(gatheringQuest.id);
-  return completed;
+  return collectCompletedQuests(adventure,questDefinitions);
 }
+
+export const questCollectionProgress = (adventure,completed=completedQuestIds(adventure))=>
+  summarizeQuestCollection(completed,questDefinitions.size);
 
 export function regionalQuestProgress(completed) {
   const progress = {};

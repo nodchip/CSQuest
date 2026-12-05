@@ -1,6 +1,7 @@
 import { festivalProgress, fourRegionIds } from './four-regions.js?v=world-finale1';
 import { storyRegions, worldRegionProgress } from './world-progress.js?v=story-climax1';
 import { unlocked, workshopHelpingIds } from './workshop-journey-data.js?v=world-finale1';
+import { questCollectionProgress } from './quest-registry.js';
 
 const regionalActivities = {
   workshop: [
@@ -68,6 +69,16 @@ export function adventureCompanions(state) {
 export function adventurePlan(state, region, reachable, readyQuests, companion) {
   const done = new Set(state.completed);
   const localQuest = readyQuests.find(id => id !== 'workshop-opening' && !done.has(id));
+
+  if (state.storyClimaxComplete && questCollectionProgress(state).complete) {
+    return {
+      goal: 'すべての依頼を達成しました！', action: 'record',
+      milestone: state.fourFestivalSeen ? undefined : 'festival',
+      advice: companion === 'kaede'
+        ? 'どの土地のお手伝いも終わったね。冒険と学びの記録を眺めて、もう一度遊びたい依頼を思い出してみよう。'
+        : '最後の依頼まで一緒にできたね！ 冒険と学びの記録で、二人で見つけたことを振り返ろう。',
+    };
+  }
 
   if (!unlocked(state.completed)) {
     const count = workshopHelpingIds.filter(id => done.has(id)).length;

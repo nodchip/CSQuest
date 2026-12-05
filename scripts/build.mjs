@@ -8,6 +8,7 @@ import {getWorkshopExperiment} from '../src/workshop-experiments.js';
 import {readQuestAreas} from '../src/quest-board.js';
 import {lessonBundles} from './lesson-bundles.mjs';
 import {legacyLearningNotes} from './learning-bundles.mjs';
+import {questDefinitions} from '../src/quest-registry.js';
 
 const out='dist';
 await mkdir(out,{recursive:true});
@@ -72,6 +73,7 @@ await writeFile(`${out}/lesson-modules.json`,JSON.stringify(lessonFiles));
 const questAreas=readQuestAreas(await readFile('docs/curriculum-verification.csv','utf8'));
 await writeFile(`${out}/quest-area-index.json`,JSON.stringify(Object.fromEntries(
   [...questAreas].map(([id,areas])=>[id,[...areas]]))));
+await writeFile(`${out}/quest-ids.json`,JSON.stringify([...questDefinitions.keys()]));
 const legacyNotes=legacyLearningNotes(appSource);
 await writeFile(`${out}/learning-legacy-index.json`,JSON.stringify(legacyNotes));
 await writeFile(`${out}/learning-note-search.json`,JSON.stringify({
