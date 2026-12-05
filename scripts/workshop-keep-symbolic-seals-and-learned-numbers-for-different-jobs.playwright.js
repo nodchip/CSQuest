@@ -58,6 +58,7 @@ async page=>{
     return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
    let firstPicture;
+   const explanations=["倉しか記録がなければ確認済みは一か所です","二人が一か所ずつ見れば、両方の扉に記録が残りますが、一人で両方を見た人はいません","門前は1を一度読むと0.5、川辺は0.8を読まなければ0のままです"];
    for(const [i,comparisons] of trials.entries()){
     if(i===2&&await p.locator('#experiment-conditions li').count()<2)throw Error('fixed conditions are not listed');
     for(const [j,[actions,expected]] of comparisons.entries()){
@@ -88,7 +89,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("量化の順"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
