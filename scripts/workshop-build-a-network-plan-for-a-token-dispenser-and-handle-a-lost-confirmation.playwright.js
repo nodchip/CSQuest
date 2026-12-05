@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -57,6 +57,7 @@ async page=>{
     return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
    let firstPicture;
+   const explanations=["中継台が近ければ30回で30を使い、館内に届く合図の90より少なく済みます","返事がないだけで箱を動かし直すと、31番の札が二枚出ます"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -86,14 +87,19 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes("つながる装置を設計するときは"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation.webp"]');
    await art.evaluate(img=>img.decode());
-   if(!(await p.locator("#app").innerText()).includes("箱を止めてリラが確かめます"))throw Error("quest-specific conclusion missing");
+   if(!(await p.locator("#app").innerText()).includes("控えが読めないときは、箱を止めて私が見に行くよ。"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

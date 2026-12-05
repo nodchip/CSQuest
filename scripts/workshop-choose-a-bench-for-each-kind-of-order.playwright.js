@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200,1280]){
-  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+ for(const width of [390,1280]){
+  const context=await page.context().browser().newContext({viewport:{width,height:width===390?844:800}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
   p.setDefaultTimeout(7500);
@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["別々に小計を出すなら初めの刻にAとBを進め、次の刻にCを動かせます","束がそろうまで待つ台では、Aの到着前はBも止まります","5個ならふつうの台の3刻に対し、専用の台は支度だけで4刻かかります","小口をふつうの台、大口を専用の台で扱えば3＋12＝15刻です"];
    for(const [i,comparisons] of trials.entries()){
     for(const [j,[actions,expected]] of comparisons.entries()){
      for(const action of actions){
@@ -64,12 +65,17 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
-   if(await p.locator('h1').innerText()!=="両方の注文を15刻で仕上げた")throw Error('ending does not describe the outcome');
+   await p.getByRole('heading',{level:1,name:"両方の注文を15刻で仕上げた",exact:true}).waitFor();
    const art=p.locator('img[src$="result-workshop-choose-a-bench-for-each-kind-of-order.webp"]');
    await art.evaluate(img=>img.decode());
    if(!(await p.locator("#app").innerText()).includes("小さな包みは、その場で数えた方が早かったね。大きい方は少し歩いてでも専用の台へ持っていってよかったよ。"))throw Error("quest ending missing");

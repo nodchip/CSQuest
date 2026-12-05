@@ -44,6 +44,7 @@ async page=>{
    await next.locator('summary').focus();await p.keyboard.press('Space');
    if(await next.getAttribute('open')===null)throw Error('keyboard did not open the hint');
    const initialChecks=await next.locator('li').count();
+   const explanations=["四つを直接つなぐと、門の出口に8がかかって上限6を超えます","合図の強さを五分の四にすると、同じ100回でも0.8×0.8で元の64％、0.50から0.32になります","短い準備では2台と4台の合計がどちらも24目盛りです","10刻では、2台は時間を超え、4台は使える力を超えます"];
    for(const [i,comparisons] of trials.entries()){
     if(i===0){
      if(await p.locator('.experiment-fields fieldset').count()!==4)throw Error('missing experiment groups');
@@ -69,7 +70,12 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
+    const reason=p.locator('#new-reason');
+    await reason.waitFor();
+    if(!(await reason.innerText()).includes(explanations[i]))throw Error('missing explanation: '+explanations[i]);
+    await p.keyboard.press('Enter');
    }
+   await p.locator('#success-dialog[open]').waitFor();
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
