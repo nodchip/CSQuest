@@ -128,6 +128,7 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 .travel-toolbar span { font-weight: 700; }
 #travel-list-shortcut { display: none; }
 #travel-depart { scroll-margin-block: .5rem; }
+.quest-feedback-focus { scroll-margin-block: .5rem; }
 .travel-frame {
   --map-depth: calc(810 / 1440);
   position: relative;

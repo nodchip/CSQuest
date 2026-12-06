@@ -70,6 +70,22 @@ async page=>{
    const [x,y]=await position();
    if(Math.abs(x-left)>2||Math.abs(y-top)>2)throw Error('the drawing button moved after an error');
   }
+
+  await p.setViewportSize({width:1280,height:800});
+  await resume({place:'mid-quest',midActive:'archive-filter'});
+  const book=p.locator('[data-mid-action="book"]'),check=p.locator('[data-mid-action="test"]');
+  await book.click();
+  await check.scrollIntoViewIfNeeded();
+  const coordinate=()=>check.evaluate(node=>{const {x,y}=node.getBoundingClientRect();return [x+scrollX,y+scrollY];});
+  const [checkLeft,checkTop]=await coordinate();
+  await check.click();
+  const report=p.locator('#mid-trial-result',{hasText:/森の絵本/});
+  await report.waitFor();
+  if(!await visibleInViewport(report)||!await report.evaluate(node=>node===document.activeElement)){
+   throw Error('the archive trial result stayed out of view');
+  }
+  const [checkX,checkY]=await coordinate();
+  if(Math.abs(checkX-checkLeft)>2||Math.abs(checkY-checkTop)>2)throw Error('the archive check button moved');
   return {ok:errors.length===0,errors};
  }finally{await context.close();}
 }

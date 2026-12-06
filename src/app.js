@@ -1651,6 +1651,12 @@ function focusCompletionReview(open=app.querySelector('#open-result')){
  open.focus({preventScroll:true});
  open.parentElement.scrollIntoView({block:'nearest'});
 }
+function revealQuestFeedback(feedback){
+ feedback.tabIndex=-1;
+ feedback.classList.add('quest-feedback-focus');
+ feedback.focus({preventScroll:true});
+ feedback.scrollIntoView({block:'nearest'});
+}
 document.addEventListener('keydown',event=>{
  const panel=app.querySelector('.custom-lab .lab-controls');
  const target=event.target;
@@ -2580,7 +2586,7 @@ function midQuest(){
     introduction='橋が使えなくて山への本を届けられないの。山へ届ける「本」だけを選んで、準備してくれる？ 地図や森の本は今回は入れないでね。';
     const extra=draft.books.filter(item=>!item.book||!item.mountain).map(item=>
      item.book?`${item.name}は森へ届ける本です。`:`${item.name}は本ではなく地図です。`).join('');
-    activity=`<p>「本」「山向け」のボタンで条件を選び、「確かめる」を押すと、選ばれた資料を確認できます。</p><div class="actions"><button data-mid-action="book" aria-pressed="${draft.book}" ${draft.done?'disabled':''}>本</button><button data-mid-action="mountain" aria-pressed="${draft.mountain}" ${draft.done?'disabled':''}>山向け</button></div><div class="actions task-submit"><button data-mid-action="test" class="primary" ${draft.done?'disabled':''}>確かめる</button></div>`;observation=`<p>記録には、本か地図か、山向けか森向けかが書かれています。</p><ul><li>山の薬草図鑑：本・山向け</li><li>山道の手引き：本・山向け</li><li>森の絵本：本・森向け</li><li>山の地図：地図・山向け</li></ul>${draft.tested?`<p role="status">選ばれたもの：${draft.books.map(item=>item.name).join('、')||'なし'}。${extra}</p>`:''}`;
+    activity=`<p>「本」「山向け」のボタンで条件を選び、「確かめる」を押すと、選ばれた資料を確認できます。</p><div class="actions"><button data-mid-action="book" aria-pressed="${draft.book}" ${draft.done?'disabled':''}>本</button><button data-mid-action="mountain" aria-pressed="${draft.mountain}" ${draft.done?'disabled':''}>山向け</button></div><div class="actions task-submit"><button data-mid-action="test" class="primary" ${draft.done?'disabled':''}>確かめる</button></div>`;observation=`<p>記録には、本か地図か、山向けか森向けかが書かれています。</p><ul><li>山の薬草図鑑：本・山向け</li><li>山道の手引き：本・山向け</li><li>森の絵本：本・森向け</li><li>山の地図：地図・山向け</li></ul>${draft.tested?`<p id="mid-trial-result" role="status">選ばれたもの：${draft.books.map(item=>item.name).join('、')||'なし'}。${extra}</p>`:''}`;
     hint='「本」で地図を、「山向け」で森の本を候補から外せます。';
   }else if(id==='windmill-lamp'){
     introduction='橋の安全灯を直したいんだ。橋が丈夫で、向こうから合図が来たときだけ灯るようにしたい。どんな部品を使おうか？';
@@ -2621,11 +2627,14 @@ function midQuest(){
     try{next=midReplay(id,candidate);}catch(e){
      const task=windTasks.find(item=>item.id===action);
      const waiting=task?.needs.filter(key=>!draft.chosen.includes(key)).map(key=>windTasks.find(item=>item.id===key).name);
-     app.querySelector('#mid-message').textContent=waiting?.length?`先に「${waiting.join('」と「')}」が必要です。`:e.message;
+     const message=app.querySelector('#mid-message');
+     message.textContent=waiting?.length?`先に「${waiting.join('」と「')}」が必要です。`:e.message;
+     revealQuestFeedback(message);
      return;
     }
     state.midDrafts[id]=candidate;recordQuestProgress();midQuest();
     if(next.done)app.querySelector('#open-result').focus();
+     else if(action==='test')revealQuestFeedback(app.querySelector('#mid-trial-result, #lamp-test-results'));
     else app.querySelector(`[data-mid-action="${action}"]:not(:disabled)`)?.focus();
   });
   app.querySelector('#undo').onclick=()=>{state.midDrafts[id]=history.slice(0,-1);recordQuestProgress();midQuest();app.querySelector('#undo').focus();};
@@ -3494,7 +3503,7 @@ function expansionQuest(){
      if(!chosen&&item.dest==='10'&&item.ready)return [`荷物${item.id}は山の集落行きで、準備も済んでいます。`];
      return [];
     });
-    activity=`<p>山の集落行きで、準備が済んだ荷物をすべて選んでください。</p><ul>${shipments.map(x=>`<li>荷物${x.id}：${x.dest==='10'?'山の集落':'水辺の村'}行き・${x.ready?'準備済み':'準備中'}</li>`).join('')}</ul><div class="actions">${shipments.map(x=>`<button data-expansion-action="pick:${x.id}" aria-pressed="${result.chosen.includes(x.id)}">荷物${x.id}</button>`).join('')}</div><div class="actions task-submit"><button data-expansion-action="check" class="primary">確かめる</button></div>`;observation=`${result.tested&&!result.done?`<p role="status">${mismatches.join('')}</p>`:''}`;
+    activity=`<p>山の集落行きで、準備が済んだ荷物をすべて選んでください。</p><ul>${shipments.map(x=>`<li>荷物${x.id}：${x.dest==='10'?'山の集落':'水辺の村'}行き・${x.ready?'準備済み':'準備中'}</li>`).join('')}</ul><div class="actions">${shipments.map(x=>`<button data-expansion-action="pick:${x.id}" aria-pressed="${result.chosen.includes(x.id)}">荷物${x.id}</button>`).join('')}</div><div class="actions task-submit"><button data-expansion-action="check" class="primary">確かめる</button></div>`;observation=`${result.tested&&!result.done?`<p id="expansion-choice-result" role="status">${mismatches.join('')}</p>`:''}`;
     hint='山の集落行きでも、準備中の荷物は今回は選びません。';
   }else{
     intro='荷物の届け先番号と、届け先の記録を照らし合わせて、すべての荷物の行き先を決めよう。';
@@ -3542,12 +3551,13 @@ function expansionQuest(){
       const item=shipments.find(item=>item.id===parcel);
       message=`荷物${parcel}の届け先番号は${item.dest}です。選んだ札の番号${number}と違うため、行き先がずれてしまいます。`;
      }
-     status.textContent=message;status.focus({preventScroll:true});
+     status.textContent=message;revealQuestFeedback(status);
      return;
     }
     const advance=()=>{
      state.expansionDrafts[id]=candidate;recordQuestProgress();expansionQuest();
      if(next.done)app.querySelector('#open-result').focus();
+     else if(action==='check'&&id==='data-filter')revealQuestFeedback(app.querySelector('#expansion-choice-result'));
      else app.querySelector('#expansion-status').focus({preventScroll:true});
     };
     if(id==='search-compare'&&result.step===0){
@@ -11740,7 +11750,7 @@ function fourQuest(){
    const consequences=submission.map(index=>scenario.choiceFeedback?.[index]).filter(Boolean);
    status.textContent=consequences.join(' ')||firstUnmetOrderRule(scenario,submission)||
     (groups&&!groupedChoicesReady(groups,submission)?'各項目から1つずつ選んでください。':scenario.hint);
-   status.focus({preventScroll:true});
+   revealQuestFeedback(status);
    return;
   }
   status.textContent='';
@@ -13611,26 +13621,26 @@ function newQuest(completedVisual){
   const status=app.querySelector('#new-status');
   if(groups&&!groupedChoicesReady(groups,selected)){
    status.textContent=groups.some(group=>group.count>1)?'各項目で指定された数を選んでください。':'各項目から1つずつ選んでください。';
-   status.focus({preventScroll:true});
+   revealQuestFeedback(status);
    return;
   }
   if(groups&&trialName&&!trialsPassed){
    status.textContent=trialAttempted
     ?choiceFeedback().join(' ')||firstUnmetOrderRule(scenario,answer)||trialLinesForReview[0]||'試した結果を読んで、選び方を見直しましょう。'
     :`「${trialName}」を押して、選んだとおりに動くか確かめてください。`;
-   status.focus({preventScroll:true});
+   revealQuestFeedback(status);
    return;
   }
   if(!matchesEntranceAnswer(scenario,answer)){
    status.textContent=choiceFeedback().join(' ')||firstUnmetOrderRule(scenario,answer)||scenario.hint||trialLinesForReview[0]||'選んだ内容を確かめてください。';
-   status.focus({preventScroll:true});
+   revealQuestFeedback(status);
    return;
   }
   if(trialName&&!trialsPassed){
    status.textContent=trialAttempted
     ?'試した結果を読み、うまくいかなかった場合の選び方を見直しましょう。'
     :`「${trialName}」で、すべての試験に成功するか確かめましょう。`;
-   status.focus({preventScroll:true});
+   revealQuestFeedback(status);
    return;
   }
   const reason=scenario.reason??(experiment?experimentReviewReason(experiment):trialReviewReason(scenario,trialLinesForReview,choiceLabels));
@@ -13830,7 +13840,7 @@ function worldFinale(){
   if(reviewing)return;
   const action=button.dataset.climaxAction,result=tryClimaxAction(history,action);
   const status=app.querySelector('#climax-status');
-  if(!result.accepted){status.textContent=step.choiceFeedback[action]??step.hint;status.focus({preventScroll:true});return;}
+  if(!result.accepted){status.textContent=step.choiceFeedback[action]??step.hint;revealQuestFeedback(status);return;}
   reviewing=true;
   status.textContent='';
   for(const choice of app.querySelectorAll('[data-climax-action]')){
