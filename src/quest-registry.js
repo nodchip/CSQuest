@@ -19,7 +19,7 @@ import {midQuests} from './midgame.js';
 import {mountainQuests} from './mountain.js?v=wording-world1';
 import {newEntrances} from './new-entrances.js?v=quest-endings1';
 import {towerGateQuests} from './tower-gate.js';
-import {collectCompletedQuests,summarizeQuestCollection} from './quest-collection.js';
+import {collectCompletedQuests,hasCompletedOpening,summarizeQuestCollection} from './quest-collection.js';
 
 export function allQuestGroups(adventure, includeEndgame = false) {
   const done = adventure.completed;
@@ -37,7 +37,7 @@ export function allQuestGroups(adventure, includeEndgame = false) {
     ...Object.fromEntries(['forge', 'station'].map(region => [region, forgeStationQuestGroups(region, done, endgame)])),
     ...Object.fromEntries(fourRegionIds.map(region => [region, lateRegionQuestGroups(region, done, endgame)])),
   };
-  for (const group of workshopQuestGroups(done, endgame, adventure.executed)) {
+  for (const group of workshopQuestGroups(done, endgame, hasCompletedOpening(adventure))) {
     const placement = workshopGroupPlacements[group.id];
     if (placement) regions[placement.region].push({...group, title: placement.title});
     else regions.workshop.push(group);

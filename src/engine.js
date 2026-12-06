@@ -15,6 +15,8 @@ export const levels = [
   ] },
 ];
 
+export const openingLevel = levels[0];
+
 // Directions: up, right, down, left. Edges and blocked cells are walls.
 const vectors = [[0,-1],[1,0],[0,1],[-1,0]];
 export function run(level, program) {

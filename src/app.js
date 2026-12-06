@@ -217,6 +217,7 @@ import {completionMemento,openAdventureRecord} from './adventure-record.js';
 import {metricValue,progressValue} from './progress-value.js';
 import {adventureCompanions, adventurePlan} from './adventure-plan.js';
 import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView,completedQuestIds,regionalQuestProgress,questCollectionProgress} from './quest-registry.js';
+import {hasCompletedOpening} from './quest-collection.js';
 import {GATHERING_DEBUG_ENABLED,gatheringDebugState} from './debug-gathering-state.js?v=disabled1';
 import {questGroupPlans,unlockedQuestGroups,updateQuestGroupNotices,validQuestGroupNotices} from './quest-group-unlocks.js?v=quest-groups1';
 import {mountainQuestSelector} from './mountain-quest-groups.js?v=region-navigation84';
@@ -623,7 +624,7 @@ function readAdventureSave(raw){
     places.push('river-samplingbias-near','river-samplingbias-pairs','river-samplingbias-compare');
     places.push('river-intervalsample-inside','river-intervalsample-outside','river-intervalsample-coverage');
     places.push('archive-hash-chain','archive-hash-linear','archive-hash-deletion','garden-relations-relation','garden-relations-function','garden-relations-composition','archive-strings-split','archive-strings-replace','archive-strings-pipeline','archive-complexity-linear','archive-complexity-binary','archive-complexity-compare','workshop-debug-trace','workshop-debug-breakpoint','workshop-debug-repair','tower-events-register','tower-events-toggle','tower-events-queue','river-functional-map','river-functional-fold','river-functional-pipeline','garden-color-light','garden-color-filter','garden-color-compare','archive-tree-search','archive-tree-insert','archive-tree-compare','tower-crypto-encrypt','tower-crypto-digest','tower-crypto-integrity','tower-layers-wrap','tower-layers-relay','tower-layers-route','forge-objects-identity','forge-objects-encapsulation','forge-objects-interaction','gate-automata-even','gate-automata-last','gate-automata-both','garden-matrix-shear','garden-matrix-rotate','garden-matrix-compare','garden-matrix-operations','garden-matrix-product-shape','forge-cpu-basic','forge-cpu-branch','forge-cpu-data','station-os-queue','station-os-storage','station-os-access','workshop-invariant-trace','workshop-invariant-proof','workshop-invariant-compare','valley-modeling-one','valley-modeling-many','valley-modeling-lookup','observatory-agent-rule','observatory-agent-observe','observatory-agent-risk','harbor-performance-serial','harbor-performance-parallel','harbor-performance-overhead','archive-version-snapshot','archive-version-merge','archive-version-release','guide-ethics-impact','guide-ethics-questions','guide-ethics-decision','observatory-supervised-train','observatory-supervised-evaluate','observatory-supervised-separate','harbor-deadlock-cycle','harbor-deadlock-order','harbor-deadlock-fairness','workshop-recursion-sum','workshop-recursion-tree','workshop-recursion-repair','workshop-fiblantern-plain','workshop-fiblantern-memo','workshop-fiblantern-compare','forge-cache-temporal','forge-cache-spatial','forge-cache-mapping','forge-writepolicy-through','forge-writepolicy-back','forge-writepolicy-compare','forge-signedlamps-minus','forge-signedlamps-zero','forge-signedlamps-limit','forge-carrysigns-signed','forge-carrysigns-unsigned','forge-carrysigns-compare','forge-lampneg-and','forge-lampneg-or','forge-lampneg-counter','forge-dmagems-cpu','forge-dmagems-dma','forge-dmagems-compare','forge-forktales-private','forge-forktales-offset','forge-forktales-life','forge-flashshelves-update','forge-flashshelves-collect','forge-flashshelves-combined','forge-instructionhazard-unsafe','forge-instructionhazard-stall','forge-instructionhazard-forward','forge-sharingshelves-packed','forge-sharingshelves-separate','forge-sharingshelves-compare','garden-quantifiers-simple','garden-quantifiers-negation','garden-quantifiers-nested','tower-http-request','tower-http-compare','tower-http-repair','archive-expression-precedence','archive-expression-association','archive-expression-evaluate','harbor-counting-gear','harbor-counting-roles','harbor-counting-pigeon','station-heap-queue','station-heap-insert','station-heap-remove','observatory-local-climb','observatory-local-restart','observatory-local-plateau','windmill-rle-encode','windmill-rle-decode','windmill-rle-compare','valley-transaction-commit','valley-transaction-rollback','valley-transaction-isolation');
-    if(!saved||!places.includes(saved.place)||!Array.isArray(saved.program)||saved.program.length>level.max||saved.program.some(id=>!level.available.includes(id))||typeof saved.executed!=='boolean'||(saved.executed&&!saved.program.length)||(!['world','introduction','quest'].includes(saved.place)&&(!saved.executed||!runScenarios(level,saved.program).success)))throw Error('invalid');
+    if(!saved||!places.includes(saved.place)||!Array.isArray(saved.program)||saved.program.length>level.max||saved.program.some(id=>!level.available.includes(id))||typeof saved.executed!=='boolean'||(saved.executed&&!saved.program.length)||(saved.openingComplete!==undefined&&typeof saved.openingComplete!=='boolean')||(!['world','introduction','quest'].includes(saved.place)&&!hasCompletedOpening(saved)))throw Error('invalid');
     const forestProgram=saved.forestProgram??[],forestExecuted=saved.forestExecuted??false;
     if(!Array.isArray(forestProgram)||forestProgram.length>forestLevel.max||forestProgram.some(id=>!forestLevel.available.includes(id))||typeof forestExecuted!=='boolean'||(forestExecuted&&!forestProgram.length)||(saved.place==='forest-done'&&(!forestExecuted||!runScenarios(forestLevel,forestProgram).success)))throw Error('invalid');
     const completed=saved.completed??[],drafts=saved.drafts??{},activeQuest=saved.activeQuest??null;
@@ -1057,6 +1058,7 @@ function readAdventureSave(raw){
     const travelFrom=saved.travelFrom??'choices';
     if(!travelOrigins.includes(travelFrom))throw Error('invalid');
     const restored={listJourneyMutableHistory,listJourneyPersistentHistory,listJourneyCompareHistory,sharingJourneyValueHistory,sharingJourneyNameHistory,sharingJourneyNeedHistory,lambdaJourneySimpleHistory,lambdaJourneyCaptureHistory,lambdaJourneyCompareHistory,streamJourneyEagerHistory,streamJourneyLazyHistory,streamJourneyInfiniteHistory,closureJourneyFirstHistory,closureJourneySecondHistory,closureJourneyCompareHistory,svdJourneyTurnHistory,svdJourneyFlatHistory,svdJourneyCompareHistory,pcaJourneyDiagonalHistory,pcaJourneyHorizontalHistory,pcaJourneyCompareHistory,spanJourneyBasisHistory,spanJourneyRepeatHistory,spanJourneyOutsideHistory,eigenJourneyStretchHistory,eigenJourneyFlattenHistory,eigenJourneyRotateHistory,pagerankJourneyEastHistory,pagerankJourneyWestHistory,pagerankJourneyCompareHistory,twoPhaseJourneyCrashHistory,twoPhaseJourneyRejectHistory,twoPhaseJourneyCompareHistory,distributedJourneyAllHistory,distributedJourneySemiHistory,distributedJourneyCompareHistory,quorumJourneyOverlapHistory,quorumJourneySingleHistory,quorumJourneyCompareHistory,shardJourneyParityHistory,shardJourneyRangeHistory,shardJourneyCompareHistory,replicaJourneyStaleHistory,replicaJourneyDeliveryHistory,replicaJourneyCompareHistory,bloomJourneyRegisterHistory,bloomJourneyAbsentHistory,bloomJourneyCandidateHistory,herbCombListHistory,herbCombSortHistory,herbCombTriangleHistory,samplingBiasNearHistory,samplingBiasPairsHistory,samplingBiasCompareHistory,intervalSampleInsideHistory,intervalSampleOutsideHistory,intervalSampleCoverageHistory,cacheWaysDirectHistory,cacheWaysTwoHistory,cacheWaysCompareHistory,scrollTokensJoinedHistory,scrollTokensSeparateHistory,scrollTokensCompareHistory,coinPlanGreedyHistory,coinPlanTableHistory,coinPlanCompareHistory,shelfResizeCopyHistory,shelfResizeRehashHistory,shelfResizeCompareHistory,cowPagesSharedHistory,cowPagesCowHistory,cowPagesCompareHistory,boxCollectionChainHistory,boxCollectionCycleHistory,boxCollectionCompareHistory,nfaGateOneHistory,nfaGateAcceptHistory,nfaGateRejectHistory,retryEffectSetHistory,retryEffectIncrementHistory,retryEffectKeyHistory,ropeGcdFirstHistory,ropeGcdSecondHistory,ropeGcdThirdHistory,confusionCardsNarrowHistory,confusionCardsWideHistory,confusionCardsCompareHistory,dialogRouteEntryHistory,dialogRouteCycleHistory,dialogRouteFallbackHistory,foldChoiceFoldHistory,foldChoiceCompareHistory,foldChoiceTestHistory,radixParcelOnesHistory,radixParcelFullHistory,radixParcelStableHistory,gardenConstraintChainHistory,gardenConstraintTriangleHistory,gardenConstraintThreeHistory,flowerUnionTwoHistory,flowerUnionOverlapHistory,flowerUnionThreeHistory,oneBoxEmptyHistory,oneBoxFullHistory,oneBoxDeliverHistory,sharingShelvesPackedHistory,sharingShelvesSeparateHistory,sharingShelvesCompareHistory,parityLanternMakeHistory,parityLanternSingleHistory,parityLanternDoubleHistory,guardianFirstHistory,guardianSecondHistory,guardianHorizonHistory,tlbJourneyUnsafeHistory,tlbJourneyFlushHistory,tlbJourneyTaggedHistory,ringParcelWrapHistory,ringParcelFullHistory,ringParcelCompareHistory,spaceFitFirstHistory,spaceFitBestHistory,spaceFitCompareHistory,gateAvailabilitySingleHistory,gateAvailabilityDistributedHistory,gateAvailabilitySharedHistory,gateTestsOutcomesHistory,gateTestsLowerHistory,gateTestsBothHistory,avlBranchesLlHistory,avlBranchesRrHistory,avlBranchesLrHistory,quickStonesFirstHistory,quickStonesMiddleHistory,quickStonesDuplicatesHistory,instructionHazardUnsafeHistory,instructionHazardStallHistory,instructionHazardForwardHistory,bayesScrollsTrainingHistory,bayesScrollsClassifyHistory,bayesScrollsOrderHistory,fileAccessReadHistory,fileAccessRemoveHistory,fileAccessCompareHistory,fileNamesAliasHistory,fileNamesOpenHistory,fileNamesReleaseHistory,lowerBoundDuplicateHistory,lowerBoundGapHistory,lowerBoundEndHistory,treeOrdersPreHistory,treeOrdersInHistory,treeOrdersPostHistory,pixelWindowBoxHistory,pixelWindowGaussianHistory,pixelWindowSharpHistory,agingWorkFixedHistory,agingWorkAgingHistory,agingWorkCompareHistory,etagMapUnchangedHistory,etagMapChangedHistory,etagMapCompareHistory,linkedLettersInsertHistory,linkedLettersRemoveHistory,linkedLettersCompareHistory,flashShelvesUpdateHistory,flashShelvesCollectHistory,flashShelvesCombinedHistory,forkTalesPrivateHistory,forkTalesOffsetHistory,forkTalesLifeHistory,dmaGemsCpuHistory,dmaGemsDmaHistory,dmaGemsCompareHistory,lampNegAndHistory,lampNegOrHistory,lampNegCounterHistory,carrySignsSignedHistory,carrySignsUnsignedHistory,carrySignsCompareHistory,signedLampsMinusHistory,signedLampsZeroHistory,signedLampsLimitHistory,lightDotPositiveHistory,lightDotZeroHistory,lightDotNegativeHistory,lightAngleHistory,threeDrawsOneHistory,threeDrawsTwoHistory,threeDrawsAtleastHistory,warningPriorRareHistory,warningPriorCommonHistory,warningPriorCompareHistory,writePolicyThroughHistory,writePolicyBackHistory,writePolicyCompareHistory,negativeJourneyGreedyHistory,negativeJourneyRelaxHistory,negativeJourneyCompareHistory,primRoadsForestHistory,primRoadsTiesHistory,primRoadsCompareHistory,ledgerSplitUpdateHistory,ledgerSplitVillageHistory,ledgerSplitNameHistory,squareInductionOneHistory,squareInductionTwoHistory,squareInductionProofHistory,scrollRetrievalNarrowHistory,scrollRetrievalBroadHistory,scrollRetrievalCompareHistory,eventIndependenceBalancedHistory,eventIndependenceLinkedHistory,eventIndependenceDisjointHistory,scopeLightLexicalHistory,scopeLightDynamicHistory,scopeLightCompareHistory,textContrastNormalHistory,textContrastLargeHistory,textContrastCompareHistory,dnsExpiryShortHistory,dnsExpiryLongHistory,dnsExpiryCompareHistory,rendezvousFreeHistory,rendezvousBarrierHistory,rendezvousCompareHistory,rayProjectionAxisHistory,rayProjectionDiagonalHistory,rayProjectionCompareHistory,mergeRunsFirstHistory,mergeRunsSecondHistory,mergeRunsCompareHistory,groupLedgerCountHistory,groupLedgerSumHistory,groupLedgerCompareHistory,utfmessageAsciiHistory,utfmessageKanaHistory,utfmessageCombineHistory,moduloPositiveHistory,moduloNegativeHistory,moduloCompareHistory,adjrouteListHistory,adjrouteMatrixHistory,adjrouteCompareHistory,sealsigIntegrityHistory,sealsigKeysHistory,sealsigIdentityHistory,energyActiveHistory,energyIdleHistory,energyCompareHistory,clusterFarHistory,clusterNearHistory,clusterCompareHistory,eulerLanternCoarseHistory,eulerLanternHalfHistory,eulerLanternFineHistory,lightIntegralLeftHistory,lightIntegralRightHistory,lightIntegralCompareHistory,derivativeAfterHistory,derivativeBeforeHistory,derivativeCompareHistory,routeprefixSpecificHistory,routeprefixFallbackHistory,routeprefixCompareHistory,rewardSafeHistory,rewardRoomHistory,rewardCompareHistory,descentSmallHistory,descentLargeHistory,descentCompareHistory,prefixDecodeHistory,prefixEncodeHistory,prefixCompareHistory,astarGuideUniformHistory,astarGuideAstarHistory,astarGuideCompareHistory,roundstoneEvenHistory,roundstoneOddHistory,roundstoneCompareHistory,rowBalanceOneHistory,rowBalanceClashHistory,rowBalanceSameHistory,gaussianHistory,leftJoinAllHistory,leftJoinOnHistory,leftJoinWhereHistory,sqlnullEqualHistory,sqlnullMissingHistory,sqlnullCompoundHistory,interquartileEvenHistory,interquartileOddHistory,interquartileCompareHistory,congestionGrowHistory,congestionLossHistory,congestionRecoverHistory,depflowLineHistory,depflowBranchHistory,depflowCycleHistory,scatterRisingHistory,scatterFallingHistory,scatterCompareHistory,replacementFifoHistory,replacementLruHistory,replacementCompareHistory,regressionAbsoluteHistory,regressionSquareHistory,regressionCompareHistory,instructionsNameHistory,instructionsCommentHistory,instructionsReviseHistory,bstdLeafHistory,bstdSingleHistory,bstdTwoHistory,switchRawHistory,switchFilterHistory,switchCompareHistory,stackStackHistory,stackCompareHistory,stackUndoHistory,injectionConcatHistory,injectionBoundHistory,injectionChooseHistory,planningRulesHistory,planningStepsHistory,planningPlanHistory,depthPainterHistory,depthBufferHistory,depthEqualHistory,ioPollHistory,ioInterruptHistory,ioCompareHistory,parallelMapHistory,parallelReduceHistory,parallelPipelineHistory,clockJourneyEvenHistory,clockJourneyAsymmetricHistory,clockJourneyAmbiguityHistory,ipv4PiecesCapacityHistory,ipv4PiecesPartsHistory,ipv4PiecesOffsetHistory,handshakeTowersFirstHistory,handshakeTowersSecondHistory,handshakeTowersCompareHistory,windowCleanHistory,windowGapHistory,windowRetryHistory,journalUndoHistory,journalRedoHistory,journalDecideHistory,studyExplainHistory,studyProtectHistory,studyReviewHistory,logicDeriveHistory,logicUnifyHistory,logicCombineHistory,refactorStructureHistory,refactorInterfaceHistory,refactorMigrationHistory,conditionWaitHistory,conditionNotifyHistory,conditionRecheckHistory,queryJoinHistory,querySelectHistory,queryComposeHistory,varianceDeviationHistory,varianceVarianceHistory,varianceCompareHistory,transactionCommitHistory,transactionRollbackHistory,transactionIsolationHistory,rleEncodeHistory,rleDecodeHistory,rleCompareHistory,localClimbHistory,localRestartHistory,localPlateauHistory,heapQueueHistory,heapInsertHistory,heapRemoveHistory,countingGearHistory,countingRolesHistory,countingPigeonHistory,expressionPrecedenceHistory,expressionAssociationHistory,expressionEvaluateHistory,httpRequestHistory,httpCompareHistory,httpRepairHistory,quantifiersSimpleHistory,quantifiersNegationHistory,quantifiersNestedHistory,cacheTemporalHistory,cacheSpatialHistory,cacheMappingHistory,fibLanternPlainHistory,fibLanternMemoHistory,fibLanternCompareHistory,recursionSumHistory,recursionTreeHistory,recursionRepairHistory,deadlockCycleHistory,deadlockOrderHistory,deadlockFairnessHistory,supervisedTrainHistory,supervisedEvaluateHistory,supervisedSeparateHistory,ethicsImpactHistory,ethicsQuestionsHistory,ethicsDecisionHistory,versionSnapshotHistory,versionMergeHistory,versionReleaseHistory,performanceSerialHistory,performanceParallelHistory,performanceOverheadHistory,agentRuleHistory,agentObserveHistory,agentRiskHistory,modelingOneHistory,modelingManyHistory,modelingLookupHistory,invariantTraceHistory,invariantProofHistory,invariantCompareHistory,osQueueHistory,osStorageHistory,osAccessHistory,cpuBasicHistory,cpuBranchHistory,cpuDataHistory,matrixShearHistory,matrixRotateHistory,matrixCompareHistory,matrixOperationsHistory,productShapeHistory,automataEvenHistory,automataLastHistory,automataBothHistory,objectsIdentityHistory,objectsEncapsulationHistory,objectsInteractionHistory,layersWrapHistory,layersRelayHistory,layersRouteHistory,cryptoEncryptHistory,cryptoDigestHistory,cryptoIntegrityHistory,treeSearchHistory,treeInsertHistory,treeCompareHistory,colorLightHistory,colorFilterHistory,colorCompareHistory,functionalMapHistory,functionalFoldHistory,functionalPipelineHistory,eventsRegisterHistory,eventsToggleHistory,eventsQueueHistory,debugTraceHistory,debugBreakpointHistory,debugRepairHistory,complexityLinearHistory,complexityBinaryHistory,complexityCompareHistory,stringsSplitHistory,stringsReplaceHistory,stringsPipelineHistory,relationHistory,functionHistory,compositionHistory,hashChainHistory,hashLinearHistory,hashDeletionHistory,sortingInsertionHistory,sortingSelectionHistory,sortingCompareHistory,collectionsListHistory,collectionsMapHistory,collectionsChooseHistory,requirementsInterviewHistory,requirementsStoryHistory,requirementsAgreementHistory,statsFrequencyHistory,statsCenterHistory,statsSpreadHistory,vectorAddHistory,vectorScaleHistory,vectorBasisHistory,integerUnsignedHistory,integerReadingHistory,integerAdditionHistory,probabilityWeatherHistory,probabilityDrawsHistory,probabilityReportsHistory,privacySafeguardsHistory,privacyCollectionHistory,privacyIdentityHistory,conflictHistory,layersHistory,offlineHistory,recoveryHistory,copiesHistory,pipelineHistory,regressionHistory,boundaryHistory,validationHistory,countHistory,joinHistory,lockHistory,resampleHistory,imageFitHistory,imagePixelsHistory,typeToolsHistory,typeRecordHistory,typeBranchHistory,forecastHistory,forecastErrorsHistory,accessibilityHistory,usabilityHistory,worldFinaleSeen,worldFinaleFrom,worldFinaleSelection,storyClimaxHistory,storyClimaxComplete,storyClimaxNoticeSeen,cityFestivalSeen,mountainEndingSeen,mountainCrossingSeen,valleyEndingSeen,searchHistory,recordHistory,flowerProgram,flowerCase,flowerShown,flowerStarted,swapProgram,swapCase,swapShown,swapStarted,nameHistory,queueHistory,accessHistory,pathsHistory,tablesHistory,integrityHistory,schedulingHistory,pagesHistory,newActive,newDrafts,newSelections,fourActive,fourDrafts,fourSelections,fourFestivalSeen,fourFestivalFrom,mapVisited,legacyUnlocked,forgeStationActive,forgeStationDrafts,forgeStationSeen,towerGateActive,towerGateDrafts,towerGateSeen,travelFrom,place:restoredPlace,program:[...saved.program],executed:saved.executed,forestProgram:[...forestProgram],forestExecuted,completed:[...completed],drafts,activeQuest,citySort:[...citySort],cityQueue:[...cityQueue],cityQuest,cityFrom,announced:[...announced],harborRoute:[...harborRoute],midActive,midDrafts,bridgeOpen,bridgeFrom,mountainActive,mountainRoutes,expansionActive,expansionDrafts};
+    restored.openingComplete=hasCompletedOpening(saved);
     for(const key of ['travelKnown','travelPending','travelNew'])if(saved[key]!==undefined&&!validTravelVisits(saved[key]))throw Error('invalid');
     if(saved.travelKnown!==undefined){restored.travelKnown=[...saved.travelKnown];restored.travelPending=[...(saved.travelPending??[])];restored.travelNew=[...(saved.travelNew??[])];}
     updateTravelUnlocks(restored);
@@ -1091,7 +1093,7 @@ async function initializeAdventure(){
 function soundMilestones(){
  const groups=Object.values(state?.questGroups?.pending??{}).reduce((total,items)=>total+items.length,0);
  return {
-  completed:(state?.completed.length??0)+Number(!!state?.executed),
+  completed:(state?.completed.length??0)+Number(!!state&&hasCompletedOpening(state)),
   unlocks:(state?.travelKnown?.length??0)+groups,
   story:Number(!!state?.storyClimaxComplete)+Number(!!state?.fourFestivalSeen),
   place:state?.place,
@@ -1110,7 +1112,7 @@ document.addEventListener('click',event=>{
  },0);
 },true);
 function availableQuestGroups(region,groups){
- const completed=region==='workshop'&&state.executed?[...state.completed,'workshop-opening']:state.completed;
+ const completed=region==='workshop'&&hasCompletedOpening(state)?[...state.completed,'workshop-opening']:state.completed;
  const unlocked=new Set([...unlockedQuestGroups(groups,questGroupPlans[region],completed).map(group=>group.id),...(state.questGroups?.known[region]??[])]);
  return groups.filter(group=>unlocked.has(group.id));
 }
@@ -1134,7 +1136,7 @@ function nextRegionalQuest(definition,{sameGroupOnly=false}={}){
  if(definition.id==='world-finale')return;
  const {id,region}=definition,groups=availableQuestGroups(region,allQuestGroups(state)[region]??[]);
  const available=groups.flatMap(group=>group.available);
- const isNext=quest=>quest!==id&&!state.completed.includes(quest)&&(quest!=='workshop-opening'||!state.executed);
+ const isNext=quest=>quest!==id&&!state.completed.includes(quest)&&(quest!=='workshop-opening'||!hasCompletedOpening(state));
  const recommended=regionalRecommendations(region).find(quest=>available.includes(quest)&&isNext(quest));
  const localGroup=groups.find(group=>group.quests.includes(id));
  const sameGroup=localGroup?.available.find(isNext);
@@ -1147,7 +1149,7 @@ function displayQuestReturn(definition){
  questReturn.hidden=!definition;
  if(!definition)return;
  const fromList=questListOrigin?.id===definition.id?questListOrigin:null;
- const opening=definition.id==='workshop-opening'&&!state.executed;
+ const opening=definition.id==='workshop-opening'&&!hasCompletedOpening(state);
  questReturn.textContent=opening?'← 依頼の説明へ戻る':fromList?'← 依頼一覧へ戻る':'← 拠点へ戻る';
  questReturn.onclick=()=>{
   if(opening){show('introduction');return;}
@@ -1179,7 +1181,7 @@ app.addEventListener('adventure-modal-open',event=>{
  button.append(title);
  button.onclick=()=>{
   finish.click();
-  if(state.completed.includes(definition.id)||definition.id==='workshop-opening'&&state.executed){
+ if(state.completed.includes(definition.id)||definition.id==='workshop-opening'&&hasCompletedOpening(state)){
    openRegionalQuest(region,next);
   }
  };
@@ -1194,13 +1196,13 @@ function showAdventureRecord(opener){
  const discovered=new Set(availableTravelPlaces(state).map(place=>place.id));
  const visited=travelPlaces.filter(place=>discovered.has(place.id)&&(state.mapVisited??[]).includes(place.id)).map(place=>place.name);
  const milestones=[];
- if(state.executed)milestones.push('工房に灯りを届けた');
+ if(hasCompletedOpening(state))milestones.push('工房に灯りを届けた');
  if(worldFinaleReady(state.completed))milestones.push('12の土地から集いに仲間がそろった');
  if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
  if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
  const completed=completedQuestIds(state);
  const collection=questCollectionProgress(state,completed);
- const recent=[...(state.executed?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
+ const recent=[...(hasCompletedOpening(state)?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
   .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
  const progress=worldRegionProgress(state.completed);
  const allies=storyRegions.filter(id=>progress[id]===2).length;
@@ -1251,7 +1253,7 @@ const regionalHubLines={
  guide:['旅人が自分で道を選べるようになったわ。案内を使った人からお礼が届いているの。','案内所でお願いした仕事は全部終わったわ。これから訪れる人にも、あなたの旅の話を聞かせたい。'],
 };
 function watchQuestCompletion(){
- const signature=`${state.completed.length}/${!!state.executed}/${!!state.storyClimaxComplete}`;
+ const signature=`${state.completed.length}/${hasCompletedOpening(state)}/${!!state.storyClimaxComplete}`;
  const previous=completionSnapshot;
  if(previous?.adventure===state&&previous.signature===signature)return;
  const completed=completedQuestIds(state);
@@ -1499,7 +1501,7 @@ function title(){
  adventureHeader.querySelector('small').textContent='はじまりの工房';
  renderTitle(app,{hasSave:!!state,warning:error,start:startNewAdventure,resume:resumeAdventure,progress:state?questCollectionProgress(state):undefined});
 }
-async function startNewAdventure(){if(state&&!await confirmAdventure('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();}
+async function startNewAdventure(){if(state&&!await confirmAdventure('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,openingComplete:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();}
 function resumeAdventure(){render();focusNewView();}
 function world(){
   app.innerHTML=`<section class="scene story-split has-visual workshop-at-night"><h1>灯りが消えた工房</h1><div class="hero-visual"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" alt="日が暮れ、窓に灯りのない精霊の工房"></div><div class="story-copy"><p>日が暮れると、森の工房は灯りをともします。旅人が暗い森で道に迷わないようにするためです。</p><p>今夜は窓が真っ暗です。扉のそばで、光の精霊があなたを呼んでいます。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></div></section>`;
@@ -1716,7 +1718,7 @@ function renderPathQuest({level, program, executed, title, target, marker, hint,
    ${result.cases.map((trial,i)=>`<p>${result.cases.length>1?scenarios[i].name+'　':''}${trial.trace.map(step=>step.message).join(' ')}</p>`).join('')}
   </details></section>`:'';
  const controls=`<p>お願いを順に選びます。最大${level.max}枚です。</p>
-  <div class="actions">${level.available.map(id=>`<button data-command="${id}" ${program.length>=level.max?'disabled':''}>${commands[id].icon} ${commands[id].label}</button>`).join('')}</div>
+   <div class="actions">${level.available.map(id=>`<button data-command="${id}" ${program.length>=level.max?'disabled':''}>${id==='forward'||id==='twice'?'':`<span aria-hidden="true">${commands[id].icon}</span> `}${commands[id].label}</button>`).join('')}</div>
   <button id="execute" class="primary" ${program.length?'':'disabled'}>ノノにお願いする</button>
   ${back?`<button id="back">${backLabel}</button>`:''}
   <div class="program" aria-label="お願いの順番">${program.length?`<ol>${program.map((id,i)=>`<li>${i+1}. ${commands[id].label} <button data-remove="${i}" aria-label="${i+1}番目のお願いを消す">×</button></li>`).join('')}</ol>`:'<p>まだお願いはありません。</p>'}</div>
@@ -1732,7 +1734,7 @@ function renderPathQuest({level, program, executed, title, target, marker, hint,
    <div class="step-controls">${controls}</div></div>${warning()}`,after:dialogHtml,panelClass:"step-quest",
  });
  const execute=app.querySelector('#execute');
- const save=executed=>{change(executed);recordQuestProgress();redraw();};
+ const save=(executed,result)=>{change(executed,result);recordQuestProgress();redraw();};
  for(const button of app.querySelectorAll('[data-command]')){
   button.onclick=()=>{
    const id=button.dataset.command;
@@ -1755,12 +1757,13 @@ function renderPathQuest({level, program, executed, title, target, marker, hint,
   const trialResult=runScenarios(level,program);
   await Promise.all([...app.querySelectorAll('.step-board')].map((board,i)=>animateNono(board,trialResult.cases[i].trace)));
   if(!execute.isConnected)return;
-  save(true);
+   save(true,trialResult);
   const open=app.querySelector('#open-result');
   if(open)open.focus();
   else{
    const summary=app.querySelector('.step-feedback h3');
-   summary.tabIndex=-1;summary.focus({preventScroll:true});
+    summary.tabIndex=-1;summary.focus({preventScroll:true});
+    app.querySelector('#path-reason').scrollIntoView({block:'nearest'});
   }
  };
  const dialog=app.querySelector('#success-dialog');
@@ -1775,11 +1778,14 @@ function renderPathQuest({level, program, executed, title, target, marker, hint,
 function quest(){
  renderPathQuest({level,program:state.program,executed:state.executed,title:'ノノに道を教えよう',
   target:'灯りのかけら',hint:level.hint,
-  speak:'「前へ進む」と、向いている方へ1マス進むよ。灯りのかけらまで連れていってね！',
+   speak:'『前へ進む』で、ぼくが向いている方へ1マス進むよ。灯りのかけらまで連れていってね！',
   successTitle:'灯りを見つけました！',failureTitle:'まだ灯りに届いていません',
   lesson:'「前へ進む」を並べた順に実行しました。命令を並べた順に実行することを、順次処理と呼びます。',
   thanks:'やった！ リラのところに持って帰ろう！',finishLabel:'工房へ戻る',
-  change:executed=>{state.executed=executed;},redraw:quest,finish:()=>show('opening-done')});
+   change:(executed,result)=>{
+    state.executed=executed;
+    if(result?.success)state.openingComplete=true;
+   },redraw:quest,finish:()=>show('opening-done')});
 }
 function openingDone(){
   app.innerHTML=questResultLayout({title:`工房に灯りが戻りました`,art:`<img src="./data/art/result-opening.webp" width="1200" height="675" decoding="async" alt="工房で、ノノから灯りのかけらを受け取るリラ">`,body:`${dialogue('lira','ありがとう！ 灯りが戻って、また工房で仕事ができるわ。')}${dialogue('nono','一緒に道を歩くの、楽しかった！ ほかの道も歩いてみたいな。また一緒に行こうよ！')}${dialogue('lira','これ、旅に持っていって。次に何を手伝うか迷ったら、この手帳を開いてね。')}${warning()}<button id="back" class="primary">工房へ戻る</button>`});
@@ -13268,6 +13274,7 @@ function newQuest(completedVisual){
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],done=draft.length===q.scenarios.length;
  const index=done?draft.length-1:draft.length,scenario=q.scenarios[index];
  let selected=done?draft[index]:state.newSelections[id]??[];
+ if(id==='workshop-steps')selected=selected.slice(-1);
  const groups=done?null:scenario.choiceGroups;
  if(groups)selected=normalizeGroupedChoices(groups,selected);
  const experiment=replayWorkshopTrial(content.experiment,index,state.workshopExperiments?.[id]?.[index]);
@@ -13295,7 +13302,7 @@ function newQuest(completedVisual){
   for(const character of id)seed=(Math.imul(seed,31)+character.charCodeAt(0))>>>0;
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
- let trialsPassed=false,reviewing=false,trialLinesForReview=[],trialPlot;
+ let trialsPassed=false,trialAttempted=false,reviewing=false,trialLinesForReview=[],trialPlot;
  const bench=experiment?workshopExperimentMarkup(experiment,experimentConditions,practiceDialog,timetableReaders):null;
  const picture=experiment?'':newActivity(id,scenario,selected,index,done)+fourActivity(id,{...scenario,choices:choiceLabels},selected);
  const plotInVisual=picture&&!reference&&operationTrial?.draw;
@@ -13369,6 +13376,7 @@ function newQuest(completedVisual){
    const checked=Array.from(field.querySelectorAll(':checked'),input=>Number(input.dataset.groupChoice));
    selected=state.newSelections[id]=[...selected.filter(choice=>!indices.includes(choice)),...checked];
    trialsPassed=false;
+   trialAttempted=false;
    trialLinesForReview=[];
    trialPlot=undefined;
    app.querySelector('#new-status').textContent='';
@@ -13380,7 +13388,7 @@ function newQuest(completedVisual){
   app.querySelectorAll('#new-instructions li').forEach((item,i)=>{item.textContent=scenario.instructions[i];});
   const choose=(i,fromBoard=false)=>{
    if(reviewing)return;
-   selected=state.newSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];
+   selected=state.newSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):id==='workshop-steps'?[i]:[...selected,i];
    recordQuestProgress();
    if(id==='workshop-steps'){
     for(const cell of app.querySelectorAll('[data-step-choice]'))cell.dataset.selected=String(selected.includes(Number(cell.dataset.stepChoice)));
@@ -13556,7 +13564,9 @@ function newQuest(completedVisual){
    return;
   }
   if(groups&&trialName&&!trialsPassed){
-   status.textContent=`「${trialName}」を押して、選んだとおりに動くか確かめてください。`;
+   status.textContent=trialAttempted
+    ?choiceFeedback().join(' ')||firstUnmetOrderRule(scenario,answer)||trialLinesForReview[0]||'試した結果を読んで、選び方を見直しましょう。'
+    :`「${trialName}」を押して、選んだとおりに動くか確かめてください。`;
    status.focus({preventScroll:true});
    return;
   }
@@ -13566,7 +13576,9 @@ function newQuest(completedVisual){
    return;
   }
   if(trialName&&!trialsPassed){
-   status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;
+   status.textContent=trialAttempted
+    ?'試した結果を読み、うまくいかなかった場合の選び方を見直しましょう。'
+    :`「${trialName}」で、すべての試験に成功するか確かめましょう。`;
    status.focus({preventScroll:true});
    return;
   }
@@ -13590,6 +13602,7 @@ function newQuest(completedVisual){
   showTaskReview(reason?`${experiment?'観察結果。':'正解。'}${reason}`:(experiment?'観察結果を記録します。':'正解。'),()=>advance(answer));
  });
  if(!done&&canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
+  trialAttempted=true;
   const choosingSender=draft.length===1;
   const trials=runStopWaitTrials(choosingSender?selected:draft[1],choosingSender?q.scenarios[2].answer:selected);
   app.querySelector('#datagram-trial-results').innerHTML=`<h4>試験の記録</h4><ul>${trials.map(trial=>
@@ -13600,6 +13613,7 @@ function newQuest(completedVisual){
   app.querySelector('#new-status').textContent=`${trials.length}件中${passed}件成功しました。試験の記録で操作の順番を確かめられます。`;
  };
  if(!done&&canTryFunction)app.querySelector('#workshop-function-trial').onclick=()=>{
+  trialAttempted=true;
   const trials=workshopFunctionTrials(selected);
   const passed=trials.filter(({expected,result})=>result===expected).length;
   trialsPassed=passed===trials.length;
@@ -13611,6 +13625,7 @@ function newQuest(completedVisual){
  };
  if(!done&&!experiment&&operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
   const {ok,lines:trialLines,plot}=operationTrial.run(selected);
+  trialAttempted=true;
   trialLinesForReview=trialLines;
   trialPlot=plot;
   const orderIssue=firstUnmetOrderRule(scenario,selected);

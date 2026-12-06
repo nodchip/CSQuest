@@ -23,7 +23,14 @@ async page=>{
     }
     return Math.ceil(box.y+box.height);
    };
-   for(const selector of ['#new','#next','#accept','[data-command=forward]','[data-command=forward]','#execute'])await click(selector);
+   for(const selector of ['#new','#next','#accept','[data-command=forward]','#execute'])await click(selector);
+   await p.locator('#path-reason').waitFor();
+   if(!(await p.locator('#path-reason').innerText()).includes('あと何マス'))throw Error('opening retry is unexplained');
+   await p.reload();
+   await p.locator('.title-progress').getByText('0 / 2024件').waitFor();
+   await click('#continue');
+   await p.locator('#path-reason').waitFor();
+   for(const selector of ['[data-command=forward]','#execute'])await click(selector);
    await click('#open-result');
    await click('#success-dialog .next-quest');
    await p.locator('#forest-accept').waitFor();
@@ -48,7 +55,11 @@ async page=>{
     const left=await p.locator('.task-visual').boundingBox(),right=await p.locator('.task-controls').boundingBox();
     if(left.x+left.width>right.x+1)throw Error('board and choices do not have separate columns');
    }
+   await p.keyboard.press('1');
+   await p.keyboard.press('Enter');
+   await p.locator('#new-status').getByText(/2歩目の前に/).waitFor();
    await click('[data-step-choice="1"]');
+   if(await p.locator('[data-new-choice="0"]').getAttribute('aria-pressed')!=='false')throw Error('the old destination remained selected');
    if(await p.locator('[data-new-choice="1"]').getAttribute('aria-pressed')!=='true')throw Error('the board did not select the answer');
    await click('#step-preview');
    await p.locator('.step-activity-preview .step-visited').first().waitFor();

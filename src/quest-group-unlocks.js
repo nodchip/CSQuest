@@ -1,4 +1,5 @@
 import {regionalWorkshopChains, workshopGroupPlacements} from './workshop-regional-assignments.js';
+import {hasCompletedOpening} from './quest-collection.js';
 
 // Each rule names a previously available group whose two completed quests
 // introduce a related group. A completed quest always preserves its group.
@@ -239,7 +240,7 @@ for (const [region, paths] of Object.entries(regionalWorkshopChains)) {
 // `known` also preserves groups visible before upgrading an old save. The
 // first baseline is silent; later unlocks remain pending until the menu opens.
 export function updateQuestGroupNotices(state, groupsByRegion, legacy=false){
- const completion=region=>region==='workshop'&&state.executed?[...state.completed,'workshop-opening']:state.completed;
+ const completion=region=>region==='workshop'&&hasCompletedOpening(state)?[...state.completed,'workshop-opening']:state.completed;
  if(state.questGroups===undefined){
   const known={};
   for(const [region,groups] of Object.entries(groupsByRegion)){

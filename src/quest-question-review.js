@@ -86,7 +86,7 @@ export function pathReview(result,target){
   const setting=result.cases.length>1?`${failed.name}では、`:'';
   return setting+(failed.trace.some(step=>step.message.startsWith('前は壁'))?
    `壁に向かって進もうとして、そのお願いでは動けませんでした。足跡で壁の手前の向きを確かめてください。`:
-   `お願いの最後まで動きました。足跡の終点と${target}の位置を見比べて、向きを変える場所と進む回数を確かめてください。`);
+   `足跡の最後から${target}まで、どちらにあと何マス進むか確かめてください。`);
  }
  const directions=['上','右','下','左'];
  return result.cases.map(trial=>{

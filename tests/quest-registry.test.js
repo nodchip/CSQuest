@@ -50,6 +50,13 @@ test('completion includes the opening lamp and gathering exactly once', () => {
   assert.equal(regions.reduce((sum,count)=>sum+count.total,0),2023);
 });
 
+test('a failed opening attempt does not count and replay keeps the first success', () => {
+  const attempt = {executed:true, program:['forward'], completed:[]};
+  assert.equal(completedQuestIds(attempt).has('workshop-opening'),false);
+  assert.equal(completedQuestIds({...attempt,program:['forward','forward']}).has('workshop-opening'),true);
+  assert.equal(completedQuestIds({...attempt,openingComplete:true}).has('workshop-opening'),true);
+});
+
 test('progress updates retain the old histories and record each achievement once', () => {
   const adventure = {completed: [], newDrafts: {'workshop-build-counter': [[0]]}};
   applyQuestProgress(adventure, 'archive-utfmessage-combine', {utfmessageCombineHistory: ['byte:41']}, false);
