@@ -35,7 +35,10 @@ async page=>{
    const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
    const play=async actions=>{for(const action of actions)await act(action);};
    const status=()=>p.locator('#experiment-status').innerText();
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    await p.locator('#new-next').click();
+   };
    await resume();await open();await quest.click();
    await p.locator('[data-experiment-action="cool"]').waitFor();
    stage='plan, rehearse and change the order';

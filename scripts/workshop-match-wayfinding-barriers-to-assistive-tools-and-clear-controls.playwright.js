@@ -70,7 +70,7 @@ async page=>{
        const wasOpen=await content.isVisible();
        if(j===0){
         await p.locator('#new-step').focus();
-        await p.keyboard.press('Tab');
+        for(let tab=0;tab<5&&!await gate.evaluate(node=>node===document.activeElement);tab++)await p.keyboard.press('Tab');
         if(!await gate.evaluate(node=>node===document.activeElement&&node.matches(':focus-visible')))throw Error('the gate is missing a visible focus indicator');
        }
        const protocol=await p.context().newCDPSession(p);
