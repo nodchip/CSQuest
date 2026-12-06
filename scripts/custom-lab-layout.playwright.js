@@ -36,7 +36,7 @@ async (page, capture = async () => {}) => {
      const prompt=[...visual.querySelectorAll(':scope > p')].find(p=>p.textContent.startsWith('今の式：'));
      const nextParagraph=prompt?.nextElementSibling;
      const question=nextParagraph?.matches('p')?nextParagraph:prompt;
-     const briefing=visual.querySelector('.lab-briefing');
+     const briefing=node.querySelector('.lab-briefing');
      return {left:rect(visual).left,right:rect(controls).left,first:rect(action[0]).bottom,
       primary:action.filter(button=>button.matches('.primary, [id$="-check"]')).map(button=>rect(button).bottom),
       scroll:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth),
