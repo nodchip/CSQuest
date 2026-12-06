@@ -31,6 +31,6 @@ export function gardenGateExperimentMarkup(scene, trials) {
       <label><input type="checkbox" id="garden-gate-blue" ${setting & 2 ? 'checked' : ''}> 青い灯りを点ける</label>
     </fieldset>
     <p><button id="garden-gate-test" type="button" class="primary">門を試す</button></p>
-    ${trials.length === 4 ? '<p><button id="four-check" type="button" class="primary">結果を記録する</button></p>' : ''}`;
+    <p><button ${trials.length === 4 ? 'id="four-check" class="primary"' : 'class="primary task-reserved" disabled'} type="button">結果を記録する</button></p>`;
   return {visual, controls};
 }
