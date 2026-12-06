@@ -56,6 +56,7 @@ async page=>{
    for(const action of ['wait','east','east'])await actByKey(action);
    await expectStatus('遊びの結果 時間切れ');
    await p.locator('#new-check').click();
+   await p.locator('#new-next').click();
    stage='save and resume';
    await actByKey('east');await actByKey('save');
    await resume();await p.locator('[data-experiment-action]').first().waitFor();
@@ -66,6 +67,7 @@ async page=>{
    await actByKey('west');await expectStatus('使った手 2、東の灯り 点灯、西の灯り 点灯');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    await p.locator('#new-check').click();
+   await p.locator('#new-next').click();
    if(!(await p.locator('#success-dialog').innerText()).includes("ゲームは短い試作で"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

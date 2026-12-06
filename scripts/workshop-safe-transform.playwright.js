@@ -68,7 +68,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('reduction choice not saved');
    await trial();await mustShow('最後の値');await check();
    await answer([2]);await mustShow('値でなく動けない');
-   if(await report.getByRole('table',{name:'止まる故障と型を変える故障'}).getByRole('rowheader').count()!==3)throw Error('fault cases missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'止まる故障と型を変える故障'}).getByRole('rowheader').count()!==3)throw Error('fault cases missing');
    await check();await answer([1]);await mustShow('小さな式ごとに同じ確かめ方');await check();
    await answer([0]);await mustShow('式全体の規則を適用し直します');await check();
    await answer([1,2,0]);await mustShow('答えが出たか、次へ進めるか');await check();

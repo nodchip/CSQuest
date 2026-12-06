@@ -67,7 +67,7 @@ async page=>{
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('lag choice not saved');
    await trial();await mustShow('3 件。銀の報告は集計');
-   if(await report.getByRole('table',{name:'処理の進み具合で閉じた窓を調べる'}).getByRole('rowheader').count()!==10)throw Error('timestamp results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'処理の進み具合で閉じた窓を調べる'}).getByRole('rowheader').count()!==10)throw Error('timestamp results missing');
    await check();
    await answer([2]);await mustShow('4件');await check();
    await answer([0]);await mustShow('窓の値を置き換えて');await check();

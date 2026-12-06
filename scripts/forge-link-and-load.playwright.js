@@ -21,7 +21,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#forge-link-and-load-trial');
    const report=p.locator('#forge-link-and-load-trial-results');
    const quest=p.getByRole('button',{name:/別々の巻物をつないで灯りをともす/});
@@ -53,7 +57,7 @@ async page=>{
    await choose([1]);await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('relocation choice not persisted');
    await trial();await claim('次は 105、選んだ距離は 95','進む先 200','進む先 300');await check();
-   await p.getByText('手順で使う数は200番から置きます。',{exact:true}).waitFor();
+   await p.locator('.task-conditions').getByText(/書き換えるデータを置く番地200/u).waitFor();
    await choose([1]);await trial();await claim('7・4・0・0','最初の命令位置は 100');await check();
    await choose([1]);await trial();await claim('共有巻物がない場合','必要な名前の定義がなく','装置を実行できました');await check();
    await choose([2]);await trial();await claim('先に結ぶ方式は 実行開始前に停止','最初の関数呼出しで停止');await check();

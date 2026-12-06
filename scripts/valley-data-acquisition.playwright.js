@@ -65,7 +65,7 @@ async page=>{
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('entity decision not saved');
    await trial();await mustShow('転記中の番号');
-   if(await report.getByRole('table',{name:'違った受付から届いた候補'}).getByRole('rowheader').count()!==4)throw Error('entity results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'違った受付から届いた候補'}).getByRole('rowheader').count()!==4)throw Error('entity results missing');
    await check();await answer([2]);await mustShow('本人の不利益');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

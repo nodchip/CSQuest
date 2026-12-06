@@ -68,7 +68,7 @@ async page=>{
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('dependent length choice not saved');
    await trial();await mustShow('列(0)');await mustShow('列(3)');await check();
    await answer([0]);await mustShow('長さが違うため拒む');
-   if(await report.getByRole('table',{name:'長さと、その長さの列を一緒に渡す'}).getByRole('rowheader').count()!==3)throw Error('dependent package cases missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'長さと、その長さの列を一緒に渡す'}).getByRole('rowheader').count()!==3)throw Error('dependent package cases missing');
    await check();await answer([2]);await mustShow('列(5)');await check();
    await answer([1]);await mustShow('位置が範囲外');await check();
    await answer([0]);await mustShow('ある入力とそれに合う値');await check();

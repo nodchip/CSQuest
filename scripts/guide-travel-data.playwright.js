@@ -61,14 +61,14 @@ async page=>{
    await answer([3,1]);await mustShow('使われる場合があります');await check();
    await answer([2]);await mustShow('途中の位置');await check();
    await choice(2).click();await answer([0]);await mustShow('所有者へつながる可能性');
-   const linked=report.getByRole('table',{name:'札の読み取り記録'});
+   const linked=p.locator('.task-columns').getByRole('table',{name:'札の読み取り記録'});
    if((await linked.getByRole('cell',{name:'R7',exact:true}).count())!==2)throw Error('reused identifier missing');
    await check();
    stage='cloud AI and minimization';
    await answer([2]);await mustShow('収集から削除まで');await check();
    await answer([1]);await mustShow('モデル、元の記録、結果の記録');await check();
    await answer([0]);await mustShow('少人数');
-   const counts=report.getByRole('table',{name:'その朝に通った回数'});
+   const counts=p.locator('.task-columns').getByRole('table',{name:'その朝に通った回数'});
    if((await counts.getByRole('rowheader').allTextContents()).join(',')!=='川の門,丘の門,渡し場')throw Error('flow counts missing');
    await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

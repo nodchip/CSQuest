@@ -65,7 +65,7 @@ async page=>{
    await trial();await mustShow('欠測・5');await check();
    await answer([1]);await mustShow('欲しい四角にかかる区画');await check();
    await answer([2]);await mustShow('欠測（null）');
-   if(await report.getByRole('table',{name:'境界と有効性からリストを復元する'}).getByRole('rowheader').count()!==3)throw Error('list layouts missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'境界と有効性からリストを復元する'}).getByRole('rowheader').count()!==3)throw Error('list layouts missing');
    await check();await answer([0]);await mustShow('9バイト');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

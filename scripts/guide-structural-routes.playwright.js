@@ -63,7 +63,7 @@ async page=>{
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='false')throw Error('changed plan not saved');
    await trial();await mustShow('4 人');
-   if(await report.getByRole('table',{name:'手立てを選んだ場合の結果'}).getByRole('rowheader').count()!==3)throw Error('results missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'手立てを選んだ場合の結果'}).getByRole('rowheader').count()!==3)throw Error('results missing');await check();
    await answer([2]);await mustShow('現地の人');await check();
    await answer([1]);await mustShow('決定の方法');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

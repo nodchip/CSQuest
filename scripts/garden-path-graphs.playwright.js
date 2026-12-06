@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/庭の片道と枝道を地図にする/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#garden-path-graphs-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('garden graph overflow '+await p.locator('#new-step').innerText());
@@ -52,11 +56,11 @@ async page=>{
    if(!(await choice(0).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('BFS order not saved');
    await answer([2,3,4]);await mustShow('通る道が 0、1、2 本');await check();
    await answer([0,1,3,4,2]);await mustShow('最後の分かれ道');await check();
-   await answer([1]);await mustShow('3本使う道に着いてしまいます');
+   await answer([1]);await mustShow('A→B→D→Eは3本です');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 8'))throw Error('depth-first route counted as the shortest');
    await choice(1).click();await answer([0]);
-   const search=report.getByRole('table',{name:'探索の結果'});
+   const search=p.locator('.task-columns').getByRole('table',{name:'探索の結果'});
    if((await search.getByRole('rowheader').allTextContents()).join(',')!=='近い場所から訪ねる,枝の奥までたどる')throw Error('both search rows missing');
    await check();
    stage='binary tree models, proof and counting';
@@ -64,7 +68,7 @@ async page=>{
    await answer([1,2,0]);await mustShow('フォロー');await check();
    await answer([1,3,0]);await mustShow('構造的帰納法');await check();
    await answer([1]);await check();await mustShow('隣の数が違います');
-   const table=report.getByRole('table',{name:'根から二歩進む'});
+   const table=p.locator('.task-columns').getByRole('table',{name:'根から二歩進む'});
    if((await table.getByRole('rowheader').allTextContents()).join(',')!=='B,C')throw Error('counting cases missing');
    await choice(1).click();await answer([2]);await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('足あとのスタック'))throw Error('lesson missing');

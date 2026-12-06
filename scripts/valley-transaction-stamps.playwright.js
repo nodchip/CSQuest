@@ -65,7 +65,7 @@ async page=>{
    await trial();await mustShow('検証と書込みを一続き');await check();
    await answer([2]);await mustShow('在庫不足');await check();
    await answer([0]);await mustShow('最大の読取り札');
-   if(await report.getByRole('table',{name:'読み書きの時刻札を比べる'}).getByRole('rowheader').count()!==4)throw Error('timestamp boundaries missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'読み書きの時刻札を比べる'}).getByRole('rowheader').count()!==4)throw Error('timestamp boundaries missing');
    await check();await answer([1]);await mustShow('復旧には別の仕組み');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

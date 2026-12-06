@@ -35,7 +35,8 @@ async page=>{
    await radio(0).check();await radio(3).check();
    if(!(await p.locator('.stone-work').innerText()).includes('形：星'))throw Error('the preview did not show the star');
    await click('#four-check');
-   await radio(1).check();await radio(3).check();await click('#four-check');
+   await click('#new-next');
+   await radio(1).check();await radio(3).check();await click('#four-check');await click('#new-next');
    await p.locator('#success-dialog[open]').waitFor({timeout:8000});
    if(!(await p.locator('#success-dialog').innerText()).includes('情報科学とのつながり'))throw Error('the lesson is missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');

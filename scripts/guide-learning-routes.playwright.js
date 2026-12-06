@@ -59,7 +59,7 @@ async page=>{
    await mustShow("募集の対象から申込みへ進んだ割合");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('misread denominator accepted');
    await choice(2).click();await answer([0]);await mustShow('30ポイント');
-   if(await report.getByRole('table',{name:'構成の割合と、段階ごとの割合'}).getByRole('rowheader').count()!==2)throw Error('regional comparison missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'構成の割合と、段階ごとの割合'}).getByRole('rowheader').count()!==2)throw Error('regional comparison missing');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
    await trial();await mustShow('少人数の集計');await check();

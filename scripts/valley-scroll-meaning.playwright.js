@@ -67,7 +67,7 @@ async page=>{
    await answer([2]);await mustShow('75％');await check();
    await answer([0]);await mustShow('0.22');await check();
    await answer([1]);await mustShow('計算なし');
-   if(await report.getByRole('table',{name:'巻物の番号と二つの距離の見方'}).getByRole('rowheader').count()!==4)throw Error('vector rows missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'巻物の番号と二つの距離の見方'}).getByRole('rowheader').count()!==4)throw Error('vector rows missing');
    await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

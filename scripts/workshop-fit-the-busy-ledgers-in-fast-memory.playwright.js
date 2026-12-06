@@ -63,6 +63,7 @@ async page=>{
     }
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     await p.locator('#new-check').click();
+    await p.locator('#new-next').click();
    }
    if(!(await p.locator('#success-dialog').innerText()).includes("計算時間と記憶を待つ時間"))throw Error('lesson missing');
    stage='ending';

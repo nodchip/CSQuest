@@ -52,11 +52,11 @@ async page=>{
    await answer(2);await mustShow('同じ日に記録できます');
    await mustShow("その日を一つの結果として");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('overlapping outcomes were accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('雨・雲の印あり');await check();
    await answer(2);await mustShow('選んだ案では印が出る確率は 1/2');
    await choice(2).click();await choice(0).click();await trial();
-   const table=report.getByRole('table',{name:'雨の事前確率が 1/5 の模型'});
+   const table=p.locator('.task-columns').getByRole('table',{name:'雨の事前確率が 1/5 の模型'});
    if(await table.getByRole('columnheader').count()!==3||await table.getByRole('rowheader').count()!==2)throw Error('table headings missing');
    await mustShow('足して 7/20');await check();
    stage='Bayes update and zero-probability condition';

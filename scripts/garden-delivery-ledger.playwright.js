@@ -52,7 +52,7 @@ async page=>{
    await answer(1);await mustShow('動かない矢印を足しても (1, 2, 5)');
    await mustShow("横・奥・高さごとに同じ三つ");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong vector law accepted');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();
+   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
    await mustShow('順と括弧を変えた結果は (1, 2, 5)');await check();
    await answer(0);await mustShow('展開した右辺は (-5, 1, 4)');
    await choice(0).click();await answer(1);

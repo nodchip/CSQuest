@@ -1,3 +1,4 @@
+// Historical numbered-quest fixture. Use the build at 231c3467d.
 // Open the build first, then run this snippet with browser_run_code_unsafe.
 async page => {
  const results=[];
@@ -23,7 +24,7 @@ async page => {
    await p.locator('[data-lr-assoc-answer="same"]').click();await p.locator('#lr-assoc-check').click();
    if(!(await p.locator('body').innerText()).includes('両方を計算し、結果を見比べましょう'))throw Error('誤答が受理されました');
    await p.locator('[data-lr-assoc-answer="different"]').click();await p.locator('#lr-assoc-check').click();
-   if(!(await p.locator('body').innerText()).includes('左は3、右は7'))throw Error('比較結果が不正です');
+   if(!(await p.locator('body').innerText()).normalize('NFKC').includes('左は3、右は7'))throw Error('比較結果が不正です');
    for(let i=0;i<6;i++)await p.locator('#lr-parser-step').click();
    if(!(await p.locator('body').innerText()).includes('残り入力：a+a'))throw Error('左再帰の入力が不正です');
    await p.locator('[data-lr-parser="right"]').click();

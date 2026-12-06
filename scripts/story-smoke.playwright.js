@@ -1,3 +1,4 @@
+// Historical numbered-quest fixture. Use the build at 231c3467d.
 // Open a CS Quest build before running with browser_run_code_unsafe.
 // All eight regions are reached by completing quests through the interface.
 async page => {

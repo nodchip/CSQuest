@@ -20,7 +20,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=p.locator('#archive-reductions-trial');
    const report=p.locator('#archive-reductions-trial-results');
    const quest=p.getByRole('button',{name:/受け取る巻物のない門を比べる/});
@@ -58,7 +62,7 @@ async page=>{
    await check();
    await choose([0,1,2]);await trial.click();
    const tested=await report.innerText();
-   if(!tested.includes('通れる巻物が一つもない場合には当てはまらず、0 だけが通る場合には当てはまります')||!tested.includes('受理集合を保ったまま変えられる'))throw Error('Rice property boundary missing');
+   if(!tested.includes('通れる巻物が一つもない場合には当てはまらず、0 だけが通る場合には当てはまります')||!tested.includes('同じ印を通すまま変えられる'))throw Error('Rice property boundary missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('trial horizontal overflow');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('Rice の定理'))throw Error('lesson missing');

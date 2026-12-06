@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/時間の違う案内係と引き継ぐ/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#guide-relay-team-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('relay team overflow '+await p.locator('#new-step').innerText());
@@ -45,7 +49,7 @@ async page=>{
    await answer([0]);await mustShow('夜の運び手は条件を伝えられません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('unrepresented shifts accepted');
    await choice(0).click();await answer([1]);await mustShow('共有記録');
-   const table=report.getByRole('table',{name:'同じ町の時刻で見た参加条件'});
+   const table=p.locator('.task-columns').getByRole('table',{name:'同じ町の時刻で見た参加条件'});
    if(await table.getByRole('rowheader').count()!==4)throw Error('shift constraints missing');
    await check();
    await choice(1).focus();await p.keyboard.press('Space');await choice(0).click();await resume();

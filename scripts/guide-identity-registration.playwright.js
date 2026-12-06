@@ -58,13 +58,13 @@ async page=>{
    await choice(0).click();await answer([1]);await mustShow('どう見せ');await check();
    await answer([0,2]);await mustShow('合わなかった');
    if(/ASCII|Unicode/u.test(await p.locator('#app').innerText()))throw Error('technical terms appeared before completion');
-   if(!(await report.getByRole('table',{name:'変更後に三人が受付を試した結果'}).innerText()).includes('受付できない'))throw Error('missing registration result');
+   if(!(await p.locator('.task-columns').getByRole('table',{name:'変更後に三人が受付を試した結果'}).innerText()).includes('受付できない'))throw Error('missing registration result');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('partial changes accepted');
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
    await trial();await mustShow('三人の条件');
-   if(await report.getByRole('table',{name:'変更後に三人が受付を試した結果'}).getByRole('rowheader').count()!==3)throw Error('visitor rows missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'変更後に三人が受付を試した結果'}).getByRole('rowheader').count()!==3)throw Error('visitor rows missing');
    await check();
    await answer([0]);await mustShow('個人の希望や社会の変化');await check();
    await answer([2]);await mustShow('公平の考え方');await check();

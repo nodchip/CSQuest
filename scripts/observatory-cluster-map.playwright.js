@@ -40,13 +40,18 @@ async page=>{
     const text=await report.innerText();
     for(const phrase of expected)if(!text.includes(phrase))throw Error('missing report text: '+phrase);
    };
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    await resume();await open();await quest.click();
    await choose([0,1,3]);await trial.focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('更新 0 回後','更新 1 回後','距離の二乗の合計は 4');
-   await click('#new-check');
+   await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('labels accepted in the fit');
-   await choose([1,2]);await trial.click();await click('#new-check');
+   await choose([1,2]);await trial.click();await check();
    await choose([0]);await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('partially selected cards not restored');
    await choose([2,3]);await trial.click();
@@ -58,10 +63,10 @@ async page=>{
    }
    if((await report.locator('figcaption').allTextContents()).some(caption=>!caption.includes('丸は組1、四角は組2')))throw Error('marker descriptions missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('cluster plot overflow');
-   await click('#new-check');
-   await choose([0,3]);await trial.click();await claim('合計 400、上下に分けると 64');await click('#new-check');
-   await choose([0,2,3]);await trial.click();await claim('二乗距離の合計 1902.253','0.548','0.483');await click('#new-check');
-   await choose([1,2,3]);await trial.click();await claim('ヴァーシカラー 1 件、ヴァージニカ 10 件');await click('#new-check');
+   await check();
+   await choose([0,3]);await trial.click();await claim('合計 400、上下に分けると 64');await check();
+   await choose([0,2,3]);await trial.click();await claim('二乗距離の合計 1902.253','0.548','0.483');await check();
+   await choose([1,2,3]);await trial.click();await claim('ヴァーシカラー 1 件、ヴァージニカ 10 件');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('クラスタリング'))throw Error('lesson missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result');

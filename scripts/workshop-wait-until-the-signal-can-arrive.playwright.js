@@ -51,6 +51,7 @@ async page=>{
      }
     }
     await p.locator('#new-check').click();
+    await p.locator('#new-next').click();
    }
    if(!await p.locator('#success-dialog[open]').count())throw Error('lesson missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');

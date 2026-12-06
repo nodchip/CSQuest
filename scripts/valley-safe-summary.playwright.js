@@ -66,7 +66,7 @@ async page=>{
    await choice(2).click();await choice(1).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('exploration selection not saved');
    await trial();await mustShow('L8が20束');
-   if(await report.getByRole('table',{name:'記録されている束数のまとめ'}).getByRole('rowheader').count()!==3)throw Error('exploration results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'記録されている束数のまとめ'}).getByRole('rowheader').count()!==3)throw Error('exploration results missing');
    await check();await answer([0]);await mustShow('件数と不足');await check();
    await answer([1]);await mustShow('報告の公開を審査');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

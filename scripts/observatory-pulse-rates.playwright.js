@@ -59,7 +59,7 @@ async page=>{
    await choice(0).click();await choice(2).click();await choice(3).click();await trial();await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong proof order advanced');
    for(const i of [0,2,3])await choice(i).click();
-   await choice(2).focus();await p.keyboard.press('Enter');await choice(0).click();await resume();
+   await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('partial proof order was not saved');
    await choice(3).click();await trial();await mustShow('2t + h');await check();
    await answer(1);await mustShow('別の時刻に移ると傾きも変わります');

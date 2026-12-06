@@ -55,7 +55,7 @@ async page=>{
    await answer(2);await mustShow('3を5で割ります');
    await mustShow("単位の影響を除いた値");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('covariance confused with correlation');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('標準偏差の積で割ると 0.6');
    const canvas=report.locator('canvas');
    if(await canvas.getAttribute('aria-hidden')!=='true')throw Error('plot announces alongside its text counterpart');

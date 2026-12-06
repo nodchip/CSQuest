@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/庭の敷石がぴたりと合う理由を示す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#garden-tile-proofs-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('tile proof overflow '+await p.locator('#new-step').innerText());
@@ -46,7 +50,7 @@ async page=>{
    await trial();await check();await mustShow('与えられた奇数の条件から始めます');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong direct proof order advanced');
    for(const i of [0,2,3])await choice(i).click();
-   await choice(2).focus();await p.keyboard.press('Enter');await choice(0).click();await choice(3).click();
+   await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await choice(3).click();
    await trial();await check();
    await answer(1);await mustShow('元と同値とは限りません');
    await choice(1).click();await answer(0);
@@ -60,7 +64,7 @@ async page=>{
    await answer(0);await mustShow('一つずつ次に進める理由');
    await choice(0).click();await answer(1);
    await answer(0);await mustShow('長さ1を足すことはできません');
-   const sizes=report.getByRole('table',{name:'長さ4と7の部品で作る例'});
+   const sizes=p.locator('.task-columns').getByRole('table',{name:'長さ4と7の部品で作る例'});
    if((await sizes.getByRole('rowheader').allTextContents()).join(',')!=='17,18,19,20,21,22,23')throw Error('assembly lengths missing');
    if(!(await sizes.getByRole('row').nth(1).innerText()).includes('なし'))throw Error('unreachable length not shown');
    await choice(0).click();await answer(2);

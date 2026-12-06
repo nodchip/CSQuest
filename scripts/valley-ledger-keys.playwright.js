@@ -20,7 +20,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#valley-ledger-keys-trial');
    const report=p.locator('#valley-ledger-keys-trial-results');
    const quest=p.getByRole('button',{name:/配達札を一枚に絞れる列を探す/});

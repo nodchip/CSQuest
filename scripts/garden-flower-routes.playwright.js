@@ -55,9 +55,9 @@ async page=>{
    await answer(2);await mustShow('同じ元の繰り返しで変わりません');
    await mustShow("Cという種類が増える");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('duplicate card advanced');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(0);await mustShow('共通部分は {B, C}');
-   const beds=report.getByRole('table',{name:'札を置く花壇'});
+   const beds=p.locator('.task-columns').getByRole('table',{name:'札を置く花壇'});
    if((await beds.getByRole('columnheader').allTextContents()).join(',')!=='花壇,札')throw Error('flower beds not labelled');
    await choice(0).click();await choice(1).click();await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('set selection did not persist');
@@ -72,7 +72,7 @@ async page=>{
    await answer(0);await mustShow('赤に決まる村は北と東');
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('終域は赤・青・白、値域は赤・青');
-   const schedule=report.getByRole('table',{name:'村から色を経て時刻を決める'});
+   const schedule=p.locator('.task-columns').getByRole('table',{name:'村から色を経て時刻を決める'});
    if(!(await schedule.getByRole('row').last().innerText()).includes('昼'))throw Error('composition schedule missing');
    await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

@@ -55,8 +55,8 @@ async page=>{
    await answer(2);await mustShow('ぴったり 0.5');
    await mustShow("一定の幅に入ること");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('exact-average mistake accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
-   const exact=report.getByRole('table',{name:'同じ範囲に平均が入る確率'});
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
+   const exact=p.locator('.task-columns').getByRole('table',{name:'同じ範囲に平均が入る確率'});
    if(await exact.getByRole('columnheader').count()!==2||await exact.getByRole('rowheader').count()!==3)throw Error('probability table headings missing');
    await mustShow('37.50％、78.99％、96.72％');await check();
    await answer(1);await mustShow('すべて0か、すべて1');
@@ -67,7 +67,7 @@ async page=>{
    stage='central limit theorem';
    await answer(1);await mustShow('0のまわりに集まります');
    await choice(1).click();await choice(0).click();await trial();
-   const standardized=report.getByRole('table',{name:/標準化した平均/});
+   const standardized=p.locator('.task-columns').getByRole('table',{name:/標準化した平均/});
    if(await standardized.getByRole('rowheader').count()!==4)throw Error('normal comparison row missing');
    await mustShow('68.27％');await check();
    await answer(2);await mustShow('有限回の二項分布');

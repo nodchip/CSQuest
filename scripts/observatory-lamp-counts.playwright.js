@@ -52,8 +52,8 @@ async page=>{
    await answer(2);await mustShow('番号4までに限られます');
    await mustShow("当たりが出るまで3回");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong distribution accepted');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();
-   const table=report.getByRole('table',{name:'四つの番号の抽選'});
+   await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
+   const table=p.locator('.task-columns').getByRole('table',{name:'四つの番号の抽選'});
    if(await table.getByRole('columnheader').count()!==2||await table.getByRole('rowheader').count()!==4)throw Error('distribution table headings missing');
    await check();await answer(1);
    await answer(0);await mustShow('確率は 2/16');
@@ -66,7 +66,7 @@ async page=>{
    await choice(1).click();await trial();await mustShow('四つの組の同時確率はどれも 1/4');await check();
    await answer(0);await mustShow('共分散が零でも');
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
-   const joint=report.getByRole('table',{name:'同じ二枚から作る X、Y'});
+   const joint=p.locator('.task-columns').getByRole('table',{name:'同じ二枚から作る X、Y'});
    if(await joint.getByRole('columnheader').count()!==3||await joint.getByRole('rowheader').count()!==3)throw Error('joint distribution table headings missing');
    await mustShow('同時確率は0');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('distribution tables overflow');

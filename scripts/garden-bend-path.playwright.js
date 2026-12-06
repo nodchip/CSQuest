@@ -68,7 +68,7 @@ async page=>{
    if(await canvas.getAttribute('aria-hidden')!=='true')throw Error('redundant canvas announces alongside description');
    await mustShow('実線は両端を通る曲線');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('diagram overflow');
-   await check();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await check();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('(0.5, 1)、(2.5, 3)');await check();
    await answer(0);await mustShow('道の真ん中は (2, 1)');
    await choice(0).click();await choice(2).click();await trial();await mustShow('道の真ん中は (2, 2)');await check();

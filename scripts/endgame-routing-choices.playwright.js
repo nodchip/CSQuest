@@ -32,16 +32,21 @@ async page=>{
     }
     throw Error('routing group missing');
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
+   const answer=async indices=>{for(const index of indices)await choice(index).click();await check();};
    await resume();
    await open();
    await quest.click();
    await answer([0]);
-   if(!(await p.locator('#new-status').innerText()).includes('ドメイン内の経路制御'))throw Error('hierarchy feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('別の組織を通りません'))throw Error('hierarchy feedback missing');
    await choice(0).click();
    await choice(2).focus();
    await p.keyboard.press('Space');
-   await click('#new-check');
+   await check();
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    for(const index of [0,1,2])await answer([index]);
    await choice(2).click();
@@ -49,7 +54,7 @@ async page=>{
    await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('route order was lost');
    await answer([0]);
-   if(!(await p.locator('#new-status').innerText()).includes('費用は1＋2＋1＝4'))throw Error('wrong route order accepted');
+   if(!(await p.locator('#new-status').innerText()).includes('次はCへ進みます'))throw Error('wrong route order accepted');
    await choice(1).click();
    await answer([1]);
    for(const index of [0,2,1])await answer([index]);
@@ -63,7 +68,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-routing-choices.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'))))throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');
    await open();

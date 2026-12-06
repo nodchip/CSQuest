@@ -69,7 +69,7 @@ async page=>{
    await choice(6).focus();await p.keyboard.press('Space');await resume();
    if(await choice(6).isChecked())throw Error('removed field was restored');
    await trial();await mustShow('不正をしたことは別');
-   if(await report.getByRole('table',{name:'調査に使う記録と期限'}).getByRole('rowheader').count()!==4)throw Error('log inspection missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'調査に使う記録と期限'}).getByRole('rowheader').count()!==4)throw Error('log inspection missing');await check();
    await answer([0]);await mustShow('小さく試して');await check();
    await answer([2]);await mustShow('守りやすい環境');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

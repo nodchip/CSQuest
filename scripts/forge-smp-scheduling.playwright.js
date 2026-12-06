@@ -21,7 +21,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#forge-smp-scheduling-trial');
    const report=p.locator('#forge-smp-scheduling-trial-results');
    const quest=p.getByRole('button',{name:/二つの炉に仕事と写しを分ける/});
@@ -45,7 +49,7 @@ async page=>{
    await claim('終わるまで 4 刻','終わるまで 3 刻','終わるまで 6 刻');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('slower placement accepted');
    await choose([0,1]);await trial();await claim('A は控えを使って2刻');await check();
-   await choose([0]);await trial();await claim('炉1だけなら4＋2＋2＋2で10刻','全て終わるまで 10 刻');await check();
+   await choose([0]);await trial();await claim('Aの4刻とB、C、Dの各2刻が重なりません','全て終わるまで 10 刻');await check();
    await choose([0,1]);await trial();await claim('炉 2 が D を開始','炉 2 が C を開始','終わるまで 6 刻','炉1だけなら 10 刻');await check();
    await choose([0]);await trial();await claim('2 刻','3 刻');await check();
    await choose([1]);await trial();await claim('割り当てられません','5 刻');await check();

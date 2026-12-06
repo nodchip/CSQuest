@@ -65,7 +65,7 @@ async page=>{
    await trial();await mustShow('最初の区間の束数');await check();
    await answer([0]);await mustShow('ビットごとのAND');await check();
    await answer([2]);await mustShow('最大を組み合わせて');
-   if(await report.getByRole('table',{name:'区切りごとに長い印を残す模型'}).getByRole('rowheader').count()!==6)throw Error('register trace missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'区切りごとに長い印を残す模型'}).getByRole('rowheader').count()!==6)throw Error('register trace missing');
    await check();await answer([1]);await mustShow('13.0%から6.5%');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

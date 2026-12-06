@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/案内の提案と根拠を読み解く/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#guide-notice-arguments-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide argument overflow '+await p.locator('#new-step').innerText());
@@ -53,7 +57,7 @@ async page=>{
    await choice(0).click();await answer([1]);await check();
    stage='sample and causal evidence';
    await answer([0]);await mustShow('早まった一般化');await check();
-   const sample=report.getByRole('table',{name:'聞き取りをした時間帯'});
+   const sample=p.locator('.task-columns').getByRole('table',{name:'聞き取りをした時間帯'});
    if((await sample.getByRole('rowheader').allTextContents()).join(',')!=='昼,夜')throw Error('missing evidence groups');
    await choice(0).click();await answer([2]);await check();
    await answer([1]);await mustShow('わら人形論法');await check();

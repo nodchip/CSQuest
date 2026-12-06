@@ -66,7 +66,7 @@ async page=>{
    stage='pragmatism and community authority';
    await answer([1]);await mustShow('プラグマティズム');await check();
    await answer([0]);await mustShow('脱植民地化');
-   if(await report.getByRole('table',{name:'二つの地区で聞いた記録の使い方'}).getByRole('rowheader').count()!==2)throw Error('community perspectives missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'二つの地区で聞いた記録の使い方'}).getByRole('rowheader').count()!==2)throw Error('community perspectives missing');
    await check();
    await answer([2]);await mustShow('共に決め');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

@@ -65,7 +65,7 @@ async page=>{
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('prefix selection not saved');
    await trial();await mustShow('では 3 件');
-   if(await report.getByRole('table',{name:'接頭辞で選ばれた地図や報告'}).getByRole('rowheader').count()!==2)throw Error('prefix results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'接頭辞で選ばれた地図や報告'}).getByRole('rowheader').count()!==2)throw Error('prefix results missing');
    await check();await answer([2]);await mustShow('鍵全体で識別します');await check();
    await answer([1]);await mustShow('整理の方針');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

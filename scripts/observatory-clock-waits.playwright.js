@@ -52,7 +52,7 @@ async page=>{
    await answer(2);await mustShow('値が均等に出るという意味には');
    await mustShow("待ち時間には負の値がなく");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('incorrect distributions accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(1);await mustShow('4刻以下の全体です');
    await choice(1).click();await choice(0).click();await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('cumulative probability selection not restored');

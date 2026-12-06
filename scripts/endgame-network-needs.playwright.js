@@ -31,16 +31,21 @@ async page=>{
     throw Error('network needs category missing');
    };
    const quest=p.getByRole('button',{name:/知らせに合う届け方を選ぶ/});
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    await resume();await open();await quest.click();
-   await choice(0).focus();await p.keyboard.press('Space');await click('#new-check');
-   if(!(await p.locator('#new-status').innerText()).includes('3刻'))throw Error('weather timing feedback missing');
-   await choice(0).click();await choice(1).click();await click('#new-check');
+   await choice(0).focus();await p.keyboard.press('Space');await check();
+   if(!(await p.locator('#new-status').innerText()).includes('古い合図を待つ'))throw Error('weather timing feedback missing');
+   await choice(0).click();await choice(1).click();await check();
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    await choice(1).click();await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('map selection lost on reload');
-   await click('#new-check');
-   if(!(await p.locator('#new-status').innerText()).includes('13刻'))throw Error('map timing feedback missing');
-   await choice(1).click();await choice(2).click();await click('#new-check');
+   await check();
+   if(!(await p.locator('#new-status').innerText()).includes('2組目がなくても作業を始めると'))throw Error('map timing feedback missing');
+   await choice(1).click();await choice(2).click();await check();
    if(!await p.locator('#success-dialog').isVisible())throw Error('success dialog missing');
    await p.keyboard.press('Escape');
    await p.waitForFunction(()=>document.activeElement.id==='open-result',null,{timeout:3000});
@@ -48,7 +53,7 @@ async page=>{
    await resume();
    const art=p.locator('img[src$="result-tower-network-needs.webp"]');
    await art.evaluate(img=>img.decode());
-   if(await art.evaluate(img=>img.naturalWidth)!==1672)throw Error('result art did not load');
+   if(!await art.evaluate(img=>img.naturalWidth>0&&img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'))))throw Error('result art did not load');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
    await click('#new-back');await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

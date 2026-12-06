@@ -64,7 +64,7 @@ async page=>{
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('Morton choice not saved');
    await trial();await mustShow('軸が入れ替わる');await check();
    await answer([0]);await mustShow('3〜12');
-   if(await report.getByRole('table',{name:'矩形の中を二つの読み方で探す'}).getByRole('rowheader').count()!==6)throw Error('range comparisons missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'矩形の中を二つの読み方で探す'}).getByRole('rowheader').count()!==6)throw Error('range comparisons missing');
    await check();await answer([2]);await mustShow('番号3と6');await check();
    await answer([1]);await mustShow('手間の仮定');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

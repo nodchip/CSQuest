@@ -53,7 +53,7 @@ async page=>{
    await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('CはDにつながります');
    await mustShow('Dの計算結果は 31');
-   const table=report.getByRole('table',{name:'仕事の始まりと終わり'});
+   const table=p.locator('.task-columns').getByRole('table',{name:'仕事の始まりと終わり'});
    if(await table.getByRole('rowheader').count()!==4)throw Error('schedule row headers missing');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('diagram overflow');
    await check();
@@ -65,7 +65,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('bounds choice not restored');
    await trial();await mustShow('一人で行うと 8 刻');await mustShow('経路がクリティカルパス');
    await check();
-   await choice(2).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('二人いても 8 刻');await mustShow('仕事が終わるまで 7 刻');await check();
    await choice(0).click();await trial();await mustShow('12 刻で終わります');await check();
    await choice(0).click();await answer(1);

@@ -25,7 +25,11 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=p.locator('#archive-nested-trial');
    const report=p.locator('#archive-nested-trial-results');
    const quest=p.getByRole('button',{name:/括弧が正しく閉じているか山札で確かめる/});

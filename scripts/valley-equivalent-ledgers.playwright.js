@@ -65,7 +65,7 @@ async page=>{
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('representation choice not saved');
    await trial();await mustShow('元を一つに決められません');await check();
    await answer([2]);await mustShow('一倉庫一色と合わない');
-   if(await report.getByRole('table',{name:'復元した表をもう一度分ける'}).getByRole('rowheader').count()!==3)throw Error('round trip results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'復元した表をもう一度分ける'}).getByRole('rowheader').count()!==3)throw Error('round trip results missing');
    await check();await answer([0]);await mustShow('意味と情報');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

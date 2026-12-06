@@ -58,7 +58,7 @@ async page=>{
    await mustShow("四人でも24件まで");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect capacity accepted');
    await choice(0).click();await answer([1]);await mustShow('補助つきの二人なら十二件');
-   if(await report.getByRole('table',{name:'今日の三十件に使える確認の時間'}).getByRole('rowheader').count()!==3)throw Error('capacity rows missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'今日の三十件に使える確認の時間'}).getByRole('rowheader').count()!==3)throw Error('capacity rows missing');await check();
    await answer([0]);await mustShow('実際の品質');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');

@@ -1,3 +1,4 @@
+// Historical numbered-quest fixture. Use the build at 231c3467d.
 // Run with browser_run_code_unsafe after opening the target CS Quest build.
 // A separate context protects the player's saved progress.
 async page => {

@@ -57,7 +57,7 @@ async page=>{
    await answer([1]);await mustShow('必要な支援を金銭の報告だけ');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('non-financial harms incorrectly excluded');
    await choice(1).click();await answer([0]);await mustShow('次の詐欺');
-   if(await report.getByRole('table',{name:'町の窓口が集めた四つの報告（架空）'}).getByRole('rowheader').count()!==4)throw Error('incident evidence missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'町の窓口が集めた四つの報告（架空）'}).getByRole('rowheader').count()!==4)throw Error('incident evidence missing');await check();
    await answer([1]);await mustShow('金銭の要求');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');

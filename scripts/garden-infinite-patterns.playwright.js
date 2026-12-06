@@ -55,9 +55,9 @@ async page=>{
    await answer(1);await mustShow('元の集合と等しくない部分集合');
    await mustShow("どちらにも余りません");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect comparison advanced');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(2);await mustShow('有限の番号では届きません');
-   const ratios=report.getByRole('table',{name:'有理数を挙げる順番の例'});
+   const ratios=p.locator('.task-columns').getByRole('table',{name:'有理数を挙げる順番の例'});
    if((await ratios.getByRole('columnheader').allTextContents()).join(',')!=='番号,分数')throw Error('rational enumeration headings missing');
    await mustShow('-1/2');
    await choice(2).click();await answer(1);
@@ -65,7 +65,7 @@ async page=>{
    await choice(1).click();await answer(2);
    stage='diagonal construction and proof order';
    await answer(0);await mustShow('対角線にある値は 0110');
-   const diagonal=report.getByRole('table',{name:'各行で対角線の色を反転する'});
+   const diagonal=p.locator('.task-columns').getByRole('table',{name:'各行で対角線の色を反転する'});
    if((await diagonal.getByRole('rowheader').allTextContents()).join(',')!=='1,2,3,4')throw Error('diagonal rows missing');
    await choice(0).click();await answer(1);
    for(const i of [3,1,0])await choice(i).click();

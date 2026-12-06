@@ -86,6 +86,7 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('the hint still lists conditions after completion');
     await p.locator('#new-check').click();
+    await p.locator('#new-next').click();
    }
    if(!(await p.locator('#success-dialog').innerText()).includes("組込み機器のRAMには"))throw Error('lesson missing');
    stage='ending';

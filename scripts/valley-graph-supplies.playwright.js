@@ -64,7 +64,7 @@ async page=>{
    await choice(1).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('graph path not saved');
    await trial();await mustShow('3 経路');
-   if(await report.getByRole('table',{name:'冬の棚までの二つの関係'}).getByRole('rowheader').count()!==3)throw Error('paths missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'冬の棚までの二つの関係'}).getByRole('rowheader').count()!==3)throw Error('paths missing');
    await check();await answer([0]);await mustShow('アオ、ビオ');await check();
    await answer([2]);await mustShow('関係 DB が適する');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

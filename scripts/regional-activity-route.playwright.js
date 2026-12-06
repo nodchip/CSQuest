@@ -25,8 +25,14 @@ async page => {
       const commands = async list => {
         for (const action of list) await click(`[data-command="${action}"]`);
         await click('#execute');
-        await click('#return');
+        await showResult('#return');
         await click('#back');
+      };
+      const showResult = async selector => {
+        const open = p.locator('#success-dialog[open]'), review = p.locator('#open-result:visible');
+        await open.or(review).first().waitFor();
+        if (!await open.isVisible()) await click('#open-result');
+        await click(selector);
       };
       const followJournal = async (part, advice) => {
         await dismiss();
@@ -67,7 +73,7 @@ async page => {
       await travel('city');
       await followJournal('品札', '隣り合う札');
       for (const i of [0, 1, 2, 1, 0]) await click(`[data-swap="${i}"]`);
-      await click('#finish');
+      await showResult('#finish');
       await click('#back');
       stage = 'queue';
       await followJournal('荷物', '先に来たもの');
@@ -79,7 +85,7 @@ async page => {
       await click('[data-take="A"]');
       await click('#queue-put');
       for (const id of ['B', 'C', 'D']) await click(`[data-take="${id}"]`);
-      await click('#finish');
+      await showResult('#finish');
       const completed = await p.evaluate(() => JSON.parse(localStorage.getItem('csquest-workshop-journey-story-v2')).completed);
       for (const id of ['forest', 'branch', 'river', 'city-sort', 'city-queue']) {
         if (!completed.includes(id)) throw Error('Missing achievement: ' + id);

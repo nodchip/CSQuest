@@ -1,3 +1,4 @@
+// Historical numbered-quest fixture. Use the build at 231c3467d.
 // Open the build first, then run this snippet with browser_run_code_unsafe.
 async page => {
  const context=await page.context().browser().newContext({viewport:{width:390,height:844}});

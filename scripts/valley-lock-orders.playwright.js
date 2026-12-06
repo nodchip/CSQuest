@@ -20,7 +20,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#valley-lock-orders-trial');
    const report=p.locator('#valley-lock-orders-trial-results');
    const quest=p.getByRole('button',{name:/台帳を使う順と鍵の渡し方を決める/});
@@ -40,7 +44,8 @@ async page=>{
    };
    await resume();await open();await quest.click();
    await p.locator('.task-conditions li').first().waitFor({timeout:8000});
-   if(await p.locator('.task-conditions li').count()<4)throw Error('the route or record conditions are not individually listed');
+   const conditions=await p.locator('.task-conditions').innerText();
+   if(!conditions.includes('AがXに1を書く → CがZに4を書く → BがXを読む → BがYに2を書く → CがYを読む'))throw Error('the recorded operations are missing');
    await choose([0]);await p.locator('#valley-lock-orders-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
    await claim('A → B、B → C','まだ終えていない作業');await check();

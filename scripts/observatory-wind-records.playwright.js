@@ -55,9 +55,9 @@ async page=>{
    await answer(1);await mustShow('残りの日が含まれています');
    await mustShow("残り20日も入ります");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('sample mistaken for population');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(0);
-   const frequency=report.getByRole('table',{name:'8日分の風の度数表'});
+   const frequency=p.locator('.task-columns').getByRole('table',{name:'8日分の風の度数表'});
    if(await frequency.getByRole('rowheader').count()!==3||await frequency.getByRole('columnheader').count()!==3)throw Error('frequency headings missing');
    if(!(await frequency.getByRole('row').nth(1).innerText()).includes('3'))throw Error('wrong selection not shown');
    await choice(0).click();await choice(1).click();await trial();await mustShow('2、5、1 日');await check();

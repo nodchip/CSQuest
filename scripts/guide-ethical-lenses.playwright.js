@@ -60,7 +60,7 @@ async page=>{
    await answer([2]);await mustShow('本人が情報の公開');await check();
    await answer([0]);await mustShow('60％');await check();
    await choice(0).click();await answer([1]);await mustShow('60％、70％、45％');
-   const fairness=report.getByRole('table',{name:'どの地区に届いたか'});
+   const fairness=p.locator('.task-columns').getByRole('table',{name:'どの地区に届いたか'});
    if(await fairness.getByRole('row').count()!==4)throw Error('fairness inputs missing');
    await check();
    stage='other lenses and defensible alternatives';

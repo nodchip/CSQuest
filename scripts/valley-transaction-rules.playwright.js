@@ -4,6 +4,13 @@ async page=>{
   const context=await page.context().browser().newContext({viewport:{width,height:width===1280?800:844}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
+  const noOverflow=async()=>{
+   const overflow=await p.evaluate(()=>{
+    const {clientWidth,scrollWidth}=document.documentElement;
+    return scrollWidth>clientWidth?{clientWidth,scrollWidth,elements:[...document.querySelectorAll('main *')].filter(element=>element.getBoundingClientRect().right>clientWidth+.5).slice(0,5).map(element=>element.className||element.tagName)}:null;
+   });
+   if(overflow)throw Error('horizontal overflow: '+JSON.stringify(overflow));
+  };
   try{
    await p.goto(new URL('./',page.url()).href);
    await p.evaluate(async()=>{
@@ -65,7 +72,7 @@ async page=>{
       if(JSON.stringify(await next.locator('li').allTextContents())!==JSON.stringify(remaining))throw Error('lost the saved list of remaining trials');
      }
     }
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    await noOverflow();
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
     const reason=p.locator('#new-reason');
@@ -81,7 +88,7 @@ async page=>{
    await art.evaluate(img=>img.decode());
    if(!(await p.locator("#app").innerText()).includes("最初に見た台帳を持っているだけでは、二人とも休憩に行けましたね。先に休んだ係がいると分かれば、もう一人は持ち場に残れます。"))throw Error("quest ending missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
-   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
+   await noOverflow();
    await click('#new-back');await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});

@@ -66,7 +66,7 @@ async page=>{
    await trial();await mustShow('反例がなければ');await check();
    await answer([2]);await mustShow('名簿にない村名');await check();
    await answer([0]);await mustShow('アオ、シロ、クロ');
-   if(await report.getByRole('table',{name:'条件の欄と返す欄を比べる'}).getByRole('rowheader').count()!==3)throw Error('template results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'条件の欄と返す欄を比べる'}).getByRole('rowheader').count()!==3)throw Error('template results missing');
    await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

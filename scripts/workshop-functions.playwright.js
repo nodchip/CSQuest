@@ -24,7 +24,7 @@ async page=>{
     if(!await quest.count())await p.getByRole('button',{name:/工房の近くを手伝う/}).click();
     if(!await quest.isVisible())await click('.quest-nav-practice > summary');
    };
-   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
+   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#open-result','#return','#back'])await click(selector);
    await open();await quest.click();
    await choose([0,2,3]);await check();
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next heading lacks focus');

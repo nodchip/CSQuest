@@ -1,35 +1,221 @@
-// Full clean journey. Run with browser_run_code_unsafe after opening the local build.
-async page => {
- const context=await page.context().browser().newContext({viewport:{width:1200,height:900}});
- const p=await context.newPage(); let stage='start';
- try{
-  await p.goto(new URL('./',page.url()).href);
-  const click=async s=>p.locator(s).click({timeout:12000});
-  const actions=async (attr,values)=>{for(const x of values)await click(`[${attr}="${x}"]`);};
-  const travel=async id=>{await click('#travel');await click(`[data-travel-place="${id}"]`);await click('#travel-depart');};
-  const finish=async()=>{await click('#finish');await click('#back');};
-  const journey=async moves=>{await click('#accept');await actions('data-command',moves);await click('#execute');await click('#return');await click('#back');};
-  stage='opening';await click('#new');await click('#next');await click('#accept');await actions('data-command',['forward','forward']);await click('#execute');await click('#return');await click('#back');
-  stage='forest';await click('#outside');await click('#forest-accept');await actions('data-command',['forward','right','forward']);await click('#execute');await click('#return');await click('#back');
-  stage='branch';await click('[data-encounter="branch"]');await journey(['forward','ifWall','forward']);
-  stage='river';await travel('river');await click('#help');await journey(['forward','ifWall','forward']);await click('#back');
-  stage='harbor';await travel('harbor');await click('#help');await actions('data-point',['light','hill','home']);await click('#finish');await click('#travel');await click('[data-travel-place="archive"]');await click('#travel-depart');
-  stage='archive';await click('[data-mid-quest="archive-search"]');await actions('data-mid-action',['pick:0','pick:4']);await click('#finish');await click('#travel');await click('[data-travel-place="windmill"]');await click('#travel-depart');
-  stage='windmill';await click('[data-mid-quest="windmill-lamp"]');await actions('data-mid-action',['AND','test']);await click('#finish');await click('#back');await click('#bridge');await click('#open');await click('#mountain');
-  stage='mountain';for(const [id,path] of Object.entries({'mountain-connect':['ridge','village'],'mountain-hops':['ridge','village'],'mountain-time':['forest','stream','village']})){await click(`[data-mountain-quest="${id}"]`);await actions('data-mountain-next',path);await finish();}
-  stage='search';for(const [id,path] of Object.entries({'search-bfs':['s','a','b','t'],'search-weighted':['s','a','b','c','t'],'search-compare':['hops','time']})){await click(`[data-expansion="${id}"]`);await actions('data-expansion-action',path);await finish();}await click('#crossing');await click('#valley');
-  stage='valley';for(const [id,path] of Object.entries({'data-record':['swap:0','swap:1','find:10'],'data-filter':['pick:A','pick:D','check'],'data-join':['A:10','B:20','C:10','D:10']})){await click(`[data-expansion="${id}"]`);await actions('data-expansion-action',path);await finish();}
-  stage='tower';await travel('sky');for(const [id,path] of Object.entries({'tower-forward':['A:west','B:east','C:west'],'tower-packets':['1','2','3'],'tower-retry':['send','wait','send','wait','send','wait']})){await click(`[data-tg-quest="${id}"]`);await actions('data-tg-action',path);await finish();}
-  stage='gate';await travel('mist');for(const [id,path] of Object.entries({'gate-verify':['directory','call:trusted','confirmed'],'gate-access':['cycle:ren','cycle:yuno','cycle:yuno','check'],'gate-integrity':['spot:1','restore']})){await click(`[data-tg-quest="${id}"]`);await actions('data-tg-action',path);await finish();}await click('#milestone');await click('#travel');await click('[data-travel-place="forge"]');await click('#travel-depart');
-  stage='forge';for(const [id,path] of Object.entries({'forge-bits':['toggle:0','toggle:2','check','toggle:1','toggle:2','check'],'forge-cpu':['fetch','decode','execute','fetch','decode','execute'],'forge-memory':['read:B','value:7','write:B','read:B'],'forge-cache':['cache','store','cache']})){await click(`[data-fs-quest="${id}"]`);await actions('data-fs-action',path);await finish();}
-  stage='station';await travel('station');for(const [id,path] of Object.entries({'station-fcfs':['B','C','A'],'station-round':['A','B','A','B'],'station-lock':['take:B','work:B','release:B','take:A','work:A','release:A'],'station-memory':['slot:1','slot:2','place','slot:0','place']})){await click(`[data-fs-quest="${id}"]`);await actions('data-fs-action',path);await finish();}await click('#milestone');
-  stage='four-regions';const regions=await p.evaluate(async()=>{const m=await import('./src/four-regions.js');return m.fourRegionIds.map(region=>({region,quests:Object.entries(m.fourRegions[region].quests).slice(0,2).map(([id,q])=>({id,answers:q.scenarios.map(s=>s.answer)}))}));});
-  if(new URL(page.url()).searchParams.has('reverse'))regions.reverse();
-  for(const r of regions){await travel(r.region);for(const q of r.quests){await click(`[data-four-quest="${q.id}"]`);for(const answer of q.answers){for(const i of answer)await click(`[data-four-choice="${i}"]`);await click('#four-check');}await click('#finish');await click('#four-back');}}
-  stage='festival';await click('#four-festival');const heading=await p.locator('h1').innerText();await click('#four-back');
-  stage='remaining';const remaining=await p.evaluate(async()=>{const m=await import('./src/four-regions.js');return [...m.fourRegionIds].reverse().map(region=>({region,quests:Object.entries(m.fourRegions[region].quests).slice(2).map(([id,q])=>({id,answers:q.scenarios.map(s=>s.answer)}))}));});
-  for(const r of remaining){if((await p.locator('header small').innerText())!==(await p.evaluate(async region=>(await import('./src/four-regions.js')).fourRegions[region].name,r.region)))await travel(r.region);for(const q of r.quests){await click(`[data-four-quest="${q.id}"]`);for(const answer of q.answers){for(const i of answer)await click(`[data-four-choice="${i}"]`);await click('#four-check');}await click('#finish');await click('#four-back');}}
-  const state=await p.evaluate(()=>JSON.parse(localStorage.getItem('csquest-workshop-journey-story-v2')));return {ok:state.fourFestivalSeen&&regions.every(r=>r.quests.every(q=>state.completed.includes(q.id)))&&remaining.every(r=>r.quests.every(q=>state.completed.includes(q.id))),heading,completed:state.completed.length,festivalSeen:state.fourFestivalSeen};
- }catch(e){return {ok:false,stage,error:String(e),heading:await p.locator('h1').allTextContents(),url:p.url(),body:(await p.locator('body').innerText()).slice(0,1200)};}
- finally{await context.close();}
+// Fresh journey through the gathering, the festival and the remaining four-region requests.
+async page=>{
+ const results=[];
+ for(const width of [1200]){
+  const context=await page.context().browser().newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+  const p=await context.newPage(),errors=[];
+  p.on('pageerror',error=>errors.push(String(error)));
+  let stage='start';
+  try{
+   await p.goto(new URL('./',page.url()).href);
+   const dismiss=async()=>{
+    for(let i=0;i<8;i++){
+     const overlay=p.locator('#story-conversation-next, #unlock-continue').first();
+     if(!await overlay.isVisible())break;
+     await overlay.click();
+    }
+   };
+   const click=async selector=>{
+    await dismiss();
+    await p.locator(selector).click({timeout:10000});
+    await p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
+   };
+   const actions=async(attribute,values)=>{
+    for(const value of values){
+     await click('['+attribute+'="'+value+'"]');
+     if(await p.locator('#new-next:visible').count())await click('#new-next');
+    }
+   };
+   const select=async(region,id)=>{
+    const panel=p.locator('.windmill-quest-menu');
+    await click('#'+region+'-open-quests');
+    const cards=panel.locator('.quest-nav-list > button:not([data-board-quest])');
+    const target=panel.locator('[data-board-quest="'+id+'"]');
+    const next=panel.getByRole('button',{name:'次の種類 →'});
+    const openTarget=async()=>{
+     if(!await target.count())return false;
+     if(!await target.isVisible()){
+      await panel.locator('.quest-nav-practice:has([data-board-quest="'+id+'"]) > summary').click();
+     }
+     await target.click();
+     await p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
+     return true;
+    };
+    if(await openTarget())return;
+    do {
+     const count=await cards.count();
+     for(let i=0;i<count;i++){
+      await cards.nth(i).click();
+      if(await openTarget())return;
+      await click('#windmill-menu-back');
+     }
+     if(!await next.isVisible())break;
+     await next.click();
+    }while(true);
+    throw Error(region+' に依頼 '+id+' が表示されません');
+   };
+   const travel=async region=>{
+    await dismiss();
+    const map=p.locator('#travel-window');
+    await p.locator('#travel-window:visible, #travel:visible, #back:visible').first().waitFor({timeout:15000});
+    if(!await map.isVisible()){
+     await click(await p.locator('#travel').isVisible()?'#travel':'#back');
+    }
+    if(await p.locator('#travel-close').isVisible())await click('#travel-close');
+    await click('[data-travel-place="'+region+'"]');
+    await click('#travel-depart');
+   };
+   const conclude=async(selector,back)=>{
+    const open=p.locator('#success-dialog[open]'),review=p.locator('#open-result:visible');
+    await open.or(review).first().waitFor({timeout:12000});
+    if(!await open.isVisible())await click('#open-result');
+    await click(selector);
+    await click(back);
+   };
+   const puzzle=async(region,id,attribute,values,back='#back')=>{
+    await select(region,id);
+    await actions(attribute,values);
+    await conclude('#finish',back);
+   };
+   const chooseStages=async(region,id,answers,kind='new')=>{
+    await select(region,id);
+    for(const indices of answers){
+     if(id==='garden-logic'){
+      for(const setting of [0,1,2,3]){
+       await p.locator('#garden-gate-red').setChecked(Boolean(setting&1));
+       await p.locator('#garden-gate-blue').setChecked(Boolean(setting&2));
+       await click('#garden-gate-test');
+      }
+     }else for(const index of indices){
+      const choice=p.locator(`[data-${kind}-choice="${index}"], [data-group-choice="${index}"]`);
+      await choice.click();
+     }
+     await click('#'+kind+'-check');
+     await click('#new-next');
+    }
+    await click('#finish');
+    await click('#'+kind+'-back');
+   };
+   const journey=async moves=>{
+    await click('#accept');
+    await actions('data-command',moves);
+    await click('#execute');
+    await conclude('#return','#back');
+   };
+   stage='opening';
+   if(await p.locator('#continue').isEnabled())throw Error('新しいブラウザーに以前の冒険が残っています');
+   await click('#new');await click('#next');await journey(['forward','forward']);
+   await select('workshop','forest');
+   await click('#forest-accept');await actions('data-command',['forward','right','forward']);
+   await click('#execute');await conclude('#return','#back');
+   await select('workshop','branch');await journey(['forward','ifWall','forward']);
+
+   for(const region of ['river','harbor','city','archive','windmill','mountain','valley','sky','mist','forge','station']){
+    stage=region;
+    await travel(region);
+    if(region==='river'){
+     await select(region,'river');await journey(['forward','ifWall','forward']);
+     await chooseStages(region,'river-signals',[[1],[2]]);
+    }
+    if(region==='harbor'){
+     await puzzle(region,'harbor-message','data-point',['light','hill','home']);
+     await chooseStages(region,'harbor-parallel',[[0,2,4,3,1,5],[1,5,3,2,4,0]]);
+    }
+    if(region==='city'){
+     await puzzle(region,'city-sort','data-swap',[0,1,2,1,0]);
+     await select(region,'city-queue');
+     for(const selector of ['#queue-put','#queue-put','#queue-put','[data-take="A"]','#queue-put','[data-take="B"]','[data-take="C"]','[data-take="D"]'])await click(selector);
+     await conclude('#finish','#back');
+    }
+    if(region==='archive'){
+     await puzzle(region,'archive-search','data-mid-action',['pick:0','pick:4']);
+     await puzzle(region,'archive-filter','data-mid-action',['book','mountain','test']);
+    }
+    if(region==='windmill'){
+     await puzzle(region,'windmill-lamp','data-mid-action',['AND','test']);
+     await puzzle(region,'windmill-order','data-mid-action',['A','B','C','D']);
+    }
+    if(region==='mountain'){
+     await puzzle(region,'mountain-connect','data-mountain-next',['ridge','village']);
+     await puzzle(region,'mountain-hops','data-mountain-next',['ridge','village']);
+     await puzzle(region,'mountain-time','data-mountain-next',['forest','stream','village']);
+     await puzzle(region,'search-bfs','data-expansion-action',['s','a','b','t']);
+     await puzzle(region,'search-weighted','data-expansion-action',['s','a','b','c','t']);
+     await puzzle(region,'search-compare','data-expansion-action',['hops','time']);
+    }
+    if(region==='valley'){
+     await puzzle(region,'data-record','data-expansion-action',['swap:0','swap:1','find:10']);
+     await puzzle(region,'data-filter','data-expansion-action',['pick:A','pick:D','check']);
+     await puzzle(region,'data-join','data-expansion-action',['A:10','B:20','C:10','D:10']);
+    }
+    if(region==='sky'){
+     await puzzle(region,'tower-forward','data-tg-action',['A:west','B:east','C:west']);
+     await puzzle(region,'tower-packets','data-tg-action',['1','2','3']);
+     await puzzle(region,'tower-retry','data-tg-action',['send','wait','send','wait','send','wait']);
+    }
+    if(region==='mist'){
+     await puzzle(region,'gate-verify','data-tg-action',['directory','call:trusted','confirmed']);
+     await puzzle(region,'gate-access','data-tg-action',['cycle:ren','cycle:yuno','cycle:yuno','check']);
+     await puzzle(region,'gate-integrity','data-tg-action',['spot:1','restore']);
+    }
+    if(region==='forge'){
+     await puzzle(region,'forge-bits','data-fs-action',['toggle:0','toggle:2','check','toggle:1','toggle:2','check']);
+     await puzzle(region,'forge-cpu','data-fs-action',['fetch','decode','execute','fetch','decode','execute']);
+     await puzzle(region,'forge-memory','data-fs-action',['read:B','value:7','write:B','read:B']);
+     await puzzle(region,'forge-cache','data-fs-action',['cache','store','cache']);
+    }
+    if(region==='station'){
+     await puzzle(region,'station-fcfs','data-fs-action',['B','C','A']);
+     await chooseStages(region,'station-sharing',[[1],[2]]);
+     await puzzle(region,'station-round','data-fs-action',['A','B','A','B']);
+     await puzzle(region,'station-lock','data-fs-action',['take:B','work:B','release:B','take:A','work:A','release:A']);
+     await puzzle(region,'station-memory','data-fs-action',['slot:1','slot:2','place','slot:0','place']);
+    }
+   }
+
+   stage='gathering';
+   await dismiss();
+   await p.getByRole('button',{name:'レンの手紙について仲間に相談する'}).click();
+   await actions('data-climax-action',['morning','noon','evening']);
+   const saveKey='csquest-workshop-journey-story-v2';
+   const before=await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).storyClimaxHistory,saveKey);
+   await p.reload();await click('#continue');
+   const resumed=p.locator('[data-climax-action="hill"]');
+   await resumed.waitFor({state:'visible',timeout:15000});
+   if(JSON.stringify(before)!==JSON.stringify(['morning','noon','evening']))throw Error('保存した手紙の記録が違います');
+   await actions('data-climax-action',['hill','hill']);await click('#climax-continue');
+   await actions('data-climax-action',['haru','wait','transfer']);await click('#climax-continue');
+   await actions('data-climax-action',['ask','private','secret','match','deliver']);await click('#climax-continue');
+   const epilogue=await p.locator('#app').innerText();
+   if(!epilogue.includes('手紙が届きました')||!epilogue.includes('各地のお手伝いを二つずつ終えると、祭りの知らせが届きます。'))
+    throw Error('物語の結末や祭りへの支度が案内されていません');
+   await click('#climax-finish');
+
+   const festival=await p.evaluate(async()=>{
+    const {fourRegionIds,fourRegions}=await import('./src/four-regions.js');
+    return fourRegionIds.map(region=>[region,Object.entries(fourRegions[region].quests).map(([id,q])=>[id,q.scenarios.map(s=>s.answer)])]);
+   });
+   if(new URL(page.url()).searchParams.has('reverse'))festival.reverse();
+   for(const [region,quests] of festival){
+    stage='festival:'+region;await travel(region);
+    for(const [id,answers] of quests.slice(0,2))await chooseStages(region,id,answers,'four');
+   }
+   stage='festival-resume';
+   await p.getByRole('button',{name:'四つの土地の祭りを見る',exact:true}).first().click();
+   await p.getByRole('heading',{name:'四つの土地の小さな祭り'}).waitFor();
+   const heading=await p.locator('h1').innerText();
+   await p.reload();await click('#continue');await click('#four-back');
+   let current=festival.at(-1)[0];
+   for(const [region,quests] of [...festival].reverse()){
+    stage='remaining:'+region;
+    if(current!==region){await travel(region);current=region;}
+    for(const [id,answers] of quests.slice(2))await chooseStages(region,id,answers,'four');
+   }
+   const saved=await p.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
+   const missing=festival.flatMap(([,quests])=>quests.map(([id])=>id)).filter(id=>!saved.completed.includes(id));
+   results.push({width,ok:saved.storyClimaxComplete&&saved.fourFestivalSeen&&!missing.length&&!errors.length,heading,completed:saved.completed.length,missing,errors});
+  }catch(error){results.push({width,ok:false,stage,error:String(error),heading:await p.locator('h1').allTextContents(),errors});}
+  finally{await context.close();}
+ }
+ return {ok:results.every(result=>result.ok),results};
 }

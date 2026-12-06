@@ -57,7 +57,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('1 / 8'))throw Error('artifact purpose guessed');
    await choice(0).click();await answer([1]);await mustShow('至点の太陽');await check();
    await answer([0]);await mustShow('歯数');
-   if(await report.getByRole('table',{name:'古い計算の資料を比べる'}).getByRole('rowheader').count()!==3)throw Error('artifact evidence missing');
+   if(await p.locator('.task-visual').getByRole('table',{name:'古い計算の資料を比べる'}).getByRole('rowheader').count()!==3)throw Error('artifact evidence missing');
    await check();
    await answer([2]);await mustShow('変化の対応');await check();
    await answer([1]);await mustShow('誤りを見つける確認');await check();

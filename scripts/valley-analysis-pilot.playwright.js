@@ -66,7 +66,7 @@ async page=>{
    await answer([2,3,4,5,0]);await mustShow('現場で使えるか');await check();
    await answer([1]);await mustShow('37.5%');await check();
    await answer([2]);await mustShow('87.5%');
-   if(await report.getByRole('table',{name:'不足を見つけられた割合'}).getByRole('rowheader').count()!==3)throw Error('group evaluations missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'不足を見つけられた割合'}).getByRole('rowheader').count()!==3)throw Error('group evaluations missing');
    await check();await answer([0]);await mustShow('変更・中断');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

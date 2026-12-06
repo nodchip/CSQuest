@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/橋の案内を相手に合わせて伝える/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#guide-bridge-briefing-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('bridge briefing overflow '+await p.locator('#new-step').innerText());
@@ -45,7 +49,7 @@ async page=>{
    await answer([0,2,1]);await mustShow('責任者には決めること');await check();
    await answer([0,1]);await mustShow('あとから別の場所');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 7'))throw Error('unreached porter allowed');
-   let reach=report.getByRole('table',{name:'送った案内が読めるか'});
+   let reach=p.locator('.task-columns').getByRole('table',{name:'送った案内が読めるか'});
    if(!(await reach.getByRole('row').last().textContent()).includes('届かない'))throw Error('remote recipient marked as reached');
    await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true'||await choice(1).getAttribute('aria-pressed')!=='true')throw Error('channel selection not saved');
@@ -55,7 +59,7 @@ async page=>{
    stage=' dates, source and formal presentation';
    await answer([1]);await mustShow('4月5日と5月4日');await mustShow('午後か午前か');await check();
    await choice(1).click();await answer([0]);await check();
-   await answer([0]);await mustShow('荷車を点検する時刻');await mustShow('再開を断定');await check();
+   await answer([0]);await mustShow('水車橋の荷車を点検すること');await mustShow('18時に通れることも確認されていません');await check();
    await choice(0).click();await answer([1]);await mustShow('情報源');await check();
    await answer([2,0,1]);await mustShow('発表の文字記録');await check();
    await answer([2]);await mustShow('同じ条件が届きます');await check();

@@ -21,7 +21,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#garden-media-choices-trial');
    const report=p.locator('#garden-media-choices-trial-results');
    const quest=p.getByRole('button',{name:/祭りの絵と音に合う形式を選ぶ/});

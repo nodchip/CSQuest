@@ -61,13 +61,13 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('record interpretation not saved');
    await trial();await mustShow('残り73台');await check();
    await answer([1]);await mustShow('三台は修理');
-   const village=report.getByRole('table',{name:'村にある六台の模型'});
+   const village=p.locator('.task-columns').getByRole('table',{name:'村にある六台の模型'});
    if((await village.getByRole('row').last().getByRole('cell').allInnerTexts()).join(',')!=='3,3,0')throw Error('six devices not conserved');
    await check();
    await answer([2]);await mustShow('同じ機器を両方の成果に数えない');await check();
    stage='policy roles and borders';
    await answer([0]);await mustShow('行政は複数');
-   if(await report.getByRole('table',{name:'計画を作る人と調べること'}).getByRole('rowheader').count()!==4)throw Error('policy roles missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'計画を作る人と調べること'}).getByRole('rowheader').count()!==4)throw Error('policy roles missing');
    await check();
    await answer([1]);await mustShow('法的な効力');await check();
    await answer([2]);await mustShow('事前通告と同意');await check();

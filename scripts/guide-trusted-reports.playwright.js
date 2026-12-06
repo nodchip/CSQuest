@@ -58,7 +58,7 @@ async page=>{
    await mustShow("そこへ尋ねても本物かを独立に");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('supplied contact was accepted');
    await choice(2).click();await answer([0]);await mustShow('合言葉や承認');
-   if(await report.getByRole('table',{name:'知らせを受け取った人の記録'}).getByRole('rowheader').count()!==3)throw Error('reports missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'知らせを受け取った人の記録'}).getByRole('rowheader').count()!==3)throw Error('reports missing');await check();
    await answer([1]);await mustShow('確認した事実');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('answer not saved');

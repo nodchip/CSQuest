@@ -66,7 +66,7 @@ async page=>{
    await choice(1).click();await answer(0);await mustShow('O(n³)');await check();
    stage='crossover and cases';
    await answer(1);await mustShow('o(n²)');
-   const comparison=report.getByRole('table',{name:'二つの棚の回数'});
+   const comparison=p.locator('.task-columns').getByRole('table',{name:'二つの棚の回数'});
    if((await comparison.getByRole('rowheader').allTextContents()).join(',')!=='16,64,128,256')throw Error('work samples missing');
    await check();
    await answer(0);await mustShow('O は関数の上界');await check();

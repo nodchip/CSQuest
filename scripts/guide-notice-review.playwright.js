@@ -66,7 +66,7 @@ async page=>{
    await answer([2]);await mustShow('届き方は 1、訂正は 2');await check();
    await answer([2]);await mustShow('合計は同じでも');await check();
    await choice(2).click();await answer([0]);await mustShow('新しい案内への反映');
-   const ratings=report.getByRole('table',{name:'根拠が変わったときの段階'});
+   const ratings=p.locator('.task-columns').getByRole('table',{name:'根拠が変わったときの段階'});
    if((await ratings.getByRole('rowheader').allTextContents()).join(',')!=='初め,点検のあと')throw Error('evaluation comparisons missing');
    await check();
    stage='ethical debt and decision';

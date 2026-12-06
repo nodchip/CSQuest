@@ -31,23 +31,28 @@ async page=>{
     }
     throw Error('network basics group missing');
    };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await click('#new-check');};
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
+   const answer=async indices=>{for(const index of indices)await choice(index).click();await check();};
    await resume();
    await open();
    await quest.click();
    await answer([0,1,2]);
-   if(!(await p.locator('#new-status').innerText()).includes('道の混み具合'))throw Error('service feedback missing');
+   if(!(await p.locator('#new-status').innerText()).includes('橋の前で順番を待ちます'))throw Error('service feedback missing');
    await choice(2).click();
    await choice(3).focus();
    await p.keyboard.press('Space');
-   await click('#new-check');
+   await check();
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next question lacks focus');
    for(const index of [1,2,0])await answer([index]);
    await choice(2).click();
    await choice(1).click();
    await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true'||await choice(1).getAttribute('aria-pressed')!=='true')throw Error('measurement selection was lost');
-   await click('#new-check');
+   await check();
    if(!(await p.locator('#new-status').innerText()).includes('片道と往復'))throw Error('incomplete measurement accepted');
    await answer([0]);
    await answer([1]);

@@ -65,7 +65,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('aggregation choice not saved');
    await trial();await mustShow('発生時刻');await check();
    await answer([1]);await mustShow('累計2、5、6、10');
-   if(await report.getByRole('table',{name:'元の取引の行に累計を添える'}).getByRole('rowheader').count()!==4)throw Error('window rows missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'元の取引の行に累計を添える'}).getByRole('rowheader').count()!==4)throw Error('window rows missing');
    await check();await answer([2]);await mustShow('MERGE');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

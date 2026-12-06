@@ -60,7 +60,7 @@ async page=>{
    await answer([1]);await check();await mustShow("左だけで8回");
    await choice(1).click();
    await answer([0]);await mustShow('同じ数の鍵でも');
-   if(await report.getByRole('table',{name:'記録の置き方と問い合わせの偏り'}).getByRole('rowheader').count()!==2)throw Error('routing comparison missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'記録の置き方と問い合わせの偏り'}).getByRole('rowheader').count()!==2)throw Error('routing comparison missing');await check();
    await answer([0]);await mustShow('止まったときは4');await check();
    if(!(await p.locator('#new-step').innerText()).includes('2 / 4'))throw Error('only one policy accepted');
    await choice(1).focus();await p.keyboard.press('Space');await resume();

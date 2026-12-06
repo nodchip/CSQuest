@@ -62,7 +62,7 @@ async page=>{
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('rate comparison not saved');
    await trial();await mustShow('4/80と6/20');
-   if(await report.getByRole('table',{name:'本人と別の人で試した架空の記録'}).getByRole('rowheader').count()!==2)throw Error('study cases missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'本人と別の人で試した架空の記録'}).getByRole('rowheader').count()!==2)throw Error('study cases missing');
    await check();
    stage='oversight and evidence';
    await answer([0]);await mustShow('別の証拠');await check();

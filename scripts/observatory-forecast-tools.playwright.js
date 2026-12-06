@@ -55,7 +55,7 @@ async page=>{
    await answer(1);await mustShow('次の知らせで必ずその言葉が出るわけではありません');
    await mustShow("午後も過去に4回");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('overconfident prediction accepted');
-   await choice(1).click();await choice(2).focus();await p.keyboard.press('Enter');await trial();
+   await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('6/10 と 4/10');await check();
    await answer(2);await mustShow('33.01％');
    await choice(2).click();await choice(0).click();await resume();

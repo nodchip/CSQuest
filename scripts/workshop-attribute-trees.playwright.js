@@ -71,7 +71,9 @@ async page=>{
    for(const index of [0,1,3])await choice(index).click();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('attribute order not saved');
-   await answer([3,0]);await mustShow('合成した属性');await check();
+   await answer([3,0]);
+   await p.locator('.task-visual').getByRole('columnheader',{name:'合成した属性'}).waitFor();
+   await check();
    await answer([1]);await mustShow('限られた文脈依存');await check();
    if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
    await p.locator('#success-dialog[open]').waitFor();

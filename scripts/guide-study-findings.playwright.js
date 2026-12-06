@@ -31,7 +31,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/旅人の記録から案内を直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>p.locator('#guide-study-findings-trial').click();
    const report=p.locator('#guide-study-findings-trial-results');
    const notes=p.locator('figure').filter({hasText:'旅人の試用記録'});
@@ -47,7 +51,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('incomplete classification accepted');
    await resume();
    if(await choice(4).getAttribute('aria-pressed')!=='true')throw Error('classification not restored');
-   await choice(2).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).focus();await p.keyboard.press('Space');await trial();
    await mustShow('札で行き先が分かる');await mustShow('地図の橋を特定できない');await check();
    await answer(1);
    stage='review interpretation';

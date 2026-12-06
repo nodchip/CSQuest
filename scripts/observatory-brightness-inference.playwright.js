@@ -55,7 +55,7 @@ async page=>{
    await answer(2);await mustShow('順序の確率にはなりません');
    await mustShow("観測した特定の順番");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong likelihood accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('p=6/8');await check();
    await answer(0);
    await answer(0);await mustShow('そのまま足した値はどちらも2');

@@ -33,7 +33,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/離れた台帳を結んで注文を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#valley-remote-queries-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -53,9 +57,9 @@ async page=>{
    await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('route selection not saved');
    await trial();await mustShow('停止中で未取得');await mustShow('6束');await check();
-   await answer([1,0,3,2]);await mustShow('クライアント');await check();
+   await answer([1,0,3,2]);await mustShow('東に依頼するときは依頼する側');await check();
    await answer([0]);await mustShow('番号2個と薬草2行');
-   if(await report.getByRole('table',{name:'西の注文と東の薬草を結ぶ通信量'}).getByRole('rowheader').count()!==4)throw Error('join comparison missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'西の注文と東の薬草を結ぶ通信量'}).getByRole('rowheader').count()!==4)throw Error('join comparison missing');
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('転送費用'))throw Error('lesson missing');
    stage='ending';

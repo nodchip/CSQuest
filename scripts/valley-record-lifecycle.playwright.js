@@ -64,10 +64,10 @@ async page=>{
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(!(await choice(1).innerText()).startsWith('1番'))throw Error('initial stage not saved');
    await answer([4,3,0,2]);await mustShow('五段階');
-   if(await report.getByRole('table',{name:'データを扱う五つの段階'}).getByRole('rowheader').count()!==5)throw Error('stages missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'データを扱う五つの段階'}).getByRole('rowheader').count()!==5)throw Error('stages missing');await check();
    await answer([2]);await mustShow('二重になった控え');await check();
    await answer([0]);await mustShow('合計は5束');
-   if(!(await report.getByRole('table',{name:'集計の前後で記録を読み出す'}).innerText()).includes('V3 北の村 1束'))throw Error('late record missing');
+   if(!(await p.locator('.task-columns').getByRole('table',{name:'集計の前後で記録を読み出す'}).innerText()).includes('V3 北の村 1束'))throw Error('late record missing');
    await check();
    await answer([1]);await mustShow('保管した版');await check();
    await answer([2]);await mustShow('集計は6束');await check();

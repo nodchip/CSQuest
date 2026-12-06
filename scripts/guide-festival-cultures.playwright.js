@@ -58,7 +58,7 @@ async page=>{
    await mustShow("西の人は鐘が鳴る4月3日16:30より遅い");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('same local time incorrectly accepted');
    await choice(1).click();await answer([0]);await mustShow('西で4月3日16:30');
-   const table=report.getByRole('table',{name:'同じ合図を四とおりの案内に書く'});
+   const table=p.locator('.task-columns').getByRole('table',{name:'同じ合図を四とおりの案内に書く'});
    if(await table.getByRole('rowheader').count()!==4||!(await table.innerText()).includes('16:30'))throw Error('local times missing');await check();
    await answer([1]);await mustShow('4月5日か5月4日か');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();

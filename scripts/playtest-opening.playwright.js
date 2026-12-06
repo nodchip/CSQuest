@@ -37,6 +37,7 @@ async page=>{
    await locate('executeAfterFailure','#execute');
    await p.locator('[data-command=forward]').click();
    await p.locator('#execute').click();
+   await p.locator('#open-result').click();
    await p.locator('#return').click();
    await locate('ending','#back');
    await p.locator('#back').click();

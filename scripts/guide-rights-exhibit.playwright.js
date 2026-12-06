@@ -61,7 +61,7 @@ async page=>{
    await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('rights classification order not saved');
    await answer([3,1]);await mustShow('確かめる相手も違います');
-   if(await report.getByRole('table',{name:'展示係が確かめる四つの約束'}).getByRole('rowheader').count()!==4)throw Error('rights not shown');
+   if(await p.locator('.task-columns').getByRole('table',{name:'展示係が確かめる四つの約束'}).getByRole('rowheader').count()!==4)throw Error('rights not shown');
    await check();
    stage='overlap and conditions';
    await answer([1]);await mustShow('どこの工房の品だと受け取るか');await check();

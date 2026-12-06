@@ -25,7 +25,11 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=p.locator('#archive-common-trial');
    const report=p.locator('#archive-common-trial-results');
    const quest=p.getByRole('button',{name:/二つの巻物から同じ順に印を拾う/});

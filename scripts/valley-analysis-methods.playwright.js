@@ -67,7 +67,7 @@ async page=>{
    await answer([2]);await mustShow('8.5');await check();
    await answer([1]);await mustShow('14');await check();
    await answer([0]);await mustShow('3／4');
-   if(await report.getByRole('table',{name:'薬草と袋を含む買い物の割合'}).getByRole('rowheader').count()!==2)throw Error('association results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'薬草と袋を含む買い物の割合'}).getByRole('rowheader').count()!==2)throw Error('association results missing');
    await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

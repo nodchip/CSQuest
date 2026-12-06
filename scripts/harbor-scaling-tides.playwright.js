@@ -25,7 +25,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/港の荷物を数える時間を見積もる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>p.locator('#harbor-scaling-tides-trial').click();
    const report=p.locator('#harbor-scaling-tides-trial-results');
    const mustShow=async phrase=>{
@@ -37,7 +41,7 @@ async page=>{
    await answer(1);await mustShow('二人にしても1刻になりません');
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('fixed setup was divided');
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();
-   const fixed=report.getByRole('table',{name:'荷物を6個に固定した場合'});
+   const fixed=p.locator('.task-columns').getByRole('table',{name:'荷物を6個に固定した場合'});
    if(await fixed.getByRole('row').count()!==5)throw Error('fixed workload table incomplete');
    if(!(await fixed.getByRole('row').filter({has:p.getByRole('rowheader',{name:'6人',exact:true})}).innerText()).includes('3刻'))throw Error('six-worker fixed time incorrect');
    await check();await choice(1).click();await trial();
@@ -47,7 +51,7 @@ async page=>{
    await choice(1).click();await choice(2).click();await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('scaled selection not restored');
    await trial();await mustShow('どの人数でも8刻');
-   const scaled=report.getByRole('table',{name:'一人あたり6個に固定した場合'});
+   const scaled=p.locator('.task-columns').getByRole('table',{name:'一人あたり6個に固定した場合'});
    if(await scaled.getByRole('columnheader').count()!==3)throw Error('column headers missing');
    if(!(await scaled.innerText()).includes('36個'))throw Error('scaled load not recorded');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('table overflow');
@@ -55,7 +59,7 @@ async page=>{
    stage='efficiency';
    await choice(0).click();await trial();await mustShow('87.5％');await mustShow('100％');await check();
    await answer(2);await mustShow('以前と同じ仕事をした比較になりません');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('六人なら3刻から2刻');await check();
    await choice(2).click();await trial();await mustShow('10002 刻');await mustShow('102 刻');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('弱スケーリング'))throw Error('lesson missing');

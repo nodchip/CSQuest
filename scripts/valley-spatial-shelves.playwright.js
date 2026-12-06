@@ -64,7 +64,7 @@ async page=>{
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('distance choice not saved');
    await trial();await mustShow('約566m');
-   if(await report.getByRole('table',{name:'集荷所からの距離と候補'}).getByRole('rowheader').count()!==4)throw Error('distance results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'集荷所からの距離と候補'}).getByRole('rowheader').count()!==4)throw Error('distance results missing');
    await check();await answer([2]);await mustShow('ST_Covers');await check();
    await answer([1]);await mustShow('索引の効果');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

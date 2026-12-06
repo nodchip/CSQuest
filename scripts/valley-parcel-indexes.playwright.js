@@ -67,7 +67,7 @@ async page=>{
    await answer([2]);await mustShow('B・F');await check();
    await answer([1]);await mustShow('薬草');await mustShow('登録なし');await check();
    await answer([0]);await mustShow('1×1・0×3');
-   if(await report.getByRole('table',{name:'配達の入れ子の札を転置索引で探す'}).getByRole('rowheader').count()!==4)throw Error('inverted index rows missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'配達の入れ子の札を転置索引で探す'}).getByRole('rowheader').count()!==4)throw Error('inverted index rows missing');
    await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

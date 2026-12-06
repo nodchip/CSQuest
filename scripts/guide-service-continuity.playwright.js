@@ -59,7 +59,7 @@ async page=>{
    await mustShow("すでに確認できた数は69件");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('estimate was treated as confirmed');
    await choice(0).click();await answer([1]);await mustShow('見積もりと確認数');
-   if(await report.getByRole('table',{name:'川沿いの診療所から集めた予約の控え'}).getByRole('rowheader').count()!==2)throw Error('outage evidence missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'川沿いの診療所から集めた予約の控え'}).getByRole('rowheader').count()!==2)throw Error('outage evidence missing');await check();
    await answer([2]);await mustShow('代わりの手段');await check();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('plan not saved');

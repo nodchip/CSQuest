@@ -61,7 +61,7 @@ async page=>{
    await mustShow("題文も5語一致");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 6'))throw Error('high threshold treated as perfect');
    await choice(1).click();await answer([0]);await mustShow('見落としは増えます');
-   if(await report.getByRole('table',{name:'四枚の資料を調べた架空の仕組み'}).getByRole('rowheader').count()!==2)throw Error('threshold results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'四枚の資料を調べた架空の仕組み'}).getByRole('rowheader').count()!==2)throw Error('threshold results missing');
    await check();
    await answer([1]);await mustShow('手法によって');await check();
    stage='review, records and credits';

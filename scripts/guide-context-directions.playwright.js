@@ -61,7 +61,7 @@ async page=>{
    await choice(0).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('status decision not saved');
    await trial();await mustShow('古い場合の動作');
-   const cases=report.getByRole('table',{name:'使える記録と案内の試行'});
+   const cases=p.locator('.task-columns').getByRole('table',{name:'使える記録と案内の試行'});
    if(await cases.getByRole('rowheader').count()!==4)throw Error('state cases missing');
    await check();
    await answer([1]);await mustShow('細かい位置が不要');await check();

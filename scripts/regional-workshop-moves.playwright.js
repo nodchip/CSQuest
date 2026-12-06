@@ -6,7 +6,7 @@ async page=>{
   {id:'workshop-review-fire-and-electrical-risks-before-a-local-network-game-event',title:'祭りの会場を開く前に、通り道と灯りを点検しよう',region:'灯花の街',requester:'ミナ',open:'#city-open-quests'},
   {id:'workshop-build-a-circuit-that-follows-the-inputs',title:'今届いた信号から、計算台の灯りをつける',region:'星鉄の鍛冶街',requester:'アカリ',open:'#forge-open-quests',
    actions:['input:011','run'],result:'次の桁への繰り上がり 1'},
-  {id:'workshop-which-copy-should-we-read',title:'古い写しと新しい台帳を、どこで読み分けるか調べる',region:'谷の記録所',requester:'ユノ',open:'#valley-open-quests',
+  {id:'workshop-which-copy-should-we-read',title:'手元の控えと元の台帳を読み分ける',region:'谷の記録所',requester:'ユノ',open:'#valley-open-quests',
    actions:['update:wait','run'],result:'東の台が読み直した数字 6'},
   {id:'workshop-pass-each-parcel-once-through-the-hatch',title:'受け口の荷を順番に渡そう',region:'空の中継塔',requester:'アルト',open:'#sky-open-quests',
    actions:['ready:ready','offer:offer','run'],result:'荷Aを一つ受け取った'},

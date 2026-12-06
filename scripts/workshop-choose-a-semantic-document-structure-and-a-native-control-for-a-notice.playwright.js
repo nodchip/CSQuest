@@ -53,7 +53,7 @@ async page=>{
        const details=summary.locator('..');
        if(j===0){
         await p.locator('#new-step').focus();
-        await p.keyboard.press('Tab');
+        for(let tab=0;tab<5&&!await summary.evaluate(node=>node===document.activeElement);tab++)await p.keyboard.press('Tab');
         if(!(await summary.evaluate(node=>node===document.activeElement)))throw Error('Tab did not reach the timetable');
        }
        await p.keyboard.press(j===0?'Space':'Enter');

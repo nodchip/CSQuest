@@ -33,7 +33,10 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/一つの水槽の状態を二枚の板に伝える/});
    const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    await p.locator('#new-next').click();
+   };
    await resume();await open();await quest.click();
    await p.locator('[data-experiment-action="pour"]').waitFor();
    stage='change and restore the water level';

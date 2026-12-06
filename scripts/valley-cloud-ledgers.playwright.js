@@ -33,7 +33,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/村の台帳をつなぎ、止まったときに備える/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#valley-cloud-ledgers-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
@@ -53,7 +57,7 @@ async page=>{
    await choice(0).click();await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('route choice not saved');
    await trial();await mustShow('合計未取得');await mustShow('6束');
-   if(await report.getByRole('table',{name:'選んだ経路での問い合わせ'}).getByRole('rowheader').count()!==2)throw Error('route results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'選んだ経路での問い合わせ'}).getByRole('rowheader').count()!==2)throw Error('route results missing');
    await check();
    await answer([0]);await mustShow('再接続');await check();
    await answer([2]);await mustShow('失い得ます');await check();

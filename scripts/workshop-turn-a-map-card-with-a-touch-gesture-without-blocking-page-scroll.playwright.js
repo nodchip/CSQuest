@@ -74,7 +74,7 @@ async page=>{
    }
    await drag(-5,55);await verify('森の道');
    if(!(await summary.innerText()).includes('縦へ動かした'))throw Error('vertical drag not distinguished');
-   await p.locator('#new-check').click();await verify('森の道');
+   await p.locator('#new-check').click();await p.locator('#new-next').click();await verify('森の道');
    stage='cancel and alternatives';
    await card.evaluate(element=>element.addEventListener('pointerdown',event=>{
     element.dataset.testPointer=String(event.pointerId);
@@ -91,6 +91,7 @@ async page=>{
    await act('next');await verify('森の道');
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
    await p.locator('#new-check').click();
+   await p.locator('#new-next').click();
    if(!(await p.locator('#success-dialog').innerText()).includes('Pointer Eventsは'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

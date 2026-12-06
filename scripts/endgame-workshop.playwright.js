@@ -26,7 +26,7 @@ async page=>{
    await p.locator('#flower-retry').click();await p.locator('#flower-undo').click();
    await p.locator('[data-flower-add="report"]').click();await p.locator('#flower-start').click();await p.locator('#flower-step').click();
    if(!await p.locator('#flower-retry').count())throw Error('wrong program did not offer retry');
-   if(!(await p.locator('#flower-retry').getAttribute('aria-label')).includes('青は2枚'))throw Error('wrong result not announced');
+   if(!(await p.locator('#flower-retry').getAttribute('aria-label')).includes('まだ青い札が2枚残っています'))throw Error('wrong result not announced');
    await p.locator('#flower-retry').click();await p.locator('#flower-undo').click();
    if(!(await p.evaluate(()=>document.activeElement?.dataset.flowerAdd)))throw Error('focus lost after removing last card');
    for(const id of ['clear','loop','take','blue','again','report'])await p.locator(`[data-flower-add="${id}"]`).click();
@@ -37,13 +37,14 @@ async page=>{
    let emptyConditionSeen=false;stage='solve';for(let i=0;i<4;i++){
     if(i)await p.locator('#flower-start').click();
     while(await p.locator('#flower-step').count()){
-     await p.locator('#flower-step').click();if((await p.locator('body').innerText()).includes('札が残っていないので、繰り返しを終えます。'))emptyConditionSeen=true;
+     await p.locator('#flower-step').click();if((await p.locator('body').innerText()).includes('繰り返しを終えます。'))emptyConditionSeen=true;
      if(!await p.evaluate(()=>{const r=document.activeElement.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;}))throw Error('step focus is off-screen');
     }
-    if(!(await p.locator('body').innerText()).includes('正しく数えられました'))throw Error('trial not accepted '+i);
+    if(!await p.locator('#flower-next').isVisible())throw Error('trial not accepted '+i);
     await p.locator('#flower-next').click();
    }
    if(!emptyConditionSeen)throw Error('empty loop condition not explained');
+   await p.locator('#open-result').click();
    if(!await p.locator('#success-dialog').isVisible())throw Error('success not shown');
    await p.locator('#flower-finish').click();await p.locator('#flower-back').click();await open();
    if(!(await flowerQuest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

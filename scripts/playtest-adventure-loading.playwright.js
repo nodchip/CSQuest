@@ -26,6 +26,7 @@ async page=>{
    await p.locator('#execute').waitFor();
    const start=await measure();
    await click('[data-command=forward]');await click('[data-command=forward]');await click('#execute');
+   await click('#open-result');
    await click('#return');await click('#back');
    await click('#workshop-open-quests');
    const quest=p.locator('[data-board-quest="workshop-steps"]');

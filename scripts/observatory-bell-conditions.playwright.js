@@ -55,8 +55,8 @@ async page=>{
    await answer(2);await mustShow('雨の有無を区別しません');
    await mustShow("一つの組を数える3/20");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('probability labels accepted incorrectly');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
-   const table=report.getByRole('table',{name:'雨と雲の印の同時確率'});
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
+   const table=p.locator('.task-columns').getByRole('table',{name:'雨と雲の印の同時確率'});
    if(await table.getByRole('columnheader').count()!==3||await table.getByRole('rowheader').count()!==2)throw Error('joint distribution table headings missing');
    await check();
    await answer(2);await mustShow('それぞれの列で計算します');

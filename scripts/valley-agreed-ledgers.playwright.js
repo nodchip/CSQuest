@@ -61,7 +61,7 @@ async page=>{
    await mustShow("西にだけ変更が残ります");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('inconsistent decision accepted');
    await choice(0).click();await answer([1]);await mustShow('係が止まって待つ');
-   if(await report.getByRole('table',{name:'調整役が停止してから決定が届くまで'}).getByRole('rowheader').count()!==5)throw Error('commit trace missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'調整役が停止してから決定が届くまで'}).getByRole('rowheader').count()!==5)throw Error('commit trace missing');await check();
    await answer([0]);await mustShow('片方だけ変更');await check();
    await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await resume();
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('order not saved');

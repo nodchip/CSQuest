@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/三つの灯りで二つの門を静める/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>p.locator('#garden-nullspace-lights-trial').click();
    const report=p.locator('#garden-nullspace-lights-trial-results');
    const mustShow=async phrase=>{
@@ -40,6 +44,7 @@ async page=>{
    await resume();await open();await quest.click();
    stage='homogeneous equations';
    const matrix=p.getByRole('table',{name:'三つの灯りから門への係数'});
+   await matrix.waitFor();
    if(await matrix.getByRole('columnheader').count()!==4)throw Error('matrix headers missing');
    await choice(0).focus();await p.keyboard.press('Space');await trial();await mustShow('同次連立方程式');await check();
    await answer(0);await mustShow('(0, -1) が届きます');
@@ -57,7 +62,7 @@ async page=>{
    await choice(0).click();await trial();await mustShow('直交補空間');await check();
    stage='translated solution and change of basis';
    await answer(2);await mustShow('二つの門に届く出力を 1 と 2');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await mustShow('ずらした集合');await check();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();await mustShow('ずらした集合');await check();
    await choice(2).click();await trial();await mustShow('どちらの基底も二本');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('零空間'))throw Error('lesson missing');
    stage='ending';

@@ -93,8 +93,9 @@ async page=>{
     await verify(p.locator('.step-activity-preview .step-actor[data-direction="3"]').count(),'second preview did not turn west');
     await click('#new-back');
     await workshopQuest('workshop-expressions');
-    await p.locator('[data-quest-id="workshop-expressions"] > h2').waitFor();
-    await verify(!(await p.locator('[data-quest-id="workshop-expressions"] > h2').textContent()).includes('。。'),'goal repeats a full stop');
+    const goal=p.locator('[data-quest-id="workshop-expressions"] .new-quest-context > h2');
+    await goal.waitFor();
+    await verify(!(await goal.textContent()).includes('。。'),'goal repeats a full stop');
     await click('#new-back');
     await click('#travel');
     if(await p.locator('#travel-close').isVisible())await click('#travel-close');

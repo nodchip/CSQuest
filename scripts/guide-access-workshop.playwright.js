@@ -58,13 +58,13 @@ async page=>{
    await answer([0]);await mustShow('やり直せる');await check();
    await answer([1]);await check();await mustShow("キーボードで押せないまま");
    await choice(1).click();await answer([0]);await mustShow('失敗した検査');
-   if(await report.getByRole('table',{name:'受付の試作品を変更した後の検査'}).getByText('障壁あり',{exact:true}).count()!==2)throw Error('prototype failures missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'受付の試作品を変更した後の検査'}).getByText('障壁あり',{exact:true}).count()!==2)throw Error('prototype failures missing');
    await check();
    if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('partial changes accepted');
    await choice(2).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('setting not saved');
    await trial();await mustShow('三条件を満たしました');
-   if(await report.getByRole('table',{name:'受付の試作品を変更した後の検査'}).getByText('成功',{exact:true}).count()!==3)throw Error('prototype successes missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'受付の試作品を変更した後の検査'}).getByText('成功',{exact:true}).count()!==3)throw Error('prototype successes missing');
    await check();
    await answer([1]);await mustShow('補助道具や環境');await check();
    await answer([0]);await mustShow('変更で前に使えたもの');await check();

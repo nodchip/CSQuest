@@ -68,7 +68,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('constraint choice not saved');
    await trial();await mustShow('道具（α → α） = 道具（灯り → β）');await check();
    await answer([1]);await mustShow('α = 数、β = 灯り');
-   if(await report.getByRole('table',{name:'部品の型を分けて条件を解く'}).getByRole('rowheader').count()!==6)throw Error('unification cases missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'部品の型を分けて条件を解く'}).getByRole('rowheader').count()!==6)throw Error('unification cases missing');
    await check();await answer([2]);await mustShow('出現検査で拒む');await check();
    await answer([1,2,0]);await mustShow('説明書に返す札の種類を書けます');await check();
    if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');

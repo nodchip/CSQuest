@@ -55,9 +55,9 @@ async page=>{
    await answer(1);await mustShow('尾根の違いが反映されません');
    await mustShow("雨の日を多く数え過ぎ");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('biased sample advanced');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(0);await mustShow('標本の単純な割合は 0.5。元の区域の比で重みを付けると 0.375');
-   const table=report.getByRole('table',{name:'区域ごとの日数と標本'});
+   const table=p.locator('.task-columns').getByRole('table',{name:'区域ごとの日数と標本'});
    if((await table.getByRole('columnheader').allTextContents()).join(',')!=='区域,対象,測定,雨')throw Error('sampling counts headings missing');
    if((await table.getByRole('rowheader').allTextContents()).join(',')!=='尾根,谷')throw Error('sampling counts rows missing');
    await choice(0).click();await choice(2).click();await resume();

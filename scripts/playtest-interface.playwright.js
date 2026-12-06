@@ -26,6 +26,7 @@ async page=>{
 
    await click('#new');await click('#next');await click('#accept');
    await click('[data-command=forward]');await click('[data-command=forward]');await click('#execute');
+   await click('#open-result');
    const success=p.locator('#success-dialog');
    await success.waitFor({state:'visible'});
    await success.getByRole('button',{name:'閉じる',exact:true}).click();
@@ -58,7 +59,7 @@ async page=>{
    const record=p.locator('.adventure-record');
    await assert(record.getByText('最近達成した依頼').isVisible(),'recently completed section is missing');
    const untouched=record.locator('.record-unstarted');
-   await untouched.locator('summary').waitFor();
+   await untouched.locator(':scope > summary').waitFor();
    await assert(untouched.evaluate(details=>!details.open),'untouched subjects start expanded');
    await record.getByRole('button',{name:'閉じる',exact:true}).click();
    await board.waitFor({state:'visible'});

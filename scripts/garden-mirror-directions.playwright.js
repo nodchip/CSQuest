@@ -52,7 +52,7 @@ async page=>{
    await answer(0);await mustShow('□を一つだけ掛ける数は 5');
    await mustShow("足すと−5");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong polynomial accepted');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('□を一つだけ掛ける数は -5');await check();
    await answer(2);
    stage='independent directions and powers';

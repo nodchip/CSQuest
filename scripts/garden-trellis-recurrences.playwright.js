@@ -55,7 +55,7 @@ async page=>{
    await answer(2);await mustShow('葉は 5、分岐は 4');
    await mustShow("つなぐ分かれ目です");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('incorrect tree rule advanced');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(0);await mustShow('大きい木の結論を先に仮定できません');
    await choice(0).click();await answer(1);
    await answer(1);await mustShow('動かない一つの方法');await mustShow('5+3=8');
@@ -65,7 +65,7 @@ async page=>{
    stage='calls and proof';
    if(await p.locator('#new-instructions li').count()!==4)throw Error('pseudocode missing');
    await answer(0);await mustShow('実行する呼び出しは二つ');
-   const calls=report.getByRole('table',{name:'点検する札の枚数と呼び出し回数'});
+   const calls=p.locator('.task-columns').getByRole('table',{name:'点検する札の枚数と呼び出し回数'});
    if(!(await calls.getByRole('row').last().innerText()).includes('31'))throw Error('recursion count missing');
    await choice(0).click();await answer(1);
    for(const i of [0,2,3])await choice(i).click();

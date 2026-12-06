@@ -37,7 +37,11 @@ async page=>{
     if(!await link.count())await group.click();
     if(!await link.isVisible())await click('.quest-nav-practice > summary');
    };
-   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
+   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute'])await click(selector);
+   const openingDone=p.locator('#success-dialog[open]'),openingReview=p.locator('#open-result:visible');
+   await openingDone.or(openingReview).first().waitFor();
+   if(!await openingDone.isVisible())await openingReview.click();
+   await click('#return');await click('#back');
    await open();await quest.click();
    if(!(await p.locator('#new-briefing').innerText()).includes('動かせる版を作る道具'))throw Error('the workshop tools are not introduced before the task');
    if((await p.locator('.speech .dialogue').innerText()).includes('ビルド'))throw Error('build terminology leaked into dialogue');

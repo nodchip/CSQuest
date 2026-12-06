@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/灯具の版に合う手引きをまとめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#guide-technical-manual-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('technical manual overflow '+await p.locator('#new-step').innerText());
@@ -50,14 +54,14 @@ async page=>{
    if(!(await choice(0).innerText()).startsWith('1番')||!(await choice(3).innerText()).startsWith('2番'))throw Error('manual sections not saved');
    await answer([2,1]);await mustShow('対応版と出典');await check();
    await answer([1]);
-   const references=report.getByRole('table',{name:'版ごとの灯具の操作'});
+   const references=p.locator('.task-columns').getByRole('table',{name:'版ごとの灯具の操作'});
    if((await references.getByRole('rowheader').allTextContents()).join(',')!=='版 1,版 2')throw Error('version records missing');
    await check();
    stage='examples and evidence';
    await answer([1]);await mustShow('5 に丸められません');await check();
    if(!(await p.locator('#new-step').innerText()).includes('4 / 6'))throw Error('clamped value accepted');
    await choice(1).click();await answer([0]);await mustShow('直前の 3');
-   const examples=report.getByRole('table',{name:'版 2 の動作を巻物と照合'});
+   const examples=p.locator('.task-columns').getByRole('table',{name:'版 2 の動作を巻物と照合'});
    if((await examples.getByRole('row').allTextContents()).length!==4)throw Error('example outputs missing');
    await check();
    await answer([1]);await mustShow('図を見られなくても');await check();

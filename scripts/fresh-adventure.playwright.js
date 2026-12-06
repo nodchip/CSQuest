@@ -32,7 +32,10 @@ async page=>{
     await p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
    };
    const actions=async(attribute,values)=>{
-    for(const value of values)await click('['+attribute+'="'+value+'"]');
+    for(const value of values){
+     await click('['+attribute+'="'+value+'"]');
+     if(await p.locator('#new-next:visible').count())await click('#new-next');
+    }
    };
    const select=async(region,id)=>{
     const panel=p.locator('.windmill-quest-menu');
@@ -73,17 +76,27 @@ async page=>{
     await click('[data-travel-place="'+region+'"]');
     await click('#travel-depart');
    };
+   const conclude=async(selector,back)=>{
+    const open=p.locator('#success-dialog[open]'),review=p.locator('#open-result:visible');
+    await open.or(review).first().waitFor({timeout:12000});
+    if(!await open.isVisible())await click('#open-result');
+    await click(selector);
+    await click(back);
+   };
    const puzzle=async(region,id,attribute,values,back='#back')=>{
     await select(region,id);
     await actions(attribute,values);
-    await click('#finish');
-    await click(back);
+    await conclude('#finish',back);
    };
    const chooseStages=async(region,id,answers,kind='new')=>{
     await select(region,id);
     for(const indices of answers){
-     await actions('data-'+kind+'-choice',indices);
+     for(const index of indices){
+      const choice=p.locator(`[data-${kind}-choice="${index}"], [data-group-choice="${index}"]`);
+      await choice.click();
+     }
      await click('#'+kind+'-check');
+     await click('#new-next');
     }
     await click('#finish');
     await click('#'+kind+'-back');
@@ -92,8 +105,7 @@ async page=>{
     await click('#accept');
     await actions('data-command',moves);
     await click('#execute');
-    await click('#return');
-    await click('#back');
+    await conclude('#return','#back');
    };
    stage='opening';
    if(await p.locator('#continue').isEnabled())throw Error('新しいブラウザーに以前の冒険が残っています');
@@ -101,7 +113,7 @@ async page=>{
    await measureHub('workshop');
    await select('workshop','forest');
    await click('#forest-accept');await actions('data-command',['forward','right','forward']);
-   await click('#execute');await click('#return');await click('#back');
+   await click('#execute');await conclude('#return','#back');
    await select('workshop','branch');await journey(['forward','ifWall','forward']);
 
    for(const region of ['river','harbor','city','archive','windmill','mountain','valley','sky','mist','forge','station']){
@@ -120,7 +132,7 @@ async page=>{
      await puzzle(region,'city-sort','data-swap',[0,1,2,1,0]);
      await select(region,'city-queue');
      for(const selector of ['#queue-put','#queue-put','#queue-put','[data-take="A"]','#queue-put','[data-take="B"]','[data-take="C"]','[data-take="D"]'])await click(selector);
-     await click('#finish');await click('#back');
+     await conclude('#finish','#back');
     }
     if(region==='archive'){
      await puzzle(region,'archive-search','data-mid-action',['pick:0','pick:4']);

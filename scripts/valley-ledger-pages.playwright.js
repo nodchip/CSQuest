@@ -20,7 +20,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#valley-ledger-pages-trial');
    const report=p.locator('#valley-ledger-pages-trial-results');
    const quest=p.getByRole('button',{name:/配達札のページを詰めて読み直す/});
@@ -41,7 +45,7 @@ async page=>{
    await resume();await open();await quest.click();
    await choose([0,1,2]);await p.locator('#valley-ledger-pages-trial').focus();await p.keyboard.press('Space');
    if(!await report.locator('h4').evaluate(heading=>heading===document.activeElement))throw Error('trial heading not focused');
-   await claim('スロット 3','ヘッダー 8 バイト');await check();
+   await claim('スロット 3','頁の先頭の管理欄 8 バイト');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong page layout accepted');
    await choose([2,3]);await trial();await check();
    await choose([0]);await trial();await claim('連続した空きは 13 バイト','追加できません');

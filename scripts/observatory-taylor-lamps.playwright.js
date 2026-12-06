@@ -55,9 +55,9 @@ async page=>{
    await answer(2);await mustShow('二階導関数の値を2で割る');
    await mustShow("二階導関数の2倍");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('wrong coefficient advanced');
-   await choice(2).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(2).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(2);await mustShow('中心を離れたところの値は一般に近似');
-   const exp=report.getByRole('table',{name:'x = 0.25 での指数関数の近似'});
+   const exp=p.locator('.task-columns').getByRole('table',{name:'x = 0.25 での指数関数の近似'});
    if((await exp.getByRole('columnheader').allTextContents()).join(',')!=='次数,近似,誤差')throw Error('Taylor approximation headers missing');
    if((await exp.getByRole('rowheader').allTextContents()).join(',')!=='0,1,2,3')throw Error('Taylor degrees missing');
    await mustShow('1.283854');await mustShow('0.000171');

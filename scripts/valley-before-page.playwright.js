@@ -65,7 +65,7 @@ async page=>{
    await trial();await mustShow('UNDO と REDO');await check();
    await answer([0]);await mustShow('確定とそこまでのログ');await check();
    await answer([1]);await mustShow('10 と 2');await mustShow('7 と 5');
-   if(await report.getByRole('table',{name:'保存された値と復旧した値'}).getByRole('rowheader').count()!==3)throw Error('recovery cases missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'保存された値と復旧した値'}).getByRole('rowheader').count()!==3)throw Error('recovery cases missing');
    await check();await answer([2]);await mustShow('ログ全体の消失');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

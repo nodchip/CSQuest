@@ -21,7 +21,11 @@ async page=>{
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#forge-memory-layout-trial');
    const report=p.locator('#forge-memory-layout-trial-results');
    const quest=p.getByRole('button',{name:/仕事のために記憶の箱を割り振る/});

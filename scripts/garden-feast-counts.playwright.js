@@ -55,7 +55,7 @@ async page=>{
    await answer(1);await mustShow('3×2+4=10');await mustShow('18人');
    await mustShow("両方に来る6人が二度");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('counted overlapping guests twice');
-   await choice(1).click();await choice(0).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(1).click();await choice(0).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(0);await mustShow('155');await mustShow('121');
    await choice(0).click();await answer(2);
    await answer(2);await mustShow('順列は 20 通り、組合せは 10 組');
@@ -75,7 +75,7 @@ async page=>{
    for(const i of [1,0,3])await choice(i).click();
    await trial();await mustShow('多くても12個');await check();
    await answer(0);await mustShow('番号が異なっても');
-   const remainders=report.getByRole('table',{name:'札を5で割った余り'});
+   const remainders=p.locator('.task-columns').getByRole('table',{name:'札を5で割った余り'});
    if((await remainders.getByRole('columnheader').allTextContents()).join(',')!=='番号,余り')throw Error('remainder table headings missing');
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('ともに余り3、差は20');await check();

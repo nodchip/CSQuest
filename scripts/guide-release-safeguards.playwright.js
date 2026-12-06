@@ -62,7 +62,7 @@ async page=>{
    await answer([2,3,0]);await mustShow('各段階で続け');await check();
    await answer([0]);await check();await mustShow("最初の報告が来た時点");
    await choice(0).click();await answer([1]);await mustShow('停止、責任者、戻す条件');
-   if(await report.getByRole('table',{name:'町の案内の更新案（架空）'}).getByRole('rowheader').count()!==3)throw Error('tradeoff evidence missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'町の案内の更新案（架空）'}).getByRole('rowheader').count()!==3)throw Error('tradeoff evidence missing');await check();
    await answer([2]);await mustShow('復旧支援');await check();
    await answer([0]);await mustShow('今できること');await check();
    await answer([1]);await mustShow('引き継ぐ責任');await check();

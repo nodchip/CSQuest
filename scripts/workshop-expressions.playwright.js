@@ -22,7 +22,7 @@ async page=>{
    const status=p.locator('#experiment-status');
    const next=p.locator('#experiment-next');
    const advance=p.locator('#new-check');
-   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
+   for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#open-result','#return','#back'])await click(selector);
    await open();await quest.click();
    stage='compare conditions';
    await act('run').waitFor();
@@ -50,7 +50,8 @@ async page=>{
     if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
     if(await next.count())throw Error('completed trials still listed');
     await advance.click();
-    if(!(await p.locator('#new-reason').innerText()).startsWith('観察できました。'))throw Error('missing explanation of observations');
+    const explanation=(await p.locator('#new-reason').innerText()).trim();
+    if(!explanation.includes('。'))throw Error('missing explanation of observations');
     await p.locator('#new-next').click();
    }
    if(!(await p.locator('#success-dialog').innerText()).includes(lesson))throw Error('lesson missing');

@@ -64,7 +64,7 @@ async page=>{
    await choice(0).click();await choice(1).click();await choice(2).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('sharing decision not saved');
    await trial();await mustShow('受取番号のみ');await mustShow('集計済みの合計のみ');
-   if(await report.getByRole('table',{name:'受取・集計・案内の依頼を仕分ける'}).getByRole('rowheader').count()!==3)throw Error('sharing decisions missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'受取・集計・案内の依頼を仕分ける'}).getByRole('rowheader').count()!==3)throw Error('sharing decisions missing');
    await check();await answer([2]);await mustShow('資料で変わります');await check();
    await answer([0]);await mustShow('置く期間、開ける係');await check();
    await answer([1]);await mustShow('不利益を減らせます');await check();

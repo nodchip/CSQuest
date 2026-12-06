@@ -59,7 +59,7 @@ async page=>{
    await mustShow("消費量16 Whから六回は導けません");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 7'))throw Error('lowest energy chosen without observing enough events');
    await choice(1).click();await answer([0]);await mustShow('消費電力量28 Wh以内');
-   const options=report.getByRole('table',{name:'分かっている変化が六回あった日の試行'});
+   const options=p.locator('.task-columns').getByRole('table',{name:'分かっている変化が六回あった日の試行'});
    if((await options.getByRole('row').last().getByRole('cell').allInnerTexts()).join(',')!=='26,5,1')throw Error('monitoring tradeoff missing');
    await check();
    await answer([2]);await mustShow('市民が参加する観測');await check();

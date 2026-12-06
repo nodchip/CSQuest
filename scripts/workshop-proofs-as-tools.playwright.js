@@ -70,7 +70,7 @@ async page=>{
    await answer([0]);await mustShow('AとAならB');await check();
    await answer([2]);await mustShow('連言から片方ずつ');await check();
    await answer([1]);await mustShow('処理がない');
-   if(await report.getByRole('table',{name:'どちらの印でも目的の型にする'}).getByRole('rowheader').count()!==3)throw Error('sum-case proof comparison missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'どちらの印でも目的の型にする'}).getByRole('rowheader').count()!==3)throw Error('sum-case proof comparison missing');
    await check();await answer([0]);await mustShow('どちらの枝でも');await check();
    if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
    await p.locator('#success-dialog[open]').waitFor();

@@ -59,7 +59,7 @@ async page=>{
    await mustShow("これまでの役を選べなくなる");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('flag change incorrectly accepted');
    await choice(0).click();await answer([1]);await mustShow('旗の値とやり取りの手順は同じ');
-   if(await report.getByRole('table',{name:'同じ旗の値で、役割の呼び方を見比べる'}).getByRole('rowheader').count()!==2)throw Error('terminology rows missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'同じ旗の値で、役割の呼び方を見比べる'}).getByRole('rowheader').count()!==2)throw Error('terminology rows missing');await check();
    await answer([0]);await mustShow('文字の入力を解釈する道具');await check();
    await mustShow('控えの役を探せません');
    if(!(await p.locator('#new-step').innerText()).includes('3 / 5'))throw Error('lost the migration case');

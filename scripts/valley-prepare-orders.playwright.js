@@ -26,7 +26,11 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#valley-order-trial');
    const report=p.locator('#valley-order-trial-results');
    const quest=p.getByRole('button',{name:/薬草の注文を順番に受け付ける/});

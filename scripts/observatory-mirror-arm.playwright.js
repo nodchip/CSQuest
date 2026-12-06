@@ -55,7 +55,7 @@ async page=>{
    await answer(0);await mustShow('一本目の向きからの回転');
    await mustShow("先端を(0,2)と計算");
    if(!(await p.locator('#new-step').innerText()).includes('1 / 6'))throw Error('absolute angle advanced');
-   await choice(0).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();await check();
+   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await trial();await check();
    await answer(0);await mustShow('根元の角度も調整すると');
    const canvas=report.locator('canvas');
    if(await canvas.getAttribute('aria-hidden')!=='true')throw Error('graphical content duplicated');

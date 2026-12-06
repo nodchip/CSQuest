@@ -65,7 +65,7 @@ async page=>{
    await trial();await mustShow('月草と星草');await check();
    await answer([2]);await mustShow('月草、月草');await check();
    await answer([0]);await mustShow('北の森');
-   if(await report.getByRole('table',{name:'SPARQLの二つの三つ組をつなぐ'}).getByRole('rowheader').count()!==2)throw Error('graph matches missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'SPARQLの二つの三つ組をつなぐ'}).getByRole('rowheader').count()!==2)throw Error('graph matches missing');
    await check();await answer([1]);await mustShow('条件に合う組が記録にない');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

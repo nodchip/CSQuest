@@ -1,3 +1,4 @@
+// Historical numbered-quest fixture. Use the build at 231c3467d.
 // Run as a Playwright browser_run_code_unsafe snippet. Open the target build in
 // the supplied page first; the smoke test runs in a separate browser context.
 async (page) => {

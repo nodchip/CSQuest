@@ -64,7 +64,7 @@ async page=>{
    await choice(3).click();await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('provenance selection not saved');
    await trial();await mustShow('最初の報告の値をたどれます');
-   if(await report.getByRole('table',{name:'報告の来歴と系譜を残す項目'}).getByRole('rowheader').count()!==4)throw Error('provenance table missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'報告の来歴と系譜を残す項目'}).getByRole('rowheader').count()!==4)throw Error('provenance table missing');
    await check();await answer([2]);await mustShow('別の控え');await check();
    await answer([0]);await mustShow('集約した情報');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

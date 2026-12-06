@@ -36,7 +36,11 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>p.locator('#garden-subspace-paths-trial').click();
    const report=p.locator('#garden-subspace-paths-trial-results');
    const mustShow=async phrase=>{
@@ -56,7 +60,7 @@ async page=>{
    stage='counterexample';
    await answer(2);await mustShow('(1, 1) は道の外です');
    if(!(await p.locator('#new-step').innerText()).includes('3 / 7'))throw Error('counterexample outside subset accepted');
-   await choice(2).click();await choice(1).focus();await p.keyboard.press('Enter');await trial();
+   await choice(2).click();await choice(1).focus();await p.keyboard.press('Space');await trial();
    await mustShow('足すと (1, 1) になり、道の外です');await check();await answer(2);await answer(0);
    stage='basis';
    await answer(0);await mustShow('その上の次数の項が作れません');

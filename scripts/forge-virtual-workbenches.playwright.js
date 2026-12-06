@@ -26,7 +26,11 @@ async page=>{
     if(await option.getAttribute('type')==='radio')await option.check();
     else await option.click();
    }};
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#forge-virtual-workbenches-trial');
    const report=p.locator('#forge-virtual-workbenches-trial-results');
    const quest=p.getByRole('button',{name:/一つの炉で二つの作業場を分ける/});

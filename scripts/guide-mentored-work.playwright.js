@@ -66,7 +66,7 @@ async page=>{
    await choice(2).focus();await p.keyboard.press('Space');await choice(1).click();await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(1).innerText()).startsWith('2番'))throw Error('learning plan order not saved');
    await answer([0]);await mustShow('法や職業上の約束');
-   if(await report.getByRole('table',{name:'見習いの二つの試行'}).getByRole('rowheader').count()!==2)throw Error('trial evidence missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'見習いの二つの試行'}).getByRole('rowheader').count()!==2)throw Error('trial evidence missing');
    await check();
    await answer([0]);await mustShow('仲間も意見を出して');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

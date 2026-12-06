@@ -20,7 +20,11 @@ async page=>{
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#garden-exhibit-sources-trial');
    const report=p.locator('#garden-exhibit-sources-trial-results');
    const quest=p.getByRole('button',{name:/春の庭の展示を開く/});

@@ -30,7 +30,11 @@ async page=>{
    };
    const quest=p.getByRole('button',{name:/祭りの案内を出す条件を決める/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=async()=>{
     await p.locator('#guide-release-quality-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('release quality overflow '+await p.locator('#new-step').innerText());
@@ -47,7 +51,7 @@ async page=>{
    await choice(0).click();await answer([1]);await check();
    await answer([1]);await mustShow('頻度は別に調べます');await check();
    await choice(1).click();await answer([2]);await mustShow('正しさ');
-   const trials=report.getByRole('table',{name:'混雑を知らせる灯りを試した記録'});
+   const trials=p.locator('.task-columns').getByRole('table',{name:'混雑を知らせる灯りを試した記録'});
    if((await trials.getByRole('rowheader').allTextContents()).join(',')!=='通信が続いた,途中で記録が途切れた')throw Error('failed conditions missing');
    await check();
    await choice(2).focus();await p.keyboard.press('Space');await choice(1).click();await resume();

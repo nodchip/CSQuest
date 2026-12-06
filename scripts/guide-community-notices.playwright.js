@@ -59,7 +59,7 @@ async page=>{
    await choice(2).focus();await p.keyboard.press('Space');await choice(0).click();await resume();
    if(!(await choice(2).innerText()).startsWith('1番')||!(await choice(0).innerText()).startsWith('2番'))throw Error('stakeholder order not saved');
    await answer([1,3]);await mustShow('この表にいない関係者');
-   const voices=report.getByRole('table',{name:'案内を作る前に聞いた話'});
+   const voices=p.locator('.task-columns').getByRole('table',{name:'案内を作る前に聞いた話'});
    if((await voices.getByRole('rowheader').allTextContents()).join(',')!=='丘の歌の教え手,川辺の地図の描き手,夜の運び手,案内所の当番')throw Error('stakeholders missing');
    await check();
    await answer([2]);await mustShow('作る側が置く前提');await check();

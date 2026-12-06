@@ -60,14 +60,14 @@ async page=>{
    await choice(3).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('choices not saved');
    await trial();await mustShow('話し方への侮辱');
-   if(await report.getByRole('table',{name:'仕事の場で起きたこと'}).getByRole('rowheader').count()!==4)throw Error('work examples missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'仕事の場で起きたこと'}).getByRole('rowheader').count()!==4)throw Error('work examples missing');
    await check();
    await answer([1]);await mustShow('その場で言い返すことを条件にせず');await check();
    await answer([0]);await mustShow('公平に調べ');await check();
    stage='adjust tools and the work schedule';
    await answer([0]);await mustShow('画面や入力台');await check();
    await choice(0).click();await answer([2]);await mustShow('人間工学');
-   if(await report.getByRole('table',{name:'台の調整を試したとき'}).getByRole('rowheader').count()!==3)throw Error('work station choices missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'台の調整を試したとき'}).getByRole('rowheader').count()!==3)throw Error('work station choices missing');
    await check();
    await answer([1]);await mustShow('光の位置');await check();
    await answer([0]);await mustShow('姿勢や仕事を変える');await check();

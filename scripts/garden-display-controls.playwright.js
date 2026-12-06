@@ -20,7 +20,11 @@ async page=>{
    const click=selector=>p.locator(selector).click({timeout:8000});
    const resume=async()=>{await p.reload();await click('#continue');};
    const choice=index=>p.locator(`[data-new-choice="${index}"], [data-group-choice="${index}"]`);
-   const check=()=>click('#new-check');
+   const check=async()=>{
+    await click('#new-check');
+    const review=p.locator('#new-next:visible');
+    if(await review.count())await review.click();
+   };
    const trial=()=>click('#garden-display-controls-trial');
    const report=p.locator('#garden-display-controls-trial-results');
    const quest=p.getByRole('button',{name:/操作できる庭の案内板を作る/});

@@ -64,7 +64,7 @@ async page=>{
    await choice(0).click();await choice(1).click();await choice(2).click();await choice(3).focus();await p.keyboard.press('Space');await resume();
    if(await choice(3).getAttribute('aria-pressed')!=='true')throw Error('request selection not saved');
    await trial();await mustShow('星の隊');await mustShow('所属先の欄は null');await mustShow('所属先の欄は返らない');
-   if(await report.getByRole('table',{name:'同じ型でも選んだ項目で結果が変わる'}).getByRole('rowheader').count()!==3)throw Error('query response results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'同じ型でも選んだ項目で結果が変わる'}).getByRole('rowheader').count()!==3)throw Error('query response results missing');
    await check();await answer([2]);await mustShow('冒険者を指定する番号');await check();
    await answer([0]);await mustShow('型で指定できること');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

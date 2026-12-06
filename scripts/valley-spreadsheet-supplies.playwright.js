@@ -64,7 +64,7 @@ async page=>{
    await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('reference choice not saved');
    await trial();await mustShow('混合参照');
-   if(await report.getByRole('table',{name:'二つの係数で量を計算する'}).getByRole('rowheader').count()!==4)throw Error('calculation results missing');
+   if(await p.locator('.task-columns').getByRole('table',{name:'二つの係数で量を計算する'}).getByRole('rowheader').count()!==4)throw Error('calculation results missing');
    await check();await answer([2]);await mustShow('64');await check();
    await answer([1]);await mustShow('同じセルへ戻らない');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');

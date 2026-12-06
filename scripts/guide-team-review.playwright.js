@@ -59,7 +59,7 @@ async page=>{
    await mustShow("キーボードの問題や会合に間に合わない");
    if(!(await p.locator('#new-step').innerText()).includes('2 / 5'))throw Error('invitation only accepted');
    await choice(1).click();await answer([0]);await mustShow('三つの発見');
-   if(await report.getByRole('table',{name:'町で試した三つの相談方法（架空）'}).getByRole('rowheader').count()!==3)throw Error('team outcomes missing');await check();
+   if(await p.locator('.task-columns').getByRole('table',{name:'町で試した三つの相談方法（架空）'}).getByRole('rowheader').count()!==3)throw Error('team outcomes missing');await check();
    await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('choice not saved');
    await trial();await mustShow('実際の見積りとは異なります');await check();

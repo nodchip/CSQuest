@@ -65,7 +65,7 @@ async page=>{
    await choice(1).click();await choice(2).focus();await p.keyboard.press('Space');await resume();
    if(await choice(2).getAttribute('aria-pressed')!=='true')throw Error('plot interpretation not saved');
    await trial();await mustShow('左から3、3、0、1件');
-   if(await report.locator('canvas[aria-hidden=true]').count()!==1||await report.getByRole('table',{name:'束数の区間ごとの報告件数'}).getByRole('rowheader').count()!==4)throw Error('plot or equivalent data missing');
+   if(await report.locator('canvas[aria-hidden=true]').count()!==1||await p.locator('.task-columns').getByRole('table',{name:'束数の区間ごとの報告件数'}).getByRole('rowheader').count()!==4)throw Error('plot or equivalent data missing');
    await check();await answer([0]);await mustShow('東の四角');await mustShow('未記録');await check();
    if(reviewed!==reasons.length)throw Error('missing solution reviews');
    await p.locator('#success-dialog[open]').waitFor();

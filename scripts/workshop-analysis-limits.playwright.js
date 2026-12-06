@@ -72,7 +72,7 @@ async page=>{
    if(!(await p.locator('#new-step').innerText()).includes('3 / 4'))throw Error('incorrect reduction order advanced');
    for(const i of [0,1,2])await choice(i).click();
    await answer([1,2,0]);await mustShow('どんな手順でも終わるかどうか分かる');
-   if(await report.getByRole('table',{name:'機械の停止と、続く型の誤り'}).getByRole('rowheader').count()!==2)throw Error('missing halting cases');
+   if(await p.locator('.task-visual').getByRole('table',{name:'機械の停止と、続く型の誤り'}).getByRole('rowheader').count()!==2)throw Error('missing halting cases');
    await check();await answer([1]);await mustShow('安全な例も拒む');await check();
    if(reviewed!==reasons.length||!checkedFirstMistake)throw Error('question checks incomplete');
    await p.locator('#success-dialog[open]').waitFor();
