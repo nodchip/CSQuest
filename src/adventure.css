@@ -1119,6 +1119,7 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 .lab-controls :is(p,h3,h4,fieldset) { margin-block: .35rem; }
 .lab-controls .actions { gap: .3rem; }
 .lab-controls button { max-inline-size: 100%; }
+.lab-controls [data-matrixops-action] { min-block-size: 44px; }
 .lab-controls fieldset { padding: .25rem .45rem .45rem; }
 .lab-keys { margin-block: .45rem 0; }
 .lab-controls button[data-result-next] span { display: block; font-size: .82em; }
