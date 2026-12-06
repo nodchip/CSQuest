@@ -1,6 +1,7 @@
 import {showAdventureModal} from './adventure-modal.js';
 import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestCurriculum} from './quest-board.js';
 import {storyQuestAreas} from './story-quest-areas.js';
+import {progressValue} from './progress-value.js';
 
 export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor, collection, congratulations}) {
   const dialog = document.createElement('dialog');
@@ -9,9 +10,9 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
   dialog.innerHTML = `
     <h2 id="adventure-record-heading">冒険と学びの記録</h2>
     <dl class="record-totals">
-      <div><dt>訪ねた土地</dt><dd>${visited.length}か所</dd></div>
-      <div><dt>本編の仲間</dt><dd>${allies} / ${storyTotal}人</dd></div>
-      <div><dt>達成した依頼</dt><dd>${collection.done} / ${collection.total}件（${collection.percent}%）</dd></div>
+      <div><dt>訪ねた土地</dt><dd><span class="metric-value">${visited.length}か所</span></dd></div>
+      <div><dt>本編の仲間</dt><dd>${progressValue(allies, storyTotal, '人')}</dd></div>
+      <div class="record-total-quests"><dt>達成した依頼</dt><dd>${progressValue(collection.done, collection.total, `件（${collection.percent}%）`)}</dd></div>
     </dl>
     <p class="record-milestone"></p>
     ${congratulations?`<details class="completion-memento">
@@ -19,7 +20,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
       <section class="completion-certificate" aria-labelledby="completion-certificate-heading">
        <h3 id="completion-certificate-heading">全依頼達成の証</h3>
        <p>あなたは仲間とともに16の土地を巡り、すべての依頼を達成しました。</p>
-       <p>達成した依頼 ${collection.done} / ${collection.total}件（100%）</p>
+       <p>達成した依頼 ${progressValue(collection.done, collection.total, '件（100%）')}</p>
       </section>
       <h3>仲間からのお祝い</h3>
       ${congratulations}
@@ -98,11 +99,11 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
         const {topic, outcome} = progress[area];
         const {done,total}=quests[area];
         const row = `<li><h4>${name}</h4>
-          <p class="record-area-quests">達成した依頼 <strong>${done} / ${total}</strong></p>
+          <p class="record-area-quests">達成した依頼 <strong>${progressValue(done, total)}</strong></p>
           <progress max="${total}" value="${done}" aria-label="${name}の達成した依頼"></progress>
           <details><summary>CS2023の項目別の達成数</summary>
             <p>関連する依頼をすべて達成した項目</p>
-            <p>トピック ${topic.done} / ${topic.total}<br>例示学習成果 ${outcome.done} / ${outcome.total}</p>
+            <p>トピック ${progressValue(topic.done, topic.total)}<br>例示学習成果 ${progressValue(outcome.done, outcome.total)}</p>
           </details></li>`;
         (done ? started : waiting).push(row);
       }

@@ -89,7 +89,13 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor,r
     list.append(...matches.slice(first,visible).map(buildEntry));
     const count=matches.length?`${Math.min(visible,matches.length)} / ${matches.length}件`:
       words.length||region.value?'条件に合う記録はありません。':'この分野で達成した依頼はありません。';
-    status.textContent=(areaUnavailable?'分野を読み込めません。':'')+(searchUnavailable?'解説本文を読み込めないため、依頼名で検索しました。':'')+count;
+    const value=document.createElement('span');
+    if(matches.length)value.className='metric-value';
+    value.textContent=count;
+    status.replaceChildren(
+      areaUnavailable?'分野を読み込めません。':'',
+      searchUnavailable?'解説本文を読み込めないため、依頼名で検索しました。':'',
+      value);
     more.hidden=visible>=matches.length;
     if(append&&list.children[first])list.children[first].querySelector('summary').focus();
   }

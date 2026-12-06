@@ -206,8 +206,16 @@ export function openQuestBoard(container, { opener, entries, completed, discover
       const details = questBoardDetails(entry, context);
       title.textContent = details.title;
       const detail = document.createElement('span');
+      detail.className = 'quest-board-meta inline-items';
       const status = { ready: '受けられます', locked: '', completed: '達成済み' }[details.status];
-      detail.textContent = [details.region, details.group, status, ...details.areas].filter(Boolean).join('・');
+      const parts = [details.region, details.group, status, ...details.areas];
+      for (const [index, text] of parts.entries()) {
+        if (!text) continue;
+        const part = document.createElement('span');
+        if (index === 1) part.className = 'quest-board-meta-group';
+        part.textContent = text + (parts.slice(index + 1).some(Boolean) ? '・' : '');
+        detail.append(part);
+      }
       if (details.status !== 'locked' && discovered.has(entry.region.id)) {
         const action = document.createElement('button');
         action.type = 'button';

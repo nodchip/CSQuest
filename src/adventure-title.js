@@ -2,8 +2,10 @@ export const adventureSaveKey = 'csquest-workshop-journey-story-v2';
 
 export function showTitleProgress(label, progress) {
   if (!progress || !label?.isConnected) return;
-  label.textContent = progress.complete ? `★ 全依頼達成　${progress.done} / ${progress.total}件`
-    : `依頼の達成　${progress.done} / ${progress.total}件`;
+  const value = document.createElement('span');
+  value.className = 'metric-value';
+  value.textContent = `${progress.done} / ${progress.total}件`;
+  label.replaceChildren(progress.complete ? '★ 全依頼達成　' : '依頼の達成　', value);
   label.hidden = false;
 }
 
