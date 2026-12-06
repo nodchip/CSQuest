@@ -1691,6 +1691,12 @@ function questResultLayout({title,body,art='',className='',storyAction=false}) {
  }
  return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}</div></section>`;
 }
+app.addEventListener('focusin',event=>{
+ const status=event.target;
+ if(status.matches('.custom-lab [role="status"]')&&status.textContent.trim()&&matchMedia('(max-width: 759px)').matches){
+  status.scrollIntoView({block:'nearest'});
+ }
+});
 app.addEventListener('click',event=>{
  const ceremony=event.target.closest('[data-completion-ceremony]');
  if(ceremony){openCompletionCeremony(ceremony);return;}
@@ -14137,6 +14143,8 @@ function renderView(){
   const midRegionName=state?.place==='mid-archive'?'archive':state?.place==='mid-windmill'?'windmill':state?.place==='mid-bridge'?state?.bridgeFrom:midQuests[state?.midActive]?.region;
   document.documentElement.dataset.region=state?.place==='world-finale'?'city':forgePlace?forgeRegion:towerPlace?(towerRegion==='gate'?'gate':'tower'):valleyPlace?'valley':mountainPlace?'mountain':midPlace?midRegionName:harborPlace?'harbor':cityPlace?'city':(state?.place==='river'||sideRegion==='river')||state?.activeQuest==='river'&&['encounter','journey-quest','journey-done'].includes(state?.place)?'river':'workshop';
   document.querySelector('header small').textContent=state?.place==='world-finale'?'灯花の街・広場':state?.place==='travel'?'旅の地図':newRegion?fourRegions[newRegion].name:forgePlace?(forgeRegion==='forge'?'星鉄の鍛冶街':'風待ちの駅'):towerPlace?(towerRegion==='gate'?'霧の関所':'空の中継塔'):valleyPlace?'谷の記録所':mountainPlace?'山の中継所':midPlace?(midRegionName==='archive'?'森の文庫':'風車の里'):harborPlace||sideRegion==='harbor'?'風の港町':cityPlace?'灯花の街':document.documentElement.dataset.region==='river'?'水辺の村':'はじまりの工房';
+  const lessonPlace=sideRegion&&sideRegion!=='workshop'&&travelPlaces.find(place=>place.id===sideRegion);
+  if(lessonPlace)document.querySelector('header small').textContent=lessonPlace.name;
   if(state&&questAtView(state.place,state)&&renderRegisteredQuest(state.place))return;
   if(!state){title();return;}if(fourRegionIds.includes(state.place))fourRegion(state.place);else if(state.place==='four-festival')fourFestival();else if(state.place==='world')world();else if(state.place==='introduction')introduction();else if(state.place==='outside')forestEncounter();else if(state.place==='encounter')encounter();else if(state.place==='travel')travel();else if(state.place==='river')river();else if(state.place==='city')city();else if(state.place==='city-guild'||state.place==='city-market')cityPerson(state.place);else if(state.place==='city-festival')cityFestival();else if(state.place==='harbor')harbor();else if(state.place==='mid-archive')midRegion('archive');else if(state.place==='mid-windmill')midRegion('windmill');else if(state.place==='mid-bridge')midBridge();else if(state.place==='mountain')mountainRegion();else if(state.place==='mountain-ending')mountainEnding();else if(state.place==='mountain-crossing')mountainCrossing();else if(state.place==='forge'||state.place==='station')forgeStationRegion(state.place);else if(state.place==='forge-station-ending')forgeStationEnding();else if(state.place==='sky'||state.place==='mist')towerGateRegion(state.place);else if(state.place==='tower-gate-ending')towerGateEnding();else if(state.place==='valley')valleyRegion();else if(state.place==='valley-ending')valleyEnding();else choices();
   finaleNotice();

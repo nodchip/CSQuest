@@ -7,14 +7,14 @@ async page=>{
  p.on('response',response=>{if(response.status()>=400)errors.push(response.url());});
  try{
   await p.goto(new URL('./',page.url()).href);
-  const resume=async newActive=>{
-   const save={newActive,place:'new-quest',program:['forward','forward'],executed:true,
-    completed:['forest','branch','loop'],mapVisited:['workshop','river']};
+  const resume=async properties=>{
+   const save={place:'new-quest',program:['forward','forward'],executed:true,
+    completed:['forest','branch','loop'],mapVisited:['workshop','river'],...properties};
    await p.evaluate(value=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(value)),save);
    await p.reload();
    await p.locator('#continue').tap();
   };
-  await resume('river-signals');
+  await resume({newActive:'river-signals'});
   const first=p.locator('[data-new-choice="0"]'),second=p.locator('[data-new-choice="1"]');
   await first.tap();
   await p.locator('#new-check').tap();
@@ -24,7 +24,7 @@ async page=>{
   await p.locator('#new-check').tap();
   await p.locator('#new-reason',{hasText:/赤/}).waitFor();
 
-  await resume('workshop-expressions');
+  await resume({newActive:'workshop-expressions'});
   const action=id=>p.locator(`[data-experiment-action="${id}"]`);
   const run=action('run'),jump=p.locator('#experiment-feedback-jump');
   const visibleInViewport=element=>element.evaluate(node=>{
@@ -44,6 +44,31 @@ async page=>{
   await result.waitFor();
   if(!await visibleInViewport(result)||!await result.evaluate(node=>node===document.activeElement)){
    throw Error('the shortcut did not reveal and focus the result');
+  }
+
+  const garden=await p.evaluate(async ()=>{
+   const [{storyRegions,worldRegionQuests},{climaxSteps}]=await Promise.all([
+    import('./src/world-progress.js'),import('./src/story-climax.js'),
+   ]);
+   const completed=[...new Set([...storyRegions.flatMap(id=>worldRegionQuests[id].slice(0,2)),
+    'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])];
+   return {place:'garden-depth-painter',completed,storyClimaxComplete:true,
+    storyClimaxHistory:climaxSteps.map(step=>step.answer)};
+  });
+  await resume(garden);
+  const near=p.locator('[data-depth-action="draw:near"]');
+  const position=async()=>{
+   return near.evaluate(node=>{const {x,y}=node.getBoundingClientRect();return [x+scrollX,y+scrollY];});
+  };
+  const [left,top]=await position();
+  const wrong=p.locator('[data-depth-action="draw:far"]');
+  for(let i=0;i<2;i++){
+   await wrong.tap();
+   const status=p.locator('#depth-status',{hasText:/青の灯り/});
+   await status.waitFor();
+   if(!await visibleInViewport(status))throw Error('the focused lab feedback is below the screen');
+   const [x,y]=await position();
+   if(Math.abs(x-left)>2||Math.abs(y-top)>2)throw Error('the drawing button moved after an error');
   }
   return {ok:errors.length===0,errors};
  }finally{await context.close();}
