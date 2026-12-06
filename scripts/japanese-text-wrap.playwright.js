@@ -136,6 +136,8 @@ async (page, capture = async () => {}) => {
    await p.reload();
    await p.locator('.title-progress .metric-value').waitFor();
    await check('title','#app',metrics,atLeastOne);
+   await p.goto(new URL('sources.html',url).href);
+   await check('sources','.sources-page',metrics,()=>true);
    results.push({viewport,ok:errors.length===0,checks,errors});
   }catch(error){results.push({viewport,ok:false,stage,error:String(error),checks,errors});}
   finally{await context.close();}

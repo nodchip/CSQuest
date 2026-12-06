@@ -210,3 +210,7 @@
 .scene-image { display: inline-block; font-size: 1.5rem; line-height: 1; }
 .scene-image-gold { color: #806000; }
 .scene-image-blue { color: #0758a4; }
+
+.sources-page :is(h1,h2,p,li) { word-break: auto-phrase; overflow-wrap: break-word; }
+.sources-page :is(h1,h2) { text-wrap: balance; }
+.sources-page :is(p,li) { text-wrap: pretty; }
