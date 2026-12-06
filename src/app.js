@@ -1534,6 +1534,11 @@ function customLabColumns({speech,goalHeading,briefing,body,progress,done}){
  else count.insertAdjacentHTML('afterbegin',`<p>進み具合：${progressValue(current,total)}</p>`);
  visual.append(count);
  if(fraction&&progress)status.remove();
+ const interactive='button, input, select, textarea, details, a[href], [tabindex="0"], canvas';
+ for(const node of [...controls.children]){
+  if(node.matches(interactive)||node.querySelector(interactive))break;
+  if(node.matches('p:not([id], [role]), ul:not([id]), dl:not([id])'))visual.append(node);
+ }
  if(briefing){
   const reference=document.createElement('section');
   reference.className='lab-briefing';
@@ -1547,11 +1552,6 @@ function customLabColumns({speech,goalHeading,briefing,body,progress,done}){
    reference.append(details);
   }
   visual.append(reference);
- }
- const interactive='button, input, select, textarea, details, a[href], [tabindex="0"], canvas';
- for(const node of [...controls.children]){
-  if(node.matches(interactive)||node.querySelector(interactive))break;
-  if(node.matches('p:not([id], [role]), ul:not([id]), dl:not([id])'))visual.append(node);
  }
  for(const node of [...controls.children]){
   if(node.matches('table, figure')&&!node.querySelector(interactive))visual.append(node);
@@ -13796,9 +13796,9 @@ function renderDedicatedQuest(place){
   case "harbor-counting-gear": case "harbor-counting-roles": case "harbor-counting-pigeon": { document.documentElement.dataset.region='harbor';document.querySelector('header small').textContent='風の港町';countingLab(state.place.split('-').at(-1)); return true; }
   case "harbor-deadlock-cycle": case "harbor-deadlock-order": case "harbor-deadlock-fairness": { document.documentElement.dataset.region='harbor';document.querySelector('header small').textContent='風の港町';deadlockLab(state.place.split('-').at(-1)); return true; }
   case "observatory-cluster-far": case "observatory-cluster-near": case "observatory-cluster-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;crystalClusterLab(state.place.split('-').at(-1)); return true; }
-  case "observatory-pcajourney-diagonal": case "observatory-pcajourney-horizontal": case "observatory-pcajourney-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent='星見の観測所';pcaJourneyLab(state.place.split('-').at(-1)); return true; }
-  case "observatory-eulerlantern-coarse": case "observatory-eulerlantern-half": case "observatory-eulerlantern-fine": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent='星見の観測所';eulerLanternLab(state.place.split('-').at(-1)); return true; }
-  case "observatory-lightintegral-left": case "observatory-lightintegral-right": case "observatory-lightintegral-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent='星見の観測所';lightIntegralLab(state.place.split('-').at(-1)); return true; }
+  case "observatory-pcajourney-diagonal": case "observatory-pcajourney-horizontal": case "observatory-pcajourney-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;pcaJourneyLab(state.place.split('-').at(-1)); return true; }
+  case "observatory-eulerlantern-coarse": case "observatory-eulerlantern-half": case "observatory-eulerlantern-fine": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;eulerLanternLab(state.place.split('-').at(-1)); return true; }
+  case "observatory-lightintegral-left": case "observatory-lightintegral-right": case "observatory-lightintegral-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;lightIntegralLab(state.place.split('-').at(-1)); return true; }
   case "observatory-derivative-after": case "observatory-derivative-before": case "observatory-derivative-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;derivativePulseLab(state.place.split('-').at(-1)); return true; }
   case "observatory-reward-safe": case "observatory-reward-room": case "observatory-reward-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;rewardRouteLab(state.place.split('-').at(-1)); return true; }
   case "observatory-descent-small": case "observatory-descent-large": case "observatory-descent-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;descentStepLab(state.place.split('-').at(-1)); return true; }
@@ -13942,7 +13942,7 @@ function renderDedicatedQuest(place){
   case "forge-objects-identity": case "forge-objects-encapsulation": case "forge-objects-interaction": { document.documentElement.dataset.region='forge';document.querySelector('header small').textContent='星鉄の鍛冶街';objectsLab(state.place.split('-').at(-1)); return true; }
   case "forge-roundstone-even": case "forge-roundstone-odd": case "forge-roundstone-compare": { document.documentElement.dataset.region='forge';document.querySelector('header small').textContent='星鉄の鍛冶街';roundingStonesLab(state.place.split('-').at(-1)); return true; }
   case "forge-integer-unsigned": case "forge-integer-reading": case "forge-integer-addition": { document.documentElement.dataset.region='forge';document.querySelector('header small').textContent='星鉄の鍛冶街';integerLab(state.place.split('-').at(-1)); return true; }
-  case "observatory-threedraws-one": case "observatory-threedraws-two": case "observatory-threedraws-atleast": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent='星見の観測所';threeDrawsLab(state.place.split('-').at(-1)); return true; }
+  case "observatory-threedraws-one": case "observatory-threedraws-two": case "observatory-threedraws-atleast": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;threeDrawsLab(state.place.split('-').at(-1)); return true; }
   case "observatory-warningprior-rare": case "observatory-warningprior-common": case "observatory-warningprior-compare": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;warningPriorLab(state.place.split('-').at(-1)); return true; }
   case "observatory-eventindependence-balanced": case "observatory-eventindependence-linked": case "observatory-eventindependence-disjoint": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;eventIndependenceLab(state.place.split('-').at(-1)); return true; }
   case "observatory-probability-weather": case "observatory-probability-draws": case "observatory-probability-reports": { document.documentElement.dataset.region='observatory';document.querySelector('header small').textContent=fourRegions.observatory.name;probabilityLab(state.place.split('-').at(-1)); return true; }

@@ -1104,6 +1104,7 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 
 .custom-lab { margin-block: .55rem; padding: clamp(.65rem, 1.35vw, 1.1rem); }
 .custom-lab :is(.lab-context,.lab-controls) { min-inline-size: 0; }
+.custom-lab .lab-context { max-block-size: none; overflow: visible; }
 .lab-context > h2 { margin-block: 0 .5rem; }
 .lab-context .speech { display: flex; gap: .45rem; margin-block: .45rem; }
 .lab-context .portrait { flex: 0 0 2.4rem; inline-size: 2.4rem; block-size: 2.4rem; }
