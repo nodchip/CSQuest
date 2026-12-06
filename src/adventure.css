@@ -1120,6 +1120,10 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 .lab-controls fieldset { padding: .25rem .45rem .45rem; }
 .lab-keys { margin-block: .45rem 0; }
 .lab-controls button[data-result-next] span { display: block; font-size: .82em; }
+.quest-celebration { margin-block: .6rem; padding: .55rem .7rem; border: 1px solid #987746; border-radius: .5rem; background: #fff6dc; color: #413316; }
+.quest-celebration :is(h3,p) { margin-block: .25rem; }
+.quest-celebration .speech { margin-block: .4rem; }
+.record-area-complete { font-weight: 700; }
 @media (min-width: 760px) {
   main:has(.custom-lab) { max-width: 69rem; }
   main:has(.custom-lab) > h1 { margin-block: .5rem; }

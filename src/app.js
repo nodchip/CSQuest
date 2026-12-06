@@ -208,11 +208,11 @@ import {lampStates,truthForLampNegation,replayLampNegation,advanceLampNegation} 
 import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
 import {combinationPairs,replayHerbCombinations,advanceHerbCombinations,herbCombinationReason} from './endgame-herb-combinations.js';
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias,samplingBiasReason} from './endgame-sampling-bias.js';
-import {createQuestCatalog, openQuestBoard, questSearchWords, matchesQuestWords} from './quest-board.js';
+import {createQuestCatalog,curriculumAreas,curriculumProgress,loadQuestCurriculum,openQuestBoard,questSearchWords,matchesQuestWords} from './quest-board.js';
 import {playSound, prepareSound} from './adventure-sound.js';
 import {adventureSaveKey,renderTitle} from './adventure-title.js';
 import {applySettings,mountSettings,settings} from './adventure-settings.js';
-import {openAdventureRecord} from './adventure-record.js';
+import {completionMemento,openAdventureRecord} from './adventure-record.js';
 import {metricValue,progressValue} from './progress-value.js';
 import {adventureCompanions, adventurePlan} from './adventure-plan.js';
 import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView,completedQuestIds,regionalQuestProgress,questCollectionProgress} from './quest-registry.js';
@@ -500,6 +500,7 @@ if(debugGathering){
  new MutationObserver(()=>{for(const dialog of document.querySelectorAll('dialog[open]'))if(!dialog.querySelector('[data-debug-reset]')){const button=document.createElement('button');button.type='button';button.dataset.debugReset='';button.textContent=reset.textContent;button.onclick=reset.onclick;dialog.append(button);}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
 }
 let state=null,saveProtected=false,lastSaved=null,saveConflict=false;
+let completionSnapshot,latestCelebration;
 const travelOrigins=[...fourRegionIds,'four-result','four-festival','choices','talk','opening-done','forest-done','journey-done','new-result','river','city','city-result','harbor','harbor-result','mid-archive','mid-windmill','mid-result','mid-bridge','mountain','mountain-result','mountain-ending','mountain-crossing','valley','valley-ending','expansion-result','sky','mist','tower-gate-result','tower-gate-ending','forge','station','forge-station-result','forge-station-ending'];
 const labSelection={statistics:null,requirements:null};
 let animatedPlace=null;
@@ -1075,6 +1076,7 @@ function readAdventureSave(raw){
     if(Array.isArray(saved.gardenGateTrials)){
       restored.gardenGateTrials=[0,1].map(scene=>readGardenGateTrials(scene,saved.gardenGateTrials[scene]).map(trial=>trial.setting));
     }
+    if(['pending','seen'].includes(saved.completionCeremony)&&questCollectionProgress(restored).complete)restored.completionCeremony=saved.completionCeremony;
     return restored;
 }
 async function initializeAdventure(){
@@ -1082,6 +1084,7 @@ async function initializeAdventure(){
  if(lastSaved!==null){
   try{state=await readAdventureSave(lastSaved);}catch{saveProtected=true;}
  }
+ if(state)watchQuestCompletion();
  if(saveProtected)error='以前の冒険の記録を読み込めませんでした。元の記録はそのまま残しています。';
 }
 function soundMilestones(){
@@ -1157,6 +1160,7 @@ app.addEventListener('adventure-modal-open',event=>{
  if(dialog.id!=='success-dialog')return;
  const definition=questAtView(state.place,state);
  if(!definition)return;
+ mountQuestCelebration(dialog,definition.id);
  const custom=dialog.closest('.custom-lab');
  const finish=dialog.querySelector(custom?'button.primary':'.actions .primary');
  if(!finish)return;
@@ -1195,7 +1199,7 @@ function showAdventureRecord(opener){
   .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
  const progress=worldRegionProgress(state.completed);
  const allies=storyRegions.filter(id=>progress[id]===2).length;
- openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,collection,
+ return openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,collection,
   congratulations:collection.complete?completionCongratulations():'',
   regions:travelPlaces,regionFor:id=>getQuestDefinition(id)?.region,
   lessonFor:async id=>Object.hasOwn(newEntrances,id)?(await loadNewEntrance(id)).quest:undefined});
@@ -1221,6 +1225,89 @@ function completionCongratulations(){
   ['dario','どんな旅支度が必要か、いろんな人の話を聞いてくれたね。お疲れさま。'],
   ['marta','案内所で出会った旅人にも、あなたの旅を話しておくわ。全部のお手伝い、本当にありがとう。'],
  ].map(([speaker,line])=>dialogue(speaker,line)).join('');
+}
+const regionalSpeakers={workshop:'lira',river:'mizuho',city:'mina',harbor:'ren',archive:'aoi',windmill:'toma',mountain:'sora',valley:'yuno',
+ sky:'alto',mist:'shino',forge:'akari',station:'haru',garden:'nagi',observatory:'sena',tailor:'dario',guide:'marta'};
+const regionalHubLines={
+ river:['水かさを見ながら、灯りのともった道を使っているよ。村まで届けてくれてありがとう。','村の頼みは全部片づいたよ。夕暮れに灯りがともるところを、一緒に見ていかない？'],
+ city:['品札がそろって、荷物も順番に届いているよ。おかげで街がにぎやかになったわ。','市場からギルドまで、みんなの頼みを聞いてくれたね。街じゅうでお礼を言いたいわ。'],
+ harbor:['知らせが届くようになって、荷物を待つ人も一安心だよ。港でゆっくりしていってね。','港で頼んだことはみんな片づいたよ。船が戻るところを、桟橋から一緒に見よう。'],
+ archive:['巻物を探す人がまた文庫に来るようになったわ。欲しい本を見つけたときの顔を見せたいくらいよ。','文庫の頼みは全部終わったわ。今日は好きな巻物を手に取って、窓辺で読んでいかない？'],
+ windmill:['安全灯を確かめてから、今日も風車を回しているよ。里の人も安心して橋を渡れるようになった。','里の仕事はすっかり片づいたよ。風車のそばで、みんなが君に会いたがっている。'],
+ mountain:['道に目印があるから、山を越える便りが早く届くようになったよ。ひと休みしていかないかい？','山で頼んだ仕事はみんな終わったよ。歩いてきた道が、ここからよく見えるぞ。'],
+ valley:['荷物と届け先を帳面で照らせるようになったわ。配り先を探す時間がずいぶん短くなったの。','谷の頼みは全部片づいたわ。今日の帳面を閉じたら、一緒に届け物を待つ人たちに会いに行きましょう。'],
+ sky:['知らせが各地へ届くようになったよ。塔に立つと、遠くの土地が前より近く感じられるね。','塔からの頼みは全部終わったよ。今日はお礼の知らせを、各地の仲間に送ろう。'],
+ mist:['霧の中でも、誰を通すか帳面で確かめられるようになったわ。旅人も足を止めずに進めるの。','関所の頼みは全部片づいたわ。今日は急ぐ旅人にも、ゆっくり道を案内できそうよ。'],
+ forge:['一緒に動かした道具が、今日も鍛冶街で働いているよ。使う人の話も聞いてみて。','鍛冶街の仕事はみんな片づいたよ。火を落としたら、職人たちと君の旅を祝いたいな。'],
+ station:['順番が分かるようになって、待っている人も見通しを持てるようになったよ。','駅で頼んだことは全部済んだ。次の便が来るまで、穏やかな風を楽しんでいきなさい。'],
+ garden:['花壇を整えてくれてありがとう。みんなが歩けるようになった小道を見ていってね。','庭の頼みはどれも終わったよ。君に渡す花束を、みんなで作ったところなの。'],
+ observatory:['空の記録がそろって、星を見に来る人に案内できるようになったよ。','観測所の頼みは全部済んだよ。今夜は仕事をひと休みして、一緒に星を見たいな。'],
+ tailor:['旅支度が整って、新しい道具を手に出かける人が増えたよ。仕立てを手伝ってくれてありがとう。','仕立て屋の仕事は全部片づいたよ。君が旅で出会った人たちの話も聞かせて。'],
+ guide:['旅人が自分で道を選べるようになったわ。案内を使った人からお礼が届いているの。','案内所でお願いした仕事は全部終わったわ。これから訪れる人にも、あなたの旅の話を聞かせたい。'],
+};
+function watchQuestCompletion(){
+ const signature=`${state.completed.length}/${!!state.executed}/${!!state.storyClimaxComplete}`;
+ const previous=completionSnapshot;
+ if(previous?.adventure===state&&previous.signature===signature)return;
+ const completed=completedQuestIds(state);
+ completionSnapshot={adventure:state,signature,completed};
+ if(previous?.adventure!==state){latestCelebration=null;return;}
+ const id=[...completed].find(id=>!previous.completed.has(id));
+ if(!id)return;
+ const region=getQuestDefinition(id)?.region;
+ const count=region&&regionalQuestProgress(completed)[region];
+ const celebration={id,region:count?.done===count?.total&&count?region:null,areas:[],all:questCollectionProgress(state,completed).complete};
+ if(celebration.all)state.completionCeremony='pending';
+ latestCelebration=celebration;
+ loadQuestCurriculum().then(({items,byQuest})=>{
+  if(!byQuest.has(id)||latestCelebration!==celebration)return;
+  const before=curriculumProgress(items,previous.completed),after=curriculumProgress(items,completed);
+  const mastered=progress=>['topic','outcome'].every(kind=>progress[kind].total>0&&progress[kind].total===progress[kind].done);
+  celebration.areas=[...byQuest.get(id)].filter(area=>!mastered(before[area])&&mastered(after[area]));
+  const view=app.querySelector('dialog#success-dialog[open]')??app.querySelector('[data-quest-result]');
+  if(view)mountQuestCelebration(view,id);
+ }).catch(()=>{ /* Area milestones are also available when the record is opened. */ });
+}
+function mountQuestCelebration(container,id){
+ const celebration=latestCelebration;
+ if(celebration?.id!==id)return;
+ if(id!==(container.dataset.questResult??questAtView(state.place,state)?.id))return;
+ const content=container.querySelector('.lab-controls, .story-copy')??container;
+ const heading=content.querySelector(':scope > .adventure-modal-heading, :scope > h2');
+ let banner=content.querySelector(':scope > .quest-celebration');
+ if(!banner){
+  if(!celebration.all&&!celebration.region&&!celebration.areas.length)return;
+  banner=document.createElement('section');banner.className='quest-celebration';
+  if(celebration.all)banner.innerHTML='<h3>すべての依頼を達成しました！</h3><button type="button" data-completion-ceremony>全依頼達成の記念を見る</button>';
+  if(celebration.region){
+   const region=travelPlaces.find(place=>place.id===celebration.region);
+   banner.insertAdjacentHTML('beforeend',`<h3>★ ${region.name}の全依頼達成</h3>${dialogue(regionalSpeakers[region.id],`${region.name}の依頼が全部終わったよ。最後まで手伝ってくれてありがとう！`)}`);
+  }
+  if(heading)heading.after(banner);else content.prepend(banner);
+ }
+ if(celebration.areas.length&&!banner.querySelector('.record-area-complete')){
+  const label=document.createElement('p');label.className='record-area-complete';
+  label.textContent=`✓ ${celebration.areas.map(area=>curriculumAreas[area]).join('・')}の学びをすべて達成しました。`;
+  banner.append(label);
+ }
+}
+function openCompletionCeremony(opener){
+ if(!questCollectionProgress(state).complete||document.querySelector('#completion-ceremony'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='completion-ceremony';dialog.className='adventure-board completion-memento';
+ dialog.setAttribute('aria-labelledby','completion-ceremony-title');
+ dialog.innerHTML=`<h2 id="completion-ceremony-title">全依頼達成の記念</h2>${completionMemento(questCollectionProgress(state),completionCongratulations())}
+  <form method="dialog"><button type="submit">冒険に戻る</button></form>`;
+ const current=opener?.closest('dialog[open]');
+ current?.close();
+ dialog.addEventListener('close',()=>{
+  dialog.remove();
+  if(current?.isConnected)showAdventureModal(current);
+  else (opener?.isConnected?opener:app.querySelector('h1'))?.focus({preventScroll:true});
+ },{once:true});
+ app.append(dialog);
+ state.completionCeremony='seen';persist();
+ showAdventureModal(dialog);
 }
 function questBoardButton(){
  const button=document.createElement('button');
@@ -1365,7 +1452,7 @@ function travelJournal(region,entry,readyQuests){
  entry.after(journal);
 }
 function persist(){
-  if(state){updateTravelUnlocks(state);updateQuestGroupNotices(state,allQuestGroups(state));}
+  if(state){watchQuestCompletion();updateTravelUnlocks(state);updateQuestGroupNotices(state,allQuestGroups(state));}
   if(saveProtected){error='冒険の記録を読み込めないため、元の記録を保護しています。今回の進行は保存されません。';return;}
   try{if(saveConflict||localStorage.getItem(saveKey)!==lastSaved){showSaveConflict();return;}const next=JSON.stringify(state);localStorage.setItem(saveKey,next);lastSaved=next;error='';}catch{error='冒険を保存できません。再読み込みすると進行が失われます。';}
 }
@@ -1485,7 +1572,7 @@ function questSuccessDialog({id=questAtView(state?.place,state)?.id,headingId,de
 }
 function finishInlineQuest(dialog){
  const panel=app.querySelector('[data-quest-id]');
- if(panel)panel.dataset.questResult=panel.dataset.questId;
+ if(panel){panel.dataset.questResult=panel.dataset.questId;mountQuestCelebration(panel,panel.dataset.questId);}
  dialog.close();
  if(panel?.classList.contains('custom-lab'))showInlineNextQuest(panel);
 }
@@ -1571,6 +1658,8 @@ function questResultLayout({title,body,art='',className=''}) {
  return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}</div></section>`;
 }
 app.addEventListener('click',event=>{
+ const ceremony=event.target.closest('[data-completion-ceremony]');
+ if(ceremony){openCompletionCeremony(ceremony);return;}
  const button=event.target.closest('[data-result-next],[data-result-map]');
  if(!button)return;
  if(button.hasAttribute('data-result-map'))show('travel');
@@ -2135,6 +2224,7 @@ function setupMidQuestNavigation(region){
  const entry=document.createElement('section');
  const localProgress=regionalQuestProgress(completedQuestIds(state))[region];
  const allComplete=localProgress.done===localProgress.total,remaining=availableGroups.reduce((n,g)=>n+g.remaining,0);
+ const storyComplete=(late?festivalProgress(state.completed):worldRegionProgress(state.completed))[region]===2;
  const pending=!allComplete&&availableGroups.some(group=>group.remaining>0&&state.questGroups?.pending[region]?.includes(group.id));
  entry.innerHTML=`<h2>依頼</h2>${pending?'<p class="quest-unlock-message">新しい相談が届いています。</p>':''}<button class="quest-nav-card" id="${region}-open-quests">${allComplete?'✓ ':''}依頼を見る${allComplete?'<span>すべて達成済み</span>':remaining?`<span>今受けられる依頼：${remaining}件</span>`:'<span>今受けられる依頼はありません</span>'}</button>`;
  if(allComplete){entry.querySelector('button').setAttribute('aria-label','依頼を見る、すべて達成済み');entry.querySelector('button').classList.add('is-complete');}
@@ -2145,11 +2235,20 @@ function setupMidQuestNavigation(region){
  const heading=scene.querySelector('h1');
  heading.after(dashboard);
  const illustration=scene.querySelector(':scope > img:first-child');
- const conversations=[...scene.querySelectorAll(':scope > .speech')];
+ let conversations=[...scene.querySelectorAll(':scope > .speech')];
+ const hubStage=allComplete?'complete':storyComplete?'helped':'unresolved';
+ const localWorkshop=region==='workshop'&&allComplete&&!questCollectionProgress(state).complete;
+ if(localWorkshop||hubStage!=='unresolved'&&regionalHubLines[region]){
+  conversations.forEach(conversation=>conversation.remove());
+  const template=document.createElement('template');
+  template.innerHTML=dialogue(regionalSpeakers[region],localWorkshop?'工房で頼んだことは全部片づいたわ。ここでひと息ついたら、ほかの土地も訪ねてみましょう。':regionalHubLines[region][Number(allComplete)]);
+  conversations=[template.content.firstElementChild];
+ }
  const talk=scene.querySelector('#talk')?.parentElement;
  if(illustration||conversations.length||talk){
   const visual=document.createElement('div');
   visual.className='regional-visual';
+  visual.dataset.hubStage=hubStage;
   heading.after(visual);
   if(illustration)visual.append(illustration);
   visual.append(...conversations);
@@ -2166,12 +2265,12 @@ function setupMidQuestNavigation(region){
  const bridgeButton=scene.querySelector('#bridge');
  if(bridgeButton){const actions=bridgeButton.parentElement;const heading=actions.previousElementSibling;entry.before(heading,actions);}
  if(region==='garden'){const basicHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='庭で学ぶ：離散数学の基礎');basicHeading?.closest('section.panel')?.setAttribute('hidden','');}
- if(late){const heading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='祭りへの準備');if(heading){let next=heading.nextElementSibling;entry.before(heading);while(next&&next.tagName!=='H2'){const following=next.nextElementSibling;entry.before(next);next=following;}if(state.fourFestivalSeen)scene.querySelector('#four-festival')?.setAttribute('hidden','');}}
+ if(late){const heading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='祭りへの準備');if(heading){let next=heading.nextElementSibling;entry.before(heading);while(next&&next.tagName!=='H2'){const following=next.nextElementSibling;entry.before(next);next=following;}if(state.fourFestivalSeen){scene.querySelector('#four-festival')?.setAttribute('hidden','');heading.textContent='四つの土地の小さな祭り';if(heading.nextElementSibling?.matches('p'))heading.nextElementSibling.textContent='四つの土地の祭りを見届けました。';}}}
  if(towerGate){const milestoneHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='つながった知らせ');if(milestoneHeading){const message=milestoneHeading.nextElementSibling,actions=message?.nextElementSibling;entry.before(milestoneHeading,message,actions);}}
  if(forgeStation){const milestoneHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='待つ土地への届け物');if(milestoneHeading){const message=milestoneHeading.nextElementSibling,actions=message?.nextElementSibling?.classList.contains('actions')?message.nextElementSibling:null;entry.before(milestoneHeading,message);if(actions)entry.before(actions);}}
  if(mountain||valley){const historyHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='これまでの出来事');if(historyHeading){const actions=historyHeading.nextElementSibling;historyHeading.textContent=mountain?'山からの知らせ':'谷からの知らせ';if(mountain&&state.mountainEndingSeen)actions.querySelector('#ending')?.setAttribute('hidden','');if(mountain&&state.mountainCrossingSeen)actions.querySelector('#crossing')?.setAttribute('hidden','');if(valley&&state.valleyEndingSeen)actions.querySelector('#ending')?.setAttribute('hidden','');entry.before(historyHeading,actions);}}
  dashboard.after(...[...dashboard.children].filter(node=>node!==entry));
- const eventTitles=new Set(['橋の出来事','祭りへの準備','つながった知らせ','待つ土地への届け物','山からの知らせ','谷からの知らせ','灯花祭の準備']);
+ const eventTitles=new Set(['橋の出来事','祭りへの準備','四つの土地の小さな祭り','つながった知らせ','待つ土地への届け物','山からの知らせ','谷からの知らせ','灯花祭の準備']);
  for(const heading of [...scene.children].filter(el=>el.tagName==='H2'&&eventTitles.has(el.textContent))){
   const event=document.createElement('div');event.className='region-story-event';heading.before(event);
   const title=document.createElement('h3');title.textContent=heading.textContent;heading.replaceWith(title);event.append(title);
@@ -11557,7 +11656,7 @@ function fourQuest(){
 function fourResult(){
  const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],result=fourResults[id];
  const endingImage=questEndingImage(id,result.endingAlt);
- const progress=gardenAdvancedIds.includes(id)?'':`<p>${festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`;
+ const progress=gardenAdvancedIds.includes(id)?'':`<p>${state.fourFestivalSeen?'祭りを見届けたあとも、この土地の人たちを手伝いました。':festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`;
  app.innerHTML=questResultLayout({title:`${q.title}：達成`,art:`${endingImage}`,body:`${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<button id="four-back" class="primary">${fourRegions[q.region].name}へ戻る</button>`});
  app.querySelector('#four-back').onclick=()=>show(q.region);
 }
@@ -13607,6 +13706,9 @@ function render(){
  if(definition)app.dataset.activeQuest=definition.id;
  else delete app.dataset.activeQuest;
  renderView();
+ const ending=app.querySelector('[data-quest-result]');
+ if(ending)mountQuestCelebration(ending,ending.dataset.questResult);
+ if(state?.completionCeremony==='pending'&&app.querySelector('.regional-hub')&&!document.querySelector('dialog[open]'))openCompletionCeremony();
  if(state&&state.place!==animatedPlace&&!app.querySelector('#lesson-load-status')){
   animatedPlace=state.place;
   app.firstElementChild?.classList.add('scene-arrival');

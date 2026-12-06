@@ -3,6 +3,14 @@ import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestC
 import {storyQuestAreas} from './story-quest-areas.js';
 import {progressValue} from './progress-value.js';
 
+export function completionMemento(collection, congratulations) {
+  return `<section class="completion-certificate" aria-labelledby="completion-certificate-heading">
+    <h3 id="completion-certificate-heading">全依頼達成の証</h3>
+    <p>あなたは仲間とともに16の土地を巡り、すべての依頼を達成しました。</p>
+    <p>達成した依頼 ${progressValue(collection.done, collection.total, '件（100%）')}</p>
+  </section><h3>仲間からのお祝い</h3>${congratulations}`;
+}
+
 export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor, collection, congratulations}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board adventure-record';
@@ -17,13 +25,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     <p class="record-milestone"></p>
     ${congratulations?`<details class="completion-memento">
       <summary>全依頼達成の記念</summary>
-      <section class="completion-certificate" aria-labelledby="completion-certificate-heading">
-       <h3 id="completion-certificate-heading">全依頼達成の証</h3>
-       <p>あなたは仲間とともに16の土地を巡り、すべての依頼を達成しました。</p>
-       <p>達成した依頼 ${progressValue(collection.done, collection.total, '件（100%）')}</p>
-      </section>
-      <h3>仲間からのお祝い</h3>
-      ${congratulations}
+      ${completionMemento(collection, congratulations)}
     </details>`:''}
     <section aria-labelledby="record-recent-heading">
       <h3 id="record-recent-heading">最近達成した依頼</h3>
@@ -98,7 +100,8 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
       for (const [area, name] of Object.entries(curriculumAreas)) {
         const {topic, outcome} = progress[area];
         const {done,total}=quests[area];
-        const row = `<li><h4>${name}</h4>
+        const mastered = topic.total>0&&outcome.total>0&&topic.done===topic.total&&outcome.done===outcome.total;
+        const row = `<li><h4>${name}</h4>${mastered?'<p class="record-area-complete">✓ 分野の学びをすべて達成</p>':''}
           <p class="record-area-quests">達成した依頼 <strong>${progressValue(done, total)}</strong></p>
           <progress max="${total}" value="${done}" aria-label="${name}の達成した依頼"></progress>
           <details><summary>CS2023の項目別の達成数</summary>
@@ -121,9 +124,10 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
   retry.onclick = loadProgress;
   dialog.addEventListener('close', () => {
     dialog.remove();
-    opener.focus();
+    opener?.focus();
   }, {once: true});
   container.append(dialog);
   showAdventureModal(dialog);
   loadProgress();
+  return dialog;
 }
