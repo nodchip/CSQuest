@@ -39,7 +39,7 @@ async (page, capture = async () => {}) => {
      const briefing=visual.querySelector('.lab-briefing');
      return {left:rect(visual).left,right:rect(controls).left,first:rect(action[0]).bottom,
       primary:action.filter(button=>button.matches('.primary, [id$="-check"]')).map(button=>rect(button).bottom),
-      scroll:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+      scroll:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth),
       contextScroll:visual.scrollHeight-visual.clientHeight,
       question:question&&{text:question.textContent,bottom:rect(question).bottom,briefingTop:briefing&&rect(briefing).top},
       progress:visual.querySelector('progress').max};
