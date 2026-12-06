@@ -34,7 +34,10 @@ async page=>{
    const quest=p.getByRole('button',{name:/二人で共有する数を一件ずつ増やす/});
    const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
    const play=async actions=>{for(const action of actions)await act(action);};
-   const check=()=>p.locator('#new-check').click();
+   const check=async()=>{
+    await p.locator('#new-check').click();
+    await p.locator('#new-next').click();
+   };
    const lost=['A:read','B:read','A:write','B:write'];
    await resume();await open();await quest.click();
    await p.locator('[data-experiment-action="A:read"]').waitFor();

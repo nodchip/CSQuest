@@ -53,7 +53,7 @@ async page=>{
     await p.locator('#workshop-starting-tools-trial').click();
     if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
    };
-   const report=p.locator('#workshop-starting-tools-trial-results');
+   const report=p.locator('.task-columns');
    const mustShow=async phrase=>{
     if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
    };
