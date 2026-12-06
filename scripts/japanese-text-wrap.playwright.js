@@ -37,14 +37,14 @@ async (page, capture = async () => {}) => {
     for(const item of node.querySelectorAll(items)){
      if(!visible(item))continue;
      labels.push(item.textContent.trim().replace(/\s*・$/u,''));
-    if(item.classList.contains('quest-board-meta-group')){
-     const singleLine=item.cloneNode(true);
-     Object.assign(singleLine.style,{position:'absolute',visibility:'hidden',inlineSize:'max-content',maxInlineSize:'none',whiteSpace:'nowrap'});
-     item.parentElement.append(singleLine);
-     const fits=singleLine.getBoundingClientRect().width<=item.parentElement.clientWidth;
-     singleLine.remove();
-     if(!fits)continue;
-    }
+     if(item.classList.contains('quest-board-meta-group')){
+      const singleLine=item.cloneNode(true);
+      Object.assign(singleLine.style,{position:'absolute',visibility:'hidden',inlineSize:'max-content',maxInlineSize:'none',whiteSpace:'nowrap'});
+      item.parentElement.append(singleLine);
+      const fits=singleLine.getBoundingClientRect().width<=item.parentElement.clientWidth;
+      singleLine.remove();
+      if(!fits)continue;
+     }
      for(const child of item.childNodes){
       if(child.nodeType===Node.TEXT_NODE&&child.data.trim())checkText(child,0,child.data.length);
      }
