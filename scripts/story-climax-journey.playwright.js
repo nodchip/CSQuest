@@ -1237,7 +1237,15 @@ async page=>{
   const steps=await p.evaluate(async()=>(await import('./src/story-climax.js')).climaxSteps);
   for(let i=0;i<steps.length;i++){
    await click(`[data-climax-action="${steps[i].answer}"]`);
-   if(i===steps.length-1||steps[i+1].quest!==steps[i].quest)await click('#climax-continue');
+   if(i===steps.length-1||steps[i+1].quest!==steps[i].quest){
+    if(steps[i].quest===1){
+     await p.locator('#success-dialog[open]').waitFor();
+     await p.keyboard.press('Escape');
+     await p.locator('#success-dialog[open]').waitFor({state:'hidden'});
+     await click('#open-result');
+    }
+    await click('#climax-continue');
+   }
   }
   if(!(await p.locator('.scene').innerText()).includes('各地のお手伝いを二つずつ終えると、祭りの知らせが届きます。'))throw Error('新しい旅先を選ぶ前に祭りの準備の説明が表示されません');
   await click('#climax-finish');

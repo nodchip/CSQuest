@@ -1427,7 +1427,7 @@ function travelJournal(region,entry,readyQuests){
   milestone.onclick=openGathering;
  }else if(plan.milestone==='festival'){
   milestone.textContent='四つの土地の祭りを見る';
-  milestone.onclick=()=>{state.fourFestivalSeen=true;state.fourFestivalFrom=fourRegionIds.includes(region)?region:'garden';show('four-festival');};
+  milestone.onclick=()=>openFourFestival(fourRegionIds.includes(region)?region:'garden');
  }
  milestone.hidden=!plan.milestone;
 
@@ -1673,7 +1673,7 @@ document.addEventListener('keydown',event=>{
  button.click();
  if(button.isConnected&&event.key!=='Enter')button.focus({preventScroll:true});
 });
-function questResultLayout({title,body,art='',className=''}) {
+function questResultLayout({title,body,art='',className='',storyAction=false}) {
  const definition=questAtView(state?.place,state);
  let shortcuts='';
  if(definition&&definition.id!=='world-finale'){
@@ -1681,8 +1681,8 @@ function questResultLayout({title,body,art='',className=''}) {
   const next=nextRegionalQuest(definition);
   const ready=worldRegionProgress(state.completed)[region]===2;
   if(next){
-   body=body.replaceAll(' class="primary"','');
-   shortcuts+=`<button class="primary" data-result-next="${next}">次の依頼へ進む<span>${questCatalogTitle(next)}</span></button>`;
+   if(!storyAction)body=body.replaceAll(' class="primary"','');
+   shortcuts+=`<button${storyAction?'':' class="primary"'} data-result-next="${next}">次の依頼へ進む<span>${questCatalogTitle(next)}</span></button>`;
   }
   if(ready){
    if(body.includes('id="travel"'))body=body.replace('旅先を選ぶ</button>','地図を開く</button>');
@@ -4492,7 +4492,7 @@ function fourRegion(region){
  }
  bindNewButtons();app.querySelectorAll('[data-four-quest]').forEach(b=>b.onclick=()=>{state.fourActive=b.dataset.fourQuest;state.fourDrafts??={};state.fourSelections??={};state.fourDrafts[state.fourActive]??=[];state.fourSelections[state.fourActive]??=[];show('four-quest');});
  app.querySelector('#travel').onclick=()=>show('travel');
- app.querySelector('#four-festival')?.addEventListener('click',()=>{state.fourFestivalSeen=true;state.fourFestivalFrom=region;show('four-festival');});
+ app.querySelector('#four-festival')?.addEventListener('click',()=>openFourFestival(region));
  setupMidQuestNavigation(region);
 }
 function transactionLab(kind){
@@ -11756,9 +11756,18 @@ function fourQuest(){
 function fourResult(){
  const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],result=fourResults[id];
  const endingImage=questEndingImage(id,result.endingAlt);
- const progress=gardenAdvancedIds.includes(id)?'':`<p>${state.fourFestivalSeen?'祭りを見届けたあとも、この土地の人たちを手伝いました。':festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`;
- app.innerHTML=questResultLayout({title:`${q.title}：達成`,art:`${endingImage}`,body:`${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<button id="four-back" class="primary">${fourRegions[q.region].name}へ戻る</button>`});
+ const festivalPending=!state.fourFestivalSeen&&festivalReady(state.completed);
+ const progress=festivalPending?'<p>四つの土地の準備がそろいました。お祝いの広場で、みんなが待っています。</p>':
+  gardenAdvancedIds.includes(id)?'':`<p>${state.fourFestivalSeen?'祭りを見届けたあとも、この土地の人たちを手伝いました。':festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`;
+ const festivalButton=festivalPending?'<button id="four-result-festival" class="primary">四つの土地の祭りを見る</button>':'';
+ app.innerHTML=questResultLayout({title:`${q.title}：達成`,art:endingImage,storyAction:festivalPending,body:`${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<div class="actions">${festivalButton}<button id="four-back"${festivalPending?'':' class="primary"'}>${fourRegions[q.region].name}へ戻る</button></div>`});
+ app.querySelector('#four-result-festival')?.addEventListener('click',()=>openFourFestival(q.region));
  app.querySelector('#four-back').onclick=()=>show(q.region);
+}
+function openFourFestival(region){
+ state.fourFestivalSeen=true;
+ state.fourFestivalFrom=region;
+ show('four-festival');
 }
 function fourFestival(){
  app.innerHTML=questResultLayout({title:'四つの土地の小さな祭り',className:'four-festival-story',
@@ -13762,6 +13771,12 @@ function worldFinale(){
  const nextStep=climaxSteps[history.length+1],lastInQuest=nextStep?.quest!==quest;
  let reviewing=false;
  const heading=['','手紙の道筋をたどる','中継所から手紙を運ぶ','手紙を本人に届ける'][quest];
+ const milestone=[
+  null,
+  ['yuno','古い札で森に送られたのね。手紙を丘へ戻せば、今度は水辺の村へ運べるわ。'],
+  ['haru','手紙を運べたよ。メイにも荷車を渡せた。あとは水辺の村で、受け取る人を確かめよう。'],
+  ['lira','無事を知らせる手紙が、やっと家族に届いたのね。一緒に返事を聞きに行きましょう。'],
+ ][quest];
  const lesson=['','時刻つきの記録を使うと、出来事の順序をたどれます。通信でも、途中の場所が次の送り先を決めて情報を届けます。','二人が同じ道具を使うときは、使う順番を調整し、使い終えてから次の人に渡します。コンピュータでも仕事の順番と共有する資源の管理が必要です。','本人が希望する伝え方を尋ねることと、本人かどうか確かめることは別の役目です。事前に共有した秘密を人目に触れずに確かめ、両方を大切にします。'][quest];
  const mapChoice=history.length===3||history.length===4;
  const mapAction=(id,label)=>mapChoice&&step.choices.some(([choice])=>choice===id)?`role="button" tabindex="0" class="climax-map-choice" data-climax-action="${id}" aria-label="${label}を選ぶ"`:'';
@@ -13785,7 +13800,7 @@ function worldFinale(){
    body:taskColumnsMarkup(`${history.length===0?`<div class="climax-plaza">${plaza}</div>`:''}${situation}`,
     `<p id="new-prompt">${step.prompt}</p>${options}<div class="actions task-secondary">${footer}</div><p id="climax-status" role="status" tabindex="-1"></p>${taskReviewMarkup(lastInQuest)}
     <details><summary>手がかりを聞く</summary><p>${step.hint}</p></details>`),
-   after:questSuccessDialog({headingId:'climax-success-title',title:heading,lesson,body:`${dialogue('nono','やったね！ みんなと一緒に、次へつなごう！')}<button id="climax-continue" class="primary">続きを見る</button>`})});
+   after:questSuccessDialog({headingId:'climax-success-title',title:heading,lesson,body:`${dialogue(...milestone)}<button id="climax-continue" class="primary">続きを見る</button>`})});
  }
  app.querySelectorAll('[data-climax-action]').forEach(button=>button.onclick=()=>{
   if(reviewing)return;
@@ -13803,7 +13818,6 @@ function worldFinale(){
    recordQuestProgress('world-finale',{storyClimaxHistory:result.history},false);
    if(lastInQuest){
     const dialog=app.querySelector('#success-dialog');
-    dialog.addEventListener('cancel',event=>event.preventDefault());
     showAdventureModal(dialog);
     app.querySelector('#climax-continue').onclick=()=>{dialog.close();continueStory();};
    }else continueStory();
