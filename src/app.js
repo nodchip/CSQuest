@@ -209,6 +209,7 @@ import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
 import {combinationPairs,replayHerbCombinations,advanceHerbCombinations,herbCombinationReason} from './endgame-herb-combinations.js';
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias,samplingBiasReason} from './endgame-sampling-bias.js';
 import {createQuestCatalog,curriculumAreas,curriculumProgress,loadQuestCurriculum,openQuestBoard,questSearchWords,matchesQuestWords} from './quest-board.js';
+import {storyQuestAreas} from './story-quest-areas.js';
 import {playSound, prepareSound} from './adventure-sound.js';
 import {adventureSaveKey,renderTitle} from './adventure-title.js';
 import {applySettings,mountSettings,settings} from './adventure-settings.js';
@@ -1183,7 +1184,11 @@ app.addEventListener('adventure-modal-open',event=>{
   }
  };
  finish.parentElement.append(button);
-
+ if(settings.tempo==='quick'){
+  finish.classList.remove('primary');
+  button.classList.add('primary');
+  button.focus({preventScroll:true});
+ }
 });
 function showAdventureRecord(opener){
  const discovered=new Set(availableTravelPlaces(state).map(place=>place.id));
@@ -2286,23 +2291,34 @@ function setupMidQuestNavigation(region){
  const completed=completedQuestIds(state);
  const recommended=new Set(storyQuests.filter(id=>!completed.has(id)));
  let groupPage=0;
- let query='',onlyRemaining=false;
+ let query='',onlyRemaining=false,area='',questAreas;
  let hiddenSiblings=[];
- const filterMarkup=`<div class="region-quest-filters"><label>分類・依頼名を検索<input type="search" id="region-quest-search" autocomplete="off"></label><label><input type="checkbox" id="region-quest-remaining"> 未達成のみ表示</label></div><p class="region-quest-count" role="status"></p>`;
- const matchingQuest=(group,id,words)=>matchesQuestWords(`${group.title} ${questCatalogTitle(id)}`,words);
+ const filterMarkup=`<div class="region-quest-filters"><label>分類・依頼名を検索<input type="search" id="region-quest-search" autocomplete="off"></label><label>CS2023 の分野<select id="region-quest-area" disabled><option value="">すべての分野</option>${Object.entries(curriculumAreas).map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label><label><input type="checkbox" id="region-quest-remaining"> 未達成のみ表示</label></div><p class="region-quest-count" role="status"></p>`;
+ const matchingQuest=(group,id,words)=>(!area||questAreas?.get(id)?.has(area)||storyQuestAreas[id]?.includes(area))&&matchesQuestWords(`${group.title} ${questCatalogTitle(id)}`,words);
  function bindMenuFilters(update){
   const search=panel.querySelector('#region-quest-search'),remainingInput=panel.querySelector('#region-quest-remaining');
+  const areaSelect=panel.querySelector('#region-quest-area');
   search.value=query;
   remainingInput.checked=onlyRemaining;
+  areaSelect.value=area;
+  areaSelect.disabled=!questAreas;
+  if(!questAreas)loadQuestCurriculum().then(({byQuest})=>{
+   questAreas=byQuest;
+   if(areaSelect.isConnected)areaSelect.disabled=false;
+  }).catch(()=>{
+   if(areaSelect.isConnected)areaSelect.options[0].textContent='分野を読み込めませんでした';
+  });
   const refresh=()=>{
    query=search.value;
    onlyRemaining=remainingInput.checked;
+   area=areaSelect.value;
    groupPage=0;
    update();
   };
   search.oninput=event=>{if(!event.isComposing)refresh();};
   search.oncompositionend=refresh;
   remainingInput.onchange=refresh;
+  areaSelect.onchange=refresh;
   update();
  }
  function closeMenu(){
@@ -2330,7 +2346,7 @@ function setupMidQuestNavigation(region){
    const renderGroups=()=>{
     const words=questSearchWords(query);
     const matches=visibleGroups.filter(g=>g.available.some(id=>(!onlyRemaining||!completed.has(id))&&matchingQuest(g,id,words))
-     ||!onlyRemaining&&g.complete&&matchesQuestWords(g.title,words));
+     ||!area&&!onlyRemaining&&g.complete&&matchesQuestWords(g.title,words));
     if(matches.length&&groupPage*pageSize>=matches.length)groupPage=0;
     list.replaceChildren();
     count.textContent=matches.length?`${matches.length}分類`:'条件に合う依頼はありません。';
@@ -2430,7 +2446,7 @@ function setupMidQuestNavigation(region){
     if(practice){
      practice.hidden=!extras;
      practice.querySelector('summary').textContent=`ほかの依頼（${extras}件）`;
-     if(words.length||!featuredCount)practice.open=true;
+     if(words.length||area||!featuredCount)practice.open=true;
     }
     panel.querySelector('.region-quest-count').textContent=matches?`${matches}件`:'条件に合う依頼はありません。';
    });
@@ -13092,15 +13108,18 @@ function taskColumnsMarkup(visual,controls,controlsClass=''){
 }
 
 function bindQuestKeys(panel){
+ const experimentSelector='[data-experiment-action]:not([aria-disabled="true"])';
  const choiceSelector='[data-new-choice], [data-four-choice], [data-group-choice]';
- const choices=[...panel.querySelectorAll(choiceSelector)].slice(0,9);
- const advance='#new-next, #new-check, #four-check, #open-result';
+ const choices=[...panel.querySelectorAll(choiceSelector)].filter(choice=>!choice.closest('[hidden]')).slice(0,9);
+ const experimentActions=choices.length===0;
+ if(experimentActions)choices.push(...[...panel.querySelectorAll(experimentSelector)].slice(0,9));
+ const advance='#new-next, #new-check, #four-check, #open-result, #experiment-confirm-open, [data-experiment-action="run"]';
  choices.forEach((choice,index)=>choice.setAttribute('aria-keyshortcuts',String(index+1)));
  panel.querySelectorAll(advance).forEach(button=>button.setAttribute('aria-keyshortcuts','Enter'));
- if(choices.length>1){
+ if(choices.length){
   const guide=document.createElement('p');
   guide.className='quest-keys-note';
-  guide.textContent=`キー操作：1〜${choices.length}で選択、Enterで進む`;
+  guide.textContent=`キー操作：${choices.length===1?'1':`1〜${choices.length}`}で${experimentActions?'操作':'選択'}、Enterで${experimentActions?'試す・次へ':'進む'}`;
   panel.querySelector('.task-secondary').before(guide);
  }
  panel.onkeydown=event=>{
@@ -13108,16 +13127,18 @@ function bindQuestKeys(panel){
   if(event.defaultPrevented||event.repeat||event.isComposing||event.keyCode===229||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey
    ||document.querySelector('dialog[open]')||target.isContentEditable
    ||target.closest('textarea, select, input:not([data-group-choice]), [role="textbox"]'))return;
-  const isChoice=target.matches(choiceSelector);
+  const isChoice=target.matches(choiceSelector)||experimentActions&&target.matches(experimentSelector);
   let button;
   if(/^[1-9]$/.test(event.key)){
    if(target.closest('button, a, summary')&&!isChoice)return;
    button=choices[Number(event.key)-1];
   }else if(event.key==='Enter'){
-   if(target.closest('button, a, summary')&&!isChoice)return;
-   button=[...panel.querySelectorAll(advance)].find(control=>!control.closest('[hidden]')&&!control.disabled);
+   if(target.closest('button, a, summary')&&(!isChoice||experimentActions))return;
+   const available=control=>!control.closest('[hidden]')&&!control.disabled&&control.getClientRects().length>0;
+   button=[...panel.querySelectorAll('#open-result, #new-next, #new-check, #four-check')].find(available)
+    ??[...panel.querySelectorAll('#experiment-confirm-open, [data-experiment-action="run"]')].find(available);
   }
-  if(!button||button.disabled||button.closest('[hidden]'))return;
+  if(!button||button.disabled||button.getAttribute('aria-disabled')==='true'||button.closest('[hidden]')||!button.getClientRects().length)return;
   event.preventDefault();
   button.click();
   if(event.key!=='Enter'&&button.isConnected)button.focus({preventScroll:true});
@@ -13470,6 +13491,17 @@ function newQuest(completedVisual){
    return;
   }
   const reason=scenario.reason??(experiment?experimentReviewReason(experiment):trialReviewReason(scenario,trialLinesForReview,choiceLabels));
+  if(settings.tempo==='quick'&&draft.length+1<q.scenarios.length){
+   advance(answer);
+   if(reason){
+    const previous=document.createElement('details');
+    const summary=document.createElement('summary'),explanation=document.createElement('p');
+    summary.textContent='前の場面の理由を読む';explanation.textContent=reason;
+    previous.append(summary,explanation);
+    app.querySelector('.task-secondary')?.before(previous);
+   }
+   return;
+  }
   reviewing=true;
   status.textContent='';
   app.querySelector('#new-check').parentElement.hidden=true;

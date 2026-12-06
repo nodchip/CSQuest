@@ -691,9 +691,11 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
 }
 .region-quests-heading, .travel-journal h2 { margin-block: 0 .35rem; }
 .region-quest-filters,.region-quest-pages { display:flex; flex-wrap:wrap; align-items:end; gap:.45rem .8rem; }
-.region-quest-filters label,.region-quest-pages label { margin:0; }
+.region-quest-filters label,.region-quest-pages label { margin:0; min-inline-size:0; }
 .region-quest-filters label:has(input[type=search]) { flex:1 1 16rem; }
+.region-quest-filters label:has(select) { flex:0 1 15rem; }
 .region-quest-filters input[type=search] { display:block; inline-size:100%; min-block-size:44px; font:inherit; padding:.3rem .5rem; }
+.region-quest-filters select { display:block; min-block-size:44px; max-inline-size:100%; }
 .region-quest-filters label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.45rem; min-block-size:44px; }
 .region-quest-count { margin-block:.4rem; }
 .region-quest-pages { margin-block:.5rem; }

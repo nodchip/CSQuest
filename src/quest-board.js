@@ -179,7 +179,16 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   const statusGroup = find('.quest-board-status');
   const statusOptions = [...statusGroup.querySelectorAll('input')];
   const showAll = find('#quest-board-show-all');
-  find('#quest-board-progress').onclick=event=>onProgress(event.currentTarget);
+  let record;
+  find('#quest-board-progress').onclick=event=>{
+    const button=event.currentTarget;
+    dialog.close();
+    record=onProgress(button);
+    record?.addEventListener('close',()=>{
+      record=null;
+      if(dialog.isConnected){showAdventureModal(dialog);button.focus();}
+    },{once:true});
+  };
 
   const context = { byQuest: new Map(), completed, discovered };
   let page = 0;
@@ -268,6 +277,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   next.onclick = () => { page++; update(); if (next.disabled) count.focus(); };
   count.tabIndex = -1;
   dialog.addEventListener('close', () => {
+    if(record)return;
     dialog.remove();
     if (opener.isConnected) opener.focus();
   });

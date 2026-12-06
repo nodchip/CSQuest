@@ -3,10 +3,10 @@ import {playSound, prepareSound, setSoundEnabled} from './adventure-sound.js';
 
 const settingsKey='csquest-workshop-preview-settings-v1';
 let settingsProtected=false;
-export let settings={size:'normal',contrast:'normal',motion:'system',sound:true};
+export let settings={size:'normal',contrast:'normal',motion:'system',sound:true,tempo:'standard'};
 try{
   const raw=localStorage.getItem(settingsKey);
-  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large','extra-large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on',sound:value.sound!==false};}
+  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large','extra-large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on',sound:value.sound!==false,tempo:value.tempo==='quick'?'quick':'standard'};}
 }catch{settingsProtected=true;}
 export function applySettings(){
  const root=document.documentElement;
@@ -28,15 +28,16 @@ function openSettings(){
    <label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option><option value="extra-large">さらに大きく</option></select></label>
    <label>コントラスト <select id="contrast"><option value="normal">標準</option><option value="high">強め</option></select></label>
    <label>画面の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label>
+   <label>進行テンポ <select id="tempo"><option value="standard">標準</option><option value="quick">てきぱき</option></select></label>
   </div>
   <p role="status">${settingsProtected?'設定を保存できません。':''}</p>
   <section class="settings-record" aria-labelledby="settings-record-heading"><h2 id="settings-record-heading">冒険の記録</h2><p role="status"></p></section>
   <form method="dialog"><button class="primary">設定を閉じる</button></form>`;
  const sound=dialog.querySelector('#settings-sound'),size=dialog.querySelector('#size');
- const contrast=dialog.querySelector('#contrast'),motion=dialog.querySelector('#motion');
- sound.checked=settings.sound;size.value=settings.size;contrast.value=settings.contrast;motion.value=settings.motion;
+ const contrast=dialog.querySelector('#contrast'),motion=dialog.querySelector('#motion'),tempo=dialog.querySelector('#tempo');
+ sound.checked=settings.sound;size.value=settings.size;contrast.value=settings.contrast;motion.value=settings.motion;tempo.value=settings.tempo;
  dialog.addEventListener('change',event=>{
-  settings={...settings,sound:sound.checked,size:size.value,contrast:contrast.value,motion:motion.value};
+  settings={...settings,sound:sound.checked,size:size.value,contrast:contrast.value,motion:motion.value,tempo:tempo.value};
   saveSettings();
   dialog.querySelector('[role=status]').textContent=settingsProtected?'設定を保存できません。':'';
   if(event.target===sound&&sound.checked)prepareSound()?.then(()=>playSound('select'));
