@@ -76,6 +76,13 @@ async (page, capture=async()=>{}, viewport={width:1280,height:800})=>{
   await area.selectOption('');
   if(await count.innerText()===filtered)throw Error('region area filter did not change the available groups');
   await capture(p,'regional-filter',viewport);
+  const search=p.locator('#region-quest-search');
+  await search.fill('巻物');
+  await p.locator('#windmill-menu-back').click();
+  await p.locator('#workshop-open-quests').click();
+  if(await search.inputValue()!=='巻物'||!await p.locator('#region-quest-remaining').isChecked()){
+   throw Error('returning to the region lost the search');
+  }
   stage='single dialog';
   await p.locator('#windmill-menu-back').click();
   await p.locator('.regional-dashboard .open-quest-board').click();

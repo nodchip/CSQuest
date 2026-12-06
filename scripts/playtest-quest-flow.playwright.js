@@ -83,6 +83,7 @@ async page=>{
    await click('.open-quest-board');
    await p.locator('#quest-board-name').fill('ノノへのお願いを並べる');
    await p.locator('#quest-board-completed').check();
+   await p.locator('#quest-board-area:not([disabled])').selectOption('SDF');
    const row=p.locator('#quest-board-results .quest-board-row').filter({hasText:'ノノへのお願いを並べる'});
    await row.locator('strong').click();
    await p.locator('#quest-board-heading').waitFor({state:'hidden'});
@@ -92,6 +93,21 @@ async page=>{
    await click('#windmill-menu-back');
    if(await p.locator('.windmill-quest-menu').isVisible())await click('#windmill-menu-back');
    await click('.open-quest-board');
+   const savedArea=p.locator('#quest-board-area:not([disabled])');
+   if(await savedArea.inputValue()!=='SDF'||await p.locator('#quest-board-name').inputValue()!=='ノノへのお願いを並べる'){
+    throw Error('the board forgot its search after opening a quest');
+   }
+   await click('#quest-board-progress');
+   const record=p.locator('.adventure-record[open]');
+   await record.waitFor();
+   if(!await record.evaluate(dialog=>document.activeElement.id==='adventure-record-heading'&&dialog.scrollTop===0)){
+    throw Error('the learning record did not begin at its heading');
+   }
+   await click('.learning-notes > summary');
+   await p.locator('#learning-notes-area:not([disabled])').selectOption('SDF');
+   await p.locator('.learning-notes-list').getByText('ノノへのお願いを並べる').waitFor();
+   await p.keyboard.press('Escape');
+   await p.locator('.adventure-board[open] #quest-board-name').waitFor();
    await p.locator('#quest-board-name').fill('木立');
    const keyboardRow=p.locator('#quest-board-results .quest-board-row').filter({hasText:'木立'}).first();
    await keyboardRow.focus();

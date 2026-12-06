@@ -1,4 +1,5 @@
 import {showAdventureModal} from './adventure-modal.js';
+import {storyQuestAreas} from './story-quest-areas.js';
 export const curriculumAreas = {
   AI: '人工知能', AL: 'アルゴリズムの基礎', AR: 'アーキテクチャと構成',
   DM: 'データ管理', FPL: 'プログラミング言語の基礎', GIT: 'グラフィックスと対話技術',
@@ -109,6 +110,14 @@ export function searchQuestCatalog(entries, { query = '', area = '', statuses = 
 
 let areaRequest;
 let questAreaRequest;
+export function playableQuestAreas(byQuest) {
+  const playable = new Map(byQuest);
+  for (const [id, areas] of Object.entries(storyQuestAreas)) {
+    playable.set(id, new Set([...(byQuest.get(id) ?? []), ...areas]));
+  }
+  return playable;
+}
+
 export function loadQuestAreas() {
   questAreaRequest ??= fetch('./quest-area-index.json')
     .then(async response => {
@@ -117,6 +126,7 @@ export function loadQuestAreas() {
       const index = await response.json();
       return new Map(Object.entries(index).map(([id, areas]) => [id, new Set(areas)]));
     })
+    .then(playableQuestAreas)
     .catch(error => { questAreaRequest = undefined; throw error; });
   return questAreaRequest;
 }
@@ -132,7 +142,7 @@ export function loadQuestCurriculum() {
   return areaRequest;
 }
 
-export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose, onProgress, allComplete = false }) {
+export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose, onProgress, allComplete = false, view = {} }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board';
   dialog.setAttribute('aria-labelledby', 'quest-board-heading');
@@ -191,12 +201,16 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   };
 
   const context = { byQuest: new Map(), completed, discovered };
-  let page = 0;
-  let filters = { statuses: ['ready'] };
+  let page = view.page ?? 0;
+  let filters = view.filters ?? { statuses: ['ready'] };
   const pageSize = 10;
+  query.value = filters.query ?? '';
+  for (const option of statusOptions) option.checked = filters.statuses.includes(option.value);
 
   function update() {
     const matches = searchQuestCatalog(entries, filters, context);
+    page = Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1));
+    view.page = page;
     const first = page * pageSize;
     const celebrate = allComplete && filters.statuses.includes('ready') && !filters.statuses.includes('completed');
     count.textContent = matches.length
@@ -254,7 +268,8 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   }
 
   function applyFilters() {
-    filters = { query: query.value, area: area.value, statuses: statusOptions.filter(option => option.checked).map(option => option.value) };
+    filters = { query: query.value, area: area.disabled ? filters.area : area.value, statuses: statusOptions.filter(option => option.checked).map(option => option.value) };
+    view.filters = filters;
     page = 0;
     update();
   }
@@ -283,16 +298,23 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   });
 
   container.append(dialog);
-  update();
+  if (filters.area) {
+    navigation.hidden = true;
+    count.textContent = '分野を読み込んでいます……';
+  }
+  else update();
   showAdventureModal(dialog);
   loadQuestAreas().then(byQuest => {
     if (!dialog.isConnected) return;
     context.byQuest = byQuest;
     for (const [id, label] of Object.entries(curriculumAreas)) area.add(new Option(label, id));
+    area.value = filters.area ?? '';
     area.disabled = false;
     update();
   }).catch(() => {
-    if (dialog.isConnected) load.textContent = '分野を読み込めません。名前や地域、依頼の状態で探せます。';
+    if (!dialog.isConnected) return;
+    filters = {...filters, area:''};
+    update();
+    load.textContent = '分野を読み込めません。名前や地域、依頼の状態で探せます。';
   });
 }
-

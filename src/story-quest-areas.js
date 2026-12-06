@@ -2,6 +2,7 @@
 // The audited topic and example outcome counts still use curriculum-verification.csv.
 export const storyQuestAreas = {
   'workshop-opening': ['SDF'],
+  'workshop-steps': ['SDF'],
   forest: ['SDF'],
   branch: ['SDF'],
   loop: ['SDF'],

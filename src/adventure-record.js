@@ -1,6 +1,5 @@
 import {showAdventureModal} from './adventure-modal.js';
-import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestCurriculum} from './quest-board.js';
-import {storyQuestAreas} from './story-quest-areas.js';
+import {curriculumAreas, curriculumProgress, curriculumQuestProgress, loadQuestCurriculum, playableQuestAreas} from './quest-board.js';
 import {progressValue} from './progress-value.js';
 
 export function completionMemento(collection, congratulations) {
@@ -16,7 +15,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
   dialog.className = 'adventure-board adventure-record';
   dialog.setAttribute('aria-labelledby', 'adventure-record-heading');
   dialog.innerHTML = `
-    <h2 id="adventure-record-heading">冒険と学びの記録</h2>
+    <h2 id="adventure-record-heading" tabindex="-1" autofocus>冒険と学びの記録</h2>
     <dl class="record-totals">
       <div><dt>訪ねた土地</dt><dd><span class="metric-value">${visited.length}か所</span></dd></div>
       <div><dt>本編の仲間</dt><dd>${progressValue(allies, storyTotal, '人')}</dd></div>
@@ -54,7 +53,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
       <summary>冒険の足跡</summary>
       <ul class="footprints"></ul>
     </details>
-    <form method="dialog"><button autofocus>記録を閉じる</button></form>`;
+    <form method="dialog"><button>記録を閉じる</button></form>`;
   for (const title of recent) {
     const item = document.createElement('li');
     item.textContent = title;
@@ -91,11 +90,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     loadQuestCurriculum().then(({items,byQuest}) => {
       if (!dialog.isConnected) return;
       const progress = curriculumProgress(items, completed);
-      const playable = new Map(byQuest);
-      for (const [id, areas] of Object.entries(storyQuestAreas)) {
-        playable.set(id, new Set([...(playable.get(id) ?? []), ...areas]));
-      }
-      const quests = curriculumQuestProgress(playable, completed);
+      const quests = curriculumQuestProgress(playableQuestAreas(byQuest), completed);
       const started = [], waiting = [];
       for (const [area, name] of Object.entries(curriculumAreas)) {
         const {topic, outcome} = progress[area];

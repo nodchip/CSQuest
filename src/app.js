@@ -208,8 +208,7 @@ import {lampStates,truthForLampNegation,replayLampNegation,advanceLampNegation} 
 import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
 import {combinationPairs,replayHerbCombinations,advanceHerbCombinations,herbCombinationReason} from './endgame-herb-combinations.js';
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias,samplingBiasReason} from './endgame-sampling-bias.js';
-import {createQuestCatalog,curriculumAreas,curriculumProgress,loadQuestCurriculum,openQuestBoard,questSearchWords,matchesQuestWords} from './quest-board.js';
-import {storyQuestAreas} from './story-quest-areas.js';
+import {createQuestCatalog,curriculumAreas,curriculumProgress,loadQuestAreas,loadQuestCurriculum,openQuestBoard,questSearchWords,matchesQuestWords} from './quest-board.js';
 import {playSound, prepareSound} from './adventure-sound.js';
 import {adventureSaveKey,renderTitle} from './adventure-title.js';
 import {applySettings,mountSettings,settings} from './adventure-settings.js';
@@ -1316,6 +1315,12 @@ function openCompletionCeremony(opener){
  state.completionCeremony='seen';persist();
  showAdventureModal(dialog);
 }
+const questSearchViews=new WeakMap();
+function questSearchView(key){
+ let views=questSearchViews.get(state);
+ if(!views)questSearchViews.set(state,views={});
+ return views[key]??={};
+}
 function questBoardButton(){
  const button=document.createElement('button');
  button.type='button';
@@ -1332,7 +1337,7 @@ function questBoardButton(){
   for(const id of standalone)ready.add(id);
   const entries=createQuestCatalog([travelPlaces.find(place=>place.id==='workshop'),...travelPlaces.filter(place=>place.id!=='workshop')],allQuestGroups(state,true),questCatalogTitle,ready);
   openQuestBoard(app,{
-   opener:button,entries,
+   opener:button,entries,view:questSearchView('board'),
    completed:completedQuestIds(state),allComplete:questCollectionProgress(state).complete,
    discovered,
    onProgress:showAdventureRecord,
@@ -1930,7 +1935,7 @@ function travel(){
   <h1>地図</h1>
   <div class="travel-layout">
    <div class="travel-overview">
-    <div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div>${expanded?'<button id="travel-island-shortcut" aria-controls="travel-window">島を見る</button>':''}<button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div>
+    <div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div><button id="travel-list-shortcut" aria-controls="travel-list">土地一覧</button>${expanded?'<button id="travel-island-shortcut" aria-controls="travel-window">島を見る</button>':''}<button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div>
     <div class="travel-frame${expanded?' is-expanded':''}">
      <div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます">
       <div class="travel-map" role="group" aria-label="行ける場所">
@@ -1983,6 +1988,7 @@ function travel(){
  }
  app.querySelector('#travel-zoom-out').onclick=()=>setZoom(zoom-.5);
  app.querySelector('#travel-zoom-in').onclick=()=>setZoom(zoom+.5);
+ app.querySelector('#travel-list-shortcut').onclick=()=>list.focus();
  app.querySelector('#travel-island-shortcut')?.addEventListener('click',()=>{
   const island=map.querySelector('[data-travel-place="garden"]');
   island.focus({preventScroll:true});
@@ -2254,7 +2260,7 @@ function setupMidQuestNavigation(region){
  originalHeading.hidden=true;originalActions.hidden=true;if(oldCount)oldCount.hidden=true;
  if(mountain){const searchHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='道の調べ方を学ぶ依頼');if(searchHeading){searchHeading.hidden=true;searchHeading.nextElementSibling.hidden=true;}}
  for(const button of Object.values(buttons))button?.closest('section.panel')?.setAttribute('hidden','');
- const travelHeading=[...scene.querySelectorAll('h2')].find(h=>h.textContent==='旅立ち');
+ const travelHeading=[...scene.querySelectorAll('h2')].find(h=>['旅立ち','移動'].includes(h.textContent));
  if(travelHeading)travelHeading.textContent='移動';
  const travelButton=scene.querySelector('#travel');if(travelButton)travelButton.textContent='地図を開く';
  const crossButton=scene.querySelector('#cross');if(crossButton)crossButton.hidden=true;
@@ -2267,7 +2273,18 @@ function setupMidQuestNavigation(region){
  const pending=!allComplete&&availableGroups.some(group=>group.remaining>0&&state.questGroups?.pending[region]?.includes(group.id));
  entry.innerHTML=`<h2>依頼</h2>${pending?'<p class="quest-unlock-message">新しい相談が届いています。</p>':''}<button class="quest-nav-card" id="${region}-open-quests">${allComplete?'✓ ':''}依頼を見る${allComplete?'<span>すべて達成済み</span>':remaining?`<span>今受けられる依頼：${remaining}件</span>`:'<span>今受けられる依頼はありません</span>'}</button>`;
  if(allComplete){entry.querySelector('button').setAttribute('aria-label','依頼を見る、すべて達成済み');entry.querySelector('button').classList.add('is-complete');}
- entry.append(questBoardButton());
+ const entryActions=document.createElement('div');
+ entryActions.className='actions regional-entry-actions';
+ entryActions.append(questBoardButton());
+ if(travelButton){
+  const originalTravelActions=travelButton.parentElement;
+  entryActions.prepend(travelButton);
+  if(originalTravelActions.classList.contains('actions')&&!originalTravelActions.children.length){
+   originalTravelActions.remove();
+   travelHeading?.remove();
+  }
+ }
+ entry.append(entryActions);
  const dashboard=document.createElement('div');
  dashboard.className='regional-dashboard';
  scene.classList.add('regional-hub');
@@ -2324,11 +2341,11 @@ function setupMidQuestNavigation(region){
  const storyQuests=regionalRecommendations(region);
  const completed=completedQuestIds(state);
  const recommended=new Set(storyQuests.filter(id=>!completed.has(id)));
- let groupPage=0;
- let query='',onlyRemaining=false,area='',questAreas;
+ const searchView=questSearchView(region);
+ let {page:groupPage=0,query='',onlyRemaining=false,area=''}=searchView,questAreas;
  let hiddenSiblings=[];
  const filterMarkup=`<div class="region-quest-filters"><label>分類・依頼名を検索<input type="search" id="region-quest-search" autocomplete="off"></label><label>CS2023 の分野<select id="region-quest-area" disabled><option value="">すべての分野</option>${Object.entries(curriculumAreas).map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label><label><input type="checkbox" id="region-quest-remaining"> 未達成のみ表示</label></div><p class="region-quest-count" role="status"></p>`;
- const matchingQuest=(group,id,words)=>(!area||questAreas?.get(id)?.has(area)||storyQuestAreas[id]?.includes(area))&&matchesQuestWords(`${group.title} ${questCatalogTitle(id)}`,words);
+ const matchingQuest=(group,id,words)=>(!area||questAreas?.get(id)?.has(area))&&matchesQuestWords(`${group.title} ${questCatalogTitle(id)}`,words);
  function bindMenuFilters(update){
   const search=panel.querySelector('#region-quest-search'),remainingInput=panel.querySelector('#region-quest-remaining');
   const areaSelect=panel.querySelector('#region-quest-area');
@@ -2336,9 +2353,9 @@ function setupMidQuestNavigation(region){
   remainingInput.checked=onlyRemaining;
   areaSelect.value=area;
   areaSelect.disabled=!questAreas;
-  if(!questAreas)loadQuestCurriculum().then(({byQuest})=>{
+  if(!questAreas)loadQuestAreas().then(byQuest=>{
    questAreas=byQuest;
-   if(areaSelect.isConnected)areaSelect.disabled=false;
+   if(areaSelect.isConnected){areaSelect.disabled=false;if(area)update();}
   }).catch(()=>{
    if(areaSelect.isConnected)areaSelect.options[0].textContent='分野を読み込めませんでした';
   });
@@ -2347,6 +2364,7 @@ function setupMidQuestNavigation(region){
    onlyRemaining=remainingInput.checked;
    area=areaSelect.value;
    groupPage=0;
+   Object.assign(searchView,{query,onlyRemaining,area,page:groupPage});
    update();
   };
   search.oninput=event=>{if(!event.isComposing)refresh();};
@@ -2362,7 +2380,7 @@ function setupMidQuestNavigation(region){
   entry.querySelector('button').focus();
  }
  function openMenu(groupId,page=groupPage){
-  if(!groupId)groupPage=page;
+  if(!groupId)searchView.page=groupPage=page;
   const group=groups.find(g=>g.id===groupId);
   scene.hidden=true;
   // Hide notices outside the scene while the temporary selection screen is open.
@@ -2381,7 +2399,7 @@ function setupMidQuestNavigation(region){
     const words=questSearchWords(query);
     const matches=visibleGroups.filter(g=>g.available.some(id=>(!onlyRemaining||!completed.has(id))&&matchingQuest(g,id,words))
      ||!area&&!onlyRemaining&&g.complete&&matchesQuestWords(g.title,words));
-    if(matches.length&&groupPage*pageSize>=matches.length)groupPage=0;
+    if(matches.length&&groupPage*pageSize>=matches.length)searchView.page=groupPage=0;
     list.replaceChildren();
     count.textContent=matches.length?`${matches.length}分類`:'条件に合う依頼はありません。';
     for(const g of matches.slice(groupPage*pageSize,(groupPage+1)*pageSize)){

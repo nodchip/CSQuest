@@ -126,6 +126,7 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 .travel-toolbar { justify-content: space-between; margin-block-end: .3rem; }
 .travel-toolbar button { width: auto; padding: .28rem .5rem; }
 .travel-toolbar span { font-weight: 700; }
+#travel-list-shortcut { display: none; }
 .travel-frame {
   --map-depth: calc(810 / 1440);
   position: relative;
@@ -199,8 +200,8 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
   .travel-scene .travel-place img { width: 1.55rem; height: 1.1rem; }
   .travel-place-name { font-size: .69rem; }
   .travel-scene .travel-detail-image { block-size: 3rem; }
-  #travel-island-shortcut { display:inline-block; }
-  .travel-toolbar { flex-wrap:wrap; }
+  #travel-island-shortcut, #travel-list-shortcut { display:inline-block; }
+  .travel-toolbar, .travel-toolbar > div { flex-wrap:wrap; }
 }
 
 .stone-work{display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:.8rem;border:2px solid #8b9d6b;border-radius:.7rem;background:#f6f3de}.stone-preview{display:grid;place-items:center;flex:none;width:4rem;height:4rem;border-radius:50%;font-size:2.7rem;line-height:1;color:#233d2b;background:#e0e4d1;border:2px solid #69816e}.stone-red{background:#a6272e;color:#fff}.stone-blue{background:#24619b;color:#fff}
@@ -475,7 +476,7 @@ main:has(.travel-scene) { max-inline-size: 72rem; }
 .settings-dialog h1 { margin: 0 0 .75rem; font-size: 1.4rem; }
 .settings-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .settings-fields { display: grid; gap: .65rem; }
-.settings-fields label { display: grid; gap: .2rem; }
+.settings-fields label { display: grid; gap: .2rem; margin: 0; }
 .settings-fields .settings-sound { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
 .settings-fields select { min-height: 44px; width: 100%; font: inherit; }
 .quest-unlock-message {
@@ -707,7 +708,7 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
 .travel-journal .actions button { min-block-size: 44px; padding: .3rem .55rem; }
 .travel-journal-navigation { margin-block-start: .35rem; }
 .regional-dashboard .quest-nav-card { padding: .5rem .65rem; }
-.regional-dashboard .open-quest-board { margin-block-start: .4rem; }
+.regional-entry-actions { margin-block-start: .4rem; }
 .travel-journal :is(.travel-journal-advice, .travel-journal-goal, .travel-journal-local) {
   margin-block: .25rem;
 }
