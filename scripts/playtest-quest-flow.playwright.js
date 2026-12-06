@@ -55,9 +55,10 @@ async page=>{
     const left=await p.locator('.task-visual').boundingBox(),right=await p.locator('.task-controls').boundingBox();
     if(left.x+left.width>right.x+1)throw Error('board and choices do not have separate columns');
    }
+   await p.locator('[data-new-choice="0"]').focus();
    await p.keyboard.press('1');
    await p.keyboard.press('Enter');
-   await p.locator('#new-status').getByText(/2歩目の前に/).waitFor();
+   await p.locator('#new-status',{hasText:/2歩目の前に/}).waitFor();
    await click('[data-step-choice="1"]');
    if(await p.locator('[data-new-choice="0"]').getAttribute('aria-pressed')!=='false')throw Error('the old destination remained selected');
    if(await p.locator('[data-new-choice="1"]').getAttribute('aria-pressed')!=='true')throw Error('the board did not select the answer');

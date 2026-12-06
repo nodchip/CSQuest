@@ -1783,7 +1783,7 @@ function renderPathQuest({level, program, executed, title, target, marker, hint,
 function quest(){
  renderPathQuest({level,program:state.program,executed:state.executed,title:'ノノに道を教えよう',
   target:'灯りのかけら',hint:level.hint,
-   speak:'『前へ進む』で、ぼくが向いている方へ1マス進むよ。灯りのかけらまで連れていってね！',
+   speak:'『前へ進む』で、向いている方へ1マス進むよ。灯りのかけらまで連れていってね！',
   successTitle:'灯りを見つけました！',failureTitle:'まだ灯りに届いていません',
   lesson:'「前へ進む」を並べた順に実行しました。命令を並べた順に実行することを、順次処理と呼びます。',
   thanks:'やった！ リラのところに持って帰ろう！',finishLabel:'工房へ戻る',
@@ -11680,8 +11680,10 @@ function fourQuest(){
  const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],draft=state.fourDrafts[id]??[],done=draft.length===q.scenarios.length;
  const index=done?draft.length-1:draft.length,scenario=q.scenarios[index];
  const groups=done?null:scenario.choiceGroups;
+ const singleChoice=isSingleChoiceScenario(scenario);
  let selected=done?draft[index]:state.fourSelections[id]??[];
  if(groups)selected=normalizeGroupedChoices(groups,selected);
+ else if(singleChoice)selected=selected.slice(-1);
  const gate=id==='garden-logic';
  const gateTrials=gate?readGardenGateTrials(index,state.gardenGateTrials?.[index]):[];
  const gateMarkup=gate?gardenGateExperimentMarkup(index,gateTrials):null;
@@ -11700,7 +11702,7 @@ function fourQuest(){
  app.querySelectorAll('[data-four-choice]').forEach(button=>{
   const i=Number(button.dataset.fourChoice);
   setSequenceChoiceNumber(button,scenario.mode,selected.indexOf(i));
-  button.onclick=()=>{state.fourSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];recordQuestProgress();fourQuest();app.querySelector(`[data-four-choice="${i}"]`)?.focus({preventScroll:true});};
+  button.onclick=()=>{state.fourSelections[id]=toggleQuestChoice(selected,i,singleChoice);recordQuestProgress();fourQuest();app.querySelector(`[data-four-choice="${i}"]`)?.focus({preventScroll:true});};
  });
  if(groups)bindGroupedChoices(groups,scenario.choices,()=>{
   selected=state.fourSelections[id]=Array.from(app.querySelectorAll('[data-group-choice]:checked'),input=>Number(input.dataset.groupChoice));
@@ -13149,9 +13151,10 @@ function workshopExperimentMarkup(experiment,conditions,practiceDialog,timetable
  <p>確認を閉じても、書きかけは作業帳に残ります。</p>
  <form method="dialog" class="actions"><button value="cancel" autofocus>書きかけに戻る</button><button value="confirm">今の内容を保存する</button></form></dialog>`:
  practiceDialog?'<div class="actions"><button type="button" class="task-reserved" disabled>保存の確認を開く</button></div>':''}
+ ${Object.hasOwn(controls,'run')?`<button type="button" id="experiment-feedback-jump" aria-controls="experiment-status" ${history.includes('run')?'':'disabled'}>試した結果へ</button>`:''}
  <div class="actions task-submit"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button><button type="button" ${done?'id="new-check" class="primary"':'class="primary task-reserved" disabled'}>結果を記録する</button></div>
 `;
- return {visual,readings,controls:controlsMarkup,feedback:` <p id="experiment-status" role="status"></p>
+ return {visual,readings,controls:controlsMarkup,feedback:` <p id="experiment-status" role="status" tabindex="-1"></p>
  ${pending.length?`<details id="experiment-next"><summary>次に試す条件（残り${pending.length}）</summary><ul></ul></details>`:''}
  ${experimentObservationsMarkup(experiment)}
 `};
@@ -13295,13 +13298,22 @@ function firstUnmetOrderRule(scenario,selection){
  return scenario.orderFeedback[Math.max(...matches)];
 }
 
+function isSingleChoiceScenario(scenario){
+ return !scenario.choiceGroups&&!scenario.operationTrial&&scenario.mode!=='sequence'
+  &&scenario.answer.length===1&&(scenario.alternateAnswers??[]).every(answer=>answer.length===1);
+}
+
+function toggleQuestChoice(selected,index,singleChoice){
+ if(selected.includes(index))return selected.filter(choice=>choice!==index);
+ return singleChoice?[index]:[...selected,index];
+}
+
 function newQuest(completedVisual){
  const content=lessonPackage(newQuest);
  if(!content)return;
  const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],done=draft.length===q.scenarios.length;
  const index=done?draft.length-1:draft.length,scenario=q.scenarios[index];
  let selected=done?draft[index]:state.newSelections[id]??[];
- if(id==='workshop-steps')selected=selected.slice(-1);
  const groups=done?null:scenario.choiceGroups;
  if(groups)selected=normalizeGroupedChoices(groups,selected);
  const experiment=replayWorkshopTrial(content.experiment,index,state.workshopExperiments?.[id]?.[index]);
@@ -13314,6 +13326,8 @@ function newQuest(completedVisual){
  const operationTrial=content.operationTrials[scenario?.operationTrial]??operationTrials[scenario?.operationTrial];
  const reference=operationTrial?.reference;
  const trialName=canTryRules?'規則を試す':canTryFunction?'この数え方を試す':operationTrial?.label;
+ const singleChoice=!trialName&&isSingleChoiceScenario(scenario);
+ if(singleChoice)selected=selected.slice(-1);
  const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':operationTrial?.button;
  const trialResults=trialButton+'-results';
  const choiceLabels=scenario?.choices.map((choice,index)=>q.choiceLabels?.[draft.length]?.[index]??choice)??[];
@@ -13415,7 +13429,7 @@ function newQuest(completedVisual){
   app.querySelectorAll('#new-instructions li').forEach((item,i)=>{item.textContent=scenario.instructions[i];});
   const choose=(i,fromBoard=false)=>{
    if(reviewing)return;
-   selected=state.newSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):id==='workshop-steps'?[i]:[...selected,i];
+   selected=state.newSelections[id]=toggleQuestChoice(selected,i,singleChoice);
    recordQuestProgress();
    if(id==='workshop-steps'){
     for(const cell of app.querySelectorAll('[data-step-choice]'))cell.dataset.selected=String(selected.includes(Number(cell.dataset.stepChoice)));
@@ -13482,6 +13496,10 @@ function newQuest(completedVisual){
  }
  if(experiment&&!done){
   const status=app.querySelector('#experiment-status');
+  app.querySelector('#experiment-feedback-jump')?.addEventListener('click',()=>{
+   status.focus({preventScroll:true});
+   status.scrollIntoView({block:'center'});
+  });
   const message=experiment.observations.at(-1)??'まだ試していません。';
   status.textContent=message+(experiment.history.length>=workshopExperimentLimit&&!experiment.done?' 初めから試すと、もう一度操作できます。':'');
   const nextConditions=app.querySelector('#experiment-next ul');
@@ -13625,7 +13643,7 @@ function newQuest(completedVisual){
   status.textContent='';
   for(const button of app.querySelector('#new-check').parentElement.querySelectorAll('button'))button.disabled=true;
   if(experiment&&app.querySelector('#experiment-observations'))app.querySelector('#experiment-status').hidden=true;
-  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, button[data-experiment-action], #experiment-confirm-open'))control.disabled=true;
+  for(const control of app.querySelectorAll('.task-choices button, .task-choice-groups input, button[data-experiment-action], #experiment-confirm-open, #experiment-feedback-jump'))control.disabled=true;
   showTaskReview(reason?`${experiment?'観察結果。':'正解。'}${reason}`:(experiment?'観察結果を記録します。':'正解。'),()=>advance(answer));
  });
  if(!done&&canTryRules)app.querySelector('#datagram-trial').onclick=()=>{

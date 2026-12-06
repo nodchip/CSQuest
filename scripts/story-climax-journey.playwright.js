@@ -1242,7 +1242,7 @@ async page=>{
      await p.locator('#success-dialog[open]').waitFor();
      await p.keyboard.press('Escape');
      await p.locator('#success-dialog[open]').waitFor({state:'hidden'});
-     await click('#open-result');
+     await click('#new-next');
     }
     await click('#climax-continue');
    }
