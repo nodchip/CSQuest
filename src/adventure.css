@@ -1093,9 +1093,12 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 }
 :where(main, dialog) :is(h1,h2,h3,h4,button,summary,legend) { text-wrap: balance; }
 :where(main, dialog) :is(p,li,blockquote,figcaption,.dialogue) { text-wrap: pretty; }
+:where(main, dialog) fieldset { min-inline-size: 0; }
+:where(main, dialog) legend { max-inline-size: 100%; }
 
 .metric-value,
-.travel-journal-count,
+.travel-journal-count { white-space: nowrap; }
+
 .travel-legend > span,
 .inline-items > span {
   display: inline-block;
