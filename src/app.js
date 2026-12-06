@@ -1126,7 +1126,7 @@ function openRegionalQuest(region,id){
 function regionalRecommendations(region){
  return region==='workshop'?['forest','branch','loop']:(worldRegionQuests[region]??[]).slice(0,2);
 }
-function nextRegionalQuest(definition){
+function nextRegionalQuest(definition,{sameGroupOnly=false}={}){
  if(definition.id==='world-finale')return;
  const {id,region}=definition,groups=availableQuestGroups(region,allQuestGroups(state)[region]??[]);
  const available=groups.flatMap(group=>group.available);
@@ -1134,6 +1134,7 @@ function nextRegionalQuest(definition){
  const recommended=regionalRecommendations(region).find(quest=>available.includes(quest)&&isNext(quest));
  const localGroup=groups.find(group=>group.quests.includes(id));
  const sameGroup=localGroup?.available.find(isNext);
+ if(sameGroupOnly)return sameGroup;
  return regionalRecommendations(region).includes(id)||id==='workshop-opening'
   ?recommended??sameGroup??available.find(isNext)
   :sameGroup??recommended??available.find(isNext);
@@ -1156,17 +1157,18 @@ app.addEventListener('adventure-modal-open',event=>{
  if(dialog.id!=='success-dialog')return;
  const definition=questAtView(state.place,state);
  if(!definition)return;
- const finish=dialog.querySelector('.actions .primary');
+ const custom=dialog.closest('.custom-lab');
+ const finish=dialog.querySelector(custom?'button.primary':'.actions .primary');
  if(!finish)return;
  if(['scenarios','four-regions'].includes(definition.activity))finish.focus();
  if(dialog.querySelector('.next-quest'))return;
  const region=travelPlaces.find(place=>place.id===definition.region);
- const next=nextRegionalQuest(definition);
+ const next=nextRegionalQuest(definition,{sameGroupOnly:!!custom});
  if(!next)return;
  const button=document.createElement('button');
  button.type='button';
  button.className='next-quest';
- button.textContent='次の未達成依頼へ進む';
+ button.textContent=custom?'次の依頼へ進む':'次の未達成依頼へ進む';
  const title=document.createElement('span');
  title.textContent=questCatalogTitle(next);
  button.append(title);
@@ -1177,6 +1179,7 @@ app.addEventListener('adventure-modal-open',event=>{
   }
  };
  finish.parentElement.append(button);
+
 });
 function showAdventureRecord(opener){
  const discovered=new Set(availableTravelPlaces(state).map(place=>place.id));
@@ -1417,10 +1420,65 @@ function introduction(){
 function questLearning(text){
   return `<section><h3>情報科学とのつながり</h3><p>${text}</p></section>`;
 }
-function questActivityLayout({id=questAtView(state?.place,state)?.id,title,speech='',goal,briefing='',body,after='',scene=false,before='',panelClass='',showGoal=true}){
+function questActivityLayout({id=questAtView(state?.place,state)?.id,title,speech='',goal,briefing='',body,after='',scene=false,before='',panelClass='',showGoal=true,progress}){
  const definition=getQuestDefinition(id);
  const goalHeading=showGoal?`<${scene?'h3':'h2'}>目標：${goal??definition.goal}</${scene?'h3':'h2'}>`:'';
+ if(['custom','utf8-message','matrix-operations'].includes(definition?.activity)){
+  return `${before}<h1>${definition.title??title}</h1><section class="panel custom-lab ${panelClass}" data-quest-id="${id}">${customLabColumns({speech,goalHeading,briefing,body:body+after,progress,done:after.includes('id="success-dialog"')})}</section>`;
+ }
  return `${scene?'<section class="scene">':''}${before}<h1>${definition?.title??title}</h1>${speech}<section class="panel${panelClass?" "+panelClass:""}"${id?` data-quest-id="${id}"`:''}>${goalHeading}${briefing?`<section><${scene?'h4':'h3'}>作業の前提</${scene?'h4':'h3'}>${briefing}</section>`:''}${body}${after}</section>${scene?'</section>':''}`;
+}
+function customLabColumns({speech,goalHeading,briefing,body,progress,done}){
+ const template=document.createElement('template');
+ template.innerHTML=`<div class="task-columns has-task-visual lab-columns"><div class="task-visual lab-context">${goalHeading}${speech}</div><div class="task-controls lab-controls">${body}</div></div>`;
+ const visual=template.content.querySelector('.lab-context'),controls=template.content.querySelector('.lab-controls');
+ const status=[...controls.children].find(node=>node.matches('p')&&node.textContent.startsWith('進み具合：'));
+ const fraction=status?.textContent.match(/(\d+)\s*[/／]\s*(\d+)/u);
+ const [current,total]=progress??(fraction?[Number(fraction[1]),Number(fraction[2])]:[Number(done),1]);
+ const count=document.createElement('div');
+ count.className='lab-progress';
+ count.innerHTML=`<progress aria-label="依頼の進み具合" max="${total}" value="${current}"></progress>`;
+ if(fraction&&!progress)count.prepend(status);
+ else count.insertAdjacentHTML('afterbegin',`<p>進み具合：${progressValue(current,total)}</p>`);
+ visual.append(count);
+ if(fraction&&progress)status.remove();
+ if(briefing){
+  const reference=document.createElement('section');
+  reference.className='lab-briefing';
+  reference.innerHTML=`<h3>作業の前提</h3>${briefing}`;
+  const notes=[...reference.querySelectorAll(':scope > p')].filter(line=>
+   /^これは[^。]*模型です。.*(?:保証しません|評価しません|証明しません|扱いません|対象外です)\s*。$/u.test(line.textContent));
+  if(notes.length){
+   const details=document.createElement('details');
+   details.innerHTML='<summary>この練習で扱う範囲</summary>';
+   details.append(...notes);
+   reference.append(details);
+  }
+  visual.append(reference);
+ }
+ const interactive='button, input, select, textarea, details, a[href], [tabindex="0"], canvas';
+ for(const node of [...controls.children]){
+  if(node.matches(interactive)||node.querySelector(interactive))break;
+  if(node.matches('p:not([id], [role]), ul:not([id]), dl:not([id])'))visual.append(node);
+ }
+ for(const node of [...controls.children]){
+  if(node.matches('table, figure')&&!node.querySelector(interactive))visual.append(node);
+ }
+ const help=document.createElement('p');
+ help.className='quest-keys-note lab-keys';
+ const actions=labActionButtons(controls);
+ help.textContent=actions.length?`キー操作：${actions.length===1?'1':`1〜${actions.length}`}で操作、Enterで確かめる・次へ`:'キー操作：Enterで達成を見届ける';
+ actions.forEach((button,index)=>{
+  button.dataset.labKey=String(index+1);
+  button.setAttribute('aria-keyshortcuts',button.dataset.labKey);
+ });
+ controls.append(help);
+ return template.innerHTML;
+}
+function labActionButtons(panel){
+ return [...panel.querySelectorAll('button:not(dialog button):not(#back, #reset, #undo, [id$="-back"], [id$="-reset"], [id$="-restart"], [data-result-next], #open-result)')]
+  .filter(button=>button.matches(':enabled')&&!button.closest('[hidden], details:not([open])')
+   &&!Object.values(button.dataset).some(value=>/^(reset|restart|back)$/u.test(value))).slice(0,9);
 }
 function questSuccessDialog({id=questAtView(state?.place,state)?.id,headingId,descriptionId,title,lesson,body}){
  return `<dialog id="success-dialog" class="story-success" aria-labelledby="${headingId}"${descriptionId?` aria-describedby="${descriptionId}"`:''}><h2 id="${headingId}">依頼達成<span class="success-detail">${title??getQuestDefinition(id).title}</span></h2>${lesson?questLearning(lesson):''}${body}</dialog>`;
@@ -1429,6 +1487,22 @@ function finishInlineQuest(dialog){
  const panel=app.querySelector('[data-quest-id]');
  if(panel)panel.dataset.questResult=panel.dataset.questId;
  dialog.close();
+ if(panel?.classList.contains('custom-lab'))showInlineNextQuest(panel);
+}
+function showInlineNextQuest(panel){
+ const definition=getQuestDefinition(panel.dataset.questId);
+ if(!definition||!completedQuestIds(state).has(definition.id))return;
+ const id=nextRegionalQuest(definition,{sameGroupOnly:true});
+ if(!id||panel.querySelector('[data-result-next]'))return;
+ const button=document.createElement('button');
+ button.type='button';button.dataset.resultNext=id;
+ button.textContent='次の依頼へ進む';
+ const title=document.createElement('span');
+ title.textContent=questCatalogTitle(id);
+ button.append(title);
+ const open=panel.querySelector('#open-result');
+ if(open)(open.closest('.task-review')??open).after(button);
+ else panel.querySelector('.lab-keys').before(button);
 }
 function addInlineQuestReview({reason,anchor,label,advance,button=document.createElement('button')}){
  const review=document.createElement('div'),message=document.createElement('p');
@@ -1449,11 +1523,35 @@ function addInlineCompletionReview(reason,anchor){
  const open=addInlineQuestReview({reason,anchor:previous??anchor,label:'達成の場面を見る',
   advance:()=>showAdventureModal(dialog),button:previous??undefined});
  open.id='open-result';
+ const panel=open.closest('.custom-lab');
+ if(panel)showInlineNextQuest(panel);
 }
 function focusCompletionReview(open=app.querySelector('#open-result')){
  open.focus({preventScroll:true});
  open.parentElement.scrollIntoView({block:'nearest'});
 }
+document.addEventListener('keydown',event=>{
+ const panel=app.querySelector('.custom-lab .lab-controls');
+ const target=event.target;
+ if(!panel||event.defaultPrevented||event.repeat||event.isComposing||event.keyCode===229||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey
+  ||document.querySelector('dialog[open]')||target.isContentEditable||target.closest('input, textarea, select, [role="textbox"]')
+  ||target!==document.body&&!panel.closest('.custom-lab').contains(target)&&target!==app.querySelector('h1'))return;
+ const available=button=>button.matches(':enabled')&&button.getClientRects().length>0;
+ let button;
+ if(/^[1-9]$/.test(event.key)){
+  button=panel.querySelector(`[data-lab-key="${event.key}"]`);
+ }else if(event.key==='Enter'&&!target.closest('button, a, summary')){
+  const priority=['#open-result','.task-review button','.primary','button[id$="-check"]','button[id$="-next"]'];
+  for(const selector of priority){
+   button=[...panel.querySelectorAll(selector)].find(available);
+   if(button)break;
+  }
+ }
+ if(!button||!available(button))return;
+ event.preventDefault();
+ button.click();
+ if(button.isConnected&&event.key!=='Enter')button.focus({preventScroll:true});
+});
 function questResultLayout({title,body,art='',className=''}) {
  const definition=questAtView(state?.place,state);
  let shortcuts='';
@@ -5266,7 +5364,7 @@ function httpLab(kind){
  const setup=`<p>受付に登録された道：${httpPaths.river} は「${httpRecords.river}」、${httpPaths.hill} は「${httpRecords.hill}」。${httpPaths.missing} はこの受付には登録されていません。</p><p>この固定模型の受付は登録された道に 200、未登録の道に 404 を返します。「記録を頼む」場合は本文が届きます。「添え書きだけ頼む」場合は本文が届きません。登録されていない道の記録を頼むと、返事の本文に理由が書かれます。</p><p>状態 200 は要求が成功したこと、404 はこの受付で現在見つからないことを示します。404 の記録が後から見つかったり、受付が存在を明かせなかったりする場合もあります。添え書きだけの返事でも、記録には本文があるかもしれません。</p>`;
  const sample=c.fault==='missing'?`道 ${httpPaths.missing}、状態 404、本文「見つかりません」`:`道 ${httpPaths.river}、状態 200、本文「${httpRecords.hill}」`;
  const controls=`<p>届け先の道と頼む内容を一つずつ選びます。道：${p.path?httpPaths[p.path]:'未選択'}。頼む内容：${p.method?requestLabel(p.method):'未選択'}。</p><div class="task-choice-groups"><fieldset><legend>届け先の道</legend><div class="actions">${['hill','missing','river'].map(x=>`<button data-http-action="path:${x}" aria-pressed="${p.path===x}">${names[x]}の道</button>`).join('')}</div></fieldset><fieldset><legend>頼む内容</legend><div class="actions"><button data-http-action="method:HEAD" aria-pressed="${p.method==='HEAD'}">添え書きだけ頼む</button><button data-http-action="method:GET" aria-pressed="${p.method==='GET'}">記録を頼む</button></div></fieldset></div><div class="actions"><button data-http-action="send">頼みごとを送る</button></div>${p.response?`<p>受付からの返事：${describe(p.response)}。</p>`:'<p>まだ返事はありません。</p>'}${kind==='compare'?`<p>目標の道で受け取った返事：${['GET','HEAD'].map(m=>p.observed[m]?describe(p.observed[m]):`「${requestLabel(m)}」の返事はまだ`).join('。')}。</p><p>この受付では、どちらの返事にも同じ内容の種類が書かれます。本文を用意して初めて分かる情報は、添え書きだけを頼んだ場合には省かれることがあります。</p>`:''}<button data-http-action="check" class="primary">返事を確かめる</button>`;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','受付に頼んだ記録が届くか、一緒に調べよう。')}`,goal:`${kind==='request'?'三つの道の返事を確かめる':kind==='compare'?'地図そのものを頼む場合と返事の情報だけを頼む場合を比べ、地図の札をたどる':'二つの返事を調べて正しい記録を頼み直す'}`,body:`${reviewing?'':`<p>進み具合：${progressValue(p.scene,cases.length)}</p><p>受付では、どの道の記録をどのように頼んだかを見て、返事の番号、添え書き、本文を用意します。</p>${setup}`}${reviewing?uriContent:p.done?'<p>すべての場面を確かめました。</p>':`<p>今回の目標：${names[c.target]}（${httpPaths[c.target]}）${kind==='compare'?'について「記録を頼む」と「添え書きだけ頼む」の両方の返事を見る':kind==='request'?'の記録を頼んで返事を確かめる':'の記録を頼み直す'}。</p>${kind==='repair'&&!p.diagnosed?`<p>前に届いた返事：${sample}。</p><p>登録表と目標を見て、問題を選びましょう。</p><div class="actions"><button data-http-action="judge:content">200 だが本文が求めた記録と違う</button><button data-http-action="judge:missing">404 で、使った道が登録されていない</button></div>`:controls}`}<p id="http-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':reviewing?'':'道と返事を確かめましょう。'}</p>${p.done?'<button id="http-restart">もう一度試す</button>':reviewing?'':'<button data-http-action="reset">この場面を最初から</button>'}${warning()}<p><button id="http-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"http-success",title:`${title}`,lesson:lesson,body:`${dialogue('alto','返事の状態と記録を確かめられたよ。ありがとう！')}<button id="http-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({progress:[p.scene+(reviewing?p.uriIndex:0),cases.length+(kind==='compare'?uriReview.length:0)],title:`${title}`,speech:`${dialogue('alto','受付に頼んだ記録が届くか、一緒に調べよう。')}`,goal:`${kind==='request'?'三つの道の返事を確かめる':kind==='compare'?'地図そのものを頼む場合と返事の情報だけを頼む場合を比べ、地図の札をたどる':'二つの返事を調べて正しい記録を頼み直す'}`,body:`${reviewing?'':`<p>進み具合：${progressValue(p.scene,cases.length)}</p><p>受付では、どの道の記録をどのように頼んだかを見て、返事の番号、添え書き、本文を用意します。</p>${setup}`}${reviewing?uriContent:p.done?'<p>すべての場面を確かめました。</p>':`<p>今回の目標：${names[c.target]}（${httpPaths[c.target]}）${kind==='compare'?'について「記録を頼む」と「添え書きだけ頼む」の両方の返事を見る':kind==='request'?'の記録を頼んで返事を確かめる':'の記録を頼み直す'}。</p>${kind==='repair'&&!p.diagnosed?`<p>前に届いた返事：${sample}。</p><p>登録表と目標を見て、問題を選びましょう。</p><div class="actions"><button data-http-action="judge:content">200 だが本文が求めた記録と違う</button><button data-http-action="judge:missing">404 で、使った道が登録されていない</button></div>`:controls}`}<p id="http-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':reviewing?'':'道と返事を確かめましょう。'}</p>${p.done?'<button id="http-restart">もう一度試す</button>':reviewing?'':'<button data-http-action="reset">この場面を最初から</button>'}${warning()}<p><button id="http-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"http-success",title:`${title}`,lesson:lesson,body:`${dialogue('alto','返事の状態と記録を確かめられたよ。ありがとう！')}<button id="http-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#http-status');
  app.querySelector('#http-uri-choices')?.before(status);
  const focusHeading=()=>(app.querySelector('#http-uri-heading')??app.querySelector('#http-status')).focus();
@@ -5923,7 +6021,7 @@ function lambdaJourneyLab(kind){
  else if(p.step)body=`<p>今の式：<strong>${p.step.expression}</strong>。</p><p>${p.step.instruction}。</p><div class="actions">${[2,0,1].map(i=>`<button data-lambdajourney-action="choose:${i}">${p.step.choices[i]}</button>`).join('')}</div>`;
  else body=`<p>結果：${p.result}。</p>`;
  const result=kind==='simple'?'x に a を渡すと a です。':kind==='capture'?'内側を z に替え、自由な y を保って λz.y になりました。':'内側の受け口を別の名前にしたので、外から来た y をそのまま使えました。';
- app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('lira','外から入れる札と、巻物にある札の名前を見比べましょう。')}`,goal:`${kind==='compare'?'2つの巻物で、名前を変える必要があるか比べる':'札を入れて巻物の式を書き換える'}`,briefing:`<p>λx.E は、x と書いた受け口から札を受け取り、後ろの E の対応する場所に入れる指示です。(λx.E) F なら F の札を入れます。内側に同じ名前の受け口があれば、そこが受け持つ場所はそのままにします。</p><p>(λx.λy.x) y の最後の y は、外から持ってきた札です。内側にも y の受け口があるので、そのまま入れると内側の y と取り違えます。先に内側の受け口に、まだ使っていない z を付けましょう。内側の受け口が受け持つ札があれば、それも同じ名に替えます。</p><p>巻物を読みながら、どの受け口がどの札を受け持つか確かめましょう。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="lambdajourney-restart">もう一度試す</button>`:'<button data-lambdajourney-action="reset">最初から</button>'}<p id="lambdajourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'外から来た札と、内側の受け口が受け持つ札を確かめましょう。'}</p>${warning()}<p><button id="lambdajourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lambdajourney-success",title:`${titles[kind]}`,lesson:"ラムダ計算では、β 簡約で引数を関数本体に代入します。名前の捕捉を避けるには、先に α 変換で束縛された名前を未使用の名前へ付け替え、引数の自由変数を自由なまま保ちます。",body:`<p>${result}</p>${dialogue('lira','巻物を調べてくれてありがとう！')}<button id="lambdajourney-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({progress:kind==='compare'?[p.seen.length+Number(p.done),3]:[p.index,kind==='capture'?2:1],title:`${titles[kind]}`,speech:`${dialogue('lira','外から入れる札と、巻物にある札の名前を見比べましょう。')}`,goal:`${kind==='compare'?'2つの巻物で、名前を変える必要があるか比べる':'札を入れて巻物の式を書き換える'}`,briefing:`<p>λx.E は、x と書いた受け口から札を受け取り、後ろの E の対応する場所に入れる指示です。(λx.E) F なら F の札を入れます。内側に同じ名前の受け口があれば、そこが受け持つ場所はそのままにします。</p><p>(λx.λy.x) y の最後の y は、外から持ってきた札です。内側にも y の受け口があるので、そのまま入れると内側の y と取り違えます。先に内側の受け口に、まだ使っていない z を付けましょう。内側の受け口が受け持つ札があれば、それも同じ名に替えます。</p><p>巻物を読みながら、どの受け口がどの札を受け持つか確かめましょう。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="lambdajourney-restart">もう一度試す</button>`:'<button data-lambdajourney-action="reset">最初から</button>'}<p id="lambdajourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'外から来た札と、内側の受け口が受け持つ札を確かめましょう。'}</p>${warning()}<p><button id="lambdajourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"lambdajourney-success",title:`${titles[kind]}`,lesson:"ラムダ計算では、β 簡約で引数を関数本体に代入します。名前の捕捉を避けるには、先に α 変換で束縛された名前を未使用の名前へ付け替え、引数の自由変数を自由なまま保ちます。",body:`<p>${result}</p>${dialogue('lira','巻物を調べてくれてありがとう！')}<button id="lambdajourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>app.querySelector('[data-lambdajourney-action]:not(:disabled):not([data-lambdajourney-action="reset"])')??app.querySelector('#lambdajourney-status');
  const status=app.querySelector('#lambdajourney-status');
  if(p.done){
@@ -5955,7 +6053,7 @@ function streamJourneyLab(kind){
  if(kind==='infinite')body=`<p>尽きない列から先頭の3個が必要です。方法Aは全体を作り終えてから取り出し、方法Bは必要なときに次の灯を作ります。Aの「進めない」は無限の作業を実行する代わりに、全体が完成しないことを表す模型です。</p><p>A：${a.stuck?'全体が完成せず取出しへ進めない':'まだ準備していない'}、取り出し ${a.taken} 個。B：生成 ${b.generated} 個、取り出し ${b.taken} 個。</p><div class="actions"><button data-streamjourney-action="eager:prepare" ${a.stuck||p.done?'disabled':''}>Aで全体を先に作る</button><button data-streamjourney-action="lazy:take" ${b.taken===3||p.done?'disabled':''}>Bで次の灯を取る</button></div>${p.ready&&!p.done?'<p>Bはどの部分を作って取り出しましたか？</p><div class="actions"><button data-streamjourney-action="answer:whole">無限の全体</button><button data-streamjourney-action="answer:prefix">必要な先頭3個</button></div>':''}`;
  else body=`<p>有限の列には4個あり、先頭2個が必要です。${kind==='eager'?'先に4個すべてを作ってから取り出します。':'取り出すたびに次の1個だけ作ります。'}</p><p>生成 ${a.generated} 個、取り出し ${a.taken} 個。${a.message}</p>${p.done?'':'<div class="actions"><button data-streamjourney-action="prepare">全体を先に作る</button><button data-streamjourney-action="take">次の灯を取る</button></div>'}`;
  const result=kind==='eager'?'4個を先に作って2個を取り出しました。':kind==='lazy'?'必要な2個だけを作って取り出しました。':'全体を先に完成させる方法は進まず、必要な先頭3個は逐次取り出せました。';
- app.innerHTML=questActivityLayout({title:`${titles[kind]}`,speech:`${dialogue('lira','必要な灯を取り出しましょう。')}`,goal:`${kind==='infinite'?'二つの方法を比べて必要な先頭3個を確かめる':'先頭2個を取り出す'}`,briefing:`<p>この模型では灯を作る順番と生成数を数えます。先行方式は列全体を作り終えてから取出し、遅延方式は要求された次の灯を1個ずつ作ります。各灯の生成は完了し、作った灯の再評価や共有は扱いません。</p><p>これは固定された列の模型です。実言語のすべての評価規則や実行時間、無限列のすべての操作が終了することを保証しません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="streamjourney-restart">もう一度試す</button>`:'<button data-streamjourney-action="reset">最初から</button>'}<p id="streamjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'灯の生成と取出しの順を確かめましょう。'}</p>${warning()}<p><button id="streamjourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"streamjourney-success",title:`${titles[kind]}`,lesson:"遅延ストリームは、必要な要素の値を要求された時点で計算します。要素が無限に続く規則でも、先頭の有限個だけなら取り出せます。",body:`<p>${result}</p>${dialogue('lira','灯を調べてくれてありがとう！')}<button id="streamjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({progress:kind==='infinite'?[Number(a.stuck)+b.taken+Number(p.done),5]:[a.taken+Number(kind==='eager'&&a.generated>0),kind==='eager'?3:2],title:`${titles[kind]}`,speech:`${dialogue('lira','必要な灯を取り出しましょう。')}`,goal:`${kind==='infinite'?'二つの方法を比べて必要な先頭3個を確かめる':'先頭2個を取り出す'}`,briefing:`<p>この模型では灯を作る順番と生成数を数えます。先行方式は列全体を作り終えてから取出し、遅延方式は要求された次の灯を1個ずつ作ります。各灯の生成は完了し、作った灯の再評価や共有は扱いません。</p><p>これは固定された列の模型です。実言語のすべての評価規則や実行時間、無限列のすべての操作が終了することを保証しません。</p>`,body:`${body}${p.done?`<p>${result}</p><button id="streamjourney-restart">もう一度試す</button>`:'<button data-streamjourney-action="reset">最初から</button>'}<p id="streamjourney-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'灯の生成と取出しの順を確かめましょう。'}</p>${warning()}<p><button id="streamjourney-back">精霊の工房へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"streamjourney-success",title:`${titles[kind]}`,lesson:"遅延ストリームは、必要な要素の値を要求された時点で計算します。要素が無限に続く規則でも、先頭の有限個だけなら取り出せます。",body:`<p>${result}</p>${dialogue('lira','灯を調べてくれてありがとう！')}<button id="streamjourney-finish" class="primary">結果を見る</button>`})}`:''}`});
  const first=()=>[...app.querySelectorAll('[data-streamjourney-action]:not(:disabled):not([data-streamjourney-action="reset"])')].find(b=>advanceStreamJourney(kind,state[key]??[],b.dataset.streamjourneyAction))??app.querySelector('#streamjourney-status');
  const status=app.querySelector('#streamjourney-status');
  if(p.done)addInlineCompletionReview(streamJourneyReason(kind,p),status);
@@ -7929,7 +8027,7 @@ function automataLab(kind){
  }else{
   const seq=intersectionTests[Math.min(p.scene,intersectionTests.length-1)];body=`<p>赤の枚数が偶数なら受理する機械と、最後が青なら受理する機械を同時に動かします。赤は偶数・奇数を反転し青は変えません。最後の札を覚える機械は赤で「青ではない」、青で「青」になります。初期状態は「偶数」と「青ではない」です。両方が受理するときだけ受理です。</p>${p.done?'<p>3つの列を確かめました。</p>':`<h3>${p.scene+1}つ目：${sequence(seq)}</h3><p>読んだ札：${progressValue(p.index,seq.length)}。赤の枚数：${automataSpecs.even.states[p.evenState]}、最後の札：${automataSpecs.last.states[p.lastState]}。</p>${p.index<seq.length?`<button data-automata-action="step">次の${symbol(seq[p.index])}を読む</button>`:'<p>すべて読み終えました。両方の受理条件を確認しましょう。</p><div class="actions"><button data-automata-action="answer:reject">拒否</button><button data-automata-action="answer:accept">受理</button></div>'}<p><button data-automata-action="reset">この列を最初から読む</button></p>`}`;
  }
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('shino','合図札を読む仕掛けを一緒に確かめましょう。')}`,goal:`${kind==='both'?'3つの列を判定する':'遷移を登録し4つの列を試す'}`,body:`${kind==='both'?`<p>進み具合：${progressValue(p.scene,intersectionTests.length)}</p>`:''}${body}<p id="automata-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="automata-restart">もう一度試す</button>':''}${warning()}<p><button id="automata-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"automata-success",title:`${title}`,lesson:"有限オートマトンは現在の状態と次の入力から次の状態を決めます。入力を読み終えたとき、受理状態であればその列を受理します。",body:`${dialogue('shino','合図の仕組みを整えてくれてありがとう。')}<button id="automata-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({progress:kind==='both'?[p.scene,intersectionTests.length]:[Object.keys(p.tests).length+Number(p.done),automataSpecs[kind].tests.length+1],title:`${title}`,speech:`${dialogue('shino','合図札を読む仕掛けを一緒に確かめましょう。')}`,goal:`${kind==='both'?'3つの列を判定する':'遷移を登録し4つの列を試す'}`,body:`${kind==='both'?`<p>進み具合：${progressValue(p.scene,intersectionTests.length)}</p>`:''}${body}<p id="automata-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="automata-restart">もう一度試す</button>':''}${warning()}<p><button id="automata-back">霧の関所へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"automata-success",title:`${title}`,lesson:"有限オートマトンは現在の状態と次の入力から次の状態を決めます。入力を読み終えたとき、受理状態であればその列を受理します。",body:`${dialogue('shino','合図の仕組みを整えてくれてありがとう。')}<button id="automata-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#automata-status');
  const together=seq=>{
   const reds=seq.filter(card=>card==='red').length,last=seq.at(-1);

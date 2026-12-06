@@ -1100,6 +1100,35 @@ main:has(.additional-quest) > h1 { margin-block: .5rem .3rem; font-size: clamp(1
 .metric-value,
 .travel-journal-count { white-space: nowrap; }
 
+.custom-lab { margin-block: .55rem; padding: clamp(.65rem, 1.35vw, 1.1rem); }
+.custom-lab :is(.lab-context,.lab-controls) { min-inline-size: 0; }
+.lab-context > h2 { margin-block: 0 .5rem; }
+.lab-context .speech { display: flex; gap: .45rem; margin-block: .45rem; }
+.lab-context .portrait { flex: 0 0 2.4rem; inline-size: 2.4rem; block-size: 2.4rem; }
+.lab-context .dialogue { padding: .35rem .6rem; font-size: .95rem; }
+.lab-progress { margin-block: .5rem; }
+.lab-progress p { margin: 0; font-weight: 600; }
+.lab-progress progress { inline-size: min(100%, 16rem); accent-color: #315f46; }
+.lab-briefing { margin: .55rem 0; padding: .5rem; border: 1px solid #aabb9f; border-radius: .45rem; }
+.lab-briefing :is(h3,details) { margin-block: 0 .35rem; }
+.lab-briefing summary { font-weight: 600; }
+.lab-briefing :is(p,ul) { margin-block: .4rem; }
+.lab-controls > :first-child { margin-block-start: 0; }
+.lab-controls :is(p,h3,h4,fieldset) { margin-block: .35rem; }
+.lab-controls .actions { gap: .3rem; }
+.lab-controls button { max-inline-size: 100%; }
+.lab-controls fieldset { padding: .25rem .45rem .45rem; }
+.lab-keys { margin-block: .45rem 0; }
+.lab-controls button[data-result-next] span { display: block; font-size: .82em; }
+@media (min-width: 760px) {
+  main:has(.custom-lab) { max-width: 69rem; }
+  main:has(.custom-lab) > h1 { margin-block: .5rem; }
+  .custom-lab .lab-columns { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 1rem; }
+  .lab-context { padding-inline-end: .75rem; border-inline-end: 1px solid #aabb9f; }
+  .lab-controls button { padding: .35rem .65rem; }
+  .lab-controls > fieldset { display: inline-block; inline-size: calc(50% - .25rem); vertical-align: top; }
+}
+
 .travel-legend > span,
 .inline-items > span {
   display: inline-block;
