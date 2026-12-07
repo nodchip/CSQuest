@@ -46,7 +46,7 @@ async (page, capture=async()=>{}, viewport={width:1280,height:800})=>{
   const success=p.locator('#success-dialog[open]');
   await success.getByRole('button',{name:/次の依頼へ進む/u}).waitFor();
   await success.getByRole('button',{name:'結果を見る'}).click();
-  await p.locator('.lab-controls [data-result-next]').click();
+  await p.locator('.completion-followup [data-result-next]').click();
   await p.locator(`.custom-lab[data-quest-id="${twoLeft[1]}"]`).waitFor();
   stage='experiment shortcuts';
   await resume({place:'new-quest',newActive:'workshop-expressions'});

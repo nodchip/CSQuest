@@ -6,7 +6,7 @@ async page=>{
   const answers=await p.evaluate(async id=>{
    const {newEntrances}=await import('./src/new-entrances.js');
    localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify({
-    place:'new-quest',newActive:id,program:['forward','forward'],executed:true,completed:['forest','branch'],
+    place:'new-quest',newActive:id,program:['forward','forward'],executed:true,completed:['forest','branch'],storyHeard:['workshop'],
    }));
    return newEntrances[id].scenarios.map(scenario=>scenario.answer);
   },quest);

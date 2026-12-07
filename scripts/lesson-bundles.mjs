@@ -18,7 +18,7 @@ const variableNamed = (ast, name) => ast.body.flatMap(node => node.type === 'Var
 
 const coreViews = new Set([
   'title', 'world', 'introduction', 'quest', 'openingDone', 'choices', 'forestEncounter', 'forestQuest', 'forestDone',
-  'encounter', 'journeyQuest', 'journeyDone', 'travel', 'storyRegionAt', 'storyConversation', 'travelUnlockScreen',
+  'encounter', 'journeyQuest', 'journeyDone', 'travel', 'storyRegionAt', 'storyConversation', 'pendingHubConversation', 'travelUnlockScreen',
   'finaleNotice', 'newQuest', 'newResult', 'renderDedicatedQuest', 'renderRegisteredQuest',
 ]);
 

@@ -143,7 +143,7 @@ async page=>{
 
    stage='gate';
    await load({place:'tower-gate-quest',towerGateActive:'gate-access',towerGateDrafts:{}});
-   if(!await p.locator('[data-tg-action=check].primary').isVisible())throw Error('permission check is not a primary action');
+   await p.locator('[data-tg-action=check].primary').waitFor();
    const check=await p.locator('.gate-access-check').boundingBox(),status=await p.locator('#tg-status').boundingBox();
    if(check.y+check.height>=status.y)throw Error('permission status overlaps the check button');
    for(const action of ['cycle:ren','cycle:yuno','cycle:yuno','check'])await click('[data-tg-action="'+action+'"]');

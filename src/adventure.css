@@ -920,6 +920,7 @@ csq-workshop-timetable::part(read){min-block-size:44px;min-inline-size:44px;max-
 
 #quest-return { color: #315f46; font-weight: 675; }
 .next-quest span { display: block; font-size: .85em; margin-block-start: .2rem; }
+.completion-notice { margin-block: .5rem .3rem; font-size: .92em; }
 .regional-visual { min-inline-size: 0; }
 .regional-visual > img { max-block-size: min(26svh,12rem); }
 .regional-visual .speech { display: flex; gap: .55rem; align-items: flex-start; margin-block: .55rem; }

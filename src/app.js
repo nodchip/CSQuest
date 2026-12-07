@@ -1110,9 +1110,9 @@ document.addEventListener('click',event=>{
   if(cue==='complete'&&after.unlocks>before.unlocks)setTimeout(()=>playSound('unlock'),280);
  },0);
 },true);
-function availableQuestGroups(region,groups){
- const completed=region==='workshop'&&hasCompletedOpening(state)?[...state.completed,'workshop-opening']:state.completed;
- const unlocked=new Set([...unlockedQuestGroups(groups,questGroupPlans[region],completed).map(group=>group.id),...(state.questGroups?.known[region]??[])]);
+function availableQuestGroups(region,groups,adventure=state){
+ const completed=region==='workshop'&&hasCompletedOpening(adventure)?[...adventure.completed,'workshop-opening']:adventure.completed;
+ const unlocked=new Set([...unlockedQuestGroups(groups,questGroupPlans[region],completed).map(group=>group.id),...(adventure.questGroups?.known[region]??[])]);
  return groups.filter(group=>unlocked.has(group.id));
 }
 
@@ -1124,25 +1124,40 @@ function questCatalogTitle(id){
 }
 
 let requestedQuest=null,plannedDestination=null,questListOrigin=null;
-function openRegionalQuest(region,id){
- requestedQuest={region:region.id,id};
- show(region.target);
+function openRegionalQuest(region,id,{fromShortcut=false}={}){
+ navigateAdventure(region.target,{region:region.id,id,fromShortcut});
 }
 function regionalRecommendations(region){
  return region==='workshop'?['forest','branch','loop']:(worldRegionQuests[region]??[]).slice(0,2);
 }
-function nextRegionalQuest(definition,{sameGroupOnly=false}={}){
- if(definition.id==='world-finale')return;
- const {id,region}=definition,groups=availableQuestGroups(region,allQuestGroups(state)[region]??[]);
+function nextRegionalQuest(definition,adventure=state){
+ const {id,region}=definition,groups=availableQuestGroups(region,allQuestGroups(adventure)[region]??[],adventure);
  const available=groups.flatMap(group=>group.available);
- const isNext=quest=>quest!==id&&!state.completed.includes(quest)&&(quest!=='workshop-opening'||!hasCompletedOpening(state));
+ const isNext=quest=>quest!==id&&!adventure.completed.includes(quest)&&(quest!=='workshop-opening'||!hasCompletedOpening(adventure));
  const recommended=regionalRecommendations(region).find(quest=>available.includes(quest)&&isNext(quest));
  const localGroup=groups.find(group=>group.quests.includes(id));
  const sameGroup=localGroup?.available.find(isNext);
- if(sameGroupOnly)return sameGroup;
  return regionalRecommendations(region).includes(id)||id==='workshop-opening'
   ?recommended??sameGroup??available.find(isNext)
   :sameGroup??recommended??available.find(isNext);
+}
+function questCompletionEvent(definition,adventure=state){
+ const home=travelPlaces.find(place=>place.id===definition.region);
+ const conversation=pendingHubConversation(adventure,home.id);
+ if(conversation)return {target:home.target,notice:`${home.name}の仲間から話があります。`,label:`${home.name}へ戻って話を聞く`};
+ if(adventure.travelPending?.length){
+  const names=travelPlaces.filter(place=>adventure.travelPending.includes(place.id)).map(place=>place.name);
+  return {target:'travel',notice:`新しい旅先が見つかりました。 ${names.join('、')}`,label:'新しい旅先を見る'};
+ }
+}
+function completionEventMarkup(event){
+ return event?`<button type="button" class="primary" data-result-destination="${event.target}"${event.target==='travel'?' data-result-map':''}>${event.label}</button>`:'';
+}
+function completionNoticeMarkup(event){
+ return event?`<p class="completion-notice">${event.notice}</p>`:'';
+}
+function nextQuestMarkup(id,primary=false){
+ return id?`<button type="button" class="next-quest${primary?' primary':''}" data-result-next="${id}">次の依頼へ進む<span>${questCatalogTitle(id)}</span></button>`:'';
 }
 function displayQuestReturn(definition){
  questReturn.hidden=!definition;
@@ -1153,43 +1168,38 @@ function displayQuestReturn(definition){
  questReturn.onclick=()=>{
   if(opening){show('introduction');return;}
   const region=travelPlaces.find(place=>place.id===definition.region);
-  if(fromList)requestedQuest={region:region.id,group:fromList.group};
-  show(region.target);
+  navigateAdventure(region.target,fromList?{region:region.id,group:fromList.group}:null);
  };
 }
 app.addEventListener('adventure-modal-open',event=>{
  const dialog=event.target;
  if(dialog.id!=='success-dialog')return;
  const definition=questAtView(state.place,state);
- if(!definition)return;
+ if(!definition||definition.id==='world-finale')return;
  mountQuestCelebration(dialog,definition.id);
- const custom=dialog.closest('.custom-lab');
- const finish=dialog.querySelector(custom?'button.primary':'.actions .primary');
+ const finish=dialog.querySelector('[data-finish-quest]')??dialog.querySelector('button.primary');
  if(!finish)return;
- if(['scenarios','four-regions'].includes(definition.activity))finish.focus();
- if(dialog.querySelector('.next-quest'))return;
- const region=travelPlaces.find(place=>place.id===definition.region);
- const next=nextRegionalQuest(definition,{sameGroupOnly:!!custom});
- if(!next)return;
- const button=document.createElement('button');
- button.type='button';
- button.className='next-quest';
- button.textContent=custom?'次の依頼へ進む':'次の未達成依頼へ進む';
- const title=document.createElement('span');
- title.textContent=questCatalogTitle(next);
- button.append(title);
- button.onclick=()=>{
-  finish.click();
- if(state.completed.includes(definition.id)||definition.id==='workshop-opening'&&hasCompletedOpening(state)){
-   openRegionalQuest(region,next);
-  }
- };
- finish.parentElement.append(button);
- if(settings.tempo==='quick'){
-  finish.classList.remove('primary');
-  button.classList.add('primary');
-  button.focus({preventScroll:true});
+ dialog.querySelectorAll('.completion-notice, [data-result-destination], [data-result-next]').forEach(node=>node.remove());
+ finish.removeAttribute('autofocus');
+ // Some quests record their completion when the player leaves this dialog.
+ const adventure={...state};
+ if(definition.id==='workshop-opening')adventure.openingComplete=true;
+ else applyQuestProgress(adventure,definition.id,null,true);
+ updateTravelUnlocks(adventure);
+ const followup=questCompletionEvent(definition,adventure);
+ const next=nextRegionalQuest(definition,adventure);
+ const quickNext=!!next&&!followup&&settings.tempo==='quick';
+ finish.dataset.finishQuest=definition.id;
+ finish.classList.toggle('primary',!followup&&!quickNext);
+ if(followup){
+  const actions=finish.closest('.actions');
+  (actions??finish).insertAdjacentHTML('beforebegin',completionNoticeMarkup(followup));
+  finish.insertAdjacentHTML('beforebegin',completionEventMarkup(followup));
  }
+ finish.parentElement.insertAdjacentHTML('beforeend',nextQuestMarkup(next,quickNext));
+ const primary=dialog.querySelector('button.primary');
+ primary?.setAttribute('autofocus','');
+ primary?.focus();
 });
 function showAdventureRecord(opener){
  const discovered=new Set(availableTravelPlaces(state).map(place=>place.id));
@@ -1480,7 +1490,7 @@ function show(place){
  if(quest?.view===place)beginQuest(quest.id);
  else navigateAdventure(place);
 }
-function navigateAdventure(place){
+function navigateAdventure(place,selection=null){
  if(place==='outside')state.storyKaedeMet=true;
  if(place==='travel'){
   const origin=state.place==='world-finale'?(state.worldFinaleFrom==='travel'?state.travelFrom:state.worldFinaleFrom):state.place;
@@ -1493,7 +1503,10 @@ function navigateAdventure(place){
   state.travelNew=(state.travelNew??[]).filter(id=>id!==destination.id);
  }
  state.place=place;
- persist();render();focusNewView();window.scrollTo(0,0);
+ // Deferred hubs consume this selection when their view is ready.
+ requestedQuest=selection;
+ persist();
+ render();focusNewView();window.scrollTo(0,0);
 }
 function dialogue(id,line){
  const who={lira:'リラ',nono:'ノノ',kaede:'カエデ',mizuho:'ミズホ',mina:'ミナ',sara:'サラ',ren:'レン',aoi:'アオイ',toma:'ゲン',sora:'ソラ',yuno:'ユノ',alto:'アルト',shino:'シノ',akari:'アカリ',haru:'ハル',nagi:'ナギ',sena:'セナ',dario:'ダリオ',marta:'マルタ'}[id];
@@ -1501,6 +1514,8 @@ function dialogue(id,line){
  return `<div class="speech"><span class="portrait ${id}" role="img" aria-label="${who}の顔"></span><p class="dialogue"><strong>${who}</strong><br>${speech}</p></div>`;
 }
 function title(){
+ requestedQuest=null;
+ plannedDestination=null;
  animatedPlace=null;
  delete app.dataset.activeQuest;
  titleReturn.hidden=true;
@@ -1600,7 +1615,7 @@ function customLabColumns({speech,goalHeading,briefing,body,progress,done}){
  return template.innerHTML;
 }
 function labActionButtons(panel){
- return [...panel.querySelectorAll('button:not(dialog button):not(#back, #reset, #undo, [id$="-back"], [id$="-reset"], [id$="-restart"], [data-result-next], #open-result)')]
+ return [...panel.querySelectorAll('button:not(dialog button):not(#back, #reset, #undo, [id$="-back"], [id$="-reset"], [id$="-restart"], [data-result-next], [data-result-destination], #open-result)')]
   .filter(button=>!button.closest('[hidden], .task-reserved, details:not([open])')
    &&!Object.values(button.dataset).some(value=>/^(reset|restart|back)$/u.test(value))).slice(0,9);
 }
@@ -1616,17 +1631,14 @@ function finishInlineQuest(dialog){
 function showInlineNextQuest(panel){
  const definition=getQuestDefinition(panel.dataset.questId);
  if(!definition||!completedQuestIds(state).has(definition.id))return;
- const id=nextRegionalQuest(definition,{sameGroupOnly:true});
- if(!id||panel.querySelector('[data-result-next]'))return;
- const button=document.createElement('button');
- button.type='button';button.dataset.resultNext=id;
- button.textContent='次の依頼へ進む';
- const title=document.createElement('span');
- title.textContent=questCatalogTitle(id);
- button.append(title);
+ const next=nextRegionalQuest(definition);
+ const followup=questCompletionEvent(definition);
+ if((!next&&!followup)||panel.querySelector('.completion-followup'))return;
+ const markup=`<div class="completion-followup">${completionNoticeMarkup(followup)}<div class="actions">${completionEventMarkup(followup)}${nextQuestMarkup(next,!followup)}</div></div>`;
+ panel.querySelectorAll('.lab-controls button.primary:not(dialog button)').forEach(button=>button.classList.remove('primary'));
  const open=panel.querySelector('#open-result');
- if(open)(open.closest('.task-review')??open).after(button);
- else panel.querySelector('.lab-keys').before(button);
+ if(open)(open.closest('.task-review')??open).insertAdjacentHTML('afterend',markup);
+ else panel.querySelector('.lab-keys').insertAdjacentHTML('beforebegin',markup);
 }
 function addInlineQuestReview({reason,anchor,label,advance,button=document.createElement('button')}){
  const review=document.createElement('div'),message=document.createElement('p');
@@ -1684,21 +1696,24 @@ document.addEventListener('keydown',event=>{
 });
 function questResultLayout({title,body,art='',className='',storyAction=false}) {
  const definition=questAtView(state?.place,state);
- let shortcuts='';
+ let shortcuts='',notice='';
  if(definition&&definition.id!=='world-finale'){
   const region=definition.region;
   const next=nextRegionalQuest(definition);
+  const followup=questCompletionEvent(definition);
   const ready=worldRegionProgress(state.completed)[region]===2;
-  if(next){
-   if(!storyAction)body=body.replaceAll(' class="primary"','');
-   shortcuts+=`<button${storyAction?'':' class="primary"'} data-result-next="${next}">次の依頼へ進む<span>${questCatalogTitle(next)}</span></button>`;
-  }
-  if(ready){
+  if(followup||next&&!storyAction)body=body.replaceAll(' class="primary"','');
+  notice=completionNoticeMarkup(followup);
+  const mapButton='<button id="travel">旅先を選ぶ</button>';
+  if(followup?.target==='travel'&&body.includes(mapButton))body=body.replace(mapButton,'<button id="travel" class="primary">新しい旅先を見る</button>');
+  else shortcuts=completionEventMarkup(followup);
+  shortcuts+=nextQuestMarkup(next,!followup&&!storyAction);
+  if(ready&&followup?.target!=='travel'){
    if(body.includes('id="travel"'))body=body.replace('旅先を選ぶ</button>','地図を開く</button>');
    else shortcuts+='<button data-result-map>地図を開く</button>';
   }
  }
- return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}</div></section>`;
+ return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}${notice}${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}</div></section>`;
 }
 app.addEventListener('focusin',event=>{
  const status=event.target;
@@ -1709,13 +1724,19 @@ app.addEventListener('focusin',event=>{
 app.addEventListener('click',event=>{
  const ceremony=event.target.closest('[data-completion-ceremony]');
  if(ceremony){openCompletionCeremony(ceremony);return;}
- const button=event.target.closest('[data-result-next],[data-result-map]');
+ const button=event.target.closest('[data-result-next],[data-result-map],[data-result-destination]');
  if(!button)return;
- if(button.hasAttribute('data-result-map'))show('travel');
+ const finish=button.closest('#success-dialog')?.querySelector('[data-finish-quest]');
+ if(finish){
+  finish.click();
+  if(!completedQuestIds(state).has(finish.dataset.finishQuest))return;
+ }
+ if(button.dataset.resultDestination)show(button.dataset.resultDestination);
+ else if(button.hasAttribute('data-result-map'))show('travel');
  else{
   const id=button.dataset.resultNext;
   const region=travelPlaces.find(place=>place.id===getQuestDefinition(id)?.region);
-  if(region)openRegionalQuest(region,id);
+  if(region)openRegionalQuest(region,id,{fromShortcut:true});
  }
 });
 function questEndingImage(id,alt){
@@ -2207,6 +2228,8 @@ function midRegion(region){
 
 // Keep the existing quest handlers and save format while offering a smaller menu.
 function setupMidQuestNavigation(region){
+ const selection=requestedQuest?.region===region?requestedQuest:null;
+ if(selection)requestedQuest=null;
  const workshopRegion=region==='workshop',cityRegion=region==='city',riverRegion=region==='river',harborRegion=region==='harbor',late=fourRegionIds.includes(region),mountain=region==='mountain',valley=region==='valley',towerGate=region==='sky'||region==='mist',forgeStation=region==='forge'||region==='station',scene=app.querySelector(mountain||valley||forgeStation||towerGate||late||harborRegion||riverRegion||cityRegion||workshopRegion?'.scene':'.mid-scene'),archive=region==='archive';
  const placeName=late?fourRegions[region].name:workshopRegion?'精霊の工房':cityRegion?'灯花の街':riverRegion?'水辺の村':harborRegion?'風の港町':mountain?'山の中継所':valley?'谷の記録所':region==='sky'?'空の中継塔':region==='mist'?'霧の関所':region==='forge'?'星鉄の鍛冶街':region==='station'?'風待ちの駅':archive?'森の文庫':'風車の里';
  const groups=allQuestGroups(state)[region];
@@ -2458,8 +2481,8 @@ function setupMidQuestNavigation(region){
     if(done)button.setAttribute('aria-label',`${questTitle}、達成済み${partial?'、途中から再開':''}。${detail}`);
     button.append(title);
     if(detail){const desc=document.createElement('span');desc.textContent=detail;button.append(desc);}
-    button.onclick=()=>{
-     questListOrigin={id,group:group.id};
+    button.onclick=event=>{
+     questListOrigin=!event.isTrusted&&selection?.fromShortcut&&selection.id===id?null:{id,group:group.id};
      if(newEntrances[id]?.region===region){beginQuest(id);return;}
      if(cityRegion&&(id==='city-sort'||id==='city-queue')&&original){state.cityQuest=id;state.cityFrom='city';show('city-quest');const heading=app.querySelector('h1');heading.tabIndex=-1;heading.focus();return;}
      if(original){original.click();if(document.activeElement===document.body){const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus();}}return;}
@@ -2525,9 +2548,7 @@ function setupMidQuestNavigation(region){
   if(state.questGroups?.pending[region]?.length){state.questGroups.pending[region]=[];persist();entry.querySelector('p')?.remove();}
   openMenu(directGroup);
  };
- if(requestedQuest?.region===region){
-  const selection=requestedQuest;
-  requestedQuest=null;
+ if(selection){
   const group=availableGroups.find(group=>group.available.includes(selection.id));
   openMenu(group?.id??selection.group??directGroup);
   if(group)panel.querySelector(`[data-board-quest="${selection.id}"]`)?.click();
@@ -13870,7 +13891,19 @@ function travelUnlockScreen(){
  const pending=travelPlaces.filter(p=>(state.travelPending??[]).includes(p.id));
  const reason=pending.some(p=>fourRegionIds.includes(p.id))?'各地の仲間と力を合わせ、遠くの土地への道が開きました。':pending.some(p=>['river','city','harbor'].includes(p.id))?'工房で手伝いを重ね、新しい土地を紹介してもらいました。':'各地で手伝いを重ね、次の土地への道が開きました。';
  app.innerHTML=`<section class="scene travel-unlock"><h1>新しい旅先が見つかりました</h1><p>${reason}</p><ul class="travel-unlock-list">${pending.map(p=>`<li><img src="./data/art/${p.image}"${artworkSize(`${p.image}`)} decoding="async" alt=""><strong>${p.name}</strong></li>`).join('')}</ul>${warning()}<div class="actions"><button id="unlock-map" class="primary">地図を開く</button><button id="unlock-continue">冒険を続ける</button></div></section>`;
- const finish=map=>{state.travelPending=[];if(!map&&state.place==='travel')state.place=state.travelFrom??'choices';persist();if(map&&state.place!=='travel')show('travel');else render();};
+ const finish=map=>{
+  state.travelPending=[];
+  const available=new Set(availableTravelPlaces(state).map(place=>place.id));
+  plannedDestination=map?pending.find(place=>available.has(place.id))?.id??null:null;
+  if(state.place==='travel'){
+   const origin=state.travelFrom??'choices';
+   const region=questAtView(origin,state)?.region??storyRegionAt(origin);
+   state.travelFrom=travelPlaces.find(place=>place.id===region||place.target===origin)?.target??'choices';
+  }
+  if(map&&state.place!=='travel'){show('travel');return;}
+  if(!map&&state.place==='travel'){show(state.travelFrom??'choices');return;}
+  persist();render();
+ };
  app.querySelector('#unlock-map').onclick=()=>finish(true);app.querySelector('#unlock-continue').onclick=()=>finish(false);app.querySelector('#unlock-map').focus({preventScroll:true});
 }
 function storyRegionAt(place){
@@ -14141,13 +14174,22 @@ function renderDedicatedQuest(place){
  }
  return false;
 }
+function pendingHubConversation(adventure,region){
+ if(adventure.storyClimaxComplete)return;
+ const heard=adventure.storyHeard??[];
+ const ready=region==='workshop'?adventure.completed.includes('forest'):worldRegionProgress(adventure.completed)[region]>=1;
+ if(storyClueDetails[region]&&ready&&!heard.includes(region))return 'clue';
+ if(!adventure.storyReflectionSeen&&storyReflectionReady(heard))return 'reflection';
+ if(!adventure.storyGatheringSeen&&!adventure.storyClimaxNoticeSeen&&!(adventure.storyClimaxHistory??[]).length&&worldFinaleReady(adventure.completed))return 'gathering';
+}
 function renderView(){
-  if(state&&!state.storyClimaxComplete){const place=state.place,atHub=[...travelPlaces.map(p=>p.target),'travel'].includes(place),region=atHub?storyRegionAt(place):null,progress=worldRegionProgress(state.completed),heard=state.storyHeard??[];
-   if(region&&storyClueDetails[region]&&!heard.includes(region)&&(region==='workshop'?state.completed.includes('forest'):progress[region]>=1)){storyConversation('clue',region);return;}
-   if(atHub&&!state.storyReflectionSeen&&storyReflectionReady(heard)){storyConversation('reflection');return;}
-   if(atHub&&!state.storyGatheringSeen&&!state.storyClimaxNoticeSeen&&!(state.storyClimaxHistory??[]).length&&!state.storyClimaxComplete&&worldFinaleReady(state.completed)){storyConversation('gathering');return;}
+  const hub=travelPlaces.find(place=>place.target===state?.place);
+  const openingRequestedQuest=requestedQuest?.id&&requestedQuest.region===hub?.id;
+  if(state&&!openingRequestedQuest){
+   const conversation=hub&&pendingHubConversation(state,hub.id);
+   if(conversation){storyConversation(conversation,hub.id);return;}
+   if(state.travelPending?.length&&(hub||state.place==='travel')){travelUnlockScreen();return;}
   }
-  if(state&&(state.travelPending??[]).length&&[...travelPlaces.map(p=>p.target),'travel'].includes(state.place)){travelUnlockScreen();return;}
   const sideRegion=['new-quest','new-result'].includes(state?.place)?newEntrances[state?.newActive]?.region:null;
   const newRegion=fourRegionIds.includes(sideRegion)?sideRegion:fourRegionIds.includes(state?.place)?state.place:['four-quest','four-result'].includes(state?.place)?fourQuests[state?.fourActive]?.region:state?.place==='four-festival'?state?.fourFestivalFrom:null;
   const forgePlace=['forge','station','forge-station-quest','forge-station-result','forge-station-ending'].includes(state?.place),forgeRegion=state?.place==='forge'?'forge':state?.place==='station'||state?.place==='forge-station-ending'?'station':forgeStationQuests[state?.forgeStationActive]?.region;
