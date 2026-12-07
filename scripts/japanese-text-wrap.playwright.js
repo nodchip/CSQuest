@@ -123,8 +123,8 @@ async (page, capture = async () => {}) => {
    await resume({...seed,completed:everyQuest,fourFestivalSeen:true});
    await p.locator('.travel-journal-record').click();
    const record='.adventure-record[open]';
-   await p.locator(record+' .record-total-quests').getByText('2024 / 2024件（100%）').waitFor();
-   await check('record',record,metrics,report=>report.labels.includes('2024 / 2024件（100%）'));
+   await p.locator(record+' .record-total-quests').getByText('2023 / 2023件（100%）').waitFor();
+   await check('record',record,metrics,report=>report.labels.includes('2023 / 2023件（100%）'));
    if(viewport.width===390){
     const columns=await p.locator(record+' .record-total-quests').evaluate(card=>getComputedStyle(card).gridColumn);
     if(columns!=='1 / -1')throw Error('The third progress card should fill the second row on a small screen');

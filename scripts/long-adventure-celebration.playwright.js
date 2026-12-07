@@ -19,7 +19,8 @@ async (page, capture = async () => {}) => {
     localStorage.setItem(key,JSON.stringify(save));
    },{finalId,key});
    await p.reload();
-   await p.locator('.title-progress').getByText('2023 / 2024件').waitFor();
+   await p.locator('.title-progress').getByText('2022 / 2023件').waitFor();
+   await capture(p,'partial-title',viewport);
    await p.locator('#continue').click();
    stage='live completion';
    await p.locator('.custom-lab[data-quest-id="workshop-lambdajourney-simple"]').waitFor();
@@ -38,6 +39,7 @@ async (page, capture = async () => {}) => {
    const ceremony=p.locator('#completion-ceremony[open]');
    const checkCeremony=async()=>{
     await ceremony.getByRole('heading',{name:'全依頼達成の証'}).waitFor();
+    await ceremony.getByText('2023 / 2023件（100%）').waitFor();
     if(await ceremony.locator('.speech .portrait').count()!==18)throw Error('missing companion congratulations');
     if(await p.locator('dialog[open]').count()!==1)throw Error('multiple open dialogs');
     await capture(p,'ceremony',viewport);

@@ -1197,15 +1197,15 @@ function showAdventureRecord(opener){
  const milestones=[];
  if(hasCompletedOpening(state))milestones.push('工房に灯りを届けた');
  if(worldFinaleReady(state.completed))milestones.push('12の土地から集いに仲間がそろった');
- if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
+ if(state.storyClimaxComplete)milestones.push('物語の節目「道と知らせをつなぐ集い」で、仲間と力を合わせてレンの手紙を届けた');
  if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
  const completed=completedQuestIds(state);
  const collection=questCollectionProgress(state,completed);
- const recent=[...(hasCompletedOpening(state)?['workshop-opening']:[]),...state.completed.filter(id=>id!=='workshop-opening')]
-  .slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
+ const recent=[...completed].slice(-5).reverse().map(questCatalogTitle).filter(Boolean);
  const progress=worldRegionProgress(state.completed);
  const allies=storyRegions.filter(id=>progress[id]===2).length;
  return openAdventureRecord(app,{opener,visited,allies,storyTotal:storyRegions.length,milestones,completed,recent,titleFor:questCatalogTitle,collection,
+  storyClimaxComplete:state.storyClimaxComplete,
   congratulations:collection.complete?completionCongratulations():'',
   regions:travelPlaces,regionFor:id=>getQuestDefinition(id)?.region,
   lessonFor:async id=>Object.hasOwn(newEntrances,id)?(await loadNewEntrance(id)).quest:undefined});
@@ -1256,10 +1256,13 @@ function watchQuestCompletion(){
  const previous=completionSnapshot;
  if(previous?.adventure===state&&previous.signature===signature)return;
  const completed=completedQuestIds(state);
- completionSnapshot={adventure:state,signature,completed};
+ completionSnapshot={adventure:state,signature,completed,storyClimaxComplete:state.storyClimaxComplete};
  if(previous?.adventure!==state){latestCelebration=null;return;}
  const id=[...completed].find(id=>!previous.completed.has(id));
- if(!id)return;
+ if(!id){
+  if(!previous.storyClimaxComplete&&questCollectionProgress(state,completed).complete)state.completionCeremony='pending';
+  return;
+ }
  const region=getQuestDefinition(id)?.region;
  const count=region&&regionalQuestProgress(completed)[region];
  const celebration={id,region:count?.done===count?.total&&count?region:null,areas:[],all:questCollectionProgress(state,completed).complete};
@@ -13829,7 +13832,7 @@ function worldFinale(){
  }else{
   const options=mapChoice?'<p>地図から地点を選びましょう。</p>':`<div class="actions climax-options">${step.choices.map(([id,label])=>`<button data-climax-action="${id}">${label}</button>`).join('')}</div>`;
   app.innerHTML=questActivityLayout({title,scene:true,panelClass:'climax-quest',
-   speech:`<div class="climax-heading"><h2>${heading}</h2><p>依頼 ${progressValue(quest,3)}</p></div>`,
+   speech:`<div class="climax-heading"><h2>${heading}</h2><p>集いの進み具合 ${progressValue(quest,3)}</p></div>`,
    goal:step.goal,
    body:taskColumnsMarkup(`${history.length===0?`<div class="climax-plaza">${plaza}</div>`:''}${situation}`,
     `<p id="new-prompt">${step.prompt}</p>${options}<div class="actions task-secondary">${footer}</div><p id="climax-status" role="status" tabindex="-1"></p>${taskReviewMarkup(lastInQuest)}

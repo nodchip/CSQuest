@@ -40,7 +40,6 @@ export const storyQuestAreas = {
   'station-round': ['OS'],
   'station-lock': ['OS', 'PDC'],
   'station-memory': ['OS'],
-  'world-finale': ['NC', 'PDC', 'SEC', 'HCI'],
   'garden-combinations': ['MSF'],
   'garden-sets': ['MSF'],
   'garden-logic': ['MSF'],

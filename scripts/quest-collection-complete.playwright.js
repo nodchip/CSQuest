@@ -1,4 +1,4 @@
-async page=>{
+async (page,capture=async()=>{})=>{
  const results=[];
  const url=new URL('./',page.url()).href;
  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
@@ -6,6 +6,8 @@ async page=>{
   const p=await context.newPage(),errors=[];
   p.setDefaultTimeout(9000);
   p.on('pageerror',error=>errors.push(error.message));
+  p.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+  p.on('response',response=>{if(response.status()===404)errors.push(response.url());});
   let stage='save';
   try{
    await p.goto(url);
@@ -23,7 +25,8 @@ async page=>{
    });
    stage='title';
    await p.reload();
-   await p.locator('.title-progress',{hasText:/全依頼達成.*2024 \/ 2024件/u}).waitFor();
+   await p.locator('.title-progress',{hasText:/★ 全依頼達成.*2023 \/ 2023件/u}).waitFor();
+   await capture(p,'all-title',viewport);
    await p.locator('#continue').click();
    stage='workshop';
    await p.getByRole('heading',{name:'精霊の工房',level:1}).waitFor();
@@ -48,12 +51,24 @@ async page=>{
    stage='record';
    await p.locator('#quest-board-progress').click();
    const record=p.locator('.adventure-record');
-   await record.locator('.record-totals').getByText('2024 / 2024件（100%）').waitFor();
+   await record.locator('.record-totals').getByText('2023 / 2023件（100%）').waitFor();
+   const footprints=record.locator('details:has(> .footprints)');
+   await footprints.locator('summary').click();
+   await footprints.getByText(/物語の節目「道と知らせをつなぐ集い」/u).waitFor();
+   await footprints.locator('summary').click();
    await record.locator('.completion-memento > summary').click();
    await record.getByRole('heading',{name:'全依頼達成の証'}).waitFor();
+   await record.locator('.completion-certificate').getByText(/「道と知らせをつなぐ集い」.*全2,023件/u).waitFor();
+   await capture(p,'all-memento',viewport);
    if(await record.locator('.completion-memento .speech .portrait').count()!==18)throw Error('Companion messages are missing');
    await record.locator('.completion-memento > summary').click();
    await record.locator('.learning-notes > summary').click();
+   await record.locator('.learning-notes-status').getByText('12 / 2023件').waitFor();
+   const special=record.getByText('特別編：道と知らせをつなぐ集い',{exact:true});
+   await special.press('Enter');
+   await special.locator('..').locator('.learning-note-content p').waitFor();
+   if(await record.locator('.learning-notes-list').getByText(/道と知らせをつなぐ集い/u).count())throw Error('The gathering was listed as a quest');
+   await capture(p,'all-learning-notes',viewport);
    await record.locator('#learning-notes-region').selectOption('harbor');
    await record.locator('#learning-notes-query').fill('コールバック');
    await record.locator('.learning-notes-list summary').filter({hasText:'港の掲示板に荷物の重さと船の動きを載せる'}).waitFor();

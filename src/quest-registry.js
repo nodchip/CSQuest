@@ -145,7 +145,7 @@ export function completedQuestIds(adventure) {
 }
 
 export const questCollectionProgress = (adventure,completed=completedQuestIds(adventure))=>
-  summarizeQuestCollection(completed,questDefinitions.size);
+  summarizeQuestCollection(completed,questDefinitions.size,adventure.storyClimaxComplete);
 
 export function regionalQuestProgress(completed) {
   const progress = {};

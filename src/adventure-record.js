@@ -5,12 +5,12 @@ import {progressValue} from './progress-value.js';
 export function completionMemento(collection, congratulations) {
   return `<section class="completion-certificate" aria-labelledby="completion-certificate-heading">
     <h3 id="completion-certificate-heading">全依頼達成の証</h3>
-    <p>あなたは仲間とともに16の土地を巡り、すべての依頼を達成しました。</p>
+    <p>あなたは仲間とともに「道と知らせをつなぐ集い」を見届け、16の土地で全${collection.total.toLocaleString('ja-JP')}件の依頼を達成しました。</p>
     <p>達成した依頼 ${progressValue(collection.done, collection.total, '件（100%）')}</p>
   </section><h3>仲間からのお祝い</h3>${congratulations}`;
 }
 
-export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor, collection, congratulations}) {
+export function openAdventureRecord(container, {opener, visited, allies, storyTotal, milestones, completed, recent = [], titleFor, lessonFor, regions, regionFor, collection, congratulations, storyClimaxComplete}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board adventure-record';
   dialog.setAttribute('aria-labelledby', 'adventure-record-heading');
@@ -32,7 +32,7 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     </section>
     <details class="learning-notes">
       <summary>学びのまとめ</summary>
-      ${completed.size?`<div class="learning-note-filters">
+      ${completed.size||storyClimaxComplete?`<div class="learning-note-filters">
        <label>依頼名・解説を検索 <input type="search" id="learning-notes-query"></label>
        <label>地域 <select id="learning-notes-region"><option value="">すべての地域</option></select></label>
        <label>分野 <select id="learning-notes-area" disabled><option value="">すべての分野</option></select></label>
@@ -67,14 +67,14 @@ export function openAdventureRecord(container, {opener, visited, allies, storyTo
     footprints.append(item);
   }
   const notes=dialog.querySelector('.learning-notes');
-  if(completed.size){
+  if(completed.size||storyClimaxComplete){
     let loading;
     notes.ontoggle=()=>{
       if(!notes.open||loading)return;
       const status=notes.querySelector('.learning-notes-status');
       status.textContent='まとめを読み込んでいます……';
       loading=import('./learning-notes.js').then(({mountLearningNotes})=>
-        notes.isConnected&&mountLearningNotes(notes,{completed,titleFor,lessonFor,regions,regionFor})).catch(()=>{
+        notes.isConnected&&mountLearningNotes(notes,{completed,titleFor,lessonFor,regions,regionFor,storyClimaxComplete})).catch(()=>{
         loading=undefined;
         status.textContent='まとめを読み込めませんでした。いったん閉じてから開き直してください。';
       });

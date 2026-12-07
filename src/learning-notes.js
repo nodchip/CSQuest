@@ -18,7 +18,7 @@ function loadSearchIndex(){
   return searchIndex;
 }
 
-export async function mountLearningNotes(section,{completed,titleFor,lessonFor,regions,regionFor}){
+export async function mountLearningNotes(section,{completed,titleFor,lessonFor,regions,regionFor,storyClimaxComplete}){
   const area=section.querySelector('#learning-notes-area');
   const region=section.querySelector('#learning-notes-region');
   const query=section.querySelector('#learning-notes-query');
@@ -36,15 +36,13 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor,r
   }catch{
     areaUnavailable=true;
   }
-  function buildEntry(id){
-    const item=document.createElement('li');
+  function buildEntry(id,title){
     const entry=document.createElement('details');
     const heading=document.createElement('summary');
-    heading.textContent=titleFor(id);
+    heading.textContent=title;
     const content=document.createElement('div');
     content.className='learning-note-content';
     entry.append(heading,content);
-    item.append(entry);
     let loading=false,loaded=false;
     entry.ontoggle=async ()=>{
       if(!entry.open||loading||loaded)return;
@@ -70,7 +68,12 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor,r
         content.textContent='解説を読み込めませんでした。いったん閉じてから開き直してください。';
       }finally{loading=false;}
     };
-    return item;
+    return entry;
+  }
+  if(storyClimaxComplete){
+    const id='world-finale';
+    const special=buildEntry(id,`特別編：${titleFor(id)}`);
+    section.querySelector('.learning-note-filters').before(special);
   }
   async function render({append=false}={}){
     const request=++revision,words=questSearchWords(query.value);
@@ -86,7 +89,11 @@ export async function mountLearningNotes(section,{completed,titleFor,lessonFor,r
     const matches=sorted.filter(id=>(!area.value||byQuest.get(id)?.has(area.value))&&
       (!region.value||regionFor(id)===region.value)&&matchesQuestWords(`${titleFor(id)} ${notes[id]??''}`,words));
     const first=append?list.children.length:0;
-    list.append(...matches.slice(first,visible).map(buildEntry));
+    list.append(...matches.slice(first,visible).map(id=>{
+      const item=document.createElement('li');
+      item.append(buildEntry(id,titleFor(id)));
+      return item;
+    }));
     const count=matches.length?`${Math.min(visible,matches.length)} / ${matches.length}件`:
       words.length||region.value?'条件に合う記録はありません。':'この分野で達成した依頼はありません。';
     const value=document.createElement('span');

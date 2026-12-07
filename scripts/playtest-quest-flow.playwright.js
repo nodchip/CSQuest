@@ -27,7 +27,7 @@ async page=>{
    await p.locator('#path-reason').waitFor();
    if(!(await p.locator('#path-reason').innerText()).includes('あと何マス'))throw Error('opening retry is unexplained');
    await p.reload();
-   await p.locator('.title-progress').getByText('0 / 2024件').waitFor();
+   await p.locator('.title-progress').getByText('0 / 2023件').waitFor();
    await click('#continue');
    await p.locator('#path-reason').waitFor();
    for(const selector of ['[data-command=forward]','#execute'])await click(selector);

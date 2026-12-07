@@ -36,12 +36,15 @@ test('quest lookup recognises an activity, its ending, and its saved route', () 
   assert.equal(questAtView('city-quest', {}), undefined);
 });
 
-test('completion includes the opening lamp and gathering exactly once', () => {
-  const complete = {executed:true, completed:[...questDefinitions.keys()], storyClimaxComplete:true};
+test('the gathering is a separate milestone required for the memento', () => {
+  const complete = {executed:true, completed:[...questDefinitions.keys(),'world-finale'], storyClimaxComplete:true};
   assert.equal(questDefinitions.size,2023);
-  assert.deepEqual(questCollectionProgress(complete), {done:2024,total:2024,percent:100,complete:true});
+  assert.equal(completedQuestIds(complete).has('world-finale'),false);
+  assert.deepEqual(questCollectionProgress(complete), {done:2023,total:2023,percent:100,complete:true});
   const incomplete={...complete,storyClimaxComplete:false};
-  assert.deepEqual(questCollectionProgress(incomplete), {done:2023,total:2024,percent:99.9,complete:false});
+  assert.deepEqual(questCollectionProgress(incomplete), {done:2023,total:2023,percent:100,complete:false});
+  const oneLeft={...complete,completed:complete.completed.filter(id=>id!=='city-sort')};
+  assert.deepEqual(questCollectionProgress(oneLeft), {done:2022,total:2023,percent:99.9,complete:false});
   const partial = completedQuestIds({executed:true,completed:['city-sort','city-sort','unknown']});
   assert.deepEqual([...partial],['workshop-opening','city-sort']);
   const regions=Object.values(regionalQuestProgress(completedQuestIds(complete)));

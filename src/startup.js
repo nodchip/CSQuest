@@ -51,7 +51,7 @@ if (hasSave) {
   fetch('./quest-ids.json').then(response=>response.ok?response.json():[]).then(ids=>{
     if (!ids.length) return;
     const known = new Set(ids);
-    showTitleProgress(label,summarizeQuestCollection(collectCompletedQuests(saved,known),known.size));
+    showTitleProgress(label,summarizeQuestCollection(collectCompletedQuests(saved,known),known.size,saved.storyClimaxComplete));
   }).catch(()=>{});
 }
 if (location.hash === '#debug-resume' && new URLSearchParams(location.search).get('debug') === 'gathering') {

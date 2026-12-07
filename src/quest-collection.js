@@ -15,14 +15,12 @@ export function collectCompletedQuests(adventure, known) {
   for (const id of Array.isArray(adventure.completed) ? adventure.completed : []) {
     if (known.has(id)) completed.add(id);
   }
-  if (adventure.storyClimaxComplete === true) completed.add('world-finale');
   return completed;
 }
 
-export function summarizeQuestCollection(completed, regionalTotal) {
+export function summarizeQuestCollection(completed, total, storyClimaxComplete) {
   const done = completed.size;
-  const total = regionalTotal + 1;
-  const complete = done === total;
+  const complete = done === total && storyClimaxComplete === true;
   const percent = Math.floor(done * 1000 / total) / 10;
   return {done,total,complete,percent};
 }
