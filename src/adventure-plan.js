@@ -66,6 +66,12 @@ export function adventureCompanions(state) {
   return state.storyKaedeMet || state.storyGatheringSeen || state.storyClimaxComplete ? ['nono', 'kaede'] : ['nono'];
 }
 
+export function nextUnfinishedDestination(reachable, region, regions, progress, mapVisited) {
+  const destinations = reachable.filter(place => place.id !== region && regions.includes(place.id) && progress[place.id] < 2);
+  const visited = new Set(mapVisited);
+  return destinations.find(place => !visited.has(place.id)) ?? destinations[0];
+}
+
 export function adventurePlan(state, region, reachable, readyQuests, companion) {
   const done = new Set(state.completed);
   const localQuest = readyQuests.find(id => id !== 'workshop-opening' && !done.has(id));
@@ -113,10 +119,8 @@ export function adventurePlan(state, region, reachable, readyQuests, companion) 
       : { ...plan, advice: 'ここで今受けられる依頼はないよ。学びの掲示板でほかの依頼を探そう。', action: 'board' };
   }
 
-  const destinations = reachable.filter(place => place.id !== region && places.includes(place.id) && progress[place.id] < 2);
-  const visited = new Set(state.mapVisited);
-  const destination = destinations.find(place => !visited.has(place.id)) ?? destinations[0] ??
-    reachable.find(place => place.id !== region && !visited.has(place.id));
+  const destination = nextUnfinishedDestination(reachable, region, places, progress, state.mapVisited) ??
+    reachable.find(place => place.id !== region && !state.mapVisited?.includes(place.id));
   return {
     ...plan,
     advice: destination ? `${destination.name}にも行けるよ。地図で場所を確かめよう。` : '地図を開いて、次に訪ねたい土地を選ぼう。',

@@ -214,7 +214,7 @@ import {adventureSaveKey,renderTitle} from './adventure-title.js';
 import {applySettings,mountSettings,settings} from './adventure-settings.js';
 import {completionMemento,openAdventureRecord} from './adventure-record.js';
 import {metricValue,progressValue} from './progress-value.js';
-import {adventureCompanions, adventurePlan} from './adventure-plan.js';
+import {adventureCompanions, adventurePlan, nextUnfinishedDestination} from './adventure-plan.js';
 import {allQuestGroups,applyQuestProgress,getQuestDefinition,questAtView,completedQuestIds,regionalQuestProgress,questCollectionProgress} from './quest-registry.js';
 import {hasCompletedOpening} from './quest-collection.js';
 import {GATHERING_DEBUG_ENABLED,gatheringDebugState} from './debug-gathering-state.js?v=disabled1';
@@ -1149,9 +1149,26 @@ function questCompletionEvent(definition,adventure=state){
   const names=travelPlaces.filter(place=>adventure.travelPending.includes(place.id)).map(place=>place.name);
   return {target:'travel',notice:`新しい旅先が見つかりました。 ${names.join('、')}`,label:'新しい旅先を見る'};
  }
+ const island=fourRegionIds.includes(home.id);
+ if(island?(!adventure.storyClimaxComplete||adventure.fourFestivalSeen):adventure.storyClimaxComplete)return;
+ const regions=island?fourRegionIds:storyRegions;
+ const regionProgress=island?festivalProgress:worldRegionProgress;
+ const progress=regionProgress(adventure.completed);
+ if(island&&regions.every(id=>progress[id]===2)){
+  return {target:'four-festival',notice:'四つの土地の準備がそろいました。お祝いの広場で、みんなが待っています。',label:'四つの土地の祭りを見る'};
+ }
+ // Check the progress just before this quest was added. Optional work after
+ // the second helping quest must yield to the usual local shortcuts.
+ if(progress[home.id]!==2||adventure.completed.at(-1)!==definition.id||
+    regionProgress(adventure.completed.slice(0,-1))[home.id]!==1)return;
+ const destination=nextUnfinishedDestination(availableTravelPlaces(adventure),home.id,regions,progress,adventure.mapVisited);
+ if(destination){
+  return {target:'travel',destination:destination.id,label:'地図で次の土地を選ぶ',
+   notice:island?'この土地の二つの準備がそろいました。ほかの土地も手伝いましょう。':'この土地のお手伝いが二つ終わりました。ほかの土地も訪ねてみましょう。'};
+ }
 }
-function completionEventMarkup(event){
- return event?`<button type="button" class="primary" data-result-destination="${event.target}"${event.target==='travel'?' data-result-map':''}>${event.label}</button>`:'';
+function completionEventMarkup(event,id=''){
+ return event?`<button type="button" class="primary"${id?` id="${id}"`:''} data-result-destination="${event.target}"${event.target==='travel'?' data-result-map':''}${event.destination?` data-planned-destination="${event.destination}"`:''}>${event.label}</button>`:'';
 }
 function completionNoticeMarkup(event){
  return event?`<p class="completion-notice">${event.notice}</p>`:'';
@@ -1188,15 +1205,16 @@ app.addEventListener('adventure-modal-open',event=>{
  updateTravelUnlocks(adventure);
  const followup=questCompletionEvent(definition,adventure);
  const next=nextRegionalQuest(definition,adventure);
- const quickNext=!!next&&!followup&&settings.tempo==='quick';
+ const advanceToNext=!!next&&!followup&&(settings.tempo==='quick'||
+  adventure.fourFestivalSeen&&fourRegionIds.includes(definition.region));
  finish.dataset.finishQuest=definition.id;
- finish.classList.toggle('primary',!followup&&!quickNext);
+ finish.classList.toggle('primary',!followup&&!advanceToNext);
  if(followup){
   const actions=finish.closest('.actions');
   (actions??finish).insertAdjacentHTML('beforebegin',completionNoticeMarkup(followup));
   finish.insertAdjacentHTML('beforebegin',completionEventMarkup(followup));
  }
- finish.parentElement.insertAdjacentHTML('beforeend',nextQuestMarkup(next,quickNext));
+ finish.parentElement.insertAdjacentHTML('beforeend',nextQuestMarkup(next,advanceToNext));
  const primary=dialog.querySelector('button.primary');
  primary?.setAttribute('autofocus','');
  primary?.focus();
@@ -1694,23 +1712,24 @@ document.addEventListener('keydown',event=>{
  button.click();
  if(button.isConnected&&event.key!=='Enter')button.focus({preventScroll:true});
 });
-function questResultLayout({title,body,art='',className='',storyAction=false}) {
+function questResultLayout({title,body,art='',className=''}) {
  const definition=questAtView(state?.place,state);
  let shortcuts='',notice='';
  if(definition&&definition.id!=='world-finale'){
   const region=definition.region;
   const next=nextRegionalQuest(definition);
   const followup=questCompletionEvent(definition);
-  const ready=worldRegionProgress(state.completed)[region]===2;
-  if(followup||next&&!storyAction)body=body.replaceAll(' class="primary"','');
+  const ready=(fourRegionIds.includes(region)?festivalProgress(state.completed):worldRegionProgress(state.completed))[region]===2;
+  if(followup||next)body=body.replaceAll(' class="primary"','');
   notice=completionNoticeMarkup(followup);
   const mapButton='<button id="travel">旅先を選ぶ</button>';
-  if(followup?.target==='travel'&&body.includes(mapButton))body=body.replace(mapButton,'<button id="travel" class="primary">新しい旅先を見る</button>');
+  const hasMapButton=body.includes(mapButton);
+  if(followup?.target==='travel'&&hasMapButton)body=body.replace(mapButton,completionEventMarkup(followup,'travel'));
   else shortcuts=completionEventMarkup(followup);
-  shortcuts+=nextQuestMarkup(next,!followup&&!storyAction);
-  if(ready&&followup?.target!=='travel'){
-   if(body.includes('id="travel"'))body=body.replace('旅先を選ぶ</button>','地図を開く</button>');
-   else shortcuts+='<button data-result-map>地図を開く</button>';
+  shortcuts+=nextQuestMarkup(next,!followup);
+  if(followup?.target!=='travel'){
+   if(hasMapButton)body=body.replace(mapButton,`<button type="button" id="travel" data-result-map>${ready?'地図を開く':'旅先を選ぶ'}</button>`);
+   else if(ready&&followup?.target!=='four-festival')shortcuts+='<button type="button" data-result-map>地図を開く</button>';
   }
  }
  return `<section class="scene story-split${art?' has-visual':''}${className?' '+className:''}"${definition?` data-quest-result="${definition.id}"`:''}><h1>${title}</h1>${art?`<div class="hero-visual">${art}</div>`:''}<div class="story-copy">${body}${notice}${shortcuts?`<div class="actions result-shortcuts">${shortcuts}</div>`:''}</div></section>`;
@@ -1726,13 +1745,20 @@ app.addEventListener('click',event=>{
  if(ceremony){openCompletionCeremony(ceremony);return;}
  const button=event.target.closest('[data-result-next],[data-result-map],[data-result-destination]');
  if(!button)return;
+ const festivalRegion=button.dataset.resultDestination==='four-festival'?questAtView(state.place,state)?.region:null;
  const finish=button.closest('#success-dialog')?.querySelector('[data-finish-quest]');
  if(finish){
   finish.click();
   if(!completedQuestIds(state).has(finish.dataset.finishQuest))return;
  }
- if(button.dataset.resultDestination)show(button.dataset.resultDestination);
- else if(button.hasAttribute('data-result-map'))show('travel');
+ if(button.dataset.resultDestination==='four-festival'){
+  if(festivalRegion)openFourFestival(festivalRegion);
+ }
+ else if(button.hasAttribute('data-result-map')){
+  plannedDestination=button.dataset.plannedDestination??null;
+  show('travel');
+ }
+ else if(button.dataset.resultDestination)show(button.dataset.resultDestination);
  else{
   const id=button.dataset.resultNext;
   const region=travelPlaces.find(place=>place.id===getQuestDefinition(id)?.region);
@@ -2179,7 +2205,7 @@ function harborQuest(){
 }
 function harborResult(){
   app.innerHTML=questResultLayout({title:`家族へ知らせが届きました`,art:`<img src="./data/art/result-harbor.webp" width="1200" height="800" decoding="async" alt="届いた手紙を読む家族と見守るレンとノノ">`,body:`<p>離れた家では、旅人の家族が知らせを受け取り、ほっと胸をなでおろしました。</p>${dialogue('ren',state.bridgeOpen?'ありがとう！ 中継所をつないだから、港から遠くまで知らせが届いたね。森と里の橋も開いて、みんな喜んでいるよ！':'ありがとう！ 中継所をつないだから、港から遠くまで知らせが届いたね。森の文庫と風車の里を結ぶ橋も使えなくて、みんな困っていると聞いたよ。いつか訪ねてみたいな。')}${dialogue('nono','つながっている道を選ぶと、遠くの人にも伝えられるんだね！')}${warning()}<div class="actions"><button id="back">港へ戻る</button><button id="travel">旅先を選ぶ</button></div>`});
-  app.querySelector('#back').onclick=()=>show('harbor');app.querySelector('#travel').onclick=()=>show('travel');
+  app.querySelector('#back').onclick=()=>show('harbor');
 }
 function midRegion(region){
   const archive=region==='archive',speaker=archive?'aoi':'toma',name=archive?'アオイ':'ゲン',title=archive?'森の文庫':'風車の里';
@@ -2673,7 +2699,7 @@ function midResult(){
   const title={'archive-search':'薬草の記録が見つかりました','archive-filter':'山に届ける本がそろいました','windmill-lamp':'安全灯が直りました','windmill-order':'橋の道具がそろいました'}[id];
   const alt={'archive-search':'文庫で薬草の記録を見つけたアオイとノノ','archive-filter':'山へ届ける本を用意したアオイとノノ','windmill-lamp':'直った安全灯を見つめるゲンとノノ','windmill-order':'橋の道具を準備したゲンとノノ'}[id];
   app.innerHTML=questResultLayout({title:`${title}`,art:`<img src="./data/art/result-${id}.webp"${artworkSize(`result-${id}.webp`)} decoding="async" alt="${alt}">`,body:`${dialogue(speaker,line)}${dialogue('nono',{'archive-search':'探していた薬草の記録が見つかったね！','archive-filter':'山に届ける本を用意できたね！','windmill-lamp':'安全灯がついて、みんな安心だね！','windmill-order':'橋に使う道具がそろったね！'}[id])}${warning()}<div class="actions"><button id="back" class="primary">${archive?'文庫':'里'}へ戻る</button><button id="travel">旅先を選ぶ</button></div>`});
-  app.querySelector('#back').onclick=()=>show(`mid-${quest.region}`);app.querySelector('#travel').onclick=()=>show('travel');
+  app.querySelector('#back').onclick=()=>show(`mid-${quest.region}`);
 }
 function midBridge(){
   const open=state.bridgeOpen,mountainAvailable=availableTravelPlaces(state).some(p=>p.id==='mountain');
@@ -2733,7 +2759,7 @@ function mountainResult(){
   const titles={'mountain-connect':'山の集落に知らせが届きました','mountain-hops':'少ない道で届けられました','mountain-time':'早く届く道が見つかりました'};
   const alts={'mountain-connect':'山の住人に手紙を渡すソラとノノ','mountain-hops':'山の地図に道を描くソラとノノ','mountain-time':'山の家族へ手紙を届けるソラとノノ'};
   app.innerHTML=questResultLayout({title:`${titles[id]}`,art:`<img src="./data/art/mountain-result-${image}.webp"${artworkSize(`mountain-result-${image}.webp`)} decoding="async" alt="${alts[id]}">`,body:`${dialogue('sora',lines[id])}${dialogue('nono','道を一緒に考えてくれてありがとう！')}${warning()}<div class="actions"><button id="back" class="primary">中継所へ戻る</button><button id="travel">旅先を選ぶ</button></div>`});
-  app.querySelector('#back').onclick=()=>show('mountain');app.querySelector('#travel').onclick=()=>show('travel');
+  app.querySelector('#back').onclick=()=>show('mountain');
 }
 function mountainEnding(){
   if(!state.mountainEndingSeen){state.mountainEndingSeen=true;persist();}
@@ -3602,7 +3628,7 @@ function expansionResult(){
   const titles={'search-bfs':'近い場所から道を調べました','search-weighted':'一番早い道が見つかりました','search-compare':'二つの道を比べました','data-record':'届け先の記録が見つかりました','data-filter':'山へ届ける荷物がそろいました','data-join':'荷物と届け先がつながりました'};
   const lines={'search-bfs':'待ち列に並べて近い場所から調べると、二本で届く道を見つけられたね。','search-weighted':'小川を通る道を見つけたら、集落の仮の時間を11分から6分に更新できたね。','search-compare':'二本の道は11分、三本の道は6分。何を最小にしたいかで、選ぶ道が変わるね。','data-record':'番号順に整理して、同じ名前の届け先から番号10の記録を見分けられたわ。','data-filter':'山の集落行きで、準備済みの荷物AとDを選べたわ。','data-join':'荷物の届け先番号で記録を組み合わせたから、行き先を確かめられたわ。'};
   const alts={'search-bfs':'山の地図に道を描くソラとノノ','search-weighted':'山への知らせを手に喜ぶソラとノノ','search-compare':'山の地図で二つの道を比べるソラとノノ','data-record':'記録の札を探すユノとノノ','data-filter':'荷物を選んで喜ぶユノとノノ','data-join':'荷物と届け先の記録を組み合わせるユノとノノ'};
-  app.innerHTML=questResultLayout({title:`${titles[id]}`,art:`<img src="./data/art/${id}.webp"${artworkSize(`${id}.webp`)} decoding="async" alt="${alts[id]}">`,body:`${dialogue(speaker,lines[id])}${dialogue('nono','一緒にできてうれしいね！')}${warning()}<div class="actions"><button id="back" class="primary">${mountain?'山の中継所':'谷の記録所'}へ戻る</button><button id="travel">旅先を選ぶ</button></div>`});app.querySelector('#back').onclick=()=>show(mountain?'mountain':'valley');app.querySelector('#travel').onclick=()=>show('travel');
+  app.innerHTML=questResultLayout({title:`${titles[id]}`,art:`<img src="./data/art/${id}.webp"${artworkSize(`${id}.webp`)} decoding="async" alt="${alts[id]}">`,body:`${dialogue(speaker,lines[id])}${dialogue('nono','一緒にできてうれしいね！')}${warning()}<div class="actions"><button id="back" class="primary">${mountain?'山の中継所':'谷の記録所'}へ戻る</button><button id="travel">旅先を選ぶ</button></div>`});app.querySelector('#back').onclick=()=>show(mountain?'mountain':'valley');
 }
 function valleyEnding(){
   if(!state.valleyEndingSeen){state.valleyEndingSeen=true;persist();}
@@ -11798,12 +11824,9 @@ function fourQuest(){
 function fourResult(){
  const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],result=fourResults[id];
  const endingImage=questEndingImage(id,result.endingAlt);
- const festivalPending=!state.fourFestivalSeen&&festivalReady(state.completed);
- const progress=festivalPending?'<p>四つの土地の準備がそろいました。お祝いの広場で、みんなが待っています。</p>':
-  gardenAdvancedIds.includes(id)?'':`<p>${state.fourFestivalSeen?'祭りを見届けたあとも、この土地の人たちを手伝いました。':festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`;
- const festivalButton=festivalPending?'<button id="four-result-festival" class="primary">四つの土地の祭りを見る</button>':'';
- app.innerHTML=questResultLayout({title:`${q.title}：達成`,art:endingImage,storyAction:festivalPending,body:`${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<div class="actions">${festivalButton}<button id="four-back"${festivalPending?'':' class="primary"'}>${fourRegions[q.region].name}へ戻る</button></div>`});
- app.querySelector('#four-result-festival')?.addEventListener('click',()=>openFourFestival(q.region));
+ const progress=gardenAdvancedIds.includes(id)?'':state.fourFestivalSeen?'<p>祭りを見届けたあとも、この土地の人たちを手伝いました。</p>':
+  festivalProgress(state.completed)[q.region]<2?'<p>この土地から祭りへ送る準備が、一つ進みました。</p>':'';
+ app.innerHTML=questResultLayout({title:`${q.title}：達成`,art:endingImage,body:`${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<div class="actions"><button id="four-back" class="primary">${fourRegions[q.region].name}へ戻る</button></div>`});
  app.querySelector('#four-back').onclick=()=>show(q.region);
 }
 function openFourFestival(region){

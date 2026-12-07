@@ -122,8 +122,7 @@ async (page,capture=async()=>{})=>{
    await checkView('deferred-board-conversation');
 
    stage='イベントがない達成モーダルの進行テンポ';
-   const known={storyHeard:['workshop'],travelKnown:['workshop','river','city','harbor']};
-   await load(known);
+   await load({completed:['forest','workshop-steps'],storyHeard:['workshop'],travelKnown:['workshop','river','city','harbor']});
    await p.locator('#execute').click();
    await p.locator('#open-result').click();
    const plain=p.locator('#success-dialog[open]');
