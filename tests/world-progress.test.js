@@ -42,3 +42,9 @@ test('each existing quest belongs to at most one region',()=>{
  const ids=Object.values(worldRegionQuests).flat();
  assert.equal(new Set(ids).size,ids.length);
 });
+
+test('the harbor recommends the cart quest and still counts the noticeboard quest',()=>{
+ assert.deepEqual(worldRegionQuests.harbor.slice(0,2),['harbor-message','harbor-parallel']);
+ assert.equal(worldRegionProgress(['harbor-message','harbor-parallel']).harbor,2);
+ assert.equal(worldRegionProgress(['harbor-message','harbor-board-tools']).harbor,2);
+});

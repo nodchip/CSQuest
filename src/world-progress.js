@@ -15,7 +15,7 @@ export const worldRegionQuests={
  workshop:[...workshopQuestIds,...idsFor(newEntrances,'workshop')],
  river:['river',...idsFor(newEntrances,'river')],
  city:cityQuestIds,
- harbor:['harbor-message',...idsFor(newEntrances,'harbor')],
+ harbor:['harbor-message','harbor-parallel',...idsFor(newEntrances,'harbor').filter(id=>id!=='harbor-parallel')],
  archive:[...idsFor(midQuests,'archive'),...idsFor(newEntrances,'archive')],
  windmill:[...idsFor(midQuests,'windmill'),...idsFor(newEntrances,'windmill')],
  mountain:[...mountainIds,...idsFor(expansionQuests,'mountain'),...idsFor(newEntrances,'mountain')],
